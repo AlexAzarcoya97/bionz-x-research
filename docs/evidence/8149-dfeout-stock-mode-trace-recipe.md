@@ -44,7 +44,7 @@ PY
 
 ## Observe a stock mode
 
-Select `MODE=movie60`, `MODE=movie120`, `MODE=still` or `MODE=movie60-idle`. Set `WATCH_SCOPE=mode` for the first-arm traces or `WATCH_SCOPE=joint` for the combined receiver/DFE observation. The [E8152 publication trace](8152-dfeout-frame-worker-publication.md) uses `WATCH_SCOPE=publication`. Select `WATCH_SCOPE=gain` to trace the formatter gain-record publisher and its original consumer. The rear-panel inputs below operate the firmware's own menu. The 120p sequence follows the clean packaged settings through Camera Settings 2, Movie1, Record Setting. Confirm the selected on-screen value in `selected_setting.ppm`. Settlement times are host time, and the timestamps in `events.jsonl` and the TCG observer log use a common monotonic clock.
+Select `MODE=movie60`, `MODE=movie120`, `MODE=still` or `MODE=movie60-idle`. Set `WATCH_SCOPE=mode` for the first-arm traces or `WATCH_SCOPE=joint` for the combined receiver/DFE observation. The [E8152 publication trace](8152-dfeout-frame-worker-publication.md) uses `WATCH_SCOPE=publication`. Select `WATCH_SCOPE=gain` to trace the formatter gain-record publisher and its original consumer. The [E8153 IIF stream trace](8153-dfeout-iif-stream-mode-publication.md) uses `WATCH_SCOPE=iif-stream` for the CPU-written input descriptor and its two hardware consumers. The rear-panel inputs below operate the firmware's own menu. The 120p sequence follows the clean packaged settings through Camera Settings 2, Movie1, Record Setting. Confirm the selected on-screen value in `selected_setting.ppm`. Settlement times are host time, and the timestamps in `events.jsonl` and the TCG observer log use a common monotonic clock.
 
 ```sh
 export MODE=movie60 WATCH_SCOPE=mode
@@ -65,6 +65,8 @@ watch_name, watch_hash = {
               "5fb32f0e410ef6598ceeb76d309f1b4beaa4a5c915500a7e8287011ae5910229"),
     "publication": ("dfeout-formatter-publication-watch.txt",
                     "b1bd701c94ce52ef88e87cbb3a405b478f80e49cd5d5fdf159e7d0fefaefdf8c"),
+    "iif-stream": ("dfeout-iif-stream-watch.txt",
+                   "61a0abf4b6cb9ad13f9cf8db77270cfe6a10cc59e3076cf0d3b3076a2e4329fe"),
     "gain": ("dfeout-formatter-gain-watch.txt",
              "b0d3c330f68097df257bb5594a598984e0982552c410a21d429a7a18c1eec752"),
 }[scope]

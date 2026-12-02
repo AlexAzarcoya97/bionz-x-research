@@ -53,3 +53,29 @@ class FormatterPublication(unittest.TestCase):
                     put(vm, 0x64040264, 0x24)
                     self.assertEqual(guest.call(0x63787FD8, published, 0), 0)
                     self.assertEqual(guest.call(0x63788074, source, 0), 0)
+
+    def test_paired_halfwords_from_frame_record_to_formatter(self):
+        frame, settings, group = 0x6434CA54, 0x644518C6, 0x6433D980
+        # Original frame pointers and halfwords from the independent stable
+        # preview and recording snapshots. Other calibration fields stay zero.
+        cases = ((0x37, 0x643613D4, 0x643AE684, 0x04400440),
+                 (0x39, 0x64362288, 0x643AF874, 0x00200020))
+        for resource, mode_record, calibration, pair in cases:
+            with self.subTest(resource=resource):
+                guest, _ = initialized_guest()
+                vm = guest.vm
+                for offset, pointer in ((0, 0x64350F04), (4, 0x6435184C),
+                                        (8, 0x64351898), (12, 0x64353570),
+                                        (0x40, calibration), (0xB0, mode_record)):
+                    put(vm, frame + offset, pointer)
+                put(vm, mode_record + 0x29C, pair)
+                put(vm, settings + 0x12, 0xA5A5A5A5)
+                guest.call(0x639A3CB8, frame, settings, word(vm, 0x645A9730) + 1)
+                self.assertEqual(word(vm, settings + 0x12), pair)
+                self.assertEqual(guest.call(0x63CD64CE, resource, 0x6433DC84, group, 0), 0)
+                base = 0xFC000000 if resource == 0x39 else 0
+                self.assertEqual(word(vm, group + 0xF4), base)
+                guest.call(0x63DC7914, settings, group, 0x6433E538)
+                actual = [entry for entry in writes(guest) if entry[1] == 0xFC0A5F08]
+                self.assertEqual(actual, [(0x6378949A, 0xFC0A5F08, pair)] if base else [])
+                self.assertEqual((guest.external, guest.service), ([], []))
