@@ -914,6 +914,11 @@ records = [
   "E4021",
   "E2762",
   "E2761",
+  "E2433",
+  "E2434",
+  "E2436",
+  "E2437",
+  "E2438",
 ]
 
 [[entity]]
@@ -6653,3 +6658,38 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Order-independent (ascending and descending) 7-binary linked Unicorn replay batch 5 on av-cam.bin 90d515cf from the unpacked ILCE-6400 Ver. 2.00 updater (tests/test_avcam_s9r_7bin_tags_batch5.py: the E7048 VM with COW rollback extended to Python-service writes; eight plain consumers replayed to return with AAPCS r4..r11 preserved and stub_hits == []; the endless task loops 0x636d8348 and 0x6376400c replayed one iteration at a time with messages delivered through genuine OSAL calls; 0x63a84f7c replayed on the live SFRA state machine 0x643a64b0 with the DMM pool of block 0x273 genuinely exhausted, retry loop executing load site 0x63a84fe8 2501 times) promotes 3 Shard 9R tags (14 strings, 16 load sites, 11 consumer functions: HS, TOP, WARNING) from DECOMPILED to SPEC_READY (S9R tags 598 -> 601 SPEC_READY, 8 -> 5 DECOMPILED, overall maturity 95.97970229% -> 96.00376646%). 5 of the 16 load sites execute (0x636d8476, 0x636d84d8, 0x636d850e, 0x63764020, 0x63a84fe8); the other 11 are decoded statically and not forced. ddl_jpeg_analyze_stream_info and ddl_jpeg_decode stay DECOMPILED: their only consumer 0x639f5ab4 converts the immediate PA 0xb6000000 through arch_phys_to_noncache 0x6011f130, which rejects it (cmnls r2, #0x70000001 at 0x6011f160), so memcpy faults at 0x63ab8134 in all 48 argument combinations."
 evidence = ["E7050", "E7048", "E7046", "E7045", "E5011"]
+
+[[claim]]
+id = "C653"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Seven original distortion-fallback assignments copy four numerical halfwords per rectangle while preserving the original type words. Both stock extracts reproduced all 28 ordered writes in 24 full returns."
+evidence = ["E2433"]
+
+[[claim]]
+id = "C654"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The original lens caller combines a packaged exponential-table factor with the reset scale to offset its query. Both extracts reproduced 580 returns. Other stock callers can pass a zero factor, so the scalar retains DECOMPILED."
+evidence = ["E2434"]
+
+[[claim]]
+id = "C656"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Two original callers reach the white-balance dispatcher. A separate suffix tests calibration bit 5, conditionally runs the native history reduction, and hands the working object to the next stage. Both extracts reproduced 48 enabled and 48 disabled cases."
+evidence = ["E2436"]
+
+[[claim]]
+id = "C657"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The original autofocus overlap caller copies the input rectangle, loads its orientation selector, and returns with the measured clipped result. Both stock extracts reproduced 81 cases across selectors 0, 1 and 2. The remaining selector route enters diagnostics."
+evidence = ["E2437"]
+
+[[claim]]
+id = "C658"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The first ordinary white-balance child maps a sensor halfword to Q8 and applies ordered mode and calibration overrides. Two original caller windows produced 690 complete child returns per extract, covering 71 local instructions and both edges of all nine branches."
+evidence = ["E2438"]
