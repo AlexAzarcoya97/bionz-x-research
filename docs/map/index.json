@@ -3542,7 +3542,8 @@
         "C7948",
         "C7947",
         "C6029",
-        "C7949"
+        "C7949",
+        "C7950"
       ],
       "inactive_claims": [
         "R06",
@@ -26163,6 +26164,13 @@
         "id": "C7944",
         "file": "5011-avcam-9r-s3-band-tags-closure.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C7950",
+        "file": "5011-avcam-9r-s3-band-tags-closure.md",
+        "status": "verified-offline"
       }
     ],
     "E5012": [
@@ -28160,6 +28168,13 @@
         "id": "C7948",
         "file": "7045-avcam-s9r-7bin-tags-batch2.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C7950",
+        "file": "7045-avcam-s9r-7bin-tags-batch2.md",
+        "status": "verified-offline"
       }
     ],
     "E7046": [
@@ -28174,6 +28189,13 @@
         "area": "qemu-a6400",
         "kind": "claim",
         "id": "C7948",
+        "file": "7046-avcam-s9r-7bin-tags-batch3.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C7950",
         "file": "7046-avcam-s9r-7bin-tags-batch3.md",
         "status": "verified-offline"
       }
@@ -28201,6 +28223,13 @@
         "id": "C7948",
         "file": "7048-avcam-s9r-7bin-tags-batch4.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C7950",
+        "file": "7048-avcam-s9r-7bin-tags-batch4.md",
+        "status": "verified-offline"
       }
     ],
     "E7049": [
@@ -28209,6 +28238,15 @@
         "kind": "claim",
         "id": "C7949",
         "file": "7049-avcam-linked-scale-engine-v11-s5-band.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E7050": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C7950",
+        "file": "7050-avcam-s9r-7bin-tags-batch5.md",
         "status": "verified-offline"
       }
     ],
@@ -36598,6 +36636,9 @@
       "qemu-a6400"
     ],
     "7049-avcam-linked-scale-engine-v11-s5-band.md": [
+      "qemu-a6400"
+    ],
+    "7050-avcam-s9r-7bin-tags-batch5.md": [
       "qemu-a6400"
     ],
     "8100-dfeout-o2b-outsgc-mwrap-object-base-census.md": [
