@@ -102,6 +102,8 @@ records = [
   "E8568",
   "E8580",
   "E8581",
+  "E8582",
+  "E8583",
 ]
 deep_reviewed = [
   "E0015-E0020",
@@ -1201,6 +1203,18 @@ entities = ["lib.libobj"]
 status = "verified-offline"
 text = "The touch gallery returns one-based item IDs from a cached group and marks trailing cells −2. For a group header its output list receives (0, 0), while the ordinary gallery appends (group, 0). Eight O1C exports have 1,876 original returns and four separate client callback stops. Six exports reach SPEC_READY on the verified paths. The two ordinary reverse conversions retain a provider count boundary at 0x0041588a."
 evidence = ["E8581"]
+id = "C8582"
+entities = ["lib.libobj"]
+status = "verified-offline"
+text = "Two playback receivers share one destination for filtered and ordinary counts. A missing optional value preserves the existing word. Five O9R tags advance to DECOMPILED across ten reply handlers. Two set-condition continuations reach a 32-row status table. MWF message services and delivery into a gallery callback remain open."
+evidence = ["E8582"]
+
+[[claim]]
+id = "C8583"
+entities = ["lib.libobj"]
+status = "verified-offline"
+text = "Two content queries verify distinct reply IDs before copying a 32-bit count. The group query reads an unsigned message value. The item query requires one result and reads the third word of its supplied result area. Two O9R tags and four caller-side imports advance to DECOMPILED. The send and receive status continuations preserve errors for translation. Provider delivery and a connection to the gallery widget remain open."
+evidence = ["E8583"]
 
 [[frontier]]
 id = "F01"
