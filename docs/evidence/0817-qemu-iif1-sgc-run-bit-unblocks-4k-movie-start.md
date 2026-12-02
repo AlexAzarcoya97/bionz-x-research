@@ -1,6 +1,6 @@
-# E0814 — QEMU IIF1 SGC run bit: why 4K movie REC never started on sony-a6400
+# E0817 — QEMU IIF1 SGC run bit: why 4K movie REC never started on sony-a6400
 
-- **ID:** E0814
+- **ID:** E0817
 - **Date:** 2026-12-01
 - **Claim:** On `sony-a6400`, a 4K (and 120p) XAVC S recording stopped at start with «CamCore Start Error 0x8208» on every frame, then «S-Ele Refresh ng force exception». The error comes from the CamCore start polling **IIF1** (`0xF3121000`): it requires the one-shot SGC3 run bit `+0x410` bit 0 to be clear. 4K uses IIF1; HD uses IIF0 (`0xF3120000`). QEMU modelled IIF0 only, so IIF1 was plain storage. The start bit av-cam writes every frame was never cleared. An opt-in model of the IIF1 sync-generator one-shots (`cxd90045-campig.iif1-model=on`) clears the run bit after one raster. With it, stock 4K 24p and 30p record and close clips, and so does 4K with BitrateBoost's 150 Mbit/s tier. 120p passes the CamCore check but still sends no ENC_START (a second, separate block).
 - **Status:** verified (QEMU only; no camera)

@@ -3,13 +3,17 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Sony Camera Firmware, Running on Your PC — bionz-x-research</title>
-  <meta name="description" content="We boot real Sony camera software inside an emulator, figure out how it works, and build safe new features. Looking for developers — you don't need a camera to help." />
+  <title>bionz-x-research — Unlocking hidden features in Sony cameras</title>
+  <meta name="description" content="Open research that unlocks features Sony left out of its mirrorless cameras: touch menus, silent shooting without lockouts, in-camera ARRI color. RAM-only mods, nothing flashed, every claim tested." />
+  <meta name="theme-color" content="#f7f7f5" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0e0e10" media="(prefers-color-scheme: dark)" />
   <link rel="canonical" href="{{BASE_URL}}" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="{{BASE_URL}}" />
-  <meta property="og:title" content="Sony Camera Firmware, Running on Your PC — bionz-x-research" />
-  <meta property="og:description" content="{{TEST_COUNT}} automated tests, {{EVIDENCE_TOTAL}} documented findings, {{OPEN_TASKS}} open tasks. Help us emulate and decode Sony camera firmware — no camera needed." />
+  <meta property="og:title" content="bionz-x-research — Unlocking hidden features in Sony cameras" />
+  <meta property="og:description" content="Open research that unlocks features Sony left out of its mirrorless cameras: touch menus, silent shooting without lockouts, in-camera ARRI color. RAM-only mods, nothing flashed, every claim tested." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='10' fill='none' stroke='%23c2410c' stroke-width='2'/%3E%3Ccircle cx='12' cy='12' r='4' fill='%23c2410c'/%3E%3C/svg%3E" />
+  <script>try{var t=localStorage.getItem("bx-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body class="page-home">
@@ -17,172 +21,155 @@
 
   <header class="topbar">
     <div class="container topbar-inner">
-      <a class="brand" href="#top" aria-label="bionz-x-research Home">
-        <span class="brand-mark" aria-hidden="true">BX</span>
+      <a class="brand" href="#top" aria-label="bionz-x-research home">
+        <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6">
+          <circle cx="12" cy="12" r="10" />
+          <path d="M12 2 L15.5 9 M22 12 L15 15.5 M12 22 L8.5 15 M2 12 L9 8.5" />
+          <circle cx="12" cy="12" r="3.2" />
+        </svg>
         <span class="brand-text"><strong>bionz-x-research</strong></span>
       </a>
 
       <nav class="nav-links" aria-label="Primary navigation">
-        <a href="#how">How it works</a>
-        <a href="#works">What works</a>
-        <a href="#help">Help out</a>
-        <a href="./lab.html">Lab &rarr;</a>
+        <a href="#features">Features</a>
+        <a href="#safety">Safety</a>
+        <a href="#help">Contribute</a>
+        <a href="./lab.html">Lab</a>
         <a href="{{REPO_URL}}" target="_blank" rel="noopener">GitHub</a>
       </nav>
 
       <div class="topbar-actions">
-        <button type="button" class="search-trigger" id="open-search-btn" aria-label="Search knowledge map (Ctrl+K)">
-          <span aria-hidden="true">&#x2315;</span>
+        <button type="button" class="search-trigger" id="open-search-btn" aria-label="Search the knowledge map">
+          <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="7" cy="7" r="5" /><path d="M11 11 L14.5 14.5" /></svg>
           <span class="search-label">Search</span>
-          <kbd>&#x2318;K</kbd>
+          <kbd data-kbd>Ctrl K</kbd>
+        </button>
+        <button type="button" class="icon-btn theme-toggle" id="theme-toggle" aria-label="Toggle color theme">
+          <svg class="icon-moon" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M13.5 9.5A5.5 5.5 0 0 1 6.5 2.5a5.5 5.5 0 1 0 7 7Z" /></svg>
+          <svg class="icon-sun" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="3" /><path d="M8 1v1.5M8 13.5V15M1 8h1.5M13.5 8H15M3 3l1 1M12 12l1 1M3 13l1-1M12 4l1-1" /></svg>
         </button>
       </div>
     </div>
   </header>
 
   <main id="main-content">
-    <section class="hero-home" id="top">
-      <div class="hero-glow" aria-hidden="true"></div>
-      <div class="container hero-home-grid">
-        <div class="hero-home-copy">
-          <span class="hero-pill">Looking for developers &mdash; not testers (yet)</span>
-          <h1>Sony camera firmware, running on your PC.</h1>
-          <p class="hero-lead">
-            We boot real Sony camera software inside an emulator, figure out how it works, and build safe new features. You don&rsquo;t need a camera to help.
-          </p>
-          <div class="hero-cta">
-            <a class="btn btn-primary btn-lg" href="#help">I want to help</a>
-            <a class="btn btn-secondary btn-lg" href="#how">How does it work?</a>
+    <section class="hero" id="top">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <span class="eyebrow">Open research &middot; Sony cameras</span>
+            <h1>Your Sony camera can do more <em>than its menus allow.</em></h1>
+            <p class="hero-lead">
+              We study the software inside Sony cameras and unlock features Sony left out. Mods load into memory, never into the camera&rsquo;s flash.
+            </p>
+            <div class="hero-cta">
+              <a class="btn btn-primary btn-lg" href="#features">See what works</a>
+              <a class="btn btn-secondary btn-lg" href="#help">I want to help</a>
+            </div>
           </div>
-          <ul class="hero-stats" aria-label="Project numbers">
-            <li><strong>{{TEST_COUNT}}</strong> automated tests</li>
-            <li><strong>{{EVIDENCE_TOTAL}}</strong> documented findings</li>
-            <li><strong>{{OPEN_TASKS}}</strong> open tasks</li>
-          </ul>
-        </div>
 
-        <div class="hero-visual" aria-hidden="true">
-          <svg viewBox="0 0 460 320" class="hero-svg" role="img">
-            <rect x="18" y="96" width="112" height="86" rx="14" class="svg-box" />
-            <rect x="34" y="82" width="32" height="14" rx="4" class="svg-box" />
-            <circle cx="74" cy="139" r="24" class="svg-lens" />
-            <circle cx="74" cy="139" r="11" class="svg-lens-inner" />
-            <text x="74" y="206" text-anchor="middle" class="svg-lbl">Camera</text>
+          <figure class="cam-figure">
+            <svg class="cam" viewBox="0 0 520 330" aria-hidden="true">
+              <rect class="cam-body" x="6" y="18" width="508" height="306" rx="26" />
+              <rect class="cam-evf" x="34" y="34" width="92" height="54" rx="12" />
+              <rect class="cam-evf-glass" x="50" y="46" width="60" height="30" rx="6" />
+              <circle class="cam-btn" cx="396" cy="58" r="11" />
+              <circle class="cam-btn" cx="440" cy="58" r="11" />
+              <circle class="cam-btn" cx="476" cy="104" r="9" />
+              <circle class="cam-dial" cx="430" cy="210" r="44" />
+              <circle class="cam-btn" cx="430" cy="210" r="15" />
+              <circle class="cam-btn" cx="400" cy="290" r="9" />
+              <circle class="cam-btn" cx="460" cy="290" r="9" />
 
-            <path d="M 136 139 L 176 139" class="svg-flow" />
+              <rect class="lcd" x="34" y="104" width="326" height="204" rx="6" />
+              <g class="lcd-tabs">
+                <rect x="44" y="114" width="38" height="22" rx="3" />
+                <rect x="86" y="114" width="38" height="22" rx="3" />
+                <rect x="128" y="114" width="38" height="22" rx="3" />
+                <rect x="170" y="114" width="38" height="22" rx="3" />
+                <rect x="212" y="114" width="38" height="22" rx="3" />
+                <rect x="254" y="114" width="38" height="22" rx="3" />
+              </g>
+              <rect class="lcd-tab-mods" x="296" y="114" width="54" height="22" rx="3" />
+              <text class="lcd-tab-label" x="323" y="129" text-anchor="middle">MODS</text>
 
-            <rect x="182" y="96" width="96" height="86" rx="12" class="svg-box svg-box-accent" />
-            <rect x="206" y="120" width="48" height="38" rx="6" class="svg-chip-core" />
-            <line x1="200" y1="84" x2="200" y2="96" class="svg-pin" />
-            <line x1="230" y1="84" x2="230" y2="96" class="svg-pin" />
-            <line x1="260" y1="84" x2="260" y2="96" class="svg-pin" />
-            <line x1="200" y1="182" x2="200" y2="194" class="svg-pin" />
-            <line x1="230" y1="182" x2="230" y2="194" class="svg-pin" />
-            <line x1="260" y1="182" x2="260" y2="194" class="svg-pin" />
-            <text x="230" y="216" text-anchor="middle" class="svg-lbl">Chip &amp; Code</text>
-
-            <path d="M 284 139 L 324 139" class="svg-flow svg-flow-delay" />
-
-            <rect x="330" y="96" width="112" height="72" rx="10" class="svg-box" />
-            <rect x="342" y="108" width="88" height="48" rx="4" class="svg-screen" />
-            <path d="M 316 176 L 456 176 L 444 186 L 328 186 Z" class="svg-box" />
-            <text x="386" y="210" text-anchor="middle" class="svg-lbl">Your PC</text>
-          </svg>
-        </div>
-      </div>
-    </section>
-
-    <section class="home-section reveal" id="how">
-      <div class="container">
-        <h2>How it works</h2>
-        <div class="steps-grid">
-          <article class="step-card">
-            <svg viewBox="0 0 64 64" class="step-icon" aria-hidden="true">
-              <rect x="8" y="18" width="48" height="34" rx="8" fill="none" stroke="currentColor" stroke-width="2.5" />
-              <circle cx="32" cy="35" r="10" fill="none" stroke="#ff6b2b" stroke-width="2.5" />
-              <rect x="20" y="11" width="16" height="7" rx="3" fill="none" stroke="currentColor" stroke-width="2.5" />
+              <rect class="lcd-row-sel" x="44" y="146" width="306" height="34" rx="3" />
+              <text class="lcd-text" x="56" y="168">Menu Touch Full</text>
+              <text class="lcd-on" x="338" y="168" text-anchor="end">ON</text>
+              <line class="lcd-rule" x1="44" y1="190" x2="350" y2="190" />
+              <text class="lcd-text" x="56" y="210">Silent Unlock</text>
+              <text class="lcd-on" x="338" y="210" text-anchor="end">ON</text>
+              <line class="lcd-rule" x1="44" y1="226" x2="350" y2="226" />
+              <text class="lcd-text" x="56" y="246">Arrivederci</text>
+              <text class="lcd-off" x="338" y="246" text-anchor="end">OFF</text>
+              <line class="lcd-rule" x1="44" y1="262" x2="350" y2="262" />
+              <text class="lcd-text" x="56" y="282">Open Gate 3:2</text>
+              <text class="lcd-off" x="338" y="282" text-anchor="end">OFF</text>
             </svg>
-            <h3>1. Real camera <abbr class="tip" tabindex="0" data-tip="The software built into the camera">firmware</abbr></h3>
-            <p>We start from Sony&rsquo;s own software.</p>
-          </article>
-
-          <div class="step-arrow" aria-hidden="true">&rarr;</div>
-
-          <article class="step-card">
-            <svg viewBox="0 0 64 64" class="step-icon" aria-hidden="true">
-              <rect x="10" y="12" width="44" height="30" rx="5" fill="none" stroke="currentColor" stroke-width="2.5" />
-              <path d="M4 48 H60 L54 54 H10 Z" fill="none" stroke="#39c5cf" stroke-width="2.5" />
-            </svg>
-            <h3>2. Runs on your PC</h3>
-            <p><abbr class="tip" tabindex="0" data-tip="A program that pretends to be the camera's hardware">Emulators</abbr> (QEMU and Unicorn) pretend to be the camera.</p>
-          </article>
-
-          <div class="step-arrow" aria-hidden="true">&rarr;</div>
-
-          <article class="step-card">
-            <svg viewBox="0 0 64 64" class="step-icon" aria-hidden="true">
-              <path d="M22 18 L10 32 L22 46 M42 18 L54 32 L42 46" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" />
-              <line x1="36" y1="14" x2="28" y2="50" stroke="#3fb950" stroke-width="2.5" stroke-linecap="round" />
-            </svg>
-            <h3>3. We map it &amp; build mods</h3>
-            <p>Every finding is tested and documented.</p>
-          </article>
+            <figcaption>Illustration of the Mods menu tab</figcaption>
+          </figure>
         </div>
-      </div>
-    </section>
-
-    <section class="home-section home-section-alt reveal" id="works">
-      <div class="container">
-        <h2>What already works</h2>
-        <ul class="milestones">
-          {{HOME_MILESTONES}}
+        <ul class="stat-row" aria-label="Project numbers">
+          <li><strong>{{FEATURES_ON_CAMERA}}</strong>features on real cameras</li>
+          <li><strong>{{CAMERAS_TOTAL}}</strong>camera bodies mapped</li>
+          <li><strong>{{EVIDENCE_TOTAL}}</strong>documented findings</li>
+          <li><strong>{{TEST_COUNT}}</strong>automated tests</li>
         </ul>
       </div>
     </section>
 
-    <section class="home-section reveal" id="help">
+    <section class="section reveal" id="features">
       <div class="container">
-        <h2>Pick your path</h2>
-        <p class="home-sub">Click what sounds most like you. We&rsquo;ll show you a simple first step.</p>
-        <div class="paths-grid" id="paths-grid"></div>
-        <p class="own-camera">
-          Own another Sony camera? <a href="{{REPO_URL}}/blob/main/docs/ADDING_A_BIONZX_CAMERA.md" target="_blank" rel="noopener">Adding a camera &rarr;</a>
-        </p>
-      </div>
-    </section>
-
-    <section class="home-section home-section-alt reveal" id="unknown">
-      <div class="container">
-        <h2>Help map the unknown</h2>
-        <p class="home-sub">How much of each camera program we&rsquo;ve decoded so far.</p>
-        <div class="rings-grid">
-          {{HOME_RINGS}}
-        </div>
-        <div class="center-cta">
-          <a class="btn btn-secondary btn-lg" href="./lab.html">Explore the Lab &rarr;</a>
-        </div>
-      </div>
-    </section>
-
-    <section class="home-section reveal" id="start">
-      <div class="container start-wrap">
-        <div class="start-head">
-          <h2>Start in 2 minutes</h2>
-          <div class="mode-switch" role="tablist" aria-label="Operating system">
-            <button type="button" class="tab-btn active" data-home-os="unix" role="tab" aria-selected="true">macOS / Linux</button>
-            <button type="button" class="tab-btn" data-home-os="win" role="tab" aria-selected="false">Windows</button>
+        <div class="section-header">
+          <span class="eyebrow" data-n="01">Features</span>
+          <div>
+            <h2>What it can do</h2>
+            <p>Nothing counts as working until it ran on a real camera.</p>
           </div>
         </div>
-        <div class="single-code-card">
-          <button type="button" class="copy-btn" id="home-copy-btn" data-copy="git clone https://github.com/ivica00/bionz-x-research.git&#10;cd bionz-x-research&#10;pip install -r requirements.txt&#10;python -m unittest discover -s tests -q">Copy</button>
-          <pre class="recipe-pre" id="home-setup-code"><code>git clone https://github.com/ivica00/bionz-x-research.git
-cd bionz-x-research
-pip install -r requirements.txt
-python -m unittest discover -s tests -q</code></pre>
+        <div class="section-body">
+          {{HOME_FEATURES}}
         </div>
-        <div class="start-links">
-          <a href="{{REPO_URL}}/blob/main/CONTRIBUTING.MD" target="_blank" rel="noopener">Contributing guide &rarr;</a>
-          <a href="{{REPO_URL}}/blob/main/docs/DEVELOPERS.md" target="_blank" rel="noopener">Developer guide &rarr;</a>
+      </div>
+    </section>
+
+    <section class="section section-alt reveal" id="safety">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow" data-n="02">Safety</span>
+          <h2>Designed to be reversible</h2>
+        </div>
+        <div class="section-body steps">
+          <article class="step">
+            <h3>Memory only</h3>
+            <p>Mods load into memory. Turning one off restores Sony&rsquo;s own behavior.</p>
+          </article>
+          <article class="step">
+            <h3>No firmware flashing</h3>
+            <p>Sony&rsquo;s <abbr class="tip" tabindex="0" data-tip="The software built into the camera">firmware</abbr> is never rewritten or replaced.</p>
+          </article>
+          <article class="step">
+            <h3>Emulator first</h3>
+            <p>Mods are checked against the real firmware in an emulator first.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section reveal" id="help">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow" data-n="03">Contribute</span>
+          <div>
+            <h2>Help build it</h2>
+            <p>No installer for everyone yet: we need developers, not testers (yet). Most work needs no camera.</p>
+          </div>
+        </div>
+        <div class="section-body">
+          <div class="paths-grid" id="paths-grid"></div>
+          <p class="own-camera muted">
+            Own a different Sony body? <a href="{{REPO_URL}}/blob/main/docs/ADDING_A_BIONZX_CAMERA.md" target="_blank" rel="noopener">Help map it</a> &middot; <a href="./lab.html#tab=setup">Setup</a>
+          </p>
         </div>
       </div>
     </section>
@@ -195,7 +182,7 @@ python -m unittest discover -s tests -q</code></pre>
         <a href="{{REPO_URL}}" target="_blank" rel="noopener">GitHub</a>
         <a href="./lab.html">Lab</a>
         <a href="{{REPO_URL}}/blob/main/CONTRIBUTING.MD" target="_blank" rel="noopener">Contributing</a>
-        <a href="{{REPO_URL}}/blob/main/AGENTS.MD" target="_blank" rel="noopener">Safety rules</a>
+        <a href="{{REPO_URL}}/blob/main/AGENTS.md" target="_blank" rel="noopener">Safety rules</a>
         <a href="{{REPO_URL}}/blob/main/docs/ROADMAP.md" target="_blank" rel="noopener">Roadmap</a>
       </div>
     </div>
@@ -204,12 +191,14 @@ python -m unittest discover -s tests -q</code></pre>
   <div class="drawer-backdrop hidden" id="path-drawer-backdrop">
     <aside class="path-drawer" id="path-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
       <div class="drawer-head">
-        <span id="drawer-icon" class="drawer-icon" aria-hidden="true"></span>
         <div>
+          <span id="drawer-icon" class="eyebrow"></span>
           <h3 id="drawer-title"></h3>
           <p id="drawer-tagline" class="muted small"></p>
         </div>
-        <button type="button" class="btn btn-ghost btn-sm" id="drawer-close-btn" aria-label="Close panel">&times;</button>
+        <button type="button" class="icon-btn" id="drawer-close-btn" aria-label="Close panel">
+          <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 4l8 8M12 4l-8 8" /></svg>
+        </button>
       </div>
       <div class="drawer-body">
         <div class="drawer-step">
@@ -232,8 +221,8 @@ python -m unittest discover -s tests -q</code></pre>
         <div class="drawer-step">
           <span class="drawer-step-num">3</span>
           <div class="drawer-actions">
-            <a class="btn btn-primary" id="drawer-start-link" href="#" target="_blank" rel="noopener">Start here &rarr;</a>
-            <a class="small" href="./lab.html#tab=tasks">Related tasks in the Lab &rarr;</a>
+            <a class="btn btn-primary" id="drawer-start-link" href="#" target="_blank" rel="noopener">Starter guide</a>
+            <a class="small" href="./lab.html#tab=tasks">Lab tasks</a>
           </div>
         </div>
       </div>
@@ -243,13 +232,10 @@ python -m unittest discover -s tests -q</code></pre>
   <div class="modal-backdrop hidden" id="search-modal" role="dialog" aria-modal="true" aria-labelledby="search-modal-title">
     <div class="modal-dialog">
       <div class="modal-header">
-        <span id="search-modal-title" class="sr-only">Global Knowledge Map Search</span>
-        <input type="search" id="modal-search-input" class="modal-search-input" placeholder="Search entities, addresses, evidence, frontiers, or hazards..." autocomplete="off" />
+        <span id="search-modal-title" class="sr-only">Knowledge map search</span>
+        <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="7" cy="7" r="5" /><path d="M11 11 L14.5 14.5" /></svg>
+        <input type="search" id="modal-search-input" class="modal-search-input" placeholder="Search entities, addresses, evidence, frontiers, hazards" autocomplete="off" />
         <button type="button" class="btn btn-ghost btn-sm" id="close-search-btn" aria-label="Close search">Esc</button>
-      </div>
-      <div class="modal-meta">
-        <span>Searching {{ENTITIES_TOTAL}} entities, {{FRONTIERS_TOTAL}} frontiers, {{HAZARDS_TOTAL}} hazards, {{EVIDENCE_TOTAL}} records</span>
-        <span class="mono">Enter to open &middot; &uarr;&darr; to navigate</span>
       </div>
       <div class="modal-results" id="modal-search-results"></div>
     </div>

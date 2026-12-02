@@ -5,8 +5,10 @@ import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.PendingIntent
 import android.app.Service
+import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
+import android.content.IntentFilter
 import android.content.SharedPreferences
 import android.content.pm.ServiceInfo
 import android.net.ConnectivityManager
@@ -114,6 +116,18 @@ class WifiSyncForegroundService : Service() {
     private val mainHandler = Handler(Looper.getMainLooper())
     private lateinit var cameraLink: CameraLink
 
+    // The phone's Wi-Fi switched on or off: the link waits for it, then asks
+    // again by itself (main thread, like the link).
+    private val wifiStateReceiver = object : BroadcastReceiver() {
+        override fun onReceive(context: Context, intent: Intent) {
+            when (intent.getIntExtra(WifiManager.EXTRA_WIFI_STATE, WifiManager.WIFI_STATE_UNKNOWN)) {
+                WifiManager.WIFI_STATE_ENABLED -> cameraLink.onWifiChanged(true)
+                WifiManager.WIFI_STATE_DISABLING,
+                WifiManager.WIFI_STATE_DISABLED -> cameraLink.onWifiChanged(false)
+            }
+        }
+    }
+
     @Volatile
     private var linkNetwork: Network? = null
 
@@ -178,6 +192,7 @@ class WifiSyncForegroundService : Service() {
             clock = HandlerLinkClock(mainHandler),
             approvals = PrefsLinkApprovals(this),
             visibleAccessPoints = ::visibleAccessPoints,
+            wifiOn = { wifiManager.isWifiEnabled },
             sdkInt = Build.VERSION.SDK_INT,
             log = ::log,
             listener = object : LinkListener {
@@ -185,6 +200,15 @@ class WifiSyncForegroundService : Service() {
                 override fun onStatus(status: LinkStatus, detail: String) = onLinkStatus(status, detail)
             }
         )
+        // Sent by the system and protected: other apps cannot send it. Android's
+        // guide asks for RECEIVER_EXPORTED for system broadcasts.
+        val wifiState = IntentFilter(WifiManager.WIFI_STATE_CHANGED_ACTION)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            registerReceiver(wifiStateReceiver, wifiState, Context.RECEIVER_EXPORTED)
+        } else {
+            @Suppress("UnspecifiedRegisterReceiverFlag")
+            registerReceiver(wifiStateReceiver, wifiState)
+        }
         ensureNotificationChannel()
         updateState {
             syncedCount = store.totalCount()
@@ -254,6 +278,11 @@ class WifiSyncForegroundService : Service() {
 
     override fun onDestroy() {
         destroyed = true
+        try {
+            unregisterReceiver(wifiStateReceiver)
+        } catch (_: IllegalArgumentException) {
+            // Never registered.
+        }
         // Destroyed while syncing (by the system): the same stop as Stop.
         stopSyncLoop()
         // Not waited for here, on the main thread: records still queued run on
@@ -543,8 +572,11 @@ class WifiSyncForegroundService : Service() {
             cameraLink = status.wire
             cameraLinkDetail = detail
         }
-        if (status == LinkStatus.SEARCHING && running.get()) {
-            updateNotification("Looking for your camera…")
+        if (!running.get()) return
+        when (status) {
+            LinkStatus.SEARCHING -> updateNotification("Looking for your camera…")
+            LinkStatus.WIFI_OFF -> updateNotification("Phone Wi-Fi is off")
+            else -> {}
         }
     }
 
@@ -841,7 +873,8 @@ class WifiSyncForegroundService : Service() {
                     progress = 0.0
                     speedMbps = 0.0
                 }
-                if (cameraLink.status != LinkStatus.SEARCHING) {
+                // The link's own line ("Looking for…", "Wi-Fi is off") stays.
+                if (cameraLink.status !in setOf(LinkStatus.SEARCHING, LinkStatus.WIFI_OFF)) {
                     updateNotification("Waiting for ${cfg.ssid}...")
                 }
                 // Same reason as last time: no new line every few seconds. The

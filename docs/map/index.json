@@ -34,7 +34,7 @@
     "imaging-pipeline": {
       "title": "Imaging pipeline: color, RAW, RCRAW and recording paths",
       "doc": "docs/map/imaging-pipeline.md",
-      "reviewed": "2026-11-28",
+      "reviewed": "2026-12-01",
       "evidence_span": "see record index"
     },
     "l2-kernel-boot": {
@@ -46,13 +46,13 @@
     "l3-userspace": {
       "title": "L3 user space: original im.elf under InterpreterProbe",
       "doc": "docs/map/l3-userspace.md",
-      "reviewed": "2026-11-26",
+      "reviewed": "2026-12-01",
       "evidence_span": "see record index"
     },
     "menu-touch-ui": {
       "title": "Menu model and touch UI",
       "doc": "docs/map/menu-touch-ui.md",
-      "reviewed": "2026-11-22",
+      "reviewed": "2026-12-01",
       "evidence_span": "see record index"
     },
     "mods": {
@@ -76,7 +76,7 @@
     "qemu-a6400": {
       "title": "QEMU sony-a6400 machine",
       "doc": "docs/map/qemu-a6400.md",
-      "reviewed": "2026-11-28",
+      "reviewed": "2026-12-01",
       "evidence_span": "see record index"
     },
     "qemu-a6700": {
@@ -112,7 +112,7 @@
     "wifi-and-remote": {
       "title": "Wi-Fi and remote control",
       "doc": "docs/map/wifi-and-remote.md",
-      "reviewed": "2026-11-24",
+      "reviewed": "2026-12-01",
       "evidence_span": "see record index"
     }
   },
@@ -665,7 +665,9 @@
         "C8535",
         "C8538",
         "C8540",
-        "C8542"
+        "C8542",
+        "C8543",
+        "C8544"
       ],
       "inactive_claims": [
         "R01",
@@ -1465,7 +1467,8 @@
         "C5017",
         "C5018",
         "C5019",
-        "C5020"
+        "C5020",
+        "C0813"
       ],
       "inactive_claims": []
     },
@@ -1559,8 +1562,9 @@
         "C8103",
         "C8104",
         "C8105",
-        "C8106",
-        "C8107"
+        "C0814",
+        "C8107",
+        "C8108"
       ],
       "inactive_claims": []
     },
@@ -1588,7 +1592,9 @@
         "C429",
         "C430",
         "C491",
-        "C492"
+        "C492",
+        "C0813-2",
+        "C8106"
       ],
       "inactive_claims": []
     },
@@ -1616,6 +1622,44 @@
         "C5007",
         "C5010",
         "C5012"
+      ],
+      "inactive_claims": []
+    },
+    "img.vph-lcd-cal": {
+      "area": "imaging-pipeline",
+      "name": "VPH 11-bit LCD calibration (3x3 CCM and 3x33 1D LUT)",
+      "kind": "device",
+      "address": null,
+      "aliases": [
+        "VPH CCM",
+        "VPH 1D LUT",
+        "PanelOut",
+        "zvp_color_cal"
+      ],
+      "anchor": "imaging-pipeline.md#img-vph-lcd-cal",
+      "active_claims": [
+        "C0812"
+      ],
+      "inactive_claims": []
+    },
+    "img.avcam-liro-craw-vtables": {
+      "area": "imaging-pipeline",
+      "name": "av-cam.bin LIRO / DFE / CamCore vtable slots and strings",
+      "kind": "function",
+      "address": null,
+      "aliases": [
+        "SplitEEController",
+        "EEController",
+        "SplitCapController",
+        "CamRdc",
+        "CamAif",
+        "RdcW1",
+        "Sequence_Movie.cpp",
+        "hsMovieRec"
+      ],
+      "anchor": "imaging-pipeline.md#img-avcam-liro-craw-vtables",
+      "active_claims": [
+        "C0812-2"
       ],
       "inactive_claims": []
     },
@@ -2028,6 +2072,39 @@
       ],
       "inactive_claims": []
     },
+    "l3.avsystemsound-f0": {
+      "area": "l3-userspace",
+      "name": "avsystemsound 32-byte F0 system sound assets",
+      "kind": "source",
+      "address": null,
+      "aliases": [
+        "avsystemsound",
+        "F0 audio",
+        "Dslr_Emnt_10FPS_Kasha.bin"
+      ],
+      "anchor": "l3-userspace.md#l3-avsystemsound-f0",
+      "active_claims": [
+        "C0812"
+      ],
+      "inactive_claims": []
+    },
+    "l3.elf-abi-softfloat": {
+      "area": "l3-userspace",
+      "name": "im.elf ARM EABI5 soft-float ABI and glibc baseline",
+      "kind": "source",
+      "address": null,
+      "aliases": [
+        "EABI5 soft-float",
+        "GLIBC_2.4",
+        "GLIBC_2.11.2",
+        "im.elf ABI"
+      ],
+      "anchor": "l3-userspace.md#l3-elf-abi-softfloat",
+      "active_claims": [
+        "C0812-2"
+      ],
+      "inactive_claims": []
+    },
     "ui.widget-system": {
       "area": "menu-touch-ui",
       "name": "WidgetSystem, menu model and selection",
@@ -2093,6 +2170,25 @@
         "C08",
         "C10",
         "C15"
+      ],
+      "inactive_claims": []
+    },
+    "ui.libobj-osd-overlay": {
+      "area": "menu-touch-ui",
+      "name": "libObj.so GEN_CacheInsImg / GraphicsImage / WidgetBase OSD contract",
+      "kind": "function",
+      "address": null,
+      "aliases": [
+        "GEN_CacheInsImg",
+        "GraphicsImage::sys_getInternalObject",
+        "WidgetBase::onAnimate",
+        "PAS_MenuListTab",
+        "PAS_MenuListPopup",
+        "viewUnified2.so"
+      ],
+      "anchor": "menu-touch-ui.md#ui-libobj-osd-overlay",
+      "active_claims": [
+        "C16"
       ],
       "inactive_claims": []
     },
@@ -2490,7 +2586,10 @@
       ],
       "anchor": "platform-multidevice.md#platform-ilce7rm4a",
       "active_claims": [
-        "C12"
+        "C12",
+        "C815",
+        "C819",
+        "C823"
       ],
       "inactive_claims": []
     },
@@ -2529,6 +2628,21 @@
       "anchor": "platform-multidevice.md#platform-ilce7rm3a-qemu",
       "active_claims": [
         "C17"
+      ],
+      "inactive_claims": []
+    },
+    "platform.zve10-plugin-matrix": {
+      "area": "platform-multidevice",
+      "name": "ZVE10-Plugin CXD90045 cross-body parity matrix",
+      "kind": "source",
+      "address": null,
+      "aliases": [
+        "ZVE10-Plugin",
+        "CXD90045 cross-body parity"
+      ],
+      "anchor": "platform-multidevice.md#platform-zve10-plugin-matrix",
+      "active_claims": [
+        "C21"
       ],
       "inactive_claims": []
     },
@@ -2612,7 +2726,9 @@
         "C23",
         "C917",
         "C930",
-        "C933"
+        "C933",
+        "C813",
+        "C822"
       ],
       "inactive_claims": []
     },
@@ -3531,6 +3647,43 @@
       "anchor": "qemu-a6400.md#qemu-sd-media",
       "active_claims": [
         "C2762"
+      ],
+      "inactive_claims": []
+    },
+    "qemu.a7rm4a-boot": {
+      "area": "qemu-a6400",
+      "name": "ILCE-7RM4A 1.13 packaged boot on sony-a7rm4a",
+      "kind": "process",
+      "address": null,
+      "aliases": [
+        "sony-a7rm4a",
+        "ilce_7rm4a",
+        "a7R IVA",
+        "0x637A3328",
+        "0x637A3368",
+        "0x637A33A8",
+        "0x637A4070",
+        "0x034433A4",
+        "pcie_slot_ctrl",
+        "There is the latest software version",
+        "pcie-card-reader-device",
+        "1217:8750",
+        "1217:8751",
+        "pcie-sd0",
+        "mmc_pci_sd_probe",
+        "Not found a corresponding slot"
+      ],
+      "anchor": "qemu-a6400.md#qemu-a7rm4a-boot",
+      "active_claims": [
+        "C812",
+        "C813",
+        "C814",
+        "C816",
+        "C817",
+        "C818",
+        "C820",
+        "C821",
+        "C822"
       ],
       "inactive_claims": []
     },
@@ -4951,6 +5104,27 @@
       "anchor": "wifi-and-remote.md#proc-camera-shell",
       "active_claims": [
         "C09"
+      ],
+      "inactive_claims": []
+    },
+    "wifi.netservice-5ghz-gate": {
+      "area": "wifi-and-remote",
+      "name": "libNetService.so isValidWifi5GHz and CautionConfig 5 GHz gate",
+      "kind": "function",
+      "address": null,
+      "aliases": [
+        "isValidWifi5GHz",
+        "libNetService.so",
+        "CautionConfig.so",
+        "0x013E0061",
+        "0x013E003A",
+        "0x00A5000B",
+        "0x00A5000C",
+        "0x01071C54"
+      ],
+      "anchor": "wifi-and-remote.md#wifi-netservice-5ghz-gate",
+      "active_claims": [
+        "C11"
       ],
       "inactive_claims": []
     }
@@ -7537,6 +7711,12 @@
         "area": "native-debugger",
         "kind": "hazard",
         "id": "H02",
+        "file": "0222-physical-sd-volume-device-association.md"
+      },
+      {
+        "area": "platform-multidevice",
+        "kind": "hazard",
+        "id": "H03",
         "file": "0222-physical-sd-volume-device-association.md"
       }
     ],
@@ -14453,6 +14633,15 @@
         "status": "verified-offline"
       }
     ],
+    "E0753": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C8106",
+        "file": "0753-a6400-open-gate-rec-format-id-contract-and-a12.md",
+        "status": "verified-offline"
+      }
+    ],
     "E0754": [
       {
         "area": "hardware-live",
@@ -15260,6 +15449,13 @@
         "id": "C495",
         "file": "0803-a6400-frame-size-gates-capability-gate-sgc0-timing.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C0813-2",
+        "file": "0803-a6400-frame-size-gates-capability-gate-sgc0-timing.md",
+        "status": "verified-offline"
       }
     ],
     "E0804": [
@@ -15423,12 +15619,200 @@
         "file": "0811-ilce-7m3-jiritsu-ram-route-and-read-only-partition-capture-on-the-camera.md"
       }
     ],
+    "E0812": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C0812",
+        "file": "0812-zve10-plugin-cxd90045-cross-body-contract-verification.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C0812-2",
+        "file": "0812-zve10-plugin-cxd90045-cross-body-contract-verification.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "imaging-pipeline",
+        "kind": "frontier",
+        "id": "F04",
+        "file": "0812-zve10-plugin-cxd90045-cross-body-contract-verification.md"
+      },
+      {
+        "area": "l3-userspace",
+        "kind": "claim",
+        "id": "C0812",
+        "file": "0812-zve10-plugin-cxd90045-cross-body-contract-verification.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "l3-userspace",
+        "kind": "claim",
+        "id": "C0812-2",
+        "file": "0812-zve10-plugin-cxd90045-cross-body-contract-verification.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "menu-touch-ui",
+        "kind": "claim",
+        "id": "C16",
+        "file": "0812-zve10-plugin-cxd90045-cross-body-contract-verification.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "platform-multidevice",
+        "kind": "claim",
+        "id": "C21",
+        "file": "0812-zve10-plugin-cxd90045-cross-body-contract-verification.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "platform-multidevice",
+        "kind": "claim",
+        "id": "C815",
+        "file": "0812-ilce-7rm4a-qemu-first-boot-dmp-and-submicro-ui.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "platform-multidevice",
+        "kind": "hazard",
+        "id": "H03",
+        "file": "0812-zve10-plugin-cxd90045-cross-body-contract-verification.md"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C812",
+        "file": "0812-ilce-7rm4a-qemu-first-boot-dmp-and-submicro-ui.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C813",
+        "file": "0812-ilce-7rm4a-qemu-first-boot-dmp-and-submicro-ui.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C814",
+        "file": "0812-ilce-7rm4a-qemu-first-boot-dmp-and-submicro-ui.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "wifi-and-remote",
+        "kind": "claim",
+        "id": "C11",
+        "file": "0812-zve10-plugin-cxd90045-cross-body-contract-verification.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E0813": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C0813",
+        "file": "0813-a6400-camera-lab-opengate-hd-m10-and-tkhd-writers.md",
+        "status": "verified-physical"
+      },
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C0813-2",
+        "file": "0813-a6400-camera-lab-opengate-hd-m10-and-tkhd-writers.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "platform-multidevice",
+        "kind": "claim",
+        "id": "C819",
+        "file": "0813-ilce-7rm4a-rear-keys-menu-and-two-function-pcie-card-reader.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C814",
+        "file": "0813-ilce-7rm4a-rear-keys-menu-and-two-function-pcie-card-reader.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C816",
+        "file": "0813-ilce-7rm4a-rear-keys-menu-and-two-function-pcie-card-reader.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C817",
+        "file": "0813-ilce-7rm4a-rear-keys-menu-and-two-function-pcie-card-reader.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C818",
+        "file": "0813-ilce-7rm4a-rear-keys-menu-and-two-function-pcie-card-reader.md",
+        "status": "open"
+      }
+    ],
     "E0814": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C8106",
+        "file": "0814-a6400-opengate-longterm-hd32-10bit-and-tkhd-unicorn.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E0816": [
+      {
+        "area": "platform-multidevice",
+        "kind": "claim",
+        "id": "C823",
+        "file": "0816-ilce-7rm4a-sd-slot-1-and-2-admitted-with-live-view-prerequisites.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C818",
+        "file": "0816-ilce-7rm4a-sd-slot-1-and-2-admitted-with-live-view-prerequisites.md",
+        "status": "open"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C820",
+        "file": "0816-ilce-7rm4a-sd-slot-1-and-2-admitted-with-live-view-prerequisites.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C821",
+        "file": "0816-ilce-7rm4a-sd-slot-1-and-2-admitted-with-live-view-prerequisites.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C822",
+        "file": "0816-ilce-7rm4a-sd-slot-1-and-2-admitted-with-live-view-prerequisites.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E0817": [
       {
         "area": "qemu-a6400",
         "kind": "claim",
         "id": "C938",
-        "file": "0814-qemu-iif1-sgc-run-bit-unblocks-4k-movie-start.md",
+        "file": "0817-qemu-iif1-sgc-run-bit-unblocks-4k-movie-start.md",
         "status": "verified-offline"
       }
     ],
@@ -25353,7 +25737,7 @@
       {
         "area": "imaging-pipeline",
         "kind": "claim",
-        "id": "C8106",
+        "id": "C0814",
         "file": "4006-avcam-s2b-liro-linked-mmio-and-tags-closure.md",
         "status": "verified-offline"
       },
@@ -25361,6 +25745,13 @@
         "area": "imaging-pipeline",
         "kind": "claim",
         "id": "C8107",
+        "file": "4006-avcam-s2b-liro-linked-mmio-and-tags-closure.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C8108",
         "file": "4006-avcam-s2b-liro-linked-mmio-and-tags-closure.md",
         "status": "verified-offline"
       },
@@ -25390,7 +25781,7 @@
       {
         "area": "imaging-pipeline",
         "kind": "claim",
-        "id": "C8106",
+        "id": "C0814",
         "file": "4007-avcam-s2b-complete-mmio-closure-and-genlock-tags.md",
         "status": "verified-offline"
       },
@@ -27835,6 +28226,13 @@
         "id": "C8101",
         "file": "8100-dfeout-o2b-outsgc-mwrap-object-base-census.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C8108",
+        "file": "8100-dfeout-o2b-outsgc-mwrap-object-base-census.md",
+        "status": "verified-offline"
       }
     ],
     "E8101": [
@@ -27849,6 +28247,13 @@
         "area": "imaging-pipeline",
         "kind": "claim",
         "id": "C8102",
+        "file": "8101-dfeout-drive-mode-header-lookup-and-script-players.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C8108",
         "file": "8101-dfeout-drive-mode-header-lookup-and-script-players.md",
         "status": "verified-offline"
       }
@@ -27905,7 +28310,7 @@
       {
         "area": "imaging-pipeline",
         "kind": "claim",
-        "id": "C8106",
+        "id": "C0814",
         "file": "8105-dfeout-o1a-dfetop-isr-and-status.md",
         "status": "verified-offline"
       }
@@ -27914,7 +28319,7 @@
       {
         "area": "imaging-pipeline",
         "kind": "claim",
-        "id": "C8106",
+        "id": "C0814",
         "file": "8106-dfeout-o1a-mailbox-protocol.md",
         "status": "verified-offline"
       }
@@ -27925,6 +28330,15 @@
         "kind": "claim",
         "id": "C8107",
         "file": "8107-dfeout-o1b-syncseq.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E8108": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C8108",
+        "file": "8108-dfeout-header-slot-players.md",
         "status": "verified-offline"
       }
     ],
@@ -28231,6 +28645,24 @@
         "kind": "claim",
         "id": "C8542",
         "file": "8542-libobj-o1b-widgetbase.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E8543": [
+      {
+        "area": "l3-userspace",
+        "kind": "claim",
+        "id": "C8543",
+        "file": "8543-libobj-o1c-gen-label-balloon.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E8544": [
+      {
+        "area": "l3-userspace",
+        "kind": "claim",
+        "id": "C8544",
+        "file": "8544-libobj-o1c-gen-label.md",
         "status": "verified-offline"
       }
     ],
@@ -33328,7 +33760,32 @@
       "mods",
       "platform-multidevice"
     ],
-    "0814-qemu-iif1-sgc-run-bit-unblocks-4k-movie-start.md": [
+    "0812-ilce-7rm4a-qemu-first-boot-dmp-and-submicro-ui.md": [
+      "platform-multidevice",
+      "qemu-a6400"
+    ],
+    "0812-zve10-plugin-cxd90045-cross-body-contract-verification.md": [
+      "imaging-pipeline",
+      "l3-userspace",
+      "menu-touch-ui",
+      "platform-multidevice",
+      "wifi-and-remote"
+    ],
+    "0813-a6400-camera-lab-opengate-hd-m10-and-tkhd-writers.md": [
+      "imaging-pipeline"
+    ],
+    "0813-ilce-7rm4a-rear-keys-menu-and-two-function-pcie-card-reader.md": [
+      "platform-multidevice",
+      "qemu-a6400"
+    ],
+    "0814-a6400-opengate-longterm-hd32-10bit-and-tkhd-unicorn.md": [
+      "imaging-pipeline"
+    ],
+    "0816-ilce-7rm4a-sd-slot-1-and-2-admitted-with-live-view-prerequisites.md": [
+      "platform-multidevice",
+      "qemu-a6400"
+    ],
+    "0817-qemu-iif1-sgc-run-bit-unblocks-4k-movie-start.md": [
       "qemu-a6400"
     ],
     "1777-avcam-compound-imaging-and-lens-correction.md": [
@@ -35822,6 +36279,24 @@
     "4050-avcam-s2d-cmnhandler-nl-band-c.md": [
       "qemu-a6400"
     ],
+    "4051-avcam-s2d-imola-nl-opa-a.md": [
+      "qemu-a6400"
+    ],
+    "4052-avcam-s2d-imola-nl-opa-b.md": [
+      "qemu-a6400"
+    ],
+    "4053-avcam-s2d-imola-nl-opa-c.md": [
+      "qemu-a6400"
+    ],
+    "4054-avcam-s2d-imola-nl-prm.md": [
+      "qemu-a6400"
+    ],
+    "4055-avcam-s2d-imola-nl-state.md": [
+      "qemu-a6400"
+    ],
+    "4056-avcam-s2d-imola-nl-encstate.md": [
+      "qemu-a6400"
+    ],
     "5000-avcam-s2c-mif-pages-and-isp-contracts.md": [
       "imaging-pipeline"
     ],
@@ -36149,6 +36624,9 @@
     "8107-dfeout-o1b-syncseq.md": [
       "imaging-pipeline"
     ],
+    "8108-dfeout-header-slot-players.md": [
+      "imaging-pipeline"
+    ],
     "8501-libobj-o1b-viewbase-model-bridge.md": [
       "l3-userspace"
     ],
@@ -36249,6 +36727,12 @@
       "l3-userspace"
     ],
     "8542-libobj-o1b-widgetbase.md": [
+      "l3-userspace"
+    ],
+    "8543-libobj-o1c-gen-label-balloon.md": [
+      "l3-userspace"
+    ],
+    "8544-libobj-o1c-gen-label.md": [
       "l3-userspace"
     ],
     "9001-l3-grm-osd-unit-4092e-refusal-and-newselect-timer-fix.md": [
