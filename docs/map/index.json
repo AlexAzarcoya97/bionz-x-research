@@ -1190,7 +1190,12 @@
         "C2559",
         "C2560",
         "C2562",
-        "C2563"
+        "C2563",
+        "C2564",
+        "C2565",
+        "C2566",
+        "C2567",
+        "C2568"
       ],
       "inactive_claims": []
     },
@@ -3997,7 +4002,12 @@
         "C780",
         "C781",
         "C782",
-        "C783"
+        "C783",
+        "C784",
+        "C785",
+        "C786",
+        "C787",
+        "C788"
       ],
       "inactive_claims": [
         "R06",
@@ -27548,6 +27558,86 @@
         "status": "verified-offline"
       }
     ],
+    "E2564": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2564",
+        "file": "2564-avcam-extended-optical-centers-through-four-color-layouts.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C784",
+        "file": "2564-avcam-extended-optical-centers-through-four-color-layouts.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2565": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2565",
+        "file": "2565-avcam-shading-rate-selector-and-byte-column-layouts.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C785",
+        "file": "2565-avcam-shading-rate-selector-and-byte-column-layouts.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2566": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2566",
+        "file": "2566-avcam-shading-scale-and-four-color-coefficients.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C786",
+        "file": "2566-avcam-shading-scale-and-four-color-coefficients.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2567": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2567",
+        "file": "2567-avcam-movie-noise-reduction-six-output-lanes.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C787",
+        "file": "2567-avcam-movie-noise-reduction-six-output-lanes.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2568": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2568",
+        "file": "2568-avcam-capture-limit-mode-output-and-history-publication.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C788",
+        "file": "2568-avcam-capture-limit-mode-output-and-history-publication.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2701": [
       {
         "area": "qemu-a6400",
@@ -40896,6 +40986,26 @@
       "qemu-a6400"
     ],
     "2563-avcam-four-color-optical-shading-coordinates-and-consumer.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2564-avcam-extended-optical-centers-through-four-color-layouts.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2565-avcam-shading-rate-selector-and-byte-column-layouts.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2566-avcam-shading-scale-and-four-color-coefficients.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2567-avcam-movie-noise-reduction-six-output-lanes.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2568-avcam-capture-limit-mode-output-and-history-publication.md": [
       "imaging-pipeline",
       "qemu-a6400"
     ],

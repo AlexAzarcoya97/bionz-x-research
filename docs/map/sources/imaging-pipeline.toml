@@ -661,6 +661,11 @@ records = [
   "E2561",
   "E2562",
   "E2563",
+  "E2564",
+  "E2565",
+  "E2566",
+  "E2567",
+  "E2568",
 ]
 
 [[entity]]
@@ -5377,3 +5382,38 @@ entities = ["img.yc-parameters"]
 status = "verified-offline"
 text = "Each complete four-color writer reproduces the signed shading corrections and its coordinate bounds through publication. Each stock extraction completes 1,090 CamHead and 1,222 Leo writer returns in each of three observation profiles."
 evidence = ["E2563"]
+
+[[claim]]
+id = "C2564"
+entities = ["img.yc-parameters"]
+status = "verified-offline"
+text = "Two stock four-color writers reproduce the extended center outputs, including the independent vertical projection, the Leo scratch lane and the retained auxiliary halfword. Three replay profiles agree on 10,880 coordinate routine returns per extraction."
+evidence = ["E2564"]
+
+[[claim]]
+id = "C2565"
+entities = ["img.yc-parameters"]
+status = "verified-offline"
+text = "Four original callers reproduce the straight, rotated and high-column shading layouts, including cap equality and the final packed calibration replacement. The byte-column helper and the enclosing routine cover 294 ordinary instruction starts."
+evidence = ["E2565"]
+
+[[claim]]
+id = "C2566"
+entities = ["img.yc-parameters"]
+status = "verified-offline"
+text = "The scale producer and four-color coefficient publisher run through ten original call sites. Direct and caller replays give 11,808 returns per stock extract and cover 176 ordinary instruction starts, with matching hook-free output."
+evidence = ["E2566"]
+
+[[claim]]
+id = "C2567"
+entities = ["img.yc-parameters"]
+status = "verified-offline"
+text = "All eight ordinary mode words select the predicted six output bytes. Three modes force lanes two and three to one. Three original caller windows reproduce the fixed and sensitivity-indexed rows and native store order in 396 returns per stock extraction."
+evidence = ["E2567"]
+
+[[claim]]
+id = "C2568"
+entities = ["img.yc-parameters"]
+status = "verified-offline"
+text = "Four original callers reproduce mode-dependent capture decisions, preserved output fields, the independent threshold byte and ordered writes to both history pairs. All 92 ordinary owner instructions execute at every call site."
+evidence = ["E2568"]

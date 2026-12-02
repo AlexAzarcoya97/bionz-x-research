@@ -1109,6 +1109,11 @@ snapshot or its recorded test count.
 | [E2561](2561-avcam-autofocus-sample-vote-and-selected-face-rectangle.md) | 2026-12-03 | Autofocus sample voting and selected-face rectangle publication |
 | [E2562](2562-avcam-optical-shading-center-signed-product-width.md) | 2026-12-03 | Signed product width in the two optical shading-center routines |
 | [E2563](2563-avcam-four-color-optical-shading-coordinates-and-consumer.md) | 2026-12-03 | Optical shading coordinates through the original four-color writers |
+| [E2564](2564-avcam-extended-optical-centers-through-four-color-layouts.md) | 2026-12-03 | Three- and four-output shading coordinates through the original writers |
+| [E2565](2565-avcam-shading-rate-selector-and-byte-column-layouts.md) | 2026-12-03 | Shading rate byte-column selection and complete four-caller publication |
+| [E2566](2566-avcam-shading-scale-and-four-color-coefficients.md) | 2026-12-03 | Scale selection and five-field shading coefficient publication |
+| [E2567](2567-avcam-movie-noise-reduction-six-output-lanes.md) | 2026-12-03 | Movie noise-reduction lane selection at all three original callers |
+| [E2568](2568-avcam-capture-limit-mode-output-and-history-publication.md) | 2026-12-03 | Capture limiter output fields and history publication |
 | [E1790](1790-avcam-main-yc-jpeg-request.md) | 2026-11-28 | Two original JPEG selectors and an exact source-format correction for the Main YC registrar. |
 | [E1789](1789-avcam-apsc-and-frame-size-crop.md) | 2026-11-28 | Original crop computation, checker gates and three named camera-setting diagnostics. |
 | [E1788](1788-avcam-color-lut-and-gamma-inverse.md) | 2026-11-28 | Original per-node color LUT packing and local inverse gamma interpolation against independent scalar formulas. |
