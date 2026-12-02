@@ -16,8 +16,10 @@
     {
       "id": "ofmt-ofsgc-timing",
       "description": "Ofmt_OfSgc timing values (0xFC0AF004..0xFC0AF64C) per drive mode",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8123"
+      ]
     }
   ],
   "pages": [
@@ -27,8 +29,10 @@
       "prior_evidence": [
         "E4003"
       ],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8123"
+      ]
     },
     {
       "page": "0xfc0a3000",
@@ -72,8 +76,10 @@
       "prior_evidence": [
         "E4003"
       ],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8123"
+      ]
     }
   ],
   "registers": [
@@ -2110,8 +2116,10 @@
       "bases": 1,
       "direct_callers": 1,
       "chain_roots": 0,
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8123"
+      ]
     },
     {
       "va": "0x6378a3e0",

@@ -1584,7 +1584,8 @@
         "C8119",
         "C8120",
         "C8121",
-        "C8122"
+        "C8122",
+        "C8123"
       ],
       "inactive_claims": []
     },
@@ -28707,6 +28708,15 @@
         "status": "verified-offline"
       }
     ],
+    "E8123": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C8123",
+        "file": "8123-dfeout-formatter-timing-and-sampling.md",
+        "status": "verified-offline"
+      }
+    ],
     "E8501": [
       {
         "area": "l3-userspace",
@@ -37137,6 +37147,9 @@
       "imaging-pipeline"
     ],
     "8122-dfeout-receiver-and-zpd-banks.md": [
+      "imaging-pipeline"
+    ],
+    "8123-dfeout-formatter-timing-and-sampling.md": [
       "imaging-pipeline"
     ],
     "8501-libobj-o1b-viewbase-model-bridge.md": [
