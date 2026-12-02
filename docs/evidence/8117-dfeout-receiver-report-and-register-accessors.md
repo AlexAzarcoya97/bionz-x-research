@@ -98,3 +98,16 @@ last number is the one-based variadic argument, with position 4 at [sp].
 | `0xfc0f0080` | `+0x080` | `0x6377dea0` / `0x6377deaa` / `0x63ef2361` / 1 | — |
 | `0xfc0f0084` | `+0x084` | — | `0x6378a82c` writes r0 at `0x6378a82e`. |
 | `0xfc0f0088` | `+0x088` | `0x6377dea8` / `0x6377deaa` / `0x63ef2361` / 3 | `0x6378a838` writes r0 at `0x6378a83a`. |
+
+### Registers `0xfc0f008c..0xfc0f00ac`
+
+| Register | Receiver page offset | Diagnostic load / call / format / argument | Other original accessor |
+| --- | --- | --- | --- |
+| `0xfc0f008c` | `+0x08c` | — | `0x6378a844` writes r0 at `0x6378a846`. |
+| `0xfc0f0090` | `+0x090` | — | `0x6378a850` writes r0 at `0x6378a852`. |
+| `0xfc0f0098` | `+0x098` | `0x6377de58` / `0x6377deaa` / `0x63ef2361` / 5 | — |
+| `0xfc0f009c` | `+0x09c` | `0x6377de64` / `0x6377deaa` / `0x63ef2361` / 7 | — |
+| `0xfc0f00a0` | `+0x0a0` | `0x6377de70` / `0x6377deaa` / `0x63ef2361` / 9 | — |
+| `0xfc0f00a4` | `+0x0a4` | `0x6377de7c` / `0x6377deaa` / `0x63ef2361` / 11 | — |
+| `0xfc0f00a8` | `+0x0a8` | `0x6377de88` / `0x6377deaa` / `0x63ef2361` / 13 | — |
+| `0xfc0f00ac` | `+0x0ac` | `0x6377de94` / `0x6377deaa` / `0x63ef2361` / 15 | — |
