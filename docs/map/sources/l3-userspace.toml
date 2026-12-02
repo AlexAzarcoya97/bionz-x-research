@@ -64,6 +64,7 @@ records = [
   "E8529",
   "E8530",
   "E8532",
+  "E8569",
   "E8533",
   "E8534",
   "E8535",
@@ -1234,3 +1235,8 @@ entities = ["lib.libobj"]
 status = "verified-offline"
 text = "Shard O2B (`docs/libobj-map/shards/O2B_movie_encoder_mpracsr.json`) reads in full the eight libObj.so functions that load the CallbackPointForMprAcsr, MP4, MP4AVC, PARAMID_HAS_XAVC_ERROR and SetMp4CompositeConfig tag strings (MP4: 11 load sites, 9 distinct strings, 4 loader functions) and promotes those five tags LOCATED -> DECOMPILED (occurrences and sample_vaddr unchanged, evidence E2742 + E8568). No function count moves; the eight functions are not in the shard functions block, so no ledger rows. No SPEC_READY is claimed."
 evidence = ["E8568"]
+id = "C8569"
+entities = ["lib.libobj"]
+status = "verified-offline"
+text = "Shard O2A (`docs/libobj-map/shards/O2A_model_camera_media.json`) reads seven libObj.so camera/media init exports in full from the updater 2.00 image (SHA-256 `60ffd2b0...`, load base 0): `InfraMediaConfig_Init`, `InfraAdjMedia_Init`, `CameraBackground_act`, `CameraBackground_init`, `CameraBackground_inact`, `initializeModelConfig` and `initializeModelTree`, raising them `LOCATED -> DECOMPILED` (E8569). The tag `CAMPRF_SRV` (seven strings, one consumer function `0x003e4a00`) also moves `LOCATED -> DECOMPILED` after that consumer is read in full. Each export allocates or tail-calls through a pc-relative data word; helper targets are not graded. Nothing is `SPEC_READY`: no original byte was executed."
+evidence = ["E8569"]
