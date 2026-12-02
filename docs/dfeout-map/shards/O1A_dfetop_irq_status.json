@@ -538,9 +538,10 @@
       "writes": 1,
       "functions": 1,
       "constant_values": [],
-      "state": "DECOMPILED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8105"
+        "E8105",
+        "E8130"
       ]
     },
     {
@@ -550,9 +551,10 @@
       "writes": 1,
       "functions": 1,
       "constant_values": [],
-      "state": "DECOMPILED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8105"
+        "E8105",
+        "E8130"
       ]
     },
     {
@@ -562,9 +564,10 @@
       "writes": 1,
       "functions": 1,
       "constant_values": [],
-      "state": "DECOMPILED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8105"
+        "E8105",
+        "E8130"
       ]
     },
     {
@@ -574,9 +577,10 @@
       "writes": 1,
       "functions": 1,
       "constant_values": [],
-      "state": "DECOMPILED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8105"
+        "E8105",
+        "E8130"
       ]
     },
     {
@@ -586,9 +590,10 @@
       "writes": 1,
       "functions": 1,
       "constant_values": [],
-      "state": "DECOMPILED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8105"
+        "E8105",
+        "E8130"
       ]
     },
     {
@@ -598,9 +603,10 @@
       "writes": 1,
       "functions": 1,
       "constant_values": [],
-      "state": "DECOMPILED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8105"
+        "E8105",
+        "E8130"
       ]
     },
     {
@@ -610,9 +616,10 @@
       "writes": 1,
       "functions": 1,
       "constant_values": [],
-      "state": "DECOMPILED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8105"
+        "E8105",
+        "E8130"
       ]
     },
     {
@@ -625,9 +632,10 @@
         "0x00000010",
         "0x00000020"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8100"
+        "E8100",
+        "E8130"
       ]
     },
     {
@@ -640,9 +648,10 @@
         "0x00000010",
         "0x00000020"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8100"
+        "E8100",
+        "E8130"
       ]
     }
   ],
