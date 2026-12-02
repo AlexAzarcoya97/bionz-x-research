@@ -1594,7 +1594,8 @@
         "C8130",
         "C8136",
         "C8137",
-        "C8129"
+        "C8129",
+        "C8138"
       ],
       "inactive_claims": []
     },
@@ -28807,6 +28808,15 @@
         "status": "verified-offline"
       }
     ],
+    "E8138": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C8138",
+        "file": "8138-dfeout-formatter-native-timer.md",
+        "status": "verified-offline"
+      }
+    ],
     "E8501": [
       {
         "area": "l3-userspace",
@@ -37269,6 +37279,9 @@
     "8137-dfeout-diagnostic-caller-operands.md": [
       "imaging-pipeline"
     ],
+    "8138-dfeout-formatter-native-timer.md": [
+      "imaging-pipeline"
+    ],
     "8501-libobj-o1b-viewbase-model-bridge.md": [
       "l3-userspace"
     ],
@@ -38032,6 +38045,9 @@
       "mods"
     ],
     "manifests/0110-local-evidence-inventory.json": [
+      "platform-multidevice"
+    ],
+    "manifests/8129-dfeout-driver-sequences.csv": [
       "platform-multidevice"
     ],
     "mods/2026-11-19-firmware-qualification.md": [
