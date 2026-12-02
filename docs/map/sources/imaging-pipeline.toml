@@ -482,6 +482,7 @@ records = [
   "E8127",
   "E8126",
   "E8128",
+  "E8130",
   "E8111",
 ]
 
@@ -3953,3 +3954,10 @@ entities = ["img.dfe-sgc0-syncseq"]
 status = "verified-offline"
 text = "The original IIF controller configures two instances. The original MIF path selects banks from its stock records, while its audited direct caller supplies a zero lookup length. Five O2D functions return with zero measured stubs."
 evidence = ["E8128"]
+
+[[claim]]
+id = "C8130"
+entities = ["img.dfe-sgc0-syncseq"]
+status = "verified-offline"
+text = "Original DFE initialization calls the stock kernel allocator 70 times. Six resource routes reproduce fifteen crossbar registers, and the two native DrvSgc reports and clock timeout return without measured stub calls."
+evidence = ["E8130"]

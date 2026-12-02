@@ -1590,7 +1590,8 @@
         "C8125",
         "C8127",
         "C8126",
-        "C8128"
+        "C8128",
+        "C8130"
       ],
       "inactive_claims": []
     },
@@ -28767,6 +28768,15 @@
         "status": "verified-offline"
       }
     ],
+    "E8130": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C8130",
+        "file": "8130-dfeout-crossbar-clocks-and-native-graph.md",
+        "status": "verified-offline"
+      }
+    ],
     "E8501": [
       {
         "area": "l3-userspace",
@@ -37215,6 +37225,9 @@
       "imaging-pipeline"
     ],
     "8128-dfeout-iif-controller-and-mif-selection.md": [
+      "imaging-pipeline"
+    ],
+    "8130-dfeout-crossbar-clocks-and-native-graph.md": [
       "imaging-pipeline"
     ],
     "8501-libobj-o1b-viewbase-model-bridge.md": [

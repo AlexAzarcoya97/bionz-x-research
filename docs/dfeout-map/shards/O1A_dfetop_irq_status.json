@@ -333,9 +333,10 @@
         "0x00000800",
         "0x00800000"
       ],
-      "state": "DECOMPILED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8105"
+        "E8105",
+        "E8130"
       ]
     },
     {
@@ -345,9 +346,10 @@
       "writes": 2,
       "functions": 2,
       "constant_values": [],
-      "state": "DECOMPILED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8105"
+        "E8105",
+        "E8130"
       ]
     },
     {
@@ -369,9 +371,10 @@
       "writes": 1,
       "functions": 1,
       "constant_values": [],
-      "state": "DECOMPILED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8105"
+        "E8105",
+        "E8130"
       ]
     },
     {
@@ -393,9 +396,10 @@
       "writes": 1,
       "functions": 1,
       "constant_values": [],
-      "state": "DECOMPILED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8105"
+        "E8105",
+        "E8130"
       ]
     },
     {
@@ -417,9 +421,10 @@
       "writes": 1,
       "functions": 1,
       "constant_values": [],
-      "state": "DECOMPILED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8105"
+        "E8105",
+        "E8130"
       ]
     },
     {
@@ -649,9 +654,10 @@
       "bases": 0,
       "direct_callers": 1,
       "chain_roots": 0,
-      "state": "DECOMPILED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8105"
+        "E8105",
+        "E8130"
       ]
     },
     {
@@ -669,9 +675,10 @@
       "bases": 0,
       "direct_callers": 0,
       "chain_roots": 0,
-      "state": "DECOMPILED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8105"
+        "E8105",
+        "E8130"
       ]
     },
     {
@@ -689,9 +696,10 @@
       "bases": 0,
       "direct_callers": 1,
       "chain_roots": 0,
-      "state": "DECOMPILED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8105"
+        "E8105",
+        "E8130"
       ]
     },
     {
