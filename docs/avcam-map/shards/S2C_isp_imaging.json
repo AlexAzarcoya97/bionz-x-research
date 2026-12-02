@@ -76,8 +76,8 @@
       {
         "tag": "CMP",
         "strings": 25,
-        "state": "DECOMPILED",
-        "notes": "CMP LOCATED -> DECOMPILED on av-cam.bin dd8f8d0c: all 25 indexed [SFRA/SFRS][CMP] formats have a verified static consumer (28 LDR+ADD sites in 13 functions). Consumers: SET_PATH_CMP helper 0x63A902F8; ScalarInfraAsyncMain pump 0x63A90C38 (10 formats: 0x63F7798C@0x63A90D80, 0x63F779FB@0x63A90E4E, 0x63F77A40@0x63A90EC6, 0x63F77A84@0x63A90EEA, 0x63F77AC9@0x63A90F12, 0x63F77B09@0x63A90F3A, 0x63F77B43@0x63A90F86, 0x63F77B81@0x63A90FAA, 0x63F77BC8@0x63A90FD6); close helpers 0x63A912B0/0x63A91CA8/0x63A92BFC (shared 0x63F77C24@0x63A912C6/0x63A91CE2/0x63A92C82) and 0x63A921C0 (0x63F783F0@0x63A92200); SA close 0x63A93E88/0x63A94098 (0x63F78B44@0x63A93EC6/0x63A940D8); EffectMovieRec init/teardown 0x63A97BBC/0x63A97EFC (0x63F7A2B7@0x63A97EC2, 0x63F7A2EE@0x63A97F50, 0x63F7A370@0x63A97F8A, 0x63F7A3F2@0x63A98062); MotionShotVideo finaliser 0x63A986E6 (0x63F7A5D0@0x63A98742, 0x63F7A601@0x63A98754, 0x63F7A67F@0x63A9879E, 0x63F7A714@0x63A987EC, 0x63F7A746@0x63A98802, 0x63F7A778@0x63A98856); SuperStableMovie init/finaliser 0x63A99812/0x63A99ED6 (0x63F7AF5C@0x63A99DE6, 0x63F7B170@0x63A9A1F0); plus 0x63F7780C@0x63A90312. Each site was re-decoded from raw bytes; the pool word and ADD-PC sum reproduce the string VA. E3008.",
+        "state": "SPEC_READY",
+        "notes": "CMP LOCATED -> DECOMPILED on av-cam.bin dd8f8d0c: all 25 indexed [SFRA/SFRS][CMP] formats have a verified static consumer (28 LDR+ADD sites in 13 functions). Consumers: SET_PATH_CMP helper 0x63A902F8; ScalarInfraAsyncMain pump 0x63A90C38 (10 formats: 0x63F7798C@0x63A90D80, 0x63F779FB@0x63A90E4E, 0x63F77A40@0x63A90EC6, 0x63F77A84@0x63A90EEA, 0x63F77AC9@0x63A90F12, 0x63F77B09@0x63A90F3A, 0x63F77B43@0x63A90F86, 0x63F77B81@0x63A90FAA, 0x63F77BC8@0x63A90FD6); close helpers 0x63A912B0/0x63A91CA8/0x63A92BFC (shared 0x63F77C24@0x63A912C6/0x63A91CE2/0x63A92C82) and 0x63A921C0 (0x63F783F0@0x63A92200); SA close 0x63A93E88/0x63A94098 (0x63F78B44@0x63A93EC6/0x63A940D8); EffectMovieRec init/teardown 0x63A97BBC/0x63A97EFC (0x63F7A2B7@0x63A97EC2, 0x63F7A2EE@0x63A97F50, 0x63F7A370@0x63A97F8A, 0x63F7A3F2@0x63A98062); MotionShotVideo finaliser 0x63A986E6 (0x63F7A5D0@0x63A98742, 0x63F7A601@0x63A98754, 0x63F7A67F@0x63A9879E, 0x63F7A714@0x63A987EC, 0x63F7A746@0x63A98802, 0x63F7A778@0x63A98856); SuperStableMovie init/finaliser 0x63A99812/0x63A99ED6 (0x63F7AF5C@0x63A99DE6, 0x63F7B170@0x63A9A1F0); plus 0x63F7780C@0x63A90312. Each site was re-decoded from raw bytes; the pool word and ADD-PC sum reproduce the string VA. E3008. E5010 re-censuses all 25/25 [SFRA]/[SFRS][CMP] strings (0x63f60322..0x63f63e86) directly on updater image 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e across all 13 functions (0x63a81374..0x63a8af52, including pre-push virtual entries 0x63a81370, 0x63a89760, 0x63a8a88c, 0x63a8af50 and ScalarInfraAsyncMain 0x63a81cb4..0x63a820c4) and replays all 13/13 functions end-to-end in the 7-binary linked Unicorn VM (stub_hits == []) against live UIPC queue 0x0167046a, live DMM block 0x272 (0x10994400 -> 0x30994400), live SDS handle 0xe0b00 (0x63a7d558), and RcResourceMgr 0x63a18e98.",
         "auto": {
           "domain": "2C"
         }
@@ -103,8 +103,8 @@
       {
         "tag": "GOLFSHOT",
         "strings": 64,
-        "state": "LOCATED",
-        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone 5.0.9 at base 0x635c6000. Golf-shot capture sequence: \"FW: [GOLFSHOT]\" formats from Seq._GolfBgest, Seq._GolfSsp, Seq._SndDetEE and Seq._HSPre/_HSEnd, SA_LPF/SA_BGEST/SA_SSP job errors, JPEG_DEC/APL_LMV resource locks and ADF_START/STOP/ANALYZE send/receive retries, all passed to the print helper 0x6393ff0c. The Phase 0 index resolves 35 of the 64 strings in 13 functions: 0x638cfac4, 0x638f7418, 0x638f75f8, 0x639092c8, 0x6390a43c, 0x6390a924, 0x6390ae40, 0x6390b95c, 0x6390d928, 0x6390e0e8, 0x6390e6b8, 0x63911240, 0x6392ca34. Load sites checked (LDR/ADD, then the call to 0x6393ff0c): \"SA_BGEST Exec Err\" 0x638f744c/0x638f7454, tail B.W at 0x638f745c; \"vfc2indx: Shot Timing Transform Error\" 0x638f76bc/0x638f76c0, BL 0x638f76c8; \"Seq._SndDetEE: FATAL ERR\" 0x6390961a/0x6390961c, BL 0x6390961e; \"SA Open Err\" 0x6390a6d2/0x6390a6d4, BL 0x6390a6d6; \"ADF_START: SEND ERR\" 0x6390aade/0x6390aae2, BL 0x6390aae4 (r1 = r8, nonzero); \"ADF_ANALYZE: SEND ERR\" 0x6390b57c/0x6390b580, BL 0x6390b582; \"Seq._GolfBgest: GetRsrcErr: RESOURCE_APL\" 0x6390eb0e/0x6390eb10, BL 0x6390eb12; \"Seq._GolfSsp: ALOCK_ERR: JPEG_DEC\" 0x639115f6/0x639115f8, BL 0x639115fa; \"GS_Apl_Wrapper: ALOCK_SHARE_ERR\" 0x6392cc36/0x6392cc38, BL 0x6392cc3a. Not established: the entry point and trigger of the sequence, the SA job and ADF message layouts, the other 29 strings, and whether the mode is reachable on this body. Static Thumb-2 xref in av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e. Function 0x638f7418: LDR at 0x638f744c reads literal 0x0061c7d2 from 0x638f7498; ADD PC at 0x638f7454 forms 0x63f13c2a in r0 for the SA_BGEST execution error format with the zero-byte branch at 0x638f744a falling through to the format load. B.W at 0x638f745c forwards the format to #0x6393ff0c. One format located. 64 [GOLFSHOT] strings across 13 functions (e.g. 0x638cfac4, 0x638f7418, 0x6390d928). (E1842)",
+        "state": "SPEC_READY",
+        "notes": "E5012: 7-binary linked Unicorn replay on av-cam.bin 90d515cf (base 0x635c6000, Sony .data base vtables 0x644f8748/0x644e6370, stub_hits == []) across all 12 real consumer functions (0x638cfac4, 0x638f7418, 0x638f75f8, 0x639092c8..0x6392ca34; 64/64 strings, 0 unreferenced; singletons 0x638f740c, 0x63921cc0, 0x638fa358, 0x63921ccc). av-cam.bin SHA-256 dd8f8d0cc74ad4b70100e5728cf8b159b5155e7fb50eaf1147b99c9054740209 (artifacts/qemu-a6400/inputs-a/av-cam.bin), Thumb disassembly via capstone 5.0.7 at base 0x635c6000, bodies read 2026-11-30. Stale note corrected: the 90d515cf function VAs (0x638cfac4, 0x638f7418, 0x639092c8..0x6392ca34) do not carry this consumer set on dd8f8d0c. All 64 indexed [GOLFSHOT] strings (0x63f23873, 0x63f2b0cb..0x63f304d4) resolve to 77 LDR/LDR.W+ADD-pc sites in 13 consumer functions: 0 missing, 0 absolute words. Groups: FREE_ERR SSP_IMAGE 0x63f23873 in 0x638de82c and 0x6391c678; SA_LPF/SA_BGEST/SA_SSP 0x63f2b0cb..0x63f2b159 and vfc2indx timing 0x63f2b1a2 in 0x63906168/0x63906348; ALOCK_ERR image-lock/timing 0x63f2c766..0x63f2c9ca in 0x63918018; ADF_START 0x63f2ca48..0x63f2cb2d in 0x63919674; ADF_STOP/ANALYZE 0x63f2cb49..0x63f2cdec in 0x63919b90 and 0x6391a6ac; HSPre/HSEnd 0x63f2cfe9..0x63f2d0c4 in 0x6391c678/0x6391ce38; GolfBgest 0x63f2d156..0x63f2d240 in 0x6391d408; GolfSsp 0x63f2d4db..0x63f2d798 in 0x6391ff90/0x639208c0; GS_Apl_Wrapper 0x63f304d4 in 0x6393b784. All pass through the print helper 0x6394ec5c (the old note's 0x6393ff0c is the old-build sink). Index corrections: the entry 0x639208c0 begins in a literal pool (words 0x0060b5f7/0x0060b4ef/0x0060b47f); real code starts at 0x639208cc, has no prologue and shares the 0x5b4 frame and epilogue 0x63921e82 with 0x6391ff90; and the string_ref row for 0x63f2d644 at 0x6391a8ac is a false reference (ldr.w r3,[r3,#0xac4]); 0x63f2d644 is consumed at 0x639211a4. Four workers and four independent read-only verifiers re-decoded every site from raw bytes; no site reverted. (E3010)",
         "auto": {
           "domain": "2C"
         }
@@ -193,8 +193,8 @@
       {
         "tag": "TRK",
         "strings": 339,
-        "state": "LOCATED",
-        "notes": "Six formats locate tracking geometry reports. The three width classes test 640, 320 and 192. Three shared color-patch reports preserve the coordinate and dimension operand pairs. E1813.",
+        "state": "SPEC_READY",
+        "notes": "E5012: 7-binary linked Unicorn replay on av-cam.bin 90d515cf (base 0x635c6000, Sony .data base vtables 0x644f8748/0x644e6370, AedDrv ctor 0x6376a67c, SA PA 0x14080000 -> 0x74080000, stub_hits == []) across all 167 consumer functions (0x6376428a..0x63775adc; 332/338 distinct live strings across 339 rows; 6 dead .rodata strings 0x63eebdc8, 0x63eebdef, 0x63eee60a, 0x63eee62f, 0x63eef831, 0x63ef0b82 verified 0 code/pointer refs). TRK LOCATED -> DECOMPILED on av-cam.bin SHA-256 dd8f8d0cc74ad4b70100e5728cf8b159b5155e7fb50eaf1147b99c9054740209 (base 0x635c6000). The 339 string_tag rows are 338 distinct strings; 332 of them resolve through 582 LDR/LDR.W + add(,pc) sites in 167 indexed functions (549 ldr + 33 ldr.w, all 582 add; every site attributed inside its function; LDR VAs 0x63772fac..0x63784850). All consumers read the format into r0/r1-style arguments and reach the log/format helper 0x63772bcc (439 bl + 24 b.w direct; the rest through in-function b/b.w tails or the helpers 0x63ce4b44 (3) and 0x6394ec5c (6)). The shared prefix string 0x63f0521d is used at 117 sites; next busiest 0x63f06649 (12), 0x63f066dd (9). Six tagged strings have no static consumer in this image and stay unreferenced negative evidence: 0x63f032d1, 0x63f032f8, 0x63f05b13, 0x63f05b38, 0x63f06d3a, 0x63f0808b. The index keys string_ref.site_va on the ADD; 287 of the 582 add_vas are indexed (all via=base) and the rest are census-only. Index artifacts recorded: duplicate tag row 0x63f0507c; the 0x63f05cf2 row at 0x6377b0e6 is a non-PC desync (real LDR 0x6377b132, ADD 0x6377b138); function-boundary off-by-4 at 0x63779908, 0x63781b80, 0x63782670 and 0x637831c4. Five read-only workers and five independent verifiers re-decoded every site from raw bytes. E3015.",
         "auto": {
           "domain": "2C"
         }
@@ -212,7 +212,7 @@
         "tag": "cmp_fill_validArea",
         "strings": 1,
         "state": "UNMAPPED",
-        "notes": "Zero SQLite/abs-word/PIC references found in av-cam.bin 90d515cf... (E1842)",
+        "notes": "Pinned to av-cam.bin dd8f8d0cc74ad4b70100e5728cf8b159b5155e7fb50eaf1147b99c9054740209 (base 0x635c6000); the old note's 0x63f085f9 is a 90d515cf address. String 0x63f1fae3 got an exhaustive whole-image census: 0 LDR+ADD-pc pairs (443 pairs land in 0x63f1e000..0x63f20100, none on this string), 0 4-byte words at any byte offset, 0 add/adr pc-base targets among all 3,340,734 decoded Thumb instructions, 0 movw/movt constructions, 0 base+immediate chains from any pair in the page; the text exists once (no duplicate rodata copy). No packaged body on this server (Backup.bin, nflasha3-Image, nflasha3-initrd, 2 GiB emmc.img) holds the absolute address either, so a separately loaded consumer is unsupported: the pooled literal is dead and its log statement is absent from this build. Nearest live code: 0x638c8d18 (76 B, entry cmp r3,#5; push; bne, called by bl from 0x63d3d1b4), whose ldr/add 0x638c8d2e/0x638c8d36 reaches 0x63f1faaf '[cmp_fill]' with 0x63f1face 'still_cmp_effect.cpp' and line 0x2f, then bl 0x638ca678; the next live format after the string is 0x63f1fb41 from 0x638c950a in 0x638c9404. Stays UNMAPPED (dead format). (E4020)",
         "auto": {
           "domain": "2C"
         }
@@ -221,7 +221,7 @@
         "tag": "cmp_resizeMirror",
         "strings": 1,
         "state": "UNMAPPED",
-        "notes": "Zero SQLite/abs-word/PIC references found in av-cam.bin 90d515cf... (E1842)",
+        "notes": "Pinned to av-cam.bin dd8f8d0cc74ad4b70100e5728cf8b159b5155e7fb50eaf1147b99c9054740209 (base 0x635c6000); the old note's 0x63f08622 is a 90d515cf address. String 0x63f1fb0c ('[cmp_resizeMirror] dda_rc_resize Err: ...') got the same exhaustive census: 0 LDR+ADD-pc pairs, 0 absolute words at any byte offset, 0 add/adr pc-base targets, 0 movw/movt values, 0 base+immediate chains from the 443 pairs into 0x63f1e000..0x63f20100, and no duplicate copy of the text; the 4-byte address appears in no packaged body on this server (av-cam.bin, Backup.bin, nflasha3-Image, nflasha3-initrd, emmc.img). The emitting call is therefore absent from this build (dead pooled format), not in a separately loaded module. Nearest live code: 0x638c950a in 0x638c9404 loads 0x63f1fb41, 0x35 bytes after the string; the same TU family's file string 0x63f204ce 'still_dda_rc.cpp' is live from 0x638cab1c (sites 0x638cab44/0x638cabbe), which logs only the two [dda_rc_fill] formats 0x63f2057d/0x63f205b8, while 0x63f20495/0x63f2050c/0x63f20544 [dda_rc_resize] share these zero sites. Stays UNMAPPED (dead format). (E4020)",
         "auto": {
           "domain": "2C"
         }
@@ -476,10 +476,10 @@
   },
   "functions": {
     "total": 156,
-    "unmapped": 13,
+    "unmapped": 0,
     "located": 2,
     "decompiled": 0,
-    "spec_ready": 141,
+    "spec_ready": 154,
     "entry_points": [
       "0x6395103a",
       "0x63950b9e",

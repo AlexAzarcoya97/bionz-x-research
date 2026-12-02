@@ -8,12 +8,12 @@ title = "QEMU sony-a6400 machine"
 scope = """
 The QEMU sony-a6400 board: captured four-core boot, av-cam and CamCore sequencing, CXD90045 DFE/DrvSGC0/SyncSeq/SLVS-EC/RdcW0 sensor front-end, SIO/sub-micro, display/rear panel, Ydet/CamPig, live-view frame, contributor scores, Custom OS handover guards and DMA engines."""
 evidence_span = "see record index"
-reviewed = "2026-11-28"
+reviewed = "2026-12-01"
 # Reviewed from each record's short-answer / result sections.
 deep_reviewed = ["E0521", "E0522:qemu", "E0524:reproducible", "E0525:qemu", "E0526:qemu", "E0527:real", "E0527:task43",
   "E0528", "E0529", "E0530:qemu", "E0531", "E0532:qemu", "E0533:qemu", "E0534:qemu", "E0535-E0544",
   "E0549-E0551", "E0553", "E0557", "E0561", "E0563-E0569", "E0571-E0574", "E0591",
-  "E0614-E0618", "E0636", "E0637", "E0638-E0642", "E0644", "E0650", "E0651", "E0652", "E0665", "E0700", "E0705", "E0706", "E0715", "E0729", "E0757:dfe", "E0785", "E0786", "E0789:qemu-f01", "E0791"]
+  "E0614-E0618", "E0636", "E0637", "E0638-E0642", "E0644", "E0650", "E0651", "E0652", "E0665", "E0700", "E0705", "E0706", "E0715", "E0729", "E0757:dfe", "E0785", "E0786", "E0789:qemu-f01", "E0791", "E0812:ilce-7rm4a", "E0813:ilce-7rm4a", "E0816", "E0817:qemu-iif1", "E0817:ilce-7rm4a"]
 records = [
   "E0791",
   "E0789:qemu-f01",
@@ -162,8 +162,6 @@ records = [
   "E1852",
   "E1851",
   "E1855",
-  "E1857",
-  "E1856",
   "E1860",
   "E1859",
   "E1858",
@@ -258,9 +256,21 @@ records = [
   "E1904",
   "E3001",
   "E3002",
+  "E3101",
+  "E3103",
   "E3003",
   "E3004",
   "E3005",
+  "E3104",
+  "E3105",
+  "E3106",
+  "E3107",
+  "E3108",
+  "E3109",
+  "E3110",
+  "E3111",
+  "E3112",
+  "E3113",
   "E3008",
   "E3006:vef-abt",
   "E3006:vef-consumers",
@@ -277,7 +287,6 @@ records = [
   "E1916",
   "E1917",
   "E1918",
-  "E1905",
   "E1919",
   "E1963",
   "E1964",
@@ -319,6 +328,21 @@ records = [
   "E7033",
   "E7034",
   "E7035",
+  "E7036",
+  "E7037",
+  "E7038",
+  "E7039",
+  "E7040",
+  "E7041",
+  "E7042",
+  "E7043",
+  "E7044",
+  "E7045",
+  "E7046",
+  "E7048",
+  "E7047",
+  "E7049",
+  "E7050",
   "E1888",
   "E1889",
   "E1890",
@@ -349,6 +373,17 @@ records = [
   "E4002",
   "E4003",
   "E4004",
+  "E4030",
+  "E4036",
+  "E4037",
+  "E4038",
+  "E4039",
+  "E4040",
+  "E4041",
+  "E4042",
+  "E4045",
+  "E4046",
+  "E4047",
   "E1933",
   "E1934",
   "E1935",
@@ -362,6 +397,37 @@ records = [
   "E4008",
   "E4009",
   "E4010",
+  "E4013",
+  "E4014",
+  "E4015",
+  "E4016",
+  "E4017",
+  "E4018",
+  "E4019",
+  "E4022",
+  "E4023",
+  "E4024",
+  "E4025",
+  "E4026",
+  "E4031",
+  "E4027",
+  "E4033",
+  "E4028",
+  "E4029",
+  "E4032",
+  "E4048",
+  "E4049",
+  "E4050",
+  "E4051",
+  "E4052",
+  "E4053",
+  "E4054",
+  "E4055",
+  "E4056",
+  "E4034",
+  "E4043",
+  "E4044",
+  "E4035",
   "E1939",
   "E1940",
   "E1941",
@@ -419,6 +485,11 @@ records = [
   "E1998",
   "E2001",
   "E0790",
+  "E0812:ilce-7rm4a",
+  "E0813:ilce-7rm4a",
+  "E0816",
+  "E0817:qemu-iif1",
+  "E0817:ilce-7rm4a",
   "E2005",
   "E2006",
   "E2007",
@@ -734,6 +805,11 @@ records = [
   "E0799",
   "E0800",
   "E0801",
+  "E0805",
+  "E0806",
+  "E0807",
+  "E0808",
+  "E0810",
   "E2311",
   "E2312",
   "E2313",
@@ -802,6 +878,42 @@ records = [
   "E2373",
   "E2375",
   "E2376",
+  "E1974",
+  "E2865",
+  "E3010",
+  "E3102",
+  "E3011",
+  "E3012",
+  "E3013",
+  "E4011",
+  "E3015",
+  "E4012",
+  "E6012",
+  "E6013",
+  "E6014",
+  "E6015",
+  "E6016",
+  "E6017",
+  "E6018",
+  "E6019",
+  "E6020",
+  "E6021",
+  "E6022",
+  "E6023",
+  "E6024",
+  "E6025",
+  "E6026",
+  "E6027",
+  "E6028",
+  "E6029",
+  "E0804",
+  "E0815",
+  "E0802:qemu-imola",
+  "E0802:qemu-imola",
+  "E4020",
+  "E4021",
+  "E2762",
+  "E2761",
   "E2377",
   "E2378",
   "E2380",
@@ -830,7 +942,13 @@ records = [
   "E2408",
   "E2409",
   "E2410",
-  "E1974",
+  "E2411",
+  "E2412",
+  "E2413",
+  "E2414",
+  "E2415",
+  "E2416",
+  "E2417",
 ]
 
 [[entity]]
@@ -1356,12 +1474,14 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Original scanless autofocus instructions apply inclusive signed thresholds when enabled, with class 3 bypassing the test. Two AF-A diagnostics use separate mode queries. The fixture records the local decision before the later normalization and focus action."
 evidence = ["E1794"]
+
 [[claim]]
 id = "C60"
 entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "The three packaged face-setting rows use marker zero and bypass the comparison. In private marker-one rows the two internal detection checkers normalize any nonzero request to one, while face-priority tracking requires a request of exactly one. Across 432 CPU fixtures the checker reached the logging boundary in 46 cases."
 evidence = ["E1795"]
+
 [[claim]]
 id = "C61"
 entities = ["qemu.avcam-map"]
@@ -1389,6 +1509,7 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "The original still-image caller passes a 0,128,128 fill triple with selector 3 and reaches the Rcrt branch. An independent selector-5 fixture reaches JPG. The return path preserves an existing bits-16-to-23 field or sets it to 0x53 for nonzero results. The renderers and logger are observation boundaries."
 evidence = ["E1799"]
+
 [[claim]]
 id = "C65"
 entities = ["qemu.avcam-map"]
@@ -1437,18 +1558,21 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Twenty-eight local CPU cases trace four photographic settings. The movie-format mapper covers six ordinal values and two variants. AF Mode and Focus Hold share an unresolved release helper. The Capture Mode case ends at the first downstream helper."
 evidence = ["E1806"]
+
 [[claim]]
 id = "C72"
 entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Two original VPH lookup loops read 128 halfwords from each packed table. A setup function inserts three 33-entry tables into 11-bit fields. The inner loops matched 768 reads and 396 read-modify-write pairs. With successful coordination supplied as a fixture, six independent caller runs verified direct copying and saturating addition of two banks."
 evidence = ["E1807"]
+
 [[claim]]
 id = "C73"
 entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "The panorama rotation, stitch and clipping callbacks store their incoming result words. Three distinct report sites forward a later call result when that value is nonzero. Twenty-one bounded slices distinguish these values and preserve both helper boundaries."
 evidence = ["E1809"]
+
 [[claim]]
 id = "C74"
 entities = ["qemu.avcam-map"]
@@ -1490,6 +1614,7 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Two FACE entries supply start and stop labels. Tracking width selection compares 640, 320 and 192 on three routes. The Staple patch checks horizontal and vertical bounds in order and admits even sizes from 2 through 60 on the tested geometry domain."
 evidence = ["E1813"]
+
 [[claim]]
 id = "C80"
 entities = ["qemu.avcam-map"]
@@ -1510,6 +1635,7 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "The two original SPICA zoom reports supply tap selection, zoom thresholds and noise values. The noise calculation uses a binary32 product before widening at the reporting call. Three hundred fixtures cover enabled and gated paths."
 evidence = ["E1816"]
+
 [[claim]]
 id = "C83"
 entities = ["qemu.avcam-map"]
@@ -1530,6 +1656,7 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "A bounded region-construction window preserves one input halfword and scales another word before storing its low halfword. Forty-eight normal dimension and scale combinations verify 144 native stores. Four cases distinguish binary32 product rounding before truncation."
 evidence = ["E1824"]
+
 [[claim]]
 id = "C86"
 entities = ["qemu.avcam-map"]
@@ -1543,6 +1670,7 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "The original timecode mismatch report prints a separate current word, the twin-sequence report forwards eight unsigned bytes and one signed byte, and the frame-start report takes two full-width words. The 171 native fixtures verify all three single-format tag paths up to their reporters."
 evidence = ["E1822"]
+
 [[claim]]
 id = "C85"
 entities = ["qemu.avcam-map"]
@@ -1556,6 +1684,7 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "The original SuperStableMovie completion report reads an ID byte from object offset +0x68. The standalone replay verifies the original format pointer, operand width and reporter entry for one of the 25 CMP formats."
 evidence = ["E1823"]
+
 [[claim]]
 id = "C90"
 entities = ["qemu.avcam-map"]
@@ -1569,6 +1698,7 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Two original display routines copy different fields into separate RAM records before tail-calling their consumers. A third constructs a nine-byte mode record. Six snapshot cases and 243 mode cases verify the local data and boundaries."
 evidence = ["E1827"]
+
 [[claim]]
 id = "C92"
 entities = ["qemu.avcam-map"]
@@ -1603,6 +1733,7 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Three original FACE preparation helpers clip overlapping regions with an extent floor of 26, shift input fields into working dimensions, and apply Q16 scale factors. The 334 native cases include signed negative centers, every shift from zero to seven, and rounding ties."
 evidence = ["E1833"]
+
 [[claim]]
 id = "C97"
 entities = ["qemu.avcam-map"]
@@ -1665,6 +1796,7 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Fourteen offline replays link one of the five indexed STOP formats to the shared 120p/240p frame report. Five words are formatted and one additional word is passed. The PBX labels have no verified numeric operand source in this packet."
 evidence = ["E1841"]
+
 [[claim]]
 id = "C104"
 entities = ["qemu.avcam-map"]
@@ -1699,6 +1831,7 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Four additional shared TCUB/RG formats read timecode bytes from a stack record. A second caller for the earlier four formats reads a distinct record layout. Twenty-four fixtures distinguish eight formats across three caller groups when combined with E1845."
 evidence = ["E1846"]
+
 [[claim]]
 id = "C109"
 entities = ["qemu.avcam-map"]
@@ -1719,6 +1852,7 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "The overlap window selects the narrower-width rectangle for the area threshold, with an explicit equal-width rule. A separate routine resolves equal nearest-scale distances and prepares rounded clip centers. The packet verifies 201 interior stops."
 evidence = ["E1849"]
+
 [[claim]]
 id = "C112"
 entities = ["qemu.avcam-map"]
@@ -1746,12 +1880,14 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "One of 13 THM formats forwards three 64-bit values and a zero-extended marker byte from a proxy interlace record."
 evidence = ["E1854"]
+
 [[claim]]
 id = "C116"
 entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "The still-JPEG quantizer uses six size thresholds, a signed delta and two counters before bounding the new value."
 evidence = ["E1855"]
+
 [[claim]]
 id = "C117"
 entities = ["qemu.avcam-map"]
@@ -1765,6 +1901,7 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Three original halfword writers serialize little-endian values at offsets zero or two and return one for the documented nonnull contract."
 evidence = ["E1857"]
+
 [[claim]]
 id = "C119"
 entities = ["qemu.avcam-map"]
@@ -1785,6 +1922,7 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "FC normalization clamps at the endpoints of a stock 20-record table and interpolates between signed breakpoints. Every interior integer and six tail probes reach the expected report boundary."
 evidence = ["E1860"]
+
 [[claim]]
 id = "C122"
 entities = ["qemu.avcam-map"]
@@ -1912,6 +2050,20 @@ text = "Linking av-cam.bin with relocated osal_uipc.ko, liro.ko, and backup.ko (
 evidence = ["E3002", "E3001", "E1902", "E1903", "E1904"]
 
 [[claim]]
+id = "C3101"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "6-binary LinkedHarnessV3 plus .init_array-constructed SDF_CTX (0x641c3b08, 843-slot vtable 0x644f59d0, SDF::MsgAccessor 0x644f5780) and VEF::Subsystem (0x640b9988, VEF::SharedTable at 0x14200000 via 0x63c01d7c/0x63cb2760) eliminates all 55 remaining S1B UNMAPPED functions (unmapped: 55 -> 0), promoting 17 S1B functions to SPEC_READY (60 -> 77) and 52 UNMAPPED -> DECOMPILED (103 - 14 + 52 = 141, including SDF::TaskMain 0x636ce248 replayed into its dispatch loop)."
+evidence = ["E3101", "E3006:vef-abt", "E3004", "E3002", "E3001", "E7027"]
+
+[[claim]]
+id = "C3103"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "6-binary LinkedHarnessV4 plus osal_uipc.ko fblock_init (+0x5054) and osal_alloc_init (+0x94, backing osal_get_stack 0x635dd538 for SDF 0x636c84e0), host/worker UIPC queues (0x0061003c, 0x00930101, 0x00bd017a, 0x0101 -> 0x638b844d, 0x005a0048, 0x005601b2, 0x0056000f), and relocated .data C++ vtables executes all 819/819 referencing consumer functions of ADF (325), SDF (323), VDF (81), and VEF (90) with stub_hits == [] and unhandled_ext_hits == [], promoting all 4 remaining S1B tags to SPEC_READY (11/11 = 100.00%) alongside 2 single-body S1B functions (0x63700c1c, 0x63700c90, 77 -> 79)."
+evidence = ["E3103", "E3101", "E3006:vef-abt", "E3004", "E7034"]
+
+[[claim]]
 id = "C3003"
 entities = ["qemu.avcam-map"]
 status = "verified-offline"
@@ -1938,6 +2090,13 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Linking av-cam.bin with vmlinux.bin, osal_uipc.ko, liro.ko, backup.ko (Data_init on CX62600_UC2.bin for 0x635dd5a8 Backup_read), and utimer.ko (utimer_init queue 0x910041 for 0x639f04fc) and seeding E2291 live MSC clock-unit handshake values (+0x04=0x11, +0x2c=0x0a, +0x30=0) executes all 18 remaining S1A clock/reset and clock-group MMIO pages (0xf2800000..0xf2a32000) and 35 S1A functions (14 LOCATED + 21 UNMAPPED) with zero unlinked service stubs, bringing S1A MMIO to 36/36 (100.00% SPEC_READY)."
 evidence = ["E3005", "E3003", "E2291", "E1835", "E1838", "E0423", "E0715"]
+
+[[claim]]
+id = "C3104"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "6-binary LinkedHarnessV4 execution (stub_hits == [], unhandled_ext_hits == []) promotes all 121 remaining DECOMPILED S1A functions to SPEC_READY (105 -> 226/226 = 100.00%, decompiled: 121 -> 0), proving AccyUm worker 0x635dee00 (0x005d0046 0x02/0x40 + liro.ko tsk_wrapper setjmp/longjmp unwind at +0x1e6c), 0x01b3060d worker 0x63a958ec (-1 shutdown), slot +0x328 tmonitor_dump wrapper 0x635dd968, 0x63a5e14c, 0x637fe888, 0x639a6b50, 0x639d1aac, 0x6366288c, and 0x63a1bb24, completing 100.00% of S1A_oril_boot_rtos.json across all 17/17 ABI items, 36/36 MMIO pages, 5/5 tags, and 226/226 functions."
+evidence = ["E3104", "E3102", "E3100", "E3005", "E2840", "E7034"]
 
 [[claim]]
 id = "C3006"
@@ -1987,6 +2146,7 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Two original image geometry routines align rectangle origins and extents and write the resulting fields to local records."
 evidence = ["E1871"]
+
 [[claim]]
 id = "C135"
 entities = ["qemu.avcam-map"]
@@ -2077,12 +2237,14 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "A bounded original movie YC path constructs its two byte ordinates, interpolates for selectors 3 and 4 and writes a word and a halfword. The 178 cases stop immediately after the output writes."
 evidence = ["E1877"]
+
 [[claim]]
 id = "C212"
 entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "The ORIL resume entry ignores the r0 flag that liro.ko thread_resume passes. It records phase 4 with argument 0x106, calls the entry(main) implementation 0x635dc9f4 directly, records phase 0x14 with 0x11a and returns the second report's status with r4-r12 restored. liro.ko enters entry(pre) and entry(main) in ARM with r0=0 after checking ORIL version 4 and copying 0x344 service-table bytes to 0x635c60d8. It ignores both return values and needs r10 preserved across entry(pre). The raw header entry stores 0xff at 0xfff07d21 and branches to ARM 0xffff0000."
 evidence = ["E1908"]
+
 [[claim]]
 id = "C213"
 entities = ["qemu.avcam-map"]
@@ -2096,6 +2258,7 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "ORIL entry(pre) (ARM 0x635c6044, Thumb body 0x635dc810) is called by liro.ko .init.text+0x440 in ARM with r0=0 after the service table is filled, and the caller discards the result. In 60 Unicorn runs over 15 fixtures, two register seeds and both LR parities, it returned r0=0x635c6058 with r4-r12 and SP preserved, at most 0x90 bytes of stack. Incoming r0-r3 are ignored. No CRE, message-service or arch_va_to_phys result changed its return value, device sequence or object creation, and a zero PA is programmed unchecked. In those runs its writes outside the stack went only to the phase record 0x64504130, the read-back word 0x6450413c, message buffers and the 0xF0102000, 0xF30A1000 and 0xF3400000 register pages. Every data-dependent branch outcome was reached. The two status polls have no timeout."
 evidence = ["E1918", "E1907", "E0765"]
+
 [[claim]]
 id = "C214"
 entities = ["qemu.avcam-map"]
@@ -2109,6 +2272,7 @@ entities = ["qemu.avcam-map", "qemu.handover"]
 status = "verified-offline"
 text = "The av-cam runtime work-DMA driver (pbl_dmac, units 0xF0102000/0xF0103000, 16 channels) takes a channel semaphore on open, programs +0x110 and a callback in set_func, writes {dst,src,ctrl} to +0x104/+0x100/+0x10c and sets +0x110 bit 0 in set_start, and reports busy as status 3 (+0x110 bit 0). IRQ 173+ch (14 channels) calls the callback with U+0x0c bit c. The synchronous channel-6 copy polls with no timeout. The driver issues no cache maintenance; client buffer maintenance is attributed only one call level deep."
 evidence = ["E1917", "E1907"]
+
 [[claim]]
 id = "C140"
 entities = ["qemu.avcam-map"]
@@ -2122,6 +2286,7 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Two original image scaling reports distinguish the sign bits of wrapped coordinate sums and a zero priority byte after a 25-byte record copy. Twenty-four bounded cases verify the gates and operands."
 evidence = ["E1879"]
+
 [[claim]]
 id = "C142"
 entities = ["qemu.avcam-map"]
@@ -2150,14 +2315,12 @@ status = "verified-offline"
 text = "The ILCE-6400 kernel calls gic_init(0, 29, 0xf8001000, 0xf8000100), so Linux IRQ n is GIC INTID n and the 0xf8000110 word that liro's isr_wrapper writes is the GIC EOI register. def_inh reaches subsys_request_irq, which routes the line to 1 << cpu and installs handle_simple_irq with a non-threaded action (flags 0x10020) and IRQ_NOAUTOEN. The request writes no GIC enable bit; av-cam's ena_int does. isr_wrapper runs the Thumb handler on the record's CPU, then writes the EOI. On another CPU it returns IRQ_NONE with no EOI. CamPig IRQs 35, 36 and 37 dispatch tagged statuses through a 16-entry mask-inclusion table at 0x641dcc10. Matching delegates are copied under liro spin lock 0x13 and invoked after the unlock. SIO 201..205 call slot ch of 0x6439f1e4 with class 0, 1 or 2. A linked kernel, liro.ko and av-cam replay passes 46 checks."
 evidence = ["E1963", "E1906"]
 
-
 [[claim]]
 id = "C907"
 entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "The ORIL entry(main) reads no register argument. It records phase 2 with 0xc6, calls the ARM helper 0x635c60a8 and discards its result, calls each word of an empty first array and then the 632 Thumb words at 0x63dca700 in order with r0=1, r1=SP+4 and r2=SP, stores 0 to 0x635c60a4, calls 0x635dcbbc and 0x63c01dd8, and records phase 0x12 with 0xe5. It returns the second report's status with r4-r12 restored. The callbacks and the two callees are declared boundaries."
 evidence = ["E1964", "E0765"]
-
 
 [[claim]]
 id = "C145"
@@ -2187,7 +2350,6 @@ status = "verified-offline"
 text = "Three original split-copy windows calculate strip counts and preserve prepared geometry records. Fifty-five bounded runs distinguish the 8,188 and 8,128 steps. The encoded length producer remains open."
 evidence = ["E1891"]
 
-
 [[claim]]
 id = "C149"
 entities = ["qemu.avcam-map"]
@@ -2209,7 +2371,6 @@ status = "verified-offline"
 text = "Two original routines compute binary32 strip sizing and prepare rotated rectangle pairs. A separate caller assembles two source records. The replay verifies 36 native returns and 12 bounded handoffs."
 evidence = ["E1894"]
 
-
 [[claim]]
 id = "C152"
 entities = ["qemu.avcam-map"]
@@ -2230,7 +2391,6 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "The existing E1853 Still extent entry now has 320 complete returns across seventeen of its nineteen selectors. Seven additional routes establish geometry rules for rounding, minimum margins and stock width-height pairs."
 evidence = ["E1899"]
-
 
 [[claim]]
 id = "C155"
@@ -2260,14 +2420,12 @@ status = "verified-offline"
 text = "Thirty-three native windows verify face report operands, the local human-body count, the expiry comparison and the proxy-image selector. These extend the existing DRT, CompFace and PROXYPin evidence."
 evidence = ["E1923"]
 
-
 [[claim]]
 id = "C159"
 entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Six existing settings writers now have exact input widths, ordered state writes and native returns established for 10,024 calls. The evidence includes byte-domain sweeps and both orderings of still and movie stabilization settings."
 evidence = ["E1924"]
-
 
 [[claim]]
 id = "C908"
@@ -2276,14 +2434,12 @@ status = "verified-offline"
 text = "av-cam's cache_flush_range(pa, n) runs liro.ko into kernel arch_phys_to_cache, v7_dma_clean_range (DCCMVAC per 32-byte line) and l2x0_clean_range (PL310 +0x7B0, then sync); cache_inv_range uses v7_dma_inv_range and l2x0_inv_range (+0x7F0 on partial edge lines, +0x770 otherwise). 0800_appli/setting/kemco.txt and physical /proc/cmdline fix adrs_conv.debug=1, adrs_conv.null=Y, cache_l2x0.wait=3, mt_uc=0, l2off=0, lim0=0x14000000 and lim1=0x80000000: the av-cam window (type-9 reserve) is cacheable lowmem at VA = PA + 0x60000000, PA 0 returns silently with no operation, and uc-pool addresses return after printk+__backtrace. Linked Unicorn replays close all five runtime pbl_dmac client buffer paths (RcFill ch 8/10..15, SPDIF :uc ch-6 copy, UART2/3 FIFO DMA, SIO Backup_read clear + dirty-gated flush, and latent [Setter] ch-7) plus both runtime 0xF30A1200/0xF30A1280 drivers (AIF IIB rows 41/42 including dest==3 constant-fill mode on 0xF2802000 and RcFill ch 11, corroborated by E2291 Live View +0x21c/+0x29c diffs), promoting S1A ABI dma-coherency to SPEC_READY (17/17 ABI items)."
 evidence = ["E1965", "E3000", "E1917", "E1907", "E2291", "E0401"]
 
-
 [[claim]]
 id = "C909"
 entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "A pilot ledger records the complete local contract of 200 av-cam leaf functions (199 in shard 9R, one in 1C) as SPEC_READY. Each body was decoded by recursive descent from an entry that a confirmed BL targets, every path was derived symbolically (361 paths), and the contract was replayed against the original bytes in Unicorn on 14,717 path, boundary, alias and random inputs with every register, flag and 168,532 memory accesses compared. Of the 58,144 index rows 2,381 are call-free bounded bodies and 1,711 contracts survive replay, 600 of them admissible; the method does not reach the 53,493 rows that contain a call. A contract states reads, writes and results of the instructions only, not callers, meanings or device side effects."
 evidence = ["E1966", "E0779"]
-
 
 [[claim]]
 id = "C160"
@@ -2306,14 +2462,12 @@ status = "verified-offline"
 text = "Two original routines prepare aspect-ratio inputs and publish different rectangle layouts. A third packs two picture-area records. The 144 native returns check the exact output bytes for all three routines."
 evidence = ["E1927"]
 
-
 [[claim]]
 id = "C163"
 entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Nine original functions transfer one photographic setting byte into separate 32-bit state fields. Their native replays cover every byte value and verify the complete writes and native returns."
 evidence = ["E1928"]
-
 
 [[claim]]
 id = "C164"
@@ -2440,7 +2594,6 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Four shard 2D diagnostic tags are replayed from original code in 43 bounded cases. The SFRa helper 0x63a85488 returns 0 for err 0 and otherwise tail-calls the stub logger 0x63c154f4, which returns 0. ProcessOverExecute 0x638e4b84 logs RCH or RCV when request bits overlap the state bytes, then ORs them in. The SDF log 0x636cb64c picks the RCV format for codes 0x0056000f and 0x00560013, and its name lookup gives 38 named message ids out of 65,536. Both updateSaResult copies return 8 on handle 0xffff, and their ready paths are replayed up to three unread callees."
 evidence = ["E1967"]
-
 
 [[claim]]
 id = "C911"
@@ -5549,6 +5702,41 @@ text = "The ILCE-7M3 power-off CaptureManager capture of C929 waits in CaptureUt
 evidence = ["E0801", "E0800", "E0790", "E0786", "E0789:qemu-f01", "E0785", "E0757:dfe"]
 
 [[claim]]
+id = "C933"
+entities = ["qemu.a7m3-boot", "qemu.submicro"]
+status = "verified-offline"
+text = "ILCE-7M3 4.04 card detect: mcmn_drv.ko mcmnd_core_getmmccddata reads MODEREAD 0xF2915010 bit 24 for MMC0/RM1 and bit 26 for MMC1/RM2 (MMC2 always present); mmc_drv slot 1 is the PCI reader; av-cam's link-mode-1 decoder takes sub-micro slot A byte 2 bit 4 as media A and bit 5 as media B and reports media to kernel queue 0x0028017C (0x63A90B0C). With the opt-in a6400-sd slot on mmc0 (bit 24 and slot A byte 2 bit 4), a SHA-256-checked 4 GiB SDHC FAT32 image hot-attached over QMP after loadvm (qemu_media sd-attach; run.sh SD_SLOT=empty keeps savevm usable) is mounted by the stock driver (MMCD_IOCTL_MOUNT, mmca10: p1), shown as SLOT 1 instead of the blinking NO CARD (0/12 vs 7/12 screendumps), and receives the firmware's AVF_INFO image database and PRIVATE/M4ROOT and AVCHD trees (systemKind ILCE-7M3). The guest exposes the card as /dev/mmca 250:10 and /dev/mmca1 250:11, the node Mod Loader v2's card_read expects; an SD-staged read-only diagnostic copied with busybox dd into /tmp_network runs and exits 0. No /mods/ autoloader exists in the stock firmware; Mod Loader v2 (open_item hook, core structure offsets) and the IMX284-pinned Open Gate tables are not ported to 4.04 (qtest, QMP, run receipts, host read-only card inspection)."
+evidence = ["E0805", "E0650", "E0801", "E0791"]
+
+[[claim]]
+id = "C934"
+entities = ["qemu.a7m3-boot"]
+status = "verified-offline"
+text = "ILCE-7M3 4.04 persistence from the SD card needs no kernel change: the E0681 user-space design (mlv2_sd_boot_hook.so in /etc/ld.so.preload, matched to /usr/bin/im.elf, forking /setting/mlv2_sd_boot.sh; mlv2_card_read.elf on /dev/mmca1 250:11) applies to 4.04, whose init has the same /setting/env.txt, mode/dmode and bootin.elf hooks and mounts /etc (nflasha10) and /setting (nflasha2) as rw vfat while /tmp_bt is a read-only directory. Built unchanged with host clang and a single-object linker, checked in Unicorn, and run with the new worker sd_boot_ilce7m3.sh (tmpfs at /tmp_bt, SHA-256-pinned MLV2.TAR, one read-only diag member instead of the unported guard) in sony-a7m3: an install into the disposable /setting and /etc persists across cold boots, im.elf loads the hook, the detached worker verifies and runs the diagnostic (exit 0) and reports card removal; MLV2.OFF, /setting/disable_sd_boot and a missing card stop it, and uninstall restores the stock files. The physical install path (Jiritsu on the ILCE-6400A), the guard and the usb_extcmd.ko ABI of 4.04 remain unqualified; with warm.mode=2 the hook would run only on cold boots (inferred from the ILCE-6400, C38)."
+evidence = ["E0806", "E0805", "E0681", "E0418:b-userspace", "E0789:ilce-7m3"]
+
+[[claim]]
+id = "C935"
+entities = ["qemu.a7m3-boot"]
+status = "verified-offline"
+text = "Mod Loader v2 runs on ILCE-7M3 4.04 in QEMU. The 4.04 menu is an older build of the ILCE-6400 PAS_MenuListTab code: set_root 0x5828CA and refresh 0x582A20 have the same shape with other constants (root at menu+0x181AC, frame 0x5C/0x10), and the enter hook is PAS_MenuListTab::openLevel2Popup 0x582FD0, which ViewSettingMenu 0x21F0E0 calls under the ILCE-6400 enter_selected conditions. Menu members moved (tab 0x1D4, page 0x1D8, row 0x1DC, title 0x542C, rows 0x9298 stride 0x10A8, labels +0x7A8/+0xB18); CmnViewSettingNode did not. Guard, shim and core built for MLV2_TARGET_ILCE7M3 (other targets byte-identical) pass Unicorn runs on the real 4.04 hook sites; in cold boots the SD worker's guard check reports a stock im.elf, guard install freezes 176 threads and installs, a seventh Mods tab runs hookless SMOD v2 test mods from the virtual card as a switch (ON/OFF), an action item (runs, posts the MENU key through the 4.04 EventManager::push, shows Active, stops) and an SMNU submenu (entered through the native PAS_MenuListTab refresh 0x58308C; options, live cfg, Mod Status, Back), card removal switches it OFF and restores the stock menu, reinsertion re-checks the hash and restores the tab, and MLV2.OFF, a changed archive, no card and /setting/disable_sd_boot leave the stock menu. /dev/mmca1 exists before the card mounts, so the worker waits up to 120 s. No qualified one-time write path exists for this body: the ILCE-6400/6400A ones use Senser/Jiritsu service mode, and 4.04 libJiritsu.so and usb_extcmd.ko are different builds (Unicorn, QEMU run receipts, screenshots)."
+evidence = ["E0807", "E0806", "E0805", "E9103", "E9203", "E0517", "E0518", "E0523", "E0681", "E0090"]
+
+[[claim]]
+id = "C936"
+entities = ["qemu.a7m3-boot"]
+status = "verified-offline"
+text = "Validated only in QEMU and Unicorn, nothing run on a camera. A one-shot launcher (ram_launch_ilce7m3.sh) loads Mod Loader v2 on ILCE-7M3 4.04 into im.elf and a tmpfs without /setting or /etc/ld.so.preload: it refuses to run outside tmpfs or over a persistent install, requires guard check stock before install and hooks=v2 shim=shim after it, and records /etc/ld.so.preload and a /setting manifest before and after (unchanged in run145, where the seventh Mods tab and a test mod ON/OFF worked; the cold boot run146 was stock). Its DT_INIT constructor (jiritsu_ram_loader_ilce7m3.S) only vforks, setsids, closes fds and execs the script; in QEMU it was triggered by LD_PRELOAD as a stand-in for USB. The 4.04 libJiritsu.so has the ILCE-6400A command structure at other addresses (dispatcher 0x6735, adj_cmd_set_file2 0x5E20, dlopen 0x60F8) and mounts /dev/nflasha6 read-write vfat (sync) and writes and fsyncs libJit.so there before dlopen, so a libJit.so route is never zero-write. RearLcd60fps built for TARGET_ILCE7M3 (Backup_read hook at libbackup.so+0x1204 with the ILCE-6400 prologue, no live apply) overrides only BK4 0x01071489 in Unicorn on the real 4.04 libbackup.so at two bases; in QEMU the core relocated the hook to the live base, 714 real calls passed through it and OFF restored the stock bytes, after fixing a one-byte log-buffer overflow of the first build (Unicorn, QEMU run receipts)."
+evidence = ["E0808", "E0807", "E0740", "E0554", "E0643", "E0681"]
+
+[[claim]]
+id = "C937"
+entities = ["qemu.a7m3-boot"]
+status = "verified-offline"
+text = "Validated only in Unicorn and QEMU, nothing run on a camera. A self-contained ILCE-7M3 4.04 RAM kit libJit.so (ram_kit_ilce7m3.c) carries the pinned one-shot launcher and the read-only card reader itself, because the 4.04 /tmp/jiritsu/ramdsk exists only inside SET_FIRM: its constructor forks twice, refuses unless uid is 0 and /tmp_bt is not already a mount point, mounts its own tmpfs on /tmp_bt, creates the two kit files there with O_EXCL and executes the launcher, with no other system call (Unicorn). The launcher now locks itself when /etc/ld.so.preload or the /setting manifest differs before and after the install (sd-disabled, the core switches mods off and restores the stock six tabs), so the seventh Mods tab is the only result signal and no result file is written. In QEMU, with an LD_PRELOAD stand-in for the Jiritsu SET_FILE2 load, run155 showed the Mods tab and Hello A7M3 ON/OFF with the state unchanged and a second trigger doing nothing, run156 (writes to /setting during the install) locked to the stock menu, and /dev/nflasha6 kept the same SHA-256 in both runs."
+evidence = ["E0810", "E0808", "E0807", "E0219"]
+
+[[claim]]
 id = "C7000"
 entities = ["qemu.avcam-map"]
 status = "verified-offline"
@@ -5618,7 +5806,6 @@ status = "verified-offline"
 text = "Bounded Unicorn 2.1.4 original-code replays (zero synthesized callee returns) close all 10 remaining Shard 2E MMIO pages to SPEC_READY (26/26 = 100%): 0xF3400000 (all 86 inputs of pbl_clkctl TBH switch 0x639f2de8 across 5 PLL blocks and both chip-revision branches, refining case 1 +0x010 = 0x1000), 0xF3402000 (SYSV wrappers 0x63d6705c..0x63d671a0 and sign-magnitude 21-bit +0x02C codec matching live hardware 0x0002BFE6 in E2291), 0xF3440000/0xF3441000/0xF3445000 (all 1,210 VPH leaf accessors 0x63a23678..0x63a288fe plus packed-table helpers), 0xF3442000/0xF3443000 (all 8 pbl_dcd accessors on units 10 and 11), and 0xF3502000/0xF3503000/0xF3506000 (DST_HV/DST_H/DST_V constructors 0x63a10a20/0x63a0fc5c/0x63a0fe2c and 18 inner leaf methods 0x63d6e45a..0x63d6ea18), while promoting 2E function 0x6375704c to DECOMPILED."
 evidence = ["E6003", "E2291", "E1843", "E1807", "E1787", "E0778"]
 
-
 [[claim]]
 id = "C7006"
 entities = ["qemu.avcam-map"]
@@ -5653,7 +5840,6 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Whole-image MOVT scans (0 hits across 0xF240/0xF380/0xF381/0xF385/0xF388/0xF390/0xF391/0xF395/0xF398) and bounded Unicorn 2.1.4 original-code replays (zero synthesized callee returns) close all 22 Shard 2F MMIO pages to SPEC_READY (22/22 = 100%): 0xF2405000 (all 15 pure-MMIO SIO leaves 0x63a5b6ec..0x63a5baaa across channels 0..4), 0xF3800000/0xF3900000 & 0xF3801000/0xF3901000 (5-channel AIF units 0/1 and 21-setter two-unit block), 0xF3802000/0xF388C000/0xF388D000/0xF388E000 (pbl_dce units 4, 5, 10 and pbl_dcd unit 2), 0xF3810000..0xF3917000 (SPICA units 0/1 2D Q11 cubic bivariate polynomial engine and AIF windows 0x33..0x38), 0xF3850000..0xF3951000 (all 64 APL sub-functions in 0x63751294..0x63751ff4 plus 0x6374f904), and 0xF3880000/0xF3881000/0xF3980000 (RC0/RC2 HV/H/V constructors 0x63e2ea84..0x63e2ecc4 and AIF ch 25..28 matching live-camera Live View diffs in E2291), promoting 13 2F functions to SPEC_READY and 0x637570ec to DECOMPILED."
 evidence = ["E6004", "E6003", "E2291", "E1843", "E0775", "E0728", "E0618", "E0526:qemu"]
-
 
 [[claim]]
 id = "C7010"
@@ -5696,7 +5882,6 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "4-binary linked Unicorn 2.1.4 execution (av-cam.bin + osal_uipc.ko + liro.ko + backup.ko initialized against CX62600_UC2.bin, zero unlinked service stubs) proves 16 additional Shard 2E functions to SPEC_READY across all branches (0x6365c4a0, 0x636cea50, 0x6375704c, 0x6383b4f8, 0x639dc90c, 0x639e5982, 0x639edac8, 0x639efb9c, 0x63a235e0, 0x63a2b350, 0x63a2be1a, 0x63a6c62c, 0x63a6d1ae, 0x63a95b3c, 0x63a9b084, 0x63a9b1ec -> 39/50 SPEC_READY), replays the remaining 11 Shard 2E functions to DECOMPILED (0 UNMAPPED, 0 LOCATED), and promotes all 6 remaining LOCATED Shard 2E tags (AIP, AVIO, PNL, SYSND, SndINF, SndRMC) to DECOMPILED."
 evidence = ["E6005", "E6003", "E6002", "E6001", "E6000", "E3002", "E1969", "E1843"]
-
 
 [[claim]]
 id = "C1974"
@@ -5747,7 +5932,6 @@ status = "verified-offline"
 text = "5-binary linked Unicorn 2.1.4 execution (av-cam.bin + vmlinux.bin + osal_uipc.ko + liro.ko + backup.ko initialized against CX62600_UC2.bin and kemco.txt memrsv= regions, zero unlinked service stubs) promotes Shard 2F tags SIO and SPI from DECOMPILED to SPEC_READY (including a full mode-1 async SPI worker iteration 0x63a5df40 -> 0x63a5e046 through liro_osal_rcv_msg_tmo -> osal_rcv_msg_tmo), proves 43 additional Shard 2F functions to SPEC_READY across all branches (13 -> 56 / 94), and replays the remaining 38 Shard 2F functions (including legacy MMIO dumpers 0x63a5bd4c..0x63a5c0a4 and 0x639f02d0 triggering vmlinux arch_phys_to_noncache printk error -> 0) and all 9 LOCATED Shard 2F tags (BL, BT, Glee, GleeInput, GleeOutput, GleePower, RcvINF, RcvRMC, glee_drv) to DECOMPILED."
 evidence = ["E6006", "E6004", "E3000", "E3002", "E2736", "E1969", "E1843", "E0784", "E0526:qemu"]
 
-
 [[claim]]
 id = "C4007"
 entities = ["qemu.avcam-map"]
@@ -5768,7 +5952,6 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "5-binary linked Unicorn 2.1.4 execution (av-cam.bin + vmlinux.bin + osal_uipc.ko + liro.ko + backup.ko with CX62600_UC2.bin, kemco.txt memrsv= regions, and TPIDRURO TCB pointer, stub_hits == []) promotes 4 Shard 2E tags from DECOMPILED to SPEC_READY (AIP 10/10 strings across 9 functions, PNL 37/37 strings across 11 functions on inactive/null/active callback paths, SYSND 11/11 referenced strings across 5 functions via vmlinux arch_phys_to_cache, and SndRMC 16/16 functions -> 6/10 SPEC_READY) and 8 Shard 2E functions from DECOMPILED to SPEC_READY (0x6365323c, 0x63854690, 0x639edd78, 0x639f1576, 0x63a2b4d8, 0x63a9bacc, 0x63a9bdec, 0x63afa668 -> 47/50 = 94% SPEC_READY)."
 evidence = ["E6007", "E6005", "E6001", "E3000", "E3002", "E0651"]
-
 
 [[claim]]
 id = "C7018"
@@ -5924,13 +6107,54 @@ status = "verified-offline"
 text = "7-binary linked Unicorn 2.1.4 execution (+ utimer.ko 10bf86d6 on OSAL sync queue 0x00910042, dmm.ko c5cb6257 dmm_direct_call slot +704, cross-linked backup.ko Backup_write_async 0x001528a4, and kemco.txt memrsv=704M@0x14000000:uc -> VA 0x74080000) promotes Shard 2F tag BT (all 6/6 functions 0x6376ab44..0x6376bb20 incl. 12 sb_mode x scale_mode branches of 0x6376af98 and ROI scaler 0x63cd3424 -> 20/20 = 100% of code-referenced S2F tags SPEC_READY) and all 5 remaining non-dumper Shard 2F functions (0x6374f870, 0x639c67e4, 0x639c71f4, 0x639c72b0, 0x63a1fb54 -> 87/94 SPEC_READY, leaving only the 7 legacy console MMIO dumpers where vmlinux arch_phys_to_noncache returns NULL as DECOMPILED) with zero synthesized callee returns."
 evidence = ["E6010", "E6008", "E6006", "E1843"]
 
-
 [[claim]]
 id = "C4010"
 entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Six-binary DMM-linked Unicorn replay (dmm.ko + DmmConfig.bin + utimer.ko + osal_uipc.ko + liro.ko + backup.ko, stub_hits == []) boots CdCtrl_StartupInit (0x639f4eac, UIPC queues 0x00640100 and 0x00000101, job table 0x6403dbe0), executes 305/305 (100.00%) algebraically feasible instructions of seq_brcEncode (0x638bc6e8, proving 0x638bc8a8..0x638bc8b4 infeasible by unsigned fp > 0x3e8 => fp - (fp >> 4) >= 0x3aa != 0 and sole 0 return in 0x635cccf0) to close 20/20 (100.00%) S2A functions to SPEC_READY, replays 64/64 (100.00%) instructions of seq_panoramaClippingDecode (0x638bd480) on a Sony-generated JPEG header to SPEC_READY, and replays 535/535 (100.00%) instructions across all 4 [TRK]: [PMV] functions (0x6376975c, 0x637697a4, 0x637697e0, 0x63769904) with real dmm.ko PA 0xfe3d0000 and genuine osal_uipc.ko 0x000b047e slab exhaustion to SPEC_READY."
 evidence = ["E4010", "E4005", "E4001", "E2725", "E2256", "E2254", "E1784", "E0764"]
+
+[[claim]]
+id = "C4013"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "On av-cam.bin dd8f8d0c, S2A tags RECPin, seq_panoramaParallelStitch and RE were re-baselined with no state change (all remain DECOMPILED). RECPin: the sole tagged string 0x63f2fff4 is loaded by LDR 0x6393a900 + add r0,pc 0x6393a902 in function 0x6393a7ac, and the index has 0 string_ref rows for it, so the earlier zero-reference census was a false negative. seq_panoramaParallelStitch: all 12 strings at 12 LDR/LDR.W + add(,pc) sites in function 0x638cc738, all reaching log sink 0x638ca678 (shared tails 0x638cc7fe/0x638ccc84/0x638ccfae); every source-file load resolves to still_seq_panoramaStitch.cpp at 0x63f20b17. RE: 30 strings at 33 sites in 15 functions (VDF 2/2, VEF 30/27, SFR 1/1), all reaching the no-op discard stub 0x63c26e94, so no downstream log sink is reachable in-image; the old sink 0x63c154f4 is an interior instruction of 0x63c154c8. The two RE thunks 0x6374a368/0x6374fc74 are indexed 2 bytes late. The same whole-image census (calibrated on TRK = 582 sites/338 distinct strings) finds 0 sites for all 23 UNMAPPED tags, which stay UNMAPPED. No SPEC_READY claim: linked-VM binaries are absent."
+evidence = ["E4013", "E1841"]
+
+[[claim]]
+id = "C4014"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "On av-cam.bin dd8f8d0c, S2A tags CDIAG and DBGCMD were re-baselined with no state change (both remain DECOMPILED). CDIAG: 37 tagged strings at 44 LDR/LDR.W + add(,pc) sites in 29 functions, every site passing r0=format to the 8-byte discard stub 0x63c26e94, so no downstream log sink is reachable in-image; only 27 of the 44 sites have string_ref rows (17 missing), strings 0x63f71365 and 0x63f7161e have zero references, and index function row 0x63a0f390 overextends past its body end 0x63a0f5fe (literal pool at 0x63a0f684, two tiny helpers 0x63a0f65c/0x63a0f674). DBGCMD: 89 tagged [ADF][DBGCMD] strings at 91 sites in 79 true handler entries, all BL 0x63c26e94; nine handlers are indexed 2 bytes late (e.g. true entry 0x6360b0b4 vs index 0x6360b0b6), proven by the adf console table at 0x6452aecc registered by 0x6360e04c (BL 0x636427f8) with rows 0x6452af88..0x6452bab0 and 75/79 handlers having a direct row. The same census finds 122 distinct [ADF][DBGCMD] strings at 136 sites, so 33 strings / 45 sites remain untagged (coverage gap, not promoted). No SPEC_READY claim: linked-VM binaries are absent and the sink is a discard stub."
+evidence = ["E4014"]
+
+[[claim]]
+id = "C4015"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "On av-cam.bin dd8f8d0c the Shard 2A DBGCMD string ledger is closed to the image surface: 122 distinct [ADF][DBGCMD] strings at 136 LDR+add(,pc) sites (every target an exact string start, zero absolute pointer words) in 101 true handler entries, all 136 sites loading r0 with the format pointer and BL 0x63c26e94 (the 8-byte discard stub), so no downstream log sink is reachable in-image; 97 handlers have a direct row in the adf console table 0x6452aecc and the only four without one are the same helpers/wrappers as E4014 (0x6360c71c, 0x6360cda8, 0x6360e26c, 0x6360e414). The 33 strings / 45 sites E4014 left untagged resolve to 28 handlers: 27 console commands (countq, ctime, eboot, ghsid, gmem, gmix, gzoom, rpinc, rpindc, sagclink, santi, secho, sfade, shon, shson, sint, slimit, smanlink, smix, source, spath, speak, srlmode, sshoe, ssreqp, strim, stype) plus the 0x6360e414 wrapper. Root cause: tools/research/avcam_image.extract_strings rejects any NUL-terminated run with a byte outside 0x20..0x7e, so all 33 (ending in a newline) are absent from string, string_ref and string_tag; the same measurement over data/rodata counts 21,112 accepted runs (exactly the index count), 4,022 lost runs, 2,988 of them tagged, 3,689 tag occurrences over 148 tags, and 83 tag tokens absent from the index denominator (not rebuilt here; E4015 section 5). A second gap: string_ref has only 29 (function,string) rows for the 89 already-tagged DBGCMD strings (91 sites / 79 handlers). DBGCMD stays DECOMPILED (discard stub, linked-VM binaries absent); the full 136-site ledger is docs/avcam-map/dbgcmd-site-ledger.jsonl."
+evidence = ["E4015", "E4014"]
+
+[[claim]]
+id = "C4016"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "On av-cam.bin dd8f8d0c, S2B tag NSX_OPD was re-baselined with no state change (stays DECOMPILED). The earlier E4007/E4009 VAs belong to the 90d515cf build and do not carry this consumer set. The live surface is 59 indexed [NSX_OPD] strings, 58 referenced by 59 LDR/LDR.W + add(,pc) sites in 14 functions with 0 absolute pointer words; 0x63f0818a (FRM start unknown) is an orphan, and 0x63f0496a has two sites, the second statically unreachable. Consumers: 0x63775f64 IDT[0x10][1] fetch wrapper, 0x63776334 AFMAP window-3 set/start, 0x6377648c CC/EC and RCRAW calc, 0x637767e4 LC calc, 0x637769c0 FC calc, 0x63776be0 rcraw SGC size calc, 0x63776c30 FC set, 0x63777138 PBL start/AIF_START for W0..W4/R0, 0x63777454 (pre-prologue entry of 0x63777458) ddl_set_rcraw_params, 0x637775c4 FRM calc, 0x63777694 FRM set, 0x6378735c FOPD AIF status/clear, 0x63787884 FRM set SGC, 0x63787a08 VATR released. Reports reach the real logger 0x637732f8, not the S2A discard stub; callers include S:A_KickFOPD 0x63b45f1e, E:A_KickFOPD 0x63b462a8 and E:S_KickFOPD 0x63b47898. 0x6377648c and 0x637769c0 log a null-pointer report then null-dereference; 0x6378735c clears AIF bits on a -7 status and writes 0xf3020754/64/74=0x33f3ffff. Bounded av-cam-only Unicorn replay reaches 829/914 (calc) and 711/908 (PBL/AIF/FRM) with stubs, so no SPEC_READY claim."
+evidence = ["E4016", "E0563", "E4007", "E4009"]
+
+[[claim]]
+id = "C4017"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "On av-cam.bin dd8f8d0c, S2A tag RECPin was re-baselined with no state change (stays DECOMPILED). The index row 0x6393a7ac (1224 B) is not a function: 0x6393a7ac is word 74 of the 92-word literal pool 0x6393a688..0x6393a7f8, loaded by ldr r1,[pc,#0x340] at 0x6393a468 / add r1,pc at 0x6393a46c to 0x64375a44, and its halfword 0xb5d4 decodes as a false push prologue. The true body is 0x63939b24..0x6393ac7c (4440 B, pop.w {r4-r11,pc} at 0x6393ac00), 1419 instructions, 125 ldr [pc] sites over 122 pool words (3 raw constants), 22 distinct strings, source name SyncYCOut.cpp. The sole RECPin format 0x63f2fff4 sits at ldr 0x6393a900 + add 0x6393a902 and is the r5==1 branch of a 4-slot loop (slot 0 EE, 1 REC, 2 PROXY, 3 4K EE; geometry 0x643761b0 + 0x3c*slot, vx/vy/rx/ry = +0x20/+0x22/+0x14/+0x16), guarded by 0x63d4f3ba(index) in {1,2} and sign bit 7 of [sb+3] with sb = *(0x645c61d0); reports queue through 0x6394ec5c (memset, vsnprintf 0x63ace2fc, levels 1/3 via 0x6394e4e4) and the local chain does not print. Callers are bl 0x63939b24 at 0x63907f7a and an unindexed b.w tail call at 0x63930a5a. A bounded image-only Unicorn replay covers 84/100 conditional branch sites (687 taken / 529 not-taken), 29/67 unconditional branches, with 80 distinct stub targets (70 exercised), so no SPEC_READY claim."
+evidence = ["E4017"]
+
+[[claim]]
+id = "C4018"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "On av-cam.bin dd8f8d0c, the five Shard 2A zero-site tags seq_bigImageClippingDecode, seq_bigImageEncode, seq_bigImageResizeEncode, seq_makePanoramaMakerNoteData and seq_panoramaResize were re-baselined and stay UNMAPPED. All 17 tagged strings (0x63f2110b/3f/75/b2, 0x63f208eb/092f/095b/0989/09c4/0a00, 0x63f2081e/085d/089e/0a2d, 0x63f210d7, 0x63f20b34/0b69) have no consumer: a whole-image scan at every even halfword offset finds 0 LDR/LDR.W-literal + add(,pc) pairs (143,909 pairs, a strict superset of the index's 109,599 with 0 index-only), 0 ADR/add.w-pc targets, 0 merged MOVW/MOVT constants and 0 base+imm12 hits while probing every interior byte; a byte-offset word pass finds 0 aligned 4-byte pointer words and 6 unaligned 4-byte coincidences that all start mid-instruction and land on interior bytes (3 in seq_bigImageEncode strings, 1 in seq_bigImageResizeEncode, 2 in control-string interiors), none a reference. Ghidra xrefs are empty for every string. The scan reproduces all 12 seq_panoramaParallelStitch control sites (9 LDR.W + 3 LDR16), and the PanoramaResize/PanoramaResizeEncode stage call-site strings also have 0 sites while the PanoramaStitch sibling is live (0x63f1fb41 = 5, 0x63f1fbec = 1 at 0x638c96fc). These are orphan static formats of code not linked into this image; a consumer outside the image remains possible."
+evidence = ["E4018"]
 
 [[claim]]
 id = "C6011"
@@ -5945,6 +6169,525 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Linked Unicorn Function Scale Engine v4 DECOMPILED ledgers (docs/avcam-map/linked-v4-decompiled-functions-1..4.jsonl) promote 6,809 disjoint shard-9R functions (0x635c8480..0x63dca648) from UNMAPPED to DECOMPILED with complete local CFG, stack-frame, register/field, and direct-callee decode plus 93,131 / 492,671 instructions executed across 9,416 clean 6-binary linked Unicorn runs (8,539 combined Linked v4 rows verified with 0 diffs)."
 evidence = ["E7035", "E7034"]
+
+[[claim]]
+id = "C3010"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "On av-cam.bin dd8f8d0c, S2C tag GOLFSHOT (64 indexed [GOLFSHOT] strings, 0x63f23873 and 0x63f2b0cb..0x63f304d4) was promoted LOCATED -> DECOMPILED: all 64 strings resolve to 77 LDR/LDR.W+ADD-pc sites in 13 consumer functions (0 missing, 0 absolute words), grouped as FREE_ERR SSP_IMAGE 0x638de82c/0x6391c678; SA_LPF/SA_BGEST/SA_SSP and vfc2indx 0x63906168/0x63906348; ALOCK_ERR/timing 0x63918018; ADF_START 0x63919674; ADF_STOP/ANALYZE 0x63919b90/0x6391a6ac; HSPre/HSEnd 0x6391c678/0x6391ce38; GolfBgest 0x6391d408; GolfSsp 0x6391ff90/0x639208c0; GS_Apl_Wrapper 0x6393b784. All reach the print helper 0x6394ec5c. Index corrections: 0x639208c0 begins in a literal pool (real code at 0x639208cc, sharing the 0x5b4 frame and epilogue 0x63921e82 with 0x6391ff90), and the string_ref row for 0x63f2d644 at 0x6391a8ac is false (its real consumer is 0x639211a4). Four workers and four independent read-only verifiers re-decoded every site; no site reverted."
+evidence = ["E3010"]
+
+[[claim]]
+id = "C3102"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "6-binary LinkedHarnessV3 + dynamic scalar-read probing and decode_local_cfg_v2 verification eliminate all 46 remaining S1A UNMAPPED functions (unmapped: 46 -> 0, located: 0), promoting 16 single-body S1A functions to SPEC_READY (3 UNMAPPED -> SPEC_READY [0x63793d5c, 0x63b0c204, 0x63b18608] + 13 DECOMPILED -> SPEC_READY, 89 -> 105, container_gap <= 46 B) and 43 S1A functions UNMAPPED -> DECOMPILED (91 -> 121), leaving 0 UNMAPPED and 0 LOCATED items across all of S1A."
+evidence = ["E3102", "E3100", "E3005", "E3003", "E7027"]
+
+[[claim]]
+id = "C3011"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "On av-cam.bin dd8f8d0c, S9R tag `d` was promoted LOCATED -> DECOMPILED: a raw Thumb decode of every indexed function finds 65 LDR+ADD(PC) sites over 59 of the 64 indexed [d] strings in 24 functions (index string_ref records only 34 sites/32 strings; 31 sites are 2-mod-4 ADDs); every site's pool word plus the same-register ADD rd,pc reproduces the string VA and the following branch is BL 0x63d6c784 (variadic logger wrapper to 0x639e2b60, r1=0x57). Consumers: start_param dump 0x6364BB7C; set_pcm_buffer 0x636509D4/0x6366A746; audio_start_param 0x63650CA4/0x6366A4C4; SET_LPCM 0x636510FC; pause 0x6365134C/0x6366B52C; pcm_rptr 0x63651AB4; release/RESUME_DECODE 0x63651B80; BUFF_INFO 0x63654204 and output_audio::add_audio_frame 0x6366A8DE; a_latency 0x63658778/0x6367B434; AudioInfo 0x6365B894; yc 0x6365C580; decoder params 0x6365FDE4; stop 0x6366AA88; set_video_pts_info 0x6366AF90; discard 0x6366BE04; release 0x6366C06C; history 0x6366C58C; get_front_picture_pts 0x636731AC; pts/yc_create_start_time 0x636741AC. Five BGM-discard strings 0x63EBE446/0x63EBE47F/0x63EBE490/0x63EBE4C5/0x63EBE504 have zero static references (0 aligned words, 0 text-scan targets) and stay documented, not counted. Four workers and four independent verifiers re-derived every site from raw bytes."
+evidence = ["E3011", "E7033"]
+
+[[claim]]
+id = "C3012"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "On av-cam.bin dd8f8d0c, S9R tag ERR was promoted LOCATED -> DECOMPILED: a raw even-halfword Thumb census over [0x635c6000,0x63de6000) finds 202 LDR/LDR.W + ADD(PC) sites over 190 of the 191 indexed [ERR] strings in 135 functions (0x635e7800..0x63a9fa70); the index string_ref records only 96 base sites over 93 strings. Every accepted site's pool word plus the same-register ADD rd,pc reproduces the string VA (0 rejects; index row 0x635ea870 is a literal-pool false positive). Next direct branch after the string ADD: 178 to the no-op sink 0x63c26e94, 18 to 0x6363e408, 3 to 0x63a93b68, 2 via the [d] variadic wrapper 0x63d6c784 (0x63682e3a), 1 to 0x63a0f888. Prefix families: [ADF] 71, [SFRS] 71, [CDiag CdCtrlCore] 11, [ERR] 9, [SFR] 9, [TCUB] 4, [SFRA] 4, other CDiag/CODEC/SYSV/VEF/ABB 9. Heaviest consumers: ADF error paths 0x6363b058/0x6363b3a0/0x6363b3e8 (10 sites in 0x6363b3e8) and SFRS SuperStableMovie/EffectMovieRec/MotionShotVideo helpers 0x63a99812/0x63a9aac6 (7 each), 0x63a8edf2/0x63a8f26e/0x63a93b4c/0x63a97bbc/0x63a98d5e/0x63a99ed6 (4 each). One string 0x63efc720 [VEF][ERR] VefVfxEffectDrvAccessor::Exec err %d has zero static references (0 aligned/unaligned words, 0 PIC sites, 0 index rows) and stays documented, not counted. Four workers and four independent verifiers re-derived every site from raw bytes."
+evidence = ["E3012", "E1921", "E3007", "E3008"]
+
+[[claim]]
+id = "C3013"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "On av-cam.bin dd8f8d0c, S9R tag INT_ERROR was promoted LOCATED -> DECOMPILED: a raw even-halfword Thumb census over [0x635c6000,0x63de2000) finds 653 LDR/LDR.W + ADD(PC) sites over all 3 indexed INT_ERROR strings in 283 functions (0x635c7c70..0x636e4b70; sites 0x635c7caa..0x636e4bce). Per string: 0x63ede9ec '[SDF][INT_ERROR] ' 651 sites, 0x63ee16dd '[SDF][INT_ERROR] [CCNR TimeOut] SetPblAifIibNum' 1 site (0x636c77e4/0x636c77e6 -> pool 0x636c78e0=0x00819ef3, function 0x636c774c, b 0x636c78c0), 0x63ee1731 '[SDF][INT_ERROR] [CCNR TimeOut] twai_flg' 1 site (0x636c78bc/0x636c78be -> pool 0x636c7900=0x00819e6f, function 0x636c774c, bl 0x63c26e94). Every accepted site's pool word plus the same-register ADD.addr+4 reproduces the string VA (0 rejected). Next direct branch after the ADD: 584 to the variadic no-op sink 0x63c26e94 (582 bl + 2 b.w) and 69 in-function B to a shared tail that reaches 0x63c26e94 one hop later; none leaves its function. The index string_ref records only 189 rows, all on 0x63ede9ec (464 census-only sites) and 0 rows for the two CCNR strings, which the census proves are referenced. Heaviest consumers: 0x636c8c98 (21), 0x636d4c14 (20), 0x636cf748/0x636d4178 (18 each), 0x636cef34 (15). This corrects the earlier 90d515cf note that placed the tag string at 0x63ec7486, reported 189 sites, called the CCNR strings unreferenced, and cited the old stub 0x63c154f4. Four workers and four independent verifiers re-derived all 653 sites with 0 invented, 0 omitted and 0 mismatches."
+evidence = ["E3013", "E1921", "E3007", "E3008"]
+
+[[claim]]
+id = "C4011"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "LinkedHarnessV4, DFE hardware-timer/DMA-channel-5/calibration MMIO contracts (0x6376319c, 0xfc01d064, 0xfc02cf20, 0xfc03b000, and 14-row phase table 0x63e06b14), and 6-binary DMM-linked Unicorn replays (booting all 6 IDT DMM allocators 0x63b28eb4, 0x63b2ab66, 0x63b3aa14, pre-push 0x63b3aa8c, 0x63b3ab10, 0x63b3ab90 plus sensor geometry/divisor globals 0x643d0e74/0x643d0e4c/0x643d0e70/0x643d0db8, stub_hits == []) eliminate all remaining Shard 2B UNMAPPED (33 -> 0) and LOCATED (1 -> 0) functions so 167/167 (100.00%) of Shard 2B functions are replayed in Unicorn, promoting 15 functions to SPEC_READY (64 -> 79: 0x63780910, 0x63780ed4, 0x637829cc, 0x63782a10, 0x63782a50, 0x63782a9a, 0x6378332c, 0x63783540, 0x63b2b678, 0x63b34c1c, 0x63b39b78, 0x63b39cbc, 0x63b3d43c, 0x63b3df8e, 0x63b3f340) and 29 functions to DECOMPILED (69 -> 88)."
+evidence = ["E4011", "E4009", "E4007", "E7034"]
+
+[[claim]]
+id = "C3015"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "On av-cam.bin dd8f8d0c, S2C tag TRK was promoted LOCATED -> DECOMPILED: the 339 string_tag rows are 338 distinct strings, 332 of which are referenced through 582 LDR/LDR.W + add(,pc) sites in 167 functions (LDR VAs 0x63772fac..0x63784850; 549 ldr + 33 ldr.w; all 582 add; all attributed inside an indexed function). Every site reaches the log/format helper 0x63772bcc (439 bl + 24 b.w direct, 9 via helpers 0x6394ec5c (6) and 0x63ce4b44 (3), 110 via in-function b/b.w shared tails); the shared prefix string 0x63f0521d has 117 sites. Six tagged strings have no static consumer in this image: 0x63f032d1, 0x63f032f8, 0x63f05b13, 0x63f05b38, 0x63f06d3a, 0x63f0808b. The index keys string_ref.site_va on the ADD; 287 of the 582 add_vas are indexed (all via=base) and the rest are census-only. Anomalies recorded: duplicate tag row 0x63f0507c; the 0x63f05cf2 row at 0x6377b0e6 is a non-PC desync (real LDR 0x6377b132/add 0x6377b138); index function boundaries off by 4 at 0x63779908, 0x63781b80, 0x63782670 and 0x637831c4. Five read-only workers and five independent verifiers re-decoded every site from raw bytes."
+evidence = ["E3015", "E1813", "E1842"]
+
+[[claim]]
+id = "C4012"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "LinkedHarnessV4, cold/warm static-guard replays across all 12/12 E2845 single-object accessors and all 19/19 E2850 + 4 E4008 paired two-object accessors (0x63667678, 0x6367b864, 0x6367b8f0, 0x63683268, 0x636832f4, 0x639cad1c, 0x639cada8), noncache MMIO 0x70000000 replays of all 4/4 LOCATED pbl_dmac 16-channel dumpers (0x63a5a218, 0x63a5a2ac, 0x63a5a38c, 0x63a5a46c), 6-binary DMM-linked replays (incl. entry point 0x63be0f34), and complete Thumb-2 CFG/frame/field/callee decodes eliminate all remaining Shard 1C UNMAPPED (121 -> 0) and LOCATED (4 -> 0) functions (0 + 0 + 176 + 160 == 336), promoting 57 functions to SPEC_READY (103 -> 160, stub_hits == []) and 105 functions to DECOMPILED (108 -> 176)."
+evidence = ["E4012", "E4008", "E4002", "E2845", "E2850", "E7034"]
+
+[[claim]]
+id = "C7936"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Linked Unicorn Function Scale Engine v5 (tools/research/avcam_linked_v5_specs.py: S9R-scoped manual-citation filtering, 128 KiB multi-frame thread_info stack, 4-level scratch + 3-pass iterative .bss singleton discovery, register-equality + LiroSeq trace-flag + 2-variable frontier seed mutations, stub_hits == []) promotes 655 UNMAPPED -> SPEC_READY (linked-v5-functions-1.jsonl), upgrades 730 DECOMPILED -> SPEC_READY (linked-v5-upgrades-1.jsonl), and promotes 938 UNMAPPED -> DECOMPILED (linked-v5-decompiled-functions-1.jsonl) with 0 verification diffs across 2,323 rows and 0 overlap with #840, while reconciling the disjoint E6011 batch-21 merge delta (+387 SPEC_READY)."
+evidence = ["E7036", "E7035", "E6011"]
+
+[[claim]]
+id = "C7937"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Three-state osal_uipc.ko linked Unicorn tag engine (tools/research/avcam_s9r_tag_v2_specs.py, docs/avcam-map/s9r-tag-contracts-v2.jsonl: pre-k_uipc_init, initialized-unregistered, and dynamically registered queues/signaled semaphores with full multi-word _find_first_zero_bit_le + .data descriptor/command-table walker resolution, stub_hits == []) promotes 15 Shard 9R tags: 2 LOCATED -> SPEC_READY (PRC across 30 consumers, ms), 1 LOCATED -> DECOMPILED (BR), and 12 DECOMPILED -> SPEC_READY (ENC, MAGIC, MINNA, NO_TRANS, SetDfmAVIO, TIMING240p, ZNR, app, get_sa_info, tgt, vd, volume)."
+evidence = ["E7037", "E7036", "E7033"]
+
+[[claim]]
+id = "C7938"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Linked Unicorn Function Scale Engine v6 (tools/research/avcam_linked_v6_specs.py: 4-phase genuine osal_uipc.ko replay across pre-init, initialized-unregistered, and dynamically registered ret0/ret1 peer callbacks + 4,096-insn wide CFG, indirect-switch, and prologue-CFG decode, stub_hits == []) promotes 3 UNMAPPED -> SPEC_READY (linked-v6-functions-1.jsonl), upgrades 153 DECOMPILED -> SPEC_READY (linked-v6-upgrades-1.jsonl), and promotes 268 UNMAPPED -> DECOMPILED (linked-v6-decompiled-functions-1.jsonl) with 0 verification diffs across 424 Shard 9R rows."
+evidence = ["E7038", "E7037", "E2850"]
+
+[[claim]]
+id = "C7939"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Batch 2 of Linked Unicorn Function Scale Engine v6 (docs/avcam-map/linked-v6-functions-2.jsonl + linked-v6-decompiled-functions-2.jsonl, excluding cross-shard S1A..S2F.json and interior call-site prose false positives from s9r_credited_addresses) promotes 209 UNMAPPED -> SPEC_READY (7,599 / 7,599 instructions across 567 clean runs) and 378 UNMAPPED -> DECOMPILED (12,614 / 41,131 instructions across 1,997 clean runs), bringing combined Linked v6 ledgers to 1,011 verified rows with 0 diffs and mapping 96.70% of all 56,782 Shard 9R functions."
+evidence = ["E7039", "E7038"]
+
+[[claim]]
+id = "C7940"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Linked Unicorn Function Scale Engine v7 (tools/research/avcam_linked_v7_specs.py, docs/avcam-map/linked-v7-upgrades-1.jsonl: genuine av-cam.bin C++ base/dummy vtable seeding 0x644e6370 / 0x644f8748 + 4-phase osal_uipc.ko replay, stub_hits == []) upgrades 1,550 disjoint Shard 9R functions (0x635e3410..0x63dc7046) from DECOMPILED to SPEC_READY with 100% coverage across 31,268 local instructions and 4,798 clean runs (0 verification diffs)."
+evidence = ["E7040", "E7038"]
+
+[[claim]]
+id = "C6012"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "6-binary LinkedHarnessV3 execution with zero-buffer C++ object profiles, 0x63dc8000..0x63dea000 .rodata vtable discovery, and .bss scalar probing closes all 235 remaining strict full-extent UNMAPPED Shard 9R functions in Slot 4's VA band 0x63aa0000..0x63c40000 (9 UNMAPPED -> SPEC_READY + 226 UNMAPPED -> DECOMPILED in docs/avcam-map/s4-band-functions-1.jsonl; unmapped: 4,330 -> 4,095) and upgrades 36 prior DECOMPILED functions in 0x63aa0000..0x63c40000 to SPEC_READY in docs/avcam-map/s4-band-upgrades-1.jsonl (spec_ready: 34,481 -> 34,526, decompiled: 17,830 -> 18,020, stub_hits == [])."
+evidence = ["E6012", "E6011", "E7034", "E7035"]
+
+[[claim]]
+id = "C6013"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "6-binary and 7-binary DmmConfig.bin-linked Unicorn execution (stub_hits == []) promotes all 6 pure Slot-4 VA-band (0x63aa0000..0x63c40000) Shard 9R tags (APL across all 5 consumers 0x63afb240..0x63afb858 with 7 live DmmConfig.bin handles 0x0403..0x040b, CompFace constructed via 0x63b053b8/0x63b05264/0x63b04e84 across steps 1..4 expiry & reset, DRT constructed via 0x63b14d1c across 0x63b14e5c/0x63b14f14/0x63b14ea0/0x63da9092, KickPrc 0x63b1dd80 across all 3 bit-3/p_dist_data branches, KickFOPD across 0x63b37fc0 and pre-push 0x63b384ec, and job_SB_ConvZpdHiResFrame 0x63bb94a4 across ERR_SETINFO and valid ZPD continuation) from DECOMPILED to SPEC_READY, while two-pass .bss-singleton discovery, width-exact 1/2/4-byte mutations, and frontier-guided concolic branch flipping upgrade 237 cold-verified DECOMPILED functions in 0x63aa0000..0x63c40000 (strictly disjoint from PR #843) to SPEC_READY in docs/avcam-map/s4-band-upgrades-2.jsonl (decompiled: 18,020 -> 17,783, spec_ready: 34,526 -> 34,763)."
+evidence = ["E6013", "E6012", "E6010", "E5007", "E7034"]
+
+[[claim]]
+id = "C6014"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Dual-UIPC LinkedHarnessV4 execution (completing osal_uipc.ko k_uipc_init vpool registration 0x00060197/0x011006e9 vs pre-mutex-init -1023 OOM state) combined with 5-level deep pointer scratch (0x00014000..0x00054000), distinct std::vector bounds, and TBB/TBH 0..21 switch sweeps closes 24 remaining UNMAPPED Shard 9R functions in Slot 4's VA band 0x63aa0000..0x63c40000 in docs/avcam-map/s4-band-functions-2.jsonl (12 SPEC_READY + 12 DECOMPILED; unmapped: 4,095 -> 4,071) and upgrades 112 cold-verified DECOMPILED functions in 0x63aa0000..0x63c40000 (strictly disjoint from PR #843) to SPEC_READY in docs/avcam-map/s4-band-upgrades-3.jsonl (decompiled: 17,783 -> 17,683, spec_ready: 34,763 -> 34,887, stub_hits == [])."
+evidence = ["E6014", "E6013", "E6012", "E7034"]
+
+[[claim]]
+id = "C6015"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Non-overlapping 4-State OSAL UIPC LinkedHarnessV4 execution (separating k_uipc_init vpool registry 0x00300000 from k_osal_init 0x00380000 with multi-word _find_first_zero_bit_le and dynamic osal_reg_msg_queue_cb / osal_reg_sync_msg_queue_cb / osal_sig_sem / osal_rcv_msg_tmo registration across States 0, 1, 2A, 2B) plus unfiltered __aeabi_memcpy source-read tracking and paired-u16 templates upgrades 116 cold-verified PR-#853-disjoint DECOMPILED Shard 9R functions in Slot 4's VA band 0x63aa0000..0x63c40000 to SPEC_READY in docs/avcam-map/s4-band-upgrades-4.jsonl (decompiled: 17,683 -> 17,567, spec_ready: 34,887 -> 35,003, stub_hits == [])."
+evidence = ["E6015", "E6014", "E6013", "E7034"]
+
+[[claim]]
+id = "C938"
+entities = ["qemu.board"]
+status = "verified-offline"
+text = "4K XAVC S REC on sony-a6400 stopped at start because the CamCore start (blx r3 0x63CBA9D6 -> 0x63CBC83A -> 0x63CBB498) polls IIF1 (0xF3121000) SGC3 run bit +0x410 and QEMU modelled IIF0 only, so av-cam's per-frame one-shot start stayed set: CamCore Start Error 0x8208, S-Ele Refresh NG, assert 0x638F8B20. The opt-in cxd90045-campig.iif1-model=on clears IIF1 one-shot starts after one raster; stock 4K 24p/30p and BitrateBoost 4K tier 150 (145.5 Mbit/s) then record and close clips (n = 1 each, matched off controls fail). ENC_START for 4K 30p 100M matches a real ILCE-6400 4K clip (M 3, N 15, IDR every 30, 8 slices, L5.1, HRD 99,999,744 / CPB 104,000,000). 120p passes the CamCore check but still sends no ENC_START."
+evidence = ["E0817:qemu-iif1"]
+
+[[claim]]
+id = "C939"
+entities = ["qemu.board"]
+status = "verified-offline"
+text = "The opt-in cxd90045-imola gop-fidelity=on layer (needs codec-limits=on) writes the model stream with the structure of the av-cam AVC start message: I/P/B types with M, N and Nd (IDR every Nd), POC type 0 with 2 refs / 1 reorder / DPB 4, SliceNum slices, flat-12 scaling lists with the 8x8 transform, the tuning block's deblocking offsets (-6) and the message's VUI/HRD; av-cam's muxer then writes ctts. A 4K 29.97p start matches a real ILCE-6400 XAVC S 4K clip field for field (type string, POC, 8 slices, matrices, HRD 99,999,744 / 104,000,000). The stock HD 59.94p message asks for N 30, Nd 60, 4 slices, level 4.2, PictureQualityMode 3 and tuning table 0; a recording with the layer closes with 60 pictures (40 B) and 0 decode errors. CABAC, PPS 1-3 and rate-control QP are not modelled."
+evidence = ["E0815"]
+
+[[claim]]
+id = "C932"
+entities = ["qemu.board"]
+status = "verified-offline"
+text = "The CXD90045 XDMAC model executes the descriptor chain linked from channel +0x14 (link = 32-byte descriptor address | 1; descriptor = TBC, SSA, DSA, SAC, DAC, next link; link 0 ends). av-cam's movie writer copies the stream from its staging buffer (0x87000000, filled by the PL330 from the IMOLA ES ring) to the 4 MiB card-write buffer with XDMAC0 channel 1, one job per 256 KiB unit, the later segments chained; the model used to copy only the register segment, so every P sample and audio chunk starting inside a unit was zero in QEMU clips. With the chain, stock (layer off and codec-limits) and BitrateBoost 97M level 5.1 clips decode every packet with zero FFmpeg errors (90/90, 75/75; one picture is cut from presentation by the muxer's one-frame edit list because the model writes no B pictures) and the audio track carries its PCM (mean -3.9 dB instead of -21 to -29 dB)."
+evidence = ["E0804"]
+
+[[claim]]
+id = "C931"
+entities = ["qemu.board"]
+status = "verified-offline"
+text = "The opt-in cxd90045-imola codec-limits=on layer (CODEC_LIMITS=1, default off) decodes the IMOLA ENC_START parameters (w1 +0x0C/+0x10 width/height; w2 = the av-cam AVC start message from +0x88: M, N, Nd, slices, profile, level, target/peak/CPB rate words, NumUnitsInTick +0x36, TimeScale +0x38), pads access units to a nominal target/fps with filler-data NAL units (rounded, capped at a quarter of the ES ring; an IDR can exceed a small target), writes the requested size/profile/level/frame rate in the SPS with an IDR every N pictures, and reports the load against class B (a subset of H.264 Annex A Table A-1/A-2, SD UHS-3/V30 30 MB/s), class C and operator-set references without refusing or altering a recording. Stock HD 59.94p 50M gives a 49.997 Mbit/s video track (clip 12,586,585 B instead of 4,197,977 B); BitrateBoost 97/100/104M level 5.1 gives 96.996 Mbit/s with level_idc 51 and IDRs every 15 pictures under GOP Short. The encoder is fed 29.6-29.8 pictures per virtual second for 59.94p streams; without the XDMAC descriptor-chain fix (E0804) most P samples of a muxed clip are zero and the rest partial."
+evidence = ["E0802:qemu-imola"]
+
+[[claim]]
+id = "C6016"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Polymorphic Sony C++ base-vtable injection (VT_BX_35 0x644e6370 35-slot bx-lr vtable and VT_RET0_10 0x644f8748 10-slot ret0 vtable across p0..p3, low_lvl1..2, 0x00044000..0x00054000, .bss singletons, and pre-prologue r3), boot-time std::locale::classic() (0x63aa205c) initialization, .rodata/.data pre-push Thumb function-pointer entry resolution, ctz/msb bit-index extraction, and IT/ITE-block unvisited-PC frontier search on the 4-State OSAL UIPC VM upgrades 220 cold-verified PR-#856-disjoint DECOMPILED Shard 9R functions in Slot 4's VA band 0x63aa0000..0x63c40000 to SPEC_READY in docs/avcam-map/s4-band-upgrades-5.jsonl (decompiled: 17,567 -> 17,347, spec_ready: 35,003 -> 35,223, stub_hits == [])."
+evidence = ["E6016", "E6015", "E6014", "E7034"]
+
+[[claim]]
+id = "C6017"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Wide 8-KiB genuine-.text vtable/ops arenas (0x20320000..0x20326000 covering virtual and direct C ops-table callbacks up to +0x1ffc), pure writable pImpl/C-struct profiles (vp=None, poly_vt=0 avoiding TU-vtable .rodata write-protection collisions), .bss Thumb callback pointers, priority pairwise immediate sums (e.g. 0x409+0x7e=0x487), 2D multi-index grids, selective single-.bss zeroing, and schedule + guarded _find_first_zero_bit_le upgrades 89 cold-verified PR-#856-disjoint DECOMPILED Shard 9R functions in Slot 4's VA band 0x63aa0000..0x63c40000 to SPEC_READY in docs/avcam-map/s4-band-upgrades-6.jsonl (decompiled: 17,347 -> 17,258, spec_ready: 35,223 -> 35,312, stub_hits == [])."
+evidence = ["E6017", "E6016", "E6015", "E7034"]
+
+[[claim]]
+id = "C7941"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Shard 9R Unified 4-State OSAL + Zero-Struct/CLI/uITRON Tag Engine v3 (tools/research/avcam_s9r_tag_v3_specs.py, docs/avcam-map/s9r-tag-contracts-v3.jsonl, stub_hits == [], unhandled_ext_hits == []) promotes 5 DECOMPILED -> SPEC_READY Shard 9R tags with 0 verification diffs: ABB, SetRswConfigExecGard, and RSW (0x639e9150 21/21 across record <=2 and >2 with NULL vs genuine 0x63cd3033 callback; 0x639ec798 35/35 via 1-level CLI argv atoi(\"1\") == 1 + 0x63d63d46 vtable +0x24; 0x639ecfcc 13/13 table walker), GetRelKeyGroup (0x638a384c 16/16 across r1 in {1,5} -> 1, {0,2,3,4} -> 0, and >5 -> genuine 0x6393ff0c logger + 1, with (0x22 | 0x1d) == 0x3f proving the complement edge unsatisfiable), and ddls_stitch_set_flg (0x638b8878 13/13 across E_OK == 0 and genuine liro.ko del_flg(0x0e) 0x635dcf14 E_NOEXS != 0)."
+evidence = ["E7041", "E7037", "E2705", "E2711", "E2713"]
+
+[[claim]]
+id = "C6018"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Dual-Pool 8-slab ref-counted smart-pointer allocator execution (0x63bcace0 -> 0x644071a8 initialized via 0x63bcacec across 192 KiB @ 0x20800000 vs pre-init OOM), writable ELF .data/.bss and TPIDRURO/preset probing across osal_uipc.ko, utimer.ko, and backup.ko, Itanium C++ ABI negative-offset RTTI vtable prefixes ([-12..0] + __class_type_info), and std::ios_base precision/width templates upgrade 58 cold-verified PR-#856-disjoint DECOMPILED Shard 9R functions in Slot 4's VA band 0x63aa0000..0x63c40000 to SPEC_READY in docs/avcam-map/s4-band-upgrades-7.jsonl (decompiled: 17,258 -> 17,200, spec_ready: 35,312 -> 35,370, stub_hits == [])."
+evidence = ["E6018", "E6017", "E6016", "E7034"]
+
+[[claim]]
+id = "C7942"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Linked Unicorn Function Scale Engine v8 (tools/research/avcam_linked_v8_specs.py, docs/avcam-map/linked-v8-upgrades-1.jsonl: lvl1/lvl2/leaf sub-object 0x20000000..0x2008ffff and full .bss live frontier discovery, post-template 1/2/4-byte lane-exact patching without clobbering adjacent pointers, 256-slot genuine-Thumb polymorphic vtables 0x00060000 / 0x00060400, PC-relative literal CMP + full TBB/TBH switch arms, 1-level CLI argv atoi(\"1\"), and genuine liro.ko del_flg/del_sem E_NOEXS replay, stub_hits == []) upgrades 509 disjoint Shard 9R functions (0x635c6cd8..0x63dca2d8) from DECOMPILED to SPEC_READY with 100% coverage across 18,687 local instructions and 3,887 clean runs (0 verification diffs)."
+evidence = ["E7042", "E7041", "E7040"]
+
+[[claim]]
+id = "C6019"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "7-binary dmm.ko linkage (ORIL slot +704 0x635c60d8+704 = dmm_direct_call + dmm_log_lkm_CreateArea + OSAL sync queue 0x00910042), 64-KiB non-overlapping object partitions [-16 KiB .. +48 KiB) around p0..p3 covering >16 KiB C++ controller sub-objects (+0x4288), two-hop .bss flag discovery, two-hop lvl1 byte/word-1 and small-count (ptr, 1)/(1, ptr) container layouts, TPIDRURO thread-local state, and OSAL -1021 timeout state upgrade 42 cold-verified DECOMPILED Shard 9R functions in Slot 4's VA band 0x63aa0000..0x63c40000 to SPEC_READY in docs/avcam-map/s4-band-upgrades-8.jsonl (decompiled: 15,972 -> 15,930, spec_ready: 39,057 -> 39,099, stub_hits == [])."
+evidence = ["E6019", "E6018", "E6017", "E6010", "E7034"]
+
+[[claim]]
+id = "C6020"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "LinkedHarnessV4 execution with the 0x70000000..0x80000000 uncached MMIO aperture mapped (arch_phys_to_noncache(0xFxxxxxxx) -> 0x7xxxxxxx) promotes all 7 remaining Shard 2F SIO DMAC (0xF2405000..0xF2405840: 0x63a5bd4c, 0x63a5bdac, 0x63a5bf90, 0x63a5bfc4/entry 0x63a5bfc0, 0x63a5c02c, 0x63a5c0a4) and SDIO/MS (0xF3802000: 0x639f02d0) diagnostic register-dump functions from DECOMPILED to SPEC_READY across 250/250 instructions and 14/14 conditional-branch edges (94/94 = 100.00% of Shard 2F functions SPEC_READY, stub_hits == [], unhandled_ext_hits == [])."
+evidence = ["E6020", "E6010", "E6006"]
+
+[[claim]]
+id = "C7943"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Linked Unicorn Function Scale Engine v9 (tools/research/avcam_linked_v9_specs.py, docs/avcam-map/linked-v9-{upgrades-1,functions-1,decompiled-functions-1}.jsonl: boot-time std::locale::classic() 0x63aa205c, Dual-Pool 8-slab allocator 0x63bcacec @ 0x20800000 vs pre-init OOM, 8-KiB Itanium C++ ABI negative-offset RTTI BX/RET0/RET1 vtables + mandatory vt=None pure writable pImpl override, writable .ko .data/.bss & backup.ko preset 0x00680000+ probing, pairwise immediate sums, 2D multi-index grids, selective single-.bss zeroing, and strict function-crediting citation filtering, stub_hits == []) upgrades 169 DECOMPILED -> SPEC_READY (4,415 / 4,415 insns across 801 runs), promotes 17 UNMAPPED -> SPEC_READY (443 / 443 insns across 66 runs), and promotes 61 UNMAPPED -> DECOMPILED (8,499 insns decoded) across Shard 9R outside [0x63aa0000, 0x63c40000) with 0 verification diffs across 247 rows."
+evidence = ["E7043", "E7042", "E6016", "E6017", "E6018"]
+
+[[claim]]
+id = "C6021"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "S4HarnessV12 (9-binary liro.ko + dmm.ko + osal_uipc.ko VM, 0x70000000 uncached MMIO aperture, Dual-Pool 0x63bcacec @ 0x644071a8/0x644089e8, 256-slot Itanium RTTI Thumb vtables, own_reads-first sub-object/lane-exact patching, PC-relative literal CMPs, CLI argv atoi, and liro.ko del_flg/del_sem E_NOEXS) plus resolve_and_decode_v6 close 147 remaining non-cited UNMAPPED Shard 9R functions in Slot 4's VA band 0x63aa0000..0x63c40000 (44 UNMAPPED -> SPEC_READY + 103 UNMAPPED -> DECOMPILED; unmapped: 1,612 -> 1,465) and upgrade 206 cold-verified DECOMPILED functions to SPEC_READY in docs/avcam-map/s4-band-functions-3.jsonl (decompiled: 15,463 -> 15,360, spec_ready: 39,566 -> 39,816, 5,697 SPEC_READY instructions, stub_hits == [])."
+evidence = ["E6021", "E6019", "E7038", "E7041"]
+
+[[claim]]
+id = "C7944"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Order-independent (ascending and descending) 7-binary linked Unicorn replay (av-cam.bin 90d515cf + vmlinux.bin + osal_uipc.ko + liro.ko + backup.ko + utimer.ko + dmm.ko + DmmConfig.bin + kemco.txt + CX62600_UC2.bin, tests/test_avcam_s9r_7bin_tags_batch1.py) using exclusively unmodified relocated av-cam.bin .data code-pointer tables (0x644e59f0..0x6452be6c), zero synthesized callee returns (stub_hits == []), and AAPCS r4..r11 preservation promotes 49 non-Slot-3/4 Shard 9R tags (233 indexed strings across 104 unique consumer functions: AG, APL_ADDR, APL_ESR, APL_PARM, APL_REF, APL_SIZE, APL_TAR, APL_UPDT, BR, C, CAMSIG, CORE0, CORE1, DATA, DST, DispImageProtector, INIT, MCSENS, MSGIF, Main, N, OUT, OVERINF, OVERMOD, PANELEVF, PanoramaSweepStart, S, SAN, SIG_STL, SND, ScanlessDisabled, SetZpdPreOutParams, Setter, Snd, SndMPR, Start, StitchInterrupt, Sub, T4.5, allocOutputArea, c, h, it, judge_start, lt, on_off, panoramaSRotateLeftStitchImage, pid, tcub) from DECOMPILED to SPEC_READY (S9R tags 492 -> 541 SPEC_READY, overall maturity 94.46916042% -> 94.86220855%)."
+evidence = ["E7044", "E5011", "E5013", "E7041"]
+
+[[claim]]
+id = "C3105"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "6-binary LinkedHarnessV4 + LinkedHarnessV7 execution (av-cam.bin 90d515cf... + osal_uipc.ko + osal_utm.ko + liro.ko + backup.ko + dmm.ko, stub_hits == [], unhandled_ext_hits == [], 0 code-skipping hooks) promotes all 139 remaining DECOMPILED Shard 1B functions to SPEC_READY (79 -> 218 / 218 = 100.00% SPEC_READY, including hookless osal_uipc.ko message-enqueue workers 0x636ce248 SDF::TaskMain and 0x63745dfc VEF::Subsystem::TaskMain, pre-prologue 0x6373fb9c +0xf0 virtual dispatch via 0x644f8a28, SDF session teardown 0x638d4818 with 0xffff handle sentinels at SDF + 0x6690, and ratio evaluator 0x63acd294), completing 100.00% of S1B_liro_ipc_commands.json (285/285 commands, 11/11 tags, 218/218 functions)."
+evidence = ["E3105", "E3104", "E3103", "E3101"]
+
+[[claim]]
+id = "C6022"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "S4HarnessV13 executes genuine std::locale::_S_initialize_once (0x63aa2cec -> [0x643a8da4] = 0x643a908c with 14 RTTI facets), tracks page-level dirty writes across av-cam.bin .data/.bss (0x63dd6000..0x64a00000) and .ko/low-RAM (0x00100000..0x0093ffff), wires task_struct->stack (+0x08 -> 0x0021e000) for osal_valloc_msg_wait (0x001037b8), separates fast UcError faults from step-cap timeouts with osal_lock (0x00100240) spin short-circuiting, and adds 8-KiB zero_structs, 4x 8-KiB Itanium RTTI vtables (BX/RET0/RET1/NEG1 0x6367439f), and 3-level ops tables (0x14000..0x44000 & lvl1..lvl2), closing 13 uncredited UNMAPPED Shard 9R functions (6 SPEC_READY + 7 DECOMPILED; unmapped: 1,465 -> 1,452) and upgrading 156 cold-verified DECOMPILED functions to SPEC_READY in docs/avcam-map/s4-band-functions-4.jsonl (decompiled: 15,360 -> 15,211, spec_ready: 39,816 -> 39,978, 6,421 SPEC_READY instructions, stub_hits == [])."
+evidence = ["E6022", "E6021", "E6018", "E7042"]
+
+[[claim]]
+id = "C6023"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "S4HarnessV14 unblocks 149 split pre-prologue pointer-table and shrinkwrap-bl entry rows across their true [ent_va, nxt_va + nxt_sz) body extents and combines 6-deep live greedy concolic frontier edge-flipping, 128-arm TBB/TBH switch CFG decoding, vtable signature deduplication, and signed/IEEE-754 boundary seeding to upgrade 203 cold-verified DECOMPILED Shard 9R functions in Slot 4's VA band 0x63aa0000..0x63c40000 to SPEC_READY in docs/avcam-map/s4-band-upgrades-9.jsonl (decompiled: 15,211 -> 15,008, spec_ready: 39,978 -> 40,181, 5,997 SPEC_READY instructions, 397 conditional branches, stub_hits == [])."
+evidence = ["E6023", "E6022", "E7031", "E7042"]
+
+[[claim]]
+id = "C6024"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "S4HarnessV15 combines uncapped 96-seed 6-deep greedy concolic chaining, C++ std::vector (begin, begin+stride, begin+0x100) / circular std::list / 1-node std::_Rb_tree container layouts, reverse-gradient field ordering, and 2-register simultaneous pairs to upgrade 40 cold-verified deep-branch DECOMPILED Shard 9R functions in Slot 4's VA band 0x63aa0000..0x63c40000 to SPEC_READY in docs/avcam-map/s4-band-upgrades-10.jsonl (decompiled: 15,008 -> 14,968, spec_ready: 40,181 -> 40,221, 3,769 SPEC_READY instructions, 276 conditional branches up to 20 branches at 0x63bb5d00 and 19 branches at 0x63b7f400, stub_hits == [])."
+evidence = ["E6024", "E6023", "E6019"]
+
+[[claim]]
+id = "C6025"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "S4HarnessV16 separates osal_uipc.ko k_uipc_init (0x00300000) and k_osal_init (0x00400000) __get_free_pages arenas to restore live osal_valloc_msg_wait (0x63b1ce9c -> msg_va 0x004fffac), protects Sony's runtime fatal-assert byte at 0x643b66d7 (0x63b1c02c) from callee-read mutation, extracts 1-hop direct-callee constants, exercises 3-state liro.ko eventflags/semaphores, and resolves relocated .data descriptor function-pointer witnesses (0x645035ec, 0x6457744c..0x6457832c), upgrading 38 cold-verified DECOMPILED Shard 9R functions in Slot 4's VA band 0x63aa0000..0x63c40000 to SPEC_READY in docs/avcam-map/s4-band-upgrades-11.jsonl (decompiled: 14,968 -> 14,930, spec_ready: 40,221 -> 40,259, 2,358 SPEC_READY instructions up to 812 insns at 0x63baf62c, 110 conditional branches up to 11 branches at 0x63bbe522, stub_hits == [])."
+evidence = ["E6025", "E6024", "E6022", "E3001"]
+
+[[claim]]
+id = "C6026"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "FullDmmCowHarness + S4HarnessV17 link the 10-input runtime (vmlinux.bin kemco.txt memrsv= + osal_uipc.ko + liro.ko + backup.ko + utimer.ko + dmm.ko dmm_module_InitModule /setting/DmmConfig.bin + av-cam.bin DMM client init 0x63be06d4 + 10 distinct live DMM unit handles 0x403..0x40c + hwtimer_read_clock_cpu) with pre-write 4-KiB Copy-On-Write page rollback, unconditional tail-call B/B.W and CMP-bounded TBB/TBH switch CFG decoding, ARM ELF TLS DTV ([TPIDRURO] -> dtv -> tls_block) for ___tls_get_addr (0x63ab9eb4), whole-image .rodata/.data/BL entry witnesses, and caller stack-argument ([sp_init..+0x38]) + int16_t saturation probing, upgrading 131 forward- and reverse-verified DECOMPILED Shard 9R functions in Slot 4's VA band 0x63aa0000..0x63c40000 to SPEC_READY in docs/avcam-map/s4-band-upgrades-12.jsonl (decompiled: 14,930 -> 14,799, spec_ready: 40,259 -> 40,390, 7,401 SPEC_READY instructions up to 446 insns at 0x63b6069c, 415 conditional branches up to 18 branches at 0x63bb015c, stub_hits == [])."
+evidence = ["E6026", "E6025", "E6019", "E3002"]
+
+[[claim]]
+id = "C6027"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "FullDmmSubsysCowHarnessV18 boots 8 firmware subsystem singletons (0x6388eb70, 0x639220a0, 0x638b24a4, 0x638b6140, 0x638edf6c, ScalarInfra 0x63a81cb4, SSM 0x63a7d558, AudioIp 0x639e8480), constructs VT_PER_SLOT (0x20320100) cycling 30 genuine av-cam.bin .text `ldr r0, [r0, #4*k]; bx lr` getters so multiple virtual calls on the same object return independent concolic field values, expands p0..p3 to 64-KiB non-overlapping [-16 KiB..+48 KiB) extents, registers dynamic UIPC sync/async peer callbacks, and toggles backup.ko dual-state (live Data_init vs pre-Data_init COW snapshot), upgrading 38 forward- and reverse-verified DECOMPILED Shard 9R functions in Slot 4's VA band 0x63aa0000..0x63c40000 to SPEC_READY in docs/avcam-map/s4-band-upgrades-13.jsonl (decompiled: 14,799 -> 14,761, spec_ready: 40,390 -> 40,428, 2,433 SPEC_READY instructions up to 269 insns at 0x63aee26c, 182 conditional branches up to 16 branches at 0x63bea654, stub_hits == [])."
+evidence = ["E6027", "E6026", "E7045", "E3002"]
+
+[[claim]]
+id = "C6028"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "FullOrilExifNzCowHarnessV19 completes 209 / 209 (100%) ORIL service table closure (linking osal_utm.ko k_utm_init, dmac.ko, dma330.ko, and vmlinux.bin __ksymtab so unresolved liro.ko ORIL relocations drop to 0), synthesizes per-function Sony EXIF/MakerNote 12-byte IFD directory streams (IFD2_VA/IFD4_VA) paired with the 0x638a5d3c ([0x6442ec6b] == 0 vs 6) mode gate across 0x63aea82c..0x63aeac1c, and seeds a 3-level all-byte-nonzero aligned object graph (0x20611104 -> 0x20341104 -> 0x20381104 -> 0x01010101), upgrading 25 cold-verified DECOMPILED Shard 9R functions in Slot 4's VA band 0x63aa0000..0x63c40000 to SPEC_READY in docs/avcam-map/s4-band-upgrades-14.jsonl (decompiled: 13,871 -> 13,846, spec_ready: 41,242 -> 41,267, 1,645 SPEC_READY instructions up to 287 insns at 0x63b7ed70, 86 conditional branches up to 12 branches at 0x63b7486c, stub_hits == [])."
+evidence = ["E6028", "E6027", "E3110", "E5015"]
+
+[[claim]]
+id = "C7945"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Order-independent (ascending and descending) 7-binary linked Unicorn replay batch 2 (tests/test_avcam_s9r_7bin_tags_batch2.py: av-cam.bin 90d515cf + vmlinux.bin + osal_uipc.ko + liro.ko + backup.ko + utimer.ko + dmm.ko + ScalarInfra/SSM/AudioIp real firmware initializers 0x63a81cb4/0x63a7d558/0x639e8480, spinlock-clean .ko RW snapshots, 8 KiB sub-object and 64 KiB zero-filled CamCore/out-pointer struct modes, unmodified .rodata/.data code-pointer tables 0x63e37428..0x645a87bc, AAPCS r4..r11 preserved, stub_hits == []) promotes 34 additional Shard 9R tags (137 indexed strings across 73 unique consumer functions: AFmap, ATTR, BASE, Buffering, Core, Core2, CrePIN, IMME, LC, LIF, LockError, MON, OK, PROC, PanelEvf, PanoramaStitch, PanoramaSweepEnd, SCN, STOP, SYNC_MGR, SndPIN, THM, Transfer, UpdateSweepCanvas, WRAP, dda_jpg_decode, dda_jpg_fill, dda_jpg_get_stream_samplingfactor, dda_jpg_stream_anlyze, dda_rc_fill, ddl_set_rcraw_params, ddls_srotate_sa_start_cb, ddls_stitch_sa_start_cb, history) from DECOMPILED to SPEC_READY (S9R tags 541 -> 575 SPEC_READY, overall maturity 94.86220855% -> 95.13493582%)."
+evidence = ["E7045", "E7044", "E5013", "E2724"]
+
+[[claim]]
+id = "C3106"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Whole-image Thumb-2 PIC literal census across av-cam.bin (90d515cf..., out_band == 0 across 207 tag-string entries and 389 unique consumer functions strictly inside Slot 1's VA band 0x635c6000..0x63760000) and 6-binary LinkedHarnessV4 execution using unmodified relocated .data C++ vtables (0x644e6370, 0x644f06e8..0x644f28f0, 0x644f8748, 0x644f8a28; stub_hits == [], unhandled_ext_hits == []) promote all 7 PR-#931-disjoint pure Slot-1 VA-band Shard 9R tags (CANNOT_QUEUE_EVENT, INT_ERROR, RG, TCUB, TIMING120p, d, debug) from DECOMPILED to SPEC_READY (tags: 95.320856% -> 95.695187%, overall maturity 95.19829090% -> 95.25444064%)."
+evidence = ["E3106", "E3103", "E3013", "E3011", "E1846", "E2366"]
+
+[[claim]]
+id = "C3107"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "7-binary S1HarnessV13 execution (0x70000000 uncached MMIO aperture, std::locale::_S_initialize_once 0x63aa2cec, dirty-page .data/.bss rollback, stub_hits == []) and byte-exact Thumb LDR/VLDR [PC] literal-pool proof close all 161 strict zero-evidence-overlap UNMAPPED Shard 9R entries in Slot 1's VA band 0x635c6000..0x63760000 (150 literal-pool constants UNMAPPED -> LOCATED, 3 UNMAPPED -> SPEC_READY, and 8 UNMAPPED -> DECOMPILED in docs/avcam-map/s1-band-functions-1.jsonl) and upgrade 8 cold-verified DECOMPILED functions to SPEC_READY in docs/avcam-map/s1-band-upgrades-1.jsonl (169 contracts, unmapped: 1,465 -> 1,304, located: 141 -> 291, spec_ready: 39,816 -> 39,827, overall maturity 95.25444064% -> 95.27936638%)."
+evidence = ["E3107", "E3106", "E7043", "E6021"]
+
+[[claim]]
+id = "C3108"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "7-binary S1HarnessV14 execution (5-deep cumulative greedy concolic frontier walk across own_reads + callee_reads, backup.ko CX62600_UC2.bin bank-count dual-state at 0x00680010 and 0x00680000..0x0088ffff payload lane probing, cached osal_uipc.ko 0x2000 static-semaphore ceiling, std::locale::_S_initialize_once 0x63aa2cec, dirty-page .data/.bss rollback, stub_hits == []) upgrades 225 cold-verified DECOMPILED Shard 9R functions across Slot 1's VA band 0x635c6000..0x63760000 (0x635c74e8..0x6375cd08, 10,281 / 10,281 local instructions covered 100% across 958 clean runs and 457 conditional-branch sites) to SPEC_READY in docs/avcam-map/s1-band-upgrades-2.jsonl (decompiled: 15,360 -> 15,135, spec_ready: 39,827 -> 40,052, overall maturity 95.27936638% -> 95.32580281%)."
+evidence = ["E3108", "E3107", "E7043", "E6021"]
+
+[[claim]]
+id = "C3109"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "7-binary S1HarnessV15 execution (Linux current_thread_info()->task stack linkage at 0x0021e00c -> 0x00220000 eliminating osal_uipc.ko 0x001037b8 signal_pending aborts, 1.5-MiB CamCore VT/DATA sub-object arenas at 0x20240000 / 0x20440000 covering +0x0847b0..+0x0998b8 offsets, C++ std::vector triple-span arena at 0x205a0000, 640-insn CFG window, and 2-register simultaneous pairs; stub_hits == []) upgrades 62 cold-verified DECOMPILED Shard 9R functions in Slot 1's VA band 0x635c6000..0x63760000 (0x635f30a4..0x63730bb8, 3,056 / 3,056 local instructions covered 100% across 162 clean runs and 52 conditional-branch sites including 274-insn 0x636330b4) to SPEC_READY in docs/avcam-map/s1-band-upgrades-3.jsonl (decompiled: 15,135 -> 15,073, spec_ready: 40,052 -> 40,114, overall maturity 95.32580281% -> 95.33859863%)."
+evidence = ["E3109", "E3108", "E3107", "E7043"]
+
+[[claim]]
+id = "C3110"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "10-binary S1HarnessV16 execution (linking vmlinux.bin 0x60108000 __ksymtab + dmac.ko + dma330.ko across the final 6 unlinked ORIL slots tmonitor_write/start/stop/dump + dmac_mem_transfer_async + dma330_mem_transfer_async, .ko spinlock dirty-page rollback eliminating osal_lock 0x00100214 cross-trial deadlocks, 1,024-slot 4-polarity vtables at 0x20600010..0x20606010 for +0x7d0/+0x7d8 VDF virtual calls, AAPCS stack argument pointer seeding, and 64-bit LDRD/VLDR64 lane splitting; stub_hits == []) upgrades 66 cold-verified DECOMPILED Shard 9R functions in Slot 1's VA band 0x635c6000..0x63760000 (0x635c852c..0x637560a0, 2,894 / 2,894 local instructions covered 100% across 253 clean runs and 111 conditional-branch sites including 473-insn 0x6365d304) to SPEC_READY in docs/avcam-map/s1-band-upgrades-4.jsonl (decompiled: 15,073 -> 15,007, spec_ready: 40,114 -> 40,180, overall maturity 95.33859863% -> 95.35221998%)."
+evidence = ["E3110", "E3109", "E3108", "E7043"]
+
+[[claim]]
+id = "C3111"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "10-binary S1HarnessV17 execution (separating osal_uipc.ko k_uipc_init 0x00300000 and k_osal_init 0x00400000 1-MiB __get_free_pages arenas so osal_valloc_msg_wait 0x63b1ce9c and osal_snd_sync_msg 0x635dd420 exercise both live vpool allocation and OOM -1023 across ORIL/ADF/SDF/VDF/VEF IPC senders, protecting Sony's fatal-assert config byte at 0x643b66d7, and resolving relocated .data function-pointer pre-prologue witnesses up to an 864-insn CFG window; stub_hits == []) upgrades 143 cold-verified DECOMPILED Shard 9R functions in Slot 1's VA band 0x635c6000..0x63760000 (0x635dd9b0..0x63756838, 6,550 / 6,550 local instructions covered 100% across 526 clean runs and 233 conditional-branch sites including 771-insn 0x636857a0) to SPEC_READY in docs/avcam-map/s1-band-upgrades-5.jsonl (decompiled: 15,007 -> 14,864, spec_ready: 40,180 -> 40,323, overall maturity 95.35221998% -> 95.38173291%)."
+evidence = ["E3111", "E3110", "E3109", "E3108"]
+
+[[claim]]
+id = "C3112"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "10-binary S1HarnessV18 execution (genuine av-cam.bin .text r3-based [r1/r2+off] nonzero writer vtables at 0x20608010..0x2061e010 immune to memset r2 zeroing, 4-KiB OPS_OBJ_RET0/RET1/NEG1 multi-embedded-vptr blocks at 0x20660010..0x20664010 with an abort-rescue concolic frontier, 3-level 0x01-byte aligned object graphs at 0x20620104..0x20650104, and whole-image BL pre-prologue step-back witnesses; stub_hits == []) upgrades 50 cold-verified DECOMPILED Shard 9R functions in Slot 1's VA band 0x635c6000..0x63760000 (0x635df3a4..0x6375ca40, 2,017 / 2,017 local instructions covered 100% across 191 clean runs and 95 conditional-branch sites including 115-insn 0x6367ddc8, 105-insn 0x636de1f2, 0x635df3a4/0x635df3c4, 0x635e50b8, and 0x635e82d0) to SPEC_READY in docs/avcam-map/s1-band-upgrades-6.jsonl (decompiled: 14,040 -> 13,990, spec_ready: 41,073 -> 41,123, overall maturity 95.52573746% -> 95.53605666%)."
+evidence = ["E3112", "E3111", "E3110", "E3109"]
+
+[[claim]]
+id = "C3113"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "10-binary S1HarnessV19 execution (re-linking all 5 base .ko modules across s0/s1 snapshots via R_ARM_ABS32 data relocations to genuine vmlinux.bin cpu_online_mask/hwtimer/wbi_drop globals and a 0x001e0000 ARM veneer island into genuine vmlinux.bin/dmac.ko/dma330.ko functions, completing single-threaded schedule_timeout waits with 0 remaining jiffies to unlock genuine osal_uipc.ko OSAL_E_TMOUT -1021 returns, promoting .text callback pointers to the top of vals_mem with branch-entering abort-rescue seeds, sweeping 0..32 TBB/TBH switch indices, and probing 2-field relational gradient pairs; stub_hits == []) upgrades 271 forward- and reverse-order cold-verified DECOMPILED Shard 9R functions in Slot 1's VA band 0x635c6000..0x63760000 (0x635c73a0..0x63759fe0, 13,802 / 13,802 local instructions covered 100% across 1,397 clean runs and 896 conditional-branch sites including 559-insn 0x6365c7c4, 535-insn / 18-branch 0x63696ea4, 49 switch-or-vfp-caller-bl functions, and liro.ko hwtimer wrappers 0x635dd0bc/0x635dd0d8/0x635dd164) to SPEC_READY in docs/avcam-map/s1-band-upgrades-7.jsonl (decompiled: 13,317 -> 13,046, spec_ready: 41,806 -> 42,077, overall maturity 95.80845505% -> 95.86438515%)."
+evidence = ["E3113", "E3112", "E3111", "E3110"]
+
+[[claim]]
+id = "C4022"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "On av-cam.bin dd8f8d0c the S2A tag seq_panoramaParallelStitch is closed to the gate and state-machine level with no state change (stays DECOMPILED). Function 0x638cc738 (index row 3020 B, ending at 0x638cd304 and containing the last pool literal 0x638cd300), sole caller BL 0x638c96f0 in 0x638c9404, 68 call sites over 26 callees. Entry gate 0x638c916c runs only for param_1 in {1,2} and returns 0x520000|code silently; one do/while(1) at 0x638cc784 with back edge 0x638ccf9c and no iteration counter orders list ingest (0x63d3d1cc bounds check at 0x638cc7b2, then 0x638cb8a0 at 0x638cc7e4, status 0x410000 lines 0x144/0x14c), decode submit (0x63d3cc76/0x638ca730/0x638cc1e8 at 0x638cc856/0x638cc86e/0x638cc944, 0x420000 line 0x155), SRotate for param_3<2 (0x63d3cbea, 0x63d3d198, 0x638cabf4 via thunk 0x63d3c3a8, 0x480000 line 0x160) or Stitch for param_3>=2 (0x63d3cc62/0x63d3cbea/0x63d3c3fc/0x63d3c3e8, 0x4b0000 line 0x169, fixed code 0x20 at 0x638cd134), then wai_flg 0x635dcff0 (flag 0xe, mask 0x0e000000, timeout 20000) and clr_flg 0x635dcfd4 (0x4e0000, code 0x20, lines 0x177/0x184) and the bit 25/26/27 handlers (0x430000/0x440000 line 0x18f, 0x490000/0x4a0000 line 0x19a, 0x4c0000/0x4d0000/0x400000 line 0x1a4); on byte 0x644ac6e2 the function leaves through cmp_getBackStitchParam 0x63d3c8d6 (= b.w 0x63d3d116 -> 0x638c7a28, returns 6 for a null object) line 0x1b8 with the raw code, then 7 output fields at 0x638ccfb4..0x638ccff8 and the eleven ordered writes into arg7 at 0x638cd0da..0x638cd0fe before the [OK] log at 0x638cd144 line 0x1d3. Every other exit returns 0x63d3c97a(gate status, code) at 0x638cd112, which ORs the gate class only when the code lacks it (so 0x53xxxx from 0x63d3d198 and 0x20 from 0x638cac50 pass through); the three 0x638ccfae interrupt exits and gate 11 return without a second merge; gate 11 returns the raw code. The log sink 0x638ca678 formats with 0x63ace2fc into 0x81 bytes and posts a pool-0x008f013a record (header {u16 2,u16 3,level 1,len}, pool id stamped at record-4 by 0x638ca648, 8-byte descriptor at +0x10 via 0x638ca46c/0x635dd4a8 id 0x00910042, text at +0x18, submit 0x635dd470) - one level-1 post, the record shape E4017 established for 0x6394e4e4; its consumer is not decidable because 0x635dd534/0x635dd4a8/0x635dd470 dispatch through *(0x645c1798+0x6964)+0x14 slots +0x1f0/+0x1dc/+0x1d4 installed at run time. The second report at 0x638ccf6a: 0x638ccf64 is the shared sink of nine [StitchInterrupt] paths (lines 0x602/0x60b/0x61a/0x621/0x645/0x675/0x67d/0x68a/0x6a1) that log the merged status, and since that value is always nonzero the cbz r4 at 0x638ccf68 always falls through to the tag-level 0x63f20fd8 line 0x1a4 and returns it, so the same status is reported twice by two different formats. Callers that read r0/r1/r2 in a different shape make 0x63d3cc62/0x63d3cc76, 0x63d3c97a, 0x63d3c8d6 and 0x638c7a28 mid-row index entries, and gate 1 0x63d3d1cc is a 22-byte entry inside the 74-byte row 0x63d3d198. No SPEC_READY: the flag owner, the pool allocator and the sink consumer are runtime OS objects absent here, and 0x638cb8a0 (2376 B) was read at its head only."
+evidence = ["E4022", "E4013", "E4017"]
+
+[[claim]]
+id = "C4023"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "On av-cam.bin dd8f8d0c the S2A tag RE (30 strings, 33 sites, 15 functions, no state change, stays DECOMPILED) has all consumers decoded. Sink 0x63c26e94 is an 8-byte discard stub (push {r0-r3}; movs r0,#0; add sp,#0x10; bx lr) with 7,050 call edges, no aligned pointer word 0x63c26e94/0x63c26e95 in the image and no refs site, so every [RE] line evaluates its guard and its %d/%x operands are dropped: the logs are compiled out in this build; the old helper 0x63c154f4 is the interior str r2,[r0] of 0x63c154ec with 0 callers. Fourteen index entries start after a hidden vtable/literal lead-in: CancelComp::Execute 0x63749a14 (index 0x63749a18), Cancel::Activate 0x63749b2c (0x63749b2e), Cancel::Execute 0x63749cb0 (0x63749cb2), ReadyComp::Execute 0x6374a044 (0x6374a048), ReadyNotify::Execute 0x6374a148 (0x6374a14c), 0x6374a2d0 exact at 152 B, SET_EFFECT thunk 0x6374a368 (0x6374a36a) and PATH_INPUT_INFO thunk 0x6374fc74 (0x6374fc76), both 14 B ldr/push/add/bl/movs/pop, PathSetPathComp::Execute 0x6374fd84 (0x6374fd88), PathSetPath::Execute 0x637502b8 (0x637502ba) and 0x63750344 (0x63750346), SetMode 0x637543d0 (0x637543d2) and 0x63a9caa4 (0x63a9caa6). RTTI names the classes N3VEF28VefEffectCmdEffectCancelCompE (ti 0x64544c68, vtable 0x64515b90, slot +0x14 = 0x63749a15), N3VEF24VefEffectCmdEffectCancelE (0x64544c84, vtable 0x64515be0, +0x10 = 0x63749b2d, +0x14 = 0x63749cb1), N3VEF27VefEffectCmdEffectReadyCompE (0x64544c90, vtable 0x64515c10, 0x64515c2c = 0x6374a045), N3VEF29VefEffectCmdEffectReadyNotifyE (0x64544c9c, 0x64515c30, 0x64515c4c = 0x6374a149), N3VEF23VefEffectCmdEffectReadyE (0x64544ca8, 0x64515c50, 0x64515c68 = 0x6374a2d1) and N3VEF25VefEffectCmdEffectSetEffectCompE (0x64544cb4, 0x64515c78, 0x64515c94 = 0x6374a369); slot 2 of both Cancel vtables is the shared bridge 0x63cc1f02. Status byte [[iter+4]+0x11] (getter 0x63cc8180, setter 0x63cc818c): Cancel 1 returns, 2 logs COMP_WAIT and writes 3 unless [comp+0x10]==1, 3 logs COMP_SEND and dispatches via slot 0x18, post-scan SetStatus(2); Ready COMP 4 -> 5 and NOTIFY 6 -> 7 with the log before the setter; SetPath 4 vs 6 (ERR, returns 0). uniqueId = [slot2_ret+8] (0x63749a24, 0x6374a054, 0x6374a15e), compared with payload+0xc. VFC: current = word 0 of 0x641cd098 via 0x6374b9d0 under lock 0xd, target = 0x63cc42a0 (low 2 bits of msg[+7], +4 rollover), predicate 0x63cc3e40 = !0x63cc3dfe with a 0x800000 half-range. SetMode is duplicated because VEF (slots +0x174, store [ret+0x4f4], vtable slots 0x64516a2c/0x64516bc4 = 0x637543d1) and NS_SCALAR_INFRA (+0x160, [ret+0x502c], 0x6451eeb8/0x6451f040 = 0x63a9caa5) each compile their own SubsystemAccessorIf; the 0x645c1798 table resolves +0x2c30 -> 0x645c43c8 -> 0x64516b78, +0x4aa0 -> 0x645c6238 -> 0x645169e0, +0x5c90 -> 0x645c7428 -> 0x6451f008, +0xa964 -> 0x645cc0fc -> 0x6451ee80, so the layout is decidable and only the live instance is not. [VDF][RE] 0x6370aaf8 (extent ..0x6370b454): ldr 0x6370ac9c/add 0x6370ac9e -> 0x63ef014c, ldr 0x6370acb2/add 0x6370acb4 -> 0x63ef0171, guard bl 0x63ca8884 at 0x6370ac96 + cbz 0x6370ac9a, send via slot 0 of *(arg0+4) at 0x6370aca4-0x6370acae and tail 0x6370ca04 at 0x6370ad18; entry 0x6370b45e has no pointer and no caller, 0x63ca8a68 is the only path. SetEffect/SetPath additions: 0x635dd534(0x50) at 0x637429d6 freed by 0x635dd48c at 0x63742a4c, node 0x635dd3c8(0x10) at 0x63ac5d44 with arg = shared 0x6457dd14, and 0x6374fb6c constructs eight objects incl. 0x645c1798+0x2330 = 0x641ec578. Open: the Cancel dispatcher object behind slots 0x54/0x5c/0x68/0x74/0x78 (neither Cancel vtable has those offsets), the live SetMode instance, the installer of the seven .data chunk heads, and what RE stands for. No SPEC_READY: the strings never reach a consumer."
+evidence = ["E4023", "E4013", "E4017"]
+
+[[claim]]
+id = "C7946"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Order-independent (ascending and descending) 7-binary linked Unicorn replay batch 3 (tests/test_avcam_s9r_7bin_tags_batch3.py: av-cam.bin 90d515cf + vmlinux.bin + osal_uipc.ko + liro.ko + backup.ko + utimer.ko + dmm.ko + ScalarInfra/SSM/AudioIp/CLI real firmware initializers 0x63a81cb4/0x63a7d558/0x639e8480/0x6360dfc4, +0x29400/+0x847b0 state-machine owner chains, unmodified .data code-pointer tables 0x644e33e8, 0x644e6370, 0x64501050, 0x6452be40, Panorama/EC .bss singletons 0x641f3b2c/0x642fdb9c, UC_HOOK_MEM_READ verified CLI help dispatcher 0x636337bc + sstab handler 0x6360c358, AAPCS r4..r11 preserved, stub_hits == []) promotes 10 disjoint Shard 9R tags (104 indexed strings across 65 unique consumer functions: CF, CHANGE_STATE, DEBUG, DETSA, EC, IRO2G, Panorama, SA, byte, calcaddr) from DECOMPILED to SPEC_READY (S9R tags 575 -> 585 SPEC_READY, 31 -> 21 DECOMPILED, overall maturity 95.19819257% -> 95.27840647%)."
+evidence = ["E7046", "E7045", "E7044"]
+
+[[claim]]
+id = "C7948"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Order-independent (ascending and descending) 7-binary linked Unicorn replay batch 4 with 4-KiB COW dirty-page rollback (tests/test_avcam_s9r_7bin_tags_batch4.py: av-cam.bin 90d515cf + vmlinux.bin + osal_uipc.ko + liro.ko + backup.ko + utimer.ko + dmm.ko + ScalarInfra/SSM/AudioIp/AedDrv/DfeMgr real firmware initializers 0x63a81cb4/0x63a7d558/0x639e8480/0x6376a67c/0x6378d490, liro.ko Cortex-A9 outer_cache/dma_ops configuration, unmodified .data code-pointer tables 0x644e33c8, 0x644e6370, 0x644f8748, 0x644fb4a0, AAPCS r4..r11 preserved, stub_hits == []) promotes 6 disjoint Shard 9R tags (67 indexed strings across 38 unique consumer functions: DFE, Debug, EDTSA, NotifyStillInfo, SMOD, Warning) from DECOMPILED to SPEC_READY (S9R tags 585 -> 591 SPEC_READY, 21 -> 15 DECOMPILED, overall maturity 95.27840647% -> 95.32653481%)."
+evidence = ["E7048", "E7046", "E7045", "E5012"]
+
+[[entity]]
+id = "qemu.sd-media"
+kind = "tool"
+name = "Test SD card generator (create_sdhc_fat32_image)"
+aliases = ["create_sdhc_fat32_image", "qemu_media"]
+related = ["qemu.board"]
+summary = "Host builder of sparse 4 GiB MBR + FAT32 SDHC images with given files, used for the emulator's SD slot tests and media flows."
+
+[[claim]]
+id = "C2762"
+entities = ["qemu.sd-media"]
+status = "verified-offline"
+text = "create_sdhc_fat32_image gave each directory one cluster, so with 32 KiB clusters a folder kept only its first 1,022 files (1,023 entries in the root) and later entries were silently unreachable (1,100 files: mdir lists 1,022, fsck.fat reclaims 78 clusters). Directories are now cluster chains linked in the FAT: the same card lists 1,100 files and fsck.fat exits 0; cards whose folders fit in one cluster are byte-identical to before; a folder over the FAT32 limit of 65,536 entries is refused."
+evidence = ["E2762"]
+
+[[claim]]
+id = "C2761"
+entities = ["qemu.handover", "qemu.board"]
+status = "verified-offline"
+text = "In the public-updater kernel (vmlinux.bin 12eeec82...) the SoC watchdog at 0xF2402000 is cleared by watchdog_tick only on CPU 0, from the periodic tick (tick_handle_periodic -> tick_periodic -> update_process_times -> run_local_timers -> watchdog_tick); on every CPU the tick also reloads the private watchdog at 0xF8000620 (cpu_wdt_restart). watchdog_touch has 12 direct callers, all in the warm-boot image and suspend paths. The kernel has no tickless or high-resolution tick symbols."
+evidence = ["E2761", "E0636"]
+
+[[claim]]
+id = "C2761-2"
+entities = ["qemu.handover"]
+status = "inference"
+text = "One cxd4115-wdt ch0 expiry (cmp 0x7A314, 500 ms) in six -icount runs on the same 3,000-file card, absent from a rerun with the same WiFiSync build and from a control without any mod, is most likely an emulator timing artifact: the kick runs in the tick interrupt, which no user thread can delay, and hwtimer_on 'caught up' lines show the guest arming timers after their expiry in these emulator runs. The cause of the expiry was not observed."
+evidence = ["E2761"]
+
+[[hazard]]
+id = "H03"
+title = "Blaming a mod for a single emulated watchdog reset"
+effect = "One of six runs on a 3,000-file card reset the emulated camera through the CXD4115 watchdog model; it was first attributed to the WiFiSync build under test, which then needed five more runs to clear."
+rule = "A user-space mod cannot starve the watchdog kick (E2761). Before attributing a cxd4115-wdt expiry to a mod, repeat the run, add a control without the mod, and look for hwtimer_on 'caught up' lines in the console."
+evidence = ["E2761"]
+
+[[claim]]
+id = "C7947"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Linked Unicorn Function Scale Engine v10 (tools/research/avcam_linked_v10_specs.py, docs/avcam-map/linked-v10-{upgrades-1,functions-1,decompiled-functions-1}.jsonl: 0x70000000..0x80000000 uncached MMIO, Dual-Pool 0x644071a8/0x644089e8 + std::locale::_S_initialize_once 0x63aa2cec, breadth-first VT_ITA_NEG1 0x6367439e / VT_ITA_DEREF4 0x63c15e4a & direct callback structs, 64-KiB wide48 extents, all-byte-nonzero 0x20041104 .bss seeding, [first, last) iterator & small-count container modes, 6-deep greedy concolic hill-climber, and LDR/VLDR [PC] + 0x63dc7280 .text boundary guards, stub_hits == []) cold-verifies 474 Slot-5-band (0x63c40000..0x63dc7280) Shard 9R contracts with 0 diffs: 464 DECOMPILED -> SPEC_READY (10,888 / 10,888 insns across 2,172 runs), 3 UNMAPPED -> SPEC_READY (50 / 50 insns across 6 runs), and 7 UNMAPPED -> DECOMPILED (267 insns), advancing S9R spec_ready 39,816 -> 40,283 and overall maturity 95.19819257% -> 95.29766973%."
+evidence = ["E7047", "E7043", "E6019", "E6021"]
+
+[[claim]]
+id = "C6029"
+entities = ["qemu.avcam-map"]
+text = "FullOrilKuserKoGraphHarnessV20 links all 8 kernel modules in strict dependency order (osal_utm -> osal_uipc -> backup -> utimer -> dmm -> dmac -> dma330 -> liro) with non-overlapping 512-KiB __get_free_pages arenas and k_osal_init(), binds all 11 R_ARM_ABS32 kernel data imports (cpu_online_mask, udif_km_debug, malloc_sizes, cpu_cache, outer_cache, mem_section, udif_devnodes/devices, param_ops_*) to clean RAM descriptors, maps the genuine vmlinux.bin ARM Linux __kuser_helper page at 0xFFFF0FA0..0xFFFF1000 (__kuser_memory_barrier, __kuser_cmpxchg, __kuser_get_tls), and supports out-of-body .text tail-call B/B.W CFGs, upgrading 23 forward- and reverse-order cold-verified DECOMPILED functions (1,326 instructions, 86 conditional-branch sites) in Slot-4 band 0x63aa0000..0x63c40000 to SPEC_READY in docs/avcam-map/s4-band-upgrades-15.jsonl with stub_hits == []."
+status = "verified-offline"
+evidence = ["E6029", "E6028"]
+tests = ["tests/test_avcam_s9r_s4_band_depko_kuser_abs32_v20_upgrades.py"]
+
+[[claim]]
+id = "C7949"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Linked Unicorn Function Scale Engine v11 (tools/research/avcam_linked_v11_specs.py, docs/avcam-map/linked-v11-{upgrades-1,located-1}.jsonl: 3-level vtable-equipped pImpl object graphs PIMPL_L1/PIMPL_L2 + 6-MiB COW MEGA_PIMPL arena 0x24000000, non-overlapping live osal_uipc.ko vpool arenas 0x22000000/0x22100000 + current_thread_info()->task + ARM ELF TLS DTV + RX/COW .text guard, +4/+8 polymorphic array & std::vector container modes, AAPCS stack-argument [sp_init + 0..0x40] seeding, 1-hop callee immediate extraction, relocated .data vtable discovery, tail-call/TBB/TBH CFG decoder, and 8-deep CMP-first greedy concolic hill-climber, stub_hits == []) cold-verifies 433 Slot-5-band (0x63c40000..0x63dd6000) Shard 9R contracts with 0 diffs: 427 DECOMPILED -> SPEC_READY (10,563 / 10,563 insns and 698 branches across 2,293 clean runs) and all 6 remaining strictly-uncited >=0x63dc7280 .rodata false-prologue rows UNMAPPED -> LOCATED, advancing S9R spec_ready 41,806 -> 42,233, unmapped 1,274 -> 1,268, and overall maturity 95.80845505% -> 95.89735502%."
+evidence = ["E7049", "E7047", "E7043", "E6019"]
+
+[[entity]]
+id = "qemu.a7rm4a-boot"
+kind = "process"
+name = "ILCE-7RM4A 1.13 packaged boot on sony-a7rm4a"
+aliases = ["sony-a7rm4a", "ilce_7rm4a", "a7R IVA", "0x637A3328", "0x637A3368", "0x637A33A8", "0x637A4070", "0x034433A4", "pcie_slot_ctrl", "There is the latest software version", "pcie-card-reader-device", "1217:8750", "1217:8751", "pcie-sd0", "mmc_pci_sd_probe", "Not found a corresponding slot"]
+summary = "First boot of the packaged ILCE-7RM4A 1.13 firmware on the sony-a7rm4a machine: four per-body confirmed opt-in models (crcdc-model, pcie-linkup, dfe-ddr-ready, dfe-ddr-lp), the body's own sub-micro frames and its first firmware-drawn OSD screen."
+
+[[claim]]
+id = "C812"
+entities = ["qemu.a7rm4a-boot"]
+status = "verified-offline"
+text = "With no options the packaged ILCE-7RM4A 1.13 boot on sony-a7rm4a BUG()s at pcie_ctl.c:428 (PCIe1 link poll, 2/2) after a CRCDC timeout. Its own kernel (8d028964) polls CRCDC 0xF2A31030 bit 0 and PCIe ctrl DBI+0x20000 (0xF0160000/0xF01A0000) bit 30; its own av-cam (44e0c17b) reads Denali 0xFC01C0E8 directly (no FE-DMAC), waits for 0xFC02CF20 bit 0 clear and for 0xFC01C060 state 0x24/0x33 after 0x066/0x16E. With crcdc-model, pcie-linkup, dfe-ddr-ready and dfe-ddr-lp, 3/3 observer-free boots reach DMP_2D_Initialize at about 0.81 s of guest time with no BUG or Oops and stay up past 65.9 s; without dfe-ddr-lp pollingWait_Denali_060 0x637A33A8 times out once and DMP moves to about 2.8 s."
+evidence = ["E0812:ilce-7rm4a"]
+
+[[claim]]
+id = "C813"
+entities = ["qemu.a7rm4a-boot", "qemu.submicro"]
+status = "verified-offline"
+text = "The ILCE-7RM4A 1.13 sub-micro A/C/B frames are in its own packaged nflasha5 at PA 0x034433A4..0x03443524 (the only CRC-valid A/C/B cluster of 187 CRC hits; slot B TLV 0x03 hibernate), the same PA as the ILCE-6400 2.00 block by scan, not by copy; qemu_packaged_inputs --body ilce_7rm4a pins it. Replayed powered with pcie-rootport, the stock firmware draws 'There is the latest software version. Body: ILCE-7RM4A Ver. 0.00' on the OSD (3/3 identical 640x480 frames); without pcie-rootport the powered boot BUG()s at pcie.c:841 because /sys/bus/pci/slots/2/power is absent (1 boot)."
+evidence = ["E0812:ilce-7rm4a"]
+
+[[claim]]
+id = "C814"
+entities = ["qemu.a7rm4a-boot"]
+status = "verified-offline"
+text = "This body's mmc_drv (2db1e4a8) does not bind the qemu-a7c/a7 III 1217:8520 endpoint (mmc_pci_sd_probe: Not found a corresponding slot): its slot table (.rodata+0xCE) maps only 1217:8750 to the first PCI-bus slot and 1217:8751 to the second, both on PCIe channel 1. With pcie-card-reader-device=0x8750+0x8751 (one two-function device behind RC1) both functions bind without driver errors, and with no card the firmware removes both at about 0.99 s."
+evidence = ["E0812:ilce-7rm4a", "E0813:ilce-7rm4a"]
+
+[[claim]]
+id = "C816"
+entities = ["qemu.a7rm4a-boot"]
+status = "verified-offline"
+text = "On sony-a7rm4a with the powered frames and rear-controls=on, down then enter on the stock software-version notice reach the shooting screen (P, blinking NO CARD, SteadyShot OFF). The guest's /proc/udm/input port 0x0F ladder matches the rear-control levels, and MENU is FRONT(CA) port 0x6000 bit 2. With 100-200 ms host holds each key moves the stock menu one row or page; 1 s holds auto-repeat at this host's speed."
+evidence = ["E0813:ilce-7rm4a"]
+
+[[claim]]
+id = "C817"
+entities = ["qemu.a7rm4a-boot"]
+status = "verified-offline"
+text = "With the two-function reader and a card hot-inserted in drive pcie-sd0 (MODEREAD 0xF2915010 bit 24 low, sub-micro slot A byte 2 bit 4 set), the stock firmware re-enumerates bus 0000:81, initialises the card in High Speed mode, reads its partition table (mmca10: p1) and shows the SLOT 1 icon; ejecting removes both functions and NO CARD returns (4/4). Without slot A byte 2 bit 4 the insert is not seen (3/3)."
+evidence = ["E0813:ilce-7rm4a"]
+
+[[claim]]
+id = "C818"
+entities = ["qemu.a7rm4a-boot"]
+status = "open"
+text = "Still open after E0817: a shutter press runs the whole still-capture chain but no file is written to the card; a card present at cold boot was not re-tested with the live-view prerequisites; and the code that reads sub-micro slot A byte 2 bits 4 and 6 on this body is not identified (the link-mode-1 decoder 0x63AAD9F0 is idle, mode 0 at run time). Resolved by E0816: the missing card writes at insertion (the capture pipeline, not the card path) and slot 2 detection (byte 2 bit 6). Resolved by E0817: the capture front end (STILL_CAPTURE, FE_DMAC_POLL and the IIF1 model)."
+evidence = ["E0813:ilce-7rm4a", "E0816", "E0817:ilce-7rm4a"]
+
+[[claim]]
+id = "C820"
+entities = ["qemu.a7rm4a-boot"]
+status = "verified-offline"
+text = "On an admitted card without live-view prerequisites, menu Format sends no SD command and no kernel task is blocked in mmc_drv/mcmn_drv; av-cam waits in EntryStMediaChgWait / PrepareOff / GuardIsWaitSetStatus (M_CLOCK), i.e. for the capture pipeline. With IDT_CAM (this body's own idt_cam.bin 45ffdff1, loaded at PA 0x20152000 as its av-cam log names), LIVEVIEW_SOURCE=bars and EVSEL_LATE_US=500 the firmware programs VPH channel 51 and writes the stock PRIVATE/M4ROOT (systemKind ILCE-7RM4A), PRIVATE/AVCHD and AVF_INFO tree to a hot-inserted slot 1 card, showing SLOT 1 with 177 shots (3/3)."
+evidence = ["E0816"]
+
+[[claim]]
+id = "C821"
+entities = ["qemu.a7rm4a-boot"]
+status = "verified-offline"
+text = "Of the 16 options of the a6400 F01 set plus IDT_CAM, IMAGER_THERMISTOR and IDT_REG_READBACK (19 in all), leave-one-out runs show that exactly LIVEVIEW_SOURCE, EVSEL_LATE_US and IDT_CAM are needed for the card to be written; their front-end register contracts were not re-derived for this body."
+evidence = ["E0816"]
+
+[[claim]]
+id = "C822"
+entities = ["qemu.a7rm4a-boot", "qemu.submicro"]
+status = "verified-offline"
+text = "The sub-micro slot A presence bit for the second PCIe SD slot (function 1, 1217:8751) is byte 2 bit 6: a sweep of byte 2 bits 0-4, 6 and 7 powered the reader only for bit 6, and bit 5 had no effect in two runs. With it the card is initialised as hw_id 1 and written (3/3), and slot 1 + slot 2 together both work."
+evidence = ["E0816"]
+
+[[claim]]
+id = "C977"
+entities = ["qemu.a7rm4a-boot"]
+status = "verified-offline"
+text = "ILCE-7RM4A 1.13 av-cam waits for its still capture with WaitCallback 0x6391A698 = twai_flg(0x16, pattern, 3000 ms), and arms the DFE path-end factors with setComplexCallBack 0x637A2CB8; the cond 0x13 callback 0x63D8E666 sets flag 0x16 bit 0x200. The factor words are DfeTop 0xFC0A0014/0xFC0A002C as on the ILCE-7M3 (E0801), at different code addresses."
+evidence = ["E0817:ilce-7rm4a"]
+
+[[claim]]
+id = "C978"
+entities = ["qemu.a7rm4a-boot"]
+status = "verified-offline"
+text = "On sony-a7rm4a with the E0816 recipe, a full shutter press runs the whole stock still-capture chain only with STILL_CAPTURE=1, FE_DMAC_POLL=1 and the IIF1 generator model (cxd90045-campig.iif1-model=on, PR #1096): 20 WaitCallback waits (0x100 ... 0x200, 0x18000, 0x440, 0x10, 0x4000) and 6 path-end registrations for the exposure and its Long Exposure NR dark frame, in the same order in 5/5 runs, with no WaitCallback timeout. Without the IIF1 model the second CamCore start fails with CamCore Start Error 0x8208 on every frame; with DFE_SENSOR/DFE_PATH_END instead of FE_DMAC_POLL the capture stops after the first registration; with STILL_CAPTURE alone none is reached."
+evidence = ["E0817:ilce-7rm4a"]
+
+[[claim]]
+id = "C979"
+entities = ["qemu.a7rm4a-boot"]
+status = "verified-offline"
+text = "After that chain the ILCE-7RM4A returns to live view with one image in its buffer and its recording state machine (LOGB) back in standby, but no file is written: 20 min wall (about 170 s guest) later the card has no DCIM, and sysrq w shows the av-cam tasks idle in their message waits and the card thread idle. CaifCom_WaitMkOpenEndCallback (flag 0x13 bit 0x200000, 500 ms) times out once without stopping the chain."
+evidence = ["E0817:ilce-7rm4a"]
+[[claim]]
+id = "C7950"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Order-independent (ascending and descending) 7-binary linked Unicorn replay batch 5 on av-cam.bin 90d515cf from the unpacked ILCE-6400 Ver. 2.00 updater (tests/test_avcam_s9r_7bin_tags_batch5.py: the E7048 VM with COW rollback extended to Python-service writes; eight plain consumers replayed to return with AAPCS r4..r11 preserved and stub_hits == []; the endless task loops 0x636d8348 and 0x6376400c replayed one iteration at a time with messages delivered through genuine OSAL calls; 0x63a84f7c replayed on the live SFRA state machine 0x643a64b0 with the DMM pool of block 0x273 genuinely exhausted, retry loop executing load site 0x63a84fe8 2501 times) promotes 3 Shard 9R tags (14 strings, 16 load sites, 11 consumer functions: HS, TOP, WARNING) from DECOMPILED to SPEC_READY (S9R tags 598 -> 601 SPEC_READY, 8 -> 5 DECOMPILED, overall maturity 95.97970229% -> 96.00376646%). 5 of the 16 load sites execute (0x636d8476, 0x636d84d8, 0x636d850e, 0x63764020, 0x63a84fe8); the other 11 are decoded statically and not forced. ddl_jpeg_analyze_stream_info and ddl_jpeg_decode stay DECOMPILED: their only consumer 0x639f5ab4 converts the immediate PA 0xb6000000 through arch_phys_to_noncache 0x6011f130, which rejects it (cmnls r2, #0x70000001 at 0x6011f160), so memcpy faults at 0x63ab8134 in all 48 argument combinations."
+evidence = ["E7050", "E7048", "E7046", "E7045", "E5011"]
 
 [[claim]]
 id = "C608"
@@ -6139,5 +6882,54 @@ evidence = ["E2409"]
 id = "C635"
 entities = ["qemu.avcam-map"]
 status = "verified-offline"
-text = "The batch 21 merge omitted E6011's function-count changes. Six previously credited photographic keys require source-grade corrections when combining the pending restoration and the linked-function ledgers."
+text = "The batch-21 Git history records six photographic keys with prior credits in the then-proposed linked-v5 and E6011 accounting. E7036 subsequently restored the E6011 counters on upstream main. E2410 records the historical six-key arithmetic."
 evidence = ["E2410"]
+
+[[claim]]
+id = "C636"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The stock composition caller and wrapper carry the partition routine through its five segment registrations, row-table setup and return. Sixty-four successful allocations on each extraction reproduce the cubic and reciprocal tables and 62,464 ordered stores."
+evidence = ["E2411"]
+
+[[claim]]
+id = "C637"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Across 45 packaged lens records the X bound is at most 16 and the Y bound at most 274. The native interpolation replay reproduces 708 stock-value cases and 9,504 numerical controls per extraction."
+evidence = ["E2412"]
+
+[[claim]]
+id = "C638"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Reconciliation of 18 photographic research commits with upstream 2ed05404 retains 32 distinct function advances and excludes both previously booked tag changes."
+evidence = ["E2413"]
+
+[[claim]]
+id = "C639"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The native lens-profile scalar consumes the grid and auxiliary threshold and coefficient arrays. Each stock extraction produced 3,699 numerical returns and 216 zero-pitch logger handoffs across all 45 packaged profiles."
+evidence = ["E2414"]
+
+[[claim]]
+id = "C640"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The batch 24 and 25 merges omitted the E6019 and E7043 counter contributions. The 23 subsequent or receiving first-parent snapshots and two stock images support restoring 199 disjoint function upgrades."
+evidence = ["E2415"]
+
+[[claim]]
+id = "C641"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The original parallel-stitch caller prepares a 24-byte descriptor and an 88-byte query from an ordinary selected row. Both stock extractions reproduce 96 native paths to the query entry. Its consumption and the complete stitch remain open."
+evidence = ["E2416"]
+
+[[claim]]
+id = "C642"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The corrected index and two stock images authenticate 29 additional previously merged function credits. Twenty-eight use the full indexed span and one has matching raw-span and ordered-instruction digests for the same entry."
+evidence = ["E2417"]

@@ -1,4 +1,5 @@
 """Unit tests for ported CXD90045 peripheral models."""
+import struct
 import unittest
 
 from src.a6400.devices.cxd90045_peripherals import (
@@ -85,6 +86,91 @@ class CxdPeripheralsTests(unittest.TestCase):
         bus.write(XDMAC0_BASE + 0x10 + 0x20, 0)
         self.assertFalse(irqs.get(LDEC_IRQ))
         self.assertFalse(irqs.get(XDMAC0_IRQ_BASE))
+
+    def _xdmac_ram_bus(self, size=0x20000):
+        ram = bytearray(size)
+        irqs = {}
+
+        def mem_read(addr, n):
+            return bytes(ram[addr:addr + n])
+
+        def mem_write(addr, data):
+            if addr + len(data) > len(ram):  # like Unicorn's UcError on unmapped memory
+                raise MemoryError(f"write past RAM at {addr:#x}")
+            ram[addr:addr + len(data)] = data
+
+        bus = CxdPeripheralBus(
+            set_irq=lambda irq, lvl: irqs.__setitem__(irq, lvl),
+            mem_read=mem_read,
+            mem_write=mem_write,
+        )
+        return ram, irqs, bus
+
+    def _xdmac_kick(self, bus, ch, tbc, ssa, dsa, link):
+        base = XDMAC0_BASE + 0x10 + ch * 0x30
+        for off, val in ((0x00, tbc), (0x04, ssa), (0x08, dsa), (0x0C, 0x00030F00),
+                         (0x10, 0x00030F00), (0x14, link), (0x18, 0x11108003)):
+            bus.write(base + off, val)
+
+    def test_xdmac_runs_the_descriptor_chain(self):
+        # E0804: register segment, then descriptors linked from +0x14 (address | 1).
+        ram, irqs, bus = self._xdmac_ram_bus()
+        src = bytes((i * 7 + 1) & 0xFF for i in range(0x300))
+        ram[0x1000:0x1300] = src
+        struct.pack_into("<8I", ram, 0x800, 0x100 - 1, 0x1100, 0x8100, 0x00030F00,
+                         0x00030F00, 0x820 | 1, 0, 0)
+        struct.pack_into("<8I", ram, 0x820, 0x100 - 1, 0x1200, 0x8200, 0x00030F00,
+                         0x00030F00, 0, 0, 0)
+        self._xdmac_kick(bus, 1, 0x100 - 1, 0x1000, 0x8000, 0x800 | 1)
+        self.assertEqual(bytes(ram[0x8000:0x8300]), src)
+        self.assertEqual(ram[0x8300], 0)
+        self.assertEqual(bus.read(XDMAC0_BASE + 0x10 + 0x30 + 0x20), 0x8)
+        self.assertTrue(irqs.get(XDMAC0_IRQ_BASE + 1))
+
+    def test_xdmac_unlinked_job_copies_the_register_segment_only(self):
+        ram, irqs, bus = self._xdmac_ram_bus()
+        ram[0x1000:0x1200] = b"\xAA" * 0x200
+        struct.pack_into("<8I", ram, 0x800, 0x100 - 1, 0x1100, 0x8100, 0, 0, 0, 0, 0)
+        self._xdmac_kick(bus, 1, 0x100 - 1, 0x1000, 0x8000, 0x800)  # bit 0 clear
+        self.assertEqual(bytes(ram[0x8000:0x8100]), b"\xAA" * 0x100)
+        self.assertEqual(bytes(ram[0x8100:0x8200]), b"\x00" * 0x100)
+
+    def test_xdmac_self_linked_descriptor_is_bounded(self):
+        ram, irqs, bus = self._xdmac_ram_bus()
+        ram[0x1000:0x1010] = b"\x55" * 0x10
+        struct.pack_into("<8I", ram, 0x800, 0x10 - 1, 0x1000, 0x9000, 0, 0, 0x800 | 1, 0, 0)
+        self._xdmac_kick(bus, 1, 0x10 - 1, 0x1000, 0x8000, 0x800 | 1)
+        self.assertEqual(bytes(ram[0x9000:0x9010]), b"\x55" * 0x10)
+        # Cut at the bound: the model's error end (0x1), not the normal end 0x8.
+        self.assertEqual(bus.read(XDMAC0_BASE + 0x10 + 0x30 + 0x20), 0x1)
+        self.assertTrue(irqs.get(XDMAC0_IRQ_BASE + 1))
+
+    def test_xdmac_failed_payload_read_reports_error(self):
+        # Source runs past the end of RAM: short read -> error end, destination untouched.
+        ram, irqs, bus = self._xdmac_ram_bus()
+        ram[0x8000:0x8200] = b"\xEE" * 0x200
+        ram[0x1000:0x1100] = b"\x55" * 0x100
+        struct.pack_into("<8I", ram, 0x800, 0x100 - 1, 0x1000, 0x8100, 0, 0, 0, 0, 0)
+        self._xdmac_kick(bus, 1, 0x100 - 1, 0x1FFF0, 0x8000, 0x800 | 1)
+        self.assertEqual(bus.read(XDMAC0_BASE + 0x10 + 0x30 + 0x20), 0x1)
+        self.assertTrue(irqs.get(XDMAC0_IRQ_BASE + 1))
+        self.assertEqual(bytes(ram[0x8000:0x8200]), b"\xEE" * 0x200)
+
+    def test_xdmac_failed_payload_write_reports_error(self):
+        ram, irqs, bus = self._xdmac_ram_bus()
+        ram[0x1000:0x1200] = b"\x55" * 0x200
+        ram[0x8000:0x8100] = b"\xEE" * 0x100
+        struct.pack_into("<8I", ram, 0x800, 0x100 - 1, 0x1100, 0x8000, 0, 0, 0, 0, 0)
+        self._xdmac_kick(bus, 1, 0x100 - 1, 0x1000, 0x1FFF0, 0x800 | 1)
+        self.assertEqual(bus.read(XDMAC0_BASE + 0x10 + 0x30 + 0x20), 0x1)
+        self.assertEqual(bytes(ram[0x8000:0x8100]), b"\xEE" * 0x100)
+
+    def test_xdmac_unreadable_descriptor_reports_error(self):
+        ram, irqs, bus = self._xdmac_ram_bus()
+        ram[0x1000:0x1100] = b"\x55" * 0x100
+        self._xdmac_kick(bus, 1, 0x100 - 1, 0x1000, 0x8000, 0x20000 | 1)
+        self.assertEqual(bytes(ram[0x8000:0x8100]), b"\x55" * 0x100)
+        self.assertEqual(bus.read(XDMAC0_BASE + 0x10 + 0x30 + 0x20), 0x1)
 
     def _bus(self, ram=None):
         store = ram if ram is not None else bytearray()

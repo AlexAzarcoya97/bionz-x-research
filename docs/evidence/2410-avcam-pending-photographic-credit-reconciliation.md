@@ -1,5 +1,7 @@
 # E2410 — Pending photographic function credit reconciliation
 
+Historical accounting at base `4c855a43`. Upstream subsequently merged E7036 and included its E6011 restoration. At `2ed05404`, E2413 applies only the photographic entries that still advance and leaves the six historical overlaps outside its delta.
+
 Six S9R function keys already carry manual grades in upstream `4c855a43`. The pending stack through PR #856 treats them as UNMAPPED when adding or restoring earlier results. This audit follows the exact keys, their authored shard-counter changes, and the inherited ledger rows. It adds no function or tag grade and changes no counters on the current branch or upstream base.
 
 | Exact fixed key | Booked grade | Pending treatment | Correct transition when integrating |

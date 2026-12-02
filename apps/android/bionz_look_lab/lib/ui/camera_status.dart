@@ -85,6 +85,24 @@ extension CameraPhaseOf on SyncSnapshot {
       ? null
       : syncTroubleOf(lastError);
 
+  /// A "Sync now" the connected camera has not answered yet: the button
+  /// waits (while searching, nothing can answer, so it never waits).
+  bool get syncNowBusy =>
+      syncNowAsked > syncNowAnswered &&
+      (phase == CameraPhase.connected || phase == CameraPhase.receiving);
+
+  /// The camera's Wi-Fi went away while photos were still to come: most
+  /// likely the camera went to sleep (power save drops its Wi-Fi). Home and
+  /// the camera page then say how to wake it, until the link is back.
+  bool get cameraMayBeAsleep =>
+      serviceRunning &&
+      (cameraLink == 'searching' || cameraLink == 'lost') &&
+      (queueLen > 0 || live.active);
+
+  /// The phone's own Wi-Fi is off: the camera link waits for it and asks
+  /// Android nothing (CameraLink.kt). Said instead of the usual hints.
+  bool get phoneWifiOff => serviceRunning && cameraLink == 'wifiOff';
+
   /// Photos still to come from the camera while receiving.
   int get photosToReceive => queueLen > 0 ? queueLen : 1;
 }
@@ -116,6 +134,18 @@ extension CameraStatusText on AppLocalizations {
     SyncTrouble.cameraError => troubleCameraHint,
     SyncTrouble.other => troubleOtherHint,
   };
+
+  /// Why the sync stopped by itself, while it is off (SyncPause.kt), or
+  /// null: Android's daily limit, Android's refusal, or no camera for
+  /// 10 minutes. Gone at the next start.
+  String? syncPausedText(SyncSnapshot s) => s.serviceRunning
+      ? null
+      : switch (s.syncPaused) {
+          'androidLimit' => syncPausedAndroidLimit,
+          'androidRefused' => syncPausedAndroidRefused,
+          'noCamera' => syncPausedNoCamera,
+          _ => null,
+        };
 
   /// "just now", "4 min ago", "2 h ago", else the date.
   String sinceLabel(BuildContext context, int ms) {

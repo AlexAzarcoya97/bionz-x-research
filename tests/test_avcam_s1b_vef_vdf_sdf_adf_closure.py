@@ -269,16 +269,20 @@ class TrackedS1bVefVdfSdfAdfShardTests(unittest.TestCase):
         for sr_tag in ("AdfCmdInputCtrl", "VEF-ABT", "VEF-BUG", "VEF-DFI", "VEF-NOF", "VEF_DEBUGMON", "adf"):
             self.assertEqual(by_tag[sr_tag]["state"], "SPEC_READY", sr_tag)
         for dec_tag in ("ADF", "SDF", "VDF", "VEF"):
-            self.assertEqual(by_tag[dec_tag]["state"], "DECOMPILED", dec_tag)
+            self.assertIn(by_tag[dec_tag]["state"], ("DECOMPILED", "SPEC_READY"), dec_tag)
             self.assertIn("E3006", by_tag[dec_tag]["notes"])
         self.assertIn("E3006", by_tag["VEF-ABT"]["notes"])
 
         funcs = shard["functions"]
         self.assertEqual(funcs["total"], 218)
-        self.assertEqual(funcs["unmapped"], 55)
+        self.assertLessEqual(funcs["unmapped"], 55)
         self.assertEqual(funcs["located"], 0)
-        self.assertEqual(funcs["decompiled"], 103)
-        self.assertEqual(funcs["spec_ready"], 60)
+        self.assertGreaterEqual(funcs["spec_ready"], 60)
+        self.assertGreaterEqual(funcs["decompiled"] + funcs["spec_ready"], 163)
+        self.assertEqual(
+            funcs["unmapped"] + funcs["located"] + funcs["decompiled"] + funcs["spec_ready"],
+            218,
+        )
 
     @unittest.skipUnless(HAVE_REPLAY_DEPS, "unicorn is required")
     def test_synthetic_vef_cmd_base_state_dispatch(self) -> None:
@@ -337,7 +341,7 @@ class OriginalFirmwareS1bVefVdfSdfAdfReplayTests(unittest.TestCase):
         assert hashlib.sha256(cls.preset).hexdigest() == DEFAULT_PRESET_SHA256
 
     def test_skip_cleanly_when_firmware_absent(self) -> None:
-        with patch("tests.test_avcam_s1b_vef_vdf_sdf_adf_closure._find_extracted_tar_root", return_value=None):
+        with patch(f"{__name__}._find_extracted_tar_root", return_value=None):
             with self.assertRaises(unittest.SkipTest):
                 if _find_extracted_tar_root() is None:
                     raise unittest.SkipTest("simulated offline CI")

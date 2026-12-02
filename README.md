@@ -19,7 +19,7 @@ Status labels ([definitions](docs/STATUS_LABELS.md)): **Verified on camera** · 
 | PhotonBin 6MP | 6 MP low-light 16-bit `.ARW` with high conversion gain | **Verified on camera:** `ILCE-6100` ([E9104](docs/evidence/9104-a6100-photonbin-6mp-port.md)); **Emulator only** on `ILCE-6400A` ([E0680](docs/evidence/0680-photonbin-6mp-and-mlv2-nested-submenus.md)) |
 | [Rear LCD 60 fps](docs/evidence/0740-rear-lcd-60fps-high-quality-mod.md) | 59.94 fps live view on the rear LCD with Display Quality High | **Emulator only** ([E0740](docs/evidence/0740-rear-lcd-60fps-high-quality-mod.md)) |
 | [WiFiSync](mods/wifisync/README.md) | Background `.JPG`/`.ARW` transfer over 5 GHz Wi-Fi | **Not run on a camera yet:** camera half verified offline ([E0698](docs/evidence/0698-wifisync-camera-side-mod.md)); the 5 GHz AP gate is open |
-| Film Simulations | Picture Profile film looks built in [BIONZ Look Lab](docs/BIONZ_LOOK_LAB.md) | **Not run on a camera yet:** looks fitted offline ([E0682](docs/evidence/0682-still-jpeg-film-look-domain-and-recipe-recalibration.md)) |
+| Film Simulations | Picture Profile film looks built in [BIONZ Look Lab](docs/BIONZ_LOOK_LAB.md) | **Emulator only** (Unicorn + packaged QEMU Follow-mode IPC, [E9316](docs/evidence/9316-m4-filmsims-round4-hardening-and-qemu-follow-ipc.md)); looks fitted offline ([E0682](docs/evidence/0682-still-jpeg-film-look-domain-and-recipe-recalibration.md)) |
 | [Open Gate 3:2](mods/open_gate/README.md) | Full-sensor 3:2 movie recording | **Emulator only:** Unicorn + QEMU ([E0741](docs/evidence/0741-open-gate-32-mode10-smod-v2.md)). Live RAM tests on `ILCE-6400` restore cleanly but no 3:2 clip is recorded yet ([E0752](docs/evidence/0752-a6400-open-gate-a12-to-a19-dual-pipe-live.md)). Guarded [test kit](mods/opengate_a1/kit/README.md) ran once on `ILCE-6400`: OpenGateA1 applies and restores cleanly but the **output stays 16:9** and its MP4 hooks are not on the recording path ([E0757](docs/evidence/0757-opengate-a1-captured-libmpr-hooks-and-fast-loop-kit.md)) |
 
 More mods, formats and per-build notes: [mods/README.md](mods/README.md).
@@ -35,7 +35,7 @@ More mods, formats and per-build notes: [mods/README.md](mods/README.md).
 | `ZV-E10` | Touch menu by direct RAM injection verified on camera; Mod Loader untested |
 | `ILCE-7C` | Experimental `sony-a7c` QEMU machine and `mlv2 --target a7c` port ([E9203](docs/evidence/9203-ilce-7c-qemu-and-mlv2-port.md), [E9204](docs/evidence/9204-ilce-7c-menu-after-liveview-and-focus-bracket.md)) |
 | `ILCE-6600` · `ILCE-7M3` · `ILCE-7RM4A` | Reference profiles: symbols and USB IDs mapped offline, waiting for testers |
-| `ILCE-6700` (BIONZ XR) | Research only: the AP machine boots the camera-derived kernel through userspace and the first GPE draw; the standalone CP scaffold now runs the real AArch64 EL3 loader, all four cores, the unit-config/registry path and the full `tsk_init` sequence, and the AP-CP link publishes, acks and completes a bank-B pull. Details: [CP reports](docs/a6700-cp/README.md), [qemu-a6700 map](docs/map/qemu-a6700.md); the technical reports are numbered evidence E9230-E9244 ([E9244](docs/evidence/9244-a6700-cp-loader-exec.md)). |
+| `ILCE-6700` (BIONZ XR) | Research only: the AP machine boots the camera-derived kernel through userspace, reaches the first GPE draw and answers the CP-bound reply chain through the icdt `0x2a` resolve; the standalone CP machine runs the real AArch64 EL3 loader, the unit-config/registry path, the full `tsk_init` sequence, a fail-closed PCIe DMAC model, the mapped AIF/AIC and CamCore register windows and the CP side of the typed link, and the co-simulation harness bridges both machines' link endpoints, and the CP's first bank-A publish now reaches the link as WRITE frames (E9295). The AP display head now walks to idx 30 through the ADF service rows `0x909C015B`, `0x909A015A` and `0x92840747` `0x0161` (E9302-E9304), the counted RdcL0 groups move the CP stop to `0xF3820158` (E9299), and the CAM_INIT `0x6C` overlay passes both gates while `0x00FA007B` still aborts without a derivable value (E9300, E9301). The retail BK4 volume carries the all-ones sentinel in map A and the real pointer `0x8_09139000` in map B (E9311); that address holds the preload `sabin/idt_cam.bin`, whose first halfword is the required `0x003D`, so the derived `0x6C`+`0x7B` overlay removes the NULL read but CAM_INIT still does not complete (E9312, E9313), and the `0x90040193` pid `0x4037` still-unlock row is decoded as send-only with the head now freezing on an unmodelled `0x90030001` pid `0x4022` row (E9314). Preloading the found `sabin/idt_cam.bin` block at `0x09139000` together with the `0x6C`+`0x7B` overlay opens the IDT TOP gate `0x17AF0D8` and clears the `0x002F95A6` NULL read, with a fail-closed no-preload control (E9315). Details: [CP reports](docs/a6700-cp/README.md), [qemu-a6700 map](docs/map/qemu-a6700.md); the technical reports are numbered evidence E9230-E9315 ([E9315](docs/evidence/9315-a6700-bk4-idt-cam-preload.md)). |
 
 Another Sony body? See [Adding a BIONZ X camera](docs/ADDING_A_BIONZX_CAMERA.md).
 
@@ -80,6 +80,7 @@ If you have the camera:
 About 90 % of the work runs offline: a QEMU machine family that boots captured firmware to the real
 Sony menu ([`emulators/qemu-a6400/`](emulators/qemu-a6400/README.md)) and a fast Unicorn engine
 that checks mods and OS contracts in CI ([`src/a6400/`](src/a6400/README.md)). Start with
+the **[Interactive Contributor Portal](https://ivica00.github.io/bionz-x-research/)** or
 [docs/DEVELOPERS.md](docs/DEVELOPERS.md); USB video work is in [UVC / PTP](docs/CONTRIBUTING_UVC_PTP.md).
 
 ```bash
@@ -87,11 +88,11 @@ pip install -r requirements.txt
 python -m unittest discover -s tests -q
 ```
 
-The last recorded full offline suite had 3547 tests (2026-11-30, [`docs/TOOLCHAIN.md`](docs/TOOLCHAIN.md)); skips are never counted as passes.
+The last recorded full offline suite had 4616 tests (2026-11-30, [`docs/TOOLCHAIN.md`](docs/TOOLCHAIN.md)); skips are never counted as passes.
 
-![Research status: demonstrated results and remaining boundaries](docs/images/research-status.svg?v=1d1633e28350)
+![Research status: demonstrated results and remaining boundaries](docs/images/research-status.svg?v=fe834d3d5ace)
 
-[Test suite growth over time](docs/images/test-growth.svg) · [av-cam.bin deep-analysis progress](docs/images/avcam-status.svg) · [Current technical state](docs/CURRENT_STATE.md) · [Knowledge map](docs/map/README.md)
+[Test suite growth over time](docs/images/test-growth.svg) · [av-cam.bin deep-analysis progress](docs/images/avcam-status.svg) · [DFE output-path progress](docs/DFEOUT_RESEARCH_MAP.md) · [Current technical state](docs/CURRENT_STATE.md) · [Knowledge map](docs/map/README.md)
 
 ### Repository map
 

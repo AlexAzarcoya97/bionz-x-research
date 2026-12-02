@@ -219,28 +219,27 @@ class StatusSnapshot:
 
 STATUS_SNAPSHOT = StatusSnapshot(
     schema_version=1,
-    as_of="2026-11-30",
+    as_of="2026-12-01",
     latest=EvidenceRef(
-        evidence_id="E9244",
-        path="docs/evidence/9244-a6700-cp-loader-exec.md",
-        date="2026-11-30",
-        title="ILCE-6700 CP loader-exec: AArch64 EL3 mode, four-core release and the observer-free eret into cpapp",
+        evidence_id="E9316",
+        path="docs/evidence/9316-m4-filmsims-round4-hardening-and-qemu-follow-ipc.md",
+        date="2026-12-01",
+        title="M4 FilmSims Round-4 hardening, per-recipe film_post_cfg wiring, and packaged QEMU Follow-mode IPC",
         demonstrated=(
-            "The opt-in cp-loader-exec mode starts loader_spi.bin at 0xFE049000 in AArch64 EL3, passes the two "
-            "plain PCIe controller pages and the declared STBY/JUMP handshake cell, and erets to AArch32 EL1 at "
-            "0x108000 (E9222). All four cores use the loader's mailbox release; cpapp's 0x607930 boot-step barrier "
-            "reaches 5,5,5,5 / stage 0x0D, and with the constructed map-B Backup/DmmCfg input the run reaches "
-            "registry 0x025B6A68 and completes tsk_init (E9223). The technical report consolidates the EL3/EL2 "
-            "setup, the loader fixtures and the multi-core contract; the AP-CP link and the AIF/AIC frontier are "
-            "documented separately (E9225-E9229, E9240-E9244)."
+            "Twenty-one Round-4 safety/memory/SMP fixes across mlv2, live_picker, template, FilmPost, "
+            "fuji_recipe_state.h, and smod_v2.rs; Layer 1-4 color evaluation with unscaled lut_level=8; "
+            "M4 per-recipe [film_post] -> film_post_cfg[21][4] producer/host wiring; Ubuntu Linux "
+            "test_mlv2_guard_host.py ptrace CI; and packaged sony-a6400 QEMU Follow-mode IPC "
+            "(FilmSimulations_auto.mod -> fuji_recipe_state.bin FRC1 32 B -> FilmPost fp_mode follow "
+            "frs_follow 00000001 cfg=00000002 -> fp_jpg #0001, DSC00002.JPG 6000x4000 decoded, 0 faults) (E9316)."
         ),
         boundary=(
-            "The record is a technical contract around declared [A] fixtures (record table, BKSB, STBY/JUMP, PCIe "
-            "pages) and the constructed map-B Backup/DmmCfg input; the stock volume block 0 still aborts at "
-            "0xC0135E. The CP-side link endpoint, the AIF/AIC/display path and a visible UI frame remain open; "
-            "secure AArch32 EL1 and GIC security are unmodelled. No camera, USB, SD or /dev/mem access was made."
+            "Offline host, Unicorn, Ubuntu CI ptrace, and packaged sony-a6400 QEMU verification; "
+            "QEMU emits synthetic frames rather than running hardware 3-stage ISP pixel math. Physical "
+            "camera A/B qualification (M6), Backup Unit 0x30001 power-off flush ordering (QM-2), and "
+            "kernel movie hook SMP/rmmod remain open."
         ),
-        tier="OFFLINE QEMU + STATIC ANALYSIS (TECHNICAL CONTRACT)",
+        tier="OFFLINE + UNICORN + PACKAGED QEMU (TECHNICAL CONTRACT)",
     ),
     headline="ILCE-6700 kernel boot & partitions | ILCE-6400A SD boot & 10 mods | ILCE-6100 MLCR & Film Sims",
     cards=(
@@ -1078,10 +1077,12 @@ STATUS_SNAPSHOT = StatusSnapshot(
         ),
     ),
     suite=SuiteRecord(
-        test_count=3547,
+        test_count=4616,
         recorded_at="2026-11-30",
-        evidence_id="E9227",
-        command="python -m unittest discover -s tests -q (Python 3.15, macOS; 3547 run, 411 skipped)",
+        evidence_id="E9314",
+        command=(
+            "python -m unittest discover -s tests -q (Python 3.15, macOS; 4616 run, 500 skipped)"
+        ),
     ),
     footer=(
         "Independent results, not a compatibility percentage. "
@@ -1224,10 +1225,10 @@ DAILY_TEST_HISTORY: tuple[DailyTestPoint, ...] = (
     ),
     DailyTestPoint(
         "2026-11-30",
-        3547,
-        341,
-        "E9229",
-        "a6700 CP loader, link protocol/backend/harness, ADC/PL330/AIF frontiers and fixture tests",
+        4616,
+        1410,
+        "E9315",
+        "a6700 CP: idt_cam.bin preload at 0x09139000 opens the IDT TOP gate after the 6C+7B overlay; retail 0x7B values, the send-only 0x4037 row and the 0x4022 stop",
     ),
 )
 

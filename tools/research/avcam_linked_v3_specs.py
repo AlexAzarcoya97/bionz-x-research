@@ -318,6 +318,8 @@ NON_MATURITY_ANNOTATIONS = frozenset({
     "docs/avcam-map/live-mmio-msc-vs-liveview.jsonl",
     "docs/avcam-map/live-runtime-answers.md",
     "docs/avcam-map/s9r-tag-contracts.jsonl",
+    "docs/avcam-map/s9r-tag-contracts-v2.jsonl",
+    "docs/avcam-map/s9r-tag-contracts-v3.jsonl",
 })
 
 
@@ -336,7 +338,7 @@ def tracked_texts_excluding_ledgers(root: Path, revision: str) -> list[str]:
         if name in NON_MATURITY_ANNOTATIONS:
             continue
         p = Path(name)
-        if ("functions" in p.name or p.name.startswith("linked-v4-")) and p.suffix == ".jsonl":
+        if ("functions" in p.name or p.name.startswith(("linked-v4-", "linked-v5-", "linked-v6-", "linked-v7-"))) and p.suffix == ".jsonl":
             continue
         if p.suffix.lower() in leaf_specs._TEXT_SUFFIXES:
             names.append(name)

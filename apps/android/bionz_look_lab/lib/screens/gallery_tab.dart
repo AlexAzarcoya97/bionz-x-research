@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../l10n/l10n.dart';
 import '../models/sync_models.dart';
+import '../ui/camera_status.dart';
 import '../ui/lab_widgets.dart';
 import '../ui/photo_widgets.dart';
 import '../ui/sync_widgets.dart';
@@ -9,7 +10,8 @@ import '../ui/tokens.dart';
 
 /// Gallery: every synced photo as a contact sheet, square frames with their
 /// frame numbers. The number of columns follows the width (about 120 dp a
-/// frame, at least three).
+/// frame, at least three). Files still on the camera get their own group on
+/// top while they arrive (live gallery).
 class GalleryTab extends StatelessWidget {
   const GalleryTab({
     super.key,
@@ -26,10 +28,16 @@ class GalleryTab extends StatelessWidget {
     required this.onPhotoActions,
     required this.onStartService,
     required this.onSyncNow,
+    this.cameraItems = const [],
+    this.onCameraItemTap,
+    this.onCameraItemLongPress,
   });
 
   final SyncSnapshot snapshot;
   final List<SyncedFile> files;
+  final List<CameraQueueItem> cameraItems;
+  final ValueChanged<CameraQueueItem>? onCameraItemTap;
+  final ValueChanged<CameraQueueItem>? onCameraItemLongPress;
   final int totalCount;
   final List<CameraHistory> history;
   final String? currentCameraId;
@@ -55,6 +63,33 @@ class GalleryTab extends StatelessWidget {
         final width = c.maxWidth.clamp(0.0, 1100.0);
         final side = (c.maxWidth - width) / 2 + Space.gutter;
         final columns = ((width - 2 * Space.gutter) / 120).floor().clamp(3, 8);
+        final grid = SliverGridDelegateWithFixedCrossAxisCount(
+          crossAxisCount: columns,
+          crossAxisSpacing: 5,
+          mainAxisSpacing: Space.sm,
+          childAspectRatio: 0.86,
+        );
+        Widget label(String text) => SliverPadding(
+          padding: EdgeInsets.fromLTRB(side, 0, side, Space.sm),
+          sliver: SliverToBoxAdapter(child: DividerLabel(text)),
+        );
+        // A photo that landed before older ones takes its tile's place.
+        final inPlace = photosInPlace(cameraItems, files);
+        final placed = inPlace.values.toSet();
+        final listed = files
+            .where((f) => !placed.contains(f))
+            .toList(growable: false);
+        Widget photo(SyncedFile f) => PhotoTile(
+          key: ValueKey(f.dcfName),
+          heroTag: photoHeroTag(f.dcfName),
+          file: f,
+          bytes: thumbFor(f.dcfName),
+          graded: gradedNames.contains(f.dcfName),
+          aspectRatio: 1,
+          caption: fileStem(f.dcfName),
+          onTap: () => onOpenPhoto(f),
+          onLongPress: () => onPhotoActions(f),
+        );
         return CustomScrollView(
           slivers: [
             SliverPadding(
@@ -116,7 +151,33 @@ class GalleryTab extends StatelessWidget {
                 ),
               ),
             ),
-            if (files.isEmpty)
+            if (cameraItems.isNotEmpty) ...[
+              label(l.liveOnCamera(snapshot.live.waitingBeside(cameraItems))),
+              SliverPadding(
+                padding: EdgeInsets.fromLTRB(side, 0, side, Space.md),
+                sliver: SliverGrid(
+                  gridDelegate: grid,
+                  delegate: SliverChildBuilderDelegate(
+                    childCount: cameraItems.length,
+                    (ctx, idx) {
+                      final item = cameraItems[idx];
+                      if (inPlace[item.key] case final f?) return photo(f);
+                      return CameraTile(
+                        key: ValueKey('camera:${item.key}'),
+                        item: item,
+                        bytes: item.hasPreview ? thumbFor(item.thumbKey) : null,
+                        aspectRatio: 1,
+                        caption: fileStem(item.dcfName),
+                        onTap: () => onCameraItemTap?.call(item),
+                        onLongPress: () => onCameraItemLongPress?.call(item),
+                      );
+                    },
+                  ),
+                ),
+              ),
+              if (files.isNotEmpty) label(l.liveOnPhone(totalCount)),
+            ],
+            if (files.isEmpty && cameraItems.isEmpty)
               SliverPadding(
                 padding: EdgeInsets.symmetric(horizontal: side),
                 sliver: SliverToBoxAdapter(
@@ -124,38 +185,21 @@ class GalleryTab extends StatelessWidget {
                     child: EmptyPhotosState(
                       hint: l.emptyHintGallery,
                       serviceRunning: snapshot.serviceRunning,
+                      syncBusy: snapshot.syncNowBusy,
                       onStartService: onStartService,
                       onSyncNow: onSyncNow,
                     ),
                   ),
                 ),
               )
-            else
+            else if (files.isNotEmpty)
               SliverPadding(
                 padding: EdgeInsets.fromLTRB(side, 0, side, Space.xl),
                 sliver: SliverGrid(
-                  gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                    crossAxisCount: columns,
-                    crossAxisSpacing: 5,
-                    mainAxisSpacing: Space.sm,
-                    childAspectRatio: 0.86,
-                  ),
+                  gridDelegate: grid,
                   delegate: SliverChildBuilderDelegate(
-                    childCount: files.length,
-                    (ctx, idx) {
-                      final f = files[idx];
-                      return PhotoTile(
-                        key: ValueKey(f.dcfName),
-                        heroTag: photoHeroTag(f.dcfName),
-                        file: f,
-                        bytes: thumbFor(f.dcfName),
-                        graded: gradedNames.contains(f.dcfName),
-                        aspectRatio: 1,
-                        caption: fileStem(f.dcfName),
-                        onTap: () => onOpenPhoto(f),
-                        onLongPress: () => onPhotoActions(f),
-                      );
-                    },
+                    childCount: listed.length,
+                    (ctx, idx) => photo(listed[idx]),
                   ),
                 ),
               ),

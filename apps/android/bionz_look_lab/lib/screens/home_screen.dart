@@ -1,12 +1,21 @@
 import 'dart:async';
+import 'dart:io' show Platform;
 import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 
 import '../l10n/l10n.dart';
 import '../models/look_models.dart';
+import '../models/mods_models.dart';
 import '../models/sync_models.dart';
+import '../onboarding/camera_detection.dart';
+import '../onboarding/camera_identity.dart';
+import '../onboarding/setup_store.dart';
+import '../services/mods_bridge.dart';
+import '../services/phone_mods_bridge.dart';
+import '../services/usb_mods_bridge.dart';
 import '../services/sync_bridge.dart';
+import '../ui/camera_status.dart';
 import '../ui/lab_icons.dart';
 import '../ui/lab_widgets.dart';
 import '../ui/motion.dart';
@@ -16,16 +25,30 @@ import 'device_screen.dart';
 import 'gallery_tab.dart';
 import 'home_tab.dart';
 import 'looks_tab.dart';
+import 'mods_tab.dart';
+import 'phone_mods_controller.dart';
 import 'settings_tab.dart';
 import 'snapseed_editor_screen.dart';
 
-/// App shell: owns the sync state and hands it to four tabs
-/// (Home, Looks, Gallery, Settings). The data flow is the one the single
-/// screen had before; the tabs only re-arrange it.
+/// App shell: owns the sync state and hands it to five tabs
+/// (Home, Looks, Gallery, Mods, Settings). The data flow is the one the
+/// single screen had before; the tabs only re-arrange it.
 class HomeScreen extends StatefulWidget {
-  const HomeScreen({super.key, required this.bridge});
+  const HomeScreen({
+    super.key,
+    required this.bridge,
+    this.modsBridge,
+    this.phoneModsBridge,
+  });
 
   final SyncBridge bridge;
+
+  /// The camera for the Mods tab. When null: the read-only USB scan on
+  /// Android, a [FakeModsBridge] ("cannot read the camera") elsewhere.
+  final ModsBridge? modsBridge;
+
+  /// The phone's mod files and install (the native channels when null).
+  final PhoneModsBridge? phoneModsBridge;
 
   @override
   State<HomeScreen> createState() => _HomeScreenState();
@@ -36,8 +59,19 @@ class _HomeScreenState extends State<HomeScreen> {
     LabNavItem(l.navHome, LabGlyph.home),
     LabNavItem(l.navLooks, LabGlyph.canister),
     LabNavItem(l.navGallery, LabGlyph.gallery),
+    LabNavItem(l.navMods, LabGlyph.mods),
     LabNavItem(l.navSettings, LabGlyph.settings),
   ];
+
+  /// Kept here so the Mods tab keeps its catalog and section between visits.
+  late final ModsController _mods = ModsController(
+    widget.modsBridge ??
+        (Platform.isAndroid ? UsbModsBridge() : FakeModsBridge()),
+    phoneMods: switch (widget.phoneModsBridge) {
+      final b? => PhoneModsController(b),
+      null => null,
+    },
+  );
 
   SyncSnapshot _snapshot = const SyncSnapshot();
   SyncConfig _config = const SyncConfig();
@@ -63,15 +97,21 @@ class _HomeScreenState extends State<HomeScreen> {
 
   StreamSubscription<SyncSnapshot>? _sub;
 
+  /// The last USB read noted as the camera (see [_noteUsbRead]).
+  ModsCameraStatus? _usbNoted;
+
   @override
   void initState() {
     super.initState();
+    _mods.addListener(_noteUsbRead);
     _loadInitial();
     _sub = widget.bridge.events.listen((snap) {
       if (!mounted) return;
       final prev = _snapshot;
       setState(() => _snapshot = snap);
+      _maybeAnswerSyncNow(snap, prev);
       _prefetchThumbnails(snap.recentFiles);
+      _prefetchCameraPreviews(snap.cameraTilesBeside(snap.recentFiles));
       if (snap.syncedCount != prev.syncedCount ||
           snap.gradedCount != prev.gradedCount) {
         _refreshGradedPhotos();
@@ -85,7 +125,35 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   void dispose() {
     _sub?.cancel();
+    _mods.removeListener(_noteUsbRead);
+    _mods.dispose();
     super.dispose();
+  }
+
+  /// The Mods tab read the camera over USB (read only): its model, from
+  /// GetModelInfo, its firmware, from the updater's QUERY_VERSION, and its
+  /// build, from the libInfraFsys.so fingerprint, are the camera's: the
+  /// scan's CameraFacts (ScanReport "camera"), the one contract both the
+  /// Mods tab and the camera page read (see CameraIdentities.fromUsb). Only
+  /// an identity read positively (model and product code) counts, as for
+  /// the phone's install (identityConfirmed); a build counts only when the
+  /// fingerprint table names it.
+  void _noteUsbRead() {
+    final s = _mods.status;
+    if (s == null || identical(s, _usbNoted) || !s.readOverUsb) return;
+    _usbNoted = s;
+    final facts = s.usb?.camera;
+    if (facts == null || !facts.identityRead) return;
+    noteCameraReading(
+      context,
+      CameraIdentities.fromUsb(
+        model: facts.model,
+        firmware: facts.firmware,
+        fingerprint: facts.fingerprint,
+        build: facts.buildStatus == BuildStatus.known ? facts.build : null,
+        seenAtMs: DateTime.now().millisecondsSinceEpoch,
+      ),
+    );
   }
 
   Future<void> _loadInitial() async {
@@ -106,6 +174,7 @@ class _HomeScreenState extends State<HomeScreen> {
       _gradedNames = results[4] as Set<String>;
     });
     _prefetchThumbnails(snap.recentFiles);
+    _prefetchCameraPreviews(snap.cameraTilesBeside(snap.recentFiles));
     _refreshHistory();
   }
 
@@ -166,6 +235,18 @@ class _HomeScreenState extends State<HomeScreen> {
     return files.where((f) => f.cameraId == id).toList(growable: false);
   }
 
+  /// Files still on the connected camera, beside the photos shown: only
+  /// while the sync runs and that camera's photos are shown (or every
+  /// camera's).
+  List<CameraQueueItem> get _shownCameraItems {
+    if (!_snapshot.serviceRunning) return const [];
+    final filter = _cameraFilter;
+    if (filter != null && filter != '*' && filter != _snapshot.cameraId) {
+      return const [];
+    }
+    return _snapshot.cameraTilesBeside(_shownFiles);
+  }
+
   int get _shownCount {
     final id = _shownCameraId;
     if (id != null && _history.length > 1) {
@@ -214,29 +295,125 @@ class _HomeScreenState extends State<HomeScreen> {
   /// Loads missing thumbnails, and reloads one when its file changed (the
   /// instant preview replaced by the full RAW). The current thumbnail stays
   /// on screen until the new one arrives, so the tile never goes blank.
-  /// In-flight loads are tracked per file version, not per name.
+  /// In-flight loads are tracked per file version, not per name. Every
+  /// photo listed (the phone lists at most 50, SyncStore.recentFiles) gets
+  /// one: a saved photo's thumbnail is read from the phone, whatever the
+  /// camera is doing.
   void _prefetchThumbnails(List<SyncedFile> files) {
-    for (final f in files.take(36)) {
-      final sig = '${f.crc32Hex}:${f.sizeBytes}';
-      final stale = _thumbSig[f.dcfName] != sig;
-      if (stale) _thumbSig[f.dcfName] = sig;
-      final loadKey = '${f.dcfName}|$sig';
-      if ((!stale && _thumbCache.containsKey(f.dcfName)) ||
-          _thumbLoading.contains(loadKey)) {
-        continue;
-      }
-      _thumbLoading.add(loadKey);
-      widget.bridge.loadPhotoThumbnail(f.dcfName).then((bytes) {
-        _thumbLoading.remove(loadKey);
-        if (!mounted || bytes == null) return;
-        // Ignore a late answer for a version that has since been replaced.
-        if (_thumbSig[f.dcfName] != sig) return;
-        setState(() => _thumbCache[f.dcfName] = bytes);
-      });
+    for (final f in files) {
+      _loadThumb(f.dcfName, '${f.crc32Hex}:${f.sizeBytes}');
     }
   }
 
+  /// Thumbnails of the camera's previews (live gallery), as they arrive, in
+  /// a slot of their own ([CameraQueueItem.thumbKey]): a photo still on the
+  /// camera never takes, nor keeps reloading, the thumbnail of a saved
+  /// photo of the same name.
+  void _prefetchCameraPreviews(List<CameraQueueItem> items) {
+    for (final c in items.where((c) => c.hasPreview).take(60)) {
+      _loadThumb(c.thumbKey, 'preview:${c.sizeBytes}', request: c.key);
+    }
+  }
+
+  /// [slot]: where the thumbnail is kept; [request]: what the phone is asked
+  /// for (the slot itself when null).
+  void _loadThumb(String slot, String sig, {String? request}) {
+    final stale = _thumbSig[slot] != sig;
+    if (stale) _thumbSig[slot] = sig;
+    final loadKey = '$slot|$sig';
+    if ((!stale && _thumbCache.containsKey(slot)) ||
+        _thumbLoading.contains(loadKey)) {
+      return;
+    }
+    _thumbLoading.add(loadKey);
+    widget.bridge.loadPhotoThumbnail(request ?? slot).then((bytes) {
+      _thumbLoading.remove(loadKey);
+      if (!mounted || bytes == null) return;
+      // Ignore a late answer for a version that has since been replaced.
+      if (_thumbSig[slot] != sig) return;
+      setState(() => _thumbCache[slot] = bytes);
+    });
+  }
+
   Uint8List? _thumbFor(String dcfName) => _thumbCache[dcfName];
+
+  /// A "Sync now" is waiting for the camera's answer.
+  bool _awaitingSyncNow = false;
+
+  /// "Sync now" with feedback: the camera's answer shows as a short message;
+  /// while it looks for the camera, say so at once.
+  void _syncNow() {
+    final phase = _snapshot.phase;
+    if (phase != CameraPhase.connected && phase != CameraPhase.receiving) {
+      _showMessage(context.l10n.syncNowNotConnected);
+    } else {
+      _awaitingSyncNow = true;
+    }
+    widget.bridge.syncNow();
+  }
+
+  void _maybeAnswerSyncNow(SyncSnapshot snap, SyncSnapshot prev) {
+    if (!_awaitingSyncNow) return;
+    if (snap.syncNowAnswered <= prev.syncNowAnswered) return;
+    if (snap.syncNowAnswered < snap.syncNowAsked) return;
+    _awaitingSyncNow = false;
+    final l = context.l10n;
+    _showMessage(
+      snap.syncNowComing == 0
+          ? l.syncNowNothing
+          : l.syncNowComing(snap.syncNowComing),
+    );
+  }
+
+  void _showMessage(String text) {
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(SnackBar(content: Text(text)));
+  }
+
+  /// A camera tile: its preview opens in the editor (which moves to the full
+  /// file when that arrives); without a preview there is nothing to open yet.
+  void _openCameraItem(CameraQueueItem item) {
+    if (item.hasPreview && _thumbFor(item.thumbKey) != null) {
+      _openEditor(item.asPreviewFile(_snapshot.cameraId));
+      return;
+    }
+    final l = context.l10n;
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(
+        SnackBar(
+          content: Text(l.liveStillOnCamera(fileStem(item.dcfName))),
+          action: item.canAsk
+              ? SnackBarAction(
+                  label: l.liveGetItNow,
+                  onPressed: () => _getItNow(item),
+                )
+              : null,
+        ),
+      );
+  }
+
+  /// "Get it now" (a long press on a camera tile): that photo goes first.
+  /// When the camera sends its photos strictly in order and the preview is
+  /// already here, nothing can come sooner: say so instead.
+  void _getItNow(CameraQueueItem item) {
+    if (item.state != CameraItemState.onCamera) return;
+    final l = context.l10n;
+    final stem = fileStem(item.dcfName);
+    if (item.canAsk) widget.bridge.getItNow(item.key);
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(
+        SnackBar(
+          content: Text(
+            item.canAsk || item.priority
+                ? l.liveGetItNowQueued(stem)
+                : l.liveInOrder(stem),
+          ),
+        ),
+      );
+  }
 
   Future<void> _selectAutoApply(String? presetId) async {
     if (_busyPreset) return;
@@ -260,7 +437,10 @@ class _HomeScreenState extends State<HomeScreen> {
           initialCatalog: _catalog,
           initialPreset: activePreset,
           onCatalogChanged: (cat) => setState(() => _catalog = cat),
-          placeholder: _thumbFor(file.dcfName),
+          // A preview opened from a camera tile keeps its thumbnail in the
+          // camera's slot (CameraQueueItem.thumbKey).
+          placeholder:
+              _thumbFor(file.dcfName) ?? _thumbFor('camera:${file.dcfName}'),
           heroTag: photoHeroTag(file.dcfName),
         ),
       ),
@@ -379,6 +559,7 @@ class _HomeScreenState extends State<HomeScreen> {
             batteryExempt: _batteryExempt,
             onBatteryRefresh: _refreshBattery,
             thumbFor: _thumbFor,
+            onSyncNow: _syncNow,
           ),
         ),
       ),
@@ -391,8 +572,20 @@ class _HomeScreenState extends State<HomeScreen> {
     if (_snapshot.serviceRunning) {
       _openSyncDetails();
     } else {
-      widget.bridge.startService();
+      _startSync();
     }
+  }
+
+  /// Starts the sync. For a camera WiFiSync is not built for, the camera
+  /// page opens instead: it says why no photo can come, and offers to
+  /// change the camera or to sync anyway.
+  void _startSync() {
+    final camera = SetupScope.read(context)?.camera;
+    if (camera != null && !camera.supported) {
+      _openSyncDetails();
+      return;
+    }
+    widget.bridge.startService();
   }
 
   @override
@@ -468,14 +661,19 @@ class _HomeScreenState extends State<HomeScreen> {
           currentCameraId: _currentCameraId,
           cameraFilter: _cameraFilter,
           onSelectCamera: _selectCamera,
+          cameraItems: _shownCameraItems,
+          onCameraItemTap: _openCameraItem,
+          onCameraItemLongPress: _getItNow,
           gradedNames: _gradedNames,
           thumbFor: _thumbFor,
           onOpenPhoto: _openEditor,
           onPhotoActions: _showPhotoActions,
-          onStartService: widget.bridge.startService,
-          onSyncNow: widget.bridge.syncNow,
+          onStartService: _startSync,
+          onSyncNow: _syncNow,
         );
       case 3:
+        return ModsTab(controller: _mods);
+      case 4:
         return SettingsTab(
           bridge: widget.bridge,
           config: _config,
@@ -498,13 +696,18 @@ class _HomeScreenState extends State<HomeScreen> {
           gradedNames: _gradedNames,
           thumbFor: _thumbFor,
           onCameraTap: _onCameraCardTap,
+          cameraItems: _shownCameraItems,
+          onCameraItemTap: _openCameraItem,
+          onCameraItemLongPress: _getItNow,
           onOpenDetails: _openSyncDetails,
           onSelectAutoApply: _selectAutoApply,
           onOpenPhoto: _openEditor,
           onPhotoActions: _showPhotoActions,
           onSeeAll: () => setState(() => _tab = 2),
-          onStartService: widget.bridge.startService,
-          onSyncNow: widget.bridge.syncNow,
+          // Settings (the fifth tab, after Mods) opens on Camera connection.
+          onConnectCamera: () => setState(() => _tab = 4),
+          onStartService: _startSync,
+          onSyncNow: _syncNow,
         );
     }
   }

@@ -166,7 +166,11 @@ class CpDmmDecodeTests(unittest.TestCase):
             ("A6700_CP_DMM_MAX_ALLOC", "2U"),
             ("A6700_CP_DMM_HANDLE", "0x8001U"),
             ("A6700_CP_DMM_EXTENT", "0x39F00000ULL"),
-            ("A6700_CP_DMM_EXT_SIZE", "0x80000U"),
+            # E9249: the icdt resolver size-checks the same handle's extent
+            # against the measured 0x140000-byte OSD transfer, so the alloc
+            # (0x8020) and resolve (0x802a) replies share one 2 MiB value
+            # (was the first [A] 0x80000).
+            ("A6700_CP_DMM_EXT_SIZE", "0x200000U"),
             ("A6700_CP_DMM_TAG0", "0x13U"),
         ):
             self.assertRegex(self.src, rf"#define {name}\s+{re.escape(value)}")

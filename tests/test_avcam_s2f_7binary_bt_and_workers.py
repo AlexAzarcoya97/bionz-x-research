@@ -51,8 +51,8 @@ class Shard2F7BinaryMetadataAndOfflineFixtureTests(unittest.TestCase):
 
         fn = shard["functions"]
         self.assertEqual(fn["total"], 94)
-        self.assertEqual(fn["spec_ready"], 87)
-        self.assertEqual(fn["decompiled"], 7)
+        self.assertEqual(fn["spec_ready"], 94)
+        self.assertEqual(fn["decompiled"], 0)
         self.assertEqual(fn["located"], 0)
         self.assertEqual(fn["unmapped"], 0)
 

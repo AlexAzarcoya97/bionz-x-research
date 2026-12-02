@@ -1,0 +1,42 @@
+// Syncthing ignore rules for a single shared checkout on macOS, Windows and WSL.
+// See docs/HOST_SWITCHING.md. Syncthing does not sync .stignore itself, so this
+// file is tracked in Git and must be present on every device.
+//
+// The full tree (including .git) is synced for a seamless switch; only caches,
+// virtual environments, host-local configuration and transient locks are kept
+// device-local. Everything under artifacts/ except the host-state directory is
+// research data and is synced.
+
+// Host-local transient state and pinned host configuration (scripts/bootstrap)
+artifacts/.host-state/
+
+// Host-specific local configuration, regenerated per device by scripts/bootstrap
+// (MCP client config comes from tools.research.mcp_config)
+.mcp.json
+.cursor/
+.vscode/mcp.json
+emulators/qemu-a6400/inputs.local.json
+emulators/qemu-a6400/zve10-menu.inputs.local.json
+.secrets/
+
+// Virtual environments and caches (OS/arch specific; rebuild with scripts/bootstrap)
+venv/
+.venv/
+.venv-*/
+**/__pycache__/
+**/*.py[cod]
+**/.pytest_cache/
+node_modules/
+
+// OS metadata
+.DS_Store
+**/.DS_Store
+Thumbs.db
+**/Thumbs.db
+
+// Git locks and temporary files: never sync a half-written index
+.git/index.lock
+.git/*.lock
+.git/gc.pid
+.git/ORIG_HEAD
+.git/objects/pack/tmp_*

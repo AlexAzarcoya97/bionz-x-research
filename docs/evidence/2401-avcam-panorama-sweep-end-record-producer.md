@@ -1,5 +1,7 @@
 # E2401 — Panorama sweep-end record producer
 
+At integration commit base `2ed05404`, E7045 had already brought the `PanoramaSweepEnd` tag to SPEC_READY. The DECOMPILED tag grade in the original attribution describes the earlier `4c855a43` snapshot.
+
 The caller at `0x63d3453c` constructs an 84-byte record on its own stack and passes it to the sweep-end routine at `0x638bae10`. E1937 verified the callee's admission logic, and E2149 reproduced both canonical report formats with prepared inputs. This replay executes the original caller from `0x63d345a4` through the record construction, the BL at `0x63d34678`, and the callee's first geometry or diagnostic handoff.
 
 ## Record inputs and outputs

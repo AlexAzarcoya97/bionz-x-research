@@ -1,5 +1,7 @@
 # E2384 — Native still-photo MakerNote diagnostic text
 
+Integration at `2ed05404` retains the SPEC_READY grade already booked by E7048 for `NotifyStillInfo`. This record adds the formatter and first-handoff evidence.
+
 The sole stock `NotifyStillInfo` format is at `0x63f0c8e9` in ILCE-6400 2.00 ORIL. E2282 established the original decision window in the 568-byte owner at `0x638d10dc` and stopped before the logger. The stock LDR/ADD pair at `0x638d11f0..0x638d11f2` resolves the format, and the indexed BL at `0x638d11f4` reaches `0x6393ff0c`. This replay extends that route through the original local formatter, using the first formatted buffer handoff previously identified in E2024.
 
 The record word at +0x3c is the diagnostic's `stl_file_format` integer. The owner admits exactly the full-word values 1 and 2. For those values, it reads the word at +0x662c, identified as the missing public RAW MakerNote pointer by the diagnostic text. A zero pointer takes the diagnostic path. A nonzero word takes the separate MakerNote preparation call, which this replay reaches but leaves unexecuted. Values other than 1 and 2 bypass both the pointer read and the diagnostic. E2089 independently verifies a capture-mode setting named `stl_file_format`. A producer link from that saved word to this record and the concrete format names for enum values 1 and 2 remain unverified.

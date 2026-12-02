@@ -29,6 +29,11 @@ android {
         unitTests.all {
             // Robolectric's Android 16 runtime reads JDK internals.
             it.jvmArgs("--add-opens=java.base/jdk.internal.access=ALL-UNNAMED")
+            // Opt-in end-to-end check against a WiFiSync host server, see LiveSyncHostTest:
+            // ./gradlew :app:testDebugUnitTest -DliveSyncHost=127.0.0.1:<port> [-DliveSyncRoot=<dir>]
+            for (key in listOf("liveSyncHost", "liveSyncRoot")) {
+                it.systemProperty(key, System.getProperty(key) ?: "")
+            }
         }
     }
 
@@ -52,9 +57,13 @@ flutter {
 }
 
 dependencies {
+    // FileProvider: "Share log" hands the camera log to the share sheet.
+    implementation("androidx.core:core:1.13.1")
     // JVM tests of SyncStore: Robolectric runs the real Android SQLite.
     testImplementation("junit:junit:4.13.2")
     testImplementation("org.robolectric:robolectric:4.17")
+    // Real org.json for LiveSyncHostTest (android.jar only has stubs on the JVM).
+    testImplementation("org.json:json:20231013")
 }
 
 // GNU Make in ndk-build rejects spaces in absolute project paths ("a6400 project"),
@@ -81,4 +90,23 @@ val buildNativeRawLib by tasks.registering(Exec::class) {
 
 tasks.matching { it.name.startsWith("merge") && it.name.endsWith("JniLibFolders") }.configureEach {
     dependsOn(buildNativeRawLib)
+}
+
+// The ARW decoder is plain C++17, so its colour test (src/test/cpp) is built with
+// this machine's compiler and runs with the JVM unit tests, no phone needed.
+val arwDecoderTestBin = layout.buildDirectory.file("arw-decoder-test/arw_decoder_test")
+val buildArwDecoderHostTest by tasks.registering(Exec::class) {
+    val src = file("src/test/cpp/arw_decoder_test.cpp")
+    val bin = arwDecoderTestBin.get().asFile
+    inputs.files(src, file("src/main/cpp/arw_decoder.cpp"))
+    outputs.file(bin)
+    doFirst { bin.parentFile.mkdirs() }
+    commandLine("c++", "-std=c++17", "-O2", "-o", bin.absolutePath, src.absolutePath)
+}
+val arwDecoderHostTest by tasks.registering(Exec::class) {
+    dependsOn(buildArwDecoderHostTest)
+    commandLine(arwDecoderTestBin.get().asFile.absolutePath)
+}
+tasks.matching { it.name.startsWith("test") && it.name.endsWith("UnitTest") }.configureEach {
+    dependsOn(arwDecoderHostTest)
 }

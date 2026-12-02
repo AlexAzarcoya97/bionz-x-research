@@ -19,6 +19,8 @@ records = [
   "E0667-E0675",
   "0678-qemu-ilce-6400a-captured-firmware-boot.md",
   "0679-ilce-6400a-mod-loader-v2-and-mods-port.md",
+  "E2764",
+  "E2765",
 ]
 
 [[entity]]
@@ -134,3 +136,17 @@ title = "Service-mode side effects"
 effect = "Native feature 7 can delete/back up configuration before a getter; Ghidra shows internal-flash effects before the Jiritsu library load."
 rule = "No speculative loader, driver change or mode entry; review body-specific entry and cleanup contracts first."
 evidence = ["E0669", "E0675"]
+
+[[claim]]
+id = "C10"
+entities = ["body.ilce6400a"]
+status = "verified-offline"
+text = "E0679's identity table for ILCE-6400A 1.01 is wrong for five files: libmpr.so (11,363,404 B, 0195ef63...), libObj.so (13,701,604 B, 26d9514f...), viewUnified2.so (9,087,228 B, 9d61ce61...), libtestcmd.so (6,936 B, 98bb1d78...) and av-cam.bin (15,497,728 B, ab627564...), and for the r-xp bases of libmpr.so, libObj.so, libtestcmd.so and libbackup.so. E0675, E0678, E0680, E0740, E0741, the 2026-11-19 qualification record, the committed reference_layout_ilce6400a.txt and an owner's 1.01 dump agree with each other (libmpr.so 12,666,664 B dfca4696..., libObj.so bf8dd162..., viewUnified2.so 11,534,720 B a51e120f..., libtestcmd.so f88cb9f3..., av-cam.bin 3029a174...). No code uses E0679's values."
+evidence = ["E2764", "E0679:ilce-6400a", "E0680:photonbin", "E0741"]
+
+[[claim]]
+id = "C11"
+entities = ["body.ilce6400a", "proc.partition-capture"]
+status = "verified-offline"
+text = "A raw ILCE-6400A 1.01 dump (nflasha1..18, B0, B1; no manifest) becomes QEMU inputs with tools/research/qemu_boot_inputs_17part.py and an SDM header built from the public ILCE-6400 2.00 partinf.conf (fc23dc2e..., the same file as the 1.01 package's); with rear_panel.py --camera-model ilce_6400a, the dump's idt_cam.bin and E0678's powered sub-micro frames, three runs installed Mod Loader v2 (MLV2_RESULT=0 changed=1) without Oops. Building Mod Loader v2 for any target needs libc6-dev-armel-cross (mlv2_guard_arm is static glibc); without it the build stops on dirent.h."
+evidence = ["E2765", "E0678:qemu-ilce-6400a", "E0674"]

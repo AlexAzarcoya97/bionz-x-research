@@ -218,10 +218,26 @@ class Debugger:
         return result['payload'].decode('utf-8', 'replace')
 
 
+def _default_host_lock_path() -> Path:
+    env_override = os.environ.get('BIONZX_DEBUGGER_LOCK_PATH')
+    if env_override:
+        return Path(env_override)
+    if getattr(sys, 'frozen', False):
+        import tempfile
+        return Path(tempfile.gettempdir()) / 'bionzx-native-usb-debugger.host.lock'
+    candidate = ROOT / 'artifacts/hardware/native-usb-debugger.host.lock'
+    try:
+        candidate.parent.mkdir(parents=True, exist_ok=True)
+        return candidate
+    except OSError:
+        import tempfile
+        return Path(tempfile.gettempdir()) / 'bionzx-native-usb-debugger.host.lock'
+
+
 @contextlib.contextmanager
 def host_lock(path=None,timeout=12):
     """Serialize this workspace's clients so USB request/reply pairs cannot mix."""
-    path=Path(path) if path else ROOT/'artifacts/hardware/native-usb-debugger.host.lock'
+    path=Path(path) if path else _default_host_lock_path()
     path.parent.mkdir(parents=True,exist_ok=True)
     with path.open('a+b') as handle:
         handle.seek(0,2)
@@ -348,8 +364,22 @@ def connect(transport='auto', host=None, port=4640, socket_path=None):
         yield debugger
 
 
+_PINNED_PMCA = None
+
+
+def pin_pmca(path):
+    """Make ``path`` the one PMCA checkout: first on sys.path, and the only one used later."""
+    global _PINNED_PMCA
+    _PINNED_PMCA = Path(path)
+    if str(_PINNED_PMCA) in sys.path:
+        sys.path.remove(str(_PINNED_PMCA))
+    sys.path.insert(0, str(_PINNED_PMCA))
+
+
 def _ensure_pmca_path():
-    """Ensure ``pmca`` is importable from bundled, repo, or cached checkouts."""
+    """Ensure ``pmca`` is importable from a pinned, bundled, repo, or cached checkout."""
+    if _PINNED_PMCA is not None:
+        return _PINNED_PMCA
     candidates = []
     meipass = getattr(sys, '_MEIPASS', None)
     if meipass:
