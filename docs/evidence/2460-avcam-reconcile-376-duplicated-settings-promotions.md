@@ -27,6 +27,8 @@ This correction removes one repeated transition per key in the 376-row set. E245
 
 The broader screening also found 15 manual DECOMPILED → SPEC_READY entries in E1924 and E1928 within this cohort. E1924's six are booked at `0e71269c`. E1928's nine appear in `df6185b3`, whose first-parent vector includes its exact authored contribution. The earlier first-parent interval has unresolved accounting, including batch-2 and batch-3 rebuilds. The older repair records account for specific omitted later contributions. They do not prove survival of every earlier grade through the whole interval. The 15 remain outside this correction. Other screen hits include known E2362 duplicates, collateral citations and three explicitly excluded E1966 leaves. Aggregate differences alone supply no further proposed keys.
 
+[E2462](2462-avcam-pre-batch-function-counter-reconciliation.md) traces the 15 earlier manual bookings through the pre-batch-23 integrations and records their separate adjustment.
+
 ## Reproduction
 
 Run from the repository root with the pinned upstream Git objects and assertions enabled. Save the accompanying verifier as `audit2460.py` and run `python3 -B audit2460.py > audit.json`. It reads only upstream Git objects and needs neither the photographic topic nor a workspace index or firmware. The output supplies every key, body digest, original role, later row number and booked vector. Both runs produced SHA-256 `a0df70caca8ade0052ffb90be658c31273050bc5d348e6c941e54e384cf06f55`.

@@ -4,7 +4,7 @@
 
 - **Scope:** av-cam CC 3D LUT and gamma, the Arrivederci/ARRI color work, debayer/PSF/detail stages, RAW develop, IMX284, CXD90045 DFE sensor front-end (DrvSGC0, SyncSeq, DfeTop, SLVS-EC, RdcW0), Open Gate and high-bit-depth paths, AIF DMA, the RCRAW probes, and the candidate mobile GPU 36-exposure ARW roll pipelines (SpektraFilm and fotufilm-engine).
 - **Evidence span:** see record index; last reviewed 2026-12-01.
-- **Deep review:** 0 of 546 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 0 of 548 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -353,6 +353,7 @@ Current knowledge:
 - **C2453** `OFFLINE` The YC four-knot byte and eleven-knot halfword paths publish noise-reduction coefficients. Each stock extraction makes 180 and 3,207 complete returns. The latter routine retains three unresolved diagnostic branches. ([E2453](../evidence/2453-avcam-yc-noise-reduction-coefficient-interpolation.md))
 - **C2457** `OFFLINE` Two distinct YC capture-frame callers use separate placements of the same three-by-three unsigned median routine. Each placement reproduces all 512 binary neighborhoods with each of two intensity pairs, plus mixed grids and hook-free controls. ([E2457](../evidence/2457-avcam-yc-capture-frame-median-kernels.md))
 - **C2461** `OFFLINE` Two YC dark-frame reducers accumulate four interleaved photo sample sums and counts. Both original callers run through reduction, four native mean calculations and publication of the Q6 or integer results. ([E2461](../evidence/2461-avcam-yc-dark-frame-sums-and-mean-publication.md))
+- **C2465** `OFFLINE` The two original CalcSk callers produce profile 7 or profiles 0 through 6 with bounded coefficient selectors on their ordinary paths. Separate producer and call windows reproduce 2,829 numerical returns per stock extract. ([E2465](../evidence/2465-avcam-yc-noise-reduction-profile-producers.md))
 
 ### <a id="img-frame-geometry"></a>Frame coordinates for distortion, subject detection, and exposure metering
 
@@ -605,6 +606,7 @@ Current knowledge:
 - **C2416** `OFFLINE` The original parallel-stitch caller prepares a 24-byte descriptor and an 88-byte query from an ordinary selected row. Both stock extractions reproduce 96 native paths to the query entry. E2428 follows this query through normalization. The complete stitch remains open. ([E2416](../evidence/2416-avcam-parallel-stitch-geometry-query.md))
 - **C2428** `OFFLINE` The stock panorama query normalizes an 88-byte descriptor to a 92-byte local record. Both extracts reproduced the 23 ordered writes and the final record in 192 cases, stopping before allocation. The fixed entry 0x63d2b860 earns DECOMPILED for the numerical path. ([E2428](../evidence/2428-avcam-panorama-query-numeric-normalization.md))
 - **C2459** `OFFLINE` Fifteen stock diagnostic strings carry four panorama resize and JPEG metadata labels. Ten apparent references resolve to neighboring PanoramaStitch reports and an apparent relative pointer belongs to a numerical flag table. The four tags retain UNMAPPED. ([E2459](../evidence/2459-avcam-panorama-resize-and-sweep-label-attribution.md))
+- **C2464** `OFFLINE` Across 864 ordinary paths per stock extract, the sweep caller preserves its input dimensions and the bridge independently composes the rectangle from work-record fields. The original setter stores 150 rows for selector byte 3 and 100 otherwise. ([E2464](../evidence/2464-avcam-panorama-sweep-dimensions-and-partition-count.md))
 
 ### <a id="img-fc-exif-trailer"></a>FC EXIF face-record trailer
 
@@ -905,7 +907,7 @@ Current knowledge:
 
 - **C0812-2** `OFFLINE` All 20 ZV-E10 2.03 .data/vtable slot pointers in ZVE10-Plugin zvp_craw_shm.h match local ZV-E10 2.03 av-cam.bin (20/20, image end 0x646430AC). The 8 corresponding class/module strings (SplitEEController, EEController, SplitCapController, Sequence_Movie.cpp, RdcW0, RdcW1, CamAif, hsMovieRec) are present in ILCE-6400 2.00 (0x63EA1C63..0x63F163AC, end 0x645ACE98) and ILCE-6400A 1.01 (0x63EBB986..0x63F30483, end 0x645D106C) at build-specific VMAs. ([E0812](../evidence/0812-zve10-plugin-cxd90045-cross-body-contract-verification.md))
 
-## Record index (546 files)
+## Record index (548 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -1412,6 +1414,8 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E2457](../evidence/2457-avcam-yc-capture-frame-median-kernels.md) |  | Two YC capture-frame median kernels |  | The input is packaged ILCE-6400 v2.00 ORIL at `0x635c6000`, 16,674,456 bytes, SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`. The corrected index's logical SHA-256 is `e41c44f2695b38229bee2d5c / Run from the checkout root with assertions enabled, Capstone 5.0.7 and Unicorn 2.1.4. Set `IMAGE_A` and `IMAGE_B` to separately extracted stock images and `INDEX` to the corrected index, or rebuild it below. Save the Pyt |
 | [E2459](../evidence/2459-avcam-panorama-resize-and-sweep-label-attribution.md) |  | Four panorama labels without a verified method owner |  | Save the Python fence as `replay2459.py` in a temporary directory named by `PACKET`. Place the shared `index_identity.py` verifier from [E2450](../evidence/2450-avcam-makernote-parent-field-windows.md) alongside it. Run  |
 | [E2461](../evidence/2461-avcam-yc-dark-frame-sums-and-mean-publication.md) |  | YC dark-frame four-lane sums and published means |  | Run from the checkout root with assertions enabled, Capstone 5.0.7 and Unicorn 2.1.4. Set `IMAGE_A` and `IMAGE_B` to separately extracted ILCE-6400 v2.00 stock ORIL images. Each image has SHA-256 `90d515cfec8b936f1ba9a69 |
+| [E2464](../evidence/2464-avcam-panorama-sweep-dimensions-and-partition-count.md) |  | Sweep-end dimensions, composition rectangle and initial row count |  | Save the Python fence as `replay2464.py` under a temporary directory named by `PACKET`. Save `index_identity.py` from [E2450](../evidence/2450-avcam-makernote-parent-field-windows.md) in the same directory. Run from the  |
+| [E2465](../evidence/2465-avcam-yc-noise-reduction-profile-producers.md) |  | Ordinary CalcSk request producers |  | Save the Python fences as `replay2465.py` and `calcsk_producer.py` under a temporary directory named by `PACKET`. Save `index_identity.py` from [E2450](../evidence/2450-avcam-makernote-parent-field-windows.md) in the sam |
 | [E5000](../evidence/5000-avcam-s2c-mif-pages-and-isp-contracts.md) | 2026-11-29 | S2C MIF0/MIF1 register pages (`0xF3122000`, `0xF3123000`) and 13 ISP/checker function contracts |  |  |
 | [E5001](../evidence/5001-avcam-s2c-aif-pqd-pages-and-trk-contracts.md) | 2026-11-29 | S2C AIF0/AIF1 (`0xF3002000`, `0xF3102000`) & PQD0/PQD1 (`0xF3015000`, `0xF3115000`) register contracts and 9 S2C functions |  |  |
 | [E5002](../evidence/5002-avcam-s2c-iif-arc-and-camcore-subblock-contracts.md) | 2026-11-29 | S2C IIF0/IIF1 (`0xF3120000`, `0xF3121000`), ARC0/ARC1 (`0xF3011000`, `0xF3111000`), & CamCore Sub-Block (`0xF300C000`, `0xF300D000`) Contracts and 8 S2C Functions |  |  |

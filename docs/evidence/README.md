@@ -977,6 +977,9 @@ snapshot or its recorded test count.
 | [E2459](2459-avcam-panorama-resize-and-sweep-label-attribution.md) | 2026-12-02 | Four panorama labels without a verified method owner |
 | [E2460](2460-avcam-reconcile-376-duplicated-settings-promotions.md) | 2026-12-02 | Duplicate S9R photographic setting-selector transitions |
 | [E2461](2461-avcam-yc-dark-frame-sums-and-mean-publication.md) | 2026-12-02 | YC dark-frame four-lane sums and published means |
+| [E2462](2462-avcam-pre-batch-function-counter-reconciliation.md) | 2026-12-02 | Resolve the early carry of 21 duplicate function bookings |
+| [E2464](2464-avcam-panorama-sweep-dimensions-and-partition-count.md) | 2026-12-02 | Sweep-end dimensions, composition rectangle and initial row count |
+| [E2465](2465-avcam-yc-noise-reduction-profile-producers.md) | 2026-12-02 | Ordinary CalcSk request producers |
 | [E1790](1790-avcam-main-yc-jpeg-request.md) | 2026-11-28 | Two original JPEG selectors and an exact source-format correction for the Main YC registrar. |
 | [E1789](1789-avcam-apsc-and-frame-size-crop.md) | 2026-11-28 | Original crop computation, checker gates and three named camera-setting diagnostics. |
 | [E1788](1788-avcam-color-lut-and-gamma-inverse.md) | 2026-11-28 | Original per-node color LUT packing and local inverse gamma interpolation against independent scalar formulas. |

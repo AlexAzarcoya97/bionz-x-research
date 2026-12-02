@@ -1091,7 +1091,8 @@
         "C2446",
         "C2453",
         "C2457",
-        "C2461"
+        "C2461",
+        "C2465"
       ],
       "inactive_claims": []
     },
@@ -1364,7 +1365,8 @@
         "C2411",
         "C2416",
         "C2428",
-        "C2459"
+        "C2459",
+        "C2464"
       ],
       "inactive_claims": []
     },
@@ -3709,7 +3711,10 @@
         "C678",
         "C679",
         "C680",
-        "C681"
+        "C681",
+        "C682",
+        "C684",
+        "C685"
       ],
       "inactive_claims": [
         "R06",
@@ -25573,6 +25578,47 @@
         "status": "verified-offline"
       }
     ],
+    "E2462": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C682",
+        "file": "2462-avcam-pre-batch-function-counter-reconciliation.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2464": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2464",
+        "file": "2464-avcam-panorama-sweep-dimensions-and-partition-count.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C684",
+        "file": "2464-avcam-panorama-sweep-dimensions-and-partition-count.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2465": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2465",
+        "file": "2465-avcam-yc-noise-reduction-profile-producers.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C685",
+        "file": "2465-avcam-yc-noise-reduction-profile-producers.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2701": [
       {
         "area": "qemu-a6400",
@@ -37758,6 +37804,17 @@
       "qemu-a6400"
     ],
     "2461-avcam-yc-dark-frame-sums-and-mean-publication.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2462-avcam-pre-batch-function-counter-reconciliation.md": [
+      "qemu-a6400"
+    ],
+    "2464-avcam-panorama-sweep-dimensions-and-partition-count.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2465-avcam-yc-noise-reduction-profile-producers.md": [
       "imaging-pipeline",
       "qemu-a6400"
     ],

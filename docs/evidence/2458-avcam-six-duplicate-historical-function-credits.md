@@ -29,6 +29,8 @@ The optional topic check pins `805948176fb0a4e7128b9cf371d33c3e980874c8`. It ver
 
 The audit compares each structured function key at its highest explicit grade, with the two E2421 native-entry holds excluded from their disputed E7043 rows. Function shard totals also contain manually credited keys, superseding grades and historical adjustments whose complete per-key mapping is unavailable. The raw per-shard differences do not by themselves establish further missing or duplicate credit. In particular, the pre-batch-23 snapshots between `0c8a89cf` and `4c855a43` need an authored accounting trace wherever a merge replaced its first-parent totals. Ancestry and a nondecreasing aggregate cannot establish survival of a particular booking. The hypothetical counts emitted by the verifier support a later reconciliation.
 
+[E2462](2462-avcam-pre-batch-function-counter-reconciliation.md) reconciles the intervening 73 first-parent snapshots and books the resulting adjustment.
+
 ## Reproduction
 
 Save the accompanying program as `reconcile2458.py` in a temporary directory designated by `PACKET`. Use assertion-enabled Python 3.10 or later and run from a Git clone containing the pinned upstream and authored source objects. The optional topic command requires the pinned topic object as well. The replay uses Git objects and Python's standard library.

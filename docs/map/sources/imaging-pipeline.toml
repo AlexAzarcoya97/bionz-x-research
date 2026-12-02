@@ -528,6 +528,8 @@ records = [
   "E2457",
   "E2459",
   "E2461",
+  "E2464",
+  "E2465",
 ]
 
 [[entity]]
@@ -4313,3 +4315,17 @@ entities = ["img.yc-parameters"]
 status = "verified-offline"
 text = "Two YC dark-frame reducers accumulate four interleaved photo sample sums and counts. Both original callers run through reduction, four native mean calculations and publication of the Q6 or integer results."
 evidence = ["E2461"]
+
+[[claim]]
+id = "C2464"
+entities = ["img.panorama-geometry"]
+status = "verified-offline"
+text = "Across 864 ordinary paths per stock extract, the sweep caller preserves its input dimensions and the bridge independently composes the rectangle from work-record fields. The original setter stores 150 rows for selector byte 3 and 100 otherwise."
+evidence = ["E2464"]
+
+[[claim]]
+id = "C2465"
+entities = ["img.yc-parameters"]
+status = "verified-offline"
+text = "The two original CalcSk callers produce profile 7 or profiles 0 through 6 with bounded coefficient selectors on their ordinary paths. Separate producer and call windows reproduce 2,829 numerical returns per stock extract."
+evidence = ["E2465"]

@@ -4,7 +4,7 @@
 
 - **Scope:** The QEMU sony-a6400 board: captured four-core boot, av-cam and CamCore sequencing, CXD90045 DFE/DrvSGC0/SyncSeq/SLVS-EC/RdcW0 sensor front-end, SIO/sub-micro, display/rear panel, Ydet/CamPig, live-view frame, contributor scores, Custom OS handover guards and DMA engines.
 - **Evidence span:** see record index; last reviewed 2026-12-01.
-- **Deep review:** 74 of 999 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 74 of 1002 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -970,6 +970,9 @@ Current knowledge:
 - **C679** `OFFLINE` Fifteen stock diagnostic strings carry four panorama resize and JPEG metadata labels. Ten apparent references resolve to neighboring PanoramaStitch reports and an apparent relative pointer belongs to a numerical flag table. The four tags retain UNMAPPED. ([E2459](../evidence/2459-avcam-panorama-resize-and-sweep-label-attribution.md))
 - **C680** `OFFLINE` Five later ledgers repeated 376 settings promotions already credited at batch 23. The exact keys, body digests and unchanged intervening counter arithmetic support removing 376 duplicate DECOMPILED to SPEC_READY movements. Each function retains its verified grade. ([E2460](../evidence/2460-avcam-reconcile-376-duplicated-settings-promotions.md))
 - **C681** `OFFLINE` Two YC dark-frame reducers accumulate four interleaved photo sample sums and counts. Both original callers run through reduction, four native mean calculations and publication of the Q6 or integer results. ([E2461](../evidence/2461-avcam-yc-dark-frame-sums-and-mean-publication.md))
+- **C682** `OFFLINE` The 73 first-parent snapshots before batch 23 reconcile the six earlier S9R overlaps and fifteen photographic settings promotions. The aggregate adjustment is plus six UNMAPPED, plus ten DECOMPILED and minus sixteen SPEC_READY. Every exact key retains its verified grade. ([E2462](../evidence/2462-avcam-pre-batch-function-counter-reconciliation.md))
+- **C684** `OFFLINE` Across 864 ordinary paths per stock extract, the sweep caller preserves its input dimensions and the bridge independently composes the rectangle from work-record fields. The original setter stores 150 rows for selector byte 3 and 100 otherwise. ([E2464](../evidence/2464-avcam-panorama-sweep-dimensions-and-partition-count.md))
+- **C685** `OFFLINE` The two original CalcSk callers produce profile 7 or profiles 0 through 6 with bounded coefficient selectors on their ordinary paths. Separate producer and call windows reproduce 2,829 numerical returns per stock extract. ([E2465](../evidence/2465-avcam-yc-noise-reduction-profile-producers.md))
 
 Do not rely on:
 
@@ -1050,7 +1053,7 @@ Current knowledge:
 - **C978** `OFFLINE` On sony-a7rm4a with the E0816 recipe, a full shutter press runs the whole stock still-capture chain only with STILL_CAPTURE=1, FE_DMAC_POLL=1 and the IIF1 generator model (cxd90045-campig.iif1-model=on, PR #1096): 20 WaitCallback waits (0x100 ... 0x200, 0x18000, 0x440, 0x10, 0x4000) and 6 path-end registrations for the exposure and its Long Exposure NR dark frame, in the same order in 5/5 runs, with no WaitCallback timeout. Without the IIF1 model the second CamCore start fails with CamCore Start Error 0x8208 on every frame; with DFE_SENSOR/DFE_PATH_END instead of FE_DMAC_POLL the capture stops after the first registration; with STILL_CAPTURE alone none is reached. ([E0817](../evidence/0817-ilce-7rm4a-still-capture-chain-completes-write-not-issued.md))
 - **C979** `OFFLINE` After that chain the ILCE-7RM4A returns to live view with one image in its buffer and its recording state machine (LOGB) back in standby, but no file is written: 20 min wall (about 170 s guest) later the card has no DCIM, and sysrq w shows the av-cam tasks idle in their message waits and the card thread idle. CaifCom_WaitMkOpenEndCallback (flag 0x13 bit 0x200000, 500 ms) times out once without stopping the chain. ([E0817](../evidence/0817-ilce-7rm4a-still-capture-chain-completes-write-not-issued.md))
 
-## Record index (999 files)
+## Record index (1002 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -1856,6 +1859,9 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E2459](../evidence/2459-avcam-panorama-resize-and-sweep-label-attribution.md) |  | Four panorama labels without a verified method owner |  | Save the Python fence as `replay2459.py` in a temporary directory named by `PACKET`. Place the shared `index_identity.py` verifier from [E2450](../evidence/2450-avcam-makernote-parent-field-windows.md) alongside it. Run  |
 | [E2460](../evidence/2460-avcam-reconcile-376-duplicated-settings-promotions.md) |  | Duplicate S9R photographic setting-selector transitions |  | The Git history through main `2ed05404` and photographic topic `80594817` preserves **376 duplicate DECOMPILED → SPEC_READY movements** for exactly identified S9R setting-selector rows. The counter-only correction is **( / Scope of the correction |
 | [E2461](../evidence/2461-avcam-yc-dark-frame-sums-and-mean-publication.md) |  | YC dark-frame four-lane sums and published means |  | Run from the checkout root with assertions enabled, Capstone 5.0.7 and Unicorn 2.1.4. Set `IMAGE_A` and `IMAGE_B` to separately extracted ILCE-6400 v2.00 stock ORIL images. Each image has SHA-256 `90d515cfec8b936f1ba9a69 |
+| [E2462](../evidence/2462-avcam-pre-batch-function-counter-reconciliation.md) |  | Resolve the early carry of 21 duplicate function bookings |  | The combined correction in UNMAPPED, LOCATED, DECOMPILED, SPEC_READY order is **(+6, 0, +10, −16)**. / \| Cohort \| Exact affected keys \| Counter correction \| |
+| [E2464](../evidence/2464-avcam-panorama-sweep-dimensions-and-partition-count.md) |  | Sweep-end dimensions, composition rectangle and initial row count |  | Save the Python fence as `replay2464.py` under a temporary directory named by `PACKET`. Save `index_identity.py` from [E2450](../evidence/2450-avcam-makernote-parent-field-windows.md) in the same directory. Run from the  |
+| [E2465](../evidence/2465-avcam-yc-noise-reduction-profile-producers.md) |  | Ordinary CalcSk request producers |  | Save the Python fences as `replay2465.py` and `calcsk_producer.py` under a temporary directory named by `PACKET`. Save `index_identity.py` from [E2450](../evidence/2450-avcam-makernote-parent-field-windows.md) in the sam |
 | [E2701](../evidence/2701-avcam-sysv-ccnr-cmp-fill-replays.md) | 2026-11-29 | Sysv timing block, CCNR timeout report and cmp_fill result report |  |  |
 | [E2702](../evidence/2702-avcam-panorama-callback-full-replay.md) | 2026-11-29 | Panorama completion callbacks replayed from entry to return |  |  |
 | [E2703](../evidence/2703-avcam-memarea-debug-print-and-codec-diag-wrappers.md) | 2026-11-29 | MemAreaMSDebug YC/MiniRAW print functions and the CODEC_DIAG wrappers |  |  |
