@@ -546,6 +546,7 @@ class PackagedSession:
 
 def capture(session: PackagedSession, out: Path, sd: Path, *, settle: float,
             polls: int, poll_s: float,
+            post_fp_wait: float = 12.0,
             shutter_uptime: tuple[float, float] | None = None) -> dict[str, Any]:
     """QM-4-style capture: settle, shutter, poll the mod log, export, verify."""
     before = out / "export_before"
@@ -623,7 +624,7 @@ def capture(session: PackagedSession, out: Path, sd: Path, *, settle: float,
             if "fp_jpg" in body:
                 break
     (out / "polls.json").write_text(json.dumps(poll_rows, indent=1) + "\n")
-    time.sleep(2.0)
+    time.sleep(post_fp_wait if "fp_jpg" in fp else 2.0)
     try:
         session.eject_sd()
     except Exception as exc:  # the export below still records what landed
@@ -698,6 +699,8 @@ def build_parser() -> argparse.ArgumentParser:
     ap.add_argument("--polls", type=int, default=90,
                     help="poll count after the shutter (default 90; a 42 s encode is normal)")
     ap.add_argument("--poll-s", type=float, default=2.0)
+    ap.add_argument("--post-fp-wait", type=float, default=12.0,
+                    help="seconds to wait after fp_jpg appears before ejecting SD (default 12.0)")
     ap.add_argument("--variant", default=None, help="free label recorded in the receipt")
     ap.add_argument("--lut", type=Path, default=None,
                     help="host LUT artifact this run is labelled with (recorded by hash)")
@@ -792,6 +795,7 @@ def main(argv: list[str] | None = None) -> int:
             if args.mode == "capture":
                 analysis["capture"] = capture(session, out, session.sd, settle=args.settle,
                                               polls=args.polls, poll_s=args.poll_s,
+                                              post_fp_wait=args.post_fp_wait,
                                               shutter_uptime=shutter_uptime)
     except Exception as exc:  # keep a receipt for failed runs
         analysis["error"] = f"{type(exc).__name__}: {exc}"
