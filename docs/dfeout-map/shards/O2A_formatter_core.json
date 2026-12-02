@@ -21,7 +21,8 @@
       "description": "Ofmt_OfSgc timing values (0xFC0AF004..0xFC0AF64C) per drive mode",
       "state": "DECOMPILED",
       "evidence": [
-        "E8123"
+        "E8123",
+        "E8131"
       ]
     }
   ],
