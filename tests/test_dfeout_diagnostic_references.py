@@ -39,9 +39,6 @@ def prepare_guest(image, variant):
     vm.mem_write(BASE, image)
     vm.mem_protect(BASE, 0x63DD6000 - BASE, u.UC_PROT_READ | u.UC_PROT_EXEC)
     vm.mem_protect(0x635DC000, 0x4000, u.UC_PROT_READ)
-    # Runtime copy of the initialized data, as in the linked ORIL harness.
-    src = 0x645ACF00 - BASE
-    vm.mem_write(0x644D3380, image[src:src + 0xCEE64])
     rw = u.UC_PROT_READ | u.UC_PROT_WRITE
     for page in (0x643AA000, 0x6455E000):
         vm.mem_protect(page, 4096, rw)

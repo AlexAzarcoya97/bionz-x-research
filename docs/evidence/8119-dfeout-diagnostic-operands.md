@@ -35,8 +35,8 @@ does not qualify.
 Each replay starts at the identified load in a fresh Cortex-A9 instance.
 The stack begins at 0x200000 and scratch at 0x300000. Their initial words and
 r0–r12 contain the variant pointer, either 0x308000 or 0x309000, to distinct
-short fixture strings. The ORIL data initializer supplies the runtime copy at
-0x644d3380. The only writable image pages are 0x643aa000 and 0x6455e000.
+short fixture strings. The image is loaded at its original base without moving its data.
+The only writable image pages are 0x643aa000 and 0x6455e000.
 Only original code is executable, the import window has execute permission
 cleared, and no MMIO or service is modeled. The measured runs use zero stubs.
 
