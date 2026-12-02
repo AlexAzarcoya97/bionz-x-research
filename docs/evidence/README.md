@@ -990,6 +990,8 @@ snapshot or its recorded test count.
 | [E2473](2473-avcam-exposure-record-traversal-and-return.md) | 2026-12-02 | Exposure compensation record traversal and return |
 | [E2475](2475-avcam-type-3-exposure-records-to-published-average.md) | 2026-12-02 | Type-3 exposure records from source coordinates to the published average |
 | [E2476](2476-avcam-exposure-dispatcher-gates-state-and-return.md) | 2026-12-02 | Exposure dispatcher gates, state and return |
+| [E2478](2478-avcam-exposure-record-matching-flags-and-expiry.md) | 2026-12-02 | Exposure record matching, flags and expiry |
+| [E2479](2479-avcam-second-exposure-caller-and-writer-contract.md) | 2026-12-02 | Second exposure caller and writer contract |
 | [E1790](1790-avcam-main-yc-jpeg-request.md) | 2026-11-28 | Two original JPEG selectors and an exact source-format correction for the Main YC registrar. |
 | [E1789](1789-avcam-apsc-and-frame-size-crop.md) | 2026-11-28 | Original crop computation, checker gates and three named camera-setting diagnostics. |
 | [E1788](1788-avcam-color-lut-and-gamma-inverse.md) | 2026-11-28 | Original per-node color LUT packing and local inverse gamma interpolation against independent scalar formulas. |

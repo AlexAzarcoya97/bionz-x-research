@@ -945,7 +945,9 @@
         "C2447",
         "C2473",
         "C2475",
-        "C2476"
+        "C2476",
+        "C2478",
+        "C2479"
       ],
       "inactive_claims": []
     },
@@ -3734,7 +3736,9 @@
         "C692",
         "C693",
         "C695",
-        "C696"
+        "C696",
+        "C698",
+        "C699"
       ],
       "inactive_claims": [
         "R06",
@@ -25799,6 +25803,38 @@
         "status": "verified-offline"
       }
     ],
+    "E2478": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2478",
+        "file": "2478-avcam-exposure-record-matching-flags-and-expiry.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C698",
+        "file": "2478-avcam-exposure-record-matching-flags-and-expiry.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2479": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2479",
+        "file": "2479-avcam-second-exposure-caller-and-writer-contract.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C699",
+        "file": "2479-avcam-second-exposure-caller-and-writer-contract.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2701": [
       {
         "area": "qemu-a6400",
@@ -38035,6 +38071,14 @@
       "qemu-a6400"
     ],
     "2476-avcam-exposure-dispatcher-gates-state-and-return.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2478-avcam-exposure-record-matching-flags-and-expiry.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2479-avcam-second-exposure-caller-and-writer-contract.md": [
       "imaging-pipeline",
       "qemu-a6400"
     ],

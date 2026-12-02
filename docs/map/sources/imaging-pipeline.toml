@@ -540,6 +540,8 @@ records = [
   "E2473",
   "E2475",
   "E2476",
+  "E2478",
+  "E2479",
 ]
 
 [[entity]]
@@ -4409,3 +4411,17 @@ entities = ["img.exposure-arithmetic"]
 status = "verified-offline"
 text = "The exposure dispatcher checks the stock selector and override, advances bounded capture state and prepares both child calls. The gate fixtures and E2475 ordinary return cover all 123 dispatcher instructions and support one function upgrade."
 evidence = ["E2476"]
+
+[[claim]]
+id = "C2478"
+entities = ["img.exposure-arithmetic"]
+status = "verified-offline"
+text = "Across 640 original writer returns per extract, class 3 refreshes duplicate matches or allocates the highest free record. Three gated classes update existing matches. The checked lifetime updates saturate, decay or clear the record."
+evidence = ["E2478"]
+
+[[claim]]
+id = "C2479"
+entities = ["img.exposure-arithmetic"]
+status = "verified-offline"
+text = "Both stock capture callers now reach the exposure writer and return with independently matched record fields and lifetimes. Threshold, force-word and selector-26 controls support one SPEC_READY upgrade for the 1,228-byte writer."
+evidence = ["E2479"]
