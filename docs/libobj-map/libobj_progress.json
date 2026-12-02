@@ -1,26 +1,25 @@
 {
   "image_sha256": "60ffd2b0f31f4bc139a7c13a4f62c25cdeb6a531ad5ef35df48471e6e36e88b1",
   "image_bytes": 20860436,
-  "overall_pct": 36.06488035214899,
+  "overall_pct": 36.593658010001135,
   "metrics": {
     "abi": {
       "weight": 0.15,
       "denominator": 10,
-      "maturity_pct": 72.49999999999997,
+      "maturity_pct": 75.99999999999997,
       "states": {
         "SPEC_READY": 4,
-        "DECOMPILED": 5,
-        "LOCATED": 1
+        "DECOMPILED": 6
       }
     },
     "exports": {
       "weight": 0.2,
       "denominator": 1853,
-      "maturity_pct": 54.306529951430065,
+      "maturity_pct": 54.32541824069072,
       "states": {
-        "DECOMPILED": 793,
+        "DECOMPILED": 794,
         "SPEC_READY": 354,
-        "LOCATED": 706
+        "LOCATED": 705
       }
     },
     "tags": {
@@ -101,7 +100,7 @@
       "imports": 0,
       "tags": 19,
       "functions": 188,
-      "maturity_pct": 35.53030303030304
+      "maturity_pct": 35.707070707070706
     },
     {
       "id": "O2B",

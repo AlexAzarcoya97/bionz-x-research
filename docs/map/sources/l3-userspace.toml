@@ -76,6 +76,7 @@ records = [
   "E8543",
   "E8544",
   "E8552",
+  "E8553",
 ]
 deep_reviewed = [
   "E0015-E0020",
@@ -1044,6 +1045,13 @@ entities = ["lib.libobj"]
 status = "verified-offline"
 text = "The ModelMediaToInstance factory installs a query handler at 0x005d176c. When the byte at model+0xa0 is clear the handler returns -1. ModelMedia initializes the gate to zero at 0x005d163e. Its enable and disable methods store one at 0x0036e94c and zero at 0x0036e92c after logging returns. Under selector 0x41 (PARAMID_IS_CNT_LOADED) it searches the selected medium's content keys. Selector 0x42 (PARAMID_IS_FAKE_MEDIA) reads the selected status byte. An unknown medium returns zero to the result constructor. A separate diagnostic requests the current-media DV number list (PARAMID_CURRENT_MEDIA_DV) at key 0x104, type 11. E8552 links the callers to two stock branches and verifies three tags, the factory, PrmNumberList::GET and PrmNumberList::getNumber. The ModelCamera transition producer remains open."
 evidence = ["E8552"]
+
+[[claim]]
+id = "C8553"
+entities = ["lib.libobj"]
+status = "verified-offline"
+text = "The O2A model-camera-state ABI reaches DECOMPILED for the ModelCamera transitions in E8553 and the M_MEDIA readiness queries in E8552. ModelCameraToInstance constructs the receiver whose 0x004a52ec handler writes the requested state and action at model+0x0c and +0x10. For event 0x11004005, states 0 and 3 request state 1, and state 6 requests state 5 with action 1. The dispatcher at 0x00842f48 looks up the action before storing the requested state at 0x00842fd8 and calling the entry callback. Original selector runs returned in 48 fixtures. Admitted record deliveries stopped inside logging at memset. Separate callback runs reached snprintf, memcpy or a missing ModelManager context. Whole admitted transitions and physical shooting-mode effects remain open."
+evidence = ["E8552", "E8553"]
 
 [[frontier]]
 id = "F01"
