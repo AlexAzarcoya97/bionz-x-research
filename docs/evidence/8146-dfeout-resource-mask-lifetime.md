@@ -229,3 +229,23 @@ therefore remains `DECOMPILED`. The standalone page retains `UNMAPPED`.
 ```sh
 python -m unittest -v tests.test_dfeout_full_system_routing
 ```
+
+## Independent controls on retained timing and output allocation
+
+```sh
+python -m unittest -v tests.test_dfeout_residual_output_controls
+```
+
+Using the same original ORIL, modules, warmed allocation fixture and Cortex-A9 as above, two runs per key initialize the complete third OfSgc page before acquisition. At each aligned page offset `n`, one run starts with `0xa5a50000+n` and the other with `0x5a5a0000+n`. The original firmware performs acquisition `0x63d37fbc`, manager preparation `0x63d200e8`, parameter setting `0x63d1fc34` and start `0x63d20078`. The test uses the original mode lookup, sync flags `(1,1)` and previously observed clock state `(1,72)` in both runs. It records every guest read and write in `0xf0000000..0xffffffff`. Each pair has identical ordered `(PC, access kind, address, width, value)` tuples. The SHA-256 column hashes these tuples as five little-endian `u32` values. [Clock inputs and caller sequence](8143-dfeout-mode-timing-and-preview-callers.md)
+
+| Public key | Register accesses | Writes | Bank-zero accesses | Bank-two accesses | Complete trace SHA-256 for both seeds |
+| --- | ---: | ---: | ---: | ---: | --- |
+| `0x03` | 305 | 254 | 30 | 0 | `d3835219a16cc39cbb1af189847ac1d2d2f7a774dabde9f1b929e6d3f2c3af51` |
+| `0x05` | 478 | 420 | 30 | 0 | `001b17de5ddf41b08a75e088817bd735a050055133bb40755ee4f7e5beb90bd9` |
+| `0x46` | 478 | 420 | 30 | 0 | `574a675224e798cf19680ef932b622d14dbd641e1235d26f0de58a0a07ac899d` |
+
+Every measured call returns with zero adapter or service visits. Readback preserves all 4,096 initial bytes in each run, including the two different values `0xa5a50620` and `0x5a5a0620` at `0xfc0af620`. These fixture values give two distinct timing states compatible with exactly the same observed transaction. Identifying the actual numeric state requires an attributable initializer, an independently identified reset default, or a mode-qualified observation of the bank.
+
+A separate test calls the original OutSgc child slot 4 to write selector values `0`, `1` and `2` to `+0x1c`. On each constructed Swrap instance it then calls original slot 3 `0x63786324` with the stock key-3 header `0x6452cd10`. The test independently supplies `0` or `6` as the child’s `+0x50` register value. Register PC `0x63cd7a1c` reads `+0x50`. Low-three-bit codes `0` and `6` produce counts `12` and `1`. The allocator at `0x63785a2c` receives manager `0x641e410c` and output index `1` from both wrappers. The first of its eleven stores sets `0xfc0a7804` to `0xfff` or `0x800`, respectively. All twelve slot-3 calls return `1` with zero adapter or service visits. For each wrapper and count code, all three selector values produce the same complete register trace, including zero accesses to `+0x1c` during allocation.
+
+The directly invoked slot establishes how the owner-map programming depends on the count code. Its invocation is a fixture choice. The receiver of data for a particular OutSgc selector value still requires an independent observation or an original writer that explicitly identifies the receiver.
