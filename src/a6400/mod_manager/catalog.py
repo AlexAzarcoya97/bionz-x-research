@@ -246,20 +246,21 @@ BUILTIN_RUNTIME_MODS: tuple[BuiltinModSpec, ...] = (
     ),
     BuiltinModSpec(
         id="movie_film_sims",
-        title="Fujifilm Movie Film Simulations (S-Log3 Submenu)",
+        title="Fujifilm Movie Film Simulations (Standard & S-Log3)",
         filename="MovieFilmSims.mod",
         summary=(
-            "13 Fujifilm & film looks for Movie S-Log3 / S-Gamut3.Cine (PP8) via a hookless "
-            "MENU -> Mods -> MovieFilmSims > submenu."
+            "13 Fujifilm & film looks for Movie mode: works out of the box in Standard (PP Off) "
+            "or with 1-tap S-Log3 (PP8) mode inside MENU -> Mods -> MovieFilmSims >."
         ),
         details=(
-            "Hookless SMOD v2 + SMNU submenu mod for ILCE-6400 FW 2.00 (8.2.5.7): writes S-Log3 "
-            "Record-31 EC, composed Color Mode B8 (S-Gamut3.Cine) 3x3 matrix, RefAdr[0] 5x9x9 3D "
-            "LUT, and MOV/MON LutMode (+0x150/+0x152, E9287). Exiting MENU triggers Sony's E0555 "
-            "B8 matrix recompute automatically; zero hook conflict with Photo FilmSimulations.mod."
+            "Hookless SMOD v2 + SMNU submenu mod for ILCE-6400 FW 2.00 (8.2.5.7). Defaults to "
+            "Standard (PP Off) so no Picture Profile setup is required (EC_REC28, FC, A0/A1/B2, "
+            "RefAdr[0], MOV/MON LutMode). Switch Mode to S-Log3 (PP8) for exposure-calibrated "
+            "Record-31 EC + composed B8 matrix + +5 EV highlight rolloff. Zero hook conflict with "
+            "Photo FilmSimulations.mod."
         ),
         status="experimental",
-        target_note="ILCE-6400 (FW 2.00, 8.2.5.7) · Movie PP8 S-Log3 (SMNU)",
+        target_note="ILCE-6400 (FW 2.00, 8.2.5.7) · Movie Standard (PP Off) & S-Log3 (PP8)",
         candidate_paths=(
             "bundled_mods/MovieFilmSims.mod",
             "mods/film_sims/MovieFilmSims.mod",
@@ -267,10 +268,9 @@ BUILTIN_RUNTIME_MODS: tuple[BuiltinModSpec, ...] = (
         exclusive_group="movie_slog3",
         requires_ack=True,
         warning=(
-            "Experimental hookless SMNU S-Log3 Movie mod (Unicorn + QEMU verified). Use in Movie "
-            "mode with Picture Profile PP8 (S-Log3 / S-Gamut3.Cine, Gamma Disp. Assist OFF). "
-            "Turn Enable: OFF in MENU -> Mods -> MovieFilmSims > before power-off (Hazard H01: "
-            "B8 matrix persists in Backup.bin while ON)."
+            "Experimental hookless SMNU Movie mod (Unicorn-verified; S-Log3 exposure & Standard "
+            "PP-Off mode ready for hardware check). Works in Standard (PP Off) by default; select "
+            "S-Log3 (PP8) in the submenu if using PP8. Turn Enable: OFF before power-off (Hazard H01)."
         ),
     ),
 )

@@ -17,8 +17,8 @@ pub mod smod_v2;
 pub use smod_v2::{
     compose_movie_b8, emit_live_smod_v2, emit_live_smod_v2_with_cfgs, emit_movie_live_smod_v2,
     emit_smod_v2, emit_universal_live_smod_v2, emit_universal_live_smod_v2_with_cfgs,
-    film_post_cfg_for_recipe, live_template_layout, mod_filename, template_layout,
-    UniversalTargetLooks,
+    film_post_cfg_for_recipe, live_template_layout, mod_filename, remap_slog3_ec_camera_scale,
+    template_layout, UniversalTargetLooks,
 };
 /// redlamp `RecipeChart` v2 five-gate look linter (see `look_lint.rs`).
 pub mod look_lint;

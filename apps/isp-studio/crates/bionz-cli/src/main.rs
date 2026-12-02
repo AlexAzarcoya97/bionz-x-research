@@ -651,26 +651,29 @@ fn main() -> anyhow::Result<()> {
                     skipped.push(format!("{} (spatial tables)", look.meta.name));
                     continue;
                 }
-                let mut table = match bionz_preset::movie_variant_for(&target, &look) {
+                let std_table = match resolve_live_table_for_target(&look, &target) {
                     Ok(t) => t,
                     Err(e) => {
                         skipped.push(format!("{} ({e})", look.meta.name));
                         continue;
                     }
                 };
-                if let Err(e) = bionz_preset::bake_camera_b8(&target, &mut table) {
+                let mut slog3_table = match bionz_preset::movie_variant_for(&target, &look) {
+                    Ok(t) => t,
+                    Err(e) => {
+                        skipped.push(format!("{} ({e})", look.meta.name));
+                        continue;
+                    }
+                };
+                if let Err(e) = bionz_preset::bake_camera_b8(&target, &mut slog3_table) {
                     skipped.push(format!("{} ({e})", look.meta.name));
                     continue;
                 }
-                if looks.len() >= bionz_preset::smod_v2::LIVE_MAX_LOOKS {
-                    skipped.push(format!(
-                        "{} (the picker carries at most {} looks)",
-                        look.meta.name,
-                        bionz_preset::smod_v2::LIVE_MAX_LOOKS
-                    ));
+                if looks.len() >= 16 {
+                    skipped.push(format!("{} (the movie submenu carries at most 16 looks)", look.meta.name));
                     continue;
                 }
-                looks.push((look.meta.name, table));
+                looks.push((look.meta.name, std_table, slog3_table));
             }
             anyhow::ensure!(
                 !looks.is_empty(),
@@ -686,7 +689,7 @@ fn main() -> anyhow::Result<()> {
                 "target": target,
                 "output": output.display().to_string(),
                 "bytes": blob.len(),
-                "looks": looks.iter().map(|(name, _)| name.clone()).collect::<Vec<_>>(),
+                "looks": looks.iter().map(|(name, _, _)| name.clone()).collect::<Vec<_>>(),
                 "skipped": skipped,
                 "sha256": bionz_compare::file_sha256(&output).unwrap_or_default(),
             });
