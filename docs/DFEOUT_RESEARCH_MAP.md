@@ -218,7 +218,16 @@ separate from this register-accessor census and is not changed here.
      Every default resource starts OfSgc0, then (`0x38`/`0x39`) Img0, then the input
      formatter, and enables Mwrap (0,0). None starts the RdcW0 AIF channel; only the
      non-default resource `0x2f` does. `per-mode-arm-order` is `LOCATED`. Where Mwrap,
-     ZpdPre and Aif type 4 channels 0/1 start is still open.
+     ZpdPre and Aif type 4 channels 0/1 start was open; see E8111.
+   - **Acquire ([E8111](evidence/8111-dfeout-o2e-resource-acquire.md)).** Acquire
+     `0x6377f56c` (via `0x63cd64b6(type, &id)`) assigns the id, writes the DfeTop
+     crossbar (`0xFC0A0150..018C`, matching the live ZV-E10 preview and `res=0x2f`
+     values), then calls `vptr[0]` of every unit in the mask, in bit-table order. This
+     is where Mwrap (0,0) starts (`0xFC0A0200 = 0x10`, `0xFC0A7000 = 1`), and where
+     Ifmt0 stores `0xFC0A13DC` (`bof`) = 0 before the formatter `Start`. ZpdPre
+     acquire writes `0xFC099100`/`0xFC098908`/`0xFC098008`, and `Start` with `flags[0]`
+     starts ZpdPre first. The stock order is acquire → `Start`. Where `SetSyncParam`
+     and the header scripts fall in it is still open.
 
 5. **Replay.** Promote items to `SPEC_READY` only with original-code Unicorn replays
    (`stub_hits == []`, same harness as E4006).

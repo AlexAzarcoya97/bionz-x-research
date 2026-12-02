@@ -455,6 +455,7 @@ records = [
   "E8108",
   "E8109",
   "E8110",
+  "E8111",
 ]
 
 [[entity]]
@@ -3763,3 +3764,10 @@ entities = ["img.dfe-sgc0-syncseq"]
 status = "verified-offline"
 text = "On ILCE-6400 2.00 av-cam.bin (90d515cf...), original-code Unicorn replays show 0x6377fce8 constructing the 26 DFE resources (each with a type id and a fixed unit mask at +0x20/+0x28) and the default lookup 0x637898ac(drive) mapping 19 drive IDs to resources 0x36/0x37/0x38/0x39/0x48 with the same mapping and masks as the ZV-E10 lookup 0x637a6d78; the static table 0x6452c134 pairs every mask bit with its unit (13..16 Ofmt_Mwrap, 20 ZpdPre, 21/22 the RdcW0 AIF channels), matching all 11 emulated mask getters. Through the driver API Start, every default resource arms OfSgc0 0xFC0AD610, then Img0 0xFC0A1410 for 0x38/0x39, then Ifmt0 (0xFC0A1310, 0xFC0A1210), enables Ofmt_Mwrap (0,0) outside that routine, and never arms the RdcW0 AIF channel 0xFC0A9200, which only the non-default resource 0x2f does."
 evidence = ["E8110", "E8109"]
+
+[[claim]]
+id = "C8111"
+entities = ["img.dfe-sgc0-syncseq"]
+status = "verified-offline"
+text = "On ILCE-6400 2.00 av-cam.bin (90d515cf...), original-code Unicorn replays show the DFE resource acquire 0x6377f56c (reached by 0x63cd64b6(type, &id)) writing the DfeTop crossbar through 0x63781af0 and then calling vptr[0] of every unit in the resource mask in the order of the bit table 0x6452c134. For every default resource this starts Ofmt_Mwrap (0,0) (0xFC0A0200 = 0x10, 0xFC0A7000 = 1) and stores 0 to 0xFC0A13DC during the Ifmt0 acquire, both before the unit starts of the driver API Start; ZpdPre acquire writes 0xFC099100 = 1, 0xFC098908 = 0x20000 and 0xFC098008 = 0x10. Written over a zero register state, the crossbar words equal the ZV-E10 live preview values (0xFC0A0150 = 0x02000000, 0xFC0A0178 = 0x00020000) for resources 0x36/0x37/0x48 and the ZV-E10 res=0x2f values for resource 0x2f."
+evidence = ["E8111", "E8110", "E8109", "E8100"]
