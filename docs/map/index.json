@@ -943,7 +943,9 @@
         "C2382",
         "C2405",
         "C2447",
-        "C2473"
+        "C2473",
+        "C2475",
+        "C2476"
       ],
       "inactive_claims": []
     },
@@ -3730,7 +3732,9 @@
         "C690",
         "C691",
         "C692",
-        "C693"
+        "C693",
+        "C695",
+        "C696"
       ],
       "inactive_claims": [
         "R06",
@@ -25763,6 +25767,38 @@
         "status": "verified-offline"
       }
     ],
+    "E2475": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2475",
+        "file": "2475-avcam-type-3-exposure-records-to-published-average.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C695",
+        "file": "2475-avcam-type-3-exposure-records-to-published-average.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2476": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2476",
+        "file": "2476-avcam-exposure-dispatcher-gates-state-and-return.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C696",
+        "file": "2476-avcam-exposure-dispatcher-gates-state-and-return.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2701": [
       {
         "area": "qemu-a6400",
@@ -37991,6 +38027,14 @@
       "qemu-a6400"
     ],
     "2473-avcam-exposure-record-traversal-and-return.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2475-avcam-type-3-exposure-records-to-published-average.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2476-avcam-exposure-dispatcher-gates-state-and-return.md": [
       "imaging-pipeline",
       "qemu-a6400"
     ],

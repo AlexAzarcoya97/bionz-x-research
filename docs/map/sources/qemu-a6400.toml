@@ -996,6 +996,8 @@ records = [
   "E2471",
   "E2472",
   "E2473",
+  "E2475",
+  "E2476",
 ]
 
 [[entity]]
@@ -7309,3 +7311,17 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "The stock exposure owner visits eight prepared records, preserves inactive bytes and publishes 255 or the rounded result at +0x11. Each extract reproduced 28 configured native returns and four packaged-configuration loop stops. The downstream aggregate reads a 32-bit word at +0x14. The exposure tail updates a halfword at +0x1a."
 evidence = ["E2473"]
+
+[[claim]]
+id = "C695"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The original exposure writer copies a source word to each matched or allocated type-3 record. The stock aggregate averages the surviving words at offset 0x14. Each extract returned from the dispatcher in 90 observed and 90 hook-free fixtures."
+evidence = ["E2475"]
+
+[[claim]]
+id = "C696"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The exposure dispatcher checks the stock selector and override, advances bounded capture state and prepares both child calls. The gate fixtures and E2475 ordinary return cover all 123 dispatcher instructions and support one function upgrade."
+evidence = ["E2476"]
