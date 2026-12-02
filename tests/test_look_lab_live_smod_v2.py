@@ -200,6 +200,11 @@ class LiveMachine:
                 ret = 5
             elif path == "/tmp_bt/mods/film_sim_live.log":
                 ret = 4
+            elif path in ("/tmp_bt/mods/fuji_recipe_state.bin",
+                          "/tmp_bt/mods/fuji_recipe_state.bin.tmp"):
+                # M4 IPC: this fixture has no guest file system, so publication fails closed and
+                # FilmPost keeps its manual configuration. No write/rename follows a -1 open.
+                ret = -1
             else:
                 raise AssertionError(f"unexpected open({path!r})")
         elif nr == 3:  # read

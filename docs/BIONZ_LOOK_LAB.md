@@ -43,14 +43,14 @@ GPU: the chain runs on one persistent wgpu device. The backend order is DX12, th
 | Crate | Check |
 | --- | --- |
 | `bionz-core` | Gamma, matrix, `apply_ycc` bits, 8-bit encode, and eSRAM words against the Python oracle. The integer chain is the GPU model. |
-| `bionz-preset` | A6LT round trip and `film_sim_data.h` / live header text against the golden headers. `smod_v2` emits `SMOD v2` `.mod` files from the committed ARM Thumb payloads: header shape, FNV-1a 32 over the code, the body's seven physical addresses, every table, the refusal of synthetic stock and of base-matrix presets, and a `.mod` for all twelve presets on both bodies; for the Live Picker, one hook, 48 bytes of bss, `FLAG_ACTION|FLAG_RELOC`, one relocated word, fifteen slots and the per-look tables. |
+| `bionz-preset` | A6LT round trip and `film_sim_data.h` / live header text against the golden headers. `smod_v2` emits `SMOD v2` `.mod` files from the committed ARM Thumb payloads: header shape, FNV-1a 32 over the code, the body's seven physical addresses, every table, the refusal of synthetic stock and of base-matrix presets, and a `.mod` for all twelve presets on both bodies; for the Live Picker, one hook, 48 bytes of bss, `FLAG_ACTION|FLAG_RELOC`, one relocated word, twenty slots, the per-look tables, and the refusal to relocate the hook onto a build whose 12-byte prologue is not captured (E0802). |
 | `bionz-gpu` | The post-gain RGB is cached, then detail, the residual LUT, and the encoder run from that cache. Changing only the LUT level leaves the cache identical and changes the encoded taps. The same chain matches the CPU on the rail pixels and on the compiled Classic Chrome a6400 tables. A LUT-level edit can rerun detail, the residual LUT, and the encoder from the stored post-gain cache. `bionz-cli bench` prints the host wait for those two submits. |
 | `bionz-raw` | `rawler` decodes an ARW or DNG into an integer CFA. Black, white balance, and a selectable demosaic then feed the integer chain. A `dcv` center slice and `spica` taps load only after a SHA-256 match. A video frame is extracted only by an external ffmpeg binary. |
 | `bionz-fit` | Recipe probes match `evaluate_recipe_3d` within 1e-6. The cube fitter matches the golden tiny cube exactly. On the seven Film Sims recipes and both ARRI targets, its ΔE76 is less than or equal to the Python preset scored on the same samples, and the rail count matches. |
 | `bionz-target` | a6400 and a6100 Film Sims addresses from `studio_core`. ILCE-6400A addresses stay unknown. |
 | `bionz-compare` | CIEDE2000, an absolute difference, a ΔE heatmap, a 6×4 patch-grid search, phase correlation on power-of-two luma, and a one-pixel SAD check. A detected grid is a layout candidate. Receipts set `promotes_badge` to false. |
 | `bionz-cli` | `pack` (refuses synthetic stock unless `--allow-synthetic-stock`), `smod` (one look, one `SMOD v2` `.mod` for `a6400` or `a6100`, no compiler), `live-mod` (a folder of `.bzlook` presets into one Live Picker `FilmSimulations.mod`), `bench`, `compare`, `parity`, and `render` (RAW or image through a preset, or through its stock tables with `--stock`, to PNG). |
-| `bionz-py` | `bionz_isp.fit_cube` returns gamma, matrix, and delta. `simulate` runs that fit through `apply_ycc`. `compile_preset` and `pack_live` emit Film Sims headers from `.bzlook` files. `lut_bridge` uses those tables when the module is installed and keeps the Python fitter otherwise. `studio_core.build_mod` calls `bionz-cli pack` when `BIONZ_CLI` and `BIONZ_BZLOOK` are set. |
+| `bionz-py` | `bionz_isp.fit_cube` returns gamma, matrix, and delta. `simulate` runs that fit through `apply_ycc`. `compile_preset` and `pack_live` emit Film Sims headers from `.bzlook` files. `lut_bridge` uses those tables when the module is installed and keeps the Python fitter otherwise; `fit_fuji_cube_file_to_isp` detects a Fujifilm F-Log/F-Log2/F-Log2 C `.cube`, re-bases it onto S-Log3/S-Gamut3.Cine or S-Gamut3 at 0 or -1 EV, then fits, and `solve_paired_stock_to_fuji` fits a scene-referred Sony Stock -> Fuji relative matrix; `as_relative_still_matrix()` exposes it as an interface for the future E0682 still-chain consumer (no production caller is wired in this round). `studio_core.build_mod` calls `bionz-cli pack` when `BIONZ_CLI` and `BIONZ_BZLOOK` are set. |
 | `bionz-app` | Library discovery (twelve built-in presets, then disk presets, deduplicated by name), import, background recipe refit, save, the `.mod` export dialog, the viewer, scopes and stage taps described in "Using the app" above. Tests: the chart develops identically on the GPU and the CPU; look and stock differ; recipe refit keeps the stock and changes RefAdr; A6LT import composes onto stock; pack refuses synthetic stock and writes both headers for real stock; the twelve built-in presets load with no file on disk; `export_mods` writes both `<body>/mods/` trees and respects a folder already named `mods`; the Export dialog body renders in a bare `egui::Context` and its write path produces the files it reports; `--export-mod` (headless, same code as the dialog) writes both bodies and fails on an unknown look name. |
 
 `lut_core` stays the numeric oracle. The Tk GUI in `apps/lut-converter/lut_gui` is deprecated.
@@ -216,3 +216,36 @@ The controls panel starts with a **📷 Photo | 🎬 Movie** switch. Photo sets 
 Movie variants are fitted in their own domain: `decompose_movie` resamples the recipe cube through the record-31 EC before fitting, and `export_golden.py` uses the same `movie_domain_cube` transform. On the Gold 200 neutral ramp the Movie-domain error is 0.465 codes versus 2.010 when reusing the Photo fit (see [E0687](evidence/0687-photo-movie-fixes.md)).
 
 `bionz-cli render --mode photo|movie` mirrors the switch, and `pack --mode movie` is refused: Film Sims headers write still/live-view addresses, while Movie uses EC record 31 / B8 and belongs to the Arrivederci mod path.
+
+## Look lint: the five `RecipeChart` v2 gates (2026-11-30)
+
+`bionz-cli preset-eval` evaluates every `.bzlook` look through the five quality gates Redlamp ships in `packages/RedlampRecipes/Sources/Lint/RecipeLint.swift` (`dfcd8f54f2ab`, vendored under `artifacts/external/fuji-color-repos/redlamp`): `neutral-axis`, `skin-hue`, `monotonic-luminance`, `banding` and `clipping`, at the `(warn, fail)` thresholds `(0.025, 0.05)`, `(10, 20)`, `(0.004, 0.012)`, `(2.5, 4.5)` and `(0.03, 0.1)`. A gate renders the synthetic chart (`RecipeChart.swift`: a grey ramp, a hue/chroma sweep, eight skin patches and two gradients, 1024×400) through the look and through the stock chain, so it measures what the look does rather than what the pipeline does.
+
+The gates have one implementation per host: `bionz-preset::look_lint` renders the chart through the integer chain (`integer_pipeline`, pre-encode RGB at `gamma_max`) and `mods/film_sims/look_lint.py` renders it through `lut_core`'s continuous model. Both carry the same constants and the same hand-derived known-answer numbers in their suites, including the 28 abrupt changes an 8-step posterized ramp produces.
+
+**Waivers.** A look that legitimately leaves a gate (B&W toning, Sepia) carries the gate names in its container:
+
+```toml
+lint_waivers = ["neutral-axis", "skin-hue"]
+```
+
+`look.toml` is parsed with the field optional, so every existing preset keeps every gate enforced. A gate named in `lint_waivers` reports `waived` instead of `fail`; a name that is not a gate is refused (`unknown lint waiver`), so a typo neither waives nothing nor everything. `export_golden.py` writes the two waivers for `monochrome` and `sepia` recipes and nothing for colour looks; the shipped Acros preset carries them. `bionz-cli pack`, `smod` and `live-mod` are unaffected by the field.
+
+**Movie.** Movie tables go through the same five gates on the Movie EC record-31 chain (`movie_stock_params` / `apply_movie_look` in Rust, `movie_gamma_table` in Python). There is no Movie-specific threshold to cite: `RecipeLint.Check.thresholds` takes no mode input and Redlamp has no movie pipeline, so the thresholds and measurements are identical by construction.
+
+**Commands.**
+
+```powershell
+# lint every preset (Photo and Movie) without any ARW; exits 1 on an unwaived failure
+bionz-cli preset-eval --lint-only --presets mods/film_sims/presets -o artifacts/tests/lint
+# the ARW evaluation now lints first and records "lint_verdict" per row; --no-lint skips it
+bionz-cli preset-eval _DSC1479.ARW --presets mods/film_sims/presets -o artifacts/tests/eval
+```
+
+`preset-lint.json` records the container, target, mode, stock provenance (`real-stock` or `synthetic-stock`), the waivers applied and every gate's value, thresholds and status.
+
+**Fit resolution.** `look_lint.py` lints the look at 65³ (`preset_for_recipe(..., size=65)`): a 33³ fit quantizes the residual lattice and reports `banding` failures that the shipped table does not have — Classic Chrome reads 11 at 33³ and 4 (a warning) at 65³. This is the `65³` intermediate the M2 plan prescribes; the Rust side lints the shipped tables directly, so it needs no such substitution.
+
+Verification: `tests/test_look_lint_gates.py` (gates pass/warn/fail/waived, the waiver model, container headers, both domains, and the `--lint-only` CLI on the shipped presets plus a deliberately broken table that must exit 1) and `cargo test -p bionz-preset look_lint` (the same gate numbers, the real-stock Photo and Movie tables of all 13 shipped presets, and the Acros waivers).
+
+**Shared fixture and the bridge glue.** `mods/film_sims/fixtures/look_lint_gates.json` holds 22 synthetic gate renders — a neutral tint, a skin rotation, a ramp dip, a posterization and clipped rows, covering the `pass`/`warn`/`fail`/`waived` tiers — with the metric each mutation must read. Both `look_lint.rs` (`shared_gate_fixture_matches_the_python_twin`) and `tests/test_look_lint_gates.py::TestSharedGateFixture` read the same file and assert its exact 22-case count and 1024×400 geometry, so the two hosts cannot silently disagree while real-preset renders stay intentionally different. `lut_bridge.convert_fuji_look` is the M1 ↔ M2 glue: it converts a Fujifilm `.cube` through `lut_core.aces_fuji` and lints the fitted look; an unwaived `fail` raises `look_lint.LookLintError` (the conversion is refused), while a `warn` proceeds and is recorded in `report["lint"]`. The production recipe paths are gated the same way: `export_golden.lint_all_looks()` runs before any golden or preset is written and `studio_core.resolve_isp_tables` gates the recipe it emits, both through `look_lint.lint_recipe` at the 65³ intermediate (`waivers_for_recipe` carries the B&W/Sepia container waivers), so a broken look refuses the export or the header generation.
