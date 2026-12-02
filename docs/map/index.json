@@ -1186,7 +1186,11 @@
         "C2554",
         "C2555",
         "C2557",
-        "C2558"
+        "C2558",
+        "C2559",
+        "C2560",
+        "C2562",
+        "C2563"
       ],
       "inactive_claims": []
     },
@@ -1430,7 +1434,8 @@
         "C2540",
         "C2544",
         "C2546",
-        "C2550"
+        "C2550",
+        "C2561"
       ],
       "inactive_claims": []
     },
@@ -3987,7 +3992,12 @@
         "C775",
         "C776",
         "C777",
-        "C778"
+        "C778",
+        "C779",
+        "C780",
+        "C781",
+        "C782",
+        "C783"
       ],
       "inactive_claims": [
         "R06",
@@ -27458,6 +27468,86 @@
         "status": "verified-offline"
       }
     ],
+    "E2559": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2559",
+        "file": "2559-avcam-yc-chroma-noise-reduction-seven-mode-return.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C779",
+        "file": "2559-avcam-yc-chroma-noise-reduction-seven-mode-return.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2560": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2560",
+        "file": "2560-avcam-yc-chroma-noise-reduction-two-bank-calibration.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C780",
+        "file": "2560-avcam-yc-chroma-noise-reduction-two-bank-calibration.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2561": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2561",
+        "file": "2561-avcam-autofocus-sample-vote-and-selected-face-rectangle.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C781",
+        "file": "2561-avcam-autofocus-sample-vote-and-selected-face-rectangle.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2562": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2562",
+        "file": "2562-avcam-optical-shading-center-signed-product-width.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C782",
+        "file": "2562-avcam-optical-shading-center-signed-product-width.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2563": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2563",
+        "file": "2563-avcam-four-color-optical-shading-coordinates-and-consumer.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C783",
+        "file": "2563-avcam-four-color-optical-shading-coordinates-and-consumer.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2701": [
       {
         "area": "qemu-a6400",
@@ -40786,6 +40876,26 @@
       "qemu-a6400"
     ],
     "2558-avcam-chroma-noise-reduction-coefficient-production-to-native-return.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2559-avcam-yc-chroma-noise-reduction-seven-mode-return.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2560-avcam-yc-chroma-noise-reduction-two-bank-calibration.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2561-avcam-autofocus-sample-vote-and-selected-face-rectangle.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2562-avcam-optical-shading-center-signed-product-width.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2563-avcam-four-color-optical-shading-coordinates-and-consumer.md": [
       "imaging-pipeline",
       "qemu-a6400"
     ],

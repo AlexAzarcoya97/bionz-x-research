@@ -656,6 +656,11 @@ records = [
   "E2556",
   "E2557",
   "E2558",
+  "E2559",
+  "E2560",
+  "E2561",
+  "E2562",
+  "E2563",
 ]
 
 [[entity]]
@@ -5337,3 +5342,38 @@ entities = ["img.yc-parameters"]
 status = "verified-offline"
 text = "One of the three E2557 routines now returns through its original caller after both knot lookups, coefficient scaling, ratio selection and final publication. On each stock extraction, 6,048 observed runs cover all 348 owner instructions and match hook-free controls."
 evidence = ["E2558"]
+
+[[claim]]
+id = "C2559"
+entities = ["img.yc-parameters"]
+status = "verified-offline"
+text = "The stock caller verifies 1,800 complete coefficient records across seven request modes, with matching hook-free controls on each extraction. The routine applies its own six-halfword gain step on two of the nested routes."
+evidence = ["E2559"]
+
+[[claim]]
+id = "C2560"
+entities = ["img.yc-parameters"]
+status = "verified-offline"
+text = "The stock caller completes both calibration banks in modes 1 through 5. All 3,402 records per extraction match the independent model and hook-free controls, including capped ratios and both square-root output lanes."
+evidence = ["E2560"]
+
+[[claim]]
+id = "C2561"
+entities = ["img.fc-region-geometry"]
+status = "verified-offline"
+text = "The autofocus voter tests 703 sample slots and an inclusive score band. The selected-face routine publishes four rectangle fields through the original class getter. Both callers return the expected records in 1,280 cases per extraction, with hook-free repeats."
+evidence = ["E2561"]
+
+[[claim]]
+id = "C2562"
+entities = ["img.yc-parameters"]
+status = "verified-offline"
+text = "Four original callers confirm how byte and halfword ratio fields scale two optical-center coordinates. The final signed multiply wraps to one word before division. Each extraction verifies 432 products whose unbounded mathematical result would differ."
+evidence = ["E2562"]
+
+[[claim]]
+id = "C2563"
+entities = ["img.yc-parameters"]
+status = "verified-offline"
+text = "Each complete four-color writer reproduces the signed shading corrections and its coordinate bounds through publication. Each stock extraction completes 1,090 CamHead and 1,222 Leo writer returns in each of three observation profiles."
+evidence = ["E2563"]

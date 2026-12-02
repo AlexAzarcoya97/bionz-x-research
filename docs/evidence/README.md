@@ -1104,6 +1104,11 @@ snapshot or its recorded test count.
 | [E2556](2556-avcam-recording-geometry-tag-at-packaged-reset.md) | 2026-12-03 | Recording geometry reports and the normal return at packaged reset |
 | [E2557](2557-avcam-chroma-noise-reduction-coefficient-producers.md) | 2026-12-03 | Chroma noise-reduction coefficient production in three stock callers |
 | [E2558](2558-avcam-chroma-noise-reduction-coefficient-production-to-native-return.md) | 2026-12-03 | Chroma noise-reduction calibration through the full stock return |
+| [E2559](2559-avcam-yc-chroma-noise-reduction-seven-mode-return.md) | 2026-12-03 | Chroma noise-reduction coefficients through the return in seven modes |
+| [E2560](2560-avcam-yc-chroma-noise-reduction-two-bank-calibration.md) | 2026-12-03 | Chroma noise-reduction calibration through both banks and the original return |
+| [E2561](2561-avcam-autofocus-sample-vote-and-selected-face-rectangle.md) | 2026-12-03 | Autofocus sample voting and selected-face rectangle publication |
+| [E2562](2562-avcam-optical-shading-center-signed-product-width.md) | 2026-12-03 | Signed product width in the two optical shading-center routines |
+| [E2563](2563-avcam-four-color-optical-shading-coordinates-and-consumer.md) | 2026-12-03 | Optical shading coordinates through the original four-color writers |
 | [E1790](1790-avcam-main-yc-jpeg-request.md) | 2026-11-28 | Two original JPEG selectors and an exact source-format correction for the Main YC registrar. |
 | [E1789](1789-avcam-apsc-and-frame-size-crop.md) | 2026-11-28 | Original crop computation, checker gates and three named camera-setting diagnostics. |
 | [E1788](1788-avcam-color-lut-and-gamma-inverse.md) | 2026-11-28 | Original per-node color LUT packing and local inverse gamma interpolation against independent scalar formulas. |
