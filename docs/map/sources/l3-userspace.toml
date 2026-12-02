@@ -80,6 +80,9 @@ records = [
   "E8555",
   "E8547",
   "E8548",
+  "E8549",
+  "E8550",
+  "E8558",
 ]
 deep_reviewed = [
   "E0015-E0020",
@@ -1070,6 +1073,25 @@ entities = ["lib.libobj"]
 status = "verified-offline"
 text = "The unnamed libObj.so movie recorder initializer at 0x0061b9f4 reads a word from object+0x18. Across 32 comparisons it tests that value against IdGenerator::Get(key). A match selects the corresponding M_MRec-family label. The last mismatch selects a separate default. At 0x0061c176 the arguments to strncpy are object+0x326, the selected source and 64. The instruction at 0x0061c17e writes zero to the last byte. E8548 validates 32 key setups, 128 comparison fragments and one post-call fragment. Runtime registry contents and the copy itself remain open. O9R credits 32 tags at DECOMPILED."
 evidence = ["E8548"]
+id = "C8549"
+entities = ["lib.libobj"]
+status = "verified-offline"
+text = "The ModelFocusToInstance, ModelFocusRevisionToInstance, ModelHighlightPointEditToInstance, ModelHistogramToInstance, ModelPaintToInstance, ModelPbZoomToInstance, ModelRedEyeToInstance, ModelRetouchArtFilterToInstance, ModelRotateToInstance and ModelTrimmingToInstance exports each allocate a typed object, call its matched constructor, store incoming r1 at object+0x20 and return that object. The constructors install class-specific address points at +0 and +0x24. E8549 identifies all ten classes by relocated RTTI and records allocation sizes and cleanup PCs. Ten O2A exports advance to DECOMPILED. The allocation and subobject constructor behavior remain open."
+evidence = ["E8549"]
+
+[[claim]]
+id = "C8550"
+entities = ["lib.libobj"]
+status = "verified-offline"
+text = "ModelCalendarToInstance, ModelContShotsPbToInstance, ModelGroupingBrowseToInstance, ModelHighlightToInstance, ModelIndexPbToInstance, ModelMixPbToInstance, ModelScrollSinglePbToInstance, ModelSinglePbToInstance and ModelSlideshowToInstance return the ModelBase subobject at a class-specific offset inside the allocation. They store the incoming r1 word at returned base+0x20. The word at primary vptr-0x10 gives the offset. Nine original constructor prefixes and 27 factory suffix replays agree with the static offsets. E8550 credits nine O2A exports at DECOMPILED."
+evidence = ["E8550"]
+
+[[claim]]
+id = "C8558"
+entities = ["lib.libobj"]
+status = "verified-offline"
+text = "ModelClusterToInstance, ModelClusterIndexToInstance, ModelContentPositionToInstance, ModelFolderToInstance, ModelSelectFolderToInstance, ModelSelectEditToInstance, ModelDemoPbToInstance, ModelMvPbToInstance, ModelPanoramaPbToInstance, ModelRichSlideShowToInstance. Ten collection and playback model factories return their original allocation and store the second argument at +0x20. The common base initializes two state words to −10 and one to −1 before requesting a 16-byte clear. Ten O2A exports advance to DECOMPILED."
+evidence = ["E8558"]
 
 [[frontier]]
 id = "F01"
