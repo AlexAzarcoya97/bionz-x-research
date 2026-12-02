@@ -105,6 +105,7 @@ MATCH ilce6400-fw200-8257 suspend hook (the same file)
 MATCH ilce6400-fw200-8260 suspend hook
 no    ilce6400a-fw101-8276 suspend hook: differs at ...
 MATCH ilce6600-fw110-8260 suspend hook
+no    ilce7m3-fw404-8276 suspend hook: differs at ...
 MATCH ilce7rm3a-fwunk-8260 suspend hook
 The analysis of this file agrees: one function writes /sys/power/state, through these PLT stubs and GOT words.
 The mod would use the suspend hook of ilce6400-fw200-8257 on this im.elf: expect 'hook_profile 2254907883' then 'suspend_hook 1' in its log at ON.
@@ -136,8 +137,8 @@ On `8.2.6.0`: the committed `ilce6400-fw200-8260` profile was made from a read-o
 package pinned, so `LIBRARIES MATCH ilce6400-fw200-8260` (`camera_profile 2797975078`)
 means your libraries are those. That dump's `im.elf` (21,820 bytes) differs from the
 `8.2.5.7` one but has the same suspend writer, path, PLT stubs and GOT words, so on such an
-`im.elf` every section but the ILCE-6400A's prints `MATCH` (the ILCE-6100, ILCE-6600 and
-ILCE-7RM3A profiles carry this very `im.elf`); the mod uses its own profile's first, and `check` names it: `The mod would use the suspend hook of
+`im.elf` every section but the ILCE-6400A's and the ILCE-7M3's prints `MATCH` (the ILCE-6100,
+ILCE-6600 and ILCE-7RM3A profiles carry this very `im.elf`); the mod uses its own profile's first, and `check` names it: `The mod would use the suspend hook of
 ilce6400-fw200-8260 on this im.elf: expect 'hook_profile 2877222145'`.
 
 Exit code 0 means nothing to port: build the package (step 5), run the checks (step 6) and
@@ -845,3 +846,65 @@ free area), with this body's own offsets in `viewUnified2.so` and `libObj.so`; a
 needs those library bases read on a camera (a read-only
 `/proc/<pid>/maps`), a way to start it, and a supervised first run. The `sony-a6600` QEMU
 machine has never booted ILCE-6600 firmware.
+
+### ILCE-7M3 4.04 from Sony's updater
+
+`analyze` made `mods/wifisync/camera_profiles/ilce7m3-fw404-8276.json` from Sony's public
+updater `Update_ILCE7M3V404.exe` (339,275,208 bytes, SHA-256 `8c356688...`, the file of
+[E0477](evidence/0477-bionz-x-platform-map-13-updaters.md)), read as data only and never run.
+The updater is a bitwise-NOT `MSCF` cabinet (`tools/research/sony_updater_payload.py`); its
+`FirmwareData_ILCE7M3V404.dat` is the file [E0789](evidence/0789-ilce-7m3-host-usb-identity-and-pmbp-lun.md)
+took from the macOS package (SHA-256 `7f5c9597...`). `tools/fw_profiles ingest` unpacked it
+with fwtool in a container without network. Its `/usr` and root images (`nflasha15`
+`f92837a9...`, `nflasha7` `ab13f8c5...`) are the ones
+[E0811](evidence/0811-ilce-7m3-jiritsu-ram-route-and-read-only-partition-capture-on-the-camera.md)
+found byte-identical on a physical 4.04 camera, so these are a 4.04 camera's files.
+
+| Piece | ILCE-6400A 1.01 (`ilce6400a-fw101-8276`) | ILCE-7M3 4.04 (`ilce7m3-fw404-8276`) |
+| --- | --- | --- |
+| Root `version.txt`, Sony CE Linux | `38117_03.2026041003`, `8.2.7.6` | `37114_13.2026020901`, `8.2.7.6` |
+| `libmpr.so` size, FNV of 4096 bytes | 12,666,664, `0xB8343B5E` | 12,516,292, `0x2E3CC03A` |
+| `libInfraFsys.so` size, FNV | 411,536, `0x70BB59F6` | 411,536, `0x86BADF8E` (another file) |
+| `camera_id` (log `camera_profile`) | `0xA67AF9EF` (2793077231) | `0xA6E50571` (2800026993) |
+| `ConPutWriteStill` | `+0x00869F18`, literal word `0x00B1B8CC` | `+0x00857074`, the same 12 bytes, literal word `0x00AFA590` (`R_ARM_RELATIVE`) |
+| Six Fsys entries | `+0x0001BFE4` (Open) ... | the same offsets, lengths and FNV-1a |
+| `im.elf` | 23,240 bytes, `de26c4b2...` | the same file: the same suspend-hook section, `hook_profile` 3727082674 |
+| Trampoline literal address and resume word (`reference_layout_ilce6400.txt`) | `0x079AE024`, `0x079ADF25` | `0x0799B180`, `0x0799B081` |
+
+Every site was found by its exported name, with no `REVIEW:`, `WARNING` or `NOTE:` line;
+`verify` passes 19/19 and the Unicorn suite passes its 22 `profile_ilce7m3-fw404-8276` checks
+on these files. `tools/fw_profiles` finds the same seven sites by name, signature and string.
+Read by disassembly, beyond what the tool checks:
+
+- The six Fsys entries, and the one local helper `Fsys_Close` calls, are the ILCE-6400A
+  functions instruction for instruction, with the same named calls; the only differences are
+  PC-relative string offsets, all shifted by -0x28, each pointing at the same string. So the
+  calling contract the mod relies on is the ILCE-6400A one (family A).
+- `ConPutWriteStill` has the ILCE-6400A's 98 instructions and named calls; its four local
+  helpers are the same code moved, and every literal that differs points at the same string.
+  Its one direct caller (`+0x526F40`) ignores `r0` and reads no scratch register before
+  writing it again; no other file in `/usr` or the root file system names the symbol.
+- Only `im.elf` names `/sys/power/state` in `/usr` and the root file system.
+
+Wi-Fi and the AP script: the six kernel modules, `bcm4339.bin`, `dhcpd`, `wl` and BusyBox
+(1.34.1, 200 applets, no `tee` or `printf` applet) are the ILCE-6400A files (same SHA-256);
+`wpa_supplicant` is the same program (v2.1-devel, same strings, imports and PLT; `.text` 16
+bytes shorter). There is no `wpa_cli`, so `ap.sh` checks the AP with `ap_seen()`, as on the
+ILCE-6400A. `high/bcm4339_H_14.txt` is the ILCE-6400 file (`ccode=XR`, `regrev=88`), and
+`libWlanResource.so` uses the ILCE-6400A's `high`/`low` templates. Its
+`initializePort_bcm4339` is the ILCE-6400A function (only its address and one literal-pool
+word differ): it reads Backup `0x00F905ED`/`0x00F905EE` and calls ioctl `0xC0104702`. Those
+two units, and no other, were read in the updater's 30 factory presets
+(`0110_backup/SYSASTRA-DSLR/TI` and `TI_HIBIKI2`, 15 regions each): 9 and 18 in all 30, the
+group and bit the mod drives on every body. A camera's own `Backup.bin` was not read.
+
+Mod Loader v2: the `ilce_7m3` target hooks only `viewUnified2.so` (three sites) and keeps its
+shim in the zero tail of `libtestcmd.so`; WiFiSync writes 12 bytes in `libmpr.so` and two
+`im.elf` GOT words, so they never touch the same bytes. The SD boot preload exports no `open`
+or `close`. The core relocates the package's two words per profile by library name, as on
+every body. Both 7M3 routes mount `/tmp_bt` as a 4 MiB tmpfs (the ILCE-6400's is 1 MiB). The
+package has no NEON instruction (built with `-mfpu=vfpv3-d16`; the same check as the
+`ilce_7m3` loader build), which this body's Cortex-A5 lacks.
+
+Not done: no ILCE-7M3 has run this package, in QEMU (`sony-a7m3`) or on a camera; Mod Loader
+v2 has run on the 7M3 only in QEMU (E0811 ran a RAM-only worker on a camera, not the loader).
