@@ -219,20 +219,22 @@ class StatusSnapshot:
 
 STATUS_SNAPSHOT = StatusSnapshot(
     schema_version=1,
-    as_of="2026-12-01",
+    as_of="2026-12-02",
     latest=EvidenceRef(
-        evidence_id="E9318",
-        path="docs/evidence/9318-ilce-7c-mod-loader-core-load-cpu-pin-and-menu-relayout.md",
-        date="2026-12-01",
-        title="ILCE-7C Mod Loader v2: core load CPU pinning and menu list relayout",
+        evidence_id="E9319",
+        path="docs/evidence/9319-viewunified2-v2a-panel-aspect.md",
+        date="2026-12-02",
+        title="viewUnified2.so V2A panel-aspect slice: pattern singleton, display-pattern selector, 16:9 flag",
         demonstrated=(
-            "In the sony-a7c QEMU machine (v1.21), pinning ml_flush_all to CPU 2 avoids the UI hang during "
-            "MLCR core load, and the menu list relayout restores submenu navigation (E9318)."
+            "First viewUnified2.so map slice (shard V2A) read in full from the updater 2.00 image: "
+            "4 exports DECOMPILED, 2 imports, 2 tags and the panel-aspect ABI contract LOCATED "
+            "(E9319); the research-map 0x2CC9B0/0x77D090 claim is refuted and replaced by the "
+            "GOT-installed 0x785158 table."
         ),
         boundary=(
-            "Offline sony-a7c QEMU verification only; no physical ILCE-7C camera run."
+            "Offline static disassembly only; no firmware code executed, no SPEC_READY."
         ),
-        tier="PACKAGED QEMU (TECHNICAL CONTRACT)",
+        tier="OFFLINE STATIC (DISASSEMBLY CONTRACT)",
     ),
     headline="ILCE-6700 kernel boot & partitions | ILCE-6400A SD boot & 10 mods | ILCE-6100 MLCR & Film Sims",
     cards=(
