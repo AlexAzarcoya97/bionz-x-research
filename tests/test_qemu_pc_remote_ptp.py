@@ -2,8 +2,11 @@
 import struct
 import unittest
 
+from unittest import mock
+
 from tools.research.qemu_pc_remote_ptp import (
-    MENU_STEPS, PTP_HEADER, PtpSession, device_operations, rung_checks, sony_ext_info)
+    MENU_STEPS, PTP_HEADER, PtpSession, changed_properties, control_steps, device_operations,
+    parse_control, rung_checks, sony_ext_info)
 from tools.research.qemu_wbi_media_flows import _load_rear_panel
 
 
@@ -80,6 +83,37 @@ class QemuPcRemotePtpHelpers(unittest.TestCase):
         report['ptp']['SetControlDeviceA_white_balance']['before'] = 6
         self.assertFalse(rung_checks(report)['e_set_control_read_back'])
         self.assertFalse(any(rung_checks({}).values()))
+
+    def test_parse_control(self):
+        self.assertEqual(parse_control('D2C3:2'), (0xD2C3, 2))
+        self.assertEqual(parse_control('0xd2cd:1'), (0xD2CD, 1))
+        for bad in ('D2C3', 'D2C3:70000', '1D2C3:1', 'D2C3:-1'):
+            with self.assertRaises(ValueError):
+                parse_control(bad)
+
+    def test_control_steps_send_two_byte_payloads_and_report_changes(self):
+        class FakePtp:
+            def __init__(self):
+                self.calls, self.ael = [], 1
+
+            def transact(self, code, params=(), data_out=None):
+                self.calls.append((code, params, data_out))
+                if code == 0x9207:
+                    self.ael = 2 if data_out == struct.pack('<H', 2) else 1
+                    return 0x2001, None
+                return 0x2001, b'props'
+
+        ptp = FakePtp()
+        tags = []
+        with mock.patch('tools.research.qemu_pc_remote_ptp.parse_properties',
+                        side_effect=lambda data: {0xD217: {'current': ptp.ael}}), \
+                mock.patch('tools.research.qemu_pc_remote_ptp.time.sleep'):
+            steps = control_steps(ptp, [(0xD2C3, 2), (0xD2C3, 1)], settle=0, screen=tags.append)
+        sent = [c for c in ptp.calls if c[0] == 0x9207]
+        self.assertEqual(sent, [(0x9207, (0xD2C3,), b'\x02\x00'), (0x9207, (0xD2C3,), b'\x01\x00')])
+        self.assertEqual(tags, ['control-01-d2c3-2', 'control-02-d2c3-1'])
+        self.assertEqual([s['changed'] for s in steps], [{'0xd217': [1, 2]}, {'0xd217': [2, 1]}])
+        self.assertEqual(changed_properties({1: {'current': 5}}, {1: {'current': 5}}), {})
 
 
 if __name__ == '__main__':

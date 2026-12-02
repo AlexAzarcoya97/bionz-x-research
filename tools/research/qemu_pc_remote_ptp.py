@@ -12,7 +12,10 @@ One bounded run of the original firmware (E0818):
 4. host side: CONN, enumeration (054C:0CAA still-image interface required), GetDeviceInfo,
    OpenSession, SDIOConnect 1/2, GetExtDeviceInfo (0x9202), SDIOConnect 3, GetAllDevicePropData
    (0x9209), a wait for the camera's live-view status 0xD221 = 1, SetControlDeviceA (0x9205) on one
-   property with a 0x9209 read-back, GetObject(0xFFFFC002) and one interrupt-endpoint read.
+   property with a 0x9209 read-back, GetObject(0xFFFFC002) and one interrupt-endpoint read;
+5. optionally (E0820), SetControlDeviceB (0x9207) calls given with `--control CODE:VALUE`, in order,
+   each with a 2-byte UINT16 payload, followed by a screendump and the 0x9209 properties that changed.
+   The response is recorded but proves nothing: the camera answers 0x2001 to every 0x9207 call.
 
 Nothing is answered for the guest: every byte checked came from the original firmware through the
 DWC3 model. No firmware byte, setting file or readiness flag is patched. Run on Linux from the
@@ -55,6 +58,7 @@ MAX_CONTAINER = 4 * 1024 * 1024
 LIVE_VIEW_STATUS = 0xD221
 LIVE_VIEW_OBJECT = 0xFFFFC002
 WHITE_BALANCE = 0x5005
+SET_CONTROL_DEVICE_B = 0x9207
 
 # Rear d-pad and buttons as rear_panel control names; one press = 180 ms hold.
 UP, DOWN, LEFT, RIGHT, CENTER, MENU = 'disp', 'exposure', 'drive', 'iso', 'center', 'menu'
@@ -222,6 +226,47 @@ def ptp_ladder(ptp, *, white_balance, wait_polls, poll_delay, readback_polls):
     return result
 
 
+def parse_control(text):
+    """'D2C3:2' -> (0xD2C3, 2): a 0x9207 control code and its UINT16 value (2 press, 1 release)."""
+    code, sep, value = text.partition(':')
+    if not sep:
+        raise ValueError(f'expected CODE:VALUE, got {text!r}')
+    code, value = int(code, 16), int(value, 0)
+    if not 0 <= code <= 0xFFFF or not 0 <= value <= 0xFFFF:
+        raise ValueError(f'control out of range: {text!r}')
+    return code, value
+
+
+def changed_properties(before, after):
+    """{'0xd217': [old, new]} for every property whose current value differs."""
+    out = {}
+    for code in sorted(set(before) | set(after)):
+        old, new = before.get(code, {}).get('current'), after.get(code, {}).get('current')
+        if old != new:
+            out[f'{code:#06x}'] = [old, new]
+    return out
+
+
+def control_steps(ptp, controls, *, settle, screen):
+    """Send each 0x9207 control with a 2-byte payload (ControlDevice copies it into a 2-byte stack
+    slot, E0820), then record the screendump tag and the properties that changed."""
+    def props():
+        rc, data = ptp.transact(0x9209)
+        return parse_properties(data) if rc == PTP_OK and data else {}
+
+    steps, before = [], props()
+    for number, (code, value) in enumerate(controls, 1):
+        rc, _ = ptp.transact(SET_CONTROL_DEVICE_B, (code,), data_out=struct.pack('<H', value))
+        time.sleep(settle)
+        tag = f'control-{number:02d}-{code:04x}-{value}'
+        screen(tag)
+        after = props()
+        steps.append({'code': f'{code:#06x}', 'value': value, 'response': f'{rc:#06x}', 'lcd': tag,
+                      'changed': changed_properties(before, after)})
+        before = after
+    return steps
+
+
 def interrupt_event(host, endpoint, retries):
     try:
         raw = host.interrupt_in(endpoint, retries=retries)
@@ -375,6 +420,13 @@ def run(args) -> dict:
                 report['interrupt_event'] = interrupt_event(host, 7, retries=40)
                 note('ptp_done')
                 screen('after-control')
+                if args.control:
+                    try:
+                        report['controls'] = control_steps(ptp, args.control, settle=args.control_settle,
+                                                           screen=screen)
+                    finally:
+                        report['ptp_log'] = ptp.log
+                    note('controls_done')
                 host.disconnect()
             finally:
                 report['token_tail'] = host.events[-200:]
@@ -426,6 +478,11 @@ def main(argv=None):
     parser.add_argument('--wait-polls', type=int, default=30, help='0x9209 polls for 0xD221 = 1')
     parser.add_argument('--readback-polls', type=int, default=30)
     parser.add_argument('--poll-delay', type=float, default=10.0)
+    parser.add_argument('--control', type=parse_control, action='append', default=[], metavar='CODE:VALUE',
+                        help='after the ladder, send SetControlDeviceB 0x9207 CODE (hex) with this UINT16 '
+                             'value; repeat in order, e.g. --control D2C3:2 --control D2C3:1 (E0820)')
+    parser.add_argument('--control-settle', type=float, default=8.0,
+                        help='seconds after each 0x9207 call before the screendump')
     args = parser.parse_args(argv)
     report = run(args)
     print(json.dumps({k: report.get(k) for k in (
