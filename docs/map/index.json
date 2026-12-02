@@ -1578,7 +1578,8 @@
         "C8113",
         "C8114",
         "C8115",
-        "C8116"
+        "C8116",
+        "C8117"
       ],
       "inactive_claims": []
     },
@@ -28647,6 +28648,15 @@
         "status": "verified-offline"
       }
     ],
+    "E8117": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C8117",
+        "file": "8117-dfeout-receiver-report-and-register-accessors.md",
+        "status": "verified-offline"
+      }
+    ],
     "E8501": [
       {
         "area": "l3-userspace",
@@ -37059,6 +37069,9 @@
       "imaging-pipeline"
     ],
     "8116-dfeout-formatter-bank-command-writes.md": [
+      "imaging-pipeline"
+    ],
+    "8117-dfeout-receiver-report-and-register-accessors.md": [
       "imaging-pipeline"
     ],
     "8501-libobj-o1b-viewbase-model-bridge.md": [

@@ -1,0 +1,61 @@
+# E8117 — Receiver status report order and per-register accessors
+
+2026-12-02. ILCE-6400 2.00, ORIL base `0x635c6000`,
+`av-cam.bin` SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`.
+Run `python -m unittest -v tests.test_dfeout_report_operands tests.test_dfeout_register_setters`
+from the repository root with the E8115 extraction and the pinned dependencies.
+
+The receiver dump begins at `0x6377ddf8`, two bytes before the indexed push.
+That initial instruction supplies `0xfc0f0150`; its sampled word is the
+fourth diagnostic argument, on the stack. The three calls consume 13, 16 and
+12 device samples. Their format VAs are `0x63ef22fa`, `0x63ef2361` and
+`0x63ef23dd`. The first reports clock, reset and lane configuration. The
+second reports paired link and lane status including alignment and skew. The
+third reports paired receiver errors and related fields. The table gives
+exactly which address reaches which argument. A status name establishes the
+firmware's interpretation of a sample. Its physical bit polarity, cause and
+update timing require separate evidence.
+
+**Diagnostic replay.** Under the E8115 warm logger policy, both independent
+marker patterns reached the same argument positions at the original logger.
+Each call returned at `0x001ff000` with zero stub hits and zero device writes.
+The separate cold control reaches one modeled kernel external. Formula, input
+hash checks, return guard and full ordered-trace digest are in the E8115
+method and `tests.test_dfeout_report_operands`.
+
+**Accessor replay.** A second Cortex-A9 instance maps a single original
+code page RX, declared fixture pages and the return sentinel. Each small
+accessor returns within 64 instructions with zero stubs. The harness tests
+the full-width stores and status getters with `0xa5963cf0` and `0x5a69c30f`.
+It verifies the exact device address, width, PC and value. The six status
+getters additionally return the sampled word in r0. Accessors in the table
+are individual routines within the broad Phase 0 extent keyed at
+`0x6378a462`. Firmware callers and sensor-mode configuration order remain
+open. All device accesses in this record used host-side Unicorn fixtures.
+
+| Control entry | Read PC | Write PC | Field replaced at receiver +0x000 |
+| --- | --- | --- | --- |
+| `0x6378a69c` | `0x6378a69e` | `0x6378a6a4` | Bits 25..24 |
+| `0x6378a6ac` | `0x6378a6ae` | `0x6378a6b4` | Bits 19..16 |
+| `0x6378a6bc` | `0x6378a6c0` | `0x6378a6c6` | Bits 15..8 |
+| `0x6378a6d0` | `0x6378a6d4` | `0x6378a6da` | Bits 7..0 |
+
+Each control routine reads and writes a full word. Replays crossed three
+initial words with three r0 inputs and verified every preserved bit.
+The separate write at +0x004 retains the low two argument bits and issues
+no device read. Each remaining direct setter transfers r0 unchanged.
+The access width is four bytes throughout. In the diagnostic column the
+last number is the one-based variadic argument, with position 4 at [sp].
+
+### Registers `0xfc0f0000..0xfc0f0028`
+
+| Register | Receiver page offset | Diagnostic load / call / format / argument | Other original accessor |
+| --- | --- | --- | --- |
+| `0xfc0f0000` | `+0x000` | `0x6377de3e` / `0x6377de48` / `0x63ef22fa` / 1 | Four bit-field updates. See the control-word table above. |
+| `0xfc0f0004` | `+0x004` | `0x6377de42` / `0x6377de48` / `0x63ef22fa` / 2 | `0x6378a6e4` writes r0 & 3 at `0x6378a6ea`. |
+| `0xfc0f0008` | `+0x008` | — | `0x6378a6f4` writes r0 at `0x6378a6f6`. |
+| `0xfc0f0010` | `+0x010` | — | `0x6378a700` writes r0 at `0x6378a702`. |
+| `0xfc0f001c` | `+0x01c` | — | `0x6378a70c` writes r0 at `0x6378a70e`. |
+| `0xfc0f0020` | `+0x020` | — | `0x6378a718` writes r0 at `0x6378a71a`. |
+| `0xfc0f0024` | `+0x024` | — | `0x6378a724` writes r0 at `0x6378a726`. |
+| `0xfc0f0028` | `+0x028` | — | `0x6378a730` writes r0 at `0x6378a732`. |
