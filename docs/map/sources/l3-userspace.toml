@@ -1042,7 +1042,7 @@ evidence = ["E8544"]
 id = "C8545"
 entities = ["lib.libobj"]
 status = "verified-offline"
-text = "GEN_GridList base-class layout on ILCE-6400 v2.00: setScrollAreaLineNum (0x003e8430) and setScrollAreaStepNum (0x003e844c) store words at +0x31c and +0x318 and call restartItemRequest. setOrientation (0x003e8e6c) writes +0x330 and dispatches only on change. getItemNoFromLineNo (0x003e8802) returns (first line + input line) times step modulo 2^32. getScrollAreaPixelOffset (0x003e9418) returns -Y, Y, -X, X for orientations 0 through 3 and +0.0 otherwise. Twenty bounded zero-stub replays use stock vtables and the inactive restart path. The active request path at 0x3eb29a and subclass overrides remain open."
+text = "GEN_GridList base-class layout on ILCE-6400 v2.00: setScrollAreaLineNum (0x003e8430) and setScrollAreaStepNum (0x003e844c) store words at +0x31c and +0x318 and call restartItemRequest. setOrientation (0x003e8e6c) writes +0x330 and dispatches only on change. getItemNoFromLineNo (0x003e8802) returns (first line + input line) times step modulo 2^32. getScrollAreaPixelOffset (0x003e9418) returns -Y, Y, -X, X for orientations 0 through 3 and +0.0 otherwise. setSrparatorLineNo (0x003e882e) and isSeparatorLine (0x003e884e) guard a byte array at +0x38c with a virtual line count. setSelectMode (0x003e8e90), setScrollLastPageMode (0x003e8eb4) and setLoop (0x003e8ed8) update +0x32c, +0x33c and byte +0x1d4 only on change. Forty-eight bounded zero-stub replays use stock vtables and the inactive restart path. The active request path at 0x3eb29a and subclass overrides remain open."
 evidence = ["E8545"]
 
 [[frontier]]

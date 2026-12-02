@@ -1632,16 +1632,20 @@
       "vaddr": "0x003e882e",
       "size": 32,
       "cpp_class": "GEN_GridList",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8545"
+      ]
     },
     {
       "symbol": "_ZN12GEN_GridList15isSeparatorLineEj",
       "vaddr": "0x003e884e",
       "size": 36,
       "cpp_class": "GEN_GridList",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8545"
+      ]
     },
     {
       "symbol": "_ZN12GEN_GridList17setStopAnimOffsetEf",
@@ -1696,24 +1700,30 @@
       "vaddr": "0x003e8e90",
       "size": 26,
       "cpp_class": "GEN_GridList",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8545"
+      ]
     },
     {
       "symbol": "_ZN12GEN_GridList21setScrollLastPageModeENS_18ScrollLastPageModeE",
       "vaddr": "0x003e8eb4",
       "size": 26,
       "cpp_class": "GEN_GridList",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8545"
+      ]
     },
     {
       "symbol": "_ZN12GEN_GridList7setLoopEb",
       "vaddr": "0x003e8ed8",
       "size": 26,
       "cpp_class": "GEN_GridList",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8545"
+      ]
     },
     {
       "symbol": "_ZN12GEN_GridList10setItemFitEb",

@@ -1,6 +1,6 @@
 # E8545 — GEN_GridList layout and scrolling on ILCE-6400 v2.00
 
-2026-12-02. Five O1C exports advance from LOCATED to SPEC_READY for the concrete base-class paths below. The observations concern object state and return values in original instructions. The fixtures do not instantiate an application, lay out a screen or observe a camera.
+2026-12-02. Ten O1C exports advance from LOCATED to SPEC_READY for the concrete base-class paths below. The observations concern object state and return values in original instructions. The fixtures do not instantiate an application, lay out a screen or observe a camera.
 
 ## Identity and reproduction
 
@@ -36,7 +36,7 @@ PY
 
 ## Contracts
 
-All addresses are ELF virtual addresses at load base zero. All five exports are Thumb functions. On entry r0 points to the GridList. Each object offset below is in bytes. Integer arithmetic and transfers use 32-bit words unless noted. Setter return types are absent from the mangling. No independent return value is established for them.
+All addresses are ELF virtual addresses at load base zero. The first five exports are Thumb functions. On entry r0 points to the GridList. Each object offset below is in bytes. Integer arithmetic and transfers use 32-bit words unless noted. Setter return types are absent from the mangling. No independent return value is established for them.
 
 | Export and half-open bounds | Original behavior |
 | --- | --- |
@@ -131,3 +131,67 @@ PY
 All 20 cases returned. The line and step setters took 14 instructions each, item lookup 23, and the changed and equal orientation paths 17 and 6. Pixel orientations 0–3 took 34, 32, 33 and 32 instructions respectively. Both default cases took 13.
 
 The earlier [linked-export replay](2749-libmpr-libobj-linked-export-replay.md) recorded faults and indirect calls for the setters and item lookup, one returning orientation case, and a VFP boundary at 0x3e9218 for the pixel getter. Its [historical receipts](../libobj-map/linked-functions.jsonl) remain intact. This run exercises concrete base-class vtables and enables VFP for ordinary single-precision reads and negation. No call is stubbed. Active item requests, subtype dispatch and pixel placement in a rendered frame still need their own evidence. The [constructor study](8521-libobj-o1c-gen-lifecycle.md) documents object provenance.
+
+## Adjacent separator and mode exports
+
+The same image and constructed GridList also exercise the five adjacent exports below. All five are odd-valued Thumb STT_FUNC entries. Each interval is half-open. All virtual dispatch here uses the stock GridList address point at 0x0133c908.
+
+| Export and bounds | ABI and behavior |
+| --- | --- |
+| `setSrparatorLineNo(bool,unsigned)` [0x3e882e, 0x3e884e) | The ELF spells the name “Srparator”. r0 is this, r1 the flag and r2 the line. Slot +0x138 is called at 0x3e883e. If the unsigned line is at least the returned count (0x3e8842), return. Otherwise 0x3e8844 loads the word pointer at +0x38c. If non-null, 0x3e884a writes one byte at pointer+line. No setter return value is inferred. |
+| `isSeparatorLine(unsigned)` [0x3e884e, 0x3e8872) | r1 is the line. Call the same slot at 0x3e885c. Out of range returns zero at 0x3e886a. A null +0x38c returns zero via 0x3e8868. Otherwise 0x3e886e returns the zero-extended byte in r0. |
+| `setSelectMode(SelectMode)` [0x3e8e90, 0x3e8eaa) | Compare the word at +0x32c with r1 at 0x3e8e96. Return on equality via 0x3e8e9a. On change store the word at 0x3e8e9e, call +0x148 at 0x3e8ea6 and return at 0x3e8ea8. |
+| `setScrollLastPageMode(ScrollLastPageMode)` [0x3e8eb4, 0x3e8ece) | Same operation on the word at +0x33c. Compare at 0x3e8eba, branch on equality at 0x3e8ebe, write at 0x3e8ec2, dispatch at 0x3e8eca and return at 0x3e8ecc. |
+| `setLoop(bool)` [0x3e8ed8, 0x3e8ef2) | Load an unsigned byte at +0x1d4, compare with r1 at 0x3e8ede and return on equality via 0x3e8ee2. On change write the low byte at 0x3e8ee6, dispatch at 0x3e8eee and return at 0x3e8ef0. Tested bool arguments are 0 and 1. |
+
+The three mode setters use the same restart slot and inactive path as the orientation setter. The separator methods instead call the Thumb pointer 0x3e8469 at 0x0133ca40. The helper loads step (+0x318 at 0x3e8468) and item count (+0x320 at 0x3e8472). Either zero gives zero lines. Otherwise it subtracts one from count, calls the arithmetic helper at 0xe38a08 from 0x3e847a and increments the result at 0x3e847e. The tested results agree with rounding item count up to a whole number of lines. The pointer at +0x38c and its storage are supplied by the fixture. The allocation and lifetime of that storage remain open.
+
+```sh
+python - <<'PY'
+import os, sqlite3
+from pathlib import Path
+from tools.research.libobj_abi_replay import Emu, Image, STACK, STACK_SIZE
+image = Image(Path(os.environ["LIBOBJ"]))
+db = sqlite3.connect("file:artifacts/analysis/libobj-map/libobj_map.sqlite?mode=ro", uri=True)
+m = Emu(image)
+m.max_insns = 256
+o = m.alloc(0x3ac, "GridList")
+flags = m.alloc(4, "separator bytes")
+m.w32(o, 0x133c908)
+assert m.r32(0x133ca40) == 0x3e8469
+for va in (0x3e882e, 0x3e884e, 0x3e8e90, 0x3e8eb4, 0x3e8ed8):
+    name, size, shard = db.execute("SELECT symbol,size,domain FROM exports WHERE vaddr=?", (va,)).fetchone()
+    assert image.byname[name] == (va | 1, size, "STT_FUNC") and shard == "O1C"
+    body = list(image.md.disasm(image.read(va, size), va))
+    assert body[-1].address + body[-1].size == va + size
+    print(name, [(hex(i.address), i.mnemonic, i.op_str) for i in body])
+
+def run(va, args, writes):
+    assert m.call(va, [o, *args]) == ("return",)
+    assert m.sp_out == STACK + STACK_SIZE - 0x1000 and m.count <= 256
+    assert [(a,n,v) for _,a,n,v in m.writes if not STACK <= a < STACK+STACK_SIZE] == writes
+    print(hex(va), args, hex(m.r0), m.count)
+    return m.r0
+
+for va, offset, width in ((0x3e8e90,0x32c,4), (0x3e8eb4,0x33c,4), (0x3e8ed8,0x1d4,1)):
+    for word, changed in ((0,False), (1,True), (1,False), (0,True)):
+        run(va, [word], [(o+offset,width,word)] if changed else [])
+        assert int.from_bytes(m.uc.mem_read(o+offset,width), "little") == word
+        assert (0x3eb28c in m.trace) == changed
+
+for items, step, line, present, valid in (
+    (9,4,2,True,True), (9,4,3,True,False), (9,4,0xffffffff,True,False),
+    (9,4,0,False,False), (9,0,0,True,False), (0,4,0,True,False),
+    (8,4,2,True,False), (10,3,3,True,True)):
+    m.w32(o+0x320, items)
+    m.w32(o+0x318, step)
+    m.w32(o+0x38c, flags if present else 0)
+    m.w32(flags, 0)
+    run(0x3e882e, [1,line], [(flags+line,1,1)] if valid else [])
+    assert m.r32(flags) == ((1 << (8*line)) if valid else 0)
+    assert run(0x3e884e, [line], []) == int(valid)
+    assert 0x3e8468 in m.trace
+PY
+```
+
+All 28 additional cases returned with zero stubbed calls. The earlier linked receipts stopped at the separator slot in both methods and only reached returns on one of four generic inputs for each mode setter. The ten export promotions in E8545 count only toward the exported API metric.
