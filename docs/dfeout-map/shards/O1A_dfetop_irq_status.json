@@ -28,7 +28,8 @@
       "description": "Which register bit is the formatter 'bof' flag, what latches it (overflow, frame end, no consumer) and who clears it in stock preview",
       "state": "DECOMPILED",
       "evidence": [
-        "E8105"
+        "E8105",
+        "E8140"
       ]
     }
   ],

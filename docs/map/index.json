@@ -1597,7 +1597,8 @@
         "C8129",
         "C8138",
         "C8139",
-        "C8131"
+        "C8131",
+        "C8140"
       ],
       "inactive_claims": []
     },
@@ -28837,6 +28838,15 @@
         "status": "verified-offline"
       }
     ],
+    "E8140": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C8140",
+        "file": "8140-dfeout-formatter-link-flag-and-residual-format.md",
+        "status": "verified-offline"
+      }
+    ],
     "E8501": [
       {
         "area": "l3-userspace",
@@ -37306,6 +37316,9 @@
       "imaging-pipeline"
     ],
     "8139-dfeout-register-names-trace-and-file-operands.md": [
+      "imaging-pipeline"
+    ],
+    "8140-dfeout-formatter-link-flag-and-residual-format.md": [
       "imaging-pipeline"
     ],
     "8501-libobj-o1b-viewbase-model-bridge.md": [
