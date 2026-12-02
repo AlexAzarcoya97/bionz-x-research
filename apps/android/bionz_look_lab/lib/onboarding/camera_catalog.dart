@@ -20,6 +20,8 @@ import '../ui/local_assets.dart';
 ///   8.2.6.0 and 8.2.5.7, the latter from Sony's public updater) and the
 ///   ILCE-6400A (firmware 1.01, build 8.2.7.6). Their firmware and builds
 ///   are those of the profiles, as `wifisync_packages.g.dart` lists them.
+///   One WiFiSync.mod serves every body and build: at ON it picks the
+///   profile that matches the camera.
 /// - Every other body is "not supported yet". The ILCE-6100 and ILCE-7RM3A
 ///   have a WiFiSync profile, but: the Mod Manager has no mod catalog for
 ///   them (they are not SUPPORTED_CATALOG_TARGETS; the ILCE-7RM3A has no
@@ -31,8 +33,6 @@ import '../ui/local_assets.dart';
 ///   SUPPORTED_CATALOG_TARGETS = ("ilce_6400", "ilce_6400a") in
 ///   `src/a6400/mod_manager/catalog.py`, at firmware 2.00 and 1.01
 ///   (build_catalog(): "firmware_version"). Every other body has none.
-enum WifiSyncSupport { supported, notYet }
-
 @immutable
 class CameraModel {
   const CameraModel({
@@ -41,6 +41,7 @@ class CameraModel {
     this.nickname,
     this.wifiSyncFirmware,
     this.wifiSyncBuilds = const [],
+    this.wifiSyncOnPhone = false,
     this.modsFirmware,
     this.prism = false,
     this.photo,
@@ -60,9 +61,15 @@ class CameraModel {
   final String? wifiSyncFirmware;
 
   /// Sony's internal builds of [wifiSyncFirmware] that have a WiFiSync
-  /// package, in the order the setup names them (["8.2.6.0", "8.2.5.7"]).
+  /// camera profile, in the order the setup names them (["8.2.6.0",
+  /// "8.2.5.7"]).
   /// Empty when WiFiSync is not built for this body.
   final List<String> wifiSyncBuilds;
+
+  /// The phone's Mods tab can install WiFiSync on this body:
+  /// `assets/mods/phone_mods.json` publishes a Mod Loader for it and pins
+  /// the WiFiSync file. Otherwise WiFiSync goes on from a computer.
+  final bool wifiSyncOnPhone;
 
   /// Firmware the computer Mod Manager has mods for ("2.00"), or null when
   /// it has none for this body.
@@ -75,13 +82,9 @@ class CameraModel {
   /// Photo of this body bundled with the app, or null when there is none.
   final String? photo;
 
-  /// Whether WiFiSync is built for it (the rule: see [WifiSyncSupport]).
-  WifiSyncSupport get support => wifiSyncFirmware == null
-      ? WifiSyncSupport.notYet
-      : WifiSyncSupport.supported;
-
-  /// WiFiSync is built for it: photos reach the app.
-  bool get supported => support == WifiSyncSupport.supported;
+  /// WiFiSync is built for it: photos reach the app (the rule: see
+  /// [CameraModel]).
+  bool get supported => wifiSyncFirmware != null;
 
   /// The computer Mod Manager has mods for it.
   bool get hasMods => modsFirmware != null;
@@ -107,6 +110,7 @@ abstract final class CameraCatalog {
     // Both builds show 2.00 in the menu.
     wifiSyncFirmware: '2.00',
     wifiSyncBuilds: ['8.2.6.0', '8.2.5.7'],
+    wifiSyncOnPhone: true,
     modsFirmware: '2.00',
     photo: kCameraPhotoAsset,
   );

@@ -1,5 +1,8 @@
+import 'dart:io';
+
 import 'package:bionz_look_lab/l10n/l10n.dart';
 import 'package:bionz_look_lab/main.dart';
+import 'package:bionz_look_lab/models/phone_mods.dart';
 import 'package:bionz_look_lab/onboarding/camera_catalog.dart';
 import 'package:bionz_look_lab/onboarding/camera_identity.dart';
 import 'package:bionz_look_lab/onboarding/onboarding_flow.dart';
@@ -229,10 +232,7 @@ void main() {
       findsOneWidget,
     );
     expect(
-      find.text(
-        'Firmware 2.00, both builds (8.2.6.0 and 8.2.5.7). Each build has '
-        'its own WiFiSync package.',
-      ),
+      find.text('Firmware 2.00, both builds (8.2.6.0 and 8.2.5.7).'),
       findsOneWidget,
     );
     expect(find.text('Firmware 1.01, build 8.2.7.6.'), findsOneWidget);
@@ -286,6 +286,15 @@ void main() {
     );
     expect(find.textContaining('2.00'), findsNothing);
     expect(find.textContaining('8.2.5.7'), findsNothing);
+    // No Mod Loader for it on the phone: WiFiSync goes on from a computer.
+    expect(
+      find.text(
+        "From a computer, with the Mod Manager: the phone can't install mods "
+        'on your ILCE-6400A yet.',
+      ),
+      findsOneWidget,
+    );
+    expect(find.textContaining('From the phone'), findsNothing);
     await _next(tester);
     expect(find.text('Camera Wi-Fi'), findsWidgets);
     expect(find.text('Step 5 of 8'), findsOneWidget);
@@ -309,19 +318,28 @@ void main() {
     expect(find.text('No WiFiSync for this camera yet'), findsNothing);
   });
 
-  testWidgets('the ILCE-6400 install step still names both builds of 2.00', (
-    tester,
-  ) async {
+  testWidgets('the ILCE-6400 install step: from the Mods tab list, one '
+      'WiFiSync for both builds of 2.00', (tester) async {
     await _pump(tester);
     await _next(tester, 3);
     expect(
       find.text(
-        'Firmware 2.00 comes in two builds: 8.2.6.0, and 8.2.5.7, the one '
-        "Sony's public updater installs. Each has its own WiFiSync package: "
-        "take the one for your camera's build.",
+        'From the phone: in the Mods tab, tick “Photos to your phone over '
+        'Wi-Fi”, then tap Install. It goes away when you turn the camera off '
+        '(a restart removes it), so install it again next time. Or install it '
+        'from a computer.',
       ),
       findsOneWidget,
     );
+    expect(
+      find.text(
+        'On this camera, WiFiSync is made for firmware 2.00, in both of its '
+        "builds (8.2.6.0 and 8.2.5.7). Check the firmware version in the "
+        "camera's menu.",
+      ),
+      findsOneWidget,
+    );
+    expect(find.textContaining('package'), findsNothing);
   });
 
   testWidgets('a body WiFiSync is not built for lists the ones it is', (
@@ -794,6 +812,20 @@ void main() {
         expect(p!.firmware, m.wifiSyncFirmware, reason: '${m.code} $build');
       }
     }
+    // The phone installs WiFiSync where its manifest publishes a Mod Loader
+    // and pins the WiFiSync file (the ILCE-6400), not elsewhere.
+    final phone = PhoneModsManifest.fromJson(
+      File('assets/mods/phone_mods.json').readAsStringSync(),
+    );
+    for (final m in supported) {
+      final t = phone.forModel(m.code);
+      final onPhone =
+          t?.loaderRelease != null &&
+          (t?.entry('wifisync')?.builds.isNotEmpty ?? false);
+      expect(m.wifiSyncOnPhone, onPhone, reason: m.code);
+    }
+    expect(CameraCatalog.defaultModel.wifiSyncOnPhone, isTrue);
+    expect(a.wifiSyncOnPhone, isFalse);
     // A profile alone is not enough: no Mod Manager catalog, unknown menu
     // firmware.
     expect(CameraCatalog.byId('ilce_6100')!.supported, isFalse);

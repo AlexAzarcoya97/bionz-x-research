@@ -1213,7 +1213,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String obCameraFirmware(String firmware, String first, String second) {
-    return 'Firmware $firmware, dans ses deux versions internes ($first et $second). Chacune a son propre paquet WiFiSync.';
+    return 'Firmware $firmware, dans ses deux versions internes ($first et $second).';
   }
 
   @override
@@ -1238,8 +1238,14 @@ class AppLocalizationsFr extends AppLocalizations {
   String get obInstallTitle => 'Installer WiFiSync sur l\'appareil';
 
   @override
-  String get obInstallBody =>
-      'Depuis le téléphone : dans l\'onglet Mods, ajoutez WiFiSync dans « Vos fichiers .mod ». Il s\'efface quand vous éteignez l\'appareil (un redémarrage le retire) : ajoutez-le à nouveau la fois suivante. Ou installez-le depuis un ordinateur.';
+  String obInstallBody(String mod) {
+    return 'Depuis le téléphone : dans l\'onglet Mods, cochez « $mod », puis touchez Installer. Il s\'efface quand vous éteignez l\'appareil (un redémarrage le retire) : installez-le à nouveau la fois suivante. Ou installez-le depuis un ordinateur.';
+  }
+
+  @override
+  String obInstallBodyComputer(String model) {
+    return 'Depuis un ordinateur, avec le Mod Manager : le téléphone ne sait pas encore installer de mods sur votre $model.';
+  }
 
   @override
   String get obInstall1Title => 'Installer le Mod Loader';
@@ -1473,27 +1479,18 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String obBuildMismatch(
-    String cameraBuild,
-    String packageBuild,
-    String target,
-  ) {
-    return 'En USB, l\'appareil indique la version interne $cameraBuild, mais le WiFiSync qu\'il a fait tourner en dernier était fait pour la $packageBuild : il ne s\'allumera pas. Installez le paquet de la version $cameraBuild (cible $target).';
+  String obBuildMismatch(String cameraBuild, String packageBuild) {
+    return 'En USB, l\'appareil indique maintenant la version interne $cameraBuild ; WiFiSync a tourné en dernier sur la $packageBuild. WiFiSync n\'est pas encore fait pour la version $cameraBuild : il ne s\'allumera pas.';
   }
 
   @override
-  String obBuildMismatchNoPackage(String cameraBuild, String packageBuild) {
-    return 'En USB, l\'appareil indique la version interne $cameraBuild, mais le WiFiSync qu\'il a fait tourner en dernier était fait pour la $packageBuild : il ne s\'allumera pas. Aucun paquet WiFiSync n\'existe encore pour la version $cameraBuild.';
-  }
-
-  @override
-  String obInstallPackage(String build, String target) {
-    return 'Votre appareil est en version interne $build : prenez le paquet WiFiSync fait pour elle (cible $target).';
+  String obInstallPackage(String build) {
+    return 'Votre appareil est en version interne $build : WiFiSync est fait pour elle.';
   }
 
   @override
   String obInstallPackageAny(String firmware, String first, String second) {
-    return 'Le firmware $firmware existe en deux versions internes : $first, et $second, celle qu\'installe la mise à jour publique de Sony. Chacune a son paquet WiFiSync : prenez celui de la version de votre appareil.';
+    return 'Sur cet appareil, WiFiSync est fait pour le firmware $firmware, dans ses deux versions internes ($first et $second). Vérifiez la version du firmware dans le menu de l\'appareil.';
   }
 
   @override
@@ -1508,7 +1505,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String obCompatBody(String cameras) {
-    return 'WiFiSync, le mod qui envoie les photos à l\'app, n\'existe pour l\'instant que pour ces boîtiers : $cameras.';
+    return 'WiFiSync, le mod qui envoie les photos à l\'app, n\'existe pour l\'instant que pour ces boîtiers : $cameras.';
   }
 
   @override
