@@ -859,7 +859,9 @@
         "C2397",
         "C2398",
         "C2403",
-        "C2407"
+        "C2407",
+        "C2436",
+        "C2438"
       ],
       "inactive_claims": [
         "C7940"
@@ -1011,7 +1013,8 @@
         "C2414",
         "C2422",
         "C2426",
-        "C2431"
+        "C2431",
+        "C2434"
       ],
       "inactive_claims": []
     },
@@ -1183,7 +1186,9 @@
         "C2405",
         "C2409",
         "C2429",
-        "C2430"
+        "C2430",
+        "C2433",
+        "C2437"
       ],
       "inactive_claims": []
     },
@@ -3659,7 +3664,12 @@
         "C649",
         "C650",
         "C651",
-        "C652"
+        "C652",
+        "C653",
+        "C654",
+        "C656",
+        "C657",
+        "C658"
       ],
       "inactive_claims": [
         "R06",
@@ -25121,6 +25131,86 @@
         "status": "verified-offline"
       }
     ],
+    "E2433": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2433",
+        "file": "2433-avcam-distortion-fallback-typed-frame-assignment.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C653",
+        "file": "2433-avcam-distortion-fallback-typed-frame-assignment.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2434": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2434",
+        "file": "2434-avcam-lens-query-offset-and-exponential-factor.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C654",
+        "file": "2434-avcam-lens-query-offset-and-exponential-factor.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2436": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2436",
+        "file": "2436-avcam-white-balance-history-enable.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C656",
+        "file": "2436-avcam-white-balance-history-enable.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2437": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2437",
+        "file": "2437-avcam-af-overlap-orientation-caller.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C657",
+        "file": "2437-avcam-af-overlap-orientation-caller.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2438": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2438",
+        "file": "2438-avcam-white-balance-q8-ramp-and-overrides.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C658",
+        "file": "2438-avcam-white-balance-q8-ramp-and-overrides.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2701": [
       {
         "area": "qemu-a6400",
@@ -37204,6 +37294,26 @@
       "qemu-a6400"
     ],
     "2431-avcam-q7-coordinate-and-q11-lens-normalization.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2433-avcam-distortion-fallback-typed-frame-assignment.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2434-avcam-lens-query-offset-and-exponential-factor.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2436-avcam-white-balance-history-enable.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2437-avcam-af-overlap-orientation-caller.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2438-avcam-white-balance-q8-ramp-and-overrides.md": [
       "imaging-pipeline",
       "qemu-a6400"
     ],

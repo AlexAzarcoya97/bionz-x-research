@@ -504,6 +504,11 @@ records = [
   "E2429",
   "E2430",
   "E2431",
+  "E2433",
+  "E2434",
+  "E2436",
+  "E2437",
+  "E2438",
 ]
 
 [[entity]]
@@ -4121,3 +4126,38 @@ entities = ["img.optical-curve-fit"]
 status = "verified-offline"
 text = "The original direct lens caller returns a Q7 coordinate after four stock tail branches. Each extract completed 210 active and 80 inactive calls through that path. The Q11 normalizer also returned 1,050 active and 80 inactive results through its original wrapper. The packaged keys exclude equal endpoints."
 evidence = ["E2431"]
+
+[[claim]]
+id = "C2433"
+entities = ["img.frame-geometry"]
+status = "verified-offline"
+text = "Seven original distortion-fallback assignments copy four numerical halfwords per rectangle while preserving the original type words. Both stock extracts reproduced all 28 ordered writes in 24 full returns."
+evidence = ["E2433"]
+
+[[claim]]
+id = "C2434"
+entities = ["img.optical-curve-fit"]
+status = "verified-offline"
+text = "The original lens caller combines a packaged exponential-table factor with the reset scale to offset its query. Both extracts reproduced 580 returns. Other stock callers can pass a zero factor, so the scalar retains DECOMPILED."
+evidence = ["E2434"]
+
+[[claim]]
+id = "C2436"
+entities = ["img.cc-lut"]
+status = "verified-offline"
+text = "Two original callers reach the white-balance dispatcher. A separate suffix tests calibration bit 5, conditionally runs the native history reduction, and hands the working object to the next stage. Both extracts reproduced 48 enabled and 48 disabled cases."
+evidence = ["E2436"]
+
+[[claim]]
+id = "C2437"
+entities = ["img.frame-geometry"]
+status = "verified-offline"
+text = "The original autofocus overlap caller copies the input rectangle, loads its orientation selector, and returns with the measured clipped result. Both stock extracts reproduced 81 cases across selectors 0, 1 and 2. The remaining selector route enters diagnostics."
+evidence = ["E2437"]
+
+[[claim]]
+id = "C2438"
+entities = ["img.cc-lut"]
+status = "verified-offline"
+text = "The first ordinary white-balance child maps a sensor halfword to Q8 and applies ordered mode and calibration overrides. Two original caller windows produced 690 complete child returns per extract, covering 71 local instructions and both edges of all nine branches."
+evidence = ["E2438"]

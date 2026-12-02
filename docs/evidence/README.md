@@ -951,6 +951,11 @@ snapshot or its recorded test count.
 | [E2429](2429-avcam-metering-history-point-initialization.md) | 2026-12-02 | Three-point initialization in the metering history record |
 | [E2430](2430-avcam-face-and-human-part-frame-initialization.md) | 2026-12-02 | Face and human-part rectangle initialization |
 | [E2431](2431-avcam-q7-coordinate-and-q11-lens-normalization.md) | 2026-12-02 | Lens Q7 coordinate return and Q11 publication |
+| [E2433](2433-avcam-distortion-fallback-typed-frame-assignment.md) | 2026-12-02 | Seven typed frame assignments in the distortion fallback |
+| [E2434](2434-avcam-lens-query-offset-and-exponential-factor.md) | 2026-12-02 | Native lens query offset from a packaged exponential table |
+| [E2436](2436-avcam-white-balance-history-enable.md) | 2026-12-02 | Calibration flag for white-balance history reduction |
+| [E2437](2437-avcam-af-overlap-orientation-caller.md) | 2026-12-02 | Native caller for the ordinary AF overlap orientation modes |
+| [E2438](2438-avcam-white-balance-q8-ramp-and-overrides.md) | 2026-12-02 | White-balance Q8 ramp and mode overrides |
 | [E1790](1790-avcam-main-yc-jpeg-request.md) | 2026-11-28 | Two original JPEG selectors and an exact source-format correction for the Main YC registrar. |
 | [E1789](1789-avcam-apsc-and-frame-size-crop.md) | 2026-11-28 | Original crop computation, checker gates and three named camera-setting diagnostics. |
 | [E1788](1788-avcam-color-lut-and-gamma-inverse.md) | 2026-11-28 | Original per-node color LUT packing and local inverse gamma interpolation against independent scalar formulas. |
