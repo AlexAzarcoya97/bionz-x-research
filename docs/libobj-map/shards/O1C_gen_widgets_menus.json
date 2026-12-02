@@ -2692,9 +2692,10 @@
       "vaddr": "0x00400716",
       "size": 16,
       "cpp_class": "GEN_ContentsListBase",
-      "state": "DECOMPILED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E2749"
+        "E2749",
+        "E8568"
       ]
     },
     {
@@ -2712,16 +2713,20 @@
       "vaddr": "0x00400772",
       "size": 34,
       "cpp_class": "GEN_ContentsListBase",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8568"
+      ]
     },
     {
       "symbol": "_ZN20GEN_ContentsListBase16setPreContentsIDEP14PrmCntInfoList",
       "vaddr": "0x00400794",
       "size": 34,
       "cpp_class": "GEN_ContentsListBase",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8568"
+      ]
     },
     {
       "symbol": "_ZN20GEN_ContentsListBase24convGridListNo2ContentIDEi",
@@ -2810,9 +2815,10 @@
       "vaddr": "0x00400ffc",
       "size": 16,
       "cpp_class": "GEN_GridListContent",
-      "state": "DECOMPILED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E2749"
+        "E2749",
+        "E8568"
       ]
     },
     {
@@ -2830,25 +2836,30 @@
       "vaddr": "0x00401058",
       "size": 48,
       "cpp_class": "GEN_GridListContent",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8568"
+      ]
     },
     {
       "symbol": "_ZN19GEN_GridListContent16setPreContentsIDEP14PrmCntInfoList",
       "vaddr": "0x00401088",
       "size": 48,
       "cpp_class": "GEN_GridListContent",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8568"
+      ]
     },
     {
       "symbol": "_ZN19GEN_GridListContent25convDispAreaNo2GridListNoEi",
       "vaddr": "0x004010b8",
       "size": 16,
       "cpp_class": "GEN_GridListContent",
-      "state": "DECOMPILED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E2749"
+        "E2749",
+        "E8568"
       ]
     },
     {
