@@ -19957,9 +19957,10 @@
       "tag": "M_3dPb",
       "occurrences": 5,
       "sample_vaddr": "0x00f1c9be",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2742"
+        "E2742",
+        "E8564"
       ]
     },
     {
@@ -20002,9 +20003,10 @@
       "tag": "M_BROWSER",
       "occurrences": 6,
       "sample_vaddr": "0x00f2b576",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2742"
+        "E2742",
+        "E8564"
       ]
     },
     {
@@ -20137,36 +20139,40 @@
       "tag": "M_Delete",
       "occurrences": 17,
       "sample_vaddr": "0x00f7c347",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2742"
+        "E2742",
+        "E8564"
       ]
     },
     {
       "tag": "M_DemoMoviePb",
       "occurrences": 6,
       "sample_vaddr": "0x00f7d590",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2742"
+        "E2742",
+        "E8564"
       ]
     },
     {
       "tag": "M_Divide",
       "occurrences": 4,
       "sample_vaddr": "0x00f7dde3",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2742"
+        "E2742",
+        "E8564"
       ]
     },
     {
       "tag": "M_DpofPrint",
       "occurrences": 19,
       "sample_vaddr": "0x00f7ef86",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2742"
+        "E2742",
+        "E8564"
       ]
     },
     {
@@ -20263,9 +20269,10 @@
       "tag": "M_HLP_Edit",
       "occurrences": 4,
       "sample_vaddr": "0x00f9713d",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2742"
+        "E2742",
+        "E8564"
       ]
     },
     {
@@ -20614,9 +20621,10 @@
       "tag": "M_MixPb",
       "occurrences": 16,
       "sample_vaddr": "0x00fa78e3",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2742"
+        "E2742",
+        "E8564"
       ]
     },
     {
@@ -20632,36 +20640,40 @@
       "tag": "M_PanoramaPb",
       "occurrences": 3,
       "sample_vaddr": "0x00fb312f",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2742"
+        "E2742",
+        "E8564"
       ]
     },
     {
       "tag": "M_PbCap",
       "occurrences": 11,
       "sample_vaddr": "0x00fb3318",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2742"
+        "E2742",
+        "E8564"
       ]
     },
     {
       "tag": "M_PbZoom",
       "occurrences": 4,
       "sample_vaddr": "0x00fb3715",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2742"
+        "E2742",
+        "E8564"
       ]
     },
     {
       "tag": "M_Protect",
       "occurrences": 16,
       "sample_vaddr": "0x00fb68dd",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2742"
+        "E2742",
+        "E8564"
       ]
     },
     {
@@ -20704,18 +20716,20 @@
       "tag": "M_RSS",
       "occurrences": 19,
       "sample_vaddr": "0x00fc1054",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2742"
+        "E2742",
+        "E8564"
       ]
     },
     {
       "tag": "M_Rotate",
       "occurrences": 6,
       "sample_vaddr": "0x00fc4748",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2742"
+        "E2742",
+        "E8564"
       ]
     },
     {
@@ -20740,9 +20754,10 @@
       "tag": "M_SelectEdit",
       "occurrences": 18,
       "sample_vaddr": "0x00fc7bf6",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2742"
+        "E2742",
+        "E8564"
       ]
     },
     {
