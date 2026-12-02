@@ -3,13 +3,13 @@
 - image `av-cam.bin` (`16,674,456` B)
 - sha256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`
 
-**Overall maturity: 84.53 %**
+**Overall maturity: 84.87 %**
 
 | Metric | Weight | Maturity | Denominator |
 | --- | ---: | ---: | ---: |
 | Research contracts | 20% | 60.95 % | 21 |
 | Target MMIO pages | 10% | 95.17 % | 29 |
-| Register sites | 30% | 95.10 % | 592 |
+| Register sites | 30% | 96.24 % | 592 |
 | Accessor functions | 25% | 90.91 % | 66 |
 | DFE-path strings | 15% | 77.10 % | 477 |
 
@@ -21,7 +21,7 @@
 | O1B Sensor timing: DrvSGC, SyncSeq & P2S | 1 | 3 | 5 | 215 | 5 | 39 | 97.85 % |
 | O1C Receiver: SLVS-EC & Ifmt framing | 1 | 2 | 2 | 73 | 4 | 78 | 89.84 % |
 | O2A Formatter core & Ofmt_OfSgc | 2 | 2 | 6 | 168 | 5 | 23 | 97.28 % |
-| O2B Formatter output: Ofmt_OutSgc, Mwrap & TrsSgc | 2 | 3 | 2 | 80 | 25 | 13 | 77.48 % |
+| O2B Formatter output: Ofmt_OutSgc, Mwrap & TrsSgc | 2 | 3 | 2 | 80 | 25 | 13 | 82.97 % |
 | O2C RdcW0 & AIF RAW DMA writers | 2 | 3 | 5 | 0 | 5 | 97 | 93.82 % |
 | O2D IIF/MIF handoff into the ISP | 2 | 2 | 4 | 12 | 16 | 10 | 79.77 % |
 | O2E Stock preview arming sequence | 2 | 3 | 0 | 0 | 0 | 60 | 67.46 % |
