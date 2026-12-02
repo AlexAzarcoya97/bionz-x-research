@@ -13,7 +13,7 @@ reviewed = "2026-12-01"
 deep_reviewed = ["E0521", "E0522:qemu", "E0524:reproducible", "E0525:qemu", "E0526:qemu", "E0527:real", "E0527:task43",
   "E0528", "E0529", "E0530:qemu", "E0531", "E0532:qemu", "E0533:qemu", "E0534:qemu", "E0535-E0544",
   "E0549-E0551", "E0553", "E0557", "E0561", "E0563-E0569", "E0571-E0574", "E0591",
-  "E0614-E0618", "E0636", "E0637", "E0638-E0642", "E0644", "E0650", "E0651", "E0652", "E0665", "E0700", "E0705", "E0706", "E0715", "E0729", "E0757:dfe", "E0785", "E0786", "E0789:qemu-f01", "E0791", "E0812:ilce-7rm4a", "E0813:ilce-7rm4a", "E0816", "E0817:qemu-iif1", "E0819"]
+  "E0614-E0618", "E0636", "E0637", "E0638-E0642", "E0644", "E0650", "E0651", "E0652", "E0665", "E0700", "E0705", "E0706", "E0715", "E0729", "E0757:dfe", "E0785", "E0786", "E0789:qemu-f01", "E0791", "E0812:ilce-7rm4a", "E0813:ilce-7rm4a", "E0816", "E0817:qemu-iif1", "E0819", "E0820"]
 records = [
   "E0791",
   "E0789:qemu-f01",
@@ -490,6 +490,7 @@ records = [
   "E0816",
   "E0817:qemu-iif1",
   "E0819",
+  "E0820",
   "E2005",
   "E2006",
   "E2007",
@@ -6731,8 +6732,8 @@ evidence = ["E0813:ilce-7rm4a"]
 id = "C818"
 entities = ["qemu.a7rm4a-boot"]
 status = "open"
-text = "Still open after E0819: a shutter press runs the whole still-capture chain but no file is written to the card; a card present at cold boot was not re-tested with the live-view prerequisites; and the code that reads sub-micro slot A byte 2 bits 4 and 6 on this body is not identified (the link-mode-1 decoder 0x63AAD9F0 is idle, mode 0 at run time). Resolved by E0816: the missing card writes at insertion (the capture pipeline, not the card path) and slot 2 detection (byte 2 bit 6). Resolved by E0817: the capture front end (STILL_CAPTURE, FE_DMAC_POLL and the IIF1 model)."
-evidence = ["E0813:ilce-7rm4a", "E0816", "E0819"]
+text = "Still open after E0820: a card present at cold boot was not re-tested with the live-view prerequisites; and the code that reads sub-micro slot A byte 2 bits 4 and 6 on this body is not identified (the link-mode-1 decoder 0x63AAD9F0 is idle, mode 0 at run time). Resolved by E0816: the missing card writes at insertion (the capture pipeline, not the card path) and slot 2 detection (byte 2 bit 6). Resolved by E0819: the capture front end (STILL_CAPTURE, FE_DMAC_POLL and the IIF1 model). Resolved by E0820: the missing file write (a full press writes DCIM/100MSDCF/DSC00001.JPG with the ZMA1 JPEG options, the PRC model, the tanz_sort full-frame bound and caif-capture-sync)."
+evidence = ["E0813:ilce-7rm4a", "E0816", "E0819", "E0820"]
 
 [[claim]]
 id = "C820"
@@ -6775,6 +6776,34 @@ entities = ["qemu.a7rm4a-boot"]
 status = "verified-offline"
 text = "After that chain the ILCE-7RM4A returns to live view with one image in its buffer and its recording state machine (LOGB) back in standby, but no file is written: 20 min wall (about 170 s guest) later the card has no DCIM, and sysrq w shows the av-cam tasks idle in their message waits and the card thread idle. CaifCom_WaitMkOpenEndCallback (flag 0x13 bit 0x200000, 500 ms) times out once without stopping the chain."
 evidence = ["E0819"]
+
+[[claim]]
+id = "C980"
+entities = ["qemu.a7rm4a-boot"]
+status = "verified-offline"
+text = "On sony-a7rm4a, the E0819 recipe plus ZMA1_STARTUP=1, ZMA1_JPEG_FILL=1, ZMA1_JPEG_DECODE=1, CLKRST_MODEL=1, a 16384-pixel cxd90014-sa tanz_sort full-frame bound and CAIF_CAPTURE_SYNC=1 makes a full shutter press write DCIM/100MSDCF/DSC00001.JPG to the card in 12/12 runs once caif-capture-sync=on also sends the (3,0) and (3,12) frames as 24 B (C983; before that 7/8, the eighth ended in a guest kernel Oops in osal_uipc): baseline SOF0 9504x6336 4:2:2, MPF with a 1616x1080 second frame, EXIF thumbnail 160x120, EXIF SONY ILCE-7RM4A, Software ILCE-7RM4A v35.35, 30 s, ISO 12800. The pixels are the model's synthetic bars; headers, EXIF, MPO container, numbering and FAT write are the stock firmware's."
+evidence = ["E0820"]
+
+[[claim]]
+id = "C981"
+entities = ["qemu.a7rm4a-boot"]
+status = "verified-offline"
+text = "E0819 wrote no file because the JPEG path never completed: ZMA1 was not started (this body's sa_zima_startup_zma0/1.bin are byte-identical to the ILCE-6400's), the 1616x1080 screennail one-pass then times out in WaitCallbackPrc (Err 0x400, SDF_INTRA_ERR_TIMEOUT) without the PRC model at 0xF3040000 (IRQ 73, clkrst-model=on), and cxd90014-sa tanz_sort refused the 9504-pixel assembled width of the 198 tanzaku strips (64 + 196 x 48 + 32) above its 8192 bound."
+evidence = ["E0820"]
+
+[[claim]]
+id = "C982"
+entities = ["qemu.a7rm4a-boot", "qemu.submicro"]
+status = "verified-offline"
+text = "With the default CAIF model about half of the ILCE-7RM4A presses stall before the capture starts because one sub-micro capture frame is lost, at a different frame each time: either av-cam takes the 8-byte header and never reads the body (no further SIO ch3 transfer), or it answers every CAIF strobe with slot-A exchanges and never takes the header. caif-capture-sync=on (opt-in, default off) re-strobes every 1 ms until the body starts, drops SM_REQ for one strobe in eight while a header waits, sends (3,12) EBC 500 us after CAP_DATA and keeps the 50 ms heartbeat off the shared lines while CAIF is busy; with it no frame was lost in 8/8 runs (one SM_REQ re-edge recovery observed). Default: 3/5; two partial drafts: 1/2 and 2/4."
+evidence = ["E0820"]
+[[claim]]
+id = "C983"
+entities = ["qemu.a7rm4a-boot", "qemu.submicro"]
+status = "verified-offline"
+text = "The ILCE-7RM4A guest kernel Oops after a still capture (osal_uipc: osal_lock <- get_bsem, or __k_is_user_cb <- free_cb, in uipc_dumper) is caused by the sub-micro CAIF model's frame lengths. av-cam receives each CAIF body at offset 8 of an osal_uipc message that it allocates with exactly the header length (SIO read called at 0x63AA2776). osal_uipc returns block + 12 of a 32-byte fblock (length <= 20) or of a (length + 0x2B) & ~0x1F vblock, so lengths with length mod 32 in 13..20 overrun the block. The model's (3,0) 20 B and (3,12) 14 B frames overran by 8 and 2 bytes in every probed run (w3-w5). The overrun zeroed the free-list link of the next block, a block in use was handed out again, allocations on the CAIF queue 0x1502C7 failed and the OOM dumper Oopsed while walking the corrupted tables. No QEMU device write through address_space_write/map reached the pool arena, and the overrunning stores were caught as guest CPU stores. Before the fix the pool was corrupted, or the run Oopsed, in 8 of 9 checked runs. With caif-capture-sync=on sending both frames as 24 B, the pool stayed intact with no OOM dump and no Oops, and the JPG was written in 12/12 runs. The real frame lengths are not known."
+evidence = ["E0820"]
+
 [[claim]]
 id = "C7950"
 entities = ["qemu.avcam-map"]
