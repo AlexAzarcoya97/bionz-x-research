@@ -1767,8 +1767,10 @@
       "va": "0x63f14c0b",
       "keyword": "overflow",
       "referencing_functions": [],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
     },
     {
       "va": "0x63f14c96",
@@ -1794,29 +1796,37 @@
       "referencing_functions": [
         "0x639041ec"
       ],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
     },
     {
       "va": "0x63f14ddf",
       "keyword": "overflow",
       "referencing_functions": [],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
     },
     {
       "va": "0x63f14e5f",
       "keyword": "dfe",
       "referencing_functions": [],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
     },
     {
       "va": "0x63f16723",
       "keyword": "dfe",
       "referencing_functions": [],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
     },
     {
       "va": "0x63f1673f",
@@ -1836,8 +1846,10 @@
       "va": "0x63f16823",
       "keyword": "dfe",
       "referencing_functions": [],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
     },
     {
       "va": "0x63f16f93",
@@ -1845,15 +1857,19 @@
       "referencing_functions": [
         "0x6391f844"
       ],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
     },
     {
       "va": "0x63f16fc6",
       "keyword": "dfe",
       "referencing_functions": [],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
     },
     {
       "va": "0x63f17850",
@@ -1861,8 +1877,10 @@
       "referencing_functions": [
         "0x63921d1c"
       ],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
     },
     {
       "va": "0x63f17a55",
