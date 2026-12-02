@@ -1402,7 +1402,10 @@
         "C2416",
         "C2428",
         "C2459",
-        "C2464"
+        "C2464",
+        "C2506",
+        "C2507",
+        "C2508"
       ],
       "inactive_claims": []
     },
@@ -3788,7 +3791,10 @@
         "C721",
         "C722",
         "C723",
-        "C724"
+        "C724",
+        "C726",
+        "C727",
+        "C728"
       ],
       "inactive_claims": [
         "R06",
@@ -26285,6 +26291,54 @@
         "status": "verified-offline"
       }
     ],
+    "E2506": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2506",
+        "file": "2506-avcam-panorama-encoder-strip-projection-and-cumulative-origin.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C726",
+        "file": "2506-avcam-panorama-encoder-strip-projection-and-cumulative-origin.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2507": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2507",
+        "file": "2507-avcam-panorama-resize-trim-fields-and-containment.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C727",
+        "file": "2507-avcam-panorama-resize-trim-fields-and-containment.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2508": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2508",
+        "file": "2508-avcam-panorama-cell-strength-sector-and-crop-origins.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C728",
+        "file": "2508-avcam-panorama-cell-strength-sector-and-crop-origins.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2701": [
       {
         "area": "qemu-a6400",
@@ -38629,6 +38683,18 @@
       "qemu-a6400"
     ],
     "2504-avcam-white-balance-division-adapter-return-words.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2506-avcam-panorama-encoder-strip-projection-and-cumulative-origin.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2507-avcam-panorama-resize-trim-fields-and-containment.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2508-avcam-panorama-cell-strength-sector-and-crop-origins.md": [
       "imaging-pipeline",
       "qemu-a6400"
     ],

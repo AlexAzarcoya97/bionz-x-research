@@ -567,6 +567,9 @@ records = [
   "E2502",
   "E2503",
   "E2504",
+  "E2506",
+  "E2507",
+  "E2508",
 ]
 
 [[entity]]
@@ -4625,3 +4628,24 @@ entities = ["img.cc-lut"]
 status = "verified-offline"
 text = "The two original snapshot calls and 354 direct positive-divisor entries verify the four quotient and remainder return words, native scratch and restored stack. The existing E6012 adapter tail gains a single grade."
 evidence = ["E2504"]
+
+[[claim]]
+id = "C2506"
+entities = ["img.panorama-geometry"]
+status = "verified-offline"
+text = "The original panorama strip loop publishes 3,570 descriptors in 250 complete positive-geometry runs per stock extract. Its 240-row strips preserve four-pixel width alignment, signed edge coordinates and source origin through the caller return."
+evidence = ["E2506"]
+
+[[claim]]
+id = "C2507"
+entities = ["img.panorama-geometry"]
+status = "verified-offline"
+text = "The resize and trim function publishes two complete records and checks four widened halfword sums. The panorama caller runs selector 12 before supplying its mask. Both extracts cover all 155 ordinary instruction starts and the four 65,535 equality boundaries."
+evidence = ["E2507"]
+
+[[claim]]
+id = "C2508"
+entities = ["img.panorama-geometry"]
+status = "verified-offline"
+text = "At 7,644 direct and 7,644 original caller cases per extraction, the four-halfword panorama cell classifier publishes strength and class across all 97 instructions and all 14 conditional branches. A distinct crop-origin suffix reproduces two Q12 stores across 8,028 fixtures."
+evidence = ["E2508"]
