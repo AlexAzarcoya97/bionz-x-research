@@ -7774,16 +7774,18 @@
     },
     {
       "symbol": "_ZN35C_DataflowInfra_Entry_ImageSizeInfo14GetData_AspectEPh",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2741"
+        "E2741",
+        "E8561"
       ]
     },
     {
       "symbol": "_ZN35C_DataflowInfra_Entry_ImageSizeInfo14SetData_AspectEh",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2741"
+        "E2741",
+        "E8561"
       ]
     },
     {
@@ -7830,16 +7832,18 @@
     },
     {
       "symbol": "_ZN35C_DataflowInfra_Entry_ImageSizeInfo18GetData_ValidSizeXEPt",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2741"
+        "E2741",
+        "E8561"
       ]
     },
     {
       "symbol": "_ZN35C_DataflowInfra_Entry_ImageSizeInfo18GetData_ValidSizeYEPt",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2741"
+        "E2741",
+        "E8561"
       ]
     },
     {
@@ -7858,30 +7862,34 @@
     },
     {
       "symbol": "_ZN35C_DataflowInfra_Entry_ImageSizeInfo18SetData_ValidSizeXEt",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2741"
+        "E2741",
+        "E8561"
       ]
     },
     {
       "symbol": "_ZN35C_DataflowInfra_Entry_ImageSizeInfo18SetData_ValidSizeYEt",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2741"
+        "E2741",
+        "E8561"
       ]
     },
     {
       "symbol": "_ZN35C_DataflowInfra_Entry_ImageSizeInfo19GetData_CanvasSizeXEPt",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2741"
+        "E2741",
+        "E8561"
       ]
     },
     {
       "symbol": "_ZN35C_DataflowInfra_Entry_ImageSizeInfo19GetData_CanvasSizeYEPt",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2741"
+        "E2741",
+        "E8561"
       ]
     },
     {
@@ -7900,30 +7908,34 @@
     },
     {
       "symbol": "_ZN35C_DataflowInfra_Entry_ImageSizeInfo19GetData_TargetSizeXEPt",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2741"
+        "E2741",
+        "E8561"
       ]
     },
     {
       "symbol": "_ZN35C_DataflowInfra_Entry_ImageSizeInfo19GetData_TargetSizeYEPt",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2741"
+        "E2741",
+        "E8561"
       ]
     },
     {
       "symbol": "_ZN35C_DataflowInfra_Entry_ImageSizeInfo19SetData_CanvasSizeXEt",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2741"
+        "E2741",
+        "E8561"
       ]
     },
     {
       "symbol": "_ZN35C_DataflowInfra_Entry_ImageSizeInfo19SetData_CanvasSizeYEt",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2741"
+        "E2741",
+        "E8561"
       ]
     },
     {
@@ -7956,30 +7968,34 @@
     },
     {
       "symbol": "_ZN35C_DataflowInfra_Entry_ImageSizeInfo19SetData_TargetSizeXEt",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2741"
+        "E2741",
+        "E8561"
       ]
     },
     {
       "symbol": "_ZN35C_DataflowInfra_Entry_ImageSizeInfo19SetData_TargetSizeYEt",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2741"
+        "E2741",
+        "E8561"
       ]
     },
     {
       "symbol": "_ZN35C_DataflowInfra_Entry_ImageSizeInfo20GetData_ValidOffsetXEPt",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2741"
+        "E2741",
+        "E8561"
       ]
     },
     {
       "symbol": "_ZN35C_DataflowInfra_Entry_ImageSizeInfo20GetData_ValidOffsetYEPt",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2741"
+        "E2741",
+        "E8561"
       ]
     },
     {
@@ -7991,30 +8007,34 @@
     },
     {
       "symbol": "_ZN35C_DataflowInfra_Entry_ImageSizeInfo20SetData_ValidOffsetXEt",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2741"
+        "E2741",
+        "E8561"
       ]
     },
     {
       "symbol": "_ZN35C_DataflowInfra_Entry_ImageSizeInfo20SetData_ValidOffsetYEt",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2741"
+        "E2741",
+        "E8561"
       ]
     },
     {
       "symbol": "_ZN35C_DataflowInfra_Entry_ImageSizeInfo21GetData_TargetOffsetXEPt",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2741"
+        "E2741",
+        "E8561"
       ]
     },
     {
       "symbol": "_ZN35C_DataflowInfra_Entry_ImageSizeInfo21GetData_TargetOffsetYEPt",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2741"
+        "E2741",
+        "E8561"
       ]
     },
     {
@@ -8026,16 +8046,18 @@
     },
     {
       "symbol": "_ZN35C_DataflowInfra_Entry_ImageSizeInfo21SetData_TargetOffsetXEt",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2741"
+        "E2741",
+        "E8561"
       ]
     },
     {
       "symbol": "_ZN35C_DataflowInfra_Entry_ImageSizeInfo21SetData_TargetOffsetYEt",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2741"
+        "E2741",
+        "E8561"
       ]
     },
     {

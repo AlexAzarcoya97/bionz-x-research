@@ -76,6 +76,7 @@ records = [
   "E8543",
   "E8544",
   "E8560",
+  "E8561",
 ]
 deep_reviewed = [
   "E0015-E0020",
@@ -1044,6 +1045,13 @@ entities = ["lib.libobj"]
 status = "verified-offline"
 text = "Three stock consumers agree on four colorimetry and two luminance-range values. Two producer paths select the original dataflow setter arguments. A reader packs colorimetry and range into bytes 1 and 2 of a 28-byte record. Six O9R tags and four caller-side import contracts advance to DECOMPILED. The tags are COLORIMETRY_601, COLORIMETRY_709, COLORIMETRY_XV709, COLORIMETRY_ADOBE, Y_RANGE_16_235, Y_RANGE_0_235. C_DataflowInfra_Entry_YcStateInfo receives the setter byte in r1 or the getter destination in r1. The provider and pixel conversion remain open."
 evidence = ["E8560"]
+
+[[claim]]
+id = "C8561"
+entities = ["lib.libobj"]
+status = "verified-offline"
+text = "The 28-byte Y/C geometry record carries aspect, canvas dimensions, and separate valid and target sizes and offsets. The stock producer and all eleven setters agreed in five independent layouts. Twenty-two O9R caller-side import contracts advance to DECOMPILED. The C_DataflowInfra_Entry_ImageSizeInfo fields are Aspect, CanvasSizeX/Y, ValidSizeX/Y, ValidOffsetX/Y, TargetSizeX/Y and TargetOffsetX/Y. At 0x002512d0 the firmware passes the 28-byte record to the MWF constructor. At 0x00251df0 only control byte 1 enables the setters. Provider calls stop at their original PLT entries."
+evidence = ["E8561"]
 
 [[frontier]]
 id = "F01"
