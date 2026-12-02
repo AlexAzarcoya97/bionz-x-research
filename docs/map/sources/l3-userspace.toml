@@ -59,6 +59,7 @@ records = [
   "E8521",
   "E8522",
   "E8526",
+  "E8570",
   "E8527",
   "E8528",
   "E8529",
@@ -833,6 +834,13 @@ status = "verified-offline"
 text = "Shard O2A (`docs/libobj-map/shards/O2A_model_camera_media.json`) reads twelve libObj.so `Model*ToInstance` instance getters in full from the updater 2.00 image (SHA-256 `60ffd2b0...`, load base 0) and raises them `LOCATED -> DECOMPILED`: Model3dPb 0x003aa958, ModelAccyInfo 0x003ae284, ModelAutoPowerOff 0x003b28ac, ModelAxisCalibration 0x003b41f4, ModelBeep 0x003b9ca8, ModelBigImagePb 0x0041f19c, ModelBoot 0x00422c68, ModelBootEE 0x0042319c, ModelBootEE3D 0x00423960, ModelBrowseLineout 0x00423c38, ModelBrowseRepair 0x00424908 and ModelBrowser 0x00429b5c. Each body is `operator new(<0xcc/0x8c/0x98/0xa8/0x84/0xe4/0x84/0x84/0x84/0x98/0xb8/0x154>)` + the class C1 (0x003aa930/0x003ae25c/0x003b2884/0x003b41b0/0x003b9c80/0x0041f16c/0x00422c40/0x00423174/0x00423938/0x00423bf4/0x004244fc/0x00429b2c) + a store of the argument, with an `operator delete`/`__cxa_end_cleanup` cold path and no null guard: eleven store at `obj+0x20`, and ModelBrowseLineout reads `[primary vptr-0xc] = [0x1341490] = 0x14` and stores at `obj+0x34`, i.e. `ModelBase+0x20` of the `this+0x14` base subobject. Every ctor calls `ModelBase::C1` 0x003fe58c -> `Model::C1` 0x003fdc98 -> `FSM::C1` 0x003fdc70 and installs its vtable from the .got slot (0x01370100->0x1339598, 0x01372370->0x1339610, 0x0136ebb0->0x13399c0, 0x013716d0->0x1339a38, 0x01371d48->0x1339c80, 0x01371694->0x13412b0, 0x0136effc->0x1341330, 0x01371fb8->0x1341398, 0x013718e0->0x1341418, 0x0136d9fc->0x1341490, 0x01371c74->0x1341648, 0x013714b4->0x13416c8) at `+0` and `block+0x5c` at `+0x24`; the typeinfo names are `9Model3dPb`, `13ModelAccyInfo`, `17ModelAutoPowerOff`, `20ModelAxisCalibration`, `9ModelBeep`, `15ModelBigImagePb`, `9ModelBoot`, `11ModelBootEE`, `13ModelBootEE3D`, `18ModelBrowseLineout`, `17ModelBrowseRepair` and `12ModelBrowser`. The stored argument is the `ModelManager*`: 0x003fde5c/0x003fdeb0/0x003fdf04/0x003fdf12 do `ldr r0,[r0,#0x20]` and tail-call `ModelManager::acquireStatus`/`releaseStatus`/`checkStatus` and 0x008482d0. Per-class identity is the `ModelIdSoTable` initialiser 0x00340710 row (`@M07D`/`model3dPb.so` ... `@M010`/`modelBrowser.so`, id = the return value of `IdGenerator::Get(char const*)` 0x00101b2c registered through `IdSoTable::add` 0x0010107c); no `bl` inside libObj.so reaches any of the twelve. Shard `functions` `located 148 -> 136`, `decompiled 36 -> 48`, ledger `docs/libobj-map/O2A-model-factories.jsonl` (34 rows); the `model-camera-state` ABI item is not graded. No byte was executed, so nothing is raised above `DECOMPILED`."
 evidence = ["E8526"]
 
+
+[[claim]]
+id = "C8570"
+entities = ["lib.libobj"]
+status = "verified-offline"
+text = "Shard O2A (`docs/libobj-map/shards/O2A_model_camera_media.json`) reads sixteen libObj.so `Model*ToInstance` export factories in full from the updater 2.00 image (SHA-256 `60ffd2b0...`, load base 0) and raises them `LOCATED -> DECOMPILED`: ModelCautionToInstance, ModelCecToInstance, ModelCleaningToInstance, ModelClockToInstance, ModelCompassCalibrateToInstance, ModelCopyToInstance, ModelCopyDiffExtDvdToInstance, ModelCopyDiffExtStorageToInstance, ModelCopySelectToInstance, ModelCopySelectExtDvdToInstance, ModelCreateAppStructureToInstance, ModelCreateFolderToInstance, ModelDaNeutralToInstance, ModelDeleteToInstance, ModelDeleteFolderToInstance, ModelDivideToInstance. Each is operator new, a constructor helper that stores two vptrs, and a store of the factory argument at +0x20. Nothing was replayed. Cumulative O2A counts: located 120, decompiled 64, spec_ready 4."
+evidence = ["E8570"]
 [[claim]]
 id = "C8517"
 entities = ["lib.libobj"]
