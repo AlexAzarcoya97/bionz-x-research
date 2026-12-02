@@ -1,4 +1,4 @@
-# E8546 — Widget interpolation, animation thresholds and icon offsets
+# E8555 — Widget interpolation, animation thresholds and icon offsets
 
 On 2026-12-02, 32 original-code replays on the ILCE-6400 v2.00 updater ELF established five local O1C export contracts. The two balloon classes interpolate each axis independently and permit extrapolation. A large delta switches that axis directly to its endpoint. The icon offset setter marks the object dirty only when its coordinate comparison detects a change. The two GridList setters apply different rules to their floating-point input.
 

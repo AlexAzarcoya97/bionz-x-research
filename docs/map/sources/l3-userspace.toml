@@ -75,7 +75,7 @@ records = [
   "E0812:zve10",
   "E8543",
   "E8544",
-  "E8546",
+  "E8555",
 ]
 deep_reviewed = [
   "E0015-E0020",
@@ -1039,11 +1039,11 @@ text = "Shard O1C (`docs/libobj-map/shards/O1C_gen_widgets_menus.json`) reads ei
 evidence = ["E8544"]
 
 [[claim]]
-id = "C8546"
+id = "C8555"
 entities = ["lib.libobj"]
 status = "verified-offline"
 text = "GEN_IconBalloon and GEN_Balloon calcAnimePos (0x003c7d28, 0x003d6cac) use per-axis binary32 interpolation with byte progress/total and fall back to the endpoint for a truncated delta outside [-8388607,8388607] on the tested finite paths. GEN_Icon setPosOffset (0x003e16e2) writes both coordinates and the dirty byte on change. GEN_GridList setFitInterpRate (0x003e87dc) multiplies the input by binary32 0.2, and setStopAnimOffset (0x003e8872) stores only ordered nonnegative inputs. Thirty-two zero-stub original-code replays reached return."
-evidence = ["E8546"]
+evidence = ["E8555"]
 
 [[frontier]]
 id = "F01"
