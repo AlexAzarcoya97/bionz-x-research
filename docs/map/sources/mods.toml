@@ -10,6 +10,10 @@ Mod Loader v2 in QEMU and on cameras, command items, nested SMNU submenus, stand
 evidence_span = "see record index"
 reviewed = "2026-12-01"
 records = [
+  "E9245:bm74",
+  "E9257:bm74",
+  "E0802:bm-blockers",
+  "E9283:m4",
   "E0575-E0577",
   "E0592",
   "E9101-E9104",
@@ -85,6 +89,28 @@ name = "OpenGate32 / OpenGateSensor"
 aliases = ["OpenGate32.mod", "OpenGateSensor.mod", "open_gate_32", "open_gate_sensor"]
 related = ["mod.loader-v2"]
 summary = "RAM-only 3-tier SMOD v2 + SMNU nested-submenu mods (5.1K True 4K 5064x3376/4140x2760 default, 6K Reg01 Full 6000x4000 + reg 0x0001=0x40 + S-Ele crash guard, and Full-FOV 2K Mode 10 1996x1332) synchronizing ExlHelper, DMM, VPI, ZIMA DVENC, and libmpr.so EncOpen (.text + .rodata) for 3240x2160, 1620x1080, or Anamorphic recording on ILCE-6400 and ILCE-6400A."
+
+[[entity]]
+id = "mod.film-sims-live-picker"
+kind = "module"
+name = "FilmSimulations Live Picker"
+aliases = ["FilmSimulations.mod", "live picker", "Film Simulations mod"]
+related = ["mod.loader-v2"]
+summary = "SMOD v2 live-view Film Simulation cycler for the ILCE-6400: hooks EventManager::push, rewrites the ISP EC/FC/A0/A1/B2/RefAdr/CC tables in RAM, draws an OSD banner, and restores Stock on disarm."
+
+[[claim]]
+id = "C997"
+entities = ["mod.film-sims-live-picker"]
+status = "verified-offline"
+text = "The Live Picker records a Playback disarm in bit 1 of its u32 `armed` field instead of a new state byte: LIVE_ARMED (1) is capture-on and LIVE_DISARMED_BY_PLAYBACK (2) is playback-disarmed awaiting the return id, so bit 0 stays the plain capture flag, the unarmed path tests `armed != LIVE_ARMED`, and MENU/the ENTER lock/the power lever keep writing 0 so a return id cannot re-arm there. The encoding keeps `struct live_state` at exactly 48 bytes (magic 4 + status 16 + six u32 = 24 + two u16 = 4, i.e. 4+16+24+4), the loader's `--bss 48` reservation; a `_Static_assert(sizeof(struct live_state) == 48, ...)` enforces it at compile time and a unit case asserts the bss size. The rebuilt skeleton is 41,908 B (code 41,752, SHA-256 3cee83e290f9bc71ede52fc35b7dad0081f779042fe23492c3fdcc6cbfabd9f7, flags 0x14 ACTION|RELOC, one RLC1 word) and the Unicorn suite is 21/21 including the disarm-without-stock-restore, playback-return-rearm, playback-release-forwarded, forward-counter-calibration and MENU-disarm-stays-disarmed cases."
+evidence = ["E9245:bm74"]
+
+[[claim]]
+id = "C998"
+entities = ["mod.film-sims-live-picker"]
+status = "verified-offline"
+text = "The Live Picker template handles the power lever: the lever-exclusive push id 0x15010012 (E9256; no release id, the lever latches) clears `armed`, clears the OSD banner, restores the stock EC/FC/A0/A1/B2 tables and the BM-7.3 captured CC word via `apply_preset(0)`, logs `power_off_disarm`, and still forwards the event to `live_original_event_push` without adding a payload field (48-byte bss). The restore is defensive because the power-off -> Unit 0x30001 flush ordering is still open (E9256). Playback is handled too (E9245): the press 0x150100E2 disarms into a playback-marked `armed` without any stock restore (the look persists in ISP RAM; only the banner is cleared and `playback_disarm` logged), and the shooting return 0x150702A2 re-arms, re-applies the look and redraws the banner, but only after a Playback disarm. The Mode-Dial half stays emulator-input-blocked (E9276). Verified by 21/21 Unicorn cases over the rebuilt 41,908-byte skeleton (3cee83e2…)."
+evidence = ["E9257:bm74", "E9256:cp13", "E9276:bm74", "E9245:bm74"]
 
 [[entity]]
 id = "mod.bitrate-boost"

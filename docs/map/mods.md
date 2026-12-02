@@ -4,7 +4,7 @@
 
 - **Scope:** Mod Loader v2 in QEMU and on cameras, command items, nested SMNU submenus, standalone SD auto-boot, the ILCE-6100 Picture Profile unlock and Mod Loader port, mod qualification, candidate 36-exposure film-roll tracking, the external ZV-E10 adapted menu, and the external ILCE-6000 (CXD90014) Mods menu rows (Look, PhotonBin 6MP).
 - **Evidence span:** see record index; last reviewed 2026-12-01.
-- **Deep review:** 0 of 31 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 0 of 35 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -137,6 +137,21 @@ Current knowledge:
 
 Related: [Mod Loader v2](#mod-loader-v2)
 
+### <a id="mod-film-sims-live-picker"></a>FilmSimulations Live Picker
+
+`mod.film-sims-live-picker` | module
+
+SMOD v2 live-view Film Simulation cycler for the ILCE-6400: hooks EventManager::push, rewrites the ISP EC/FC/A0/A1/B2/RefAdr/CC tables in RAM, draws an OSD banner, and restores Stock on disarm.
+
+Aliases: `FilmSimulations.mod`, `live picker`, `Film Simulations mod`
+
+Current knowledge:
+
+- **C997** `OFFLINE` The Live Picker records a Playback disarm in bit 1 of its u32 `armed` field instead of a new state byte: LIVE_ARMED (1) is capture-on and LIVE_DISARMED_BY_PLAYBACK (2) is playback-disarmed awaiting the return id, so bit 0 stays the plain capture flag, the unarmed path tests `armed != LIVE_ARMED`, and MENU/the ENTER lock/the power lever keep writing 0 so a return id cannot re-arm there. The encoding keeps `struct live_state` at exactly 48 bytes (magic 4 + status 16 + six u32 = 24 + two u16 = 4, i.e. 4+16+24+4), the loader's `--bss 48` reservation; a `_Static_assert(sizeof(struct live_state) == 48, ...)` enforces it at compile time and a unit case asserts the bss size. The rebuilt skeleton is 41,908 B (code 41,752, SHA-256 3cee83e290f9bc71ede52fc35b7dad0081f779042fe23492c3fdcc6cbfabd9f7, flags 0x14 ACTION|RELOC, one RLC1 word) and the Unicorn suite is 21/21 including the disarm-without-stock-restore, playback-return-rearm, playback-release-forwarded, forward-counter-calibration and MENU-disarm-stays-disarmed cases. ([E9245](../evidence/9245-bm74-playback-disarm-and-rearm.md))
+- **C998** `OFFLINE` The Live Picker template handles the power lever: the lever-exclusive push id 0x15010012 (E9256; no release id, the lever latches) clears `armed`, clears the OSD banner, restores the stock EC/FC/A0/A1/B2 tables and the BM-7.3 captured CC word via `apply_preset(0)`, logs `power_off_disarm`, and still forwards the event to `live_original_event_push` without adding a payload field (48-byte bss). The restore is defensive because the power-off -> Unit 0x30001 flush ordering is still open (E9256). Playback is handled too (E9245): the press 0x150100E2 disarms into a playback-marked `armed` without any stock restore (the look persists in ISP RAM; only the banner is cleared and `playback_disarm` logged), and the shooting return 0x150702A2 re-arms, re-applies the look and redraws the banner, but only after a Playback disarm. The Mode-Dial half stays emulator-input-blocked (E9276). Verified by 21/21 Unicorn cases over the rebuilt 41,908-byte skeleton (3cee83e2…). ([E9257](../evidence/9257-bm74-live-picker-power-off-disarm-and-stock-restore.md), [E9256](../evidence/9256-cp13-hub-live-power-off-ids-and-cc-out-pointers.md), [E9276](../evidence/9276-bm74-playback-ids-and-mode-dial-input-limit.md), [E9245](../evidence/9245-bm74-playback-disarm-and-rearm.md))
+
+Related: [Mod Loader v2](#mod-loader-v2)
+
 ### <a id="mod-bitrate-boost"></a>Bitrate Boost
 
 `mod.bitrate-boost` | module
@@ -234,7 +249,7 @@ Current knowledge:
 
 Related: [Mod Loader v2](#mod-loader-v2)
 
-## Record index (38 files)
+## Record index (42 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -251,6 +266,7 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E0698](../evidence/0698-wifisync-camera-side-mod.md) | 2026-11-24 | WiFiSync camera-side mod: read-only WFS transfer over a 5 GHz AP (offline) |  |  |
 | [E0740](../evidence/0740-rear-lcd-60fps-high-quality-mod.md) | 2026-11-27 | Rear LCD 59.94 Hz Hardware Ceiling and `RearLcd60fps` (`Display Quality = High` 60 fps Live-View Mod) |  |  |
 | [E0741](../evidence/0741-open-gate-32-mode10-smod-v2.md) | 2026-11-27 | 3-Tier 4K & HD 3:2 Open Gate (`5.1K True 4K`, `6K Reg01 Full`, `Full-FOV 2K`) and `OpenGate32` / `OpenGateSensor` (`SMOD v2` + `SMNU`) |  |  |
+| [E0802](../evidence/0802-bm-blockers-phase-a-8257-profile-live-picker-hardening.md) | 2026-11-29 | BM Blockers Phase A: 8.2.5.7 Target Profile, Profile-Driven Hooks and Live Picker Write Hardening |  | 2. **`BM-1.3` profile and tables.** [a6400_8257.toml](../../apps/isp-studio/crates/bionz-target/profiles/a6400_8257.toml) records `avcam_sha256`, `oril_b8`/`oril_bc`, photo EC/FC, `record31_ec_pa`, `refadr0_pa`, photo/mo / 5. **`BM-1.6`/`BM-7.1` template.** `write_table()` maps chunk by chunk across 4 KiB boundaries (no more silent drop when `off + n*sz > 4096`), both writers bounds-check the PA, `oril_header_ok()` reads `PA 0x035C6000 + 0 |
 | [E0807](../evidence/0807-ilce-7m3-mod-loader-v2-port-loads-smod-from-sd-in-qemu.md) | 2026-11-30 | ILCE-7M3 4.04 in QEMU `sony-a7m3`: Mod Loader v2 ported to 4.04 (guard, shim, core); the SD worker installs it on cold boot and SMOD v2 switch, action and submenu items from the virtual card work in a seventh "Mods" tab and stop when the card leaves |  |  |
 | [E0811](../evidence/0811-ilce-7m3-jiritsu-ram-route-and-read-only-partition-capture-on-the-camera.md) | 2026-12-01 | ILCE-7M3 4.04 on the camera: a Jiritsu `SET_FILE2` libJit.so constructor runs a RAM-only worker, the four updater partitions are byte-identical, and the Mod Loader v2 reference layout holds |  |  |
 | [E2766](../evidence/2766-mlv2-a7c-settextdirect-and-setmode-plt-offsets.md) | 2026-11-30 | Mod Loader v2 `a7c` target: the `setTextDirect` and `setMode` PLT offsets were 0x40 too low |  | Corrects the two `SET_TEXT` / `SET_MODE` rows of |
@@ -260,6 +276,9 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E9104](../evidence/9104-a6100-photonbin-6mp-port.md) | 2026-11-24 | Porting `PhotonBin 6MP` to `ILCE-6100` (FW `1.00`) and Hardware Verification |  |  |
 | [E9203](../evidence/9203-ilce-7c-qemu-and-mlv2-port.md) | 2026-11-26 | Sony ILCE-7C (a7C) QEMU board, hostwin transfers, and Mod Loader v2 port |  |  |
 | [E9204](../evidence/9204-ilce-7c-menu-after-liveview-and-focus-bracket.md) | 2026-11-27 | ILCE-7C QEMU: MENU after live view, S-Ele panel crash, black-LCD cause, and FocusBracket.mod |  |  |
+| [E9245](../evidence/9245-bm74-playback-disarm-and-rearm.md) | 2026-11-30 | BM-7.4: the Live Picker disarms on Playback without a stock restore and re-arms on the shooting return, inside the 48-byte state |  | Forward-vs-swallow is **asserted** by the resume-address counter (the harness stub is `bx lr`, so a call there is the trampoline's tail-call) together with `test_forward_counter_calibrates`; code inspection (the handler  / Review closure (supersedes the "Reviewer pass" item):** two reviewer passes recorded — `ses_dd80199c3ffe9SP1QbUhc6n0z4` (four low findings) and `ses_dd7635c4affeUvb5a1YPvXyQ4k` (fix-confirm), both `verdict: pass`. |
+| [E9257](../evidence/9257-bm74-live-picker-power-off-disarm-and-stock-restore.md) | 2026-11-29 | BM-7.4 power-off half: the Live Picker disarms on the measured lever id `0x15010012`, restores Stock, and the handler tail-calls the original push |  |  |
+| [E9283](../evidence/9283-m4-recipe-state-ipc-publish-contract-and-grain-modes.md) | 2026-12-01 | M4 checkpoint retrofit: 32-byte Fuji recipe IPC record, atomic publish contract and the five grain modes |  |  |
 | [README.md](../evidence/external-a6000-mods/README.md) | 2026-11-30 | External receipt: a6000 Mods menu (Look, PhotonBin 6MP) on ILCE-6000 FW 3.21 — 2026-11-30 / 2026-12-01 |  |  |
 | [README.md](../evidence/external-bitrate-boost-retail-200/README.md) | 2026-11-29 | External receipt: Bitrate Boost on ILCE-6400 retail FW 2.00 (`8.2.5.7`) |  |  |
 | [README.md](../evidence/external-dcv-soft-retail-200/README.md) | 2026-11-30 | External receipt: DCV Soft 50% (`DcvSoft.mod`) and movie image-quality reads on ILCE-6400 retail FW 2.00 (`8.2.5.7`) — 2026-11-30 |  | 481713ef0cf26278024125bd6a6a093a398564972813caed7a6595a55dca49c0`). Corrected layout per E0678; |
