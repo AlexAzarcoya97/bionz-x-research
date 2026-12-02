@@ -24875,6 +24875,15 @@
         "status": "verified-offline"
       }
     ],
+    "E2770": [
+      {
+        "area": "mods",
+        "kind": "claim",
+        "id": "C37",
+        "file": "2770-zve10-202-mod-loader-v2-target-and-two-hand-resolved-sites.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2830": [
       {
         "area": "imaging-pipeline",
@@ -36265,6 +36274,9 @@
       "mods"
     ],
     "2768-ilce-7rm3a-mod-loader-v2-port.md": [
+      "mods"
+    ],
+    "2770-zve10-202-mod-loader-v2-target-and-two-hand-resolved-sites.md": [
       "mods"
     ],
     "2810-avcam-2e-audioip-9e64-span-and-page-coverage.md": [
