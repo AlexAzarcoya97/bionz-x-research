@@ -1484,8 +1484,10 @@
       "vaddr": "0x003e8430",
       "size": 18,
       "cpp_class": "GEN_GridList",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8545"
+      ]
     },
     {
       "symbol": "_ZN12GEN_GridList20getScrollAreaStepNumEv",
@@ -1502,8 +1504,10 @@
       "vaddr": "0x003e844c",
       "size": 18,
       "cpp_class": "GEN_GridList",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8545"
+      ]
     },
     {
       "symbol": "_ZN12GEN_GridList14getListItemNumEv",
@@ -1608,8 +1612,10 @@
       "vaddr": "0x003e8802",
       "size": 34,
       "cpp_class": "GEN_GridList",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8545"
+      ]
     },
     {
       "symbol": "_ZN12GEN_GridList17setSkipDispLineNoEj",
@@ -1680,8 +1686,10 @@
       "vaddr": "0x003e8e6c",
       "size": 26,
       "cpp_class": "GEN_GridList",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8545"
+      ]
     },
     {
       "symbol": "_ZN12GEN_GridList13setSelectModeENS_10SelectModeE",
@@ -1730,8 +1738,10 @@
       "vaddr": "0x003e9418",
       "size": 16,
       "cpp_class": "GEN_GridList",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8545"
+      ]
     },
     {
       "symbol": "_ZN12GEN_GridList20reqScrollByBarScrollEiii",
