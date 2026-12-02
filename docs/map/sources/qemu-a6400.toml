@@ -1068,6 +1068,12 @@ records = [
   "E2546",
   "E2547",
   "E2548",
+  "E2549",
+  "E2550",
+  "E2551",
+  "E2552",
+  "E2553",
+  "E2554",
 ]
 
 [[entity]]
@@ -7906,3 +7912,45 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Both original YC callers produce the selected iris knot pair and red and blue coefficient seeds. An override byte of 0x80 selects the opposite clipping sign from an identically encoded direct input. Caller-generated counts of 11 and 16 reach both stock returns."
 evidence = ["E2548"]
+
+[[claim]]
+id = "C769"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Twelve original call sites verify four movie noise-reduction functions. The caller windows return all six relay selectors, calibrated byte groups and the independent coordinate pair, with 15,000 ordered stores checked on each stock extraction."
+evidence = ["E2549"]
+
+[[claim]]
+id = "C770"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Four original signed-frame methods verify closed-interval containment, percentage scaling, center placement and square sizing. The two stock extractions confirm 5,590 returns per observation mode. A separate observer control distinguishes the effect of memory-write instrumentation."
+evidence = ["E2550"]
+
+[[claim]]
+id = "C771"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Two original optical callers verify the clipped distance-code conversion and a signed coordinate rescaler. Each extraction produces 40,403 returns with matching hook-free repeats, covering modular products, sign preservation and caller-admitted distance boundaries."
+evidence = ["E2551"]
+
+[[claim]]
+id = "C772"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Three typed YC interpolators return the modeled signed byte, signed halfword and unsigned word results. The original halfword caller reproduces 16 signed multiply-add wraps and the unsigned-word caller uses 36 wider-than-word products, with matching hook-free controls."
+evidence = ["E2552"]
+
+[[claim]]
+id = "C773"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Two stock callers verify focal-pair fields and focal-range classes across all 98 packaged lens keys. The native publisher always stores a nonzero result address on successful return. Each stock extraction produced 1,980 returns and matching hook-free controls."
+evidence = ["E2553"]
+
+[[claim]]
+id = "C774"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Two original YC calibration callers consume the signed quotient. On each stock extraction, 10,002 native returns and their hook-free controls verify all four result words, the signed remainder and the original stack restoration."
+evidence = ["E2554"]
