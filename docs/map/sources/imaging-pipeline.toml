@@ -4047,7 +4047,7 @@ evidence = ["E8135"]
 id = "C8141"
 entities = ["img.dfe-sgc0-syncseq"]
 status = "verified-offline"
-text = "Sixteen DFE string addresses have no demonstrated consumer under the tested direct, table, offset and PIC reference searches. Positive controls reproduce prior matches. These entries carry zero dashboard credit."
+text = "Sixteen DFE string addresses have no demonstrated consumer under the tested direct, table, offset and PIC reference searches. The corrected Thumb search extends to the end of the last routine at 0x63dca6ee, confirmed by the exception index and an original branch-table replay in the added interval. These entries carry zero dashboard credit."
 evidence = ["E8141"]
 
 [[claim]]

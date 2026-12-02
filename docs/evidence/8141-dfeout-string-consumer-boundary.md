@@ -16,8 +16,8 @@ and bounded code searches below yielded no producer for these addresses.
 Run `python -m unittest tests.test_dfeout_unresolved_string_operands -v`
 with the stock image installed. The test scans every byte alignment in
 the entire image for each absolute little-endian pointer. It also examines
-every halfword position in the measured text interval
-`0x635c6000..0x63dc7280` for Thumb 16-bit and signed-displacement
+every halfword position from `0x635c6000` through `0x63dca6ec`
+for Thumb 16-bit and signed-displacement
 32-bit PC-relative literal loads into registers 0 through 12. It pairs
 each load with a potential `ADD Rd, PC` within 16 KiB, checks the exact
 target address, and searches for a direct path of at most 256 instructions
@@ -26,6 +26,19 @@ branches. Indirect control flow, call returns and arithmetic requiring
 another register fall outside this path search. All four absolute-pointer
 controls and all five independently replayed PIC controls were found.
 The control VAs and all sixteen searched VAs are in the test.
+
+The original scan stopped at `0x63dc7280`, inside a Thumb routine.
+Extending the search to the exclusive end `0x63dca6ee` added 13,422
+bytes and found no additional operand for the sixteen targets. The
+terminal ARM exception-index record at `0x640395e8` holds
+`(0x7fd91106, 1)`. Its signed 31-bit displacement resolves to
+`0x63dca6ee`. Two bytes of padding and two eight-byte interworking
+veneers follow before the constructor pointer table at `0x63dca700`.
+As an independent check within the added interval, Cortex-A9 Unicorn
+executes the original dispatch at `0x63dc746c`. Inputs zero through four
+select `0x63dc747a/7482/7486/748e/7496` via the Thumb branch table.
+Input five takes the default at `0x63dc749e`. Each replay stops at the
+selected destination with no stubbed calls.
 
 The image's `string_ref` index also has zero rows for each target,
 including the base-propagation and table resolvers. Reproduce this lookup
