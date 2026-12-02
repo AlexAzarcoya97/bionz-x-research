@@ -1037,6 +1037,10 @@ records = [
   "E2514",
   "E2515",
   "E2516",
+  "E2545",
+  "E2546",
+  "E2547",
+  "E2548",
 ]
 
 [[entity]]
@@ -7658,3 +7662,31 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "The original color dispatcher obtains a packed two-lane result from a four-row reciprocal table. The native reader returns through 126 of 186 local instructions, earning a partial grade for the reader. A separate set of controls verifies threshold ties and saturation."
 evidence = ["E2516"]
+
+[[claim]]
+id = "C765"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The original Q12 record producer calls two lane classifiers and a signed offset helper at six stock sites. Exhaustive signed-halfword fixtures reproduce the three local contracts. The physical units of the record remain unassigned."
+evidence = ["E2545"]
+
+[[claim]]
+id = "C766"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Native constructors and two packaged class routes verify the width predicate, the four-halfword body frame and a face export covering 1,036 bytes across 41 regions. The replay compares the complete destination for accepted and rejected rectangles."
+evidence = ["E2546"]
+
+[[claim]]
+id = "C767"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Stock YC callers reproduce the capture classifier, its threshold interpolator and two byte-pair publishers. Every reachable start in the four methods is accounted for, with native returns and independently predicted record fields."
+evidence = ["E2547"]
+
+[[claim]]
+id = "C768"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Both original YC callers produce the selected iris knot pair and red and blue coefficient seeds. An override byte of 0x80 selects the opposite clipping sign from an identically encoded direct input. Caller-generated counts of 11 and 16 reach both stock returns."
+evidence = ["E2548"]

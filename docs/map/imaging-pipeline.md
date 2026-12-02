@@ -4,7 +4,7 @@
 
 - **Scope:** av-cam CC 3D LUT and gamma, the Arrivederci/ARRI color work, debayer/PSF/detail stages, RAW develop, IMX284, CXD90045 DFE sensor front-end (DrvSGC0, SyncSeq, DfeTop, SLVS-EC, RdcW0), Open Gate and high-bit-depth paths, AIF DMA, the RCRAW probes, and the candidate mobile GPU 36-exposure ARW roll pipelines (SpektraFilm and fotufilm-engine).
 - **Evidence span:** see record index; last reviewed 2026-12-01.
-- **Deep review:** 0 of 635 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 0 of 638 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -381,6 +381,8 @@ Current knowledge:
 - **C2468** `OFFLINE` Both ordinary CalcSk callers can supply zero from the documented input halfword. Fixed profiles select the fixed bank and curve profiles select the minimum-knot endpoint, including different results on constant zero and constant positive axes. Each extract reproduced 206 direct and 206 call-window returns. ([E2468](../evidence/2468-avcam-zero-key-noise-reduction-curve-selection.md))
 - **C2514** `OFFLINE` Two YC interpolation functions use a signed 32-bit multiply-add and halfword or byte narrowing. Stock GNR and CalcSk publish the modeled coefficients, including the 37,644 and 27,891 outputs of a wide calibration fixture. Both exact rows receive numerical credit. ([E2514](../evidence/2514-avcam-yc-byte-and-halfword-calibration-interpolators.md))
 - **C2515** `OFFLINE` The original YC caller publishes six selected and nine interpolated words and returns the final coefficient. Both stock extracts cover the complete eight-instruction composer and 10,560 ordered stores across 704 observed cases apiece. ([E2515](../evidence/2515-avcam-yc-four-knot-calibration-record-composition.md))
+- **C2547** `OFFLINE` Stock YC callers reproduce the capture classifier, its threshold interpolator and two byte-pair publishers. Every reachable start in the four methods is accounted for, with native returns and independently predicted record fields. ([E2547](../evidence/2547-avcam-yc-capture-classifier-and-pair-publication.md))
+- **C2548** `OFFLINE` Both original YC callers produce the selected iris knot pair and red and blue coefficient seeds. An override byte of 0x80 selects the opposite clipping sign from an identically encoded direct input. Caller-generated counts of 11 and 16 reach both stock returns. ([E2548](../evidence/2548-avcam-yc-iris-brackets-and-red-blue-coefficient-seeds.md))
 
 ### <a id="img-frame-geometry"></a>Frame coordinates for distortion, subject detection, and exposure metering
 
@@ -599,6 +601,7 @@ Current knowledge:
 - **C98** `OFFLINE` On bounded positive extents the original FRC leaf accepts a positive intersection when its area strictly exceeds the integer quarter-area of either input rectangle. The replay covers all three native returns. ([E1961](../evidence/1961-avcam-frc-rectangle-overlap.md))
 - **C259** `OFFLINE` Two metering-region reports and one subject-search count reach the stock formatter. Their distinct original gates select the text, and each report completes the source-name lookup before the first handoff. ([E2146](../evidence/2146-avcam-metering-region-and-subject-search-report-outputs.md))
 - **C399** `OFFLINE` Three original FRC routines reset eight history slots or choose the first photo record matching an exact selector or a nonzero status byte. ([E2286](../evidence/2286-avcam-frc-history-reset-and-record-selection.md))
+- **C2546** `OFFLINE` Native constructors and two packaged class routes verify the width predicate, the four-halfword body frame and a face export covering 1,036 bytes across 41 regions. The replay compares the complete destination for accepted and rejected rectangles. ([E2546](../evidence/2546-avcam-complemental-person-rectangle-and-face-exports.md))
 
 ### <a id="img-panorama-geometry"></a>Panorama geometry records
 
@@ -994,7 +997,7 @@ Current knowledge:
 
 - **C0812-2** `OFFLINE` All 20 ZV-E10 2.03 .data/vtable slot pointers in ZVE10-Plugin zvp_craw_shm.h match local ZV-E10 2.03 av-cam.bin (20/20, image end 0x646430AC). The 8 corresponding class/module strings (SplitEEController, EEController, SplitCapController, Sequence_Movie.cpp, RdcW0, RdcW1, CamAif, hsMovieRec) are present in ILCE-6400 2.00 (0x63EA1C63..0x63F163AC, end 0x645ACE98) and ILCE-6400A 1.01 (0x63EBB986..0x63F30483, end 0x645D106C) at build-specific VMAs. ([E0812](../evidence/0812-zve10-plugin-cxd90045-cross-body-contract-verification.md))
 
-## Record index (635 files)
+## Record index (638 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -1549,6 +1552,9 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E2514](../evidence/2514-avcam-yc-byte-and-halfword-calibration-interpolators.md) |  | YC byte and halfword calibration interpolation |  | Each indexed prologue omits the native two-byte selector load. The byte row includes eight literal bytes past its native body and the next routine's selector load. The halfword row ends after its eight literal bytes. The / An initial byte-row coverage assertion included the branch into the diagnostic block. The ordinary selectors already branch around it. The corrected verifier checks the 56 reachable starts, whole caller records and width |
 | [E2515](../evidence/2515-avcam-yc-four-knot-calibration-record-composition.md) |  | Four-knot YC calibration record composition |  | The corrected index has one 32-byte S9R composer key at `0x63d40daa`. Its native body is 22 bytes and ends before `0x63d40dc0`. The next eight bytes are another routine, followed by the two-byte leading subtraction of a  / Set `IMAGE_A` and `IMAGE_B` to two separate extractions of the stock ILCE-6400 v2.00 image. Both have 16,674,456 bytes and SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`, loaded at `0x635c6000 |
 | [E2516](../evidence/2516-avcam-reciprocal-color-table-reader-and-pair-normalization.md) |  | Reciprocal color table reader and pair normalization |  | Set `IMAGE_A` and `IMAGE_B` to two separate extractions of the stock ILCE-6400 v2.00 image. Both have 16,674,456 bytes and SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`, loaded at `0x635c6000 |
+| [E2546](../evidence/2546-avcam-complemental-person-rectangle-and-face-exports.md) |  | ComplementalPerson rectangle availability and face and body exports |  | 0x63d9bc8e` constructs a temporary unsigned frame, calls the source object's virtual slot +8, and returns one precisely when the temporary's u16 width at +8 is nonzero. Height and origin do not enter the predicate. In th / The corrected index has one fixed prologue per row, assigned to S9R. All three native instruction bodies and fixed indexed spans occur once in the stock bytes. The last two methods have genuine class-table witnesses and  |
+| [E2547](../evidence/2547-avcam-yc-capture-classifier-and-pair-publication.md) |  | YC capture classification, threshold interpolation and pair publication |  | Set `IMAGE_A` and `IMAGE_B` to two separate extractions of the stock ILCE-6400 v2.00 image. Both have 16,674,456 bytes and SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`, loaded at `0x635c6000 |
+| [E2548](../evidence/2548-avcam-yc-iris-brackets-and-red-blue-coefficient-seeds.md) |  | YC iris brackets and red and blue coefficient seeds |  | Set `IMAGE_A` and `IMAGE_B` to two separate extractions of the stock ILCE-6400 v2.00 image. Both have 16,674,456 bytes and SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`, loaded at `0x635c6000 |
 | [E5000](../evidence/5000-avcam-s2c-mif-pages-and-isp-contracts.md) | 2026-11-29 | S2C MIF0/MIF1 register pages (`0xF3122000`, `0xF3123000`) and 13 ISP/checker function contracts |  |  |
 | [E5001](../evidence/5001-avcam-s2c-aif-pqd-pages-and-trk-contracts.md) | 2026-11-29 | S2C AIF0/AIF1 (`0xF3002000`, `0xF3102000`) & PQD0/PQD1 (`0xF3015000`, `0xF3115000`) register contracts and 9 S2C functions |  |  |
 | [E5002](../evidence/5002-avcam-s2c-iif-arc-and-camcore-subblock-contracts.md) | 2026-11-29 | S2C IIF0/IIF1 (`0xF3120000`, `0xF3121000`), ARC0/ARC1 (`0xF3011000`, `0xF3111000`), & CamCore Sub-Block (`0xF300C000`, `0xF300D000`) Contracts and 8 S2C Functions |  |  |

@@ -1063,6 +1063,10 @@ snapshot or its recorded test count.
 | [E2514](2514-avcam-yc-byte-and-halfword-calibration-interpolators.md) | 2026-12-02 | YC byte and halfword calibration interpolation |
 | [E2515](2515-avcam-yc-four-knot-calibration-record-composition.md) | 2026-12-02 | Four-knot YC calibration record composition |
 | [E2516](2516-avcam-reciprocal-color-table-reader-and-pair-normalization.md) | 2026-12-02 | Reciprocal color table reader and pair normalization |
+| [E2545](2545-avcam-q12-lane-classifiers-and-signed-offsets.md) | 2026-12-03 | Q12 lane classes and signed offsets in the original record producer |
+| [E2546](2546-avcam-complemental-person-rectangle-and-face-exports.md) | 2026-12-03 | ComplementalPerson rectangle availability and face and body exports |
+| [E2547](2547-avcam-yc-capture-classifier-and-pair-publication.md) | 2026-12-03 | YC capture classification, threshold interpolation and pair publication |
+| [E2548](2548-avcam-yc-iris-brackets-and-red-blue-coefficient-seeds.md) | 2026-12-03 | YC iris brackets and red and blue coefficient seeds |
 | [E1790](1790-avcam-main-yc-jpeg-request.md) | 2026-11-28 | Two original JPEG selectors and an exact source-format correction for the Main YC registrar. |
 | [E1789](1789-avcam-apsc-and-frame-size-crop.md) | 2026-11-28 | Original crop computation, checker gates and three named camera-setting diagnostics. |
 | [E1788](1788-avcam-color-lut-and-gamma-inverse.md) | 2026-11-28 | Original per-node color LUT packing and local inverse gamma interpolation against independent scalar formulas. |
