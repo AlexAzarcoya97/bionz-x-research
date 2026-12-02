@@ -1764,8 +1764,10 @@
       "writes": 0,
       "functions": 2,
       "constant_values": [],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8115"
+      ]
     },
     {
       "address": "0xfc0a4a80",
@@ -1774,8 +1776,10 @@
       "writes": 0,
       "functions": 2,
       "constant_values": [],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8115"
+      ]
     },
     {
       "address": "0xfc0a4a84",
@@ -1784,8 +1788,10 @@
       "writes": 0,
       "functions": 1,
       "constant_values": [],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8115"
+      ]
     },
     {
       "address": "0xfc0a4a88",
@@ -1794,8 +1800,10 @@
       "writes": 0,
       "functions": 2,
       "constant_values": [],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8115"
+      ]
     },
     {
       "address": "0xfc0a4a8c",
@@ -1804,8 +1812,10 @@
       "writes": 0,
       "functions": 2,
       "constant_values": [],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8115"
+      ]
     },
     {
       "address": "0xfc0a4a90",
@@ -1814,8 +1824,10 @@
       "writes": 0,
       "functions": 2,
       "constant_values": [],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8115"
+      ]
     },
     {
       "address": "0xfc0a4a94",
@@ -1824,8 +1836,10 @@
       "writes": 0,
       "functions": 2,
       "constant_values": [],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8115"
+      ]
     },
     {
       "address": "0xfc0a4a98",
@@ -1834,8 +1848,10 @@
       "writes": 0,
       "functions": 2,
       "constant_values": [],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8115"
+      ]
     },
     {
       "address": "0xfc0a4a9c",
@@ -1844,8 +1860,10 @@
       "writes": 0,
       "functions": 2,
       "constant_values": [],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8115"
+      ]
     },
     {
       "address": "0xfc0a4aa0",
