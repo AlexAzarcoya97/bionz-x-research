@@ -1761,18 +1761,20 @@
       "va": "0x63ef2ad1",
       "keyword": "trssgc",
       "referencing_functions": [],
-      "state": "DECOMPILED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8114"
+        "E8114",
+        "E8126"
       ]
     },
     {
       "va": "0x63ef2d55",
       "keyword": "outsgc",
       "referencing_functions": [],
-      "state": "DECOMPILED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8114"
+        "E8114",
+        "E8126"
       ]
     },
     {
@@ -1815,9 +1817,10 @@
       "referencing_functions": [
         "0x637871da"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8102"
+        "E8102",
+        "E8126"
       ]
     },
     {
@@ -1826,9 +1829,10 @@
       "referencing_functions": [
         "0x637872b6"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8102"
+        "E8102",
+        "E8126"
       ]
     },
     {
@@ -1837,45 +1841,50 @@
       "referencing_functions": [
         "0x637872b6"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8102"
+        "E8102",
+        "E8126"
       ]
     },
     {
       "va": "0x63ef4325",
       "keyword": "trssgc",
       "referencing_functions": [],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8102"
+        "E8102",
+        "E8126"
       ]
     },
     {
       "va": "0x63ef44bc",
       "keyword": "outsgc",
       "referencing_functions": [],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8114"
+        "E8114",
+        "E8126"
       ]
     },
     {
       "va": "0x63ef4be3",
       "keyword": "mwrap",
       "referencing_functions": [],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8114"
+        "E8114",
+        "E8126"
       ]
     },
     {
       "va": "0x63ef4cca",
       "keyword": "trssgc",
       "referencing_functions": [],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8102"
+        "E8102",
+        "E8126"
       ]
     }
   ]
