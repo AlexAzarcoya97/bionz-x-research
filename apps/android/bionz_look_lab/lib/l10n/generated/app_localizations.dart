@@ -263,8 +263,8 @@ abstract class AppLocalizations {
   /// No description provided for @emptyHintHome.
   ///
   /// In en, this message translates to:
-  /// **'Tap the camera card above to connect to the a6400 5 GHz hotspot.'**
-  String get emptyHintHome;
+  /// **'Tap the camera card above to connect to the {camera} 5 GHz hotspot.{vowel, select, other{}}'**
+  String emptyHintHome(String camera, String vowel);
 
   /// No description provided for @emptyHintGallery.
   ///
@@ -1955,8 +1955,8 @@ abstract class AppLocalizations {
   /// No description provided for @obCameraBody.
   ///
   /// In en, this message translates to:
-  /// **'Photos come from WiFiSync, a mod that runs on the camera. So far it is built for one camera.'**
-  String get obCameraBody;
+  /// **'Photos come from WiFiSync, a mod that runs on the camera. So far it is built for {count, plural, =1{one camera} =2{two cameras} other{{count} cameras}}.'**
+  String obCameraBody(int count);
 
   /// No description provided for @obGroupSupported.
   ///
@@ -1973,13 +1973,19 @@ abstract class AppLocalizations {
   /// No description provided for @obCameraFirmware.
   ///
   /// In en, this message translates to:
-  /// **'Firmware 2.00, both builds ({first} and {second}). Each build has its own WiFiSync package.'**
-  String obCameraFirmware(String first, String second);
+  /// **'Firmware {firmware}, both builds ({first} and {second}). Each build has its own WiFiSync package.'**
+  String obCameraFirmware(String firmware, String first, String second);
+
+  /// No description provided for @obCameraFirmwareOne.
+  ///
+  /// In en, this message translates to:
+  /// **'Firmware {firmware}, build {build}.'**
+  String obCameraFirmwareOne(String firmware, String build);
 
   /// No description provided for @obCameraEarly.
   ///
   /// In en, this message translates to:
-  /// **'WiFiSync has run on an ILCE-6400 at firmware 2.00, build 8.2.5.7, including a sync that resumed after the camera\'s power-save sleep. Build 8.2.6.0 is checked offline only so far.'**
+  /// **'WiFiSync has run on an ILCE-6400 at firmware 2.00, build 8.2.5.7, including a sync that resumed after the camera\'s power-save sleep. Build 8.2.6.0 is checked offline only so far. For the ILCE-6400A (firmware 1.01, build 8.2.7.6), WiFiSync is tested in an emulator only so far.'**
   String get obCameraEarly;
 
   /// No description provided for @obNotYetDetail.
@@ -2403,8 +2409,14 @@ abstract class AppLocalizations {
   /// No description provided for @obInstallPackageAny.
   ///
   /// In en, this message translates to:
-  /// **'Firmware 2.00 comes in two builds: {first}, and {second}, the one Sony\'s public updater installs. Each has its own WiFiSync package: take the one for your camera\'s build.'**
-  String obInstallPackageAny(String first, String second);
+  /// **'Firmware {firmware} comes in two builds: {first}, and {second}, the one Sony\'s public updater installs. Each has its own WiFiSync package: take the one for your camera\'s build.'**
+  String obInstallPackageAny(String firmware, String first, String second);
+
+  /// No description provided for @obInstallPackageOne.
+  ///
+  /// In en, this message translates to:
+  /// **'On this camera, WiFiSync is made for firmware {firmware} (build {build}). Check the firmware version in the camera\'s menu.'**
+  String obInstallPackageOne(String firmware, String build);
 
   /// No description provided for @obCompatTitle.
   ///
@@ -2415,8 +2427,14 @@ abstract class AppLocalizations {
   /// No description provided for @obCompatBody.
   ///
   /// In en, this message translates to:
-  /// **'WiFiSync, the mod that sends photos to the app, is built for the ILCE-6400 (firmware 2.00) only so far.'**
-  String get obCompatBody;
+  /// **'WiFiSync, the mod that sends photos to the app, is built only for these cameras so far: {cameras}.'**
+  String obCompatBody(String cameras);
+
+  /// No description provided for @obCompatCamera.
+  ///
+  /// In en, this message translates to:
+  /// **'{model} (firmware {firmware})'**
+  String obCompatCamera(String model, String firmware);
 
   /// No description provided for @obCompatPhotosTitle.
   ///

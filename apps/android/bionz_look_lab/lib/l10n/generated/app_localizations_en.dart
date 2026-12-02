@@ -104,8 +104,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get emptyTitle => 'No synced photos yet';
 
   @override
-  String get emptyHintHome =>
-      'Tap the camera card above to connect to the a6400 5 GHz hotspot.';
+  String emptyHintHome(String camera, String vowel) {
+    String _temp0 = intl.Intl.selectLogic(vowel, {'other': ''});
+    return 'Tap the camera card above to connect to the $camera 5 GHz hotspot.$_temp0';
+  }
 
   @override
   String get emptyHintGallery =>
@@ -1164,8 +1166,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get obCameraTitle => 'Your camera';
 
   @override
-  String get obCameraBody =>
-      'Photos come from WiFiSync, a mod that runs on the camera. So far it is built for one camera.';
+  String obCameraBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count cameras',
+      two: 'two cameras',
+      one: 'one camera',
+    );
+    return 'Photos come from WiFiSync, a mod that runs on the camera. So far it is built for $_temp0.';
+  }
 
   @override
   String get obGroupSupported => 'Works with WiFiSync';
@@ -1174,13 +1184,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get obGroupNotYet => 'Not supported yet';
 
   @override
-  String obCameraFirmware(String first, String second) {
-    return 'Firmware 2.00, both builds ($first and $second). Each build has its own WiFiSync package.';
+  String obCameraFirmware(String firmware, String first, String second) {
+    return 'Firmware $firmware, both builds ($first and $second). Each build has its own WiFiSync package.';
+  }
+
+  @override
+  String obCameraFirmwareOne(String firmware, String build) {
+    return 'Firmware $firmware, build $build.';
   }
 
   @override
   String get obCameraEarly =>
-      'WiFiSync has run on an ILCE-6400 at firmware 2.00, build 8.2.5.7, including a sync that resumed after the camera\'s power-save sleep. Build 8.2.6.0 is checked offline only so far.';
+      'WiFiSync has run on an ILCE-6400 at firmware 2.00, build 8.2.5.7, including a sync that resumed after the camera\'s power-save sleep. Build 8.2.6.0 is checked offline only so far. For the ILCE-6400A (firmware 1.01, build 8.2.7.6), WiFiSync is tested in an emulator only so far.';
 
   @override
   String get obNotYetDetail =>
@@ -1449,8 +1464,13 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String obInstallPackageAny(String first, String second) {
-    return 'Firmware 2.00 comes in two builds: $first, and $second, the one Sony\'s public updater installs. Each has its own WiFiSync package: take the one for your camera\'s build.';
+  String obInstallPackageAny(String firmware, String first, String second) {
+    return 'Firmware $firmware comes in two builds: $first, and $second, the one Sony\'s public updater installs. Each has its own WiFiSync package: take the one for your camera\'s build.';
+  }
+
+  @override
+  String obInstallPackageOne(String firmware, String build) {
+    return 'On this camera, WiFiSync is made for firmware $firmware (build $build). Check the firmware version in the camera\'s menu.';
   }
 
   @override
@@ -1459,8 +1479,14 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get obCompatBody =>
-      'WiFiSync, the mod that sends photos to the app, is built for the ILCE-6400 (firmware 2.00) only so far.';
+  String obCompatBody(String cameras) {
+    return 'WiFiSync, the mod that sends photos to the app, is built only for these cameras so far: $cameras.';
+  }
+
+  @override
+  String obCompatCamera(String model, String firmware) {
+    return '$model (firmware $firmware)';
+  }
 
   @override
   String get obCompatPhotosTitle => 'Photos over Wi-Fi';
