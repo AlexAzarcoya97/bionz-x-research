@@ -17965,45 +17965,50 @@
       "tag": "FILE_FORMAT_JPG",
       "occurrences": 1,
       "sample_vaddr": "0x0106ce58",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2742"
+        "E2742",
+        "E8547"
       ]
     },
     {
       "tag": "FILE_FORMAT_JPG_RAW",
       "occurrences": 1,
       "sample_vaddr": "0x0106ce92",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2742"
+        "E2742",
+        "E8547"
       ]
     },
     {
       "tag": "FILE_FORMAT_RAW",
       "occurrences": 1,
       "sample_vaddr": "0x0106ced0",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2742"
+        "E2742",
+        "E8547"
       ]
     },
     {
       "tag": "FILE_FORMAT_S3",
       "occurrences": 1,
       "sample_vaddr": "0x0106cf0a",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2742"
+        "E2742",
+        "E8547"
       ]
     },
     {
       "tag": "FILE_FORMAT_S3_SMV",
       "occurrences": 1,
       "sample_vaddr": "0x0106cf43",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2742"
+        "E2742",
+        "E8547"
       ]
     },
     {
@@ -18204,36 +18209,40 @@
       "tag": "GPS_MEASURE_MODE_2",
       "occurrences": 1,
       "sample_vaddr": "0x0106c7a7",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2742"
+        "E2742",
+        "E8547"
       ]
     },
     {
       "tag": "GPS_MEASURE_MODE_3",
       "occurrences": 1,
       "sample_vaddr": "0x0106c7e4",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2742"
+        "E2742",
+        "E8547"
       ]
     },
     {
       "tag": "GPS_STATUS_A",
       "occurrences": 1,
       "sample_vaddr": "0x0106c70c",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2742"
+        "E2742",
+        "E8547"
       ]
     },
     {
       "tag": "GPS_STATUS_V",
       "occurrences": 1,
       "sample_vaddr": "0x0106c743",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2742"
+        "E2742",
+        "E8547"
       ]
     },
     {
@@ -18762,18 +18771,20 @@
       "tag": "IMG_DIRECTION_REF_M",
       "occurrences": 1,
       "sample_vaddr": "0x0106ca52",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2742"
+        "E2742",
+        "E8547"
       ]
     },
     {
       "tag": "IMG_DIRECTION_REF_T",
       "occurrences": 1,
       "sample_vaddr": "0x0106ca14",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2742"
+        "E2742",
+        "E8547"
       ]
     },
     {
@@ -19419,27 +19430,30 @@
       "tag": "JPG_QUALITY_EXFINE",
       "occurrences": 1,
       "sample_vaddr": "0x0106cded",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2742"
+        "E2742",
+        "E8547"
       ]
     },
     {
       "tag": "JPG_QUALITY_FINE",
       "occurrences": 1,
       "sample_vaddr": "0x0106cdb2",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2742"
+        "E2742",
+        "E8547"
       ]
     },
     {
       "tag": "JPG_QUALITY_STD",
       "occurrences": 1,
       "sample_vaddr": "0x0106cd78",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2742"
+        "E2742",
+        "E8547"
       ]
     },
     {
@@ -19471,18 +19485,20 @@
       "tag": "LATITUDE_REF_N",
       "occurrences": 1,
       "sample_vaddr": "0x0106c2a3",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2742"
+        "E2742",
+        "E8547"
       ]
     },
     {
       "tag": "LATITUDE_REF_S",
       "occurrences": 1,
       "sample_vaddr": "0x0106c2dc",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2742"
+        "E2742",
+        "E8547"
       ]
     },
     {
@@ -19498,18 +19514,20 @@
       "tag": "LONGITUDE_REF_E",
       "occurrences": 1,
       "sample_vaddr": "0x0106c438",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2742"
+        "E2742",
+        "E8547"
       ]
     },
     {
       "tag": "LONGITUDE_REF_W",
       "occurrences": 1,
       "sample_vaddr": "0x0106c472",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2742"
+        "E2742",
+        "E8547"
       ]
     },
     {
@@ -19669,18 +19687,20 @@
       "tag": "MOVIE_ASPECT_16_9",
       "occurrences": 1,
       "sample_vaddr": "0x0106d385",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2742"
+        "E2742",
+        "E8547"
       ]
     },
     {
       "tag": "MOVIE_ASPECT_4_3",
       "occurrences": 1,
       "sample_vaddr": "0x0106d34a",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2742"
+        "E2742",
+        "E8547"
       ]
     },
     {
@@ -21402,27 +21422,30 @@
       "tag": "PANORAMA_SIZE_16_9",
       "occurrences": 1,
       "sample_vaddr": "0x0106d2df",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2742"
+        "E2742",
+        "E8547"
       ]
     },
     {
       "tag": "PANORAMA_SIZE_STD",
       "occurrences": 1,
       "sample_vaddr": "0x0106d2a3",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2742"
+        "E2742",
+        "E8547"
       ]
     },
     {
       "tag": "PANORAMA_SIZE_WIDE",
       "occurrences": 1,
       "sample_vaddr": "0x0106d266",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2742"
+        "E2742",
+        "E8547"
       ]
     },
     {
@@ -23512,18 +23535,20 @@
       "tag": "SCS_ADOBE_RGB",
       "occurrences": 1,
       "sample_vaddr": "0x0106d43b",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2742"
+        "E2742",
+        "E8547"
       ]
     },
     {
       "tag": "SCS_S_RGB",
       "occurrences": 1,
       "sample_vaddr": "0x0106d407",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2742"
+        "E2742",
+        "E8547"
       ]
     },
     {
@@ -23539,63 +23564,70 @@
       "tag": "SPEED_REF_K",
       "occurrences": 1,
       "sample_vaddr": "0x0106c88a",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2742"
+        "E2742",
+        "E8547"
       ]
     },
     {
       "tag": "SPEED_REF_M",
       "occurrences": 1,
       "sample_vaddr": "0x0106c8c0",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2742"
+        "E2742",
+        "E8547"
       ]
     },
     {
       "tag": "SPEED_REF_N",
       "occurrences": 1,
       "sample_vaddr": "0x0106c8f6",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2742"
+        "E2742",
+        "E8547"
       ]
     },
     {
       "tag": "SRM_JPG_MPOBV",
       "occurrences": 1,
       "sample_vaddr": "0x0106d517",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2742"
+        "E2742",
+        "E8547"
       ]
     },
     {
       "tag": "SRM_JPG_RAW",
       "occurrences": 1,
       "sample_vaddr": "0x0106d4e1",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2742"
+        "E2742",
+        "E8547"
       ]
     },
     {
       "tag": "SRM_ONLY_JPG",
       "occurrences": 1,
       "sample_vaddr": "0x0106d473",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2742"
+        "E2742",
+        "E8547"
       ]
     },
     {
       "tag": "SRM_ONLY_RAW",
       "occurrences": 1,
       "sample_vaddr": "0x0106d4aa",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2742"
+        "E2742",
+        "E8547"
       ]
     },
     {
@@ -25166,18 +25198,20 @@
       "tag": "TRACK_REF_M",
       "occurrences": 1,
       "sample_vaddr": "0x0106c9a0",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2742"
+        "E2742",
+        "E8547"
       ]
     },
     {
       "tag": "TRACK_REF_T",
       "occurrences": 1,
       "sample_vaddr": "0x0106c96a",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2742"
+        "E2742",
+        "E8547"
       ]
     },
     {
