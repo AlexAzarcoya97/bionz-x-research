@@ -42,9 +42,25 @@ with (Path(os.environ["RUNROOT"]) / "ulogio.bin").open("xb") as file:
 PY
 ```
 
+## Prepare the filtered frame-task watch
+
+For `WATCH_SCOPE=head-queue`, also build the read-only queue predicate. It limits stack and packet sampling to the `setHeadParam` descriptor at the shared queue sites. All source, input and QEMU settings above also apply to this watch. [Observer predicate](../../emulators/qemu-a6400/tools/dfeout-head-queue-filter.patch)
+
+```sh
+patch -o "$RUNROOT/head-queue.c" emulators/qemu-a6400/tools/inject_trace.c \
+  < emulators/qemu-a6400/tools/dfeout-head-queue-filter.patch
+(
+  set --
+  if [ "$(uname -s)" = Darwin ]; then set -- -undefined dynamic_lookup; fi
+  cc -O2 -Wall -fPIC -shared "$@" -I"$A6400_QEMU_DIR/include/plugins" \
+    $(pkg-config --cflags glib-2.0) "$RUNROOT/head-queue.c" \
+    -o "$RUNROOT/head-queue.so" $(pkg-config --libs glib-2.0)
+)
+```
+
 ## Observe a stock mode
 
-Select `MODE=movie60`, `MODE=movie120`, `MODE=still` or `MODE=movie60-idle`. Set `WATCH_SCOPE=mode` for the first-arm traces or `WATCH_SCOPE=joint` for the combined receiver/DFE observation. The [E8152 publication trace](8152-dfeout-frame-worker-publication.md) uses `WATCH_SCOPE=publication`. Select `WATCH_SCOPE=gain` to trace the formatter gain-record publisher and its original consumer. The [E8153 IIF stream trace](8153-dfeout-iif-stream-mode-publication.md) uses `WATCH_SCOPE=iif-stream` for the CPU-written input descriptor and its two hardware consumers. The rear-panel inputs below operate the firmware's own menu. The 120p sequence follows the clean packaged settings through Camera Settings 2, Movie1, Record Setting. Confirm the selected on-screen value in `selected_setting.ppm`. Settlement times are host time, and the timestamps in `events.jsonl` and the TCG observer log use a common monotonic clock.
+Select `MODE=movie60`, `MODE=movie120`, `MODE=still` or `MODE=movie60-idle`. Set `WATCH_SCOPE=mode` for the first-arm traces or `WATCH_SCOPE=joint` for the combined receiver/DFE observation. The [E8152 publication trace](8152-dfeout-frame-worker-publication.md) uses `WATCH_SCOPE=publication`. Select `WATCH_SCOPE=gain` to trace the formatter gain-record publisher and its original consumer. The [E8153 IIF stream trace](8153-dfeout-iif-stream-mode-publication.md) uses `WATCH_SCOPE=iif-stream` for the CPU-written input descriptor and its two hardware consumers. Use `WATCH_SCOPE=head-queue` for the [E8153 frame-task queue](8153-dfeout-iif-stream-mode-publication.md#frame-task-queue-for-setheadparam). The rear-panel inputs below operate the firmware's own menu. The 120p sequence follows the clean packaged settings through Camera Settings 2, Movie1, Record Setting. Confirm the selected on-screen value in `selected_setting.ppm`. Settlement times are host time, and the timestamps in `events.jsonl` and the TCG observer log use a common monotonic clock.
 
 ```sh
 export MODE=movie60 WATCH_SCOPE=mode
@@ -67,6 +83,8 @@ watch_name, watch_hash = {
                     "b1bd701c94ce52ef88e87cbb3a405b478f80e49cd5d5fdf159e7d0fefaefdf8c"),
     "iif-stream": ("dfeout-iif-stream-watch.txt",
                    "61a0abf4b6cb9ad13f9cf8db77270cfe6a10cc59e3076cf0d3b3076a2e4329fe"),
+    "head-queue": ("dfeout-head-queue-watch.txt",
+                   "2e4d82f5d540f23a01b9d7dfae83133ce1e2418b1c3b735d0fb41fc4e7409602"),
     "gain": ("dfeout-formatter-gain-watch.txt",
              "b0d3c330f68097df257bb5594a598984e0982552c410a21d429a7a18c1eec752"),
 }[scope]
@@ -82,7 +100,8 @@ build_env = flow.build_wbi_env
 def observe(**kwargs):
     env = build_env(**kwargs)
     env["NFC_RFDET_IDLE"] = "1"
-    plugin = f'{base}/observer.so,watch={watch},log={out}/trace.txt'
+    observer = "head-queue.so" if scope == "head-queue" else "observer.so"
+    plugin = f'{base}/{observer},watch={watch},log={out}/trace.txt'
     env["QEMU_EXTRA"] += f" -plugin {plugin} -global cxd90045-campig.iif1-model=on"
     return env
 

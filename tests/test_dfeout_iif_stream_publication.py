@@ -105,3 +105,79 @@ class IifStreamPublication(unittest.TestCase):
         self.assertEqual(guest.call(0x63CBC526, controller, request, 0), 0)
         self.assertEqual(copies, [])
         self.assertEqual(bytes(vm.mem_read(stream, len(previous))), previous)
+
+    def test_registered_head_callback_and_task_queue(self):
+        guest, _ = initialized_guest()
+        vm = guest.vm
+        sender_stack = 0x201C00
+        receiver_stack = 0x201600
+        node = 0x6434B3C4
+        owner = 0x6434CB2C
+
+        # The phase-3 list's last node and two parameters in stable P preview.
+        vm.mem_write(node, struct.pack("<10I", 0x6434B2D0, 0x6434B414, 0x63D3C25F,
+                                      0, 0x639049FD, 0, 0, 0x643401E8, 0, 0x643401E8))
+        put(vm, sender_stack + 4, node)
+        vm.reg_write(arm.UC_ARM_REG_SP, sender_stack)
+        vm.emu_start(0x638F9943, 0x639049FC, count=1000)
+        self.assertEqual(vm.reg_read(arm.UC_ARM_REG_PC), 0x639049FC)
+        self.assertEqual(vm.reg_read(arm.UC_ARM_REG_R0), 0x643401E8)
+
+        frame = 0x64341090
+        put(vm, frame, 0x644FE188)
+        vm.mem_write(frame + 0xE94, bytes(1))
+        put(vm, 0x6434CA58, 0x6435184C)
+        put(vm, 0x6434CA5C, 0x64351898)
+        put(vm, 0x6434CA78, 0x6435416C)
+        self.assertEqual(word(vm, owner + 0x18), 0x46)
+
+        selected = []
+        def select_arm(uc, pc, _size, _data):
+            selected.append(pc)
+        for pc in (0x63904A58, 0x63904A6E, 0x63904A8C, 0x63904AA2, 0x63904AB8):
+            vm.hook_add(UC_HOOK_CODE, select_arm, begin=pc, end=pc)
+
+        # Captured active-slot inputs in run60/preview60.bin and rec60a.bin.
+        for counter, phase, flags, references, arm_pc in (
+            (0x136, 0, 0x0004C90A, 2, 0x63904A8C),
+            (0x2E8, 3, 0x021C5053, 1, 0x63904A58),
+        ):
+            with self.subTest(counter=counter, phase=phase):
+                selected.clear()
+                put(vm, 0x6435184C, counter)
+                vm.mem_write(0x6435416D, bytes([phase]))
+                put(vm, 0x64351F1C, flags)
+                put(vm, frame + 4, references)
+                vm.reg_write(arm.UC_ARM_REG_R4, frame)
+                vm.reg_write(arm.UC_ARM_REG_R6, 0x645A21E4)
+                vm.reg_write(arm.UC_ARM_REG_SP, sender_stack)
+                vm.emu_start(0x63904A29, 0x63D404C4, count=10_000)
+                self.assertEqual(vm.reg_read(arm.UC_ARM_REG_PC), 0x63D404C4)
+                self.assertEqual(selected, [arm_pc])
+                self.assertEqual([vm.reg_read(reg) for reg in
+                                  (arm.UC_ARM_REG_R0, arm.UC_ARM_REG_R2, arm.UC_ARM_REG_R3)],
+                                 [0x46, 28, 0])
+                packet = bytes(vm.mem_read(vm.reg_read(arm.UC_ARM_REG_R1), 28))
+                tag = (counter << 8) | phase
+                self.assertEqual(struct.unpack("<7I", packet),
+                                 (0x63D3C2AD, 0, 0x63D3C3C7, 0, 0, frame, tag))
+
+                # The worker obtains the same queue and a separate stack destination.
+                vm.reg_write(arm.UC_ARM_REG_R4, owner)
+                vm.reg_write(arm.UC_ARM_REG_SP, receiver_stack)
+                vm.emu_start(0x638A9A55, 0x63D209F0, count=100)
+                self.assertEqual(vm.reg_read(arm.UC_ARM_REG_PC), 0x63D209F0)
+                destination = vm.reg_read(arm.UC_ARM_REG_R1)
+                self.assertEqual((vm.reg_read(arm.UC_ARM_REG_R0), destination,
+                                  vm.reg_read(arm.UC_ARM_REG_R2)),
+                                 (0x46, receiver_stack + 12, 0xFFFFFFFF))
+
+                # The full-system trace measures delivery. Replay from the original
+                # worker's dispatch using the packet just constructed by the sender.
+                vm.mem_write(destination, packet)
+                vm.reg_write(arm.UC_ARM_REG_SP, receiver_stack)
+                vm.emu_start(0x638A9AA7, 0x63903F94, count=100)
+                self.assertEqual(vm.reg_read(arm.UC_ARM_REG_PC), 0x63903F94)
+                self.assertEqual((vm.reg_read(arm.UC_ARM_REG_R0),
+                                  vm.reg_read(arm.UC_ARM_REG_R1)), (frame, tag))
+                self.assertEqual((guest.external, guest.service), ([], []))
