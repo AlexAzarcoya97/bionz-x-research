@@ -3682,7 +3682,10 @@
         "C818",
         "C820",
         "C821",
-        "C822"
+        "C822",
+        "C977",
+        "C978",
+        "C979"
       ],
       "inactive_claims": []
     },
@@ -15803,6 +15806,36 @@
         "kind": "claim",
         "id": "C822",
         "file": "0816-ilce-7rm4a-sd-slot-1-and-2-admitted-with-live-view-prerequisites.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E0817": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C818",
+        "file": "0817-ilce-7rm4a-still-capture-chain-completes-write-not-issued.md",
+        "status": "open"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C977",
+        "file": "0817-ilce-7rm4a-still-capture-chain-completes-write-not-issued.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C978",
+        "file": "0817-ilce-7rm4a-still-capture-chain-completes-write-not-issued.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C979",
+        "file": "0817-ilce-7rm4a-still-capture-chain-completes-write-not-issued.md",
         "status": "verified-offline"
       }
     ],
@@ -33773,6 +33806,9 @@
     ],
     "0816-ilce-7rm4a-sd-slot-1-and-2-admitted-with-live-view-prerequisites.md": [
       "platform-multidevice",
+      "qemu-a6400"
+    ],
+    "0817-ilce-7rm4a-still-capture-chain-completes-write-not-issued.md": [
       "qemu-a6400"
     ],
     "1777-avcam-compound-imaging-and-lens-correction.md": [
