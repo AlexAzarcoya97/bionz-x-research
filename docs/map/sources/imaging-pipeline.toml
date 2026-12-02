@@ -481,6 +481,7 @@ records = [
   "E8125",
   "E8127",
   "E8126",
+  "E8128",
   "E8111",
 ]
 
@@ -3945,3 +3946,10 @@ entities = ["img.dfe-sgc0-syncseq"]
 status = "verified-offline"
 text = "Zero-stub original calls verify 42 register sites, 18 accessors and nine text operands across both OutSgc instances and three TrsSgc instances."
 evidence = ["E8126"]
+
+[[claim]]
+id = "C8128"
+entities = ["img.dfe-sgc0-syncseq"]
+status = "verified-offline"
+text = "The original IIF controller configures two instances. The original MIF path selects banks from its stock records, while its audited direct caller supplies a zero lookup length. Five O2D functions return with zero measured stubs."
+evidence = ["E8128"]

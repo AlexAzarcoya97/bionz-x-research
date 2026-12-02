@@ -10,17 +10,19 @@
     {
       "id": "iif-input-select-preview",
       "description": "IIF0/IIF1 input select and timing used by stock preview (secondary CamPig front end)",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E8118"
+        "E8118",
+        "E8128"
       ]
     },
     {
       "id": "mif-handoff",
       "description": "MIF0/MIF1 INSEL/virtual channel/drive values that accept the DFE output",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E8118"
+        "E8118",
+        "E8128"
       ]
     }
   ],

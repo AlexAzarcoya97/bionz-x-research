@@ -1589,7 +1589,8 @@
         "C8124",
         "C8125",
         "C8127",
-        "C8126"
+        "C8126",
+        "C8128"
       ],
       "inactive_claims": []
     },
@@ -28757,6 +28758,15 @@
         "status": "verified-offline"
       }
     ],
+    "E8128": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C8128",
+        "file": "8128-dfeout-iif-controller-and-mif-selection.md",
+        "status": "verified-offline"
+      }
+    ],
     "E8501": [
       {
         "area": "l3-userspace",
@@ -37202,6 +37212,9 @@
       "imaging-pipeline"
     ],
     "8127-dfeout-help-row-format.md": [
+      "imaging-pipeline"
+    ],
+    "8128-dfeout-iif-controller-and-mif-selection.md": [
       "imaging-pipeline"
     ],
     "8501-libobj-o1b-viewbase-model-bridge.md": [
