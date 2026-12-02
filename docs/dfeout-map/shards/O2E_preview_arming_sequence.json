@@ -10,8 +10,10 @@
     {
       "id": "per-mode-arm-order",
       "description": "Golden ordered register-write script per drive mode (movie, still, HFR)",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E8110"
+      ]
     },
     {
       "id": "preview-call-chain",

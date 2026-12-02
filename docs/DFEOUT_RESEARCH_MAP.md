@@ -210,6 +210,15 @@ separate from this register-accessor census and is not changed here.
      input formatter. Mwrap, the DfeTop enables and the header scripts are not on this
      path, and the mode-set `0x6377d57c` writes no registers. `preview-call-chain` is
      `LOCATED`. The per-mode mask and the header-script caller are still open.
+   - **Per drive mode ([E8110](evidence/8110-dfeout-o2e-resources-and-default-start-order.md)).**
+     The channels are the 26 DFE resources constructed by `0x6377fce8`, each with a fixed
+     unit mask. `0x637898ac(drive)` picks the default resource: 19 drive IDs map to
+     `0x36`/`0x37`/`0x38`/`0x39`/`0x48`, identical to the ZV-E10 lookup. The firmware's
+     table `0x6452c134` names the unit of every mask bit (13..16 are `Ofmt_Mwrap`).
+     Every default resource starts OfSgc0, then (`0x38`/`0x39`) Img0, then the input
+     formatter, and enables Mwrap (0,0). None starts the RdcW0 AIF channel; only the
+     non-default resource `0x2f` does. `per-mode-arm-order` is `LOCATED`. Where Mwrap,
+     ZpdPre and Aif type 4 channels 0/1 start is still open.
 
 5. **Replay.** Promote items to `SPEC_READY` only with original-code Unicorn replays
    (`stub_hits == []`, same harness as E4006).
