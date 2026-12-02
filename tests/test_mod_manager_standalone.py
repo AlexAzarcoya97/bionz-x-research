@@ -261,7 +261,8 @@ class DesktopLaunchTests(unittest.TestCase):
     def test_main_falls_back_to_browser(self) -> None:
         with mock.patch.object(gui, "ModManagerApi", return_value=_FakeApi(self.tmp)), \
                 mock.patch.object(gui, "launch_desktop", side_effect=gui.DesktopUnavailable("no runtime")), \
-                mock.patch.object(gui, "launch_web_mode") as web:
+                mock.patch.object(gui, "launch_web_mode") as web, \
+                mock.patch.dict(gui.os.environ, {"DISPLAY": ":0"}):
             self.assertEqual(gui.main([]), 0)
         web.assert_called_once()
         self.assertTrue(web.call_args.kwargs["app_window"])  # Edge app window, not a browser tab
@@ -467,6 +468,14 @@ class WebDialogDispatchTests(unittest.TestCase):
         pick.assert_called_once_with("t", ("Sony Mod Files (*.mod)",))
         folder.assert_called_once_with("t")
 
+    def test_linux_without_display_raises_clear_error(self) -> None:
+        with mock.patch.object(gui.os, "name", "posix"), \
+                mock.patch.object(gui.sys, "platform", "linux"), \
+                mock.patch.dict(gui.os.environ, {}, clear=True):
+            api = self._api()
+            with self.assertRaises(RuntimeError):
+                api._pick_file_dialog("t", ("Sony Mod Files (*.mod)",))
+
     def test_linux_still_uses_tk(self) -> None:
         fake_tk = mock.MagicMock()
         fake_dialogs = mock.MagicMock()
@@ -475,6 +484,7 @@ class WebDialogDispatchTests(unittest.TestCase):
         fake_tk.filedialog = fake_dialogs
         with mock.patch.object(gui.os, "name", "posix"), \
                 mock.patch.object(gui.sys, "platform", "linux"), \
+                mock.patch.dict(gui.os.environ, {"DISPLAY": ":0"}), \
                 mock.patch.dict(sys.modules, {"tkinter": fake_tk, "tkinter.filedialog": fake_dialogs}), \
                 mock.patch.object(native_dialogs, "mac_open_file") as mac_pick:
             api = self._api()
