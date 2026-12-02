@@ -997,6 +997,16 @@ snapshot or its recorded test count.
 | [E2482](2482-avcam-optical-calibration-writer-field-readback.md) | 2026-12-02 | Optical calibration writer fields and selector readback |
 | [E2483](2483-avcam-auxiliary-distortion-outputs-and-counter-centers.md) | 2026-12-02 | Auxiliary distortion outputs and counter-driven centers |
 | [E2484](2484-avcam-distortion-grid-child-numerical-contract.md) | 2026-12-02 | Numerical contract for the distortion grid child |
+| [E2485](2485-avcam-lens-distortion-parent-fallback-return.md) | 2026-12-02 | Lens-distortion fallback from the original call to both grid outputs |
+| [E2486](2486-avcam-white-balance-region-labels-and-first-cutoff.md) | 2026-12-02 | White-balance region labels and first smoothed cutoff across calibration banks |
+| [E2487](2487-avcam-white-balance-residual-votes-and-second-history.md) | 2026-12-02 | White-balance residual votes and second smoothed result |
+| [E2488](2488-avcam-white-balance-neighborhood-score-and-ordinary-return.md) | 2026-12-02 | White-balance neighborhood statistics and ordinary-bank return |
+| [E2489](2489-avcam-white-balance-overlap-ratio-and-alternate-return.md) | 2026-12-02 | Alternate white-balance bank overlap, ratio and return |
+| [E2490](2490-avcam-active-distortion-parent-return.md) | 2026-12-02 | Active distortion output from the original lens parent |
+| [E2491](2491-avcam-bank-change-history-reset.md) | 2026-12-02 | White-balance bank changes clear five histories before the next grid |
+| [E2492](2492-avcam-optical-focal-knot-indices-and-q16-fraction.md) | 2026-12-02 | Optical focal-knot indices and rounded Q16 fraction |
+| [E2493](2493-avcam-lens-feature-gates-without-override.md) | 2026-12-02 | Lens-grid selection with the coefficient override cleared |
+| [E2494](2494-avcam-white-balance-bank-switch-through-child-return.md) | 2026-12-02 | Switching white-balance banks through the native return |
 | [E1790](1790-avcam-main-yc-jpeg-request.md) | 2026-11-28 | Two original JPEG selectors and an exact source-format correction for the Main YC registrar. |
 | [E1789](1789-avcam-apsc-and-frame-size-crop.md) | 2026-11-28 | Original crop computation, checker gates and three named camera-setting diagnostics. |
 | [E1788](1788-avcam-color-lut-and-gamma-inverse.md) | 2026-11-28 | Original per-node color LUT packing and local inverse gamma interpolation against independent scalar formulas. |

@@ -1005,6 +1005,16 @@ records = [
   "E2482",
   "E2483",
   "E2484",
+  "E2485",
+  "E2486",
+  "E2487",
+  "E2488",
+  "E2489",
+  "E2490",
+  "E2491",
+  "E2492",
+  "E2493",
+  "E2494",
 ]
 
 [[entity]]
@@ -7381,3 +7391,73 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "The ordinary distortion export writes three words and preserves the mode-4/5 halfword. Independent sign and counter fixtures verify the alternate center cases. The combined receipts cover all 308 executable child instructions and support one child function upgrade."
 evidence = ["E2484"]
+
+[[claim]]
+id = "C705"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "From the original lens call and direct entry, six prepared records produce truncated eighth spacings, cleared 11 by 11 planes and a checked output descriptor. Twelve stock parent returns per extract cover the disabled fallback."
+evidence = ["E2485"]
+
+[[claim]]
+id = "C706"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The first matching region supplies each of 99 white-balance labels. Both calibration banks, signed slanted edges, halfword narrowing and strict first-output cutoff are verified in 63 observed cases and 63 hook-free controls per extract."
+evidence = ["E2486"]
+
+[[claim]]
+id = "C707"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The second white-balance history combines signed directional counts, their integer magnitude and an inverted Q8 ramp. Both threshold banks and the independent statistic pointer are checked in 45 observed cases and 45 hook-free controls per extract."
+evidence = ["E2487"]
+
+[[claim]]
+id = "C708"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The ordinary white-balance bank computes a 7 by 9 interior mean, 3 by 3 comparison score and five decision codes. All 20 observed cases and 20 hook-free controls per extract return through the original child epilogue and reproduce seven records."
+evidence = ["E2488"]
+
+[[claim]]
+id = "C709"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The alternate bank smooths a four-weight overlap and a separately normalized total ratio. Seventeen paired returns per stock extract verify both histories, strict versus inclusive cutoffs, the history latch gate and snapshot decisions."
+evidence = ["E2489"]
+
+[[claim]]
+id = "C710"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "From the original lens call and parent entry, three optical profiles distinguish the two configuration-word sources. Twelve active and 24 disabled parent returns per extract reproduce both planes, including border extrapolation on the active path."
+evidence = ["E2490"]
+
+[[claim]]
+id = "C711"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The stock change-of-bank call clears five Q16 histories and seeds the countdown and weighted pair. Eight switches, eight matches and two gate-clear controls per extract verify the resulting first grid score."
+evidence = ["E2491"]
+
+[[claim]]
+id = "C712"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The focal-knot helper returns two bracketing indices and a nearest-rounded Q16 fraction. Five original BL sites, both clamps, duplicate knots and every reachable instruction support one DECOMPILED to SPEC_READY function transition."
+evidence = ["E2492"]
+
+[[claim]]
+id = "C713"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "With the override cleared, the ordinary optical feature and request enable a nonzero grid through parent return. Modes 4 and 5 use a separate byte and execute 162 ordered stores with the tested zero centers."
+evidence = ["E2493"]
+
+[[claim]]
+id = "C714"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Fourteen full child returns per extract distinguish a bank switch from the matched-bank control. Reset changes later neighborhood or overlap scores and can change the countdown, result kind and snapshot decision."
+evidence = ["E2494"]

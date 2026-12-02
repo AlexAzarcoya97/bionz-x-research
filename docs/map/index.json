@@ -865,7 +865,13 @@
         "C2440",
         "C2452",
         "C2470",
-        "C2471"
+        "C2471",
+        "C2486",
+        "C2487",
+        "C2488",
+        "C2489",
+        "C2491",
+        "C2494"
       ],
       "inactive_claims": [
         "C7940"
@@ -1218,7 +1224,11 @@
         "C2481",
         "C2482",
         "C2483",
-        "C2484"
+        "C2484",
+        "C2485",
+        "C2490",
+        "C2492",
+        "C2493"
       ],
       "inactive_claims": []
     },
@@ -3748,7 +3758,17 @@
         "C701",
         "C702",
         "C703",
-        "C704"
+        "C704",
+        "C705",
+        "C706",
+        "C707",
+        "C708",
+        "C709",
+        "C710",
+        "C711",
+        "C712",
+        "C713",
+        "C714"
       ],
       "inactive_claims": [
         "R06",
@@ -25925,6 +25945,166 @@
         "status": "verified-offline"
       }
     ],
+    "E2485": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2485",
+        "file": "2485-avcam-lens-distortion-parent-fallback-return.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C705",
+        "file": "2485-avcam-lens-distortion-parent-fallback-return.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2486": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2486",
+        "file": "2486-avcam-white-balance-region-labels-and-first-cutoff.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C706",
+        "file": "2486-avcam-white-balance-region-labels-and-first-cutoff.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2487": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2487",
+        "file": "2487-avcam-white-balance-residual-votes-and-second-history.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C707",
+        "file": "2487-avcam-white-balance-residual-votes-and-second-history.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2488": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2488",
+        "file": "2488-avcam-white-balance-neighborhood-score-and-ordinary-return.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C708",
+        "file": "2488-avcam-white-balance-neighborhood-score-and-ordinary-return.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2489": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2489",
+        "file": "2489-avcam-white-balance-overlap-ratio-and-alternate-return.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C709",
+        "file": "2489-avcam-white-balance-overlap-ratio-and-alternate-return.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2490": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2490",
+        "file": "2490-avcam-active-distortion-parent-return.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C710",
+        "file": "2490-avcam-active-distortion-parent-return.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2491": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2491",
+        "file": "2491-avcam-bank-change-history-reset.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C711",
+        "file": "2491-avcam-bank-change-history-reset.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2492": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2492",
+        "file": "2492-avcam-optical-focal-knot-indices-and-q16-fraction.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C712",
+        "file": "2492-avcam-optical-focal-knot-indices-and-q16-fraction.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2493": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2493",
+        "file": "2493-avcam-lens-feature-gates-without-override.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C713",
+        "file": "2493-avcam-lens-feature-gates-without-override.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2494": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2494",
+        "file": "2494-avcam-white-balance-bank-switch-through-child-return.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C714",
+        "file": "2494-avcam-white-balance-bank-switch-through-child-return.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2701": [
       {
         "area": "qemu-a6400",
@@ -38189,6 +38369,46 @@
       "qemu-a6400"
     ],
     "2484-avcam-distortion-grid-child-numerical-contract.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2485-avcam-lens-distortion-parent-fallback-return.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2486-avcam-white-balance-region-labels-and-first-cutoff.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2487-avcam-white-balance-residual-votes-and-second-history.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2488-avcam-white-balance-neighborhood-score-and-ordinary-return.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2489-avcam-white-balance-overlap-ratio-and-alternate-return.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2490-avcam-active-distortion-parent-return.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2491-avcam-bank-change-history-reset.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2492-avcam-optical-focal-knot-indices-and-q16-fraction.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2493-avcam-lens-feature-gates-without-override.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2494-avcam-white-balance-bank-switch-through-child-return.md": [
       "imaging-pipeline",
       "qemu-a6400"
     ],
