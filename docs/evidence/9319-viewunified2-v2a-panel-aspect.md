@@ -23,11 +23,15 @@ claimed.
 | --- | ---: | --- |
 | `nflasha15_unpacked/lib/viewUnified2.so` (updater 2.00, `0700_part_image`) | 11,530,552 | `1e2867b6bff2d4fd4d3b93bacf8c7da0b9a86f266b4ba1763230e33badb6e7f2` |
 
-The hash is the map's `image_sha256`; addresses are file addresses (load base 0).
-Method: `tools.research.bl_disasm` (`--file` mode, capstone 5.0.7, Thumb-2) over the
-exact bodies, plus `struct` reads of `.dynsym`/`.dynstr`/`.rel.plt`/`.rel.dyn`/`.got`
-(vaddr >= 0x8B5660: file offset = vaddr - 0x8000, otherwise offset = vaddr) and
-whole-image word scans. Ghidra was not available; every statement below is from the
+The hash is the map's `image_sha256`. Addresses are ELF virtual addresses at
+load base 0. For file-backed bytes in the writable load segment, subtract
+`0x8000` from the virtual address. Addresses in the executable load segment
+equal their file offsets.
+
+The analysis used Capstone 5.0.7 through `tools.research.bl_disasm --file` for
+Thumb-2 bodies, plus `struct` reads of the symbol and relocation tables and
+the GOT. The import review checked relocations with `readelf -Wr` and decoded
+direct branches to both the ARM stub and the Thumb veneer. Ghidra was not available; every statement below is from the
 instruction stream, not decompiled C. Two read-only research subagents produced the
 aspect-table and tag-consumer legs; the export bodies, import bindings and the PLT
 decoder were re-derived and byte-verified by the lead.
@@ -36,7 +40,7 @@ decoder were re-derived and byte-verified by the lead.
 
 `.plt` starts with a 20-byte resolver at `0x14E46C` and holds 2,433 twelve-byte ARM
 stubs (`add ip,pc,#hi / add ip,ip,#lo / ldr pc,[ip,#off]!`), 958 of them preceded by a
-4-byte Thumb veneer (`46C04778`). Decoding every stub with ARM immediate rotation
+4-byte Thumb veneer (file bytes `78 47 C0 46`). Decoding every stub with ARM immediate rotation
 (data-processing `ror` for the two `add`s, plain 12-bit imm for the `ldr`) yields
 2,433/2,433 slots matching `.rel.plt` `r_offset`s. Cross-checked against the
 byte-verified stubs `0x14FD24`→`testmode_debugPrint`, `0x1549B4`→
@@ -47,16 +51,15 @@ byte-verified stubs `0x14FD24`→`testmode_debugPrint`, `0x1549B4`→
 
 ### `_ZN21CmnPanelCommonPattern11getInstanceEv` (0x002BF758, 112 B)
 
-`__cxa_guard`-protected singleton. Guard `0xB1BF38` (pool `0x0085C7D8`@0x002BF7A4 +
-pc). First call: `__cxa_guard_acquire` (PLT 0x1508E8); constructs via the 6-byte
-`CmnPanelCommonPattern::CmnPanelCommonPattern` at 0x002BF74E, which stores `movs r3,
-#0xff; str r3, [r0]` — the singleton word at `0xB1BF34` is initialized to `0xFF`;
-`__cxa_guard_release` (0x156344), then registers the deleting destructor (GOT slot
-0x947FAC, `R_ARM_RELATIVE` raw `0x2BF749` = the tail thunk of the 0x002BF744
-deleting-dtor) with `__aeabi_atexit` (PLT 0x1563BC) for the object at `0xB1BF34`,
-using the DSO handle/GOT-chain at `[0x9446A0+0x390C]` and `[0x9446A0+0x6018]`.
-Returns the object pointer (`0xB1BF34`) on every path. Exception path:
-`__cxa_guard_abort` + `__cxa_end_cleanup`.
+The guard at `0xB1BF38` protects the singleton word at `0xB1BF34`. The
+initialization path calls `__cxa_guard_acquire` (PLT `0x1508E8`), then the
+constructor at `0x2BF74E`, which stores `0xFF` in the singleton word. It calls
+`__cxa_guard_release` (PLT `0x156344`) and registers the cleanup callback with
+`__aeabi_atexit` (PLT `0x1563BC`). GOT slot `0x947FAC` has the
+`R_ARM_RELATIVE` addend `0x2BF749`, a Thumb pointer to the callback at
+`0x2BF748`. The callback returns without touching the object. GOT slot
+`0x94A6B8` supplies the DSO handle. The normal paths return `0xB1BF34`.
+The exception path calls `__cxa_guard_abort` and `__cxa_end_cleanup`.
 
 ### `_ZN21CmnPanelCommonPattern22getPanelDisplayPatternEv` (0x002BF8EC, 384 B)
 
@@ -80,17 +83,19 @@ the `.rodata` aspect tables directly** — it computes a selector from settings.
 
 ### `_ZN21CmnViewFeatureManager17isPanelAspect16_9Ev` (0x002FB768, 30 B)
 
-Tail: `bl 0x19D9E0; cmp r0,#2; beq ret1; sub ip,r0,#4; rsbs r0,ip,#0; adc r0,r0,ip`
-— helper 0x19D9E0 loads the `FeatureManager::TARGET_SETS_val` object through GOT slot
-`0x94CA74` (pool 0x7A6CB8 + pc, +0x83D4) and returns its byte at `+0x86`. The flag is
-**true iff that byte is 2 or 4** (the `rsbs/adc` carry idiom returns 1 exactly for
-r0-4 <= 0, i.e. r0 in {4} plus the explicit `cmp #2`).
+Helper `0x19D9E0` loads `FeatureManager::TARGET_SETS_val` through GOT slot
+`0x94CA74` and returns its byte at `+0x86`. The function returns 1 for byte
+value 2 via the explicit comparison. For other values, `rsbs` sets carry
+exactly when `byte - 4` is zero. The following `adc` adds that carry to
+the sum of `byte - 4` and its negation, so it returns 1 for byte value 4
+and 0 for every other value on this path.
 
 ### `ViewShootingInfoDispToInstance` (0x00163310, 36 B)
 
-Factory: `operator new(0x1AC)` (PLT 0x14F254 `_Znwj`), ctor 0x163154 (saves r1 in r5,
-passes it as the ctor's r1), returns the pointer; on allocation failure the cleanup
-tail frees via `_ZdlPv` (0x150794) + `__cxa_end_cleanup`. The ctor 0x163154 runs
+The factory calls `operator new(0x1AC)` (PLT `0x14F254`), forwards the saved
+`r1` to the constructor at `0x163154`, and returns the object pointer. If
+the constructor throws, the cleanup path calls `_ZdlPv` (PLT `0x150794`)
+and `__cxa_end_cleanup`. The constructor runs
 `ViewBaseProduct::ViewBaseProduct(ViewManager*)` (PLT 0x156298, r1 forwarded) and
 `WrapperSettingUtil::WrapperSettingUtil()` (PLT 0x153A34) on `this+0x140`, then
 installs three vtable pointers from GOT slot `0x949AEC` (`R_ARM_RELATIVE` raw
@@ -101,17 +106,18 @@ vt+8`, `[this+0x28] = vt+0x170`, `[this+0x140] = vt+0x180`, and finally
 ## Aspect-table and tag legs (subagent reports, spot-verified)
 
 - `0x77D090..0x77D74F` (.rodata): 54 rows × 4 f64 {x,y,w,h}, indexed
-  `table + 0x120*group + (row<<5)`. Sole direct reader: 0x2C1804 (unnamed, V9R) — the
-  `CmnViewAfDraw` AF-drag boundary checker, entered from
+  `table + 0x120*group + (row<<5)`. The `CmnViewAfDraw` AF-drag boundary
+  checker at `0x2C1804` reads this table. The checker is called from
   `setCoordinatesOnVdfForDrag`/`setDragBeganInfotoVDF`/`setDataforFlexNCenter`.
-- **Research-map claim refuted:** `0x2CC9B0`
-  (`CmnViewFocus::doConvertCoordOsdtoYuv`) does **not** read `0x77D090`. Its table
-  comes from `.bss` pointer `0xB2B530` (GOT slot 0x94D814), installed by the
-  `CmnViewFocus` constructor path 0x2CC6D8 → 0x2CC5E4 with the parallel table
-  `0x785158` in every `WrapperSettingUtil::getSetType` branch; seven converters in
-  the 0x2CC9B0..0x2D1747 family read it (`newX = (x-row.x)*640.0/row.w*10+0.5`,
-  `newY = (y-row.y)*480.0/row.h*10+0.5`, inverse in `doConvertCoordYuvToOsd`
-  0x2CCD20).
+- E0754's converter-table attribution is superseded. The converter at `0x2CC9B0` uses `0x785158`.
+  `CmnViewFocus::doConvertCoordOsdtoYuv` reads the table through the
+  `.bss` pointer `0xB2B530` and GOT slot `0x94D814`. The constructor path
+  `0x2CC6D8` → `0x2CC5E4` sets the pointer in each
+  `WrapperSettingUtil::getSetType` branch. Seven converters in the
+  `0x2CC9B0..0x2D1747` family read it. The forward conversion uses
+  `newX = (x-row.x)*640.0/row.w*10+0.5` and
+  `newY = (y-row.y)*480.0/row.h*10+0.5`. The inverse is
+  `doConvertCoordYuvToOsd` at `0x2CCD20`.
 - `0x7C35B4` (.rodata): u32 {x,y,w,h} rect blocks read by the widget-geometry family
   0x4F5A0C/0x4F593C/0x4F5ECC (+callers 0x4FA364/0x4FD784); the 31-row knob table at
   0x7C398C feeds the same family; no reader touches `0x77D090`, `0xB2B530` or any
@@ -127,15 +133,16 @@ vt+8`, `[this+0x28] = vt+0x170`, `[this+0x140] = vt+0x180`, and finally
 
 ## Import bindings
 
-- `_ZN11DefRootView18ActionEventMapBase13DispatchEventEm` (dynsym idx 606, `UND`):
-  one `R_ARM_JUMP_SLOT` (.rel.plt idx 784, GOT `0x9452EC`, ARM stub 0x150DEC behind
-  Thumb veneer 0x150DED). Whole-image scan: **no direct caller** — no BL/BLX to the
-  PLT entry, no word reference to the stub or slot outside the relocation itself.
-  Resolved but reachable only via dynamic dispatch from outside this library.
-- `_ZN4View20GetEventDispatchModeEv` (dynsym idx 54, `UND`): **no JUMP_SLOT** (no PLT
-  entry); 26 `R_ARM_GLOB_DAT` slots, all in `.data.rel.ro` (`0x8DC374..0x8DFA5C`) —
-  vtable slots consumed through virtual dispatch; no direct `.text` literal
-  reference exists.
+- `_ZN11DefRootView18ActionEventMapBase13DispatchEventEm` (dynsym 606, `UND`)
+  has one `R_ARM_JUMP_SLOT` at GOT address `0x9452EC` (`.rel.plt` entry 784).
+  The ARM stub starts at `0x150DEC`. The Thumb veneer starts at `0x150DE8`
+  and enters the ARM stub with `bx pc`. In `.text`, `BLX` instructions at
+  `0x2A93FA`, `0x2A9494`, and `0x2A992C` call the ARM stub. The `B.W`
+  at `0x2A942C` tail-branches to the Thumb veneer.
+- `_ZN4View20GetEventDispatchModeEv` (dynsym 54, `UND`) has 26
+  `R_ARM_ABS32` relocations and zero `R_ARM_JUMP_SLOT` relocations.
+  All 26 targets are vtable slots in `.data.rel.ro`, with addresses from
+  `0x8DC374` through `0x94447C`.
 
 ## Confirmed / not claimed
 

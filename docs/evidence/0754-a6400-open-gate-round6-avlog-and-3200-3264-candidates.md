@@ -596,10 +596,16 @@ Ordering and risk:
 
 ## 4. Movie rear-LCD aspect: `640x360` (16:9) versus `640x428` (3:2) (Observed)
 
+> **Correction (E9319).** The converter at `0x2CC9B0` uses the table at
+> `0x785158` through pointer `0xB2B530`. The AF-drag boundary checker at
+> `0x2C1804` reads `0x77D090`. The P1 proposals below alter the AF-drag
+> table. Their effect on the movie rear-LCD layout remains unverified.
+> [E9319 aspect table findings](9319-viewunified2-v2a-panel-aspect.md#aspect-table-and-tag-legs-subagent-reports-spot-verified)
+
 The box is not a constant. `viewUnified2.so` `.rodata` holds a **6 x 9 table of
-`{f64 x, f64 y, f64 w, f64 h}`** at VA/file `0x77D090..0x77D750` (group stride `0x120`, cell stride
-`0x20`), read by `0x2CC9B0` as `base + 0x120*group + 0x20*pattern` with `x` at `+0`, `y` at `+8`,
-`w` at `+0x10`, `h` at `+0x18`.
+`{f64 x, f64 y, f64 w, f64 h}`** starting at VA/file `0x77D090`. The cell address is
+`base + 0x120*group + 0x20*pattern`, with `x` at `+0`, `y` at `+8`, `w` at
+`+0x10`, and `h` at `+0x18`.
 
 ```
 0x77D090  (0.0, 26.0, 640.0, 428.0)   <- stock 3:2 cell
