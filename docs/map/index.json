@@ -2227,6 +2227,7 @@
         "C20",
         "C22",
         "C31",
+        "C38",
         "C35",
         "C36",
         "C37"
@@ -15537,6 +15538,13 @@
     ],
     "E0807": [
       {
+        "area": "mods",
+        "kind": "claim",
+        "id": "C38",
+        "file": "0807-ilce-7m3-mod-loader-v2-port-loads-smod-from-sd-in-qemu.md",
+        "status": "verified-offline"
+      },
+      {
         "area": "qemu-a6400",
         "kind": "claim",
         "id": "C935",
@@ -24855,6 +24863,15 @@
         "kind": "claim",
         "id": "C31",
         "file": "2766-mlv2-a7c-settextdirect-and-setmode-plt-offsets.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2768": [
+      {
+        "area": "mods",
+        "kind": "claim",
+        "id": "C38",
+        "file": "2768-ilce-7rm3a-mod-loader-v2-port.md",
         "status": "verified-offline"
       }
     ],
@@ -36245,6 +36262,9 @@
       "a6400a-acquisition"
     ],
     "2766-mlv2-a7c-settextdirect-and-setmode-plt-offsets.md": [
+      "mods"
+    ],
+    "2768-ilce-7rm3a-mod-loader-v2-port.md": [
       "mods"
     ],
     "2810-avcam-2e-audioip-9e64-span-and-page-coverage.md": [
