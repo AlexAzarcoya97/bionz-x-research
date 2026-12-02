@@ -31,7 +31,7 @@ class TestOgPatchSpecsA6100(unittest.TestCase):
         image = av_path.read_bytes()
 
         spec_a = og61.build_patch_a_spec(image)
-        self.assertEqual(len(spec_a.sites), 37)
+        self.assertEqual(len(spec_a.sites), 41)
         text_a = og61.format_spec(spec_a)
         self.assertIn("ORIL 0x035c6000 0x644f1000 0x000d0798", text_a)
         self.assertLess(len(text_a.encode("utf-8")), og61.RAM_PATCH_SPEC_BUF_SIZE)

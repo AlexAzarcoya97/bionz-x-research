@@ -508,6 +508,24 @@ def build_patch_a_spec(image: bytes, *, include_bss: bool = True) -> PatchSpec:
                 note=f"TIMING_NTSC[10] {label} 1820 -> 2275 (24p)",
             )
         )
+    # The 25p drive keys also select Mode 10, so PAL needs its own timing (same values as open_gate.c).
+    mode10_pal_va = TIMING_PAL_VA + 10 * TIMING_ROM_STRIDE
+    for off, stock_u32, patched_u32, label in (
+        (0x00, 660, 600, "h1"),
+        (0x04, 2180, 2400, "v1"),
+        (0x0C, 660, 600, "h2"),
+        (0x10, 2180, 2400, "v2"),
+    ):
+        sites.append(
+            PatchSite(
+                group="mode10_25p_timing_pal",
+                kind="U32",
+                va=mode10_pal_va + off,
+                stock=struct.pack("<I", stock_u32),
+                patched=struct.pack("<I", patched_u32),
+                note=f"TIMING_PAL[10] {label} {stock_u32} -> {patched_u32} (25p)",
+            )
+        )
     if include_bss:
         mode10_t14_va = RT_T14_VA + 10 * RT_T14_STRIDE
         for off, label in ((RT_T14_V1_OFF, "v1"), (RT_T14_V2_OFF, "v2")):
