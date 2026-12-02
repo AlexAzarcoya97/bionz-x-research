@@ -153,7 +153,6 @@ original bytes were executed in this slice.
 
 ## Ledger
 
-7 rows promoted in `docs/viewunified2-map/shards/V2A_panel_aspect_disp.json` (4
-exports + 2 imports + 2 tags = 8 rows; plus the `panel-aspect-tables-abi` contract)
-with this record's E-id; the V2A `functions` block moves
+9 rows promoted in `docs/viewunified2-map/shards/V2A_panel_aspect_disp.json` with
+this record's E-id (4 exports + 2 imports + 2 tags + the `panel-aspect-tables-abi` contract); the V2A `functions` block moves
 `unmapped 181 -> 177, decompiled 0 -> 4` (total 181 unchanged).
