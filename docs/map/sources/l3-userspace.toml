@@ -83,6 +83,7 @@ records = [
   "E8549",
   "E8550",
   "E8558",
+  "E8551",
 ]
 deep_reviewed = [
   "E0015-E0020",
@@ -1092,6 +1093,11 @@ entities = ["lib.libobj"]
 status = "verified-offline"
 text = "ModelClusterToInstance, ModelClusterIndexToInstance, ModelContentPositionToInstance, ModelFolderToInstance, ModelSelectFolderToInstance, ModelSelectEditToInstance, ModelDemoPbToInstance, ModelMvPbToInstance, ModelPanoramaPbToInstance, ModelRichSlideShowToInstance. Ten collection and playback model factories return their original allocation and store the second argument at +0x20. The common base initializes two state words to −10 and one to −1 before requesting a 16-byte clear. Ten O2A exports advance to DECOMPILED."
 evidence = ["E8558"]
+id = "C8551"
+entities = ["lib.libobj"]
+status = "verified-offline"
+text = "The nine MWF::ParamStd_Template scalar getter/setter pairs imported by libObj.so use a field at offset zero. All setters store the supplied 32-bit word. Boolean reads normalize the full word, plain char reads as unsigned, signed and unsigned byte and halfword reads extend their low bits, and int, unsigned int and pointer reads return the full word. E8551 verifies 170 original caller handoffs and matches 85 E2751 linked proofs to the libMWF.so accessors. Eighteen O9R imports advance to DECOMPILED."
+evidence = ["E8551"]
 
 [[frontier]]
 id = "F01"
