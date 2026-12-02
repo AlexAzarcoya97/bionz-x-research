@@ -124,6 +124,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get syncOff => 'Background sync is off.';
 
   @override
+  String get syncPausedAndroidLimit =>
+      'Android paused the sync for today: it had run in the background for too long. Tap Start to run it again.';
+
+  @override
+  String get syncPausedAndroidRefused =>
+      'Android did not let the sync run in the background. Tap Start to run it again.';
+
+  @override
+  String get syncPausedNoCamera =>
+      'No camera for 10 minutes, so the sync stopped to save battery. Tap Start when the camera is on.';
+
+  @override
   String syncFilesWaiting(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,

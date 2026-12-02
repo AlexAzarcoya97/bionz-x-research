@@ -31,9 +31,11 @@ class SyncActivity extends StatelessWidget {
     final live = s.serviceRunning && s.live.active;
     final Widget body;
     if (!s.serviceRunning) {
+      // Stopped by itself (Android's limit, no camera): says why.
+      final paused = l.syncPausedText(s);
       body = _Line(
-        dot: LabColors.tick,
-        text: l.syncOff,
+        dot: paused == null ? LabColors.tick : LabColors.warning,
+        text: paused ?? l.syncOff,
         trailing: TextLink(l.start, onTap: onStartService),
       );
     } else if (live) {
