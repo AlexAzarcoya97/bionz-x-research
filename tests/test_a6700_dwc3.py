@@ -27,7 +27,10 @@ DEVICE = ROOT / "emulators/qemu-a6700/hw/usb/cxd90045_dwc3.c"
 MACHINE = ROOT / "emulators/qemu-a6700/hw/arm/sony-a6700.c"
 INSTALL = ROOT / "emulators/qemu-a6700/install_machine.sh"
 A6400_OVERLAY = ROOT / "emulators/qemu-a6400/qemu-overlay/hw/usb/cxd90045_dwc3.c"
-A6400_OVERLAY_SHA256 = "0d17cee8a5130e918e3f4c38be52c934bac909f75fd58b5c55619e6f607c3103"
+# The a6700 port must not edit the a6400 overlay. The pin moves only with an
+# a6400 change of its own: E0818 (strict bulk OUT on odd physical resources)
+# replaced 0d17cee8… (E9283, E9296) with the hash below.
+A6400_OVERLAY_SHA256 = "ba4e30de2d286a83ea722460a2258d0d1fcfd192c3981e9844d6a227861aec49"
 
 
 def _read(path: Path) -> str:
