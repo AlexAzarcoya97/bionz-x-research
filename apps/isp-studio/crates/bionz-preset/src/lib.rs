@@ -705,10 +705,10 @@ pub fn known_target(key: &str) -> Option<TargetAddrs> {
             // prologue `2de9f04184b0044602af0846`, resume at 0x8425A4 (Thumb 0x0655A5A5).
             event_push_orig_bytes: "2de9f04184b0044602af0846",
             event_push_resume_va: 0x0655A5A5,
-            // `libObj.so` 60ffd2b0... file offset 0x5EC1C4 (ux::gfxeng::GraphicsEngine::checkResourceGc).
-            render_end_va: 0x063041C4,
-            render_end_orig_bytes: "b0b594b0044602af90f83830",
-            render_end_resume_va: 0x063041D1,
+            // `libObj.so` 60ffd2b0... file offset 0x711EC4 (dmpNative::InternalCmdUpdate::set_data).
+            render_end_va: 0x06429EC4,
+            render_end_orig_bytes: "2de9f04300f11405b7b08046",
+            render_end_resume_va: 0x06429ED1,
             oril_b8: 0x644D3380,
             oril_bc: 0x000CEE64,
             // VPH ch53 scanout bases in the packaged 8.2.5.7 boot (E9256, E0535).
