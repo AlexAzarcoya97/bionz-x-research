@@ -1176,7 +1176,9 @@
         "C2536",
         "C2537",
         "C2542",
-        "C2543"
+        "C2543",
+        "C2547",
+        "C2548"
       ],
       "inactive_claims": []
     },
@@ -1418,7 +1420,8 @@
         "C399",
         "C2534",
         "C2540",
-        "C2544"
+        "C2544",
+        "C2546"
       ],
       "inactive_claims": []
     },
@@ -3960,7 +3963,11 @@
         "C761",
         "C762",
         "C763",
-        "C764"
+        "C764",
+        "C765",
+        "C766",
+        "C767",
+        "C768"
       ],
       "inactive_claims": [
         "R06",
@@ -27214,6 +27221,63 @@
         "status": "verified-offline"
       }
     ],
+    "E2545": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C765",
+        "file": "2545-avcam-q12-lane-classifiers-and-signed-offsets.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2546": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2546",
+        "file": "2546-avcam-complemental-person-rectangle-and-face-exports.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C766",
+        "file": "2546-avcam-complemental-person-rectangle-and-face-exports.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2547": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2547",
+        "file": "2547-avcam-yc-capture-classifier-and-pair-publication.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C767",
+        "file": "2547-avcam-yc-capture-classifier-and-pair-publication.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2548": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2548",
+        "file": "2548-avcam-yc-iris-brackets-and-red-blue-coefficient-seeds.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C768",
+        "file": "2548-avcam-yc-iris-brackets-and-red-blue-coefficient-seeds.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2701": [
       {
         "area": "qemu-a6400",
@@ -40487,6 +40551,21 @@
       "qemu-a6400"
     ],
     "2544-avcam-af-position-copy-and-calibrated-direction.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2545-avcam-q12-lane-classifiers-and-signed-offsets.md": [
+      "qemu-a6400"
+    ],
+    "2546-avcam-complemental-person-rectangle-and-face-exports.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2547-avcam-yc-capture-classifier-and-pair-publication.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2548-avcam-yc-iris-brackets-and-red-blue-coefficient-seeds.md": [
       "imaging-pipeline",
       "qemu-a6400"
     ],

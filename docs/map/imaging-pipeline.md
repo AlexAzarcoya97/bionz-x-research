@@ -4,7 +4,7 @@
 
 - **Scope:** av-cam CC 3D LUT and gamma, the Arrivederci/ARRI color work, debayer/PSF/detail stages, RAW develop, IMX284, CXD90045 DFE sensor front-end (DrvSGC0, SyncSeq, DfeTop, SLVS-EC, RdcW0), Open Gate and high-bit-depth paths, AIF DMA, the RCRAW probes, and the candidate mobile GPU 36-exposure ARW roll pipelines (SpektraFilm and fotufilm-engine).
 - **Evidence span:** see record index; last reviewed 2026-12-01.
-- **Deep review:** 0 of 661 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 0 of 664 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -399,6 +399,8 @@ Current knowledge:
 - **C2537** `OFFLINE` Both photographic callers pass the source pointer and the six-byte destination to CalcAcmp. A six-byte prefix loads the mode from source +0x88 before the indexed prologue. Paired replays verify the returned destination through all six modes with zero additional grade movement. ([E2537](../evidence/2537-avcam-yc-acmp-native-entry-and-photographic-callers.md))
 - **C2542** `OFFLINE` Two stock caller windows produce the same 14-byte sharpening prefix under six modes. Both extractions verify all 162 ordinary instruction starts across the three calls and the preserved enable lane for unsupported request controls. One existing grade advances. ([E2542](../evidence/2542-avcam-sharpening-enable-low-pass-and-mask-records.md))
 - **C2543** `OFFLINE` Two stock callers receive the independently predicted three-state capture decision. One stores every result and the other preserves its existing byte on result 2. Both extractions cover all 153 native instruction starts and the widened threshold boundaries. ([E2543](../evidence/2543-avcam-lim28-capture-threshold-decision-and-publication.md))
+- **C2547** `OFFLINE` Stock YC callers reproduce the capture classifier, its threshold interpolator and two byte-pair publishers. Every reachable start in the four methods is accounted for, with native returns and independently predicted record fields. ([E2547](../evidence/2547-avcam-yc-capture-classifier-and-pair-publication.md))
+- **C2548** `OFFLINE` Both original YC callers produce the selected iris knot pair and red and blue coefficient seeds. An override byte of 0x80 selects the opposite clipping sign from an identically encoded direct input. Caller-generated counts of 11 and 16 reach both stock returns. ([E2548](../evidence/2548-avcam-yc-iris-brackets-and-red-blue-coefficient-seeds.md))
 
 ### <a id="img-frame-geometry"></a>Frame coordinates for distortion, subject detection, and exposure metering
 
@@ -622,6 +624,7 @@ Current knowledge:
 - **C2534** `OFFLINE` Three fixed S9R functions copy four rectangle halfwords and preserve the other destination fields. Six original photographic caller windows reproduce 384 returns with hooks and 384 without hooks per extraction. ([E2534](../evidence/2534-avcam-autofocus-rectangle-assignment-and-history-copies.md))
 - **C2540** `OFFLINE` One overlap scorer and one point-containment method return the predicted values from three original photographic caller windows. The native score uses the second rectangle as its denominator and its shifted numerator can wrap at photographic resolutions. ([E2540](../evidence/2540-avcam-af-rectangle-overlap-and-inclusive-point-membership.md))
 - **C2544** `OFFLINE` Four original AF call windows verify a typed unsigned point copy and all nine direction codes for calibrated coordinate deltas. Both stock extractions reproduce 4,708 returns per observation mode and distinguish the signed sibling through the packaged type identities. ([E2544](../evidence/2544-avcam-af-position-copy-and-calibrated-direction.md))
+- **C2546** `OFFLINE` Native constructors and two packaged class routes verify the width predicate, the four-halfword body frame and a face export covering 1,036 bytes across 41 regions. The replay compares the complete destination for accepted and rejected rectangles. ([E2546](../evidence/2546-avcam-complemental-person-rectangle-and-face-exports.md))
 
 ### <a id="img-panorama-geometry"></a>Panorama geometry records
 
@@ -1020,7 +1023,7 @@ Current knowledge:
 
 - **C0812-2** `OFFLINE` All 20 ZV-E10 2.03 .data/vtable slot pointers in ZVE10-Plugin zvp_craw_shm.h match local ZV-E10 2.03 av-cam.bin (20/20, image end 0x646430AC). The 8 corresponding class/module strings (SplitEEController, EEController, SplitCapController, Sequence_Movie.cpp, RdcW0, RdcW1, CamAif, hsMovieRec) are present in ILCE-6400 2.00 (0x63EA1C63..0x63F163AC, end 0x645ACE98) and ILCE-6400A 1.01 (0x63EBB986..0x63F30483, end 0x645D106C) at build-specific VMAs. ([E0812](../evidence/0812-zve10-plugin-cxd90045-cross-body-contract-verification.md))
 
-## Record index (661 files)
+## Record index (664 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -1601,6 +1604,9 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E2542](../evidence/2542-avcam-sharpening-enable-low-pass-and-mask-records.md) |  | Sharpening enable, low-pass and mask records in both photographic callers |  | Set `IMAGE_A` and `IMAGE_B` to two separate extractions of the stock ILCE-6400 v2.00 image. Both have 16,674,456 bytes and SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`, loaded at `0x635c6000 |
 | [E2543](../evidence/2543-avcam-lim28-capture-threshold-decision-and-publication.md) |  | Lim28 capture threshold decision and publication |  | Set `IMAGE_A` and `IMAGE_B` to two separate extractions of the stock ILCE-6400 v2.00 image. Both have 16,674,456 bytes and SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`, loaded at `0x635c6000 |
 | [E2544](../evidence/2544-avcam-af-position-copy-and-calibrated-direction.md) |  | AF position copy and calibrated direction selection |  | Set `IMAGE_A` and `IMAGE_B` to two separate extractions of the stock ILCE-6400 v2.00 image. Both have 16,674,456 bytes and SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`, loaded at `0x635c6000 |
+| [E2546](../evidence/2546-avcam-complemental-person-rectangle-and-face-exports.md) |  | ComplementalPerson rectangle availability and face and body exports |  | 0x63d9bc8e` constructs a temporary unsigned frame, calls the source object's virtual slot +8, and returns one precisely when the temporary's u16 width at +8 is nonzero. Height and origin do not enter the predicate. In th / The corrected index has one fixed prologue per row, assigned to S9R. All three native instruction bodies and fixed indexed spans occur once in the stock bytes. The last two methods have genuine class-table witnesses and  |
+| [E2547](../evidence/2547-avcam-yc-capture-classifier-and-pair-publication.md) |  | YC capture classification, threshold interpolation and pair publication |  | Set `IMAGE_A` and `IMAGE_B` to two separate extractions of the stock ILCE-6400 v2.00 image. Both have 16,674,456 bytes and SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`, loaded at `0x635c6000 |
+| [E2548](../evidence/2548-avcam-yc-iris-brackets-and-red-blue-coefficient-seeds.md) |  | YC iris brackets and red and blue coefficient seeds |  | Set `IMAGE_A` and `IMAGE_B` to two separate extractions of the stock ILCE-6400 v2.00 image. Both have 16,674,456 bytes and SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`, loaded at `0x635c6000 |
 | [E5000](../evidence/5000-avcam-s2c-mif-pages-and-isp-contracts.md) | 2026-11-29 | S2C MIF0/MIF1 register pages (`0xF3122000`, `0xF3123000`) and 13 ISP/checker function contracts |  |  |
 | [E5001](../evidence/5001-avcam-s2c-aif-pqd-pages-and-trk-contracts.md) | 2026-11-29 | S2C AIF0/AIF1 (`0xF3002000`, `0xF3102000`) & PQD0/PQD1 (`0xF3015000`, `0xF3115000`) register contracts and 9 S2C functions |  |  |
 | [E5002](../evidence/5002-avcam-s2c-iif-arc-and-camcore-subblock-contracts.md) | 2026-11-29 | S2C IIF0/IIF1 (`0xF3120000`, `0xF3121000`), ARC0/ARC1 (`0xF3011000`, `0xF3111000`), & CamCore Sub-Block (`0xF300C000`, `0xF300D000`) Contracts and 8 S2C Functions |  |  |

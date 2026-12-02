@@ -643,6 +643,9 @@ records = [
   "E2542",
   "E2543",
   "E2544",
+  "E2546",
+  "E2547",
+  "E2548",
 ]
 
 [[entity]]
@@ -5233,3 +5236,24 @@ entities = ["img.fc-region-geometry"]
 status = "verified-offline"
 text = "Four original AF call windows verify a typed unsigned point copy and all nine direction codes for calibrated coordinate deltas. Both stock extractions reproduce 4,708 returns per observation mode and distinguish the signed sibling through the packaged type identities."
 evidence = ["E2544"]
+
+[[claim]]
+id = "C2546"
+entities = ["img.fc-region-geometry"]
+status = "verified-offline"
+text = "Native constructors and two packaged class routes verify the width predicate, the four-halfword body frame and a face export covering 1,036 bytes across 41 regions. The replay compares the complete destination for accepted and rejected rectangles."
+evidence = ["E2546"]
+
+[[claim]]
+id = "C2547"
+entities = ["img.yc-parameters"]
+status = "verified-offline"
+text = "Stock YC callers reproduce the capture classifier, its threshold interpolator and two byte-pair publishers. Every reachable start in the four methods is accounted for, with native returns and independently predicted record fields."
+evidence = ["E2547"]
+
+[[claim]]
+id = "C2548"
+entities = ["img.yc-parameters"]
+status = "verified-offline"
+text = "Both original YC callers produce the selected iris knot pair and red and blue coefficient seeds. An override byte of 0x80 selects the opposite clipping sign from an identically encoded direct input. Caller-generated counts of 11 and 16 reach both stock returns."
+evidence = ["E2548"]
