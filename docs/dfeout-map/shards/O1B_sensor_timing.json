@@ -3729,8 +3729,10 @@
       "va": "0x63ef3fa1",
       "keyword": "frame is not started",
       "referencing_functions": [],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
     },
     {
       "va": "0x63ef44a3",
@@ -3757,8 +3759,10 @@
       "va": "0x63ef5aff",
       "keyword": "p2s_",
       "referencing_functions": [],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
     },
     {
       "va": "0x63ef5b35",
@@ -3766,8 +3770,10 @@
       "referencing_functions": [
         "0x6378b378"
       ],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
     },
     {
       "va": "0x63ef5be8",
@@ -3775,8 +3781,10 @@
       "referencing_functions": [
         "0x6378b3f4"
       ],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
     },
     {
       "va": "0x63ef7662",
@@ -3800,8 +3808,10 @@
       "referencing_functions": [
         "0x638a77b0"
       ],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
     },
     {
       "va": "0x63f0614b",
@@ -3809,8 +3819,10 @@
       "referencing_functions": [
         "0x638a77b0"
       ],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
     },
     {
       "va": "0x63f061c1",
@@ -3818,15 +3830,19 @@
       "referencing_functions": [
         "0x638a7908"
       ],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
     },
     {
       "va": "0x63f061e0",
       "keyword": "sgc1",
       "referencing_functions": [],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
     },
     {
       "va": "0x63f06292",
@@ -3834,8 +3850,10 @@
       "referencing_functions": [
         "0x638a8340"
       ],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
     },
     {
       "va": "0x63f06974",
