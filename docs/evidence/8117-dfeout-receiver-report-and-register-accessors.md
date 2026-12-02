@@ -111,3 +111,16 @@ last number is the one-based variadic argument, with position 4 at [sp].
 | `0xfc0f00a4` | `+0x0a4` | `0x6377de7c` / `0x6377deaa` / `0x63ef2361` / 11 | — |
 | `0xfc0f00a8` | `+0x0a8` | `0x6377de88` / `0x6377deaa` / `0x63ef2361` / 13 | — |
 | `0xfc0f00ac` | `+0x0ac` | `0x6377de94` / `0x6377deaa` / `0x63ef2361` / 15 | — |
+
+### Registers `0xfc0f00b0..0xfc0f014c`
+
+| Register | Receiver page offset | Diagnostic load / call / format / argument | Other original accessor |
+| --- | --- | --- | --- |
+| `0xfc0f00b0` | `+0x0b0` | `0x6377deea` / `0x6377def4` / `0x63ef23dd` / 1 | `0x6378a85c` returns the word read at `0x6378a85e`. |
+| `0xfc0f00b4` | `+0x0b4` | `0x6377def2` / `0x6377def4` / `0x63ef23dd` / 3 | — |
+| `0xfc0f00b8` | `+0x0b8` | `0x6377deba` / `0x6377def4` / `0x63ef23dd` / 5 | `0x6378a868` returns the word read at `0x6378a86a`. |
+| `0xfc0f00bc` | `+0x0bc` | `0x6377dec6` / `0x6377def4` / `0x63ef23dd` / 7 | — |
+| `0xfc0f00c0` | `+0x0c0` | `0x6377ded2` / `0x6377def4` / `0x63ef23dd` / 9 | — |
+| `0xfc0f00c4` | `+0x0c4` | `0x6377dede` / `0x6377def4` / `0x63ef23dd` / 11 | `0x6378a874` writes r0 at `0x6378a876`. |
+| `0xfc0f00c8` | `+0x0c8` | — | `0x6378a880` writes r0 at `0x6378a882`. |
+| `0xfc0f014c` | `+0x14c` | — | `0x6378a940` writes r0 at `0x6378a942`. |
