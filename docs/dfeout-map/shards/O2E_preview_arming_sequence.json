@@ -20,7 +20,8 @@
       "description": "Call chain from the live-view / mode-change root to every O1/O2 writer, with order",
       "state": "LOCATED",
       "evidence": [
-        "E8109"
+        "E8109",
+        "E8111"
       ]
     },
     {

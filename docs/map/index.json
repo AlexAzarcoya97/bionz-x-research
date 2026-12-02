@@ -1566,7 +1566,8 @@
         "C8107",
         "C8108",
         "C8109",
-        "C8110"
+        "C8110",
+        "C8111"
       ],
       "inactive_claims": []
     },
@@ -28287,6 +28288,13 @@
         "id": "C8109",
         "file": "8100-dfeout-o2b-outsgc-mwrap-object-base-census.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C8111",
+        "file": "8100-dfeout-o2b-outsgc-mwrap-object-base-census.md",
+        "status": "verified-offline"
       }
     ],
     "E8101": [
@@ -28417,6 +28425,13 @@
         "id": "C8110",
         "file": "8109-dfeout-o2e-channel-start-order.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C8111",
+        "file": "8109-dfeout-o2e-channel-start-order.md",
+        "status": "verified-offline"
       }
     ],
     "E8110": [
@@ -28425,6 +28440,22 @@
         "kind": "claim",
         "id": "C8110",
         "file": "8110-dfeout-o2e-resources-and-default-start-order.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C8111",
+        "file": "8110-dfeout-o2e-resources-and-default-start-order.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E8111": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C8111",
+        "file": "8111-dfeout-o2e-resource-acquire.md",
         "status": "verified-offline"
       }
     ],
@@ -36720,6 +36751,9 @@
       "imaging-pipeline"
     ],
     "8110-dfeout-o2e-resources-and-default-start-order.md": [
+      "imaging-pipeline"
+    ],
+    "8111-dfeout-o2e-resource-acquire.md": [
       "imaging-pipeline"
     ],
     "8501-libobj-o1b-viewbase-model-bridge.md": [
