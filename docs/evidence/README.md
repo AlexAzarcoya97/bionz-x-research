@@ -1063,6 +1063,12 @@ snapshot or its recorded test count.
 | [E2514](2514-avcam-yc-byte-and-halfword-calibration-interpolators.md) | 2026-12-02 | YC byte and halfword calibration interpolation |
 | [E2515](2515-avcam-yc-four-knot-calibration-record-composition.md) | 2026-12-02 | Four-knot YC calibration record composition |
 | [E2516](2516-avcam-reciprocal-color-table-reader-and-pair-normalization.md) | 2026-12-02 | Reciprocal color table reader and pair normalization |
+| [E2549](2549-avcam-movie-noise-reduction-selector-and-coefficient-records.md) | 2026-12-03 | Movie noise-reduction selector, calibration pairs and coordinates |
+| [E2550](2550-avcam-signed-autofocus-frame-containment-scale-and-placement.md) | 2026-12-03 | Signed autofocus frame containment, scale, placement and square sizing |
+| [E2551](2551-avcam-optical-distance-code-and-signed-coordinate-rescaling.md) | 2026-12-03 | Optical distance code and signed coordinate rescaling |
+| [E2552](2552-avcam-yc-signed-curves-and-wide-calibration-interpolation.md) | 2026-12-03 | Signed and wide YC calibration interpolation through original numerical callers |
+| [E2553](2553-avcam-optical-focal-pair-and-range-classification.md) | 2026-12-03 | Lens focal-range classification and rounded focal-pair publication |
+| [E2554](2554-avcam-signed-division-result-words-in-yc-calibration.md) | 2026-12-03 | Signed quotient and remainder return words in two YC calibration curves |
 | [E1790](1790-avcam-main-yc-jpeg-request.md) | 2026-11-28 | Two original JPEG selectors and an exact source-format correction for the Main YC registrar. |
 | [E1789](1789-avcam-apsc-and-frame-size-crop.md) | 2026-11-28 | Original crop computation, checker gates and three named camera-setting diagnostics. |
 | [E1788](1788-avcam-color-lut-and-gamma-inverse.md) | 2026-11-28 | Original per-node color LUT packing and local inverse gamma interpolation against independent scalar formulas. |
