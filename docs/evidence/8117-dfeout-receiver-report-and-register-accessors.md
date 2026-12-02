@@ -85,3 +85,16 @@ last number is the one-based variadic argument, with position 4 at [sp].
 | `0xfc0f0060` | `+0x060` | `0x6377de20` / `0x6377de48` / `0x63ef22fa` / 9 | `0x6378a7d8` writes r0 at `0x6378a7da`. |
 | `0xfc0f0064` | `+0x064` | — | `0x6378a7e4` writes r0 at `0x6378a7e6`. |
 | `0xfc0f0068` | `+0x068` | — | `0x6378a7f0` writes r0 at `0x6378a7f2`. |
+
+### Registers `0xfc0f006c..0xfc0f0088`
+
+| Register | Receiver page offset | Diagnostic load / call / format / argument | Other original accessor |
+| --- | --- | --- | --- |
+| `0xfc0f006c` | `+0x06c` | — | `0x6378a7fc` writes r0 at `0x6378a7fe`. |
+| `0xfc0f0070` | `+0x070` | — | `0x6378a808` writes r0 at `0x6378a80a`. |
+| `0xfc0f0074` | `+0x074` | — | `0x6378a814` writes r0 at `0x6378a816`. |
+| `0xfc0f0078` | `+0x078` | `0x6377de26` / `0x6377de48` / `0x63ef22fa` / 10 | — |
+| `0xfc0f007c` | `+0x07c` | `0x6377de32` / `0x6377de48` / `0x63ef22fa` / 12 | `0x6378a820` returns the word read at `0x6378a822`. |
+| `0xfc0f0080` | `+0x080` | `0x6377dea0` / `0x6377deaa` / `0x63ef2361` / 1 | — |
+| `0xfc0f0084` | `+0x084` | — | `0x6378a82c` writes r0 at `0x6378a82e`. |
+| `0xfc0f0088` | `+0x088` | `0x6377dea8` / `0x6377deaa` / `0x63ef2361` / 3 | `0x6378a838` writes r0 at `0x6378a83a`. |
