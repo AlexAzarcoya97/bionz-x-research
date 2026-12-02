@@ -2731,9 +2731,10 @@
       "vaddr": "0x00400716",
       "size": 16,
       "cpp_class": "GEN_ContentsListBase",
-      "state": "DECOMPILED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E2749"
+        "E2749",
+        "E8580"
       ]
     },
     {
@@ -2741,9 +2742,10 @@
       "vaddr": "0x00400726",
       "size": 76,
       "cpp_class": "GEN_ContentsListBase",
-      "state": "DECOMPILED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E2749"
+        "E2749",
+        "E8581"
       ]
     },
     {
@@ -2751,33 +2753,40 @@
       "vaddr": "0x00400772",
       "size": 34,
       "cpp_class": "GEN_ContentsListBase",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8580"
+      ]
     },
     {
       "symbol": "_ZN20GEN_ContentsListBase16setPreContentsIDEP14PrmCntInfoList",
       "vaddr": "0x00400794",
       "size": 34,
       "cpp_class": "GEN_ContentsListBase",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8580"
+      ]
     },
     {
       "symbol": "_ZN20GEN_ContentsListBase24convGridListNo2ContentIDEi",
       "vaddr": "0x004007c6",
       "size": 18,
       "cpp_class": "GEN_ContentsListBase",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8581"
+      ]
     },
     {
       "symbol": "_ZN20GEN_ContentsListBase25convDispAreaNoToContentIDEjP14PrmCntInfoList",
       "vaddr": "0x004007d8",
       "size": 94,
       "cpp_class": "GEN_ContentsListBase",
-      "state": "DECOMPILED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E2749"
+        "E2749",
+        "E8581"
       ]
     },
     {
@@ -2785,9 +2794,10 @@
       "vaddr": "0x00400836",
       "size": 32,
       "cpp_class": "GEN_ContentsListBase",
-      "state": "DECOMPILED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E2749"
+        "E2749",
+        "E8581"
       ]
     },
     {
@@ -2849,9 +2859,10 @@
       "vaddr": "0x00400ffc",
       "size": 16,
       "cpp_class": "GEN_GridListContent",
-      "state": "DECOMPILED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E2749"
+        "E2749",
+        "E8580"
       ]
     },
     {
@@ -2859,9 +2870,10 @@
       "vaddr": "0x0040100c",
       "size": 76,
       "cpp_class": "GEN_GridListContent",
-      "state": "DECOMPILED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E2749"
+        "E2749",
+        "E8581"
       ]
     },
     {
@@ -2869,25 +2881,30 @@
       "vaddr": "0x00401058",
       "size": 48,
       "cpp_class": "GEN_GridListContent",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8580"
+      ]
     },
     {
       "symbol": "_ZN19GEN_GridListContent16setPreContentsIDEP14PrmCntInfoList",
       "vaddr": "0x00401088",
       "size": 48,
       "cpp_class": "GEN_GridListContent",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8580"
+      ]
     },
     {
       "symbol": "_ZN19GEN_GridListContent25convDispAreaNo2GridListNoEi",
       "vaddr": "0x004010b8",
       "size": 16,
       "cpp_class": "GEN_GridListContent",
-      "state": "DECOMPILED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E2749"
+        "E2749",
+        "E8580"
       ]
     },
     {
@@ -2895,8 +2912,10 @@
       "vaddr": "0x004010c8",
       "size": 18,
       "cpp_class": "GEN_GridListContent",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8581"
+      ]
     },
     {
       "symbol": "_ZN19GEN_GridListContent25convDispAreaNoToContentIDEjP14PrmCntInfoList",
@@ -2905,7 +2924,8 @@
       "cpp_class": "GEN_GridListContent",
       "state": "DECOMPILED",
       "evidence": [
-        "E2749"
+        "E2749",
+        "E8581"
       ]
     },
     {
@@ -2913,9 +2933,10 @@
       "vaddr": "0x00401132",
       "size": 32,
       "cpp_class": "GEN_GridListContent",
-      "state": "DECOMPILED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E2749"
+        "E2749",
+        "E8581"
       ]
     },
     {
