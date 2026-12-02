@@ -1615,7 +1615,8 @@
         "C8153",
         "C8154",
         "C8155",
-        "C8156"
+        "C8156",
+        "C8157"
       ],
       "inactive_claims": []
     },
@@ -28833,6 +28834,13 @@
         "id": "C8135",
         "file": "8135-dfeout-sensor-mode-wire-payloads.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C8157",
+        "file": "8135-dfeout-sensor-mode-wire-payloads.md",
+        "status": "verified-offline"
       }
     ],
     "E8136": [
@@ -28957,6 +28965,13 @@
         "id": "C8148",
         "file": "8148-dfeout-stock-p2s-and-receiver.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C8157",
+        "file": "8148-dfeout-stock-p2s-and-receiver.md",
+        "status": "verified-offline"
       }
     ],
     "E8149": [
@@ -29056,6 +29071,15 @@
         "kind": "claim",
         "id": "C8156",
         "file": "8156-dfeout-receiver-lane-count-and-mode-class.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E8157": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C8157",
+        "file": "8157-dfeout-p2s-events-and-first-arm.md",
         "status": "verified-offline"
       }
     ],
@@ -37582,6 +37606,9 @@
       "imaging-pipeline"
     ],
     "8156-dfeout-receiver-lane-count-and-mode-class.md": [
+      "imaging-pipeline"
+    ],
+    "8157-dfeout-p2s-events-and-first-arm.md": [
       "imaging-pipeline"
     ],
     "8501-libobj-o1b-viewbase-model-bridge.md": [

@@ -507,6 +507,7 @@ records = [
   "E8154",
   "E8155",
   "E8156",
+  "E8157",
   "E8111",
 ]
 
@@ -4153,3 +4154,10 @@ entities = ["img.dfe-sgc0-syncseq"]
 status = "verified-offline"
 text = "The ILCE-6400 schematic routes eight differential pairs in two groups. All 19 original receiver modes select eight lanes. A single-field differential reproduces masks for eight, six, four, two and one. A separate native lookup distinguishes three mode classes and the original initializer publishes them in the mode packet. Varying the class changes the exported value with identical MIF setup stores. One class covers different sensor precisions."
 evidence = ["E8131", "E8150", "E8156"]
+
+[[claim]]
+id = "C8157"
+entities = ["img.dfe-sgc0-syncseq"]
+status = "verified-offline"
+text = "The original P2S interrupt callback releases the firmware event wait for both explicit transfer triggers. All 19 native sensor-mode calls return with three payloads and four successful waits. Two packaged guest boots issue 12 and 15 uploads before the first observed OfSgc0 start. The software sequence does not measure optical output or when the sensor applied a command."
+evidence = ["E8135", "E8148", "E8157"]
