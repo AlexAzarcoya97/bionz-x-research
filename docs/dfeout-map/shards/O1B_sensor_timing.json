@@ -3866,8 +3866,10 @@
       "va": "0x63f0b991",
       "keyword": "sgc1",
       "referencing_functions": [],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
     },
     {
       "va": "0x63f0b9e8",
@@ -3875,8 +3877,10 @@
       "referencing_functions": [
         "0x638ca008"
       ],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
     },
     {
       "va": "0x63f0bd9c",
@@ -3884,8 +3888,10 @@
       "referencing_functions": [
         "0x638cae38"
       ],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
     },
     {
       "va": "0x63f0bfdd",
@@ -3893,8 +3899,10 @@
       "referencing_functions": [
         "0x638cc828"
       ],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
     },
     {
       "va": "0x63f0e1a6",
@@ -3902,8 +3910,10 @@
       "referencing_functions": [
         "0x638d9964"
       ],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
     },
     {
       "va": "0x63f0eb10",
@@ -3911,8 +3921,10 @@
       "referencing_functions": [
         "0x638dbfa0"
       ],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
     },
     {
       "va": "0x63f0eb76",
@@ -3920,22 +3932,28 @@
       "referencing_functions": [
         "0x638dbfa0"
       ],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
     },
     {
       "va": "0x63f11a9d",
       "keyword": "sgc1",
       "referencing_functions": [],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
     },
     {
       "va": "0x63f16ea3",
       "keyword": "sgc1",
       "referencing_functions": [],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
     },
     {
       "va": "0x63f3d5a3",
