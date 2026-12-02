@@ -851,9 +851,10 @@
       "constant_values": [
         "0x00000000"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8108"
+        "E8108",
+        "E8125"
       ]
     },
     {
@@ -865,9 +866,10 @@
       "constant_values": [
         "0x00040001"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8108"
+        "E8108",
+        "E8125"
       ]
     },
     {
@@ -880,9 +882,10 @@
         "0x011f0117",
         "0x031a0312"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8108"
+        "E8108",
+        "E8125"
       ]
     },
     {
@@ -894,9 +897,10 @@
       "constant_values": [
         "0x00000000"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8108"
+        "E8108",
+        "E8125"
       ]
     },
     {
@@ -908,9 +912,10 @@
       "constant_values": [
         "0x00000000"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8108"
+        "E8108",
+        "E8125"
       ]
     },
     {
@@ -922,9 +927,10 @@
       "constant_values": [
         "0x00000000"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8108"
+        "E8108",
+        "E8125"
       ]
     },
     {
@@ -936,9 +942,10 @@
       "constant_values": [
         "0x00000000"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8108"
+        "E8108",
+        "E8125"
       ]
     },
     {
@@ -950,9 +957,10 @@
       "constant_values": [
         "0x00000000"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8108"
+        "E8108",
+        "E8125"
       ]
     },
     {
@@ -964,9 +972,10 @@
       "constant_values": [
         "0x00000000"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8108"
+        "E8108",
+        "E8125"
       ]
     },
     {
