@@ -671,6 +671,12 @@ records = [
   "E2571",
   "E2572",
   "E2573",
+  "E2574",
+  "E2575",
+  "E2576",
+  "E2577",
+  "E2578",
+  "E2579",
 ]
 
 [[entity]]
@@ -5457,3 +5463,45 @@ entities = ["img.yc-parameters"]
 status = "verified-offline"
 text = "Both original dispatch sites reach lens-mount profile generation. Across the six ordinary context values and all five stock curves, 756 frames per extraction reproduce the copied tables, transformed halfwords and the original arguments to the scalar helpers."
 evidence = ["E2573"]
+
+[[claim]]
+id = "C2574"
+entities = ["img.yc-parameters"]
+status = "verified-offline"
+text = "Both original dispatch sites return after the 14-knot profile search and 32-column coefficient calculation. The three positive-denominator layouts reproduce four original output banks in 756 observed and 756 hook-free returns per stock extract."
+evidence = ["E2574"]
+
+[[claim]]
+id = "C2575"
+entities = ["img.fc-makernote"]
+status = "verified-offline"
+text = "Both MakerNote parents return the independently calculated 552-byte record. Empty and full banks, all thirteen three-key orderings and duplicate payload keys are covered across 832 observed and 832 hook-free returns per extraction."
+evidence = ["E2575"]
+
+[[claim]]
+id = "C2576"
+entities = ["img.yc-parameters"]
+status = "verified-offline"
+text = "Two halfword knot-search routines and a capture noise-reduction adjustment produce the independently predicted results at their original call sites. Each extract gives 7,792 observed caller windows and 7,792 hook-free controls."
+evidence = ["E2576"]
+
+[[claim]]
+id = "C2577"
+entities = ["img.fc-region-geometry"]
+status = "verified-offline"
+text = "Five original callers reproduce the full rectangle decision. The sample vote, stock extent provider, default tolerance and strict unsigned edges yield 630 numerical returns per stock extract, with matching hook-free results."
+evidence = ["E2577"]
+
+[[claim]]
+id = "C2578"
+entities = ["img.fc-region-geometry"]
+status = "verified-offline"
+text = "The original photographic request copy feeds the candidate selector. It tests half-open or scale-adjusted inclusive rectangles, retains the nearest accepted center, and publishes the selected record. Both extracts reproduce 854 complete owner returns per profile."
+evidence = ["E2578"]
+
+[[claim]]
+id = "C2579"
+entities = ["img.yc-parameters"]
+status = "verified-offline"
+text = "Two original shading calls verify classifier thresholds, 32-cell coefficient rows, four output banks and four auxiliary record layouts. Each stock extraction produced 1,494 observed and 1,494 hook-free returns across two independent fixture sets."
+evidence = ["E2579"]

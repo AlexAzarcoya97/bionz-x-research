@@ -1200,7 +1200,10 @@
         "C2570",
         "C2571",
         "C2572",
-        "C2573"
+        "C2573",
+        "C2574",
+        "C2576",
+        "C2579"
       ],
       "inactive_claims": []
     },
@@ -1342,7 +1345,8 @@
         "C291",
         "C2409",
         "C2450",
-        "C2454"
+        "C2454",
+        "C2575"
       ],
       "inactive_claims": []
     },
@@ -1445,7 +1449,9 @@
         "C2544",
         "C2546",
         "C2550",
-        "C2561"
+        "C2561",
+        "C2577",
+        "C2578"
       ],
       "inactive_claims": []
     },
@@ -4017,7 +4023,13 @@
         "C790",
         "C791",
         "C792",
-        "C793"
+        "C793",
+        "C794",
+        "C795",
+        "C796",
+        "C797",
+        "C798",
+        "C799"
       ],
       "inactive_claims": [
         "R06",
@@ -27728,6 +27740,102 @@
         "status": "verified-offline"
       }
     ],
+    "E2574": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2574",
+        "file": "2574-avcam-lens-shading-profile-search-and-bank-publication.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C794",
+        "file": "2574-avcam-lens-shading-profile-search-and-bank-publication.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2575": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2575",
+        "file": "2575-avcam-makernote-history-order-and-complete-parent-returns.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C795",
+        "file": "2575-avcam-makernote-history-order-and-complete-parent-returns.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2576": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2576",
+        "file": "2576-avcam-yc-knot-bracket-selection-and-capture-adjustment.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C796",
+        "file": "2576-avcam-yc-knot-bracket-selection-and-capture-adjustment.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2577": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2577",
+        "file": "2577-avcam-autofocus-sample-vote-through-rectangle-extent-decision.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C797",
+        "file": "2577-avcam-autofocus-sample-vote-through-rectangle-extent-decision.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2578": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2578",
+        "file": "2578-avcam-autofocus-candidate-selection-and-rectangle-publication.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C798",
+        "file": "2578-avcam-autofocus-candidate-selection-and-rectangle-publication.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2579": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2579",
+        "file": "2579-avcam-lens-shading-calibration-thresholds-and-auxiliary-records.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C799",
+        "file": "2579-avcam-lens-shading-calibration-thresholds-and-auxiliary-records.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2701": [
       {
         "area": "qemu-a6400",
@@ -41116,6 +41224,30 @@
       "qemu-a6400"
     ],
     "2573-avcam-lens-mount-shading-profile-selection-and-knot-scaling.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2574-avcam-lens-shading-profile-search-and-bank-publication.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2575-avcam-makernote-history-order-and-complete-parent-returns.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2576-avcam-yc-knot-bracket-selection-and-capture-adjustment.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2577-avcam-autofocus-sample-vote-through-rectangle-extent-decision.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2578-avcam-autofocus-candidate-selection-and-rectangle-publication.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2579-avcam-lens-shading-calibration-thresholds-and-auxiliary-records.md": [
       "imaging-pipeline",
       "qemu-a6400"
     ],

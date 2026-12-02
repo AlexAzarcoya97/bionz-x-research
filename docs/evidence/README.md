@@ -1119,6 +1119,12 @@ snapshot or its recorded test count.
 | [E2571](2571-avcam-recursive-lens-shading-bank-through-both-optical-callers.md) | 2026-12-03 | Selector-two lens-shading curves, recursive update and gain application |
 | [E2572](2572-avcam-four-color-lens-shading-from-five-steering-values.md) | 2026-12-03 | Selector-three lens-shading banks from five steering values |
 | [E2573](2573-avcam-lens-mount-shading-profile-selection-and-knot-scaling.md) | 2026-12-03 | Lens-mount shading profile selection and knot scaling |
+| [E2574](2574-avcam-lens-shading-profile-search-and-bank-publication.md) | 2026-12-03 | Lens-shading profile search and four-bank publication |
+| [E2575](2575-avcam-makernote-history-order-and-complete-parent-returns.md) | 2026-12-03 | MakerNote history ordering and both initialized parent returns |
+| [E2576](2576-avcam-yc-knot-bracket-selection-and-capture-adjustment.md) | 2026-12-03 | YC calibration knot brackets and capture coefficient adjustment |
+| [E2577](2577-avcam-autofocus-sample-vote-through-rectangle-extent-decision.md) | 2026-12-03 | Autofocus rectangle extent decision at five photographic callers |
+| [E2578](2578-avcam-autofocus-candidate-selection-and-rectangle-publication.md) | 2026-12-03 | Autofocus candidate containment, nearest center and result publication |
+| [E2579](2579-avcam-lens-shading-calibration-thresholds-and-auxiliary-records.md) | 2026-12-03 | Lens-shading calibration thresholds and auxiliary record publication |
 | [E1790](1790-avcam-main-yc-jpeg-request.md) | 2026-11-28 | Two original JPEG selectors and an exact source-format correction for the Main YC registrar. |
 | [E1789](1789-avcam-apsc-and-frame-size-crop.md) | 2026-11-28 | Original crop computation, checker gates and three named camera-setting diagnostics. |
 | [E1788](1788-avcam-color-lut-and-gamma-inverse.md) | 2026-11-28 | Original per-node color LUT packing and local inverse gamma interpolation against independent scalar formulas. |
