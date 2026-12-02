@@ -59,3 +59,16 @@ last number is the one-based variadic argument, with position 4 at [sp].
 | `0xfc0f0020` | `+0x020` | — | `0x6378a718` writes r0 at `0x6378a71a`. |
 | `0xfc0f0024` | `+0x024` | — | `0x6378a724` writes r0 at `0x6378a726`. |
 | `0xfc0f0028` | `+0x028` | — | `0x6378a730` writes r0 at `0x6378a732`. |
+
+### Registers `0xfc0f002c..0xfc0f0048`
+
+| Register | Receiver page offset | Diagnostic load / call / format / argument | Other original accessor |
+| --- | --- | --- | --- |
+| `0xfc0f002c` | `+0x02c` | — | `0x6378a73c` writes r0 at `0x6378a73e`. |
+| `0xfc0f0030` | `+0x030` | — | `0x6378a748` writes r0 at `0x6378a74a`. |
+| `0xfc0f0034` | `+0x034` | — | `0x6378a754` writes r0 at `0x6378a756`. |
+| `0xfc0f0038` | `+0x038` | — | `0x6378a760` writes r0 at `0x6378a762`. |
+| `0xfc0f003c` | `+0x03c` | — | `0x6378a76c` writes r0 at `0x6378a76e`. |
+| `0xfc0f0040` | `+0x040` | — | `0x6378a778` writes r0 at `0x6378a77a`. |
+| `0xfc0f0044` | `+0x044` | — | `0x6378a784` writes r0 at `0x6378a786`. |
+| `0xfc0f0048` | `+0x048` | — | `0x6378a790` writes r0 at `0x6378a792`. |
