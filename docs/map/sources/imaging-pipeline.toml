@@ -479,6 +479,7 @@ records = [
   "E8123",
   "E8124",
   "E8125",
+  "E8127",
   "E8111",
 ]
 
@@ -3929,3 +3930,10 @@ entities = ["img.dfe-sgc0-syncseq"]
 status = "verified-offline"
 text = "Original receiver and ZpdPre scripts issue 575 verified word writes across 13 drive headers. The address and value ledger covers 47 register sites and excludes three null scripts."
 evidence = ["E8125"]
+
+[[claim]]
+id = "C8127"
+entities = ["img.dfe-sgc0-syncseq"]
+status = "verified-offline"
+text = "The original AIF registry supplies 69 command descriptions to a stock bounded formatter. Thirty-five DFE shard addresses are verified by the native row reads and rendered output."
+evidence = ["E8127"]

@@ -1587,7 +1587,8 @@
         "C8122",
         "C8123",
         "C8124",
-        "C8125"
+        "C8125",
+        "C8127"
       ],
       "inactive_claims": []
     },
@@ -28737,6 +28738,15 @@
         "status": "verified-offline"
       }
     ],
+    "E8127": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C8127",
+        "file": "8127-dfeout-help-row-format.md",
+        "status": "verified-offline"
+      }
+    ],
     "E8501": [
       {
         "area": "l3-userspace",
@@ -37176,6 +37186,9 @@
       "imaging-pipeline"
     ],
     "8125-dfeout-receiver-and-zpd-script-words.md": [
+      "imaging-pipeline"
+    ],
+    "8127-dfeout-help-row-format.md": [
       "imaging-pipeline"
     ],
     "8501-libobj-o1b-viewbase-model-bridge.md": [

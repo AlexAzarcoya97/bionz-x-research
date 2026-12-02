@@ -4,7 +4,7 @@
 
 - **Scope:** av-cam CC 3D LUT and gamma, the Arrivederci/ARRI color work, debayer/PSF/detail stages, RAW develop, IMX284, CXD90045 DFE sensor front-end (DrvSGC0, SyncSeq, DfeTop, SLVS-EC, RdcW0), Open Gate and high-bit-depth paths, AIF DMA, the RCRAW probes, and the candidate mobile GPU 36-exposure ARW roll pipelines (SpektraFilm and fotufilm-engine).
 - **Evidence span:** see record index; last reviewed 2026-12-01.
-- **Deep review:** 0 of 498 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 0 of 499 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -785,6 +785,7 @@ Current knowledge:
 - **C8123** `OFFLINE` Thirteen stock OfSgc instance-zero mode programs each write nineteen words. The third instance uses 0xfc002000 as the address bias for the 0xfc0af000 page. The adjacent CamCore diagnostic samples 22 words on six different ISP pages. ([E8123](../evidence/8123-dfeout-formatter-timing-and-sampling.md))
 - **C8124** `OFFLINE` The IIF diagnostic starts at 0x63756cb4, writes 14 words, and reads 86 words. A separate three-word diagnostic preserves read-to-argument order. The CamPig constructor starts before its index key and selects the two bases from its incoming selector. ([E8124](../evidence/8124-dfeout-iif-reports-and-control.md))
 - **C8125** `OFFLINE` Original receiver and ZpdPre scripts issue 575 verified word writes across 13 drive headers. The address and value ledger covers 47 register sites and excludes three null scripts. ([E8125](../evidence/8125-dfeout-receiver-and-zpd-script-words.md))
+- **C8127** `OFFLINE` The original AIF registry supplies 69 command descriptions to a stock bounded formatter. Thirty-five DFE shard addresses are verified by the native row reads and rendered output. ([E8127](../evidence/8127-dfeout-help-row-format.md))
 
 Related: [Open Gate, high-bit-depth and RAW video paths](#img-recording-paths), [RCRAW block (0xF3031xxx) and its probes](#img-rcraw)
 
@@ -855,7 +856,7 @@ Current knowledge:
 
 - **C0812-2** `OFFLINE` All 20 ZV-E10 2.03 .data/vtable slot pointers in ZVE10-Plugin zvp_craw_shm.h match local ZV-E10 2.03 av-cam.bin (20/20, image end 0x646430AC). The 8 corresponding class/module strings (SplitEEController, EEController, SplitCapController, Sequence_Movie.cpp, RdcW0, RdcW1, CamAif, hsMovieRec) are present in ILCE-6400 2.00 (0x63EA1C63..0x63F163AC, end 0x645ACE98) and ILCE-6400A 1.01 (0x63EBB986..0x63F30483, end 0x645D106C) at build-specific VMAs. ([E0812](../evidence/0812-zve10-plugin-cxd90045-cross-body-contract-verification.md))
 
-## Record index (498 files)
+## Record index (499 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -1349,6 +1350,7 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E8123](../evidence/8123-dfeout-formatter-timing-and-sampling.md) |  | Formatter mode programs, bank bias and sampled pages |  | word, including the corrected 0xfc0a3988 read. Pages receive credit for their |
 | [E8124](../evidence/8124-dfeout-iif-reports-and-control.md) |  | IIF report arguments, trigger words and CamPig descriptor selection |  |  |
 | [E8125](../evidence/8125-dfeout-receiver-and-zpd-script-words.md) |  | E8125. Receiver and ZpdPre writes across all stock drive headers |  |  |
+| [E8127](../evidence/8127-dfeout-help-row-format.md) |  | E8127. AIF registry descriptions reach the native help formatter |  |  |
 | [E9105](../evidence/9105-a6100-rcraw-aif-w2-and-fopd-gates.md) | 2026-11-26 | ILCE-6100 `RCRAW` / `AIF0 W2` (`0xF3002480`) and `S_SetFOPD` Gate Chain |  |  |
 | [E9246](../evidence/9246-cp5-8257-live-cc-tuning-and-color-mode-structure.md) | 2026-11-29 | CP-5: the 8.2.5.7 photo CC tuning is a live `0xFFFF` and the color-mode structure is VA `0x6442D768`; the CC output table stays unidentified in the stills-only packaged boot |  |  |
 | [E9249](../evidence/9249-cp7-8257-cc-dispatcher-never-runs-in-stills-boot.md) | 2026-11-29 | CP-7: the 8.2.5.7 stills boot never enters the CC dispatcher, so `cc_out_pa` stays unidentified |  |  |
