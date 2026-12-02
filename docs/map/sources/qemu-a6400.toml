@@ -905,6 +905,7 @@ records = [
   "E6029",
   "E0804",
   "E0817",
+  "E0815",
   "E0802",
   "E4020",
   "E4021",
@@ -6256,6 +6257,11 @@ entities = ["qemu.board"]
 status = "verified-offline"
 text = "4K XAVC S REC on sony-a6400 stopped at start because the CamCore start (blx r3 0x63CBA9D6 -> 0x63CBC83A -> 0x63CBB498) polls IIF1 (0xF3121000) SGC3 run bit +0x410 and QEMU modelled IIF0 only, so av-cam's per-frame one-shot start stayed set: CamCore Start Error 0x8208, S-Ele Refresh NG, assert 0x638F8B20. The opt-in cxd90045-campig.iif1-model=on clears IIF1 one-shot starts after one raster; stock 4K 24p/30p and BitrateBoost 4K tier 150 (145.5 Mbit/s) then record and close clips (n = 1 each, matched off controls fail). ENC_START for 4K 30p 100M matches a real ILCE-6400 4K clip (M 3, N 15, IDR every 30, 8 slices, L5.1, HRD 99,999,744 / CPB 104,000,000). 120p passes the CamCore check but still sends no ENC_START."
 evidence = ["E0817"]
+id = "C939"
+entities = ["qemu.board"]
+status = "verified-offline"
+text = "The opt-in cxd90045-imola gop-fidelity=on layer (needs codec-limits=on) writes the model stream with the structure of the av-cam AVC start message: I/P/B types with M, N and Nd (IDR every Nd), POC type 0 with 2 refs / 1 reorder / DPB 4, SliceNum slices, flat-12 scaling lists with the 8x8 transform, the tuning block's deblocking offsets (-6) and the message's VUI/HRD; av-cam's muxer then writes ctts. A 4K 29.97p start matches a real ILCE-6400 XAVC S 4K clip field for field (type string, POC, 8 slices, matrices, HRD 99,999,744 / 104,000,000). The stock HD 59.94p message asks for N 30, Nd 60, 4 slices, level 4.2, PictureQualityMode 3 and tuning table 0; a recording with the layer closes with 60 pictures (40 B) and 0 decode errors. CABAC, PPS 1-3 and rate-control QP are not modelled."
+evidence = ["E0815"]
 
 [[claim]]
 id = "C932"
