@@ -2672,6 +2672,7 @@
         "C78",
         "C216",
         "C974",
+        "C938",
         "C932",
         "C931",
         "C2761"
@@ -15803,6 +15804,15 @@
         "kind": "claim",
         "id": "C822",
         "file": "0816-ilce-7rm4a-sd-slot-1-and-2-admitted-with-live-view-prerequisites.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E0817": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C938",
+        "file": "0817-qemu-iif1-sgc-run-bit-unblocks-4k-movie-start.md",
         "status": "verified-offline"
       }
     ],
@@ -33773,6 +33783,9 @@
     ],
     "0816-ilce-7rm4a-sd-slot-1-and-2-admitted-with-live-view-prerequisites.md": [
       "platform-multidevice",
+      "qemu-a6400"
+    ],
+    "0817-qemu-iif1-sgc-run-bit-unblocks-4k-movie-start.md": [
       "qemu-a6400"
     ],
     "1777-avcam-compound-imaging-and-lens-correction.md": [
