@@ -880,7 +880,8 @@
         "C2503",
         "C2504",
         "C2505",
-        "C2512"
+        "C2512",
+        "C2516"
       ],
       "inactive_claims": [
         "C7940"
@@ -1117,7 +1118,8 @@
         "C2465",
         "C2467",
         "C2468",
-        "C2514"
+        "C2514",
+        "C2515"
       ],
       "inactive_claims": []
     },
@@ -3802,7 +3804,9 @@
         "C725",
         "C732",
         "C733",
-        "C734"
+        "C734",
+        "C735",
+        "C736"
       ],
       "inactive_claims": [
         "R06",
@@ -26411,6 +26415,38 @@
         "status": "verified-offline"
       }
     ],
+    "E2515": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2515",
+        "file": "2515-avcam-yc-four-knot-calibration-record-composition.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C735",
+        "file": "2515-avcam-yc-four-knot-calibration-record-composition.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2516": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2516",
+        "file": "2516-avcam-reciprocal-color-table-reader-and-pair-normalization.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C736",
+        "file": "2516-avcam-reciprocal-color-table-reader-and-pair-normalization.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2701": [
       {
         "area": "qemu-a6400",
@@ -38783,6 +38819,14 @@
       "qemu-a6400"
     ],
     "2514-avcam-yc-byte-and-halfword-calibration-interpolators.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2515-avcam-yc-four-knot-calibration-record-composition.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2516-avcam-reciprocal-color-table-reader-and-pair-normalization.md": [
       "imaging-pipeline",
       "qemu-a6400"
     ],

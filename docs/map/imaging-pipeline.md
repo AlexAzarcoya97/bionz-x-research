@@ -4,7 +4,7 @@
 
 - **Scope:** av-cam CC 3D LUT and gamma, the Arrivederci/ARRI color work, debayer/PSF/detail stages, RAW develop, IMX284, CXD90045 DFE sensor front-end (DrvSGC0, SyncSeq, DfeTop, SLVS-EC, RdcW0), Open Gate and high-bit-depth paths, AIF DMA, the RCRAW probes, and the candidate mobile GPU 36-exposure ARW roll pipelines (SpektraFilm and fotufilm-engine).
 - **Evidence span:** see record index; last reviewed 2026-12-01.
-- **Deep review:** 0 of 592 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 0 of 594 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -158,6 +158,7 @@ Current knowledge:
 - **C2504** `OFFLINE` The two original snapshot calls and 354 direct positive-divisor entries verify the four quotient and remainder return words, native scratch and restored stack. The existing E6012 adapter tail gains a single grade. ([E2504](../evidence/2504-avcam-white-balance-division-adapter-return-words.md))
 - **C2505** `OFFLINE` The signed 892-byte quotient returns division toward zero for nonzero divisors with representable quotient. Five double-correction constructions, one exact carry and 238 original color-dot cases account for every observed outcome or domain exclusion. ([E2505](../evidence/2505-avcam-signed-64-bit-quotient-in-photographic-color-arithmetic.md))
 - **C2512** `OFFLINE` The original packed-color wrapper returns two rounded and capped powers or a selector-clear coefficient pair. The two stock extracts reproduce 600 enabled and 736 fallback cases per observation mode. A separate table alternative remains open. ([E2512](../evidence/2512-avcam-color-scalar-powered-lanes-and-selector-clear-return.md))
+- **C2516** `OFFLINE` The original color dispatcher obtains a packed two-lane result from a four-row reciprocal table. The native reader returns through 126 of 186 local instructions, earning a partial grade for the reader. A separate set of controls verifies threshold ties and saturation. ([E2516](../evidence/2516-avcam-reciprocal-color-table-reader-and-pair-normalization.md))
 
 Do not rely on:
 
@@ -379,6 +380,7 @@ Current knowledge:
 - **C2467** `OFFLINE` The stock Q6 dark-frame mean reproduced signed rounding, count reduction, saturation and both status writes. Each extract covered all 73 callable instructions, four original publication sites, 137 scalar returns and eight joined windows with matching hook-free controls. ([E2467](../evidence/2467-avcam-yc-dark-frame-signed-q6-mean.md))
 - **C2468** `OFFLINE` Both ordinary CalcSk callers can supply zero from the documented input halfword. Fixed profiles select the fixed bank and curve profiles select the minimum-knot endpoint, including different results on constant zero and constant positive axes. Each extract reproduced 206 direct and 206 call-window returns. ([E2468](../evidence/2468-avcam-zero-key-noise-reduction-curve-selection.md))
 - **C2514** `OFFLINE` Two YC interpolation functions use a signed 32-bit multiply-add and halfword or byte narrowing. Stock GNR and CalcSk publish the modeled coefficients, including the 37,644 and 27,891 outputs of a wide calibration fixture. Both exact rows receive numerical credit. ([E2514](../evidence/2514-avcam-yc-byte-and-halfword-calibration-interpolators.md))
+- **C2515** `OFFLINE` The original YC caller publishes six selected and nine interpolated words and returns the final coefficient. Both stock extracts cover the complete eight-instruction composer and 10,560 ordered stores across 704 observed cases apiece. ([E2515](../evidence/2515-avcam-yc-four-knot-calibration-record-composition.md))
 
 ### <a id="img-frame-geometry"></a>Frame coordinates for distortion, subject detection, and exposure metering
 
@@ -951,7 +953,7 @@ Current knowledge:
 
 - **C0812-2** `OFFLINE` All 20 ZV-E10 2.03 .data/vtable slot pointers in ZVE10-Plugin zvp_craw_shm.h match local ZV-E10 2.03 av-cam.bin (20/20, image end 0x646430AC). The 8 corresponding class/module strings (SplitEEController, EEController, SplitCapController, Sequence_Movie.cpp, RdcW0, RdcW1, CamAif, hsMovieRec) are present in ILCE-6400 2.00 (0x63EA1C63..0x63F163AC, end 0x645ACE98) and ILCE-6400A 1.01 (0x63EBB986..0x63F30483, end 0x645D106C) at build-specific VMAs. ([E0812](../evidence/0812-zve10-plugin-cxd90045-cross-body-contract-verification.md))
 
-## Record index (592 files)
+## Record index (594 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -1504,6 +1506,8 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E2512](../evidence/2512-avcam-color-scalar-powered-lanes-and-selector-clear-return.md) |  | Packed color powers and selector-clear returns |  | Set `IMAGE_A` and `IMAGE_B` to two separate extractions of the stock ILCE-6400 v2.00 image. Both have 16,674,456 bytes and SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`, loaded at `0x635c6000 |
 | [E2513](../evidence/2513-avcam-panorama-aspect-fit-edge-fields-and-crop-inputs.md) |  | Panorama aspect fit, edge fields and crop inputs |  | Two later stock stores within `0x63c6d1fc` copy descriptor words +4 and +0x0c into the horizontal and vertical pitch fields. The crop-enable value is initially zero or is copied from context byte +0x3a4 after an earlier  / Set `IMAGE_A` and `IMAGE_B` to two separate extractions of the stock ILCE-6400 v2.00 image. Both have 16,674,456 bytes and SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`, loaded at `0x635c6000 |
 | [E2514](../evidence/2514-avcam-yc-byte-and-halfword-calibration-interpolators.md) |  | YC byte and halfword calibration interpolation |  | Each indexed prologue omits the native two-byte selector load. The byte row includes eight literal bytes past its native body and the next routine's selector load. The halfword row ends after its eight literal bytes. The / An initial byte-row coverage assertion included the branch into the diagnostic block. The ordinary selectors already branch around it. The corrected verifier checks the 56 reachable starts, whole caller records and width |
+| [E2515](../evidence/2515-avcam-yc-four-knot-calibration-record-composition.md) |  | Four-knot YC calibration record composition |  | The corrected index has one 32-byte S9R composer key at `0x63d40daa`. Its native body is 22 bytes and ends before `0x63d40dc0`. The next eight bytes are another routine, followed by the two-byte leading subtraction of a  / Set `IMAGE_A` and `IMAGE_B` to two separate extractions of the stock ILCE-6400 v2.00 image. Both have 16,674,456 bytes and SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`, loaded at `0x635c6000 |
+| [E2516](../evidence/2516-avcam-reciprocal-color-table-reader-and-pair-normalization.md) |  | Reciprocal color table reader and pair normalization |  | Set `IMAGE_A` and `IMAGE_B` to two separate extractions of the stock ILCE-6400 v2.00 image. Both have 16,674,456 bytes and SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`, loaded at `0x635c6000 |
 | [E5000](../evidence/5000-avcam-s2c-mif-pages-and-isp-contracts.md) | 2026-11-29 | S2C MIF0/MIF1 register pages (`0xF3122000`, `0xF3123000`) and 13 ISP/checker function contracts |  |  |
 | [E5001](../evidence/5001-avcam-s2c-aif-pqd-pages-and-trk-contracts.md) | 2026-11-29 | S2C AIF0/AIF1 (`0xF3002000`, `0xF3102000`) & PQD0/PQD1 (`0xF3015000`, `0xF3115000`) register contracts and 9 S2C functions |  |  |
 | [E5002](../evidence/5002-avcam-s2c-iif-arc-and-camcore-subblock-contracts.md) | 2026-11-29 | S2C IIF0/IIF1 (`0xF3120000`, `0xF3121000`), ARC0/ARC1 (`0xF3011000`, `0xF3111000`), & CamCore Sub-Block (`0xF300C000`, `0xF300D000`) Contracts and 8 S2C Functions |  |  |

@@ -1024,6 +1024,8 @@ snapshot or its recorded test count.
 | [E2512](2512-avcam-color-scalar-powered-lanes-and-selector-clear-return.md) | 2026-12-02 | Packed color powers and selector-clear returns |
 | [E2513](2513-avcam-panorama-aspect-fit-edge-fields-and-crop-inputs.md) | 2026-12-02 | Panorama aspect fit, edge fields and crop inputs |
 | [E2514](2514-avcam-yc-byte-and-halfword-calibration-interpolators.md) | 2026-12-02 | YC byte and halfword calibration interpolation |
+| [E2515](2515-avcam-yc-four-knot-calibration-record-composition.md) | 2026-12-02 | Four-knot YC calibration record composition |
+| [E2516](2516-avcam-reciprocal-color-table-reader-and-pair-normalization.md) | 2026-12-02 | Reciprocal color table reader and pair normalization |
 | [E1790](1790-avcam-main-yc-jpeg-request.md) | 2026-11-28 | Two original JPEG selectors and an exact source-format correction for the Main YC registrar. |
 | [E1789](1789-avcam-apsc-and-frame-size-crop.md) | 2026-11-28 | Original crop computation, checker gates and three named camera-setting diagnostics. |
 | [E1788](1788-avcam-color-lut-and-gamma-inverse.md) | 2026-11-28 | Original per-node color LUT packing and local inverse gamma interpolation against independent scalar formulas. |

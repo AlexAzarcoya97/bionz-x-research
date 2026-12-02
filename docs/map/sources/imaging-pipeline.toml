@@ -574,6 +574,8 @@ records = [
   "E2512",
   "E2513",
   "E2514",
+  "E2515",
+  "E2516",
 ]
 
 [[entity]]
@@ -4681,3 +4683,17 @@ entities = ["img.yc-parameters"]
 status = "verified-offline"
 text = "Two YC interpolation functions use a signed 32-bit multiply-add and halfword or byte narrowing. Stock GNR and CalcSk publish the modeled coefficients, including the 37,644 and 27,891 outputs of a wide calibration fixture. Both exact rows receive numerical credit."
 evidence = ["E2514"]
+
+[[claim]]
+id = "C2515"
+entities = ["img.yc-parameters"]
+status = "verified-offline"
+text = "The original YC caller publishes six selected and nine interpolated words and returns the final coefficient. Both stock extracts cover the complete eight-instruction composer and 10,560 ordered stores across 704 observed cases apiece."
+evidence = ["E2515"]
+
+[[claim]]
+id = "C2516"
+entities = ["img.cc-lut"]
+status = "verified-offline"
+text = "The original color dispatcher obtains a packed two-lane result from a four-row reciprocal table. The native reader returns through 126 of 186 local instructions, earning a partial grade for the reader. A separate set of controls verifies threshold ties and saturation."
+evidence = ["E2516"]
