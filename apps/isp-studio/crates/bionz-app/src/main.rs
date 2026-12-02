@@ -1643,6 +1643,7 @@ fn recipe_controls(ui: &mut egui::Ui, r: &mut Recipe) -> ControlEvents {
         slider(ui, &mut r.mid_contrast, 0.6..=1.8, "Contrast", "Midtone slope around the crossover");
         slider(ui, &mut r.shadow_toe, -0.5..=0.5, "Shadows", "Negative crushes, positive lifts");
         slider(ui, &mut r.highlight_rolloff, 0.0..=1.0, "Highlight roll-off", "Soft shoulder");
+        slider(ui, &mut r.shoulder, 0.0..=1.0, "Shoulder", "Upper highlight knee compression");
         slider(ui, &mut r.black_fade, 0.0..=0.08, "Black fade", "Lifted black floor");
         slider(ui, &mut r.white_ceiling, 0.85..=1.0, "White ceiling", "Peak white");
         slider(ui, &mut r.crossover, 0.1..=0.5, "Crossover", "Anchor of the contrast curve");
@@ -1673,7 +1674,9 @@ fn recipe_controls(ui: &mut egui::Ui, r: &mut Recipe) -> ControlEvents {
         slider(ui, &mut r.highlight_warmth, -0.2..=0.2, "Highlight warmth", "");
         slider(ui, &mut r.highlight_tint, -0.2..=0.2, "Highlight tint", "");
     });
-    if ui.checkbox(&mut r.monochrome, "Monochrome").changed() {
+    let mono_changed = ui.checkbox(&mut r.monochrome, "Monochrome").changed();
+    let sepia_changed = ui.checkbox(&mut r.sepia, "Sepia").changed();
+    if mono_changed || sepia_changed {
         ev.changed = true;
         ev.started = true;
         ev.finished = true;

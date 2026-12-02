@@ -918,6 +918,30 @@ class TestFitFailurePaths(WriteRootCase):
             self.assertNotIn("metrics_reason", stage)
             self.assertEqual(v.measure(task)["status"], "ok")
 
+    def test_metrics_are_allowed_when_bionz_isp_present_but_fit_used_python(self):
+        with self.tmpdir() as tmp:
+            drop = Path(tmp)
+            task = _staged_task(drop)
+            stock = self._stock(drop)
+            stub = mock.Mock(report={"source": "python"})
+            with mock.patch.object(v, "gate_preset_source", return_value=v.GATE_PRESET_RUST), \
+                    mock.patch.object(v, "convert_fuji_look", return_value=stub):
+                stage = v.run_fit(task, stock)
+            self.assertEqual(stage["status"], "ok")
+            self.assertTrue(stage["metrics_allowed"])
+            self.assertEqual(stage["gate_preset_source"], v.MEASURED_PRESET_SOURCE)
+            self.assertEqual(v.measure(task)["status"], "ok")
+
+    def test_run_fit_decomposes_once_per_cube(self):
+        with self.tmpdir() as tmp:
+            drop = Path(tmp)
+            task = _staged_task(drop)
+            stock = self._stock(drop)
+            with mock.patch.object(v, "decompose", wraps=v.decompose) as spy:
+                stage = v.run_fit(task, stock)
+            self.assertIn(stage["status"], ("ok", "lint-fail"))
+            self.assertEqual(spy.call_count, 1)
+
     def _override_matrices(self):
         """A live-JSON style override: a valid A0 that is not the pinned rows."""
         identity = [1024, 0, 0, 0, 1024, 0, 0, 0, 1024]

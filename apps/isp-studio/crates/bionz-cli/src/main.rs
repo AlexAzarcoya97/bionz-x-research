@@ -427,9 +427,7 @@ fn pack_movie(target: &str, output: &Path, allow_synthetic_stock: bool, presets:
         looks.push((look.meta.name.clone(), table));
     }
     let text = bionz_preset::emit_movie_header(target, &looks)?;
-    if let Some(parent) = output.parent() {
-        std::fs::create_dir_all(parent)?;
-    }
+    ensure_parent_dir(output)?;
     std::fs::write(output, text)?;
     println!("wrote {} (mode movie, {} look(s))", output.display(), looks.len());
     Ok(())
@@ -495,9 +493,7 @@ fn main() -> anyhow::Result<()> {
             } else {
                 emit_live_header(&target, &looks)?
             };
-            if let Some(parent) = output.parent() {
-                std::fs::create_dir_all(parent)?;
-            }
+            ensure_parent_dir(&output)?;
             std::fs::write(&output, text)?;
             println!("wrote {}", output.display());
         }
@@ -517,11 +513,7 @@ fn main() -> anyhow::Result<()> {
                 })?;
             let blob = bionz_preset::emit_smod_v2(&look.meta.name, &target, table)?;
             let out = output.unwrap_or_else(|| preset.with_file_name(bionz_preset::mod_filename(&look.meta.name)));
-            if let Some(parent) = out.parent() {
-                if !parent.as_os_str().is_empty() {
-                    std::fs::create_dir_all(parent)?;
-                }
-            }
+            ensure_parent_dir(&out)?;
             std::fs::write(&out, &blob)?;
             let info = serde_json::json!({
                 "preset": preset.display().to_string(),
@@ -614,11 +606,7 @@ fn main() -> anyhow::Result<()> {
             } else {
                 bionz_preset::emit_live_smod_v2(&target_list[0], &per_target[0].1)?
             };
-            if let Some(parent) = output.parent() {
-                if !parent.as_os_str().is_empty() {
-                    std::fs::create_dir_all(parent)?;
-                }
-            }
+            ensure_parent_dir(&output)?;
             std::fs::write(&output, &blob)?;
             let info = serde_json::json!({
                 "kind": if targets.is_some() { "live-universal" } else { "live" },
@@ -678,7 +666,7 @@ fn main() -> anyhow::Result<()> {
             }
             let (mean, p95) = bionz_compare::compare_rgb(&a, &b);
             let luma = |rgb: &[u8]| -> Vec<u8> {
-                rgb.chunks(3).map(|p| ((p[0] as u32 * 2126 + p[1] as u32 * 7152 + p[2] as u32 * 722) / 10000) as u8).collect()
+                rgb.chunks(3).map(|p| bt709_luma_u8(p[0], p[1], p[2])).collect()
             };
             let luma_a = luma(&a);
             let luma_b = luma(&b);
@@ -688,6 +676,7 @@ fn main() -> anyhow::Result<()> {
                 bionz_compare::find_shift(&luma_a, &luma_b, w0 as usize, h0 as usize, 2)
             };
             let receipt = bionz_compare::receipt_for_shift(&reference, &emulated, shift, mean, p95, true);
+            ensure_parent_dir(&output)?;
             std::fs::write(&output, serde_json::to_string_pretty(&receipt)?)?;
             println!("mean {mean:.4} p95 {p95:.4}");
         }
@@ -736,10 +725,13 @@ fn main() -> anyhow::Result<()> {
                 bionz_raw::load_linear(&input, 0)?
             };
             if let Some(spec) = &crop {
+                anyhow::ensure!(image.width > 0 && image.height > 0, "cannot crop an empty image");
                 let v: Vec<usize> = spec.split(',').map(|s| s.trim().parse()).collect::<Result<_, _>>()?;
                 anyhow::ensure!(v.len() == 4, "--crop needs x,y,w,h");
-                let (x0, y0, cw, ch) = (v[0].min(image.width - 1), v[1].min(image.height - 1), v[2], v[3]);
-                let (cw, ch) = (cw.min(image.width - x0), ch.min(image.height - y0));
+                anyhow::ensure!(v[0] < image.width && v[1] < image.height, "--crop origin out of bounds");
+                anyhow::ensure!(v[2] > 0 && v[3] > 0, "--crop width and height must be positive");
+                let (x0, y0) = (v[0], v[1]);
+                let (cw, ch) = (v[2].min(image.width - x0), v[3].min(image.height - y0));
                 let mut rgb = Vec::with_capacity(cw * ch * 3);
                 for y in y0..y0 + ch {
                     rgb.extend_from_slice(&image.rgb[(y * image.width + x0) * 3..(y * image.width + x0 + cw) * 3]);
@@ -809,6 +801,12 @@ fn main() -> anyhow::Result<()> {
                         Some(t) => bionz_preset::stock_params_from_compiled(t),
                         None => IntegerParams::default(),
                     };
+                    let identity = [1024, 0, 0, 0, 1024, 0, 0, 0, 1024];
+                    if p.base_matrix == identity {
+                        if let Some(m) = cam_to_srgb {
+                            p.base_matrix = m;
+                        }
+                    }
                     p.bypass[6] = false;
                     p.bypass[7] = true;
                     p.legal_range = legal;
@@ -843,6 +841,7 @@ fn main() -> anyhow::Result<()> {
                 .iter()
                 .flat_map(|tap| bionz_core::encoded_to_rgb8(tap.encoded_y, tap.encoded_cb, tap.encoded_cr, params.legal_range))
                 .collect();
+            ensure_parent_dir(&output)?;
             image::save_buffer(&output, &rgb, image.width as u32, image.height as u32, image::ColorType::Rgb8)?;
             println!(
                 "{}x{} decode {:.0} ms, chain {:.1} ms on {}; {}",
@@ -1148,22 +1147,16 @@ fn main() -> anyhow::Result<()> {
             let mut params = IntegerParams::default();
             params.legal_range = legal_range;
             validate_still_eval_gamma_args(&gamma_path, fc_json.is_some())?;
-            let use_srgb = gamma_path == "srgb";
             match gamma_path.as_str() {
-                "fc" | "srgb" => { params.bypass[6] = true; params.bypass[7] = false; }
-                "standard-fc" => {
-                    params.bypass[6] = true;
-                    params.bypass[7] = false;
-                    params.fc = bionz_core::STILL_STANDARD_FC;
-                }
+                "fc" | "srgb" | "standard-fc" => { params.bypass[6] = true; params.bypass[7] = false; }
                 "ec" => { params.bypass[6] = false; params.bypass[7] = true; }
                 "ec-fc" => { params.bypass[6] = false; params.bypass[7] = false; params.fc_before_ec = false; }
                 "fc-ec" => { params.bypass[6] = false; params.bypass[7] = false; params.fc_before_ec = true; }
                 other => anyhow::bail!("unknown --gamma-path {other}"),
             }
-            let a0 = [1241, -205, -12, 62, 1116, -154, 30, -251, 1245];
-            let a1 = [1161, -205, 68, 43, 1134, -153, 16, -236, 1243];
-            let b2 = [1024, -88, 88, 51, 1024, -51, 48, -289, 1264];
+            let a0 = bionz_preset::stock_a6400_8257::STOCK_A0.map(i32::from);
+            let a1 = bionz_preset::stock_a6400_8257::STOCK_A1.map(i32::from);
+            let b2 = bionz_preset::stock_a6400_8257::STOCK_B2.map(i32::from);
             let id = [1024, 0, 0, 0, 1024, 0, 0, 0, 1024];
             params.color_matrix = match matrix.as_str() {
                 "a0" => a0,
@@ -1182,13 +1175,7 @@ fn main() -> anyhow::Result<()> {
                     params.ec[i] = bionz_core::mode0_10bit((w & 0xffff) as i32) * 4095 / 1023;
                 }
             }
-            if use_srgb {
-                for i in 0..96 {
-                    let x = i as f64 / 95.0;
-                    let s = if x <= 0.0031308 { x * 12.92 } else { 1.055 * x.powf(1.0 / 2.4) - 0.055 };
-                    params.fc[i] = (s * 1023.0).round() as i32;
-                }
-            }
+            apply_still_eval_fc_override(&mut params, &gamma_path);
             if let Some(fc_path) = &fc_json {
                 let lut: Vec<i32> = serde_json::from_slice(&std::fs::read(fc_path)?)?;
                 anyhow::ensure!(lut.len() == 96, "fc_json must have 96 entries");
@@ -1201,10 +1188,7 @@ fn main() -> anyhow::Result<()> {
             }
             let mut results = Vec::new();
             for arw_path in &inputs {
-                let jpg_path = ["JPG", "jpg", "JPEG", "jpeg"]
-                    .iter()
-                    .map(|ext| arw_path.with_extension(ext))
-                    .find(|p| p.is_file())
+                let jpg_path = find_sibling_jpeg(arw_path)
                     .ok_or_else(|| anyhow::anyhow!("no matching JPEG for {}", arw_path.display()))?;
                 let frame = bionz_raw::decode_raw_frame(arw_path)?;
                 let opt = if iso_model { base_opt.with_iso_preset(frame.iso) } else { base_opt };
@@ -1239,7 +1223,7 @@ fn main() -> anyhow::Result<()> {
                     for py in y0..y0 + ph {
                         for px in x0..x0 + pw {
                             let i = (py * w + px) * 3;
-                            out.push(((rgb[i] as u32 * 2126 + rgb[i + 1] as u32 * 7152 + rgb[i + 2] as u32 * 722) / 10000) as u8);
+                            out.push(bt709_luma_u8(rgb[i], rgb[i + 1], rgb[i + 2]));
                         }
                     }
                     out
@@ -1329,9 +1313,7 @@ fn main() -> anyhow::Result<()> {
                 );
             }
             if let Some(out_path) = &output {
-                if let Some(p) = out_path.parent() {
-                    std::fs::create_dir_all(p)?;
-                }
+                ensure_parent_dir(out_path)?;
                 std::fs::write(out_path, serde_json::to_string_pretty(&results)?)?;
                 println!("wrote {}", out_path.display());
             }
@@ -1342,19 +1324,14 @@ fn main() -> anyhow::Result<()> {
             let table = bionz_core::spatial::DcvTable::parse(&designed).map_err(anyhow::Error::msg)?;
             let h = table.health();
             anyhow::ensure!(h.0 == 0 && h.1 == 0, "designed table failed health check: {h:?}");
-            if let Some(p) = output.parent() {
-                std::fs::create_dir_all(p)?;
-            }
+            ensure_parent_dir(&output)?;
             std::fs::write(&output, &designed)?;
             println!("wrote {} ({} bytes, health={:?})", output.display(), designed.len(), h);
         }
         Command::StillFitTone { inputs, ev, output } => {
             let mut bins: Vec<Vec<i32>> = vec![Vec::new(); 96];
             for arw_path in &inputs {
-                let jpg_path = ["JPG", "jpg", "JPEG", "jpeg"]
-                    .iter()
-                    .map(|ext| arw_path.with_extension(ext))
-                    .find(|p| p.is_file())
+                let jpg_path = find_sibling_jpeg(arw_path)
                     .ok_or_else(|| anyhow::anyhow!("no matching JPEG for {}", arw_path.display()))?;
                 let frame = bionz_raw::decode_raw_frame(arw_path)?;
                 let m = frame.cam_to_srgb.unwrap_or([1024, 0, 0, 0, 1024, 0, 0, 0, 1024]);
@@ -1407,9 +1384,7 @@ fn main() -> anyhow::Result<()> {
                     lut[i] = lut[i - 1];
                 }
             }
-            if let Some(p) = output.parent() {
-                std::fs::create_dir_all(p)?;
-            }
+            ensure_parent_dir(&output)?;
             std::fs::write(&output, serde_json::to_string_pretty(&lut)?)?;
             println!("wrote {} (lut[0]={}, lut[12]={}, lut[48]={}, lut[95]={})", output.display(), lut[0], lut[12], lut[48], lut[95]);
         }
@@ -1417,14 +1392,27 @@ fn main() -> anyhow::Result<()> {
     Ok(())
 }
 
+fn ensure_parent_dir(path: &Path) -> anyhow::Result<()> {
+    if let Some(parent) = path.parent() {
+        if !parent.as_os_str().is_empty() {
+            std::fs::create_dir_all(parent)?;
+        }
+    }
+    Ok(())
+}
+
+fn find_sibling_jpeg(arw: &Path) -> Option<PathBuf> {
+    ["JPG", "jpg", "JPEG", "jpeg"]
+        .iter()
+        .map(|ext| arw.with_extension(ext))
+        .find(|p| p.is_file())
+}
+
 /// Camera JPEG for an ARW: same-stem file next to it, else `<stem>` under
 /// `%USERPROFILE%\Pictures\Sony a6400\*\` (the date folders this project's owners use).
 fn find_camera_jpeg(arw: &Path) -> Option<PathBuf> {
-    for ext in ["JPG", "jpg", "JPEG", "jpeg"] {
-        let path = arw.with_extension(ext);
-        if path.is_file() {
-            return Some(path);
-        }
+    if let Some(path) = find_sibling_jpeg(arw) {
+        return Some(path);
     }
     let stem = arw.file_stem()?;
     let home = std::env::var_os("USERPROFILE").map(PathBuf::from)?;
@@ -1509,11 +1497,7 @@ fn write_npy_f32(path: &Path, width: usize, height: usize, data: &[f32]) -> anyh
         height,
         width
     );
-    if let Some(parent) = path.parent() {
-        if !parent.as_os_str().is_empty() {
-            std::fs::create_dir_all(parent)?;
-        }
-    }
+    ensure_parent_dir(path)?;
     let descr = format!(
         "{{'descr': '<f4', 'fortran_order': False, 'shape': ({height}, {width}, 3), }}"
     );
@@ -1781,6 +1765,39 @@ mod tests {
         }
         validate_still_eval_gamma_args("fc", true).unwrap();
         validate_still_eval_gamma_args("fc-ec", false).unwrap();
+    }
+
+    #[test]
+    fn ensure_parent_dir_handles_bare_filename() {
+        ensure_parent_dir(Path::new("bare_output.json")).unwrap();
+    }
+
+    #[test]
+    fn apply_still_eval_fc_override_survives_avcam_fc() {
+        let mut params = IntegerParams::default();
+        params.fc = [123; 96];
+        apply_still_eval_fc_override(&mut params, "standard-fc");
+        assert_eq!(params.fc, bionz_core::STILL_STANDARD_FC);
+    }
+}
+
+fn bt709_luma_u8(r: u8, g: u8, b: u8) -> u8 {
+    ((r as u32 * 2126 + g as u32 * 7152 + b as u32 * 722) / 10000) as u8
+}
+
+fn apply_still_eval_fc_override(params: &mut IntegerParams, gamma_path: &str) {
+    match gamma_path {
+        "standard-fc" => {
+            params.fc = bionz_core::STILL_STANDARD_FC;
+        }
+        "srgb" => {
+            for i in 0..96 {
+                let x = i as f64 / 95.0;
+                let s = if x <= 0.0031308 { x * 12.92 } else { 1.055 * x.powf(1.0 / 2.4) - 0.055 };
+                params.fc[i] = (s * 1023.0).round() as i32;
+            }
+        }
+        _ => {}
     }
 }
 

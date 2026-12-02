@@ -259,9 +259,8 @@ fn look_matrix(recipe: &Recipe) -> [[f64; 3]; 3] {
 }
 
 pub fn recipe_cube(recipe: &Recipe, size: usize) -> Cube {
-    let mut table = Vec::with_capacity(size * size * size * 3);
     let axis: Vec<f64> = (0..size).map(|i| i as f64 / (size - 1) as f64).collect();
-    let mut rgb = Vec::with_capacity(table.capacity());
+    let mut rgb = Vec::with_capacity(size * size * size * 3);
     for r in 0..size {
         for g in 0..size {
             for b in 0..size {
@@ -269,7 +268,7 @@ pub fn recipe_cube(recipe: &Recipe, size: usize) -> Cube {
             }
         }
     }
-    table = evaluate_recipe(&rgb, recipe);
+    let table = evaluate_recipe(&rgb, recipe);
     Cube { size, domain_min: [0.0; 3], domain_max: [1.0; 3], table, title: recipe.name.clone() }
 }
 

@@ -305,18 +305,75 @@ fn chart_input(gamma_max: i32) -> Vec<bionz_core::RgbI> {
         .collect()
 }
 
-/// Render the chart through one integer chain: input is linear light, output is the pre-encode
-/// RGB at `gamma_max` (encoded display), normalized to 0..1.
+fn sample_refadr_trilinear(delta_f: &[[f64; 3]], ycc: [f64; 3]) -> [f64; 3] {
+    let fy = (ycc[0] / 64.0).clamp(0.0, 4.0);
+    let fcb = ((ycc[1] + 128.0) / 32.0).clamp(0.0, 8.0);
+    let fcr = ((ycc[2] + 128.0) / 32.0).clamp(0.0, 8.0);
+    let iy = (fy.floor() as usize).min(3);
+    let icb = (fcb.floor() as usize).min(7);
+    let icr = (fcr.floor() as usize).min(7);
+    let ty = fy - iy as f64;
+    let tb = fcb - icb as f64;
+    let tr = fcr - icr as f64;
+    let mut out = [0.0f64; 3];
+    for dz in 0..2 {
+        let wz = if dz == 1 { tr } else { 1.0 - tr };
+        for dy in 0..2 {
+            let wy = if dy == 1 { tb } else { 1.0 - tb };
+            for dx in 0..2 {
+                let wx = if dx == 1 { ty } else { 1.0 - ty };
+                let w = wx * wy * wz;
+                let idx = ((iy + dx) * 9 + (icb + dy)) * 9 + (icr + dz);
+                for c in 0..3 {
+                    out[c] += w * delta_f[idx][c];
+                }
+            }
+        }
+    }
+    out
+}
+
+/// Render the chart through one integer chain: input is linear light, output is pre-8-bit RGB
+/// including Stage 12 (the 5x9x9 RefAdr residual LUT), normalized to 0..1.
 pub fn render_chart(params: &IntegerParams) -> Vec<[f64; 3]> {
     let scale = params.gamma_max.max(1) as f64;
+    let level = params.lut_level.clamp(0, 8);
+    let apply_lut = !params.bypass[10] && !params.bypass[11] && level > 0 && params.delta.len() >= 5 * 9 * 9 * 3;
+    let delta_f: Vec<[f64; 3]> = if apply_lut {
+        (0..405)
+            .map(|node| {
+                let mut d = [0.0f64; 3];
+                for c in 0..3 {
+                    let v = params.delta[node * 3 + c] as i32;
+                    d[c] = (if level >= 8 { v } else { (level * v) >> 3 }) as f64;
+                }
+                d
+            })
+            .collect()
+    } else {
+        Vec::new()
+    };
     bionz_core::integer_pipeline(&chart_input(params.gamma_max), CHART_WIDTH as i32, params)
         .into_iter()
         .map(|tap| {
-            [
-                tap.rgb.r as f64 / scale,
-                tap.rgb.g as f64 / scale,
-                tap.rgb.b as f64 / scale,
-            ]
+            let r = tap.rgb.r as f64 / scale;
+            let g = tap.rgb.g as f64 / scale;
+            let b = tap.rgb.b as f64 / scale;
+            if !apply_lut {
+                return [r.clamp(0.0, 1.0), g.clamp(0.0, 1.0), b.clamp(0.0, 1.0)];
+            }
+            let yn = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+            let y = yn * 256.0;
+            let cb = (b - yn) / 1.8556 * 256.0;
+            let cr = (r - yn) / 1.5748 * 256.0;
+            let d = sample_refadr_trilinear(&delta_f, [y, cb, cr]);
+            let y_out = (y + d[0]).clamp(0.0, 256.0) / 256.0;
+            let cb_out = (cb + d[1]).clamp(-128.0, 128.0) / 256.0;
+            let cr_out = (cr + d[2]).clamp(-128.0, 128.0) / 256.0;
+            let rr = y_out + 1.5748 * cr_out;
+            let bb = y_out + 1.8556 * cb_out;
+            let gg = (y_out - 0.2126 * rr - 0.0722 * bb) / 0.7152;
+            [rr.clamp(0.0, 1.0), gg.clamp(0.0, 1.0), bb.clamp(0.0, 1.0)]
         })
         .collect()
 }
@@ -799,7 +856,7 @@ mod tests {
     }
 
     /// Movie presets go through the same five gates on the Movie EC chain, and that chain is
-    /// measurably different from the Photo one (ETERNA: 1.01 deg Photo vs 6.04 deg Movie).
+    /// measurably different from the Photo one (ETERNA: 1.77 deg Photo vs 5.61 deg Movie).
     #[test]
     fn movie_tables_lint_through_the_movie_chain() {
         let path = presets_dir().join("eterna.bzlook");
@@ -813,12 +870,29 @@ mod tests {
         let skin = |results: &[GateResult]| {
             results.iter().find(|r| r.gate == Gate::SkinHue).unwrap().value
         };
-        assert!((skin(&photo) - 1.005).abs() < 0.01, "{}", skin(&photo));
-        assert!((skin(&movie) - 6.039).abs() < 0.01, "{}", skin(&movie));
+        assert!((skin(&photo) - 1.769).abs() < 0.02, "photo={}", skin(&photo));
+        assert!((skin(&movie) - 5.605).abs() < 0.02, "movie={}", skin(&movie));
         // Identical thresholds: a gate's (warn, fail) pair carries no mode input.
         for result in &photo {
             assert_eq!(result.gate.thresholds(), result.gate.thresholds());
         }
+    }
+
+    #[test]
+    fn refadr_lut_mutation_is_caught_by_lint() {
+        let path = presets_dir().join("eterna.bzlook");
+        let look = crate::load_bzlook(&path).unwrap();
+        let mut photo_table = look.compiled.iter().find(|(k, _)| k == "a6400").unwrap().1.clone();
+        let mut movie_table = look.compiled_movie.iter().find(|(k, _)| k == "a6400").unwrap().1.clone();
+        // Inject a strong neutral-axis chroma shift into RefAdr[0] only (dCb = +30 across all nodes).
+        let nodes = 5 * 9 * 9;
+        for t in [&mut photo_table, &mut movie_table] {
+            for node in 0..nodes {
+                t.refadr[nodes + node] = 30u8;
+            }
+        }
+        assert_eq!(verdict(&lint_photo_table(&photo_table, &[])), Status::Fail);
+        assert_eq!(verdict(&lint_movie_table(&movie_table, &[])), Status::Fail);
     }
 
     // -----------------------------------------------------------------------

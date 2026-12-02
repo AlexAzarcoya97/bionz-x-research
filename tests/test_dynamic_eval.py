@@ -153,6 +153,64 @@ class TestDynamicEvalLayer1And2(unittest.TestCase):
                 rc_bad = de.main(["--drop", str(drop), "--out-dir", "/tmp/outside-write-root"])
                 self.assertEqual(rc_bad, 2)
 
+    def test_evaluate_all_presets_picks_unbridged_cubes_and_bridges_provia(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_root = Path(tmp)
+            drop = tmp_root / "drop"
+            drop.mkdir()
+            lines = ["#FUJIFILM Corporation", "#Gamma:F-Log2", "#Gamut:Rec.2020", "LUT_3D_SIZE 3"]
+            ax = np.linspace(0.0, 1.0, 3)
+            for rgb in np.stack(np.meshgrid(ax, ax, ax, indexing="ij"), -1).reshape(-1, 3):
+                lines.append(f"{rgb[0]:.6f} {rgb[1]:.6f} {rgb[2]:.6f}")
+            text = "\n".join(lines) + "\n"
+            (drop / "FLog2_to_PROVIA_33grid_V.1.00.cube").write_text(text, encoding="utf-8")
+            (drop / "FLog2_to_Velvia_33grid_V.1.00.cube").write_text(text, encoding="utf-8")
+
+            with unittest.mock.patch.object(vol, "WRITE_ROOT", tmp_root):
+                cubes = vol.load_official_cubes(drop)
+            self.assertTrue(all(c.bridged is None for c in cubes))
+            self.assertIsNone(vol._pick_reference_cube(cubes, "velvia"))
+            self.assertIsNotNone(vol._pick_reference_cube(cubes, "velvia", require_bridged=False))
+
+            presets_dir = tmp_root / "presets"
+            presets_dir.mkdir()
+            (presets_dir / "velvia.bzlook").symlink_to(de.PRESETS_DIR / "velvia.bzlook")
+
+            rep = de.evaluate_all_presets(cubes, target="a6400", presets_dir=presets_dir)
+            self.assertEqual(rep["provenance"], de.PROVENANCE_LUT_GROUND_TRUTH)
+            velvia = next(r for r in rep["presets"] if r["slug"] == "velvia")
+            self.assertIsNotNone(velvia["photo"])
+            self.assertIn("movie_slog3_ceiling", velvia["movie"])
+
+    def test_check_preset_budget_fails_when_official_lut_missing(self) -> None:
+        budget = de._check_preset_budget("velvia", {"photo": None, "movie": None, "hardware_health": {}})
+        self.assertTrue(budget["checked"])
+        self.assertFalse(budget["passed"])
+        self.assertIn("photo official LUT evaluation missing", budget["violations"])
+        self.assertIn("movie S-Log3 official LUT evaluation missing", budget["violations"])
+
+    def test_still_standard_fc_matches_rust_constant(self) -> None:
+        import re
+
+        src = (ROOT / "apps/isp-studio/crates/bionz-core/src/integer.rs").read_text(encoding="utf-8")
+        m = re.search(r"pub const STILL_STANDARD_FC:\s*\[i32;\s*96\]\s*=\s*\[(.*?)\];", src, re.S)
+        self.assertIsNotNone(m)
+        rust_vals = tuple(int(x.strip()) for x in m.group(1).split(",") if x.strip())
+        self.assertEqual(de.STILL_STANDARD_FC, rust_vals)
+
+    def test_relative_fc_and_q10_matrix_known_answer_parity(self) -> None:
+        # Pinned against apps/isp-studio/crates/bionz-preset/src/lib.rs::relative_fc_and_matrix_match_python
+        base = np.array([((i * 1023) // 95) for i in range(96)], dtype=np.float64)
+        stock_fc = np.array([min(1023, int(round((i / 95.0) ** 0.9 * 1023))) for i in range(96)], dtype=np.int64)
+        sim_fc = np.array([min(1023, int(round((i / 95.0) ** 1.15 * 1023))) for i in range(96)], dtype=np.int64)
+        rel_fc = de._compose_relative_fc(base, sim_fc, stock_fc)
+        self.assertEqual((int(rel_fc[0]), int(rel_fc[10]), int(rel_fc[48]), int(rel_fc[95])), (0, 57, 426, 1023))
+
+        sim_m = np.array([1180, -120, -36, 40, 1090, -106, 15, -180, 1189], dtype=np.int16).reshape(3, 3)
+        stock_m = np.array([1241, -205, -12, 62, 1116, -154, 30, -251, 1245], dtype=np.int16).reshape(3, 3)
+        rel_m = de._relative_q10_matrix(sim_m, stock_m)
+        self.assertEqual(rel_m.reshape(-1).tolist(), [971, 65, -12, -18, 1005, 37, -14, 54, 984])
+
 
 if __name__ == "__main__":  # pragma: no cover
     unittest.main()

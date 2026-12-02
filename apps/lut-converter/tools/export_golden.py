@@ -432,7 +432,7 @@ def _compiled_bin(
         key,
         sha,
         struct.pack("<I", flags),
-        struct.pack("<H", 4),  # lut level
+        struct.pack("<H", 8),  # lut level: 8 = unscaled 1.0x per E0505/E9287
         struct.pack("<96I", *(ec if ec is not None else fitted.ec_sim)),
         struct.pack("<96H", *(fc if fc is not None else fitted.fc_sim)),
         struct.pack("<9h", *(a0 if a0 is not None else fitted.a0_sim)),
