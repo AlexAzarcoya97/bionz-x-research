@@ -621,8 +621,10 @@
       "referencing_functions": [
         "0x6378af74"
       ],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8137"
+      ]
     },
     {
       "va": "0x63ef5956",
@@ -630,8 +632,10 @@
       "referencing_functions": [
         "0x6378afee"
       ],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8137"
+      ]
     },
     {
       "va": "0x63ef7a7c",

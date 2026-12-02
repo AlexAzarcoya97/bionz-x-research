@@ -1,7 +1,7 @@
 {
   "image_sha256": "90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e",
   "image_bytes": 16674456,
-  "overall_pct": 91.48658628294282,
+  "overall_pct": 91.54947936470383,
   "metrics": {
     "contracts": {
       "weight": 0.2,
@@ -43,10 +43,10 @@
     "strings": {
       "weight": 0.15,
       "denominator": 477,
-      "maturity_pct": 89.72746331236897,
+      "maturity_pct": 90.14675052410901,
       "states": {
-        "SPEC_READY": 428,
-        "UNMAPPED": 49
+        "SPEC_READY": 430,
+        "UNMAPPED": 47
       }
     }
   },
@@ -133,7 +133,7 @@
       "registers": 12,
       "functions": 16,
       "strings": 10,
-      "maturity_pct": 91.36363636363637
+      "maturity_pct": 95.9090909090909
     },
     {
       "id": "O2E",
