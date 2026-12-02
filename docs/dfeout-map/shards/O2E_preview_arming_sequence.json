@@ -252,8 +252,10 @@
       "va": "0x63f60248",
       "keyword": "liveview",
       "referencing_functions": [],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
     },
     {
       "va": "0x63f60437",
@@ -268,8 +270,10 @@
       "va": "0x63f60678",
       "keyword": "liveview",
       "referencing_functions": [],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
     },
     {
       "va": "0x63f60697",
@@ -277,8 +281,10 @@
       "referencing_functions": [
         "0x63a81cb4"
       ],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
     },
     {
       "va": "0x63f606ba",
@@ -286,8 +292,10 @@
       "referencing_functions": [
         "0x63a81cb4"
       ],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
     },
     {
       "va": "0x63f606de",
@@ -295,8 +303,10 @@
       "referencing_functions": [
         "0x63a81cb4"
       ],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
     },
     {
       "va": "0x63f61136",
@@ -305,15 +315,19 @@
         "0x63a839e4",
         "0x63a83a9c"
       ],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
     },
     {
       "va": "0x63f61205",
       "keyword": "liveview",
       "referencing_functions": [],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
     },
     {
       "va": "0x63f61259",
@@ -322,8 +336,10 @@
         "0x63a83d36",
         "0x63a83ef8"
       ],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
     },
     {
       "va": "0x63f6127e",
