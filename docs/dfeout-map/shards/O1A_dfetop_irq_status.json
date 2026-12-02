@@ -1534,8 +1534,10 @@
       "va": "0x63f05f51",
       "keyword": "dfe",
       "referencing_functions": [],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8137"
+      ]
     },
     {
       "va": "0x63f05f85",
@@ -1712,8 +1714,10 @@
       "va": "0x63f0f26a",
       "keyword": "dfe_",
       "referencing_functions": [],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8137"
+      ]
     },
     {
       "va": "0x63f0fe77",
@@ -1840,8 +1844,10 @@
       "referencing_functions": [
         "0x63903f94"
       ],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8137"
+      ]
     },
     {
       "va": "0x63f14cc9",
@@ -1849,8 +1855,10 @@
       "referencing_functions": [
         "0x63903f94"
       ],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8137"
+      ]
     },
     {
       "va": "0x63f14db0",
@@ -1972,8 +1980,10 @@
       "referencing_functions": [
         "0x63923874"
       ],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8137"
+      ]
     },
     {
       "va": "0x63f17cc1",
@@ -1997,8 +2007,10 @@
       "va": "0x63f17e9b",
       "keyword": "overflow",
       "referencing_functions": [],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8137"
+      ]
     },
     {
       "va": "0x63f18198",
@@ -2046,8 +2058,10 @@
       "va": "0x63f18411",
       "keyword": "overflow",
       "referencing_functions": [],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8137"
+      ]
     },
     {
       "va": "0x63f1881e",
@@ -2055,8 +2069,10 @@
       "referencing_functions": [
         "0x63927134"
       ],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8137"
+      ]
     },
     {
       "va": "0x63f1902d",
