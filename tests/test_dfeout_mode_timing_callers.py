@@ -360,6 +360,51 @@ class ModeTimingCallers(unittest.TestCase):
                          [(0x63CC1A3C, 0xF3122404, 1), (0x63CC1A22, 0xF3122004, 0)])
         self.assertEqual((guest.external, guest.service), ([], []))
 
+    def test_stock_formatter_gain_pair(self):
+        guest = banks.DriverBanks()
+        guest.setUp()
+        vm = guest.vm
+        descriptor = guest.scratch + 0x1000
+        source = guest.scratch + 0x2000
+        published = 0x64409E04
+        stack = 0x201C00
+        put(vm, descriptor + 4, 0xFC000000)
+        for low, high, inverse_low, inverse_high in (
+            (0x18B, 0x14B, 0xA5E9, 0xC5FE),
+            (0x100, 0x100, 0x10000, 0x10000),
+        ):
+            with self.subTest(low=low, high=high):
+                # Exercise the actual publisher through its memcpy return.
+                # Use distinct filler bytes to check the entire 496-byte copy.
+                record = bytearray(bytes(range(256)) + bytes(range(240)))
+                struct.pack_into("<3H", record, 0x1E8, low, 0x100, high)
+                vm.mem_write(source, bytes(record))
+                vm.reg_write(arm.UC_ARM_REG_R0, source)
+                vm.reg_write(arm.UC_ARM_REG_SP, stack)
+                vm.emu_start(0x63BE4125, 0x63BE4134, count=10_000)
+                self.assertEqual(vm.reg_read(arm.UC_ARM_REG_PC), 0x63BE4134)
+                self.assertEqual(vm.mem_read(published, len(record)), record)
+
+                # Resume at the observed halfword loads in the consumer.
+                vm.reg_write(arm.UC_ARM_REG_R4, published)
+                vm.reg_write(arm.UC_ARM_REG_SP, stack)
+                vm.emu_start(0x63DC4FCB, 0x63DC4FE6, count=40)
+                self.assertEqual(vm.reg_read(arm.UC_ARM_REG_PC), 0x63DC4FE6)
+                packed = word(vm, stack + 0x18)
+                self.assertEqual(packed, ((high << 2) << 16) | (low << 2))
+                self.assertEqual((guest.external, guest.service), ([], []))
+                self.assertEqual(guest.call(0x63788E34, descriptor, packed), 0xFC000000)
+                self.assertEqual(writes(guest), [
+                    (0x63788B5A, 0xFC0A5128, low << 2),
+                    (0x63788B66, 0xFC0A512C, high << 2),
+                    (0x63788BA6, 0xFC0A5158, low << 2),
+                    (0x63788BB2, 0xFC0A515C, high << 2),
+                    (0x63788B72, 0xFC0A5130, inverse_low),
+                    (0x63788B7E, 0xFC0A5134, inverse_high),
+                    (0x63CDC816, 0xFC0A5160, inverse_low),
+                    (0x63788BBE, 0xFC0A5164, inverse_high),
+                ])
+
     def test_repeated_iif_stream_tables_and_formatter_copy(self):
         guest, _ = initialized_guest()
         vm = guest.vm
