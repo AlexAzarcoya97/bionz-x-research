@@ -617,6 +617,15 @@ records = [
   "E2514",
   "E2515",
   "E2516",
+  "E2518",
+  "E2519",
+  "E2520",
+  "E2521",
+  "E2522",
+  "E2523",
+  "E2524",
+  "E2525",
+  "E2526",
 ]
 
 [[entity]]
@@ -5025,3 +5034,66 @@ entities = ["img.cc-lut"]
 status = "verified-offline"
 text = "The original color dispatcher obtains a packed two-lane result from a four-row reciprocal table. The native reader returns through 126 of 186 local instructions, earning a partial grade for the reader. A separate set of controls verifies threshold ties and saturation."
 evidence = ["E2516"]
+
+[[claim]]
+id = "C2518"
+entities = ["img.yc-parameters"]
+status = "verified-offline"
+text = "The original sharpening caller selects four gain factors and returns with the adjusted word in memory. All 247 local instruction starts execute. Each extract matches 2,700 observed calls and 2,700 hook-free controls, including wide products and adjustment wrap."
+evidence = ["E2518"]
+
+[[claim]]
+id = "C2519"
+entities = ["img.cc-lut"]
+status = "verified-offline"
+text = "The stock color reader bounds the effective table to three through twenty rows and recomputes the companion lane when an endpoint saturates. Both extracts cover all 186 local instructions, all nine conditional branches in both directions and the ordered pairs of corrections on the first and last segments."
+evidence = ["E2519"]
+
+[[claim]]
+id = "C2520"
+entities = ["img.panorama-geometry"]
+status = "verified-offline"
+text = "The stock panorama routine fits and aligns image dimensions, selects the edge side through two original switch tables, and publishes 25 geometry words. Both extracts match 3,960 continuous cases through the next call boundary. The owner retains its existing grade."
+evidence = ["E2520"]
+
+[[claim]]
+id = "C2521"
+entities = ["img.yc-parameters"]
+status = "verified-offline"
+text = "The original sharpening parent returns from three ordinary modes using the packaged enable value and both enabled gain selections. Each stock extraction matches 7,200 observed and 7,200 hook-free returns, including both original BL sites and all eight final clamp combinations."
+evidence = ["E2521"]
+
+[[claim]]
+id = "C2522"
+entities = ["img.yc-parameters"]
+status = "verified-offline"
+text = "The original sharpening parent selects a final bounded gain transform with two full-word predicates. Across 7,560 cases per profile and extract, the native path distinguishes multiplication wrap from rounding-addition wrap and checks both predicate outcomes through final publication."
+evidence = ["E2522"]
+
+[[claim]]
+id = "C2523"
+entities = ["img.yc-parameters"]
+status = "verified-offline"
+text = "The stock parent computes sharpening gain and both output bytes through native return for modes 1, 2 and 5. Each extraction passes 19,603 fixtures in each profile, including the mode-five full-word selection and all fourteen nonzero signed user adjustments."
+evidence = ["E2523"]
+
+[[claim]]
+id = "C2524"
+entities = ["img.yc-parameters"]
+status = "verified-offline"
+text = "The original CalcApgain parent has a complete ordinary-mode numerical contract. Four paired replays cover all 388 instructions reachable in modes 1 through 6, all 15 user-switch targets, and 54,523 native returns per extract in each profile. The existing parent grade advances once."
+evidence = ["E2524"]
+
+[[claim]]
+id = "C2525"
+entities = ["img.cc-lut"]
+status = "verified-offline"
+text = "The original color dispatcher returns both coefficients in 2,560 cases per profile and stock extract, including a wrapped halfword cutoff, a below-knee unsigned square-root input and narrowed Q13 slopes. The fallback covers 134 of 139 local instruction starts."
+evidence = ["E2525"]
+
+[[claim]]
+id = "C2526"
+entities = ["img.cc-lut"]
+status = "verified-offline"
+text = "The stock photographic caller returns the corrected color pair in both table-coordinate modes. Paired replays cover all 139 dispatcher instructions and all 24 explicit branch outcomes. One previously unbooked S9R dispatcher advances to SPEC_READY for the local numerical contract."
+evidence = ["E2526"]
