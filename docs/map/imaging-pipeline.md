@@ -1384,7 +1384,7 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E8140](../evidence/8140-dfeout-formatter-link-flag-and-residual-format.md) |  | Link-formatter flag provenance and residual TrsSgc diagnostic |  |  |
 | [E8141](../evidence/8141-dfeout-string-consumer-boundary.md) |  | E8141. Sixteen indexed literals without an identified stock consumer |  |  |
 | [E8142](../evidence/8142-dfeout-formatter-warm-boot-timer-irq.md) |  | Formatter wait returns through the warm-boot scheduler and IRQ 158 |  |  |
-| [E8143](../evidence/8143-dfeout-mode-timing-and-preview-callers.md) |  | E8143. Firmware mode records that reproduce the two stock REC timing words |  |  |
+| [E8143](../evidence/8143-dfeout-mode-timing-and-preview-callers.md) |  | E8143. Firmware mode records that reproduce the two stock REC timing words |  | The first uninterrupted run subsequently encountered a null write at `0x63c01de6` in `liro-kliro_113` at guest uptime 41.379681 s and rebooted. The ULOG recorded horizontal distortion-correction and encoder-open errors,  |
 | [E8144](../evidence/8144-dfeout-standalone-kernel-address-map.md) |  | The stock kernel mapping for 0xfc0e1100 |  |  |
 | [E8145](../evidence/8145-dfeout-warm-boot-string-addresses.md) |  | E8145. Outstanding DFE literal addresses in the packaged warm-boot image |  |  |
 | [E8146](../evidence/8146-dfeout-resource-mask-lifetime.md) |  | E8146. OutSgc resource masks during acquisition, parameter setting and disposal |  | is `0xfc0a7c00/0xfc0a7d00`. The corrected linked replay uses both levels |
