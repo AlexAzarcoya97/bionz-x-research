@@ -76,7 +76,7 @@ def check(insn, mnemonic, operands):
 def branch(insn):
     return insn.operands[0].imm
 
-for model in models:
+def inspect_model(model, evidence_id):
     classname = "Model" + model
     name = classname + "ToInstance"
     tagged, size, kind = image.byname[name]
@@ -131,11 +131,15 @@ for model in models:
         offset = additions[-1].operands[2].imm
         assert offset < alloc
         extra.append({"call":hx(i.address), "target":hx(branch(i)), "this_offset":hex(offset)})
-    print(json.dumps(dict(symbol=name, entry=hx(pc), end=hx(pc+size), state="DECOMPILED",
-        evidence=["E8549"], allocation_size=alloc, allocation_call=hx(body[4].address),
+    return dict(symbol=name, entry=hx(pc), end=hx(pc+size), state="DECOMPILED",
+        evidence=[evidence_id], allocation_size=alloc, allocation_call=hx(body[4].address),
         ctor_call=hx(body[6].address), ctor=hx(ctor), base_ctor_call=hx(seq[4].address),
         primary_vptr_store=hx(seq[n+3].address), secondary_vptr_store=hx(seq[n+4].address),
         got_slot=hx(slot), vtable=hx(table), typeinfo=hx(typeinfo), extra_ctor_calls=extra,
         argument_store=hx(body[7].address), return_pc=hx(body[9].address),
-        delete_call=hx(body[11].address), cleanup_call=hx(body[12].address)), separators=(",", ":")))
+        delete_call=hx(body[11].address), cleanup_call=hx(body[12].address))
+
+if __name__ == "__main__":
+    for model in models:
+        print(json.dumps(inspect_model(model, "E8549"), separators=(",", ":")))
 ```

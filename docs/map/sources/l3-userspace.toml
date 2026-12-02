@@ -77,6 +77,7 @@ records = [
   "E8544",
   "E8549",
   "E8550",
+  "E8558",
 ]
 deep_reviewed = [
   "E0015-E0020",
@@ -1052,6 +1053,13 @@ entities = ["lib.libobj"]
 status = "verified-offline"
 text = "ModelCalendarToInstance, ModelContShotsPbToInstance, ModelGroupingBrowseToInstance, ModelHighlightToInstance, ModelIndexPbToInstance, ModelMixPbToInstance, ModelScrollSinglePbToInstance, ModelSinglePbToInstance and ModelSlideshowToInstance return the ModelBase subobject at a class-specific offset inside the allocation. They store the incoming r1 word at returned base+0x20. The word at primary vptr-0x10 gives the offset. Nine original constructor prefixes and 27 factory suffix replays agree with the static offsets. E8550 credits nine O2A exports at DECOMPILED."
 evidence = ["E8550"]
+
+[[claim]]
+id = "C8558"
+entities = ["lib.libobj"]
+status = "verified-offline"
+text = "ModelClusterToInstance, ModelClusterIndexToInstance, ModelContentPositionToInstance, ModelFolderToInstance, ModelSelectFolderToInstance, ModelSelectEditToInstance, ModelDemoPbToInstance, ModelMvPbToInstance, ModelPanoramaPbToInstance, ModelRichSlideShowToInstance. Ten collection and playback model factories return their original allocation and store the second argument at +0x20. The common base initializes two state words to −10 and one to −1 before requesting a 16-byte clear. Ten O2A exports advance to DECOMPILED."
+evidence = ["E8558"]
 
 [[frontier]]
 id = "F01"
