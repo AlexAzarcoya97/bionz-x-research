@@ -1,27 +1,27 @@
 {
   "image_sha256": "90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e",
   "image_bytes": 16674456,
-  "overall_pct": 72.09939208229304,
+  "overall_pct": 74.32285827127646,
   "metrics": {
     "contracts": {
       "weight": 0.2,
       "denominator": 21,
-      "maturity_pct": 59.76190476190476,
+      "maturity_pct": 60.95238095238095,
       "states": {
         "SPEC_READY": 9,
         "DECOMPILED": 3,
-        "LOCATED": 7,
-        "UNMAPPED": 2
+        "LOCATED": 8,
+        "UNMAPPED": 1
       }
     },
     "pages": {
       "weight": 0.1,
       "denominator": 29,
-      "maturity_pct": 80.0,
+      "maturity_pct": 93.79310344827587,
       "states": {
-        "SPEC_READY": 22,
-        "UNMAPPED": 5,
-        "DECOMPILED": 2
+        "SPEC_READY": 26,
+        "DECOMPILED": 2,
+        "UNMAPPED": 1
       }
     },
     "registers": {
@@ -38,12 +38,12 @@
     "functions": {
       "weight": 0.25,
       "denominator": 66,
-      "maturity_pct": 64.62121212121214,
+      "maturity_pct": 67.04545454545455,
       "states": {
-        "DECOMPILED": 4,
-        "SPEC_READY": 36,
-        "UNMAPPED": 9,
-        "LOCATED": 17
+        "DECOMPILED": 5,
+        "SPEC_READY": 37,
+        "LOCATED": 17,
+        "UNMAPPED": 7
       }
     },
     "strings": {
@@ -105,7 +105,7 @@
       "registers": 168,
       "functions": 5,
       "strings": 23,
-      "maturity_pct": 94.41176470588235
+      "maturity_pct": 97.27941176470588
     },
     {
       "id": "O2B",

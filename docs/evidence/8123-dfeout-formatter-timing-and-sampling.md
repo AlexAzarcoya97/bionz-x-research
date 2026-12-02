@@ -63,8 +63,8 @@ one read and returned zero. A zero word generated 1,000 reads, 1,000 calls
 to the modeled kernel delay at 0x001f02ac, then a diagnostic and return one.
 The function is DECOMPILED because the timeout depends on that modeled delay.
 
-The formatter input-selection contract is DECOMPILED for the recovered route
-and enable order. For resource 0x39, 0x63781af0 updates 0xfc0a3008/301c and
+The formatter input-selection contract is LOCATED through the recovered
+route and enable order. For resource 0x39, 0x63781af0 updates 0xfc0a3008/301c and
 the crossbar before Ifmt0 acquire clears 0xfc0a13dc, Ofmt0 writes
 0xfc0ad600=1 and Mwrap writes 0xfc0a7000=1. The source selection that a
 particular physical live-view session makes remains open. See the
