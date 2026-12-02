@@ -1090,7 +1090,8 @@
         "C2380",
         "C2446",
         "C2453",
-        "C2457"
+        "C2457",
+        "C2461"
       ],
       "inactive_claims": []
     },
@@ -1362,7 +1363,8 @@
         "C2408",
         "C2411",
         "C2416",
-        "C2428"
+        "C2428",
+        "C2459"
       ],
       "inactive_claims": []
     },
@@ -3703,7 +3705,11 @@
         "C674",
         "C675",
         "C676",
-        "C677"
+        "C677",
+        "C678",
+        "C679",
+        "C680",
+        "C681"
       ],
       "inactive_claims": [
         "R06",
@@ -25517,6 +25523,56 @@
         "status": "verified-offline"
       }
     ],
+    "E2458": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C678",
+        "file": "2458-avcam-six-duplicate-historical-function-credits.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2459": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2459",
+        "file": "2459-avcam-panorama-resize-and-sweep-label-attribution.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C679",
+        "file": "2459-avcam-panorama-resize-and-sweep-label-attribution.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2460": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C680",
+        "file": "2460-avcam-reconcile-376-duplicated-settings-promotions.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2461": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2461",
+        "file": "2461-avcam-yc-dark-frame-sums-and-mean-publication.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C681",
+        "file": "2461-avcam-yc-dark-frame-sums-and-mean-publication.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2701": [
       {
         "area": "qemu-a6400",
@@ -37688,6 +37744,20 @@
       "qemu-a6400"
     ],
     "2457-avcam-yc-capture-frame-median-kernels.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2458-avcam-six-duplicate-historical-function-credits.md": [
+      "qemu-a6400"
+    ],
+    "2459-avcam-panorama-resize-and-sweep-label-attribution.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2460-avcam-reconcile-376-duplicated-settings-promotions.md": [
+      "qemu-a6400"
+    ],
+    "2461-avcam-yc-dark-frame-sums-and-mean-publication.md": [
       "imaging-pipeline",
       "qemu-a6400"
     ],

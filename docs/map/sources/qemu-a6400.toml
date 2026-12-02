@@ -981,6 +981,10 @@ records = [
   "E2455",
   "E2456",
   "E2457",
+  "E2458",
+  "E2459",
+  "E2460",
+  "E2461",
 ]
 
 [[entity]]
@@ -7189,3 +7193,31 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Two distinct YC capture-frame callers use separate placements of the same three-by-three unsigned median routine. Each placement reproduces all 512 binary neighborhoods with each of two intensity pairs, plus mixed grids and hook-free controls."
 evidence = ["E2457"]
+
+[[claim]]
+id = "C678"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Six fixed keys appear in early manual bookings and again in batch 23. The later snapshots reconcile, but the intervening pre-batch-23 history leaves their aggregate adjustment conditional. No counter change is booked."
+evidence = ["E2458"]
+
+[[claim]]
+id = "C679"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Fifteen stock diagnostic strings carry four panorama resize and JPEG metadata labels. Ten apparent references resolve to neighboring PanoramaStitch reports and an apparent relative pointer belongs to a numerical flag table. The four tags retain UNMAPPED."
+evidence = ["E2459"]
+
+[[claim]]
+id = "C680"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Five later ledgers repeated 376 settings promotions already credited at batch 23. The exact keys, body digests and unchanged intervening counter arithmetic support removing 376 duplicate DECOMPILED to SPEC_READY movements. Each function retains its verified grade."
+evidence = ["E2460"]
+
+[[claim]]
+id = "C681"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Two YC dark-frame reducers accumulate four interleaved photo sample sums and counts. Both original callers run through reduction, four native mean calculations and publication of the Q6 or integer results."
+evidence = ["E2461"]
