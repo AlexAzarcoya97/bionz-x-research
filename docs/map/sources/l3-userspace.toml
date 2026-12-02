@@ -79,6 +79,7 @@ records = [
   "E8567",
   "E8555",
   "E8547",
+  "E8548",
 ]
 deep_reviewed = [
   "E0015-E0020",
@@ -1064,6 +1065,11 @@ entities = ["lib.libobj"]
 status = "verified-offline"
 text = "On ILCE-6400 v2.00, the recorder and ImageMgr handlers (0x0099d280 and 0x00df0614) interpret still metadata parameter 0x1005 as JPEG quality at +4, file format at +12 and mode-dependent size/aspect at +24/+28. For parameter 0x100e, color-space word zero selects sRGB and every other word selects Adobe RGB. The GPS helpers (0x0099ccac and 0x00df0054) each check seven presence bytes before selecting reference labels from parameter 0x1007. The independent recorder object diagnostic (0x0098c3c0) reads its own mode, processing, quality and image-size fields. At +0x110 its +0xf8 context word selects direction for 1 and dimensions for 5. Across all five consumers, 9,804 bounded word selections reached the expected logger arguments. Sixty-six tags reach DECOMPILED. The log call and message producers remain open."
 evidence = ["E8547"]
+id = "C8548"
+entities = ["lib.libobj"]
+status = "verified-offline"
+text = "The unnamed libObj.so movie recorder initializer at 0x0061b9f4 reads a word from object+0x18. Across 32 comparisons it tests that value against IdGenerator::Get(key). A match selects the corresponding M_MRec-family label. The last mismatch selects a separate default. At 0x0061c176 the arguments to strncpy are object+0x326, the selected source and 64. The instruction at 0x0061c17e writes zero to the last byte. E8548 validates 32 key setups, 128 comparison fragments and one post-call fragment. Runtime registry contents and the copy itself remain open. O9R credits 32 tags at DECOMPILED."
+evidence = ["E8548"]
 
 [[frontier]]
 id = "F01"
