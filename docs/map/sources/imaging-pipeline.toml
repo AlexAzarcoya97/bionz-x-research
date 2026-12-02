@@ -652,6 +652,7 @@ records = [
   "E2552",
   "E2553",
   "E2554",
+  "E2555",
 ]
 
 [[entity]]
@@ -5305,3 +5306,10 @@ entities = ["img.yc-parameters"]
 status = "verified-offline"
 text = "Two original YC calibration callers consume the signed quotient. On each stock extraction, 10,002 native returns and their hook-free controls verify all four result words, the signed remainder and the original stack restoration."
 evidence = ["E2554"]
+
+[[claim]]
+id = "C2555"
+entities = ["img.yc-parameters"]
+status = "verified-offline"
+text = "One original YC caller builds the four-knot bracket and publishes six companion bytes followed by a signed word. Across 1,215 caller windows and 1,443 direct returns per extraction, the signed-word reader reproduces every ordinary instruction and all eleven admitted conditional outcomes."
+evidence = ["E2555"]

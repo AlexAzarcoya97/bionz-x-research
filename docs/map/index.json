@@ -1183,7 +1183,8 @@
         "C2548",
         "C2549",
         "C2552",
-        "C2554"
+        "C2554",
+        "C2555"
       ],
       "inactive_claims": []
     },
@@ -3979,7 +3980,8 @@
         "C771",
         "C772",
         "C773",
-        "C774"
+        "C774",
+        "C775"
       ],
       "inactive_claims": [
         "R06",
@@ -27386,6 +27388,22 @@
         "status": "verified-offline"
       }
     ],
+    "E2555": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2555",
+        "file": "2555-avcam-yc-signed-word-calibration-interpolation-and-publication.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C775",
+        "file": "2555-avcam-yc-signed-word-calibration-interpolation-and-publication.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2701": [
       {
         "area": "qemu-a6400",
@@ -40698,6 +40716,10 @@
       "qemu-a6400"
     ],
     "2554-avcam-signed-division-result-words-in-yc-calibration.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2555-avcam-yc-signed-word-calibration-interpolation-and-publication.md": [
       "imaging-pipeline",
       "qemu-a6400"
     ],

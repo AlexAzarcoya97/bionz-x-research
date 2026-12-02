@@ -1100,6 +1100,7 @@ snapshot or its recorded test count.
 | [E2552](2552-avcam-yc-signed-curves-and-wide-calibration-interpolation.md) | 2026-12-03 | Signed and wide YC calibration interpolation through original numerical callers |
 | [E2553](2553-avcam-optical-focal-pair-and-range-classification.md) | 2026-12-03 | Lens focal-range classification and rounded focal-pair publication |
 | [E2554](2554-avcam-signed-division-result-words-in-yc-calibration.md) | 2026-12-03 | Signed quotient and remainder return words in two YC calibration curves |
+| [E2555](2555-avcam-yc-signed-word-calibration-interpolation-and-publication.md) | 2026-12-03 | Signed-word YC calibration interpolation from bracket selection to publication |
 | [E1790](1790-avcam-main-yc-jpeg-request.md) | 2026-11-28 | Two original JPEG selectors and an exact source-format correction for the Main YC registrar. |
 | [E1789](1789-avcam-apsc-and-frame-size-crop.md) | 2026-11-28 | Original crop computation, checker gates and three named camera-setting diagnostics. |
 | [E1788](1788-avcam-color-lut-and-gamma-inverse.md) | 2026-11-28 | Original per-node color LUT packing and local inverse gamma interpolation against independent scalar formulas. |
