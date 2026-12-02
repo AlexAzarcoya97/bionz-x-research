@@ -76,6 +76,7 @@ records = [
   "E8543",
   "E8544",
   "E8582",
+  "E8583",
 ]
 deep_reviewed = [
   "E0015-E0020",
@@ -1044,6 +1045,13 @@ entities = ["lib.libobj"]
 status = "verified-offline"
 text = "Two playback receivers share one destination for filtered and ordinary counts. A missing optional value preserves the existing word. Five O9R tags advance to DECOMPILED across ten reply handlers. Two set-condition continuations reach a 32-row status table. MWF message services and delivery into a gallery callback remain open."
 evidence = ["E8582"]
+
+[[claim]]
+id = "C8583"
+entities = ["lib.libobj"]
+status = "verified-offline"
+text = "Two content queries verify distinct reply IDs before copying a 32-bit count. The group query reads an unsigned message value. The item query requires one result and reads the third word of its supplied result area. Two O9R tags and four caller-side imports advance to DECOMPILED. The send and receive status continuations preserve errors for translation. Provider delivery and a connection to the gallery widget remain open."
+evidence = ["E8583"]
 
 [[frontier]]
 id = "F01"

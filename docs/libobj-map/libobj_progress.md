@@ -3,15 +3,15 @@
 - image `libObj.so` (`20,860,436` B)
 - sha256 `60ffd2b0f31f4bc139a7c13a4f62c25cdeb6a531ad5ef35df48471e6e36e88b1`
 
-**Overall maturity: 36.06 %**
+**Overall maturity: 36.08 %**
 
 | Metric | Weight | Maturity | Denominator |
 | --- | ---: | ---: | ---: |
 | ELF ABI & Init | 15% | 72.50 % | 10 |
 | Exported C++ API | 20% | 54.23 % | 1,853 |
-| `[TAG]` Subsystems | 15% | 25.02 % | 1,548 |
+| `[TAG]` Subsystems | 15% | 25.07 % | 1,548 |
 | `.ARM.exidx` Functions | 30% | 18.68 % | 60,213 |
-| External `UND` Imports | 20% | 24.90 % | 1,919 |
+| External `UND` Imports | 20% | 24.97 % | 1,919 |
 
 ## Domains
 

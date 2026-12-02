@@ -8204,9 +8204,10 @@
     },
     {
       "symbol": "_ZN3MWF12EventWrapper11SendAndRecvEPviS1_i",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2741"
+        "E2741",
+        "E8583"
       ]
     },
     {
@@ -8281,9 +8282,10 @@
     },
     {
       "symbol": "_ZN3MWF13EventReceiver9RecvEventEPNS_6ObjMsgE",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2741"
+        "E2741",
+        "E8583"
       ]
     },
     {
@@ -11676,16 +11678,18 @@
     },
     {
       "symbol": "_ZNK3MWF6ObjMsg12GetMessageIdEv",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2741"
+        "E2741",
+        "E8583"
       ]
     },
     {
       "symbol": "_ZNK3MWF6ObjMsg13GetCategoryIdEv",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2741"
+        "E2741",
+        "E8583"
       ]
     },
     {
@@ -18296,18 +18300,20 @@
       "tag": "GetContentCountInGroup",
       "occurrences": 7,
       "sample_vaddr": "0x0105e2e4",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2742"
+        "E2742",
+        "E8583"
       ]
     },
     {
       "tag": "GetContentCountInItem",
       "occurrences": 11,
       "sample_vaddr": "0x0105e457",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2742"
+        "E2742",
+        "E8583"
       ]
     },
     {
