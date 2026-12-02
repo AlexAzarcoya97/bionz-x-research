@@ -10,10 +10,11 @@
     {
       "id": "iif-input-select-preview",
       "description": "IIF0/IIF1 input select and timing used by stock preview (secondary CamPig front end)",
-      "state": "DECOMPILED",
+      "state": "SPEC_READY",
       "evidence": [
         "E8118",
-        "E8128"
+        "E8128",
+        "E8147"
       ]
     },
     {
