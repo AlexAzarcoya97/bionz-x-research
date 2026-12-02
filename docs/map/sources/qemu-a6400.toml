@@ -1058,6 +1058,12 @@ records = [
   "E2536",
   "E2537",
   "E2538",
+  "E2539",
+  "E2540",
+  "E2541",
+  "E2542",
+  "E2543",
+  "E2544",
 ]
 
 [[entity]]
@@ -7826,3 +7832,45 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Both photographic callers execute native CalcCoring through return. Each stock extraction reproduces 44 observed returns and 44 hook-free controls across six modes, including both destinations and all 80 ordinary parent instruction starts. One S9R grade advances."
 evidence = ["E2538"]
+
+[[claim]]
+id = "C759"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The scalar and two adjustment routines return matching coring coefficients through original photographic calls. Each stock extraction reproduces 87,658 observed returns and 87,658 hook-free controls, including narrow halfword sums and an optional adjustment exercised from direct entry."
+evidence = ["E2539"]
+
+[[claim]]
+id = "C760"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "One overlap scorer and one point-containment method return the predicted values from three original photographic caller windows. The native score uses the second rectangle as its denominator and its shifted numerator can wrap at photographic resolutions."
+evidence = ["E2540"]
+
+[[claim]]
+id = "C761"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Two stock calls reproduce interpolated halfwords and their enclosing output record. The interpolator advances one grade. Six fixed signed-division wrappers reproduce a shared local arithmetic contract and retain their prior grades pending caller identification."
+evidence = ["E2541"]
+
+[[claim]]
+id = "C762"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Two stock caller windows produce the same 14-byte sharpening prefix under six modes. Both extractions verify all 162 ordinary instruction starts across the three calls and the preserved enable lane for unsupported request controls. One existing grade advances."
+evidence = ["E2542"]
+
+[[claim]]
+id = "C763"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Two stock callers receive the independently predicted three-state capture decision. One stores every result and the other preserves its existing byte on result 2. Both extractions cover all 153 native instruction starts and the widened threshold boundaries."
+evidence = ["E2543"]
+
+[[claim]]
+id = "C764"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Four original AF call windows verify a typed unsigned point copy and all nine direction codes for calibrated coordinate deltas. Both stock extractions reproduce 4,708 returns per observation mode and distinguish the signed sibling through the packaged type identities."
+evidence = ["E2544"]

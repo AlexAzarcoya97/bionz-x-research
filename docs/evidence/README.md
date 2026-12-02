@@ -1084,6 +1084,12 @@ snapshot or its recorded test count.
 | [E2536](2536-avcam-noise-reduction-profile-and-repeated-knot-outputs.md) | 2026-12-03 | Noise-reduction profiles, repeated knots and fixed-bank outputs |
 | [E2537](2537-avcam-yc-acmp-native-entry-and-photographic-callers.md) | 2026-12-03 | Native CalcAcmp entry and both photographic caller windows |
 | [E2538](2538-avcam-yc-coring-clamp-publication-through-both-photographic-callers.md) | 2026-12-03 | YC coring publication through both photographic callers |
+| [E2539](2539-avcam-yc-scalar-sync-and-cap-coring-coefficient-returns.md) | 2026-12-03 | Scalar, SYNC and CAP-adjust YC coring coefficients |
+| [E2540](2540-avcam-af-rectangle-overlap-and-inclusive-point-membership.md) | 2026-12-03 | Autofocus rectangle overlap and inclusive point membership |
+| [E2541](2541-avcam-signed-division-and-two-call-interpolation.md) | 2026-12-03 | Signed division and two-call interpolation |
+| [E2542](2542-avcam-sharpening-enable-low-pass-and-mask-records.md) | 2026-12-03 | Sharpening enable, low-pass and mask records in both photographic callers |
+| [E2543](2543-avcam-lim28-capture-threshold-decision-and-publication.md) | 2026-12-03 | Lim28 capture threshold decision and publication |
+| [E2544](2544-avcam-af-position-copy-and-calibrated-direction.md) | 2026-12-03 | AF position copy and calibrated direction selection |
 | [E1790](1790-avcam-main-yc-jpeg-request.md) | 2026-11-28 | Two original JPEG selectors and an exact source-format correction for the Main YC registrar. |
 | [E1789](1789-avcam-apsc-and-frame-size-crop.md) | 2026-11-28 | Original crop computation, checker gates and three named camera-setting diagnostics. |
 | [E1788](1788-avcam-color-lut-and-gamma-inverse.md) | 2026-11-28 | Original per-node color LUT packing and local inverse gamma interpolation against independent scalar formulas. |

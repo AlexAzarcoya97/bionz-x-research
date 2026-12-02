@@ -1174,7 +1174,9 @@
         "C2524",
         "C2530",
         "C2536",
-        "C2537"
+        "C2537",
+        "C2542",
+        "C2543"
       ],
       "inactive_claims": []
     },
@@ -1335,7 +1337,8 @@
         "C41",
         "C401",
         "C409",
-        "C2538"
+        "C2538",
+        "C2539"
       ],
       "inactive_claims": []
     },
@@ -1413,7 +1416,9 @@
         "C98",
         "C259",
         "C399",
-        "C2534"
+        "C2534",
+        "C2540",
+        "C2544"
       ],
       "inactive_claims": []
     },
@@ -3949,7 +3954,13 @@
         "C755",
         "C756",
         "C757",
-        "C758"
+        "C758",
+        "C759",
+        "C760",
+        "C761",
+        "C762",
+        "C763",
+        "C764"
       ],
       "inactive_claims": [
         "R06",
@@ -27114,6 +27125,95 @@
         "status": "verified-offline"
       }
     ],
+    "E2539": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2539",
+        "file": "2539-avcam-yc-scalar-sync-and-cap-coring-coefficient-returns.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C759",
+        "file": "2539-avcam-yc-scalar-sync-and-cap-coring-coefficient-returns.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2540": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2540",
+        "file": "2540-avcam-af-rectangle-overlap-and-inclusive-point-membership.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C760",
+        "file": "2540-avcam-af-rectangle-overlap-and-inclusive-point-membership.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2541": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C761",
+        "file": "2541-avcam-signed-division-and-two-call-interpolation.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2542": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2542",
+        "file": "2542-avcam-sharpening-enable-low-pass-and-mask-records.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C762",
+        "file": "2542-avcam-sharpening-enable-low-pass-and-mask-records.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2543": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2543",
+        "file": "2543-avcam-lim28-capture-threshold-decision-and-publication.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C763",
+        "file": "2543-avcam-lim28-capture-threshold-decision-and-publication.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2544": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2544",
+        "file": "2544-avcam-af-position-copy-and-calibrated-direction.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C764",
+        "file": "2544-avcam-af-position-copy-and-calibrated-direction.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2701": [
       {
         "area": "qemu-a6400",
@@ -40364,6 +40464,29 @@
       "qemu-a6400"
     ],
     "2538-avcam-yc-coring-clamp-publication-through-both-photographic-callers.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2539-avcam-yc-scalar-sync-and-cap-coring-coefficient-returns.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2540-avcam-af-rectangle-overlap-and-inclusive-point-membership.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2541-avcam-signed-division-and-two-call-interpolation.md": [
+      "qemu-a6400"
+    ],
+    "2542-avcam-sharpening-enable-low-pass-and-mask-records.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2543-avcam-lim28-capture-threshold-decision-and-publication.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2544-avcam-af-position-copy-and-calibrated-direction.md": [
       "imaging-pipeline",
       "qemu-a6400"
     ],
