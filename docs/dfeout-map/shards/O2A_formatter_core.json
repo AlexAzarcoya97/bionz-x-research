@@ -2236,8 +2236,10 @@
       "va": "0x63ed9c3d",
       "keyword": "ofmt",
       "referencing_functions": [],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8137"
+      ]
     },
     {
       "va": "0x63ed9c76",
@@ -2263,8 +2265,10 @@
       "va": "0x63ed9ce4",
       "keyword": "ofmt",
       "referencing_functions": [],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8137"
+      ]
     },
     {
       "va": "0x63ed9d1c",
@@ -2281,8 +2285,10 @@
       "referencing_functions": [
         "0x6371b046"
       ],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8137"
+      ]
     },
     {
       "va": "0x63ed9fc2",
@@ -2377,8 +2383,10 @@
       "referencing_functions": [
         "0x637860f8"
       ],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8137"
+      ]
     },
     {
       "va": "0x63ef41dd",
