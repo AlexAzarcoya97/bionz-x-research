@@ -3562,9 +3562,10 @@
       "vaddr": "0x0040c50e",
       "size": 26,
       "cpp_class": "CmnViewMenuData",
-      "state": "DECOMPILED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E2749"
+        "E2749",
+        "E8554"
       ]
     },
     {
@@ -3572,9 +3573,10 @@
       "vaddr": "0x0040c528",
       "size": 40,
       "cpp_class": "CmnViewMenuData",
-      "state": "DECOMPILED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E2749"
+        "E2749",
+        "E8554"
       ]
     },
     {
@@ -3582,9 +3584,10 @@
       "vaddr": "0x0040c802",
       "size": 12,
       "cpp_class": "CmnViewMenuData",
-      "state": "DECOMPILED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E2749"
+        "E2749",
+        "E8554"
       ]
     },
     {
@@ -3592,9 +3595,10 @@
       "vaddr": "0x0040c83a",
       "size": 12,
       "cpp_class": "CmnViewMenuData",
-      "state": "DECOMPILED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E2749"
+        "E2749",
+        "E8554"
       ]
     },
     {
@@ -3602,9 +3606,10 @@
       "vaddr": "0x0040ca42",
       "size": 36,
       "cpp_class": "CmnViewMenuData",
-      "state": "DECOMPILED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E2749"
+        "E2749",
+        "E8554"
       ]
     },
     {
@@ -3612,9 +3617,10 @@
       "vaddr": "0x0040ca66",
       "size": 12,
       "cpp_class": "CmnViewMenuData",
-      "state": "DECOMPILED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E2749"
+        "E2749",
+        "E8554"
       ]
     },
     {
@@ -3622,9 +3628,10 @@
       "vaddr": "0x0040ce06",
       "size": 92,
       "cpp_class": "CmnViewMenuData",
-      "state": "DECOMPILED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E2749"
+        "E2749",
+        "E8554"
       ]
     },
     {
@@ -3632,9 +3639,10 @@
       "vaddr": "0x0040ce62",
       "size": 52,
       "cpp_class": "CmnViewMenuData",
-      "state": "DECOMPILED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E2749"
+        "E2749",
+        "E8554"
       ]
     },
     {
