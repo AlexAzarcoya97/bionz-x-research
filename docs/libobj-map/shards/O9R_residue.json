@@ -18267,18 +18267,20 @@
       "tag": "GetCntCountCmp",
       "occurrences": 1,
       "sample_vaddr": "0x010359be",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2742"
+        "E2742",
+        "E8582"
       ]
     },
     {
       "tag": "GetCntTypeCmp",
       "occurrences": 1,
       "sample_vaddr": "0x01035986",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2742"
+        "E2742",
+        "E8582"
       ]
     },
     {
@@ -18366,18 +18368,20 @@
       "tag": "GetFilterCntCountCmp",
       "occurrences": 1,
       "sample_vaddr": "0x010359f4",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2742"
+        "E2742",
+        "E8582"
       ]
     },
     {
       "tag": "GetGrpCondCmp",
       "occurrences": 1,
       "sample_vaddr": "0x01035a11",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2742"
+        "E2742",
+        "E8582"
       ]
     },
     {
@@ -24376,9 +24380,10 @@
       "tag": "SetCntConditionCmp",
       "occurrences": 1,
       "sample_vaddr": "0x01035aa7",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2742"
+        "E2742",
+        "E8582"
       ]
     },
     {
