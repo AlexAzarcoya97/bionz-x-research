@@ -1613,7 +1613,8 @@
         "C8151",
         "C8152",
         "C8153",
-        "C8154"
+        "C8154",
+        "C8155"
       ],
       "inactive_claims": []
     },
@@ -28896,6 +28897,13 @@
         "id": "C8143",
         "file": "8143-dfeout-mode-timing-and-preview-callers.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C8155",
+        "file": "8143-dfeout-mode-timing-and-preview-callers.md",
+        "status": "verified-offline"
       }
     ],
     "E8144": [
@@ -28984,6 +28992,13 @@
         "id": "C8152",
         "file": "8152-dfeout-frame-worker-publication.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C8155",
+        "file": "8152-dfeout-frame-worker-publication.md",
+        "status": "verified-offline"
       }
     ],
     "E8153": [
@@ -28991,6 +29006,13 @@
         "area": "imaging-pipeline",
         "kind": "claim",
         "id": "C8153",
+        "file": "8153-dfeout-iif-stream-mode-publication.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C8155",
         "file": "8153-dfeout-iif-stream-mode-publication.md",
         "status": "verified-offline"
       }
@@ -29001,6 +29023,15 @@
         "kind": "claim",
         "id": "C8154",
         "file": "8154-dfeout-stock-string-read-observation.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E8155": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C8155",
+        "file": "8155-dfeout-stock-writer-roots.md",
         "status": "verified-offline"
       }
     ],
@@ -37523,6 +37554,9 @@
     "8154-dfeout-stock-string-read-observation.md": [
       "imaging-pipeline"
     ],
+    "8155-dfeout-stock-writer-roots.md": [
+      "imaging-pipeline"
+    ],
     "8501-libobj-o1b-viewbase-model-bridge.md": [
       "l3-userspace"
     ],
@@ -38292,6 +38326,15 @@
       "platform-multidevice"
     ],
     "manifests/8135-dfeout-sensor-wire.csv": [
+      "platform-multidevice"
+    ],
+    "manifests/8155-dfeout-60p-writers.csv": [
+      "platform-multidevice"
+    ],
+    "manifests/8155-dfeout-additional-mode-writers.csv": [
+      "platform-multidevice"
+    ],
+    "manifests/8155-dfeout-boot-writers.csv": [
       "platform-multidevice"
     ],
     "mods/2026-11-19-firmware-qualification.md": [

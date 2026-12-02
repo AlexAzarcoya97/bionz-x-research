@@ -5,6 +5,8 @@ import struct
 import unittest
 
 from tests.test_dfeout_dfetop_linked import put, word
+from tests.test_dfeout_diagnostic_references import BASE
+from tests.test_dfeout_full_system_routing import CAPTURE
 from tests.test_dfeout_mode_timing_callers import banks, initialized_guest, mode_record, writes
 from tests.test_dfeout_preview_driver_sequence import trace_digest
 
@@ -54,3 +56,64 @@ class HfrGolden(unittest.TestCase):
             (0x637861B0, 0xFC0AD610, 1), (0x63784A50, 0xFC0A1410, 1),
             (0x63783994, 0xFC0A1310, 1), (0x637846B4, 0xFC0A1210, 1)])
         self.assertEqual((allocations, guest.external, guest.service), ([24], [], []))
+
+    def test_hfr_iif_worker_methods(self):
+        image = CAPTURE.parent / "runHFR/active/active_oril.bin"
+        if not image.is_file():
+            self.skipTest("local E8143 paused HFR firmware RAM required")
+        data = image.read_bytes()
+        self.assertEqual(hashlib.sha256(data).hexdigest(),
+                         "80e774222518305535b744d1d3def316ee1cd1a6be9cf05879d65ea477d4608b")
+        iif0, iif1, shared, fields = 0x640BCAB8, 0x640BD318, 0x640BDB78, 0x640BDC40
+        # The HFR callers pass the same five-word callback descriptor on their stacks.
+        descriptor = 0x00443000
+        # Each expectation lists the O2D writer PCs absent in the 60p census.
+        cases = (
+            (0x6375BB38, (shared, 0),
+             [(0x6375BA20, 0xF3120038, 0x100)]),
+            (0x63CC3664, (fields, 0, descriptor),
+             [(0x63CC321A, 0xF3120050, 0), (0x63CC31EC, 0xF3120010, 2)]),
+            (0x6375A1CC, (iif0, 4, 0, 0),
+             [(0x63CC2D54, 0xF3120300, 0), (0x63CC2E5A, 0xF3120400, 0),
+              (0x63CC2F40, 0xF312047C, 0), (0x63CC2C6C, 0xF3120004, 6),
+              (0x63CC2CA8, 0xF312000C, 6)]),
+            (0x6375A090, (iif1, 0x113, 0, 0x6375A091),
+             [(0x63CC2C8A, 0xF3120008, 0x38), (0x63CC2C4E, 0xF3120000, 0x38),
+              (0x63CC2D08, 0xF3121200, 1), (0x63CC2D54, 0xF3121300, 1),
+              (0x63CC2E5A, 0xF3121400, 1)]),
+            (0x6375A090, (iif0, 0x113, 0, 0x6375A091),
+             [(0x63CC2C8A, 0xF3120008, 6), (0x63CC2C4E, 0xF3120000, 6),
+              (0x63CC2D54, 0xF3120300, 1), (0x63CC2E5A, 0xF3120400, 1)]),
+            (0x63CC33FA, (fields, 0x36, descriptor),
+             [(0x63CC31EC, 0xF3120010, 2), (0x63CC31FE, 0xF312001C, 0x36),
+              (0x63CC31F6, 0xF3120014, 2)]),
+            (0x6375A11C, (iif1, 1, 1, 1),
+             [(0x63CC2D22, 0xF3121210, 1)]),
+            (0x63CC40A2, (shared, 2, 0x6431D650, 0),
+             [(0x63CC3222, 0xF3120050, 0)]),
+        )
+        expected_triples = {row for _, _, rows in cases for row in rows}
+        writers = {row[0] for row in expected_triples}
+        self.assertEqual((len(expected_triples), len({row[:2] for row in expected_triples}),
+                          len(writers)), (21, 17, 15))
+        for pc, args, expected in cases:
+            with self.subTest(pc=hex(pc), object=hex(args[0])):
+                guest, _ = initialized_guest()
+                vm = guest.vm
+                lo, hi = 0x64000000, 0x645C6000
+                vm.mem_write(lo, data[lo - BASE:hi - BASE])
+                if pc == 0x6375BB38:
+                    # Before the native increment, bank 0 has no reference and
+                    # bank 1 has one. The preceding stock IIF write left 0x100.
+                    put(vm, shared + 0x24, 0)
+                    put(vm, shared + 0x28, 1)
+                    put(vm, 0xF3120038, 0x100)
+                elif pc in (0x63CC33FA, 0x63CC3664):
+                    vm.mem_write(descriptor, struct.pack("<5I", 0x63CB9081, 0, 0, 0, 0))
+                elif pc == 0x63CC40A2:
+                    out = guest.scratch + 0x1000
+                    vm.mem_write(0x201F00, struct.pack("<4I", 0, 0, out, out + 0x14))
+                    self.assertEqual(tuple(word(vm, args[2] + n) for n in (0x30, 0x38, 0x3C)),
+                                     (0x46, 546, 1100))
+                guest.call(pc, *args)
+                self.assertEqual([row for row in writes(guest) if row[0] in writers], expected)

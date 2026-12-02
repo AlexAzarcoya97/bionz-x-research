@@ -20,14 +20,15 @@
     {
       "id": "preview-call-chain",
       "description": "Call chain from the live-view / mode-change root to every O1/O2 writer, with order",
-      "state": "DECOMPILED",
+      "state": "SPEC_READY",
       "evidence": [
         "E8109",
         "E8111",
         "E8129",
         "E8143",
         "E8152",
-        "E8153"
+        "E8153",
+        "E8155"
       ]
     },
     {

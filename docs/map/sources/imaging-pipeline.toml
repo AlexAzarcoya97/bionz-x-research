@@ -505,6 +505,7 @@ records = [
   "E8152",
   "E8153",
   "E8154",
+  "E8155",
   "E8111",
 ]
 
@@ -4128,7 +4129,7 @@ evidence = ["E8152"]
 id = "C8153"
 entities = ["img.dfe-sgc0-syncseq"]
 status = "verified-offline"
-text = "Public modes 3 and 5 select different 136-byte IIF0 stream records. The stock request ring connects the original mode builder to the consumer, and original-code replays reproduce all 34 ordered hardware writes for each mode."
+text = "Public modes 3 and 5 select different 136-byte IIF0 stream records. The stock request ring connects the original mode builder to the consumer, and original-code replays reproduce all 34 ordered hardware writes for each mode. A separate frame task delivers the same seven-word head-parameter request through queue 0x46."
 evidence = ["E8153"]
 
 [[claim]]
@@ -4137,3 +4138,10 @@ entities = ["img.dfe-sgc0-syncseq"]
 status = "verified-offline"
 text = "Two stock guest sessions, one reaching the red REC screen, record zero CPU data reads across the 811 bytes occupied by the 17 unresolved DFE strings. The original logger and formatter use two positive-control strings in both sessions."
 evidence = ["E8154"]
+
+[[claim]]
+id = "C8155"
+entities = ["img.dfe-sgc0-syncseq"]
+status = "verified-offline"
+text = "Stock P preview, still, 59.94p and first-arm 119.88p establish the ordered firmware origins of all 436 writer instructions observed across the three action windows. The 60p reference has 355 writer PCs and 1205 writer-address pairs. A fresh public-observer replay attributes all 1534 sampled contexts, including 65 LIRO interrupts. The startup census separately identifies 172 writer PCs absent from the 60p action window."
+evidence = ["E8143", "E8152", "E8153", "E8155"]
