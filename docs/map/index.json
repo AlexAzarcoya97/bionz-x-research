@@ -1591,7 +1591,8 @@
         "C8127",
         "C8126",
         "C8128",
-        "C8130"
+        "C8130",
+        "C8136"
       ],
       "inactive_claims": []
     },
@@ -28777,6 +28778,15 @@
         "status": "verified-offline"
       }
     ],
+    "E8136": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C8136",
+        "file": "8136-dfeout-rdcw-aif-reporting.md",
+        "status": "verified-offline"
+      }
+    ],
     "E8501": [
       {
         "area": "l3-userspace",
@@ -37228,6 +37238,9 @@
       "imaging-pipeline"
     ],
     "8130-dfeout-crossbar-clocks-and-native-graph.md": [
+      "imaging-pipeline"
+    ],
+    "8136-dfeout-rdcw-aif-reporting.md": [
       "imaging-pipeline"
     ],
     "8501-libobj-o1b-viewbase-model-bridge.md": [
