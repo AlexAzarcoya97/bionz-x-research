@@ -345,8 +345,10 @@
       "va": "0x63f6127e",
       "keyword": "liveview",
       "referencing_functions": [],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
     },
     {
       "va": "0x63f612b9",
@@ -354,8 +356,10 @@
       "referencing_functions": [
         "0x63a83dbc"
       ],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
     },
     {
       "va": "0x63f61301",
@@ -363,8 +367,10 @@
       "referencing_functions": [
         "0x63a83ef8"
       ],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
     },
     {
       "va": "0x63f64f28",
@@ -440,8 +446,10 @@
       "va": "0x63f70e80",
       "keyword": "monitoring",
       "referencing_functions": [],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
     },
     {
       "va": "0x63f715f8",
@@ -449,8 +457,10 @@
       "referencing_functions": [
         "0x63b169fc"
       ],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
     },
     {
       "va": "0x63f71659",
@@ -458,8 +468,10 @@
       "referencing_functions": [
         "0x63b169fc"
       ],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
     },
     {
       "va": "0x63f785af",
@@ -509,8 +521,10 @@
       "va": "0x63f83bc4",
       "keyword": "liveview",
       "referencing_functions": [],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
     },
     {
       "va": "0x63f83dfd",
@@ -518,8 +532,10 @@
       "referencing_functions": [
         "0x63bdd1e6"
       ],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
     },
     {
       "va": "0x63f85701",
@@ -569,8 +585,10 @@
       "va": "0x63f870fd",
       "keyword": "drivemode",
       "referencing_functions": [],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
     }
   ]
 }
