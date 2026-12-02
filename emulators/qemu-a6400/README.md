@@ -78,7 +78,7 @@ runs it while the panel is already open reuses that instance. The LCD starts dis
 
 ## Instant-Resume Snapshots & Targeted TCG Tracing
 
-All `sony-a6400` peripheral devices implement QEMU `VMState` serialization (`savevm`/`loadvm`). Instead of cold-booting per probe, capture a snapshot once and attach parameterized QEMU v7 TCG observers (`tools/tcg_trace.c`):
+Core board/media devices implement QEMU `VMState` serialization (`savevm`/`loadvm`), including `cxd90045_i2c.c` (ch0 on default `-M sony-a6400`, ch1 under `PERIPHERALS=1`), `cxd90045_tpu.c` (default `-M sony-a6400`), and the `PERIPHERALS=1` models `cxd90045_touch.c`, `cxd90045_lens.c` (`cxd90045-emount-lens`), and `cxd90045_bcm4339.c` (SDIO Wi-Fi), so a full-peripheral snapshot can be saved and restored (E0791; adding `dc->vmsd` to `i2c0` and `tpu` updates the default snapshot stream format, so pre-E0791 snapshots must be recreated). The BCM4339 Bluetooth side is a `chardev`, not a qdev device, and is not part of VM state. Instead of cold-booting per probe, capture a snapshot once and attach parameterized QEMU v7 TCG observers (`tools/tcg_trace.c`):
 - `tools.research.qemu_snapshot` (`create`, `resume`, `save-live`, `load-live`), `tools/warm.py` (`save`, `load`, `--from-snapshot`), `rear_panel.html` (`Save` / `Restore`), and `run.sh` (`SNAPSHOT_OVERLAY`, `LOADVM`).
 - `tools.research.qemu_tcg_trace` (`build`, `run --from-snapshot ...`, `symbolize`) auto-resolving PCs and `lr` via `tools.research.symbol_index`. See [../docs/TCG_TRACE_WORKFLOW.md](../../docs/TCG_TRACE_WORKFLOW.md).
 
@@ -174,6 +174,30 @@ to the Linux filesystem once (boot to the menu 63 s → 35 s, E0577).
 
 ### Booting captured `ILCE-6400A` 1.01 firmware
 
+**Preparing the inputs from a raw dump.** A dump made of the raw `nflasha1.bin`..`nflasha18.bin`,
+`nflashaB0.bin` and `nflashaB1.bin` files, without `manifest.json` or `nflasha-head-1m.bin`, needs
+the SDM partition table that sits in front of the first partition.
+`tools/research/qemu_boot_inputs_17part.py` takes it as a file. The ILCE-6400A 1.01 package and the
+public ILCE-6400 2.00 updater ship the same `0300_partconf/partinf.conf` (SHA-256 `fc23dc2e…`,
+E0665, E0674), so the header can be built from the public updater
+([E2765](../../docs/evidence/2765-ilce-6400a-emulator-from-a-raw-dump-and-mlv2-build-prerequisite.md)):
+
+```bash
+python3 - <<'PY'
+from pathlib import Path
+from tools.research.qemu_packaged_inputs import encode_sdm_header, parse_partinf
+rows = parse_partinf(Path('firmware.tar_unpacked/0300_partconf/partinf.conf').read_text(encoding='latin-1'))
+Path('sdm-header.bin').write_bytes(encode_sdm_header(rows).ljust(0x10000, b'\0'))  # nflasha1 starts at 0x10000
+PY
+python3 -m tools.research.qemu_boot_inputs_17part --dump DUMP_DIR --sdm-header sdm-header.bin \
+  --report-dir "$HOME/a6400-inputs/a6400a-v101-from-dump"
+```
+
+Keep the dump and the prepared directory out of the repository. Then start the panel as below with
+that `--inputs` directory, `--camera-model ilce_6400a`, and `IDT_CAM` set to the dump's own
+`sabin/idt_cam.bin` (`nflasha3`). Mod Loader v2 for this body is built with `--target ilce_6400a`
+([mods/ilce_6400a/README.md](../../mods/ilce_6400a/README.md), toolchain note there).
+
 With the verified `ILCE-6400A` 1.01 prepared inputs staged on Linux ext4 and the 384-byte powered
 sub-micro RX frames extracted from the camera's own WBI1 (`nflasha5.bin`, SHA-256 `5effe8d4…`,
 [E0678](../../docs/evidence/0678-qemu-ilce-6400a-captured-firmware-boot.md)), pass `ULOGIO=` so the
@@ -206,7 +230,10 @@ python3 -m unittest tests.test_qemu_media.QemuRemovableSdTests \
 
 Use a **writable raw image made for this experiment**, with a separately approved
 SHA-256. For playback, put a known JPEG under `DCIM/100MSDCF/DSC00001.JPG` on
-the image before boot. Do not select a physical device, a captured partition,
+the image before boot. `tools.research.qemu_media.create_sdhc_fat32_image(path,
+size_gib=4, files={...})` builds such a card. Before E2762 it gave each folder one
+cluster, so a folder kept only its first 1,022 files (32 KiB clusters) and the rest
+were silently unreachable; rebuild any older card that has more files in one folder. Do not select a physical device, a captured partition,
 or the emulator's eMMC. Do not write to the image from the host while QEMU owns
 it. In WSL, with prepared inputs configured as below:
 
@@ -231,6 +258,11 @@ QEMU_EXTRA="-icount shift=0,sleep=on -net none -qmp unix:$QMP,server=on,wait=off
    card-present-at-boot control, use `SD_IMAGE` and `SD_SHA256` with
    `python3 -m tools.research.qemu_boot_probe --sd-at-boot --inputs "$A6400_QEMU_DATA_DIR" --report-dir artifacts/qemu-a6400/NEW-SD-BOOT --guest-command "cat /proc/partitions"`.
    By default, QEMU's `sd-card` reports Class 0 in `ACMD13` `SD_STATUS`. Opting in to `SD_UHS_U3=1` (`-M sd-uhs-u3=on`, or `--sd-uhs-u3` in `rear_panel.py`, setting `sd-card.x-sony-uhs-u3=on` on `mmc0`/`mmc2`) advertises `SPEED_CLASS = 0x04` (Class 10), `AU_SIZE = 0x9` (4 MiB), `UHS_SPEED_GRADE = 3` (`U3`, 30 MB/s) with `UHS_AU_SIZE = 9` (`0x39`), `VIDEO_SPEED_CLASS = 30` (`V30`), and SDHC/SDXC `SD_SECURITY` + `SD_SPEC4` in `SCR` for XAVC S 4K card-admission experiments without altering default `-M sony-a6400` SD behavior.
+   **Snapshots with a card:** a writable raw card node blocks `savevm`/`loadvm`. Start with
+   `SD_SLOT=empty` (slot without a node), save or load the snapshot, then attach the checked card:
+   `python3 -m tools.research.qemu_media sd-attach --qmp "$QMP" --image "$SD_IMAGE" --sha256 "$SD_SHA256" --inputs "$A6400_QEMU_DATA_DIR" --run-dir "$RUN_DIR"`.
+   On `sony-a7m3` 4.04 the stock firmware mounts it and shows it as SLOT 1
+   ([E0805](../../docs/evidence/0805-ilce-7m3-virtual-sd-slot1-mount-and-sd-staged-diagnostic.md)).
 2. **Playback:** Compare Play with the slot empty and with the fixture inserted.
    Send QMP `send-key` with qcode `p` and `hold-time` 250, or use the rear
    panel's Play button. Capture the original display on both heads with QMP
@@ -268,6 +300,39 @@ tool requires the same new DCIM path and digest in that export; the
 replay receipts must separately prove it was the same card reopened
 in a fresh QEMU process. Current firmware playback and capture
 limits are in [E0650](../../docs/evidence/0650-qemu-virtual-media-gates.md).
+
+### Movie codec limits: a measurement layer, not a gate
+
+`MOVIE_CODEC_HLE=1` replaces the IMOLA/ZIMA video encoder with a high-level model. By default it
+writes the same tiny 1920×1080 L4.2 stream for any request, so the clip size says nothing about
+the bit rate. `CODEC_LIMITS=1` (device property `cxd90045-imola.codec-limits=on`, default off)
+makes the model follow what av-cam asks for in `ENC_START`:
+
+- access units padded to a nominal `target bit rate / frame rate` (H.264 filler-data NAL
+  units; rounded, capped at a quarter of the ES ring; an IDR can be larger than a small
+  target), so the clip size follows the requested bit rate;
+- an SPS with the requested size, profile, level and frame rate, and an IDR every `N` pictures;
+- one user-data SEI per IDR that records the parameters the model received.
+
+`CODEC_REPORT=PATH` appends one JSON object per event (`create_ch`, `enc_start`, `enc_stop`). Each
+`enc_start` lists the load and its headroom against reference values, each with a class:
+**A** proven in the firmware or on the camera, **B** an external standard (a subset of H.264
+Annex A Table A-1, no Level 1b; SD speed classes), **C** an estimate. B and C references are
+report-only: they never refuse, stop or alter a recording. `CODEC_REF_CARD_BPS` (default
+30 MB/s, the UHS Speed Class 3 / V30 minimum) and `CODEC_REF_ENCODER_MBPS` (default 983,040
+macroblocks/s, the Level 5.1 MaxMBPS) change two of them; a changed value is reported as
+class `operator`. An AU that does not fit the ES ring is not published and is counted as
+`au_dropped`. The clip check reads only the `stsz` sample-size table.
+
+```bash
+python -m tools.research.qemu_wbi_media_flows movie --codec-limits --out-dir OUT ...
+python -m tools.research.qemu_codec_report OUT/codec-report.jsonl --clip OUT/export_movie/PRIVATE/M4ROOT/CLIP/C0001.MP4
+```
+
+Known limits: the model encodes no picture (zero-residual I slices, all-skip P slices, no
+B pictures); without the XDMAC descriptor-chain fix (E0804) the P samples of a muxed clip
+are mostly zero-filled (also with the layer off); the encoder is fed at ~29.97 pictures per
+virtual second whatever the declared frame rate; the SD card has no throughput model.
 
 ### USB baseline before streaming
 
@@ -381,6 +446,83 @@ SUBMICRO_FRAMES=data/submicro-frames-powered.bin \
 SUBMICRO_FRAMES_SHA=$(sha256sum data/submicro-frames-powered.bin | cut -d' ' -f1) \
 EVSEL_LATE_US=500 CAMPIG_ENABLE_READBACK=1 SGC1_EVENT_A=1 AVCAM=data/av-cam.bin bash run.sh
 ```
+
+For the ILCE-7M3 4.04 package pass `--body ilce_7m3`: its sub-micro frames sit at PA
+`0x034323A4`, 0x11000 below the a6400's
+([E0792](../../docs/evidence/0792-ilce-7m3-submicro-frames-and-off-by-key-power-off.md)), and
+the `sony-a7m3` boot needs them powered, or it logs `OFF_BY_KEY` and suspends after DMP.
+With them it stops at the stock first-boot Language screen; `REAR_CONTROLS=1` drives it
+with the a6400 key model, whose arrow and Fn/C2 levels match the a7 III `/proc/udm/input`
+([E0793](../../docs/evidence/0793-ilce-7m3-first-boot-language-menu-and-rear-keys.md)).
+HMP `sendkey` (150 ms holds; 1 s auto-repeats) completes the wizard to the P shooting screen,
+and MENU (`m`) and PLAY (`p`) work; settings do not persist (E0797), so every cold boot shows the wizard again
+([E0794](../../docs/evidence/0794-ilce-7m3-first-boot-wizard-to-shooting-screen.md)).
+For live-view work add `DFE_DDR_LP=1` (Denali `+0x060` low-power state), `IMAGER_THERMISTOR=1`
+(ADC unit 0 channel 1 = 25 °C for `GetImagerTemperature`) and `IDT_CAM=data/idt_cam.bin` (the
+package's file is identical to the a6400's). `DFE_DRAM_MR8=0x1F` passes the DFE DRAM id check with an
+assumed id (the firmware's compiled default, not a camera reading); the YUV layer still does not start
+([E0795](../../docs/evidence/0795-ilce-7m3-live-view-prerequisites-dfe-lp-idt-thermistor.md)).
+With the a6400 F01 options, the av-cam task `liro-kliro_80` faults at `0x637C6B6E` when the
+shooting screen opens: it reads back the RCRAW/IDT word `0xF30317C4`, which the a6400-derived page
+rule answers with 0. `IDT_REG_READBACK=1` (assumed read/write register file) fixes this, and the
+firmware then programs VPH channel 51 and shows the `LIVEVIEW_SOURCE=bars` chart under the stock
+shooting OSD; `DFE_DRAM_MR8` is not needed for this
+([E0796](../../docs/evidence/0796-ilce-7m3-live-view-idt-register-readback.md)).
+The wizard's settings do not survive a reboot yet: backup.ko writes them only from its kernel
+suspend/shutdown hooks, and the guest's suspend does not reach them. Unplugged (`HDMI_PLUGGED=0`),
+hdmi.ko's HPD executor gives up after 21 retries of `0xF292C160` (`oLWAITSTAT`) and its TX worker
+deadlocks, so a `warm` suspend stalls in the HDMI UDIF driver. `HDMI_LWAITSTAT=1` (with
+`PERIPHERALS=1` or `HDMI_CEC=1`; assumed: the bit reads 1 with no sink) lets it pass HDMI; it then
+stops in av-cam's suspend entry (`[LIRO]: entry_suspend:635c6068`)
+([E0798](../../docs/evidence/0798-ilce-7m3-warm-suspend-hdmi-tx-worker-self-deadlock-and-lwaitstat.md)). On the power-lever path the
+power-off CaptureManager capture needs DFE path-end factors: `STILL_CAPTURE=1` now runs next to
+`FE_DMAC_POLL=1` (the latter then covers DMAC channel 5 only) and lets it finish, while
+`DFE_PATH_END=1` (with `DFE_SENSOR=1`; latched path-end status words, assumed 5 ms) covers only
+part of it. CamMain then waits for the sub-micro's `0x0D20` state: `MOVIE_CODEC_HLE=1` lets
+`SUBMICRO_LENS_POWER=1` mirror the CPU's TLV `0x0a` into slot-B TLV `0x03`, and `SUBMICRO_MEM=1`
+answers the CPU's sub-micro memory requests (frame `0x41` → `0x40`, zero-filled regions, the
+`sony-a6000`/`qemu-a7c` contract), but av-cam's RAM-access read still does not complete
+([E0801](../../docs/evidence/0801-ilce-7m3-power-off-capture-dfe-path-end-and-submicro-ram-access.md)). To skip the
+wizard, take an HMP `savevm` on the shooting screen and resume with `SNAPSHOT_OVERLAY` and
+`LOADVM`. With a reused `PERSIST_EMMC_OVERLAY`, `BACKUP_PICK_NEWER=1` preloads `Backup.bin` or
+`Backup.bak` using backup.ko's own load rule
+([E0797](../../docs/evidence/0797-ilce-7m3-settings-persistence-backup-bin-bak-and-snapshot-state.md)).
+
+For the ILCE-7RM4A 1.13 package pass `--body ilce_7rm4a`. A CRC scan of the body's own
+`nflasha5` puts its sub-micro frames at PA `0x034433A4`. That is the a6400 address, found by
+the scan on this image, not copied. The `sony-a7rm4a` boot needs four options, each confirmed
+in this body's own kernel and av-cam:
+
+```sh
+MACHINE_NAME=sony-a7rm4a A6400_PACKAGED_DATA_DIR=<inputs> RUN_DIR=<new> SUBMICRO_PAGE= ULOGIO= \
+CRCDC_MODEL=1 PCIE_LINKUP=1 DFE_DDR_READY=1 DFE_DDR_LP=1 bash run.sh
+```
+
+With these options it reaches `DMP_2D_Initialize` at about 0.8 s of guest time with no BUG
+(3/3). It does not need `FE_DMAC_POLL`, because this body reads Denali INT_STATUS directly.
+With the powered frames, also add `PCIE_ROOTPORT=1`: the firmware then draws its
+software-version notice for `ILCE-7RM4A`. Without it the boot BUG()s on the missing PCIe
+slot 2 ([E0812](../../docs/evidence/0812-ilce-7rm4a-qemu-first-boot-dmp-and-submicro-ui.md)).
+
+`REAR_CONTROLS=1` drives the stock UI. Use short holds, for example QMP `send-key` with
+`hold-time` 200: a 1 s host hold auto-repeats in the guest. `down`, `enter` on the version
+notice open the shooting screen, and `m` opens and closes the menu. The default
+`PCIE_CARD_READER=1` endpoint (1217:8520) is not this body's contract. Its `mmc_drv` maps only
+1217:8750 / 8751 to its two PCI-bus slots, so add `PCIE_CARD_READER_DEVICE=0x8750+0x8751`
+(one two-function device behind RC1). A card goes in the optional drive `pcie-sd0`
+(slot 1; `pcie-sd1` is slot 2). Start it empty with
+`QEMU_EXTRA="… -drive if=none,id=pcie-sd0"`, then insert the card at run time with QMP
+`blockdev-change-medium` (`device` `pcie-sd0`). The firmware powers the reader up, reads the
+card and shows the SLOT 1 icon
+([E0813](../../docs/evidence/0813-ilce-7rm4a-rear-keys-menu-and-two-function-pcie-card-reader.md)).
+For the card to be used, add `IDT_CAM=<inputs>/idt_cam.bin` (this body's own file, which the
+gate pins for its av-cam/kernel pair), `LIVEVIEW_SOURCE=bars` and `EVSEL_LATE_US=500`. The firmware
+waits for the capture pipeline before it changes media, and these three are exactly the ones
+it needs. Then both slots work: hot-inserted cards in `pcie-sd0` and `pcie-sd1` get the stock
+`PRIVATE/M4ROOT`, `PRIVATE/AVCHD` and `AVF_INFO` tree. The shooting screen shows the bars chart
+and SLOT 1 with the remaining shots (177 for 4 GiB at `3:2 60M FINE`). A shutter press does not
+yet record
+([E0816](../../docs/evidence/0816-ilce-7rm4a-sd-slot-1-and-2-admitted-with-live-view-prerequisites.md)).
 
 The builder needs `mkfs.fat` and `mcopy`. It records in `data/manifest.json` which bytes are
 packaged and which are constructed. Partitions the updater does not carry are zero-filled.

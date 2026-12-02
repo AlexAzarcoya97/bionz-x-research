@@ -18,9 +18,11 @@ from tools.research.qemu_boot_probe import Qmp, digest
 from tools.research.qemu_media import (
     create_sdhc_fat32_image,
     extract_setting_backup,
+    select_setting_backup,
     sd_blockdev,
     sd_event,
     validate_uhs_sdhc_size,
+    verify_arw,
     verify_photo,
     verify_playback,
 )
@@ -61,6 +63,58 @@ def create_image(path, size, offset, data):
         stream.truncate(size)
         stream.seek(offset)
         stream.write(data)
+
+
+def read_fat32_card(path):
+    """Read every file of an MBR + FAT32 image by following the FAT chains: {path: bytes}."""
+    with path.open('rb') as card:
+        def read(offset, size):
+            card.seek(offset)
+            return card.read(size)
+
+        part = struct.unpack_from('<I', read(0x1C6, 4))[0] * 512
+        vbr = read(part, 512)
+        sector, spc, reserved, fats = struct.unpack_from('<HBHB', vbr, 0x0B)
+        fat_sectors, root = struct.unpack_from('<I', vbr, 0x24)[0], struct.unpack_from('<I', vbr, 0x2C)[0]
+        fat = read(part + reserved * sector, fat_sectors * sector)
+        data = part + (reserved + fats * fat_sectors) * sector
+        cluster = spc * sector
+
+        def chain(first):
+            out, c = [], first
+            while 2 <= c < 0x0FFFFFF8:
+                if c in out:
+                    raise AssertionError(f'FAT chain loops at cluster {c}')
+                out.append(c)
+                c = struct.unpack_from('<I', fat, c * 4)[0] & 0x0FFFFFFF
+            return out
+
+        def content(first):
+            return b''.join(read(data + (c - 2) * cluster, cluster) for c in chain(first))
+
+        found, chains = {}, {}
+
+        def walk(first, prefix):
+            raw = content(first)
+            chains[prefix] = len(chain(first))
+            for pos in range(0, len(raw), 32):
+                entry = raw[pos:pos + 32]
+                if entry[0] == 0:
+                    break
+                attr = entry[11]
+                if entry[0] == 0xE5 or attr & 0x08 or entry[:1] == b'.':
+                    continue
+                name = entry[:8].decode('ascii').rstrip()
+                ext = entry[8:11].decode('ascii').rstrip()
+                path_name = prefix + name + ('.' + ext if ext else '')
+                start = struct.unpack_from('<H', entry, 20)[0] << 16 | struct.unpack_from('<H', entry, 26)[0]
+                if attr & 0x10:
+                    walk(start, path_name + '/')
+                else:
+                    found[path_name] = content(start)[:struct.unpack_from('<I', entry, 28)[0]]
+
+        walk(root, '')
+        return found, chains
 
 
 class MediaInputTests(unittest.TestCase):
@@ -205,6 +259,139 @@ class MediaInputTests(unittest.TestCase):
             bad_part = simple_fat12({'Backup.bin': b'\x00' * 32})
             with self.assertRaisesRegex(ValueError, 'BK4 header'):
                 extract_setting_backup(bad_part)
+
+            # E0797: backup.ko Data_check load rule for Backup.bin versus Backup.bak.
+            def bk4_with(count, cookie=0xAAAAAAAA, fill=b'\x42'):
+                head = struct.pack('<3I', 0x02E80000, cookie, 0) + b'BK4\x00'
+                body = bytearray(head + fill * 64)
+                struct.pack_into('<i', body, 0x2C, count)
+                return bytes(body)
+
+            old_bin, new_bak = bk4_with(0), bk4_with(1, fill=b'\x43')
+            both = simple_fat12({'Backup.bin': old_bin, 'Backup.bak': new_bak})
+            self.assertEqual(extract_setting_backup(both), old_bin)
+            self.assertEqual(extract_setting_backup(both, pick='newer'), new_bak)
+            self.assertEqual(select_setting_backup(bk4_with(2), bk4_with(1)), 'bin')
+            self.assertEqual(select_setting_backup(bk4_with(1), bk4_with(1)), 'bak')
+            self.assertEqual(select_setting_backup(bk4_with(2), bk4_with(1, cookie=0)), 'bin')
+            self.assertEqual(select_setting_backup(bk4_with(2, cookie=0), bk4_with(1)), 'bak')
+            self.assertEqual(select_setting_backup(bk4_with(0), None), 'bin')
+            self.assertIsNone(select_setting_backup(bk4_with(0, cookie=0), None))
+            only_bin = simple_fat12({'Backup.bin': old_bin})
+            self.assertEqual(extract_setting_backup(only_bin, pick='newer'), old_bin)
+
+    def test_sdhc_fat32_directories_chain_past_one_cluster(self):
+        # A 16 KiB cluster holds 512 entries. 100MSDCF needs 2 + 1,200 entries (3 clusters);
+        # the root needs the volume label, DCIM and 600 files (2 clusters). Before the
+        # directories were chained, only the first 510 and 511 entries were readable.
+        files = {f'DCIM/100MSDCF/DSC{i:05d}.JPG': i.to_bytes(4, 'little') for i in range(1, 1201)}
+        files.update({f'R{i:07d}.BIN': b'R' + i.to_bytes(2, 'little') for i in range(600)})
+        with temporary_media() as root:
+            card = root / 'many_files.img'
+            create_sdhc_fat32_image(card, size_gib=4, cluster_kib=16, files=files)
+            found, chains = read_fat32_card(card)
+            self.assertEqual(found, files)
+            self.assertEqual(chains, {'': 2, 'DCIM/': 1, 'DCIM/100MSDCF/': 3})
+
+            too_many = root / 'too_many.img'
+            with self.assertRaisesRegex(ValueError, 'FAT32 limit of 65536'):
+                create_sdhc_fat32_image(too_many, size_gib=4,
+                                        files={f'D/F{i:06d}.BIN': b'' for i in range(65535)})
+            self.assertFalse(too_many.exists())
+
+    def test_verify_arw_accepts_valid_and_rejects_zero_or_mismatch(self):
+        from PIL import Image
+        import io
+
+        def _make_arw(strip_fill: bytes) -> bytes:
+            im = Image.new('RGB', (16, 12), (200, 120, 40))
+            jbuf = io.BytesIO()
+            im.save(jbuf, format='JPEG')
+            preview = jbuf.getvalue()
+            # Layout: header(8) + IFD0(2 + 4*12 + 4 = 54) + SubIFD(2 + 5*12 + 4 = 66) + preview + strip
+            ifd0_off = 8
+            sub_off = ifd0_off + 2 + 4 * 12 + 4
+            prev_off = sub_off + 2 + 5 * 12 + 4
+            strip_off = prev_off + len(preview)
+            ifd0 = struct.pack('<H', 4) + b''.join([
+                struct.pack('<HHII', 0x014A, 4, 1, sub_off),
+                struct.pack('<HHII', 0x0201, 4, 1, prev_off),
+                struct.pack('<HHII', 0x0202, 4, 1, len(preview)),
+                struct.pack('<HHII', 0x0110, 2, 4, int.from_bytes(b'A64\x00', 'little')),
+            ]) + struct.pack('<I', 0)
+            sub = struct.pack('<H', 5) + b''.join([
+                struct.pack('<HHII', 0x0100, 3, 1, 6048),
+                struct.pack('<HHII', 0x0101, 3, 1, 4024),
+                struct.pack('<HHII', 0x0103, 3, 1, 32767),
+                struct.pack('<HHII', 0x0111, 4, 1, strip_off),
+                struct.pack('<HHII', 0x0117, 4, 1, len(strip_fill)),
+            ]) + struct.pack('<I', 0)
+            return b'II*\x00' + struct.pack('<I', ifd0_off) + ifd0 + sub + preview + strip_fill
+
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            before = root / 'before'
+            after = root / 'after'
+            reopen = root / 'reopen'
+            (before / 'DCIM/100MSDCF').mkdir(parents=True)
+            (after / 'DCIM/100MSDCF').mkdir(parents=True)
+            (reopen / 'DCIM/100MSDCF').mkdir(parents=True)
+
+            valid = _make_arw(b'\xd0\x39' * (600 * 1024))
+            (after / 'DCIM/100MSDCF/DSC00001.ARW').write_bytes(valid)
+            (reopen / 'DCIM/100MSDCF/DSC00001.ARW').write_bytes(valid)
+            res = verify_arw(before, after, reopened=reopen)
+            self.assertEqual(res['path'], 'DCIM/100MSDCF/DSC00001.ARW')
+            self.assertEqual(res['width'], 6048)
+            self.assertEqual(res['height'], 4024)
+            self.assertEqual(res['compression'], 32767)
+            self.assertEqual(res['preview_size'], [16, 12])
+            self.assertEqual(res['reopened_sha256'], res['sha256'])
+
+            (after / 'DCIM/100MSDCF/DSC00001.ARW').write_bytes(_make_arw(b'\x00\x00' * (600 * 1024)))
+            with self.assertRaisesRegex(ValueError, 'all zeros'):
+                verify_arw(before, after)
+
+            (after / 'DCIM/100MSDCF/DSC00001.ARW').write_bytes(valid)
+            (reopen / 'DCIM/100MSDCF/DSC00001.ARW').write_bytes(valid + b'\x01')
+            with self.assertRaisesRegex(ValueError, 'does not match'):
+                verify_arw(before, after, reopened=reopen)
+
+            # Missing reopened file
+            (reopen / 'DCIM/100MSDCF/DSC00001.ARW').unlink()
+            with self.assertRaisesRegex(ValueError, 'no DCIM/100MSDCF/DSC00001.ARW'):
+                verify_arw(before, after, reopened=reopen)
+
+            # expected_size enforcement
+            with self.assertRaisesRegex(ValueError, 'Unexpected ARW geometry'):
+                verify_arw(before, after, expected_size=(4000, 3000))
+
+            # Multiple ARWs rejected
+            (after / 'DCIM/100MSDCF/DSC00002.ARW').write_bytes(valid)
+            with self.assertRaisesRegex(ValueError, 'Expected exactly one new DCIM ARW, found 2'):
+                verify_arw(before, after)
+            (after / 'DCIM/100MSDCF/DSC00002.ARW').unlink()
+
+            # Missing SubIFD
+            bad_no_sub = b'II*\x00' + struct.pack('<I', 8) + struct.pack('<HHII', 0x0110, 2, 4, 0) + b'\x00' * (1100 * 1024)
+            bad_no_sub = b'II*\x00' + struct.pack('<I', 8) + struct.pack('<H', 1) + struct.pack('<HHII', 0x0110, 2, 4, 0) + struct.pack('<I', 0) + b'\x00' * (1100 * 1024)
+            (after / 'DCIM/100MSDCF/DSC00001.ARW').write_bytes(bad_no_sub)
+            with self.assertRaisesRegex(ValueError, 'missing SubIFD'):
+                verify_arw(before, after)
+
+            # Strip offset pointing into TIFF header (< 8)
+            sub_off = 8 + 2 + 4 * 12 + 4
+            prev_off = sub_off + 2 + 5 * 12 + 4
+            bad_strip_hdr = valid[:sub_off + 2 + 3 * 12] + struct.pack('<HHII', 0x0111, 4, 1, 0) + valid[sub_off + 2 + 4 * 12:]
+            (after / 'DCIM/100MSDCF/DSC00001.ARW').write_bytes(bad_strip_hdr)
+            with self.assertRaisesRegex(ValueError, 'strip out of bounds'):
+                verify_arw(before, after)
+
+            # Corrupt/non-JPEG preview
+            bad_prev = valid[:prev_off] + b'NOT_JPEG' + valid[prev_off + 8:]
+            (after / 'DCIM/100MSDCF/DSC00001.ARW').write_bytes(bad_prev)
+            with self.assertRaisesRegex(ValueError, 'not a valid JPEG'):
+                verify_arw(before, after)
 
 
 class Qtest:

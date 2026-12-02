@@ -10,6 +10,7 @@ import os
 from pathlib import Path
 import shlex
 import struct
+import sys
 import threading
 import time
 from typing import Any, Callable, Iterator
@@ -29,6 +30,7 @@ from . import driver_broker, usb_driver
 from .ledger import KIND_DEBUGGER, KIND_TWEAK, CameraLedger, b64, unb64
 from .smod import parse_smod, validate_mod_filename
 from .tools_bundle import (
+    configure_libusb_backend,
     ensure_pmca,
     repo_root,
     resolve_debugger_payload_root,
@@ -58,11 +60,95 @@ TARGET_MLV2_LAYOUTS: dict[str, dict[str, Any]] = {
             "open_item": (0x134F6294, 12),
         },
     },
+    "ilce_6100": {
+        "ref_view_base": REF_VIEW_BASE,
+        "ref_testcmd_base": REF_TESTCMD_BASE,
+        "hooks": {
+            "set_root": (0x15B92C0C, 16),
+            "refresh": (0x15B93038, 16),
+            "open_item": (0x15B935FC, 12),
+        },
+    },
 }
 GUARD_REMOTE = "/tmp_bt/mlv2_guard"
 REQ_REMOTE = "/tmp_bt/mlv2.req"
 PRELOAD_REMOTE = "/etc/ld.so.preload"
 SENSER_ABSENT_MARKER = "Senser file control error 130"
+
+
+def _build_per_property_tweak_manager(backend: Any) -> tuple[dict[str, tuple[str, Any]], Any]:
+    """Build a per-property PMCA tweak table over ``BackupPlatformDataInterface``.
+
+    ``Sony-PMCA-RE``'s ``TweakInterface`` hardcodes ``BackupPatchDataInterface``, which issues
+    ``SONY_ADJUST_BACKUP_PDT_READ`` ``(0x0603, 5)`` to transfer the entire ~1.17 MB ``Backup.bin``
+    image over USB and stalls the Senser Bulk-IN pipe on ``ILCE-6400`` and related bodies.
+    Per-property ``BackupPlatformDataInterface`` uses small inline AdjustControl packets instead
+    (``readBackup`` ``0x0603/1``, ``writeBackup`` ``0x0603/2``, ``saveBackup`` ``0x0603/3``,
+    ``getBackupPresetDataStatus`` ``0x0603/6``, ``setBackupId1`` ``0x0603/15``).
+    """
+    from collections import OrderedDict
+    from pmca.platform.backup import BackupInterface, BackupPlatformDataInterface
+    from pmca.platform.tweaks import (
+        BooleanBackupTweak,
+        LanguageTweak,
+        RecLimit4kTweak,
+        RecLimitTweak,
+    )
+
+    class _CachedPlatformDataInterface(BackupPlatformDataInterface):
+        def __init__(self, be: Any) -> None:
+            super().__init__(be)
+            self._prop_cache: dict[int, bytes] = {}
+            self._region_cache: str | None = None
+            self.successful_reads = 0
+            self.last_read_error: Exception | None = None
+
+        def getRegion(self) -> str:
+            if self._region_cache is None:
+                raw_status = bytes(self.backend.getBackupStatus())
+                if len(raw_status) <= 0x14:
+                    raise RuntimeError(
+                        f"Unexpected Senser backup status length ({len(raw_status)} bytes)"
+                    )
+                self._region_cache = raw_status[0x14:].split(b"\x00", 1)[0].decode("latin1")
+            return self._region_cache
+
+        def readProp(self, prop_id: int) -> bytes:
+            key = int(prop_id)
+            if key not in self._prop_cache:
+                try:
+                    raw = bytes(self.backend.readBackup(key))
+                except Exception as exc:
+                    self.last_read_error = exc
+                    raise
+                self.successful_reads += 1
+                self._prop_cache[key] = raw
+            return self._prop_cache[key]
+
+        def writeProp(self, prop_id: int, data: bytes | bytearray) -> None:
+            key = int(prop_id)
+            payload = bytes(data)
+            self.backend.writeBackup(key, payload)
+            self._prop_cache[key] = payload
+
+    data_iface = _CachedPlatformDataInterface(backend)
+    backup = BackupInterface(data_iface)
+    tweaks: dict[str, tuple[str, Any]] = OrderedDict(
+        [
+            ("recLimit", ("Disable video recording limit", RecLimitTweak(backup))),
+            ("recLimit4k", ("Disable 4K video recording limit", RecLimit4kTweak(backup))),
+            ("language", ("Unlock all languages", LanguageTweak(backup))),
+            (
+                "palNtscSelector",
+                ("Enable PAL / NTSC selector & warning", BooleanBackupTweak(backup, "palNtscSelector")),
+            ),
+            (
+                "usbAppInstaller",
+                ("Enable USB app installer", BooleanBackupTweak(backup, "usbAppInstaller")),
+            ),
+        ]
+    )
+    return tweaks, data_iface
 
 
 def _senser_file_absent(cam: Any, path: str) -> bool:
@@ -177,15 +263,22 @@ class LiveCameraTransport:
 
     @contextmanager
     def debugger_session(self) -> Iterator[Any]:
+        ensure_pmca(root=self.root, data_dir=self.data_dir)
+        configure_libusb_backend()
+        os.environ.setdefault(
+            "BIONZX_DEBUGGER_LOCK_PATH",
+            str(self.data_dir / "native-usb-debugger.host.lock"),
+        )
         with cd.connect("auto") as dbg:
             yield dbg
 
     def detect_msc_identity(self) -> dict[str, str]:
         ensure_pmca(root=self.root, data_dir=self.data_dir)
-        return detect_msc_camera(driver_name=None)
+        return detect_msc_camera()
 
     def run_senser(self, callback: Callable[[Any], None]) -> None:
         ensure_pmca(root=self.root, data_dir=self.data_dir)
+        configure_libusb_backend()
         from pmca.commands.usb import senserShellCommand
 
         completed: dict[str, bool] = {"ran": False}
@@ -218,25 +311,27 @@ class LiveCameraTransport:
     def query_tweaks(self, cam: Any) -> list[dict[str, object]]:
         ensure_pmca(root=self.root, data_dir=self.data_dir)
         from pmca.platform.backend.senser import SenserPlatformBackend
-        from pmca.platform.tweaks import TweakInterface
 
         backend = SenserPlatformBackend(cam)
         backend.start()
         try:
-            mgr = TweakInterface(backend)
-            if not getattr(mgr, "backupPatch", None):
-                raise RuntimeError("PMCA backup patch interface could not be initialized on this camera")
+            tweaks, data_iface = _build_per_property_tweak_manager(backend)
             rows: list[dict[str, object]] = []
-            for name, desc, enabled, value in mgr.getTweaks():
-                rows.append(
-                    {
-                        "id": str(name),
-                        "description": str(desc),
-                        "enabled": bool(enabled),
-                        "value": str(value),
-                        "available": bool(mgr.available(name)),
-                    }
-                )
+            for name, (desc, tweak) in tweaks.items():
+                if tweak.available():
+                    rows.append(
+                        {
+                            "id": str(name),
+                            "description": str(desc),
+                            "enabled": bool(tweak.enabled()),
+                            "value": str(tweak.strValue()),
+                            "available": True,
+                        }
+                    )
+            if not rows and data_iface.successful_reads == 0 and data_iface.last_read_error is not None:
+                raise RuntimeError(
+                    f"PMCA backup property readout failed: {data_iface.last_read_error}"
+                ) from data_iface.last_read_error
             return rows
         finally:
             stop = getattr(backend, "stop", None)
@@ -246,36 +341,50 @@ class LiveCameraTransport:
     def apply_tweaks(self, cam: Any, desired: dict[str, bool]) -> list[dict[str, object]]:
         ensure_pmca(root=self.root, data_dir=self.data_dir)
         from pmca.platform.backend.senser import SenserPlatformBackend
-        from pmca.platform.tweaks import TweakInterface
 
         backend = SenserPlatformBackend(cam)
         backend.start()
         try:
-            mgr = TweakInterface(backend)
-            if not getattr(mgr, "backupPatch", None):
-                raise RuntimeError("PMCA backup patch interface could not be initialized on this camera")
-            for tweak_id, target_enabled in desired.items():
-                if not mgr.available(tweak_id):
+            tweaks, data_iface = _build_per_property_tweak_manager(backend)
+            for tweak_id in desired:
+                entry = tweaks.get(tweak_id)
+                if entry is None or not entry[1].available():
+                    if data_iface.successful_reads == 0 and data_iface.last_read_error is not None:
+                        raise RuntimeError(
+                            f"PMCA backup property readout failed: {data_iface.last_read_error}"
+                        ) from data_iface.last_read_error
                     raise RuntimeError(f"PMCA tweak {tweak_id!r} is not available on this model/region")
-                mgr.setEnabled(tweak_id, bool(target_enabled))
-            mgr.apply()
 
-            # Fresh readback via a new TweakInterface instance to confirm persisted state.
-            verify_mgr = TweakInterface(backend)
-            readback = {
-                str(name): {"enabled": bool(enabled), "value": str(value)}
-                for name, _desc, enabled, value in verify_mgr.getTweaks()
-            }
+            if desired:
+                backend.setBackupProtection(False)
+                try:
+                    for tweak_id, target_enabled in desired.items():
+                        tweaks[tweak_id][1].setEnabled(bool(target_enabled))
+                    backend.syncBackup()
+                finally:
+                    backend.setBackupProtection(True)
+
+            # Fresh uncached read-back straight from camera backup state to confirm persistence.
+            verify_tweaks, _ = _build_per_property_tweak_manager(backend)
+            readback: dict[str, dict[str, object]] = {}
             for tweak_id, target_enabled in desired.items():
-                actual = readback.get(tweak_id, {}).get("enabled")
+                v_entry = verify_tweaks.get(tweak_id)
+                if v_entry is None or not v_entry[1].available():
+                    raise RuntimeError(
+                        f"PMCA tweak {tweak_id!r} became unavailable during read-back verification"
+                    )
+                actual = bool(v_entry[1].enabled())
                 if actual is not bool(target_enabled):
                     raise RuntimeError(
                         f"PMCA tweak {tweak_id!r} read-back mismatch: expected {bool(target_enabled)}, got {actual}"
                     )
+                readback[tweak_id] = {
+                    "enabled": actual,
+                    "value": str(v_entry[1].strValue()),
+                }
             return [
                 {"id": k, "enabled": v["enabled"], "value": v["value"]}
                 for k, v in readback.items()
-                if k in desired
             ]
         finally:
             stop = getattr(backend, "stop", None)
@@ -297,9 +406,14 @@ class CameraService:
         self.data_dir = user_data_dir(data_dir, root=self.root)
         self.transport = transport or LiveCameraTransport(self.root, self.data_dir)
 
-    def _exec(self, dbg: Any, cmd: str) -> str:
+    def _exec(self, dbg: Any, cmd: str, *, check: bool = False) -> str:
         res = dbg.request(cd.OP_EXEC, cmd.encode("utf-8"))
-        return res["payload"].decode("utf-8", errors="replace")
+        out = res["payload"].decode("utf-8", errors="replace")
+        if check and (res.get("status", 0) or res.get("flags", 0)):
+            raise RuntimeError(
+                f"Camera command failed (status={res.get('status')}, flags={res.get('flags')}): {cmd}: {out.strip()}"
+            )
+        return out
 
     def _probe_debugger_info(self, dbg: Any) -> str:
         """Query debugger info via OP_INFO (supported on both v1 and v2 daemons)."""
@@ -430,6 +544,11 @@ class CameraService:
         log_tail = self._exec(
             dbg, "tail -n 20 /tmp_bt/mods/mod_loader.log 2>/dev/null"
         ).strip()
+        caution_md5 = None
+        if target_id == "ilce_6100":
+            md5_out = self._exec(dbg, "md5sum /usr/lib/CautionConfig.so 2>/dev/null").strip().split()
+            if md5_out and len(md5_out[0]) == 32:
+                caution_md5 = md5_out[0].lower()
         return {
             "debugger_info": info,
             "uptime": uptime,
@@ -441,6 +560,7 @@ class CameraService:
             "core_present": core_present,
             "staged_mods": staged_mods,
             "log_tail": log_tail,
+            "caution_md5": caution_md5,
         }
 
     def detect_camera(self, *, mlv2_status: dict[str, object] | None = None) -> dict[str, object]:
@@ -472,10 +592,16 @@ class CameraService:
             dbg_error = f"{type(exc).__name__}: {exc}"
 
         if dbg_details is not None:
-            default_model = "ILCE-6400A" if target_id == "ilce_6400a" else "ILCE-6400"
+            default_model = {
+                "ilce_6400a": "ILCE-6400A",
+                "ilce_6100": "ILCE-6100",
+            }.get(target_id, "ILCE-6400")
             model_name = msc_model or default_model
             model_code = (msc_identity or {}).get("model_code") or ""
+            caution_md5 = dbg_details.get("caution_md5")
             firmware_version = msc_fw
+            if not firmware_version and inspect_target_id == "ilce_6100" and caution_md5 == "a19110bd3d3dc7c45b4437a0cbba4839":
+                firmware_version = "1.00"
             spec = msc_spec if msc_model else find_debugger_target_by_model(model_name, firmware_version or None)
             hook_state = "unknown"
             hooks = dbg_details.get("hooks", {})
@@ -491,10 +617,11 @@ class CameraService:
             ):
                 entries = mlv2_status.get("entry_ints") or []
                 expect = self._expected_v2_branches(entries, int(testcmd_bias))
-                if len(entries) == 3 and all(
-                    bytes.fromhex(hooks[k])[:8] == e
-                    for k, e in zip(hook_defs, expect)
-                    if k in hooks
+                if (
+                    len(entries) == 3
+                    and len(hook_defs) == len(expect) == 3
+                    and set(hooks) == set(hook_defs)
+                    and all(bytes.fromhex(hooks[k])[:8] == e for k, e in zip(hook_defs, expect))
                 ):
                     hook_state = "v2"
             if hook_state == "unknown" and dbg_details.get("core_present"):
@@ -507,6 +634,7 @@ class CameraService:
                 "model_name": model_name,
                 "model_code": model_code,
                 "firmware_version": firmware_version,
+                "caution_md5": caution_md5,
                 "qualification": spec.qualification if spec else "verified",
                 "bootstrap_mode": spec.bootstrap_mode if spec else "senser_ff01",
                 "mlv2_hook_state": hook_state,
@@ -732,9 +860,17 @@ class CameraService:
                 {
                     "kind": "permanent_flash",
                     "title": f"PMCA Flash Tweak: {tweak_info['title']} -> {action_word}",
-                    "message": "Writes directly to Sony backup flash via Senser TweakInterface.",
+                    "message": "Writes directly to Sony backup flash via Senser backup properties.",
                 }
             )
+
+        if tweak_changes and camera.get("connected"):
+            cam_bootstrap = str(camera.get("bootstrap_mode") or "senser_ff01")
+            if cam_bootstrap not in ("senser_ff01", "senser"):
+                blocking_errors.append(
+                    f"PMCA Senser flash tweaks are blocked on {camera.get('model_name') or 'this camera'} "
+                    f"(bootstrap_mode={cam_bootstrap!r}). Clear PMCA tweak changes to proceed."
+                )
 
         wants_runtime_ops = bool(mods_to_add or mods_to_update or mods_to_remove or enabled_mods)
         hook_state = camera.get("mlv2_hook_state")
@@ -753,12 +889,29 @@ class CameraService:
             and camera.get("state") not in ("msc_blocked", "msc_unsupported")
             and (wants_runtime_ops or needs_runtime_sync)
         ):
+            cam_fw = str(camera.get("firmware_version") or "").strip()
             cam_spec = find_debugger_target_by_model(
                 str(camera.get("model_name") or ""),
-                str(camera.get("firmware_version") or "") or None,
+                cam_fw or None,
             )
             cat_target = str(catalog.get("target_id") or "ilce_6400")
-            if cam_spec is not None and cam_spec.target_id != cat_target:
+            caution_md5 = camera.get("caution_md5")
+            if (
+                cam_spec is not None
+                and cam_spec.target_id == "ilce_6100"
+                and caution_md5
+                and caution_md5 not in ("a19110bd3d3dc7c45b4437a0cbba4839", "a91f2f2871b5abf6d468cfa9661fc0f0")
+            ):
+                blocking_errors.append(
+                    f"Connected ILCE-6100 /usr/lib/CautionConfig.so MD5 ({caution_md5}) does not match "
+                    "qualified Ver.1.00 build (a19110bd...); refusing runtime mod deployment."
+                )
+            elif cam_spec is not None and cam_fw and cam_fw not in cam_spec.firmware_versions:
+                blocking_errors.append(
+                    f"Connected {cam_spec.model_name} firmware {cam_fw!r} is not in qualified "
+                    f"firmware list {cam_spec.firmware_versions}; refusing runtime mod deployment."
+                )
+            elif cam_spec is not None and cam_spec.target_id != cat_target:
                 if cam_spec.target_id in TARGET_MLV2_LAYOUTS:
                     blocking_errors.append(
                         f"Catalog target {cat_target!r} does not match connected camera {cam_spec.model_name} "
@@ -821,7 +974,56 @@ class CameraService:
             "tweak_changes": tweak_changes,
             "camera_model": camera.get("model_name"),
             "camera_state": camera.get("state"),
+            "camera_bootstrap_mode": camera.get("bootstrap_mode"),
         }
+
+    def _wait_for_debugger_reconnect(
+        self,
+        *,
+        step: str,
+        prompt_message: str,
+        emit: Callable[[str, str, str], None],
+        wait_for_power_cycle_cb: Callable[[Callable[[], bool], threading.Event | None], bool] | None,
+        cancel_event: threading.Event | None,
+    ) -> None:
+        emit(step, "waiting_power_cycle", prompt_message)
+        probe_state: dict[str, object] = {"last_hint_ts": 0.0}
+
+        def _probe_debugger() -> bool:
+            try:
+                with self.transport.debugger_session() as dbg:
+                    # Probe OP_INFO instead of OP_PING because deployed usb-debugger-binaries-v1
+                    # ships A6400_USB_DEBUG_V1 which does not implement OP_PING.
+                    self._probe_debugger_info(dbg)
+                return True
+            except Exception as exc:
+                now = time.monotonic()
+                if now - float(probe_state["last_hint_ts"]) >= 12.0:
+                    probe_state["last_hint_ts"] = now
+                    err_text = str(exc)
+                    if "Sense 0x5 0x20 0x0" in err_text or "InvalidCommandException" in type(exc).__name__:
+                        emit(
+                            step,
+                            "waiting_power_cycle",
+                            "Camera is in MSC mode, but debugger feature 0x23 is not registered yet. Enable Bluetooth (Airplane Mode OFF), unplug USB, power OFF for 3s, power ON, then replug.",
+                        )
+                return False
+
+        if wait_for_power_cycle_cb is not None:
+            reconnected = wait_for_power_cycle_cb(_probe_debugger, cancel_event)
+        else:
+            reconnected = self._default_wait_for_debugger(_probe_debugger, cancel_event)
+
+        if not reconnected:
+            raise RuntimeError("Cancelled or timed out waiting for camera power-cycle reconnect.")
+
+    def _can_reach_debugger(self) -> bool:
+        try:
+            with self.transport.debugger_session() as dbg:
+                self._probe_debugger_info(dbg)
+            return True
+        except Exception:
+            return False
 
     def _bootstrap_debugger(
         self,
@@ -830,8 +1032,11 @@ class CameraService:
         wait_for_power_cycle_cb: Callable[[Callable[[], bool], threading.Event | None], bool] | None,
         cancel_event: threading.Event | None,
         ledger_group: str | None = None,
+        identity: dict[str, str] | None = None,
+        on_compatible_senser: Callable[[Any], None] | None = None,
     ) -> dict[str, object]:
-        identity = self.transport.detect_msc_identity()
+        if identity is None:
+            identity = self.transport.detect_msc_identity()
         model_name = identity.get("model_name") or ""
         fw = identity.get("firmware_version") or None
         spec = find_debugger_target_by_model(model_name, fw)
@@ -852,6 +1057,14 @@ class CameraService:
                 compat = verify_camera_debugger_compatibility(spec, actual_ko, actual_lib, ref_ko)
 
             if spec is not None and compat is not None and compat["compatible"]:
+                # Resolve payload directory dynamically because frozen builds read from _MEIPASS or data_dir.
+                for rel in (spec.payload_daemon, spec.payload_launcher):
+                    if not (payload_root / rel).is_file():
+                        raise FileNotFoundError(
+                            f"Debugger binary missing ({rel}). Run 'Prepare Tools' first."
+                        )
+                if on_compatible_senser is not None:
+                    on_compatible_senser(cam)
                 dest = self.data_dir / "bootstrap-manifests" / (
                     f"native-usb-debug-deploy-{spec.target_id}-{datetime.now().strftime('%Y%m%d-%H%M%S')}"
                 )
@@ -871,12 +1084,6 @@ class CameraService:
                     "compatibility": compat,
                     "files": {},
                 }
-                # Resolve payload directory dynamically because frozen builds read from _MEIPASS or data_dir.
-                for rel in (spec.payload_daemon, spec.payload_launcher):
-                    if not (payload_root / rel).is_file():
-                        raise FileNotFoundError(
-                            f"Debugger binary missing ({rel}). Run 'Prepare Tools' first."
-                        )
                 old_root = None
                 import tools.deploy_native_usb_debugger as dnu
 
@@ -928,41 +1135,16 @@ class CameraService:
         if outcome.get("branch") == "onboarding":
             return outcome
 
-        emit(
-            "bootstrap",
-            "waiting_power_cycle",
-            "Debugger installed to /setting. Ensure Bluetooth is ON (Airplane Mode OFF), then power-cycle (OFF -> unplug USB -> wait 3s -> ON -> replug MSC).",
+        self._wait_for_debugger_reconnect(
+            step="bootstrap",
+            prompt_message=(
+                "Debugger installed to /setting. Ensure Bluetooth is ON (Airplane Mode OFF), "
+                "then power-cycle (OFF -> unplug USB -> wait 3s -> ON -> replug MSC)."
+            ),
+            emit=emit,
+            wait_for_power_cycle_cb=wait_for_power_cycle_cb,
+            cancel_event=cancel_event,
         )
-
-        probe_state: dict[str, object] = {"last_hint_ts": 0.0}
-
-        def _probe_debugger() -> bool:
-            try:
-                with self.transport.debugger_session() as dbg:
-                    # Probe OP_INFO instead of OP_PING because deployed usb-debugger-binaries-v1
-                    # ships A6400_USB_DEBUG_V1 which does not implement OP_PING.
-                    self._probe_debugger_info(dbg)
-                return True
-            except Exception as exc:
-                now = time.monotonic()
-                if now - float(probe_state["last_hint_ts"]) >= 12.0:
-                    probe_state["last_hint_ts"] = now
-                    err_text = str(exc)
-                    if "Sense 0x5 0x20 0x0" in err_text or "InvalidCommandException" in type(exc).__name__:
-                        emit(
-                            "bootstrap",
-                            "waiting_power_cycle",
-                            "Camera is in MSC mode, but debugger feature 0x23 is not registered yet. Enable Bluetooth (Airplane Mode OFF), unplug USB, power OFF for 3s, power ON, then replug.",
-                        )
-                return False
-
-        if wait_for_power_cycle_cb is not None:
-            reconnected = wait_for_power_cycle_cb(_probe_debugger, cancel_event)
-        else:
-            reconnected = self._default_wait_for_debugger(_probe_debugger, cancel_event)
-
-        if not reconnected:
-            raise RuntimeError("Cancelled or timed out waiting for camera power-cycle reconnect.")
         emit("bootstrap", "done", "Native USB debugger active after power-cycle.")
         return outcome
 
@@ -1040,7 +1222,7 @@ class CameraService:
             emit("mlv2_sync", "running", "Running mlv2_guard check against live firmware hooks...")
             dbg.push(GUARD_REMOTE, guard_bytes)
             dbg.push(REQ_REMOTE, req_bytes)
-            self._exec(dbg, f"chmod 700 {GUARD_REMOTE}")
+            self._exec(dbg, f"chmod 700 {GUARD_REMOTE}", check=True)
             try:
                 check_out = self._exec(dbg, f"{GUARD_REMOTE} check {REQ_REMOTE}; echo GUARD_EXIT=$?")
                 state_line = next((ln for ln in check_out.splitlines() if ln.startswith("STATE ")), "")
@@ -1059,7 +1241,7 @@ class CameraService:
 
                 emit("mlv2_sync", "running", "Staging Mod Loader v2 core.bin atomically...")
                 dbg.push("/tmp_bt/mlv2/core.bin.tmp", core_bytes)
-                self._exec(dbg, "mv -f /tmp_bt/mlv2/core.bin.tmp /tmp_bt/mlv2/core.bin")
+                self._exec(dbg, "mv -f /tmp_bt/mlv2/core.bin.tmp /tmp_bt/mlv2/core.bin", check=True)
 
                 if guard_op != "already":
                     emit("mlv2_sync", "running", f"Applying Mod Loader v2 hooks ({guard_op})...")
@@ -1075,11 +1257,13 @@ class CameraService:
                 # Delete ~678 KiB mlv2_guard + mlv2.req before staging .mod files into /tmp_bt.
                 self._exec(dbg, f"rm -f {GUARD_REMOTE} {REQ_REMOTE}")
 
-            # Push newly added mods (and updated mods when loader is not yet active).
+            # Push newly added mods (and updated mods when loader is not yet active or SMOD v1).
             to_push = list(plan["mods_to_add"])
             reload_queue: list[dict[str, object]] = []
             for item in plan["mods_to_update"]:
-                if guard_op == "already" and verified_mlv2["reload_capable"]:
+                fname_chk = validate_mod_filename(str(item["filename"]))
+                chk_info = parse_smod(Path(str(item["path"])).read_bytes(), filename=fname_chk)
+                if guard_op == "already" and verified_mlv2["reload_capable"] and chk_info.version == 2:
                     reload_queue.append(item)
                 else:
                     to_push.append(item)
@@ -1091,14 +1275,14 @@ class CameraService:
                 dst = f"/tmp_bt/mods/{fname}"
                 emit("mlv2_sync", "running", f"Pushing {fname} with read-back verification...")
                 dbg.push(part, mod_bytes)
-                self._exec(dbg, f"mv -f {shlex.quote(part)} {shlex.quote(dst)}")
+                self._exec(dbg, f"mv -f {shlex.quote(part)} {shlex.quote(dst)}", check=True)
                 receipt["mods_pushed"].append({"filename": fname, "sha256": _sha256_bytes(mod_bytes)})
 
             for item in plan["mods_to_remove"]:
                 fname = validate_mod_filename(str(item["filename"]))
                 dst = f"/tmp_bt/mods/{fname}"
                 emit("mlv2_sync", "running", f"Removing toggled-OFF mod {fname} from /tmp_bt/mods/...")
-                self._exec(dbg, f"rm -f {shlex.quote(dst)}")
+                self._exec(dbg, f"rm -f {shlex.quote(dst)}", check=True)
                 receipt["mods_removed"].append(fname)
 
             for item in reload_queue:
@@ -1107,12 +1291,12 @@ class CameraService:
                 smod_info = parse_smod(mod_bytes, filename=fname)
                 part = f"/tmp_bt/mods/.{fname}.part"
                 dst = f"/tmp_bt/mods/{fname}"
-                emit("mlv2_sync", "running", f"Hot-reloading {fname} (open camera MENU if prompted)...")
+                emit("mlv2_sync", "running", f"Hot-reloading {fname} (open camera MENU now so Mod Loader v2 processes reload)...")
                 dbg.push(part, mod_bytes)
-                self._exec(dbg, f"mv -f {shlex.quote(part)} {shlex.quote(dst)}")
-                self._exec(dbg, f"rm -f {RELOAD_RESULT}")
+                self._exec(dbg, f"mv -f {shlex.quote(part)} {shlex.quote(dst)}", check=True)
+                self._exec(dbg, f"rm -f {RELOAD_RESULT}", check=True)
                 dbg.push(RELOAD_REQ + ".part", fname.encode("ascii") + b"\n")
-                self._exec(dbg, f"mv -f {RELOAD_REQ}.part {RELOAD_REQ}")
+                self._exec(dbg, f"mv -f {RELOAD_REQ}.part {RELOAD_REQ}", check=True)
 
                 deadline = time.monotonic() + 30.0
                 result = None
@@ -1122,8 +1306,12 @@ class CameraService:
                     if result:
                         break
                     time.sleep(0.5)
-                if result is None or result[0] != "reload_ok":
+                if result is None or result[0] not in ("reload_ok", "reload_scan"):
                     raise RuntimeError(f"Hot-reload failed or timed out for {fname}: {result}")
+                if result[0] == "reload_scan":
+                    # Mod is currently OFF in MENU -> Mods; updated binary is staged on disk for next scan.
+                    receipt["mods_reloaded"].append({"filename": fname, "base": "staged_off"})
+                    continue
                 base = result[1]
                 if base == 0:
                     raise RuntimeError(f"Hot-reload returned invalid base 0x0 for {fname}")
@@ -1201,36 +1389,57 @@ class CameraService:
         emit("verify", "done", "All selected mod binaries passed integrity checks.")
 
         tweak_changes = list(plan.get("tweak_changes") or [])
+        needs_bootstrap = bool(plan.get("needs_debugger_bootstrap"))
         if tweak_changes:
-            desired_map = {str(t["id"]): bool(t["enabled"]) for t in tweak_changes}
-            emit("tweaks", "running", f"Applying {len(desired_map)} PMCA tweak(s) via Senser...")
-            tweak_result: dict[str, object] = {}
+            cam_bootstrap = str(plan.get("camera_bootstrap_mode") or "senser_ff01")
+            if cam_bootstrap not in ("senser_ff01", "senser"):
+                raise RuntimeError(
+                    f"Refusing Senser PMCA tweaks on camera with bootstrap_mode={cam_bootstrap!r}."
+                )
+        desired_map = {str(t["id"]): bool(t["enabled"]) for t in tweak_changes}
+        tweak_result: dict[str, object] = {}
+        msc_identity: dict[str, str] | None = None
+        if tweak_changes or needs_bootstrap:
+            msc_identity = self.transport.detect_msc_identity()
 
-            identity = self.transport.detect_msc_identity()
-            ledger = CameraLedger(self.data_dir, identity)
-
-            def _apply_senser(cam: Any) -> None:
-                before = {str(t["id"]): bool(t["enabled"]) for t in self.transport.query_tweaks(cam)}
-                ledger.ensure_snapshot(tweaks=before)
-                tweak_result["before"] = before
-                tweak_result["readback"] = self.transport.apply_tweaks(cam, desired_map)
-
-            self.transport.run_senser(_apply_senser)
+        def _record_tweak_ledger() -> None:
+            assert msc_identity is not None
+            ledger = CameraLedger(self.data_dir, msc_identity)
+            ledger.ensure_snapshot(tweaks=tweak_result.get("before"))
             receipt["tweaks"] = tweak_result["readback"]
             before_map = tweak_result.get("before") or {}
             for row in tweak_result["readback"]:
                 tid = str(row["id"])
                 if tid in before_map and before_map[tid] != bool(row["enabled"]):
-                    ledger.append(KIND_TWEAK, str(receipt["timestamp"]), before_map[tid], bool(row["enabled"]),
-                                  tweak_id=tid)
+                    ledger.append(
+                        KIND_TWEAK,
+                        str(receipt["timestamp"]),
+                        before_map[tid],
+                        bool(row["enabled"]),
+                        tweak_id=tid,
+                    )
             emit("tweaks", "done", "PMCA firmware tweaks applied and verified by read-back.")
 
-        if plan.get("needs_debugger_bootstrap"):
+        def _apply_senser(cam: Any) -> None:
+            emit("tweaks", "running", f"Applying {len(desired_map)} PMCA tweak(s) via Senser...")
+            before = {str(t["id"]): bool(t["enabled"]) for t in self.transport.query_tweaks(cam)}
+            tweak_result["before"] = before
+            tweak_result["readback"] = self.transport.apply_tweaks(cam, desired_map)
+            _record_tweak_ledger()
+
+        if tweak_changes and not needs_bootstrap:
+            self.transport.run_senser(_apply_senser)
+
+        if needs_bootstrap:
+            # Share one Senser session when both tweaks and debugger bootstrap are planned:
+            # exiting Senser suspends the camera's USB gadget until power-cycle/replug (E0084).
             boot_outcome = self._bootstrap_debugger(
                 emit=emit,
                 wait_for_power_cycle_cb=wait_for_power_cycle_cb,
                 cancel_event=cancel_event,
                 ledger_group=str(receipt["timestamp"]),
+                identity=msc_identity,
+                on_compatible_senser=_apply_senser if tweak_changes else None,
             )
             receipt["bootstrap"] = boot_outcome
             if boot_outcome.get("branch") == "onboarding":
@@ -1241,6 +1450,17 @@ class CameraService:
                 return receipt
 
         if plan.get("needs_runtime_sync"):
+            if tweak_changes and not needs_bootstrap and not self._can_reach_debugger():
+                self._wait_for_debugger_reconnect(
+                    step="mlv2_sync",
+                    prompt_message=(
+                        "PMCA tweaks saved. Power-cycle the camera (OFF -> unplug USB -> wait 3s -> "
+                        "ON -> replug in Mass Storage mode) so runtime mods can sync."
+                    ),
+                    emit=emit,
+                    wait_for_power_cycle_cb=wait_for_power_cycle_cb,
+                    cancel_event=cancel_event,
+                )
             emit("mlv2_sync", "running", "Syncing Mod Loader v2 and toggled runtime mods (RAM-only)...")
             receipt["mlv2_sync"] = self._sync_mlv2_and_mods(plan, mlv2_status, emit)
             emit("mlv2_sync", "done", "Mod Loader v2 and runtime mods synced and verified.")

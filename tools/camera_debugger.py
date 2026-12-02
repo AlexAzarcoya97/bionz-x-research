@@ -80,10 +80,18 @@ def decode(raw, op, request_id):
     return {'status':status,'flags':flags,'payload':raw[HEADER.size:HEADER.size+length], 'arg0':arg0,'arg1':arg1}
 
 
+def _validate_camera_path(path: str) -> bytes:
+    encoded = path.encode('utf-8')
+    if not path.startswith('/') or '\0' in path or not 0 < len(encoded) < 512 or '..' in path.split('/'):
+        raise ValueError('Expected a clean absolute camera path without ".." shorter than 512 bytes')
+    return encoded
+
+
 class Debugger:
-    def __init__(self, exchange):
+    def __init__(self, exchange, transport_name: str | None = None):
         self.exchange = exchange
         self.sequence = 0
+        self.transport_name = transport_name
 
     def request(self, op, payload=b'', arg0=0, arg1=0):
         self.sequence = (self.sequence + 1) & 0xffffffff
@@ -93,9 +101,7 @@ class Debugger:
         return result
 
     def read(self, path, offset=0, size=MAX_DATA):
-        encoded = path.encode('utf-8')
-        if not path.startswith('/') or '\0' in path or not 0 < len(encoded) < 512:
-            raise ValueError('Expected an absolute camera path shorter than 512 bytes')
+        encoded = _validate_camera_path(path)
         if not 0 < size <= MAX_DATA or not 0 <= offset <= 0x7fffffff-size:
             raise ValueError('Read range outside supported file bounds')
         return self.request(OP_READ,encoded,offset,size)['payload']
@@ -120,7 +126,8 @@ class Debugger:
         return result['payload']
 
     def push(self,path,data):
-        if not path.startswith('/') or '\0' in path or len(path.encode())>=512 or len(data)>1024*1024:
+        _validate_camera_path(path)
+        if len(data)>1024*1024:
             raise ValueError('Invalid camera upload path or file larger than 1 MiB')
         quoted=shlex.quote(path)
         # Camera BusyBox v1.13.4 omits the `printf` applet; `echo -ne '\xHH'` is compiled in.
@@ -211,10 +218,26 @@ class Debugger:
         return result['payload'].decode('utf-8', 'replace')
 
 
+def _default_host_lock_path() -> Path:
+    env_override = os.environ.get('BIONZX_DEBUGGER_LOCK_PATH')
+    if env_override:
+        return Path(env_override)
+    if getattr(sys, 'frozen', False):
+        import tempfile
+        return Path(tempfile.gettempdir()) / 'bionzx-native-usb-debugger.host.lock'
+    candidate = ROOT / 'artifacts/hardware/native-usb-debugger.host.lock'
+    try:
+        candidate.parent.mkdir(parents=True, exist_ok=True)
+        return candidate
+    except OSError:
+        import tempfile
+        return Path(tempfile.gettempdir()) / 'bionzx-native-usb-debugger.host.lock'
+
+
 @contextlib.contextmanager
 def host_lock(path=None,timeout=12):
     """Serialize this workspace's clients so USB request/reply pairs cannot mix."""
-    path=Path(path) if path else ROOT/'artifacts/hardware/native-usb-debugger.host.lock'
+    path=Path(path) if path else _default_host_lock_path()
     path.parent.mkdir(parents=True,exist_ok=True)
     with path.open('a+b') as handle:
         handle.seek(0,2)
@@ -318,7 +341,7 @@ def connect(transport='auto', host=None, port=4640, socket_path=None):
             raise ValueError('TCP transport requires --host or A6400_DEBUG_HOST')
         exchange = TcpExchange(target_host, port=port)
         try:
-            yield Debugger(exchange)
+            yield Debugger(exchange, transport_name='tcp')
         finally:
             exchange.close()
         return
@@ -333,7 +356,7 @@ def connect(transport='auto', host=None, port=4640, socket_path=None):
         else:
             with host_lock():
                 try:
-                    yield Debugger(exchange)
+                    yield Debugger(exchange, transport_name='winusb')
                 finally:
                     exchange.close()
             return
@@ -341,8 +364,22 @@ def connect(transport='auto', host=None, port=4640, socket_path=None):
         yield debugger
 
 
+_PINNED_PMCA = None
+
+
+def pin_pmca(path):
+    """Make ``path`` the one PMCA checkout: first on sys.path, and the only one used later."""
+    global _PINNED_PMCA
+    _PINNED_PMCA = Path(path)
+    if str(_PINNED_PMCA) in sys.path:
+        sys.path.remove(str(_PINNED_PMCA))
+    sys.path.insert(0, str(_PINNED_PMCA))
+
+
 def _ensure_pmca_path():
-    """Ensure ``pmca`` is importable from bundled, repo, or cached checkouts."""
+    """Ensure ``pmca`` is importable from a pinned, bundled, repo, or cached checkout."""
+    if _PINNED_PMCA is not None:
+        return _PINNED_PMCA
     candidates = []
     meipass = getattr(sys, '_MEIPASS', None)
     if meipass:
@@ -362,20 +399,68 @@ def _ensure_pmca_path():
     return None
 
 
+def _native_msc_driver_selected():
+    """True when PMCA's default driver is the native macOS MSC driver, which hides libusb.
+
+    PMCA picks it whenever a Sony kext is installed under /Library/Extensions, even if
+    the kext is not loaded or does not work, and then never tries libusb.
+    """
+    if sys.platform != 'darwin':
+        return False
+    from pmca.usb.driver.osx import isMscDriverAvailable
+    return bool(isMscDriverAvailable())
+
+
+def _driver_candidates():
+    """Return ordered PMCA driver names for MSC/MTP discovery on the current OS."""
+    if sys.platform == 'win32':
+        # On Windows, importDriver(None) mixes native and libusb drivers in one
+        # UsbDriverList, so listDevices() still probes libusb even after Windows-MSC
+        # succeeds (raising NotImplementedError on USBSTOR-bound devices).
+        return ('native', 'libusb')
+    if _native_msc_driver_selected():
+        return (None, 'libusb')
+    return (None,)
+
+
+@contextlib.contextmanager
+def pmca_device_with_fallback(find_device):
+    """Yield the first truthy ``find_device(driver)`` result, or None if nothing is found.
+
+    ``find_device`` runs while its PMCA driver is open and must return the device (or a
+    truthy list of devices) found on it. On Windows, ``'native'`` is tried first and
+    ``'libusb'`` is only opened if nothing is found, avoiding mixed-driver enumeration
+    errors on ``USBSTOR``/``WPD`` devices. On macOS with a Sony kext installed, nothing
+    found on the default driver is retried with ``'libusb'`` after closing the first
+    driver. Errors from ``find_device`` or from the caller's block propagate unchanged.
+    """
+    from pmca.commands.usb import importDriver
+    for name in _driver_candidates():
+        with importDriver(name) as driver:
+            found = find_device(driver)
+            if found:
+                yield found
+                return
+    yield None
+
+
 @contextlib.contextmanager
 def connect_device():
     """Yield (Debugger, device) so a mode switch can use the same open session."""
     _ensure_pmca_path()
-    from pmca.commands.usb import importDriver,listDevices
+    from pmca.commands.usb import listDevices
     from pmca.usb.sony import SonyMscExtCmdDevice,SonyMtpExtCmdDevice
-    with host_lock(),importDriver(None) as driver:
+    def find(driver):
         devices=[d for d in listDevices(driver,True) if isinstance(d,(SonyMscExtCmdDevice,SonyMtpExtCmdDevice))]
         if not devices:
             time.sleep(.25)
             devices=[d for d in listDevices(driver,True) if isinstance(d,(SonyMscExtCmdDevice,SonyMtpExtCmdDevice))]
+        return devices
+    with host_lock(),pmca_device_with_fallback(find) as devices:
+        devices=devices or []
         if len(devices)!=1:
             raise RuntimeError(f'Expected one existing MSC/MTP camera; found {len(devices)}. No mode switch attempted.')
-        yield Debugger(NativeExchange(devices[0])), devices[0]
+        yield Debugger(NativeExchange(devices[0]), transport_name='extcmd'), devices[0]
 
 
 def sony_ptp_devices(driver):
@@ -408,13 +493,15 @@ def request_msc_switch():
 def wait_for_msc(timeout=30, poll=1.0):
     """Wait until the camera enumerates in mass storage mode (054c:0caa)."""
     _ensure_pmca_path()
-    from pmca.commands.usb import importDriver, listDevices
+    from pmca.commands.usb import listDevices
     from pmca.usb.sony import SonyMscExtCmdDevice
     deadline = time.monotonic() + timeout
     while time.monotonic() < deadline:
-        with importDriver(None) as driver:
-            devices = [d for d in listDevices(driver, True) if isinstance(d, SonyMscExtCmdDevice)]
-        if devices:
+        with pmca_device_with_fallback(
+            lambda driver: [d for d in listDevices(driver, True) if isinstance(d, SonyMscExtCmdDevice)]
+        ) as devices:
+            found = bool(devices)
+        if found:
             return True
         time.sleep(poll)
     return False
@@ -437,16 +524,19 @@ def recover_to_msc(output=None, timeout=30, transport='auto'):
     until the gadget module implements the mode switch itself.
     """
     receipt = {'operation': 'recover_to_msc', 'transport': transport, 'steps': []}
+    resolved_transport = transport
     switched_in_band = False
     try:
         with connect(transport) as debugger:
+            resolved_transport = getattr(debugger, 'transport_name', None) or transport
+            receipt['resolved_transport'] = resolved_transport
             receipt['camera_side'] = debugger.recover()
             receipt['steps'].append({'camera_side': 'ok'})
     except Exception as exc:
         receipt['camera_side'] = 'unreachable'
         receipt['camera_side_error'] = f'{type(exc).__name__}: {exc}'
         receipt['steps'].append({'camera_side': 'unreachable'})
-    if transport != 'winusb':
+    if resolved_transport != 'winusb':
         try:
             with connect_device() as (debugger, device):
                 if hasattr(device, 'switchToMsc'):

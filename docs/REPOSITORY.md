@@ -20,7 +20,8 @@ tools/       research tools (python -m tools.research.<tool>), Mod Manager UI, n
 | --- | --- |
 | `README.md`, `LICENSE`, `CONTRIBUTING.MD`, `AGENTS.MD` | Project, licence, contributor and agent instructions |
 | `pyproject.toml`, `requirements*.txt` | Project metadata and the offline test, tool and GUI dependency sets |
-| `project_paths.py` | Single root path-resolution module (see below) |
+| `project_paths.py` | Single root path-resolution and host-config module (see below) |
+| `.stignore` | Syncthing ignore rules for a single checkout shared across devices ([HOST_SWITCHING.md](HOST_SWITCHING.md)) |
 | `.mcp.json.example` | Portable workspace MCP server template (copy to ignored `.mcp.json`) |
 | [`apps/`](../apps/README.md) | `isp-studio/` (BIONZ Look Lab), `lut-converter/`, `android/` (`bionz_look_lab`, `cinemahud`, `raw-usb-ref`), `camera-daemon/` |
 | [`emulators/`](../emulators/README.md) | `qemu-a6400/` (`CXD90045` machine family), `qemu-a6700/`, `a6000/` |
@@ -73,6 +74,12 @@ module has no relocated mirror. `a6400_dump_dir()` reads
 `emulators/qemu-a6400/inputs.local.json` and, with a warning, the pre-move
 `qemu-a6400/inputs.local.json`.
 
+It is also the single **host** path resolver: `host_platform()`, `host_config()`,
+`host_state_dir()` and `repo_python()` keep one checkout usable on macOS, Windows and WSL.
+`host_config()` merges built-in per-platform defaults, the per-host
+`artifacts/.host-state/<platform>/hostconfig.json` (pinned by `scripts/bootstrap*`, never synced) and
+environment variables. See [HOST_SWITCHING.md](HOST_SWITCHING.md).
+
 ## Verification scope
 
 `tests/test_repository_layout.py` enforces this layout: the ten top-level directories exist, no
@@ -90,3 +97,16 @@ instance) and exits `0`; `--mode strict` stops at the first boundary and exits `
 optional checks: a boundary exit is not a regression and neither proves camera fidelity.
 
 USB diagnostics and service-mode backup tools are never executed by repository validation.
+
+## Keeping `artifacts/` clean
+
+`artifacts/` is git-ignored and grows with every emulator run. Use
+`python -m tools.research.artifacts_gc` (dry run) and `--apply` to delete derived
+bulk (qcow2 overlays, `unimp.log`/`run.out` above 20 MB) and unpinned `run-*`
+directories older than 14 days. A run is pinned if an evidence record or map source
+cites its name, or if it contains a `.keep` file. Firmware, dumps, images,
+`emmc-full*.img`, `av-cam.bin` and Ghidra data are never touched.
+
+`artifacts/.host-state/` holds device-local pids, sockets, run logs and the pinned
+`hostconfig.json`. It is excluded from Syncthing and Git; see
+[HOST_SWITCHING.md](HOST_SWITCHING.md).

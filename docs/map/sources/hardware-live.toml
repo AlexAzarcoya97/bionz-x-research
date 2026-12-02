@@ -27,6 +27,16 @@ records = [
   "E0717",
   "E0718",
   "E0719",
+  "E1808",
+  "E1880",
+  "E1881",
+  "E1882",
+  "E1883",
+  "E1895",
+  "E1896",
+  "E2290",
+  "E2291",
+  "E2172:avcam-live-msc",
 ]
 deep_reviewed = [
   "E0068",
@@ -41,6 +51,13 @@ deep_reviewed = [
   "E0648",
   "E0649",
 ]
+
+[[entity]]
+id = "dev.liro-avcam"
+kind = "device"
+name = "LIRO bridge to the running av-cam image"
+aliases = ["liro.ko", "ORIL service table", "0x635c60d8", "dd8f8d0c"]
+summary = "liro.ko loads av-cam into DRAM at PA 0x035C6000, installs its 209-word service table and forwards GIC lines to it; the physical camera runs av-cam build dd8f8d0c, not the indexed 90d515cf."
 
 [[entity]]
 id = "dev.gpio-buspower"
@@ -456,6 +473,92 @@ entities = ["lib.libobj", "dev.touch-input"]
 status = "verified-offline"
 text = "The six-byte prologue 98 b5 00 af 04 46 appears 375 times in libObj executable segments, so it is not a function identity and a patch at its first match proves byte modification only. PAS_MenuSelectMode::setTouchable is at linked 0x56dcb0; its two-byte CBZ at +6 must survive, because the old four-byte NOP also overwrote the following LDR.W and left 08 31 (ADD)."
 evidence = ["E0085", "E0086"]
+
+[[claim]]
+id = "C43"
+entities = ["dev.liro-avcam", "sys.camera-memory"]
+status = "verified-physical"
+text = "The physical ILCE-6400 runs av-cam build dd8f8d0c (16,803,048 B), not the 90d515cf image indexed by the av-cam map: the live header page and page 0x64504100 match dd8f8d0c byte for byte outside the loader-filled service table, while 90d515cf differs from +0x48 on (descriptor RAM 0x644f1000+0xd0798 vs 0x644d3380+0xcee64). Map addresses need translation before any live read."
+evidence = ["E1880"]
+
+[[claim]]
+id = "C44"
+entities = ["dev.liro-avcam"]
+status = "verified-physical"
+text = "The first 202 of 209 live service-table words at 0x635c60d8 match the camera liro.ko .rel.init.data with no mismatch: 109 liro .text symbols at base 0x5f4e0000 (cre_tsk liro+0x264c, get_tim liro+0x761c), 16 zero constants and externals inside backup (32), osal_uipc (19), kernel text (16), osal_utm (7), dmm, dmac and dma330."
+evidence = ["E1880"]
+
+[[claim]]
+id = "C45"
+entities = ["dev.liro-avcam"]
+status = "verified-physical"
+text = "liro.ko requests 95 GIC lines for av-cam (liro-N), each affine to CPU 0, 1 or 2 and none to CPU 3; in MSC mode liro-35 (0xF3120000 input block) runs at 0.60x the 100 Hz tick on CPU 2 while liro-36 (CamPig) is idle, and Linux claims only dwc3 and two UARTs in /proc/iomem."
+evidence = ["E1880"]
+
+[[claim]]
+id = "C46"
+entities = ["dev.liro-avcam"]
+status = "verified-offline"
+text = "tools.research.avcam_xbuild translates av-cam addresses from the indexed 90d515cf build to the camera's dd8f8d0c build: 51,387 of 58,144 functions pair one-to-one (46,373 with identical masked instructions) and 34,720 data anchors agree; with the command table held out all 285 handler pairs agree, and the five live header BLX targets from E1880 equal the translated vector implementations. Unpaired code and anchors with changing deltas return no address."
+evidence = ["E1881", "E1880"]
+note = "Read the live camera only on function-exact, function-aligned, data-anchor or data-bracketed with bytes-equal."
+
+[[claim]]
+id = "C47"
+entities = ["dev.liro-avcam"]
+status = "verified-offline"
+text = "tools.research.avcam_indirect recovers 19,058 indirect call edges in av-cam 90d515cf from 2,274 function-pointer tables, GOT/PIC address formation, one object step and address-taken callbacks; 4,988 of 32,410 functions without a direct caller become reachable and the init table at 0x63dca700 (632 words) and the command table are linked to entry(main) and four dispatchers. 96.0-96.4 % of table edges and 93.3 % of address-taken edges recur at E1881-translated addresses in dd8f8d0c."
+evidence = ["E1882", "E1881"]
+
+[[claim]]
+id = "C48"
+entities = ["dev.liro-avcam"]
+status = "inference"
+text = "The prologue-based Phase 0 function catalogue misses function starts: 7,679 code pointers in pointer tables land inside indexed functions, and 79.7 % of them follow a return, padding or branch versus 7.6 % for random interior addresses, so the functions denominator is wrong until these starts are added as an evidenced origin."
+evidence = ["E1882"]
+
+[[claim]]
+id = "C49"
+entities = ["dev.liro-avcam"]
+status = "verified-offline"
+text = "avcam_xbuild translate --reverse plus code-window (16-byte unique match, 0 wrong of 1,417 held-out) and data-window (32-byte, 1 wrong of 1,897) fallbacks carry 635 of 672 Open Gate camera-build (dd8f8d0c) addresses into the 90d515cf map (docs/avcam-map/camera-build-xrefs.jsonl); all 186 checkable code translations reference identical strings and E0722's canvas table 0x63DF199C translates to E0578's 0x63DDF414."
+evidence = ["E1883", "E1881"]
+
+[[claim]]
+id = "C50"
+entities = ["dev.liro-avcam"]
+status = "verified-physical"
+text = "av-cam's kernel_cfg task table (137 records, stride 0x9c, entry at +0x50) equals the live camera's 137 liro-kliro_<id> kernel threads id for id, and its def_inh table (94 records, IRQ number at +0, handler at +8) accounts for 94 of the 95 liro-N lines in /proc/interrupts; all 77 external service-table names from liro.ko relocations equal /proc/kallsyms at the live addresses."
+evidence = ["E1895", "E1880"]
+
+[[claim]]
+id = "C51"
+entities = ["dev.liro-avcam"]
+status = "verified-physical"
+text = "In MSC mode av-cam's avlog state is initialized (magic 0xB5, version 4) but disabled and empty: budget 0x64378A10 = 0, enable and level bytes 0, category mask 0 (camera-build addresses), so passive reads cannot recover av-cam log records."
+evidence = ["E1895", "E0754"]
+
+[[claim]]
+id = "C52"
+entities = ["dev.liro-avcam"]
+status = "verified-physical"
+text = "On the live camera, 12 LIRO interrupts (36 CamPig, 40, 41, 70, 73, 88, 89, 136, 143, 151, 163, 174) run only in live view and recording, 3 (42, 43, 64) only in live view and 8 (37, 44, 45, 58, 74, 75, 81, 82) only while recording; IRQ 99 rises from 60 to 238.5 Hz while recording and the frame-clock group drops from 60 to 47.7 Hz; 100 of 137 av-cam tasks stay idle in all three modes. Handlers and task entries are named in docs/avcam-map/mode-activity.tsv."
+evidence = ["E1896", "E1895"]
+
+[[claim]]
+id = "C53"
+entities = ["dev.liro-avcam"]
+status = "verified-physical"
+text = "In MSC mode, 32 policy-verified ro_page v2 reads on the live ILCE-6400 complete the final 7 words of the live service table (0x635c63e0), extract 26 Thumb pointers from DfeZpdCtl (0x644facc0 -> 0x64518c80; 23 reverse-translated function-exact to 90d515cf), and record MSC register baselines across 13 ALLOWED MMIO/SRAM pages in docs/avcam-map/live-bss-pointers.tsv and live-mmio-msc.jsonl."
+evidence = ["E2290", "E2172:avcam-live-msc", "E1880"]
+
+[[claim]]
+id = "C54"
+entities = ["dev.liro-avcam"]
+status = "verified-physical"
+text = "Across MSC (22 ro_page v2 reads) and Wi-Fi TCP Live View (28 ro_page v2 reads), 215 live Thumb pointers (203 reverse-translated to 90d515cf) and a 22-page MSC-vs-Live-View MMIO diff are recorded in docs/avcam-map/live-bss-pointers.tsv and live-mmio-msc-vs-liveview.jsonl; 0xF8002000 (PL310 L2CC) raises a SIGBUS caught safely by ro_page v2 without rebooting."
+evidence = ["E2291",
+  "E2172:avcam-live-msc", "E2290"]
 
 [[hazard]]
 id = "H01"

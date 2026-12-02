@@ -8,6 +8,7 @@ Preserved prototypes, probes and captures. Nothing here is needed to install mod
 | [`probes/`](probes/README.md) | Freestanding ARMv7 read-only probes and their build/receipt harness |
 | `reports/` | Hardware telemetry captures cited by code and evidence (`a6400_hw_dump.txt`) |
 | [`reference/`](reference/README.md) | Local reference assets for the legacy renderer |
+| [`zve10/`](zve10/docs/COLLABORATION_HANDOFF.md) | ZV-E10 device research, ZVOS, emulator, USB/Bayer tools, and offline verification |
 
 Dated findings live in [`docs/evidence/`](../docs/evidence/README.md); the
 [knowledge map](../docs/map/README.md) is the index.

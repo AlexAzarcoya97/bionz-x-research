@@ -45,7 +45,12 @@ tools/*.exe
 .DS_Store
 Thumbs.db
 
+# Syncthing folder marker / versioning (device-local; see docs/HOST_SWITCHING.md)
+.stfolder/
+.stversions/
+
 # Temporary mod deployment, sysroot, and simulation tools
+/artifacts/.host-state/
 dist/
 devcrashday_a6400/
 src/mods/
@@ -100,8 +105,10 @@ tools/native_camera/zve10_uvc_tree.h
 /apps/android/raw-usb-ref/**/build/
 /apps/android/raw-usb-ref/.gradle/
 
-# Host-specific workspace MCP config (copy from .mcp.json.example)
+# Host-specific workspace MCP config (generated from tools.research.mcp_config)
 /.mcp.json
+/.cursor/
+/.vscode/mcp.json
 
 # Private Custom OS repository (separate nested Git repo)
 /custom_os/
@@ -119,3 +126,7 @@ tools/native_camera/zve10_uvc_tree.h
 /target/
 
 /emulators/qemu-a6400/zve10-menu.inputs.local.json
+
+# Local secrets (Wi-Fi credentials for the camera debugger); never commit
+/.secrets/
+capstone-5.0.9-py3-none-macosx_11_0_arm64.whl

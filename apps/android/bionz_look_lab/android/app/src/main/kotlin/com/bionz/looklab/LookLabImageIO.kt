@@ -4,6 +4,7 @@ import android.content.ContentValues
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
+import android.graphics.ImageDecoder
 import android.graphics.Matrix
 import android.net.Uri
 import android.os.Build
@@ -26,6 +27,25 @@ data class ExportResult(
     val height: Int
 )
 
+data class PreviewWithHistogram(
+    val jpegBytes: ByteArray,
+    val histR: IntArray,
+    val histG: IntArray,
+    val histB: IntArray,
+    val histL: IntArray
+)
+
+data class EditorSessionData(
+    val rgbaBytes: ByteArray,
+    val width: Int,
+    val height: Int,
+    val histRgb: ByteArray,
+    val histW: Int,
+    val histH: Int,
+    val isLog2: Boolean,
+    val isTrueRaw: Boolean
+)
+
 /**
  * Decodes synced Sony .JPG / .ARW files (including fast embedded-JPEG extraction
  * from Sony ARW TIFF IFDs), caches preview bitmaps, renders SpektraFilm looks,
@@ -36,13 +56,167 @@ object LookLabImageIO {
     private val previewCache = object : LruCache<String, Bitmap>(4) {}
     private val thumbCache = object : LruCache<String, ByteArray>(32) {}
 
+    // Enough of a file to hold its EXIF (in a Sony ARW the Interop IFD sits near 43 KB).
+    private const val EXIF_HEAD_BYTES = 65536
+
     fun loadThumbnailJpeg(context: Context, dcfName: String, maxDim: Int = 360): ByteArray? {
         val cacheKey = "$dcfName:$maxDim"
         thumbCache.get(cacheKey)?.let { return it }
-        val bmp = loadDecodedBitmap(context, dcfName, null, maxDim) ?: return null
+        val bmp = loadDecodedBitmap(context, dcfName, null, maxDim, allowLivePreview = true) ?: return null
         val bytes = compressJpeg(bmp, 84)
         thumbCache.put(cacheKey, bytes)
         return bytes
+    }
+
+    fun invalidateCache(dcfName: String) {
+        thumbCache.remove("$dcfName:360")
+        previewCache.remove("$dcfName:1080")
+    }
+
+    /**
+     * Loads a GPU-ready editor session texture:
+     * - For Sony .ARW: decodes true 14-bit sensor data via NativeRawDecoder into a
+     *   14-stop scene-referred Log2 RGBA8888 texture (isLog2=true, isTrueRaw=true).
+     * - For .JPG, or the live preview of a photo still on the camera: decodes sRGB RGBA8888 (isLog2=false).
+     */
+    fun loadEditorSession(
+        context: Context,
+        dcfName: String,
+        maxDim: Int = 1600
+    ): EditorSessionData? {
+        val isArw = dcfName.lowercase(Locale.US).endsWith(".arw")
+        if (isArw && NativeRawDecoder.isAvailable) {
+            decodeArwProxyNative(context, dcfName, maxDim)?.let { res ->
+                android.util.Log.i(
+                    "LookLabImageIO",
+                    "loadEditorSession($dcfName): NDK 14-bit RAW ${res.width}x${res.height} isTrueRaw=${res.isTrueRaw} isLog2=${res.isLog2}"
+                )
+                return EditorSessionData(
+                    rgbaBytes = res.rgbaBytes,
+                    width = res.width,
+                    height = res.height,
+                    histRgb = res.histRgb,
+                    histW = res.histW,
+                    histH = res.histH,
+                    isLog2 = res.isLog2,
+                    isTrueRaw = res.isTrueRaw
+                )
+            }
+        }
+
+        val bmp = loadDecodedBitmap(context, dcfName, null, maxDim, allowLivePreview = true)
+            ?: previewCache.get("$dcfName:1080")
+            ?: return null
+        val shouldRecycle = previewCache.get("$dcfName:1080") !== bmp
+        try {
+            return bitmapToEditorSession(bmp, isTrueRaw = false)
+        } finally {
+            if (shouldRecycle) bmp.recycle()
+        }
+    }
+
+    private fun decodeArwProxyNative(
+        context: Context,
+        dcfName: String,
+        maxDim: Int
+    ): NativeRawProxyResult? {
+        SaveFolder.savedDocument(context, dcfName)?.let { doc ->
+            readFd(context, doc) { NativeRawDecoder.decodeProxyFromFd(it, maxDim) }?.let { return it }
+        }
+        val directPublic = File(
+            Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DCIM),
+            "BionzLookLab/$dcfName"
+        )
+        if (directPublic.isFile && directPublic.canRead()) {
+            NativeRawDecoder.decodeProxyFromFile(directPublic, maxDim)?.let { return it }
+        }
+        val uri = findMediaUriByName(context, dcfName) ?: return null
+        return try {
+            context.contentResolver.openFileDescriptor(uri, "r")?.use { pfd ->
+                NativeRawDecoder.decodeProxyFromFd(pfd.fd, maxDim)
+            }
+        } catch (_: Throwable) {
+            null
+        }
+    }
+
+    private fun decodeArwLinearNative(
+        context: Context,
+        dcfName: String,
+        directFile: File?,
+        maxDim: Int
+    ): NativeRawLinearResult? {
+        if (directFile != null && directFile.isFile) {
+            NativeRawDecoder.decodeFullResLinearFromFile(directFile, maxDim)?.let { return it }
+        }
+        SaveFolder.savedDocument(context, dcfName)?.let { doc ->
+            readFd(context, doc) { NativeRawDecoder.decodeFullResLinearFromFd(it, maxDim) }?.let { return it }
+        }
+        val directPublic = File(
+            Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DCIM),
+            "BionzLookLab/$dcfName"
+        )
+        if (directPublic.isFile && directPublic.canRead()) {
+            NativeRawDecoder.decodeFullResLinearFromFile(directPublic, maxDim)?.let { return it }
+        }
+        val uri = findMediaUriByName(context, dcfName) ?: return null
+        return try {
+            context.contentResolver.openFileDescriptor(uri, "r")?.use { pfd ->
+                NativeRawDecoder.decodeFullResLinearFromFd(pfd.fd, maxDim)
+            }
+        } catch (_: Throwable) {
+            null
+        }
+    }
+
+    /** [decode] on a read descriptor of [uri]; null when it cannot be opened. */
+    private fun <T> readFd(context: Context, uri: Uri, decode: (Int) -> T?): T? = try {
+        context.contentResolver.openFileDescriptor(uri, "r")?.use { pfd -> decode(pfd.fd) }
+    } catch (_: Throwable) {
+        null
+    }
+
+    private fun bitmapToEditorSession(bmp: Bitmap, isTrueRaw: Boolean): EditorSessionData {
+        val w = bmp.width
+        val h = bmp.height
+        val n = w * h
+        val px = IntArray(n)
+        bmp.getPixels(px, 0, w, 0, 0, w, h)
+        val rgba = ByteArray(n * 4)
+        var j = 0
+        for (i in 0 until n) {
+            val c = px[i]
+            rgba[j++] = ((c ushr 16) and 0xFF).toByte()
+            rgba[j++] = ((c ushr 8) and 0xFF).toByte()
+            rgba[j++] = (c and 0xFF).toByte()
+            rgba[j++] = 0xFF.toByte()
+        }
+
+        val histW = if (w >= h) 160 else 106
+        val histH = if (w >= h) 106 else 160
+        val small = Bitmap.createScaledBitmap(bmp, histW, histH, true)
+        val hPx = IntArray(histW * histH)
+        small.getPixels(hPx, 0, histW, 0, 0, histW, histH)
+        if (small !== bmp) small.recycle()
+        val histRgb = ByteArray(histW * histH * 3)
+        var k = 0
+        for (i in hPx.indices) {
+            val c = hPx[i]
+            histRgb[k++] = ((c ushr 16) and 0xFF).toByte()
+            histRgb[k++] = ((c ushr 8) and 0xFF).toByte()
+            histRgb[k++] = (c and 0xFF).toByte()
+        }
+
+        return EditorSessionData(
+            rgbaBytes = rgba,
+            width = w,
+            height = h,
+            histRgb = histRgb,
+            histW = histW,
+            histH = histH,
+            isLog2 = false,
+            isTrueRaw = isTrueRaw
+        )
     }
 
     fun renderPreviewJpeg(
@@ -50,15 +224,30 @@ object LookLabImageIO {
         dcfName: String,
         preset: LookPreset,
         maxDim: Int = 1080
-    ): ByteArray? {
+    ): ByteArray? = renderPreviewWithHistogram(context, dcfName, preset, maxDim)?.jpegBytes
+
+    fun renderPreviewWithHistogram(
+        context: Context,
+        dcfName: String,
+        preset: LookPreset,
+        maxDim: Int = 1080
+    ): PreviewWithHistogram? {
         val key = "$dcfName:$maxDim"
-        val base = previewCache.get(key) ?: loadDecodedBitmap(context, dcfName, null, maxDim)?.also {
+        val base = previewCache.get(key) ?: loadDecodedBitmap(context, dcfName, null, maxDim, allowLivePreview = true)?.also {
             previewCache.put(key, it)
         } ?: return null
 
         val graded = SpektraFilmEngine.render(base, preset)
         return try {
-            compressJpeg(graded, 90)
+            val hist = SpektraFilmEngine.computeHistogram(graded, 64)
+            val jpeg = compressJpeg(graded, 90)
+            PreviewWithHistogram(
+                jpegBytes = jpeg,
+                histR = hist["r"] ?: IntArray(64),
+                histG = hist["g"] ?: IntArray(64),
+                histB = hist["b"] ?: IntArray(64),
+                histL = hist["l"] ?: IntArray(64)
+            )
         } finally {
             if (graded !== base) graded.recycle()
         }
@@ -72,12 +261,41 @@ object LookLabImageIO {
         maxDim: Int = 3000
     ): ExportResult {
         val t0 = System.currentTimeMillis()
-        val src = loadDecodedBitmap(context, dcfName, sourceFile, maxDim)
-            ?: throw IOException("Unable to decode $dcfName for grading")
-        val graded = try {
-            SpektraFilmEngine.render(src, preset)
-        } finally {
-            src.recycle()
+        val isArw = dcfName.lowercase(Locale.US).endsWith(".arw")
+        val linearRaw = if (isArw && NativeRawDecoder.isAvailable) {
+            decodeArwLinearNative(context, dcfName, sourceFile, maxDim)
+        } else {
+            null
+        }
+        val graded = if (linearRaw != null) {
+            val n = linearRaw.width * linearRaw.height
+            val linR = FloatArray(n)
+            val linG = FloatArray(n)
+            val linB = FloatArray(n)
+            val floats = linearRaw.rgbFloats
+            var idx = 0
+            for (i in 0 until n) {
+                linR[i] = floats[idx++]
+                linG[i] = floats[idx++]
+                linB[i] = floats[idx++]
+            }
+            SpektraFilmEngine.renderLinear(
+                linR,
+                linG,
+                linB,
+                linearRaw.width,
+                linearRaw.height,
+                preset,
+                fromTrueRaw = true
+            )
+        } else {
+            val src = loadDecodedBitmap(context, dcfName, sourceFile, maxDim)
+                ?: throw IOException("Unable to decode $dcfName for grading")
+            try {
+                SpektraFilmEngine.render(src, preset)
+            } finally {
+                src.recycle()
+            }
         }
         val outName = buildGradedFilename(dcfName, preset)
         val outW = graded.width
@@ -87,6 +305,7 @@ object LookLabImageIO {
         } finally {
             graded.recycle()
         }
+        LookPresetStore(context).markPhotoGraded(dcfName, preset.id)
         val elapsed = (System.currentTimeMillis() - t0).coerceAtLeast(1L)
         return ExportResult(relPath, elapsed, outW, outH)
     }
@@ -99,7 +318,7 @@ object LookLabImageIO {
 
     private fun saveBitmapToMediaStore(context: Context, bmp: Bitmap, outName: String): String {
         val resolver = context.contentResolver
-        val relPath = "${Environment.DIRECTORY_DCIM}/BionzLookLab/Graded"
+        val relPath = "${Environment.DIRECTORY_DCIM}/BionzLookLab"
         val values = ContentValues().apply {
             put(MediaStore.MediaColumns.DISPLAY_NAME, outName)
             put(MediaStore.MediaColumns.MIME_TYPE, "image/jpeg")
@@ -139,14 +358,30 @@ object LookLabImageIO {
         return out.toByteArray()
     }
 
+    /**
+     * The photo as a bitmap. [allowLivePreview] lets thumbnails and the editor show
+     * the camera's embedded preview while the full file is still on the camera;
+     * an export never uses it, so it cannot save a low-resolution file as final.
+     */
     private fun loadDecodedBitmap(
         context: Context,
         dcfName: String,
         directFile: File?,
-        maxDim: Int
+        maxDim: Int,
+        allowLivePreview: Boolean = false
     ): Bitmap? {
         if (directFile != null && directFile.isFile) {
             decodeFileOrArw(directFile, maxDim)?.let { return it }
+        }
+        // Saved to the folder chosen in Settings: read it there, not a gallery
+        // file that happens to have the same name. A folder no longer readable
+        // (permission revoked, SD card out) falls through to the lookups below.
+        SaveFolder.savedDocument(context, dcfName)?.let { doc ->
+            try {
+                decodeUriOrArw(context, doc, dcfName, maxDim)
+            } catch (_: Exception) {
+                null
+            }?.let { return it }
         }
         val directPublic = File(
             Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DCIM),
@@ -155,9 +390,17 @@ object LookLabImageIO {
         if (directPublic.isFile && directPublic.canRead()) {
             decodeFileOrArw(directPublic, maxDim)?.let { return it }
         }
-        val uri = findMediaUriByName(context, dcfName) ?: return null
-        return decodeUriOrArw(context, uri, dcfName, maxDim)
+        findMediaUriByName(context, dcfName)?.let { uri ->
+            decodeUriOrArw(context, uri, dcfName, maxDim)?.let { return it }
+        }
+        if (!allowLivePreview) return null
+        // Still on the camera: its embedded preview, until the full file arrives.
+        return livePreviews(context).get(dcfName)?.let { decodeFileOrArw(it, maxDim) }
     }
+
+    /** Previews of photos still on the camera (app cache only, never the gallery). */
+    fun livePreviews(context: Context) =
+        LivePreviewCache(File(context.applicationContext.cacheDir, "live_previews"))
 
     private fun findMediaUriByName(context: Context, dcfName: String): Uri? {
         val collections = listOf(
@@ -188,8 +431,38 @@ object LookLabImageIO {
     }
 
     private fun decodeFileOrArw(file: File, maxDim: Int): Bitmap? {
+        val bmp = decodeFileAsStored(file, maxDim) ?: return null
+        val head = try {
+            FileInputStream(file).use { it.readNOrHead(EXIF_HEAD_BYTES) }
+        } catch (_: IOException) {
+            ByteArray(0)
+        }
+        return toSrgbIfAdobeRgb(bmp, head, file.name)
+    }
+
+    /**
+     * A camera JPEG or ARW preview in Adobe RGB has no ICC profile, so Android
+     * decoded its values as sRGB: converted here (see [AdobeRgb]). A bitmap
+     * already in another colour space came with its own profile and is kept.
+     */
+    private fun toSrgbIfAdobeRgb(bmp: Bitmap, head: ByteArray, name: String): Bitmap {
+        if (bmp.colorSpace?.isSrgb == false || !AdobeRgb.isAdobeRgb(head, name)) return bmp
+        val w = bmp.width
+        val h = bmp.height
+        val px = IntArray(w * h)
+        bmp.getPixels(px, 0, w, 0, 0, w, h)
+        AdobeRgb.toSrgb(px)
+        val out = Bitmap.createBitmap(px, w, h, Bitmap.Config.ARGB_8888)
+        bmp.recycle()
+        return out
+    }
+
+    private fun decodeFileAsStored(file: File, maxDim: Int): Bitmap? {
         val isArw = file.name.lowercase(Locale.US).endsWith(".arw")
         if (isArw) {
+            if (maxDim >= 2400 && Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+                decodeArwWithImageDecoder(file, maxDim)?.let { return it }
+            }
             extractEmbeddedJpegFromArwFile(file)?.let { (jpgBytes, orientation) ->
                 return decodeByteArrayScaled(jpgBytes, maxDim, orientation)
             }
@@ -206,7 +479,38 @@ object LookLabImageIO {
         return finalizeBitmap(rawBmp, maxDim, orientation)
     }
 
+    private fun decodeArwWithImageDecoder(file: File, maxDim: Int): Bitmap? {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.P) return null
+        return try {
+            val src = ImageDecoder.createSource(file)
+            ImageDecoder.decodeBitmap(src) { decoder, info, _ ->
+                decoder.allocator = ImageDecoder.ALLOCATOR_SOFTWARE
+                val sz = info.size
+                val longer = max(sz.width, sz.height)
+                if (longer > maxDim && longer > 0) {
+                    val scale = maxDim.toFloat() / longer.toFloat()
+                    decoder.setTargetSize(
+                        max(1, (sz.width * scale).toInt()),
+                        max(1, (sz.height * scale).toInt())
+                    )
+                }
+            }
+        } catch (_: Throwable) {
+            null
+        }
+    }
+
     private fun decodeUriOrArw(context: Context, uri: Uri, dcfName: String, maxDim: Int): Bitmap? {
+        val bmp = decodeUriAsStored(context, uri, dcfName, maxDim) ?: return null
+        val head = try {
+            context.contentResolver.openInputStream(uri)?.use { it.readNOrHead(EXIF_HEAD_BYTES) }
+        } catch (_: Throwable) {
+            null
+        }
+        return toSrgbIfAdobeRgb(bmp, head ?: ByteArray(0), dcfName)
+    }
+
+    private fun decodeUriAsStored(context: Context, uri: Uri, dcfName: String, maxDim: Int): Bitmap? {
         val isArw = dcfName.lowercase(Locale.US).endsWith(".arw")
         val tmp = if (isArw) {
             // Stage embedded preview read via ParcelFileDescriptor when possible, else temp copy

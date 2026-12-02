@@ -15,6 +15,7 @@
     list_sd_drives: [],
     preview_sd_sync: ["drive_root", "runtime_selection"],
     start_sd_sync: ["drive_root", "runtime_selection"],
+    export_sd_boot_tar: ["drive_root", "runtime_selection"],
     prepare_tools: [],
     usb_driver_status: [],
     restore_windows_drivers: [],
@@ -43,6 +44,7 @@
     runtimeSelection: {},
     tweakSelection: {},
     knownTweaks: {},
+    unavailableTweaks: {},
     sdDrives: [],
     selectedDrive: "",
     eventSeq: 0,
@@ -211,17 +213,20 @@
       banner.classList.add("hidden");
       return;
     }
-    const is6400a = state.catalog?.target_id === "ilce_6400a";
-    const defaultHint = is6400a
+    const targetId = state.catalog?.target_id;
+    const isCustomTarget = targetId === "ilce_6400a" || targetId === "ilce_6100";
+    const defaultHint = targetId === "ilce_6400a"
       ? "Build Mod Loader v2 with --target ilce_6400a or select your local ILCE-6400A build folder."
-      : missingToolHint("Download the official mlv2-layout-build-4 release or select a local build folder.");
+      : targetId === "ilce_6100"
+      ? "Build Mod Loader v2 with --target ilce_6100 or select your local ILCE-6100 build folder."
+      : missingToolHint("Download the official mlv2-layout-build-5 release or select a local build folder.");
     banner.innerHTML = `
       <div>
         <strong>Mod Loader v2 build not found:</strong>
         <span>${esc(mlv2.error || defaultHint)}</span>
       </div>
       <div style="display:flex;gap:8px;flex-shrink:0">
-        ${is6400a || isOfflineBuild() ? "" : `<button id="btn-banner-download-release" class="btn btn-primary" type="button">Download Official Release</button>`}
+        ${isCustomTarget || isOfflineBuild() ? "" : `<button id="btn-banner-download-release" class="btn btn-primary" type="button">Download Official Release</button>`}
         <button id="btn-banner-pick-mlv2" class="btn btn-secondary" type="button">Select MLv2 Folder...</button>
       </div>
     `;
@@ -289,25 +294,43 @@
     }).join("");
   }
 
+  function isPmcaSupported() {
+    const camMode = state.camera?.connected ? state.camera?.bootstrap_mode : null;
+    if (camMode && camMode !== "senser_ff01" && camMode !== "senser") return false;
+    return state.catalog?.pmca_supported !== false;
+  }
+
   function renderPmcaTweaks() {
     const container = document.getElementById("pmca-tweaks-list");
+    const readBtn = document.getElementById("btn-read-tweaks");
+    const descEl = document.getElementById("pmca-section-desc");
+    const pmcaOk = isPmcaSupported();
+    if (readBtn) readBtn.disabled = !pmcaOk;
+    if (descEl) {
+      descEl.textContent = pmcaOk
+        ? "Writes Sony backup settings via PMCA Senser. Only toggled changes are written after confirmation."
+        : `PMCA Senser flash tweaks are blocked on ${state.catalog?.target_model || "this target"} (use runtime mods via Mod Loader v2 instead).`;
+    }
     const tweaks = state.catalog.pmca_tweaks || [];
     container.innerHTML = tweaks.map((tw) => {
-      const target = state.tweakSelection[tw.id];
+      const isUnavailable = Boolean(state.unavailableTweaks?.[tw.id]);
+      const target = isUnavailable ? null : state.tweakSelection[tw.id];
       const known = state.knownTweaks[tw.id];
       const hasKnown = typeof known === "boolean";
-      const effectiveOn = target !== null && target !== undefined ? Boolean(target) : Boolean(known);
-      const isDirty = target !== null && target !== undefined && (!hasKnown || target !== known);
+      const effectiveOn = pmcaOk && !isUnavailable && (target !== null && target !== undefined ? Boolean(target) : Boolean(known));
+      const isDirty = pmcaOk && !isUnavailable && target !== null && target !== undefined && (!hasKnown || target !== known);
 
-      let badgeHtml = `<span class="pill pill-muted">Unchanged</span>`;
-      if (isDirty) {
+      let badgeHtml = `<span class="pill pill-muted">${pmcaOk ? "Unchanged" : "Blocked on Target"}</span>`;
+      if (isUnavailable) {
+        badgeHtml = `<span class="pill pill-muted">Not on this model</span>`;
+      } else if (isDirty) {
         badgeHtml = `<span class="pill pill-flash">Pending: ${target ? "ON" : "OFF"}</span>`;
-      } else if (hasKnown) {
+      } else if (hasKnown && pmcaOk) {
         badgeHtml = `<span class="pill ${known ? "pill-verified" : "pill-muted"}">Camera: ${known ? "ON" : "OFF"}</span>`;
       }
 
       return `
-        <article class="mod-card ${effectiveOn ? "is-on" : ""}">
+        <article class="mod-card ${effectiveOn ? "is-on" : ""} ${pmcaOk && !isUnavailable ? "" : "is-unavailable"}">
           <div class="mod-main">
             <div class="mod-info">
               <div class="mod-title-row">
@@ -318,8 +341,8 @@
             </div>
             <div class="mod-right">
               ${isDirty ? `<button class="btn btn-ghost" style="padding:4px 8px;font-size:11px" data-tweak-clear="${esc(tw.id)}" type="button">Clear</button>` : ""}
-              <label class="switch">
-                <input type="checkbox" data-tweak-toggle="${esc(tw.id)}" ${effectiveOn ? "checked" : ""}>
+              <label class="switch" title="${isUnavailable ? "Not applicable on this camera model" : (pmcaOk ? "Toggle ON/OFF" : "Blocked on this target")}">
+                <input type="checkbox" data-tweak-toggle="${esc(tw.id)}" ${effectiveOn ? "checked" : ""} ${pmcaOk && !isUnavailable ? "" : "disabled"}>
                 <span class="switch-track"><span class="switch-thumb"></span></span>
                 <span class="switch-label">${effectiveOn ? "ON" : "OFF"}</span>
               </label>
@@ -332,10 +355,12 @@
 
   function renderActionBar() {
     const runtimeOn = Object.values(state.runtimeSelection).filter(Boolean).length;
-    const tweakChanges = Object.entries(state.tweakSelection).filter(([id, val]) => {
-      if (val === null || val === undefined) return false;
-      return !(id in state.knownTweaks) || state.knownTweaks[id] !== val;
-    }).length;
+    const tweakChanges = isPmcaSupported()
+      ? Object.entries(state.tweakSelection).filter(([id, val]) => {
+          if (val === null || val === undefined) return false;
+          return !(id in state.knownTweaks) || state.knownTweaks[id] !== val;
+        }).length
+      : 0;
 
     const titleEl = document.getElementById("action-summary-title");
     const subEl = document.getElementById("action-summary-sub");
@@ -356,6 +381,13 @@
   function renderToolsPanel() {
     const tc = state.toolchain;
     if (!tc) return;
+    const targetId = state.catalog?.target_id || "ilce_6400";
+    const is6400 = targetId === "ilce_6400";
+    const onboardBtn = document.getElementById("btn-collect-onboarding");
+    if (onboardBtn) {
+      onboardBtn.disabled = !is6400;
+    }
+
     const cards = [
       {
         title: "Sony-PMCA-RE",
@@ -386,19 +418,19 @@
           : missingToolHint("Missing or unverified. Click Download / Prepare Tools."),
       },
       {
-        title: "Mod Loader v2 Build",
+        title: `Mod Loader v2 Build (${state.catalog?.target_model || targetId})`,
         ok: tc.mlv2?.available,
         detail: tc.mlv2?.available
           ? `${tc.mlv2.is_official_release ? `Official ${tc.mlv2.release_tag} (E0633)` : "Local build"} · ${tc.mlv2.path} (${tc.mlv2.reload_capable ? "hot-reload capable" : "standard core"})`
           : tc.mlv2?.error || "Not found.",
       },
-      {
+      ...(targetId !== "ilce_6100" ? [{
         title: "Arrivederci v5",
         ok: tc.arrivederci_v5?.ready,
         detail: tc.arrivederci_v5?.ready
           ? `Official ${tc.arrivederci_v5.release_tag} SMOD v2 (SHA-256 ${tc.arrivederci_v5.sha256.slice(0, 12)}...)`
           : missingToolHint("Not cached yet (using local copy). Click Download / Prepare Tools."),
-      },
+      }] : []),
     ];
 
     const prepareBtn = document.getElementById("btn-prepare-tools");
@@ -553,8 +585,14 @@
   function buildSelectionPayload() {
     return {
       runtime_mods: { ...state.runtimeSelection },
-      pmca_tweaks: { ...state.tweakSelection },
+      pmca_tweaks: isPmcaSupported() ? { ...state.tweakSelection } : {},
     };
+  }
+
+  function joinDriveSubpath(drive, sub) {
+    const sep = drive.includes("\\") ? "\\" : "/";
+    const clean = drive.endsWith("/") || drive.endsWith("\\") ? drive.slice(0, -1) : drive;
+    return `${clean}${sep}${sub}`;
   }
 
   async function refreshSdDrives() {
@@ -570,6 +608,8 @@
         meta.textContent = "Insert a FAT32/exFAT SD card via card reader or MSC.";
         document.getElementById("sd-diff-box").innerHTML = `<div class="muted-meta">No removable drive selected.</div>`;
         document.getElementById("btn-sd-sync").disabled = true;
+        const tarBtn = document.getElementById("btn-sd-export-tar");
+        if (tarBtn) tarBtn.disabled = true;
         return;
       }
 
@@ -579,8 +619,8 @@
       }).join("");
 
       if (!state.sdDrives.some((d) => d.root === state.selectedDrive)) {
-        const sonyFirst = state.sdDrives.find((d) => d.looks_like_sony_sd) || state.sdDrives[0];
-        state.selectedDrive = sonyFirst.root;
+        const sonyFirst = state.sdDrives.find((d) => d.looks_like_sony_sd);
+        state.selectedDrive = sonyFirst ? sonyFirst.root : state.sdDrives[0].root;
       }
       select.value = state.selectedDrive;
       await refreshSdDiff();
@@ -593,15 +633,23 @@
     const drive = state.selectedDrive;
     const diffBox = document.getElementById("sd-diff-box");
     const syncBtn = document.getElementById("btn-sd-sync");
+    const tarBtn = document.getElementById("btn-sd-export-tar");
     const meta = document.getElementById("sd-drive-meta");
     if (!drive) {
       syncBtn.disabled = true;
+      if (tarBtn) tarBtn.disabled = true;
       return;
     }
     const driveInfo = state.sdDrives.find((d) => d.root === drive);
     meta.textContent = driveInfo
-      ? `${driveInfo.fs_type} · Markers: ${driveInfo.sony_markers.join(", ") || "none"}`
+      ? `${driveInfo.fs_type} · Markers: ${driveInfo.sony_markers.join(", ") || "none"}${driveInfo.has_mlv2_tar ? " · MLV2.TAR present" : ""}`
       : "";
+    const activeModsCount = (state.catalog?.runtime_mods || []).filter(
+      (m) => state.runtimeSelection[m.id] && m.available
+    ).length;
+    if (tarBtn) {
+      tarBtn.disabled = !(activeModsCount > 0 && state.toolchain?.mlv2?.available);
+    }
     try {
       const { plan } = await apiCall("preview_sd_sync", {
         drive_root: drive,
@@ -613,9 +661,10 @@
         ...plan.to_keep.map((i) => ({ label: i.filename, tag: "Up to date", cls: "pill-muted" })),
         ...plan.to_remove.map((i) => ({ label: i.filename, tag: "Remove", cls: "pill-danger" })),
       ];
+      const modsPath = joinDriveSubpath(drive, "mods");
       diffBox.innerHTML = rows.length
         ? rows.map((r) => `<div class="diff-row"><span class="mono">${esc(r.label)}</span><span class="pill ${r.cls}">${esc(r.tag)}</span></div>`).join("")
-        : `<div class="muted-meta">No runtime mods enabled and nothing to remove on ${esc(drive)}mods\\.</div>`;
+        : `<div class="muted-meta">No runtime mods enabled and nothing to remove on ${esc(modsPath)}.</div>`;
       syncBtn.disabled = !plan.has_changes;
     } catch (err) {
       diffBox.innerHTML = `<div class="muted-meta">${esc(err.message)}</div>`;
@@ -711,7 +760,7 @@
             }
             if (ev.status === "waiting_power_cycle") {
               document.getElementById("power-cycle-callout").classList.remove("hidden");
-            } else if (ev.step === "bootstrap" && ev.status === "done") {
+            } else {
               document.getElementById("power-cycle-callout").classList.add("hidden");
             }
           } else if (ev.kind === "job_done") {
@@ -751,9 +800,21 @@
     btn.disabled = true;
     try {
       const res = await apiCall("read_live_tweaks");
-      for (const tw of res.tweaks || []) {
+      const liveList = res.tweaks || [];
+      const returnedIds = new Set(liveList.map((tw) => tw.id));
+      state.unavailableTweaks = {};
+      for (const tw of liveList) {
         state.knownTweaks[tw.id] = Boolean(tw.enabled);
         state.tweakSelection[tw.id] = Boolean(tw.enabled);
+      }
+      if (!res.practice && liveList.length > 0) {
+        for (const catTw of state.catalog.pmca_tweaks || []) {
+          if (!returnedIds.has(catTw.id)) {
+            state.unavailableTweaks[catTw.id] = true;
+            state.tweakSelection[catTw.id] = null;
+            delete state.knownTweaks[catTw.id];
+          }
+        }
       }
       renderPmcaTweaks();
       renderActionBar();
@@ -925,7 +986,11 @@
           initializeSelections(state.catalog);
         }
         renderAll();
-        toast("Official MLv2 (mlv2-layout-build-4), Arrivederci v5, PMCA, and debugger binaries ready.", "ok");
+        if (ev.toolchain?.mlv2?.available) {
+          toast("Official MLv2 (mlv2-layout-build-5), Arrivederci v5, PMCA, and debugger binaries ready.", "ok");
+        } else {
+          toast("PMCA and shared tools ready; select or build Mod Loader v2 for the active target.", "warn");
+        }
       });
     } catch (err) {
       if (btn) btn.disabled = false;
@@ -943,6 +1008,21 @@
         toast("Mod Loader v2 build directory verified and saved.", "ok");
       }
     } catch (err) {
+      const manual = window.prompt(
+        "Enter the local Mod Loader v2 build directory path (containing core.bin, mlv2.req, mlv2_guard_arm, build.json):"
+      );
+      if (manual && manual.trim()) {
+        try {
+          const res2 = await apiCall("set_mlv2_folder", { folder_path: manual.trim() });
+          state.toolchain = res2.toolchain;
+          renderAll();
+          toast("Mod Loader v2 build directory verified and saved.", "ok");
+          return;
+        } catch (err2) {
+          toast(err2.message, "err");
+          return;
+        }
+      }
       toast(err.message, "err");
     }
   }
@@ -960,7 +1040,7 @@
         initializeSelections(state.catalog);
         state.runtimeSelection[res.added.id] = true;
         renderAll();
-        toast(`Added custom mod: ${res.added.filename}`, "ok");
+        toast(`Added mod: ${res.added.filename}`, "ok");
       } catch (err) {
         toast(err.message, "err");
       }
@@ -986,8 +1066,12 @@
       try {
         const res = await apiCall("set_target_profile", { target_id: nextTarget });
         state.runtimeSelection = {};
+        state.knownTweaks = {};
+        state.unavailableTweaks = {};
+        state.tweakSelection = {};
         state.catalog = res.catalog;
         state.toolchain = res.toolchain;
+        if (res.camera) state.camera = res.camera;
         initializeSelections(state.catalog);
         renderAll();
         if (state.selectedDrive) {
@@ -1034,6 +1118,7 @@
       }
       renderRuntimeMods();
       renderActionBar();
+      if (state.selectedDrive) refreshSdDiff();
     });
 
     document.getElementById("runtime-mods-list").addEventListener("click", async (ev) => {
@@ -1074,8 +1159,19 @@
       renderActionBar();
     });
 
-    // Custom mod dialog & drag/drop
+    // Custom mod dialog & drag/drop (browser <input type="file"> fallback in web mode)
+    const fileInput = document.getElementById("custom-mod-file-input");
+    fileInput?.addEventListener("change", () => {
+      const file = fileInput.files?.[0];
+      fileInput.value = "";
+      if (file) handleImportCustomBytes(file);
+    });
+
     document.getElementById("btn-add-mod").addEventListener("click", async () => {
+      if (webToken() && fileInput) {
+        fileInput.click();
+        return;
+      }
       try {
         const res = await apiCall("import_custom_mod_dialog");
         if (!res.cancelled) {
@@ -1083,9 +1179,13 @@
           initializeSelections(state.catalog);
           state.runtimeSelection[res.added.id] = true;
           renderAll();
-          toast(`Added custom mod: ${res.added.filename}`, "ok");
+          toast(`Added mod: ${res.added.filename}`, "ok");
         }
       } catch (err) {
+        if (fileInput) {
+          fileInput.click();
+          return;
+        }
         toast(err.message, "err");
       }
     });
@@ -1116,7 +1216,7 @@
       }
     });
 
-    // SD Card Sync
+    // SD Card Sync & SD-Boot MLV2.TAR
     document.getElementById("btn-refresh-sd").addEventListener("click", refreshSdDrives);
     document.getElementById("sd-drive-select").addEventListener("change", (ev) => {
       state.selectedDrive = ev.target.value;
@@ -1139,6 +1239,28 @@
       } catch (err) {
         toast(err.message, "err");
         btn.disabled = false;
+      }
+    });
+    document.getElementById("btn-sd-export-tar")?.addEventListener("click", async () => {
+      if (!state.selectedDrive) return;
+      const btn = document.getElementById("btn-sd-export-tar");
+      btn.disabled = true;
+      try {
+        const res = await apiCall("export_sd_boot_tar", {
+          drive_root: state.selectedDrive,
+          runtime_selection: state.runtimeSelection,
+        });
+        state.sdDrives = res.drives || [];
+        state.receipts = res.receipts || [];
+        renderReceipts();
+        await refreshSdDiff();
+        toast(
+          `Wrote MLV2.TAR (SHA-256 ${res.receipt.tar_sha256.slice(0, 12)}...) & mlv2_sd_boot.sh. Ensure /setting/mlv2_sd_boot.sh matches this digest.`,
+          "ok"
+        );
+      } catch (err) {
+        toast(err.message, "err");
+        await refreshSdDiff();
       }
     });
 
@@ -1215,8 +1337,8 @@
     ram_rec: {
       title: "Recommended + unlimited recording",
       badge: "Permanent, undoable",
-      describe: (c) => `Everything in Recommended, plus removing the video recording time limits (normal and 4K). Saved in the camera; "Restore camera to stock" undoes it.`,
-      tweaks: { recLimit: true, recLimit4k: true },
+      describe: (c) => `Everything in Recommended, plus removing the video recording time limit. Saved in the camera; "Restore camera to stock" undoes it.`,
+      tweaks: { recLimit: true },
     },
   };
 
@@ -1414,6 +1536,7 @@
     state.wizard.ready = false;
     state.wizard.misses = 0;
     state.knownTweaks = {};
+    state.unavailableTweaks = {};
     document.getElementById("wiz-done").classList.add("hidden");
     initializeSelections(state.catalog);
     renderAll();

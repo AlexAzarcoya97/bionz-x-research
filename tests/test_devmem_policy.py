@@ -16,11 +16,20 @@ class DevmemPolicyTests(unittest.TestCase):
             self.assertEqual(p.classify(pa).level, "FORBIDDEN", hex(pa))
 
     def test_verified_register_page_is_allowed(self):
-        self.assertEqual(p.classify(0xF2915000).level, "ALLOWED")
+        self.assertGreaterEqual(len(p.VERIFIED_PAGES), 13)
+        for pa in p.VERIFIED_PAGES:
+            self.assertEqual(pa % p.PAGE, 0, hex(pa))
+            in_iotable = any(p._inside(pa, p.PAGE, r) for r in p.IOTABLE)
+            in_sram = p._inside(pa, p.PAGE, p.SRAM)
+            self.assertTrue(in_iotable or in_sram, hex(pa))
+            self.assertEqual(p.classify(pa).level, "ALLOWED", hex(pa))
+            self.assertEqual(p.classify(pa, catching=True).level, "ALLOWED", hex(pa))
+        res = p.check_pages(list(p.VERIFIED_PAGES))
+        self.assertTrue(all(ok for _, _, ok in res))
 
     def test_device_map_and_sram_need_go(self):
         self.assertEqual(p.classify(0xF2402000).level, "GO")
-        self.assertEqual(p.classify(0xFE005000).level, "GO")
+        self.assertEqual(p.classify(0xFE006000).level, "GO")
         self.assertEqual(p.classify(0xBF800000).level, "GO")
 
     def test_holes_sram_tail_bulk_and_read_are_forbidden(self):
@@ -38,9 +47,53 @@ class DevmemPolicyTests(unittest.TestCase):
         self.assertEqual(p.classify(0xF2915000, method="read", catching=True).level, "FORBIDDEN")
         self.assertIn("caught", p.classify(0x000F8000).reason)
 
+    def test_oril_ram_needs_catching_reader_and_go(self):
+        for pa in (0x035C7000, 0x04505000, 0x048C5000):
+            self.assertEqual(p.classify(pa).level, "FORBIDDEN", hex(pa))
+            self.assertEqual(p.classify(pa, catching=True).level, "GO", hex(pa))
+        for pa in (0x035C5000, 0x048C6000):                      # just outside the image
+            self.assertEqual(p.classify(pa, catching=True).level, "FORBIDDEN", hex(pa))
+        self.assertEqual(p.classify(0x035C7000, method="read", catching=True).level, "FORBIDDEN")
+        self.assertEqual(p.classify(0x035C7000, size=0x2000, catching=True).level, "FORBIDDEN")
+
+    def test_verified_oril_pages_are_allowed_only_with_catching(self):
+        self.assertGreaterEqual(len(p.VERIFIED_ORIL_PAGES), 22)
+        for pa in p.VERIFIED_ORIL_PAGES:
+            self.assertEqual(pa % p.PAGE, 0, hex(pa))
+            self.assertTrue(p._inside(pa, p.PAGE, p.ORIL_RAM), hex(pa))
+            self.assertEqual(p.classify(pa).level, "FORBIDDEN", hex(pa))
+            self.assertEqual(p.classify(pa, catching=True).level, "ALLOWED", hex(pa))
+            self.assertEqual(p.classify(pa, method="read", catching=True).level, "FORBIDDEN", hex(pa))
+            self.assertEqual(p.classify(pa, size=0x2000, catching=True).level, "FORBIDDEN", hex(pa))
+
+        pages = [0x035C6000, 0x04378000, 0x048C5000]
+        res_catching = {pa: ok for pa, _, ok in p.check_pages(pages, catching=True)}
+        self.assertTrue(res_catching[0x035C6000])
+        self.assertTrue(res_catching[0x04378000])
+        self.assertFalse(res_catching[0x048C5000])
+
+        res_uncaught = {pa: ok for pa, _, ok in p.check_pages(pages, catching=False)}
+        self.assertFalse(any(res_uncaught.values()))
+
+    def test_wbimem_ram_and_verified_wbimem_pages(self):
+        for pa in (0x03085000, 0x03584000):
+            self.assertEqual(p.classify(pa).level, "FORBIDDEN", hex(pa))
+            self.assertEqual(p.classify(pa, catching=True).level, "GO", hex(pa))
+        for pa in (0x03084000, 0x03585000):                      # just outside wbimem
+            self.assertEqual(p.classify(pa, catching=True).level, "FORBIDDEN", hex(pa))
+
+        self.assertGreaterEqual(len(p.VERIFIED_WBIMEM_PAGES), 2)
+        for pa in p.VERIFIED_WBIMEM_PAGES:
+            self.assertEqual(pa % p.PAGE, 0, hex(pa))
+            self.assertTrue(p._inside(pa, p.PAGE, p.WBIMEM_RAM), hex(pa))
+            self.assertEqual(p.classify(pa).level, "FORBIDDEN", hex(pa))
+            self.assertEqual(p.classify(pa, catching=True).level, "ALLOWED", hex(pa))
+            self.assertEqual(p.classify(pa, method="read", catching=True).level, "FORBIDDEN", hex(pa))
+            self.assertEqual(p.classify(pa, size=0x2000, catching=True).level, "FORBIDDEN", hex(pa))
+
     def test_go_list_only_unlocks_go_pages(self):
-        res = dict((pa, ok) for pa, _, ok in p.check_pages([0xFE005000, 0x000F8000], go={0xFE005000, 0x000F8000}))
-        self.assertTrue(res[0xFE005000])
+        res = dict((pa, ok) for pa, _, ok in p.check_pages([0xFE006000, 0x000F8000], go={0xFE006000, 0x000F8000}))
+        self.assertTrue(res[0xFE006000])
         self.assertFalse(res[0x000F8000])
 
 

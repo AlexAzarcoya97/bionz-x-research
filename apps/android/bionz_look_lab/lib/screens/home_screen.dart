@@ -1,28 +1,77 @@
 import 'dart:async';
+import 'dart:io' show Platform;
 import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 
+import '../l10n/l10n.dart';
 import '../models/look_models.dart';
+import '../models/mods_models.dart';
 import '../models/sync_models.dart';
+import '../onboarding/camera_detection.dart';
+import '../onboarding/camera_identity.dart';
+import '../onboarding/setup_store.dart';
+import '../services/mods_bridge.dart';
+import '../services/phone_mods_bridge.dart';
+import '../services/usb_mods_bridge.dart';
 import '../services/sync_bridge.dart';
-import '../widgets/settings_sheet.dart';
-import '../widgets/sync_details_sheet.dart';
+import '../ui/camera_status.dart';
+import '../ui/lab_icons.dart';
+import '../ui/lab_widgets.dart';
+import '../ui/motion.dart';
+import '../ui/photo_widgets.dart';
+import '../ui/tokens.dart';
+import 'device_screen.dart';
+import 'gallery_tab.dart';
+import 'home_tab.dart';
+import 'looks_tab.dart';
+import 'mods_tab.dart';
+import 'phone_mods_controller.dart';
+import 'settings_tab.dart';
 import 'snapseed_editor_screen.dart';
 
+/// App shell: owns the sync state and hands it to five tabs
+/// (Home, Looks, Gallery, Mods, Settings). The data flow is the one the
+/// single screen had before; the tabs only re-arrange it.
 class HomeScreen extends StatefulWidget {
-  const HomeScreen({super.key, required this.bridge});
+  const HomeScreen({
+    super.key,
+    required this.bridge,
+    this.modsBridge,
+    this.phoneModsBridge,
+  });
 
   final SyncBridge bridge;
+
+  /// The camera for the Mods tab. When null: the read-only USB scan on
+  /// Android, a [FakeModsBridge] ("cannot read the camera") elsewhere.
+  final ModsBridge? modsBridge;
+
+  /// The phone's mod files and install (the native channels when null).
+  final PhoneModsBridge? phoneModsBridge;
 
   @override
   State<HomeScreen> createState() => _HomeScreenState();
 }
 
 class _HomeScreenState extends State<HomeScreen> {
-  static const _accent = Color(0xFFFF6D00);
-  static const _surface = Color(0xFF151921);
-  static const _chipBorder = Color(0xFF2B3242);
+  List<LabNavItem> _tabs(AppLocalizations l) => [
+    LabNavItem(l.navHome, LabGlyph.home),
+    LabNavItem(l.navLooks, LabGlyph.canister),
+    LabNavItem(l.navGallery, LabGlyph.gallery),
+    LabNavItem(l.navMods, LabGlyph.mods),
+    LabNavItem(l.navSettings, LabGlyph.settings),
+  ];
+
+  /// Kept here so the Mods tab keeps its catalog and section between visits.
+  late final ModsController _mods = ModsController(
+    widget.modsBridge ??
+        (Platform.isAndroid ? UsbModsBridge() : FakeModsBridge()),
+    phoneMods: switch (widget.phoneModsBridge) {
+      final b? => PhoneModsController(b),
+      null => null,
+    },
+  );
 
   SyncSnapshot _snapshot = const SyncSnapshot();
   SyncConfig _config = const SyncConfig();
@@ -30,6 +79,17 @@ class _HomeScreenState extends State<HomeScreen> {
   Set<String> _gradedNames = const {};
   bool _batteryExempt = true;
   bool _busyPreset = false;
+  int _tab = 0;
+  List<CameraHistory> _history = const [];
+
+  /// Which camera's photos to show: null for the connected (or last)
+  /// camera, '*' for every camera, otherwise a camera id.
+  String? _cameraFilter;
+
+  /// The shown camera's own newest photos, read per camera so they do not
+  /// depend on the 50 newest photos of all cameras.
+  List<SyncedFile>? _cameraFiles;
+  String? _cameraFilesId;
 
   final Map<String, Uint8List> _thumbCache = {};
   final Map<String, String> _thumbSig = {};
@@ -37,17 +97,27 @@ class _HomeScreenState extends State<HomeScreen> {
 
   StreamSubscription<SyncSnapshot>? _sub;
 
+  /// The last USB read noted as the camera (see [_noteUsbRead]).
+  ModsCameraStatus? _usbNoted;
+
   @override
   void initState() {
     super.initState();
+    _mods.addListener(_noteUsbRead);
     _loadInitial();
     _sub = widget.bridge.events.listen((snap) {
       if (!mounted) return;
-      final prevCount = _snapshot.syncedCount;
+      final prev = _snapshot;
       setState(() => _snapshot = snap);
+      _maybeAnswerSyncNow(snap, prev);
       _prefetchThumbnails(snap.recentFiles);
-      if (snap.syncedCount != prevCount) {
+      _prefetchCameraPreviews(snap.cameraTilesBeside(snap.recentFiles));
+      if (snap.syncedCount != prev.syncedCount ||
+          snap.gradedCount != prev.gradedCount) {
         _refreshGradedPhotos();
+        _refreshHistory();
+      } else if (_newestKey(snap) != _newestKey(prev)) {
+        _refreshCameraFiles();
       }
     });
   }
@@ -55,7 +125,35 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   void dispose() {
     _sub?.cancel();
+    _mods.removeListener(_noteUsbRead);
+    _mods.dispose();
     super.dispose();
+  }
+
+  /// The Mods tab read the camera over USB (read only): its model, from
+  /// GetModelInfo, its firmware, from the updater's QUERY_VERSION, and its
+  /// build, from the libInfraFsys.so fingerprint, are the camera's: the
+  /// scan's CameraFacts (ScanReport "camera"), the one contract both the
+  /// Mods tab and the camera page read (see CameraIdentities.fromUsb). Only
+  /// an identity read positively (model and product code) counts, as for
+  /// the phone's install (identityConfirmed); a build counts only when the
+  /// fingerprint table names it.
+  void _noteUsbRead() {
+    final s = _mods.status;
+    if (s == null || identical(s, _usbNoted) || !s.readOverUsb) return;
+    _usbNoted = s;
+    final facts = s.usb?.camera;
+    if (facts == null || !facts.identityRead) return;
+    noteCameraReading(
+      context,
+      CameraIdentities.fromUsb(
+        model: facts.model,
+        firmware: facts.firmware,
+        fingerprint: facts.fingerprint,
+        build: facts.buildStatus == BuildStatus.known ? facts.build : null,
+        seenAtMs: DateTime.now().millisecondsSinceEpoch,
+      ),
+    );
   }
 
   Future<void> _loadInitial() async {
@@ -76,6 +174,110 @@ class _HomeScreenState extends State<HomeScreen> {
       _gradedNames = results[4] as Set<String>;
     });
     _prefetchThumbnails(snap.recentFiles);
+    _prefetchCameraPreviews(snap.cameraTilesBeside(snap.recentFiles));
+    _refreshHistory();
+  }
+
+  Future<void> _refreshHistory() async {
+    final history = await widget.bridge.getCameraHistory();
+    if (!mounted) return;
+    setState(() => _history = history);
+    _refreshCameraFiles();
+  }
+
+  /// Changes when a photo arrives or the newest one is replaced (instant
+  /// preview, then the RAW), or when another camera connects.
+  static String _newestKey(SyncSnapshot s) {
+    final f = s.recentFiles.isEmpty ? null : s.recentFiles.first;
+    return '${s.cameraId}|${f?.dcfName}|${f?.crc32Hex}|${f?.sizeBytes}';
+  }
+
+  /// Camera whose own photo list is needed, or null when every photo shows.
+  String? get _filteredCameraId => _history.length > 1 ? _shownCameraId : null;
+
+  Future<void> _refreshCameraFiles() async {
+    final id = _filteredCameraId;
+    final files = id == null
+        ? null
+        : await widget.bridge.getRecentFiles(cameraId: id);
+    if (!mounted || id != _filteredCameraId) return;
+    setState(() {
+      _cameraFiles = files;
+      _cameraFilesId = id;
+    });
+    if (files != null) _prefetchThumbnails(files);
+  }
+
+  void _selectCamera(String? filter) {
+    setState(() => _cameraFilter = filter);
+    _refreshCameraFiles();
+  }
+
+  /// The camera shown by default: the one connected now, else the one that
+  /// synced last.
+  String? get _currentCameraId {
+    if (_snapshot.cameraId.isNotEmpty) return _snapshot.cameraId;
+    if (_history.isNotEmpty) return _history.first.cameraId;
+    final files = _snapshot.recentFiles;
+    return files.isEmpty ? null : files.first.cameraId;
+  }
+
+  String? get _shownCameraId =>
+      _cameraFilter == '*' ? null : (_cameraFilter ?? _currentCameraId);
+
+  List<SyncedFile> get _shownFiles {
+    final id = _filteredCameraId;
+    final files = _snapshot.recentFiles;
+    if (id == null) return files;
+    final own = _cameraFiles;
+    if (own != null && _cameraFilesId == id) return own;
+    // Until the camera's own list arrives (or without one).
+    return files.where((f) => f.cameraId == id).toList(growable: false);
+  }
+
+  /// Files still on the connected camera, beside the photos shown: only
+  /// while the sync runs and that camera's photos are shown (or every
+  /// camera's).
+  List<CameraQueueItem> get _shownCameraItems {
+    if (!_snapshot.serviceRunning) return const [];
+    final filter = _cameraFilter;
+    if (filter != null && filter != '*' && filter != _snapshot.cameraId) {
+      return const [];
+    }
+    return _snapshot.cameraTilesBeside(_shownFiles);
+  }
+
+  int get _shownCount {
+    final id = _shownCameraId;
+    if (id != null && _history.length > 1) {
+      for (final h in _history) {
+        if (h.cameraId == id) return h.count;
+      }
+      return _shownFiles.length;
+    }
+    return _snapshot.syncedCount > 0
+        ? _snapshot.syncedCount
+        : _snapshot.recentFiles.length;
+  }
+
+  Future<void> _forgetCamera(String cameraId) async {
+    final history = await widget.bridge.forgetCamera(cameraId);
+    if (!mounted) return;
+    setState(() {
+      _history = history;
+      if (_cameraFilter == cameraId) _cameraFilter = null;
+    });
+    _refreshCameraFiles();
+  }
+
+  Future<void> _clearHistory() async {
+    final history = await widget.bridge.clearSyncHistory();
+    if (!mounted) return;
+    setState(() {
+      _history = history;
+      _cameraFilter = null;
+    });
+    _refreshCameraFiles();
   }
 
   Future<void> _refreshGradedPhotos() async {
@@ -90,23 +292,127 @@ class _HomeScreenState extends State<HomeScreen> {
     setState(() => _batteryExempt = exempt);
   }
 
+  /// Loads missing thumbnails, and reloads one when its file changed (the
+  /// instant preview replaced by the full RAW). The current thumbnail stays
+  /// on screen until the new one arrives, so the tile never goes blank.
+  /// In-flight loads are tracked per file version, not per name. Every
+  /// photo listed (the phone lists at most 50, SyncStore.recentFiles) gets
+  /// one: a saved photo's thumbnail is read from the phone, whatever the
+  /// camera is doing.
   void _prefetchThumbnails(List<SyncedFile> files) {
-    for (final f in files.take(36)) {
-      final sig = '${f.crc32Hex}:${f.sizeBytes}';
-      if (_thumbSig[f.dcfName] != sig) {
-        _thumbCache.remove(f.dcfName);
-        _thumbSig[f.dcfName] = sig;
-      }
-      if (_thumbCache.containsKey(f.dcfName) || _thumbLoading.contains(f.dcfName)) {
-        continue;
-      }
-      _thumbLoading.add(f.dcfName);
-      widget.bridge.loadPhotoThumbnail(f.dcfName).then((bytes) {
-        _thumbLoading.remove(f.dcfName);
-        if (!mounted || bytes == null) return;
-        setState(() => _thumbCache[f.dcfName] = bytes);
-      });
+    for (final f in files) {
+      _loadThumb(f.dcfName, '${f.crc32Hex}:${f.sizeBytes}');
     }
+  }
+
+  /// Thumbnails of the camera's previews (live gallery), as they arrive, in
+  /// a slot of their own ([CameraQueueItem.thumbKey]): a photo still on the
+  /// camera never takes, nor keeps reloading, the thumbnail of a saved
+  /// photo of the same name.
+  void _prefetchCameraPreviews(List<CameraQueueItem> items) {
+    for (final c in items.where((c) => c.hasPreview).take(60)) {
+      _loadThumb(c.thumbKey, 'preview:${c.sizeBytes}', request: c.key);
+    }
+  }
+
+  /// [slot]: where the thumbnail is kept; [request]: what the phone is asked
+  /// for (the slot itself when null).
+  void _loadThumb(String slot, String sig, {String? request}) {
+    final stale = _thumbSig[slot] != sig;
+    if (stale) _thumbSig[slot] = sig;
+    final loadKey = '$slot|$sig';
+    if ((!stale && _thumbCache.containsKey(slot)) ||
+        _thumbLoading.contains(loadKey)) {
+      return;
+    }
+    _thumbLoading.add(loadKey);
+    widget.bridge.loadPhotoThumbnail(request ?? slot).then((bytes) {
+      _thumbLoading.remove(loadKey);
+      if (!mounted || bytes == null) return;
+      // Ignore a late answer for a version that has since been replaced.
+      if (_thumbSig[slot] != sig) return;
+      setState(() => _thumbCache[slot] = bytes);
+    });
+  }
+
+  Uint8List? _thumbFor(String dcfName) => _thumbCache[dcfName];
+
+  /// A "Sync now" is waiting for the camera's answer.
+  bool _awaitingSyncNow = false;
+
+  /// "Sync now" with feedback: the camera's answer shows as a short message;
+  /// while it looks for the camera, say so at once.
+  void _syncNow() {
+    final phase = _snapshot.phase;
+    if (phase != CameraPhase.connected && phase != CameraPhase.receiving) {
+      _showMessage(context.l10n.syncNowNotConnected);
+    } else {
+      _awaitingSyncNow = true;
+    }
+    widget.bridge.syncNow();
+  }
+
+  void _maybeAnswerSyncNow(SyncSnapshot snap, SyncSnapshot prev) {
+    if (!_awaitingSyncNow) return;
+    if (snap.syncNowAnswered <= prev.syncNowAnswered) return;
+    if (snap.syncNowAnswered < snap.syncNowAsked) return;
+    _awaitingSyncNow = false;
+    final l = context.l10n;
+    _showMessage(
+      snap.syncNowComing == 0
+          ? l.syncNowNothing
+          : l.syncNowComing(snap.syncNowComing),
+    );
+  }
+
+  void _showMessage(String text) {
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(SnackBar(content: Text(text)));
+  }
+
+  /// A camera tile: its preview opens in the editor (which moves to the full
+  /// file when that arrives); without a preview there is nothing to open yet.
+  void _openCameraItem(CameraQueueItem item) {
+    if (item.hasPreview && _thumbFor(item.thumbKey) != null) {
+      _openEditor(item.asPreviewFile(_snapshot.cameraId));
+      return;
+    }
+    final l = context.l10n;
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(
+        SnackBar(
+          content: Text(l.liveStillOnCamera(fileStem(item.dcfName))),
+          action: item.canAsk
+              ? SnackBarAction(
+                  label: l.liveGetItNow,
+                  onPressed: () => _getItNow(item),
+                )
+              : null,
+        ),
+      );
+  }
+
+  /// "Get it now" (a long press on a camera tile): that photo goes first.
+  /// When the camera sends its photos strictly in order and the preview is
+  /// already here, nothing can come sooner: say so instead.
+  void _getItNow(CameraQueueItem item) {
+    if (item.state != CameraItemState.onCamera) return;
+    final l = context.l10n;
+    final stem = fileStem(item.dcfName);
+    if (item.canAsk) widget.bridge.getItNow(item.key);
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(
+        SnackBar(
+          content: Text(
+            item.canAsk || item.priority
+                ? l.liveGetItNowQueued(stem)
+                : l.liveInOrder(stem),
+          ),
+        ),
+      );
   }
 
   Future<void> _selectAutoApply(String? presetId) async {
@@ -131,6 +437,11 @@ class _HomeScreenState extends State<HomeScreen> {
           initialCatalog: _catalog,
           initialPreset: activePreset,
           onCatalogChanged: (cat) => setState(() => _catalog = cat),
+          // A preview opened from a camera tile keeps its thumbnail in the
+          // camera's slot (CameraQueueItem.thumbKey).
+          placeholder:
+              _thumbFor(file.dcfName) ?? _thumbFor('camera:${file.dcfName}'),
+          heroTag: photoHeroTag(file.dcfName),
         ),
       ),
     );
@@ -147,521 +458,257 @@ class _HomeScreenState extends State<HomeScreen> {
     }
   }
 
+  Future<void> _exportWithActive(SyncedFile file, LookPreset active) async {
+    final res = await widget.bridge.exportGradedPhoto(file.dcfName, active);
+    await _refreshGradedPhotos();
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(
+          res.localPath.isNotEmpty
+              ? context.l10n.exportedTo(res.localPath, res.elapsedMs)
+              : context.l10n.exportComplete,
+        ),
+      ),
+    );
+  }
+
   Future<void> _showPhotoActions(SyncedFile file) async {
     final active = _catalog.findPreset(_catalog.autoApplyPresetId);
-    await showModalBottomSheet<void>(
-      context: context,
-      backgroundColor: const Color(0xFF141820),
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(18)),
-      ),
-      builder: (ctx) => SafeArea(
+    final l = context.l10n;
+    await showFloatingSheet<void>(
+      context,
+      builder: (ctx) => Padding(
+        padding: const EdgeInsets.all(Space.md),
         child: Column(
           mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            ListTile(
-              title: Text(
-                file.dcfName,
-                style: const TextStyle(fontWeight: FontWeight.w700),
-              ),
-              subtitle: Text(
-                '${file.sizeMb.toStringAsFixed(1)} MB • ${file.isRaw ? "14-bit RAW" : "JPEG"}',
-                style: const TextStyle(color: Colors.white54, fontSize: 12),
-              ),
+            Row(
+              children: [
+                SizedBox.square(
+                  dimension: 56,
+                  child: PhotoThumb(bytes: _thumbFor(file.dcfName)),
+                ),
+                const SizedBox(width: Space.sm),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        file.dcfName,
+                        style: LabType.code.copyWith(
+                          fontSize: 14,
+                          color: LabColors.ink,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                      const SizedBox(height: 3),
+                      Text(
+                        l.photoInfo(
+                          LabFormat.decimal(context, file.sizeMb),
+                          file.isRaw ? l.kindRaw : l.kindJpeg,
+                        ),
+                        style: LabType.caption.copyWith(
+                          fontFeatures: LabType.tabular,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
             ),
-            const Divider(height: 1, color: Color(0xFF232936)),
-            ListTile(
-              leading: const Icon(Icons.tune, color: _accent),
-              title: const Text('Edit in Look Lab'),
+            const SizedBox(height: Space.md),
+            DividerLabel(l.actionsLabel),
+            const SizedBox(height: Space.sm),
+            SheetOption(
+              glyph: LabGlyph.sliders,
+              title: l.editInLookLab,
               onTap: () {
                 Navigator.of(ctx).pop();
                 _openEditor(file);
               },
             ),
-            if (active != null)
-              ListTile(
-                leading: const Icon(Icons.auto_awesome, color: _accent),
-                title: Text('Export with ${active.name}'),
+            if (active != null) ...[
+              const SizedBox(height: Space.xs),
+              SheetOption(
+                glyph: LabGlyph.download,
+                title: l.exportWith(active.name),
+                detail: l.exportWithDetail,
                 onTap: () async {
                   Navigator.of(ctx).pop();
-                  final res = await widget.bridge.exportGradedPhoto(file.dcfName, active);
-                  await _refreshGradedPhotos();
-                  if (!mounted) return;
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(
-                      content: Text(
-                        res.localPath.isNotEmpty
-                            ? 'Exported ${res.localPath} (${res.elapsedMs} ms)'
-                            : 'Export complete.',
-                      ),
-                    ),
-                  );
+                  await _exportWithActive(file, active);
                 },
               ),
+            ],
           ],
         ),
       ),
     );
   }
 
-  void _openSyncDetailsSheet() {
-    showModalBottomSheet<void>(
-      context: context,
-      isScrollControlled: true,
-      backgroundColor: Colors.transparent,
-      builder: (_) => StreamBuilder<SyncSnapshot>(
-        stream: widget.bridge.events,
-        initialData: _snapshot,
-        builder: (ctx, snap) => SyncDetailsSheet(
-          bridge: widget.bridge,
-          snapshot: snap.data ?? _snapshot,
-          batteryExempt: _batteryExempt,
-          onBatteryRefresh: _refreshBattery,
+  void _openSyncDetails() {
+    Navigator.of(context).push<void>(
+      MaterialPageRoute(
+        builder: (_) => StreamBuilder<SyncSnapshot>(
+          stream: widget.bridge.events,
+          initialData: _snapshot,
+          builder: (ctx, snap) => DeviceScreen(
+            bridge: widget.bridge,
+            snapshot: snap.data ?? _snapshot,
+            batteryExempt: _batteryExempt,
+            onBatteryRefresh: _refreshBattery,
+            thumbFor: _thumbFor,
+            onSyncNow: _syncNow,
+          ),
         ),
       ),
     );
   }
 
-  void _openSettingsSheet() {
-    showModalBottomSheet<void>(
-      context: context,
-      isScrollControlled: true,
-      backgroundColor: Colors.transparent,
-      builder: (_) => SettingsSheet(
-        bridge: widget.bridge,
-        config: _config,
-        batteryExempt: _batteryExempt,
-        onConfigSaved: (cfg) => setState(() => _config = cfg),
-        onBatteryRefresh: _refreshBattery,
-      ),
-    );
+  /// Same rule as the old Live Sync header: open details while the service
+  /// runs, start it otherwise.
+  void _onCameraCardTap() {
+    if (_snapshot.serviceRunning) {
+      _openSyncDetails();
+    } else {
+      _startSync();
+    }
+  }
+
+  /// Starts the sync. For a camera WiFiSync is not built for, the camera
+  /// page opens instead: it says why no photo can come, and offers to
+  /// change the camera or to sync anyway.
+  void _startSync() {
+    final camera = SetupScope.read(context)?.camera;
+    if (camera != null && !camera.supported) {
+      _openSyncDetails();
+      return;
+    }
+    widget.bridge.startService();
   }
 
   @override
   Widget build(BuildContext context) {
-    final files = _snapshot.recentFiles;
-    final totalCount =
-        _snapshot.syncedCount > 0 ? _snapshot.syncedCount : files.length;
-
-    return Scaffold(
-      backgroundColor: const Color(0xFF0E1116),
-      body: SafeArea(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
+    // Unfolded phone in landscape and other wide windows: a left rail keeps
+    // the height for content. Otherwise the bottom bar of the mockup.
+    final rail = MediaQuery.sizeOf(context).width >= Breakpoints.rail;
+    void select(int i) => setState(() => _tab = i);
+    if (rail) {
+      return Scaffold(
+        body: Row(
           children: [
-            _buildLiveSyncHeader(totalCount),
-            const Divider(height: 1, color: Color(0xFF1F2532)),
-            _buildPresetStrip(),
-            const SizedBox(height: 4),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(16, 8, 16, 10),
-              child: Row(
-                children: [
-                  Text(
-                    'Synced Photos ($totalCount)',
-                    style: const TextStyle(
-                      color: Colors.white,
-                      fontSize: 16,
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
-                ],
-              ),
+            LabNavRail(
+              items: _tabs(context.l10n),
+              index: _tab,
+              onSelect: select,
             ),
             Expanded(
-              child: files.isEmpty
-                  ? _buildEmptyPhotosState()
-                  : GridView.builder(
-                      padding: const EdgeInsets.fromLTRB(14, 0, 14, 16),
-                      itemCount: files.length,
-                      gridDelegate:
-                          const SliverGridDelegateWithFixedCrossAxisCount(
-                        crossAxisCount: 3,
-                        crossAxisSpacing: 8,
-                        mainAxisSpacing: 12,
-                        childAspectRatio: 0.78,
-                      ),
-                      itemBuilder: (ctx, idx) => _buildPhotoTile(files[idx]),
-                    ),
+              child: SafeArea(left: false, bottom: false, child: _buildTab()),
             ),
           ],
         ),
+      );
+    }
+    return Scaffold(
+      body: SafeArea(bottom: false, child: _buildTab()),
+      bottomNavigationBar: LabBottomNav(
+        items: _tabs(context.l10n),
+        index: _tab,
+        onSelect: select,
       ),
     );
   }
 
-  Widget _buildLiveSyncHeader(int totalCount) {
-    final isConnected = _snapshot.connectionState == 'Connected';
-    final isConnecting = _snapshot.serviceRunning && !isConnected;
-    final dotColor = isConnected
-        ? const Color(0xFF22C55E)
-        : (isConnecting ? const Color(0xFFF59E0B) : const Color(0xFF6B7280));
-    final stateLabel = isConnected
-        ? 'Connected to a6400'
-        : (_snapshot.serviceRunning ? '${_snapshot.connectionState} a6400' : 'Sync Stopped');
-    final speedText = '${_snapshot.speedMbps.toStringAsFixed(1)} MB/s';
-
-    return Material(
-      color: _surface,
-      child: InkWell(
-        onTap: () {
-          if (_snapshot.serviceRunning) {
-            _openSyncDetailsSheet();
-          } else {
-            widget.bridge.startService();
-          }
-        },
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(16, 12, 12, 12),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Row(
-                children: [
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        const Text(
-                          'Live Sync',
-                          style: TextStyle(
-                            color: Colors.white,
-                            fontSize: 17,
-                            fontWeight: FontWeight.w700,
-                            letterSpacing: 0.2,
-                          ),
-                        ),
-                        const SizedBox(height: 4),
-                        Row(
-                          children: [
-                            Container(
-                              width: 7.5,
-                              height: 7.5,
-                              decoration: BoxDecoration(
-                                color: dotColor,
-                                shape: BoxShape.circle,
-                              ),
-                            ),
-                            const SizedBox(width: 6),
-                            Flexible(
-                              child: RichText(
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                                text: TextSpan(
-                                  style: const TextStyle(
-                                    color: Colors.white70,
-                                    fontSize: 12.5,
-                                  ),
-                                  children: [
-                                    TextSpan(text: stateLabel),
-                                    const TextSpan(
-                                      text: '  |  ',
-                                      style: TextStyle(color: Colors.white24),
-                                    ),
-                                    TextSpan(text: speedText),
-                                    const TextSpan(
-                                      text: '  |  ',
-                                      style: TextStyle(color: Colors.white24),
-                                    ),
-                                    TextSpan(
-                                      text: '$totalCount synced',
-                                      style: const TextStyle(
-                                        color: _accent,
-                                        fontWeight: FontWeight.w600,
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                            ),
-                          ],
-                        ),
-                      ],
-                    ),
-                  ),
-                  IconButton(
-                    tooltip: 'Sync Details & Logs',
-                    onPressed: _openSyncDetailsSheet,
-                    icon: const Icon(
-                      Icons.folder_copy_rounded,
-                      color: _accent,
-                      size: 24,
-                    ),
-                  ),
-                ],
-              ),
-              if (_snapshot.activeFile.isNotEmpty) ...[
-                const SizedBox(height: 8),
-                ClipRRect(
-                  borderRadius: BorderRadius.circular(3),
-                  child: LinearProgressIndicator(
-                    value: _snapshot.progress.clamp(0.0, 1.0),
-                    minHeight: 3,
-                    backgroundColor: Colors.white12,
-                    color: _accent,
-                  ),
-                ),
-              ],
-            ],
-          ),
+  /// The current tab, cross-faded with a slight rise when it changes.
+  Widget _buildTab() {
+    return AnimatedSwitcher(
+      duration: Motion.of(context, Motion.base),
+      switchInCurve: Motion.curve,
+      switchOutCurve: Curves.easeIn,
+      transitionBuilder: (child, anim) => FadeTransition(
+        opacity: anim,
+        child: SlideTransition(
+          position: Tween<Offset>(
+            begin: const Offset(0, 0.015),
+            end: Offset.zero,
+          ).animate(anim),
+          child: child,
         ),
       ),
+      child: KeyedSubtree(key: ValueKey(_tab), child: _tabContent()),
     );
   }
 
-  Widget _buildPresetStrip() {
-    final activeId = _catalog.autoApplyPresetId;
-    return Container(
-      padding: const EdgeInsets.fromLTRB(16, 12, 12, 10),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              const Expanded(
-                child: Text(
-                  'Auto-Apply Film Preset',
-                  style: TextStyle(
-                    color: Colors.white,
-                    fontSize: 15.5,
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
-              ),
-              IconButton(
-                tooltip: 'Settings',
-                visualDensity: VisualDensity.compact,
-                onPressed: _openSettingsSheet,
-                icon: const Icon(
-                  Icons.settings_outlined,
-                  color: Colors.white60,
-                  size: 21,
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 10),
-          SizedBox(
-            height: 44,
-            child: ListView.separated(
-              scrollDirection: Axis.horizontal,
-              clipBehavior: Clip.none,
-              itemCount: 1 + _catalog.presets.length,
-              separatorBuilder: (_, _) => const SizedBox(width: 8),
-              itemBuilder: (ctx, idx) {
-                if (idx == 0) {
-                  return _buildPresetPill(
-                    label: 'OFF (Raw only)',
-                    selected: activeId == null,
-                    onTap: () => _selectAutoApply(null),
-                  );
-                }
-                final p = _catalog.presets[idx - 1];
-                return _buildPresetPill(
-                  label: p.name,
-                  selected: activeId == p.id,
-                  onTap: () => _selectAutoApply(p.id),
-                );
-              },
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildPresetPill({
-    required String label,
-    required bool selected,
-    required VoidCallback onTap,
-  }) {
-    return GestureDetector(
-      onTap: onTap,
-      child: Stack(
-        clipBehavior: Clip.none,
-        children: [
-          Container(
-            height: 38,
-            margin: const EdgeInsets.only(top: 5),
-            padding: const EdgeInsets.symmetric(horizontal: 14),
-            alignment: Alignment.center,
-            decoration: BoxDecoration(
-              color: selected
-                  ? _accent.withValues(alpha: 0.14)
-                  : const Color(0xFF171C24),
-              borderRadius: BorderRadius.circular(11),
-              border: Border.all(
-                color: selected ? _accent : _chipBorder,
-                width: selected ? 1.4 : 1.0,
-              ),
-            ),
-            child: Text(
-              label,
-              style: TextStyle(
-                color: selected ? Colors.white : Colors.white70,
-                fontSize: 12.5,
-                fontWeight: selected ? FontWeight.w600 : FontWeight.w500,
-              ),
-            ),
-          ),
-          if (selected)
-            Positioned(
-              top: -1,
-              right: -3,
-              child: Container(
-                width: 16,
-                height: 16,
-                decoration: const BoxDecoration(
-                  color: _accent,
-                  shape: BoxShape.circle,
-                ),
-                child: const Icon(Icons.check, size: 11, color: Colors.white),
-              ),
-            ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildPhotoTile(SyncedFile f) {
-    final thumb = _thumbCache[f.dcfName];
-    final stem = _fileStem(f.dcfName);
-    final isGraded = _gradedNames.contains(f.dcfName);
-    final badgeText = f.isPreview
-        ? 'PREVIEW'
-        : (f.isRaw ? (isGraded ? 'RAW + FILM' : 'RAW') : (isGraded ? 'JPG + FILM' : 'JPG'));
-    final badgeColor = f.isPreview
-        ? const Color(0xFFF59E0B)
-        : (isGraded ? _accent : Colors.white);
-
-    return GestureDetector(
-      onTap: () => _openEditor(f),
-      onLongPress: () => _showPhotoActions(f),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          AspectRatio(
-            aspectRatio: 1.0,
-            child: Container(
-              decoration: BoxDecoration(
-                color: const Color(0xFF171C24),
-                borderRadius: BorderRadius.circular(10),
-                border: Border.all(color: Colors.white10),
-              ),
-              clipBehavior: Clip.antiAlias,
-              child: Stack(
-                fit: StackFit.expand,
-                children: [
-                  if (thumb != null)
-                    Image.memory(
-                      thumb,
-                      fit: BoxFit.cover,
-                      gaplessPlayback: true,
-                    )
-                  else
-                    const Center(
-                      child: Icon(
-                        Icons.photo_outlined,
-                        color: Colors.white24,
-                        size: 28,
-                      ),
-                    ),
-                  Positioned(
-                    top: 6,
-                    right: 6,
-                    child: Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 6,
-                        vertical: 2,
-                      ),
-                      decoration: BoxDecoration(
-                        color: Colors.black.withValues(alpha: 0.72),
-                        borderRadius: BorderRadius.circular(5),
-                      ),
-                      child: Text(
-                        badgeText,
-                        style: TextStyle(
-                          color: badgeColor,
-                          fontSize: 9.5,
-                          fontWeight: FontWeight.w700,
-                          letterSpacing: 0.3,
-                        ),
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
-          const SizedBox(height: 5),
-          Text(
-            stem,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: const TextStyle(
-              color: Colors.white60,
-              fontSize: 11,
-              fontWeight: FontWeight.w500,
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildEmptyPhotosState() {
-    return Center(
-      child: Padding(
-        padding: const EdgeInsets.all(24),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            const Icon(
-              Icons.camera_outlined,
-              size: 48,
-              color: Colors.white24,
-            ),
-            const SizedBox(height: 12),
-            const Text(
-              'No synced photos yet',
-              style: TextStyle(
-                color: Colors.white70,
-                fontSize: 15,
-                fontWeight: FontWeight.w600,
-              ),
-            ),
-            const SizedBox(height: 6),
-            const Text(
-              'Tap Live Sync above to connect to your Sony a6400 5 GHz hotspot.',
-              textAlign: TextAlign.center,
-              style: TextStyle(color: Colors.white38, fontSize: 12.5),
-            ),
-            const SizedBox(height: 16),
-            FilledButton.icon(
-              onPressed: _snapshot.serviceRunning
-                  ? widget.bridge.syncNow
-                  : widget.bridge.startService,
-              style: FilledButton.styleFrom(
-                backgroundColor: _accent,
-                foregroundColor: Colors.white,
-              ),
-              icon: Icon(
-                _snapshot.serviceRunning ? Icons.refresh : Icons.play_arrow,
-              ),
-              label: Text(
-                _snapshot.serviceRunning
-                    ? 'Sync Now'
-                    : 'Start Background Sync',
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  String _fileStem(String dcfName) {
-    final dot = dcfName.lastIndexOf('.');
-    return dot > 0 ? dcfName.substring(0, dot) : dcfName;
+  Widget _tabContent() {
+    switch (_tab) {
+      case 1:
+        return LooksTab(
+          catalog: _catalog,
+          files: _shownFiles,
+          gradedNames: _gradedNames,
+          thumbFor: _thumbFor,
+          onSelectAutoApply: _selectAutoApply,
+          onOpenPhoto: _openEditor,
+          onPhotoActions: _showPhotoActions,
+        );
+      case 2:
+        return GalleryTab(
+          snapshot: _snapshot,
+          files: _shownFiles,
+          totalCount: _shownCount,
+          history: _history,
+          currentCameraId: _currentCameraId,
+          cameraFilter: _cameraFilter,
+          onSelectCamera: _selectCamera,
+          cameraItems: _shownCameraItems,
+          onCameraItemTap: _openCameraItem,
+          onCameraItemLongPress: _getItNow,
+          gradedNames: _gradedNames,
+          thumbFor: _thumbFor,
+          onOpenPhoto: _openEditor,
+          onPhotoActions: _showPhotoActions,
+          onStartService: _startSync,
+          onSyncNow: _syncNow,
+        );
+      case 3:
+        return ModsTab(controller: _mods);
+      case 4:
+        return SettingsTab(
+          bridge: widget.bridge,
+          config: _config,
+          batteryExempt: _batteryExempt,
+          snapshot: _snapshot,
+          onConfigSaved: (cfg) => setState(() => _config = cfg),
+          onBatteryRefresh: _refreshBattery,
+          history: _history,
+          currentCameraId: _currentCameraId,
+          onForgetCamera: _forgetCamera,
+          onClearHistory: _clearHistory,
+        );
+      default:
+        return HomeTab(
+          snapshot: _snapshot,
+          files: _shownFiles,
+          totalCount: _shownCount,
+          otherCameras: _history.length > 1 ? _history.length - 1 : 0,
+          catalog: _catalog,
+          gradedNames: _gradedNames,
+          thumbFor: _thumbFor,
+          onCameraTap: _onCameraCardTap,
+          cameraItems: _shownCameraItems,
+          onCameraItemTap: _openCameraItem,
+          onCameraItemLongPress: _getItNow,
+          onOpenDetails: _openSyncDetails,
+          onSelectAutoApply: _selectAutoApply,
+          onOpenPhoto: _openEditor,
+          onPhotoActions: _showPhotoActions,
+          onSeeAll: () => setState(() => _tab = 2),
+          // Settings (the fifth tab, after Mods) opens on Camera connection.
+          onConnectCamera: () => setState(() => _tab = 4),
+          onStartService: _startSync,
+          onSyncNow: _syncNow,
+        );
+    }
   }
 }

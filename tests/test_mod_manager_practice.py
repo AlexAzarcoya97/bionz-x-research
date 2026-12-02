@@ -3,6 +3,7 @@ from __future__ import annotations
 
 from pathlib import Path
 import tempfile
+import threading
 import time
 import unittest
 
@@ -105,6 +106,56 @@ class PracticeApiTests(unittest.TestCase):
         self.assertTrue(done, events)
         self.assertEqual(done[-1]["result"]["status"], "success")
         self.assertTrue(done[-1]["result"]["practice"])
+
+    def test_install_reports_done_even_if_camera_reread_hangs_or_fails(self) -> None:
+        """Regression: the post-install camera re-read must never swallow the job_done event."""
+        import tools.mod_manager_gui as gui
+
+        self.api.detect_and_prepare()
+        self.api.detect_and_prepare()
+        tweak_ids = [t["id"] for t in self.api.get_initial_state()["catalog"].get("pmca_tweaks", [])][:1]
+        selection = {"runtime_mods": {}, "pmca_tweaks": {tid: True for tid in tweak_ids}}
+        service = self.api.service
+        real_detect = service.detect_camera
+        real_execute = service.execute_install
+        release = threading.Event()
+        self.addCleanup(release.set)
+        self.addCleanup(setattr, gui, "POST_JOB_REFRESH_TIMEOUT_S", gui.POST_JOB_REFRESH_TIMEOUT_S)
+        gui.POST_JOB_REFRESH_TIMEOUT_S = 0.2
+        for mode in ("hang", "raise"):
+            with self.subTest(mode=mode):
+                installed = threading.Event()
+
+                def execute(*args, **kwargs):
+                    receipt = real_execute(*args, **kwargs)
+                    installed.set()
+                    return receipt
+
+                def detect(**kwargs):
+                    if not installed.is_set():
+                        return real_detect(**kwargs)
+                    if mode == "hang":
+                        release.wait(30)
+                    raise RuntimeError("camera is rebooting")
+
+                service.execute_install = execute
+                service.detect_camera = detect
+                self.api._events.clear()
+                self.api.start_install(selection, confirmed_permanent=True)
+                events = _wait_job(self.api)
+                service.execute_install = real_execute
+                service.detect_camera = real_detect
+                done = [e for e in events if e["kind"] == "job_done"]
+                self.assertTrue(done, events)
+                self.assertEqual(done[-1]["result"]["status"], "success")
+                self.assertFalse([e for e in events if e["kind"] == "job_error"], events)
+                if mode == "hang":
+                    # While the late re-read still holds the camera, a new job must be refused.
+                    with self.assertRaises(RuntimeError):
+                        self.api.start_install(selection, confirmed_permanent=True)
+                    release.set()
+                    self.api._refresh_thread.join(5)
+                    self.assertFalse(self.api._refresh_thread.is_alive())
 
     def test_switching_back_uses_live_service_lazily(self) -> None:
         self.assertIsNone(self.api._live_service)

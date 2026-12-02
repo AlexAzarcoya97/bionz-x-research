@@ -1,141 +1,119 @@
-import 'dart:async';
-
 import 'package:flutter/material.dart';
 
-import 'models/sync_models.dart';
-import 'screens/look_lab_screen.dart';
-import 'screens/settings_screen.dart';
-import 'screens/sync_screen.dart';
+import 'l10n/l10n.dart';
+import 'onboarding/onboarding_flow.dart';
+import 'onboarding/permission_bridge.dart';
+import 'onboarding/setup_store.dart';
+import 'screens/home_screen.dart';
+import 'services/mods_bridge.dart';
+import 'services/phone_mods_bridge.dart';
 import 'services/sync_bridge.dart';
+import 'ui/theme.dart';
 
-void main() {
-  runApp(BionzLookLabApp(bridge: PlatformSyncBridge()));
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  final languages = ChannelLanguageStore();
+  final setup = ChannelSetupStore();
+  final language = await loadSavedLanguage(languages);
+  final setupState = await loadSetupState(setup);
+  runApp(
+    BionzLookLabApp(
+      bridge: PlatformSyncBridge(),
+      languageStore: languages,
+      initialLanguage: language,
+      setupStore: setup,
+      initialSetup: setupState,
+    ),
+  );
 }
 
-class BionzLookLabApp extends StatelessWidget {
-  const BionzLookLabApp({super.key, required this.bridge});
+class BionzLookLabApp extends StatefulWidget {
+  const BionzLookLabApp({
+    super.key,
+    required this.bridge,
+    this.modsBridge,
+    this.phoneModsBridge,
+    this.languageStore,
+    this.initialLanguage,
+    this.setupStore,
+    this.initialSetup,
+    this.permissions,
+  });
 
   final SyncBridge bridge;
 
+  /// The camera for the Mods tab (a fake until the USB transport exists).
+  final ModsBridge? modsBridge;
+
+  /// The phone's mod files and install (the native channels when null).
+  final PhoneModsBridge? phoneModsBridge;
+
+  /// Where the language choice is saved (memory only when null).
+  final LanguageStore? languageStore;
+
+  /// Language code to start with, or null to follow the phone.
+  final String? initialLanguage;
+
+  /// Where the first-run setup answers are saved (memory only when null).
+  final SetupStore? setupStore;
+
+  /// Setup state to start with; null means already set up (tests, previews).
+  final SetupState? initialSetup;
+
+  /// Runtime permissions for the setup (the platform channel when null).
+  final PermissionBridge? permissions;
+
   @override
-  Widget build(BuildContext context) {
-    final scheme = ColorScheme.fromSeed(
-      seedColor: const Color(0xFFFF6D00),
-      brightness: Brightness.dark,
-    );
-    return MaterialApp(
-      title: 'BIONZ Look Lab',
-      debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        useMaterial3: true,
-        colorScheme: scheme,
-        scaffoldBackgroundColor: const Color(0xFF0E1116),
-        cardTheme: const CardThemeData(
-          color: Color(0xFF171C24),
-          elevation: 0,
-        ),
-      ),
-      home: _HomeShell(bridge: bridge),
-    );
-  }
+  State<BionzLookLabApp> createState() => _BionzLookLabAppState();
 }
 
-class _HomeShell extends StatefulWidget {
-  const _HomeShell({required this.bridge});
+class _BionzLookLabAppState extends State<BionzLookLabApp> {
+  late final LanguageStore _store =
+      widget.languageStore ?? MemoryLanguageStore(widget.initialLanguage);
+  late String? _language = widget.initialLanguage;
+  late final SetupController _setup = SetupController(
+    store: widget.setupStore ?? MemorySetupStore(),
+    initial: widget.initialSetup ?? SetupState.done,
+  );
 
-  final SyncBridge bridge;
-
-  @override
-  State<_HomeShell> createState() => _HomeShellState();
-}
-
-class _HomeShellState extends State<_HomeShell> {
-  int _tab = 0;
-  SyncSnapshot _snapshot = const SyncSnapshot();
-  SyncConfig _config = const SyncConfig();
-  bool _batteryExempt = true;
-  StreamSubscription<SyncSnapshot>? _sub;
-
-  @override
-  void initState() {
-    super.initState();
-    _loadInitial();
-    _sub = widget.bridge.events.listen((snap) {
-      if (!mounted) return;
-      setState(() => _snapshot = snap);
-    });
-  }
-
-  Future<void> _loadInitial() async {
-    final snap = await widget.bridge.getSnapshot();
-    final cfg = await widget.bridge.getConfig();
-    final exempt = await widget.bridge.isIgnoringBatteryOptimizations();
-    if (!mounted) return;
-    setState(() {
-      _snapshot = snap;
-      _config = cfg;
-      _batteryExempt = exempt;
-    });
-  }
-
-  Future<void> _refreshBattery() async {
-    final exempt = await widget.bridge.isIgnoringBatteryOptimizations();
-    if (!mounted) return;
-    setState(() => _batteryExempt = exempt);
+  void _setLanguage(String? code) {
+    setState(() => _language = code);
+    _store.save(code);
   }
 
   @override
   void dispose() {
-    _sub?.cancel();
+    _setup.dispose();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
-    final pages = [
-      SyncScreen(
+    return MaterialApp(
+      onGenerateTitle: (ctx) => 'BIONZ Look Lab',
+      debugShowCheckedModeBanner: false,
+      theme: buildLabTheme(),
+      locale: _language == null ? null : Locale(_language!),
+      supportedLocales: AppLocalizations.supportedLocales,
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      builder: (ctx, child) => SetupScope(
+        controller: _setup,
+        child: AppLanguage(
+          code: _language,
+          onChanged: _setLanguage,
+          child: child!,
+        ),
+      ),
+      // The first-run setup until it is done (or when Settings replays it),
+      // then the app.
+      home: SetupGate(
         bridge: widget.bridge,
-        snapshot: _snapshot,
-        config: _config,
-        batteryExempt: _batteryExempt,
-        onConfigSaved: (cfg) => setState(() => _config = cfg),
-        onBatteryRefresh: _refreshBattery,
-      ),
-      LookLabScreen(
-        bridge: widget.bridge,
-        hookName: _snapshot.hookName,
-        recentFiles: _snapshot.recentFiles,
-      ),
-      SettingsScreen(
-        bridge: widget.bridge,
-        batteryExempt: _batteryExempt,
-        onBatteryRefresh: _refreshBattery,
-      ),
-    ];
-
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text('BIONZ Look Lab'),
-        backgroundColor: const Color(0xFF141820),
-      ),
-      body: pages[_tab],
-      bottomNavigationBar: NavigationBar(
-        selectedIndex: _tab,
-        onDestinationSelected: (idx) => setState(() => _tab = idx),
-        destinations: const [
-          NavigationDestination(
-            icon: Icon(Icons.wifi_tethering),
-            label: 'Sync',
-          ),
-          NavigationDestination(
-            icon: Icon(Icons.auto_fix_high),
-            label: 'Look Lab',
-          ),
-          NavigationDestination(
-            icon: Icon(Icons.settings),
-            label: 'Settings',
-          ),
-        ],
+        permissions: widget.permissions ?? const ChannelPermissionBridge(),
+        child: HomeScreen(
+          bridge: widget.bridge,
+          modsBridge: widget.modsBridge,
+          phoneModsBridge: widget.phoneModsBridge,
+        ),
       ),
     );
   }

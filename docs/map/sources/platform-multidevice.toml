@@ -6,19 +6,27 @@
 area = "platform-multidevice"
 title = "CXD90045 multi-device platform"
 scope = """
-Thirteen official updaters, nine kernels, command tables, IPC and call graphs, update-chain integrity, firmware signatures, additional bodies (ILCE-7RM4A) and the project checkpoint inventory."""
+Thirteen official updaters, nine kernels, command tables, IPC and call graphs, update-chain integrity, firmware signatures, additional bodies (ILCE-7RM4A, ILCE-7M3, ILCE-7RM3A QEMU profile) and the project checkpoint inventory."""
 evidence_span = "see record index"
-reviewed = "2026-11-22"
+reviewed = "2026-12-01"
 records = [
   "notes/README.md",
   "notes/a6100-picture-profiles.md",
   "notes/ilce6400-fw200-8257-macos-patch-notes.md",
+  "notes/ilce-7rm3a-qemu.md",
   "E0110",
   "E0477-E0490",
   "E0570",
   "E0645",
   "E0646",
   "0678-ilce-7rm4a-usb-pids-are-bk4-preset-units.md",
+  "0789-ilce-7m3-host-usb-identity-and-pmbp-lun.md",
+  "E0809",
+  "E0811",
+  "E0812:zve10",
+  "E0812:ilce-7rm4a",
+  "E0813:ilce-7rm4a",
+  "E0816",
   "E0663",
   "E0666",
   "cross_model/aes-key-blocks.tsv",
@@ -66,6 +74,27 @@ kind = "usb-identity"
 name = "ILCE-7RM4A (a7R IVA) reference body"
 aliases = ["054C:0D9D"]
 summary = "Second physically identified reference body: Mass Storage 054C:0D9D, native GetModelInfo on firmware 1.13."
+
+[[entity]]
+id = "platform.ilce7m3"
+kind = "usb-identity"
+name = "ILCE-7M3 (a7 III) reference body"
+aliases = ["054C:0C02", "054C:0C01", "a7 III", "ilce_7m3", "PMHOME"]
+summary = "Reference body with a host-observed identity on firmware 4.04: Mass Storage 054C:0C02 and USB Connection Auto 054C:0C01, both with three LUNs, LUN 2 a read-only 2 MiB FAT12 PMBP volume."
+
+[[entity]]
+id = "platform.ilce7rm3a-qemu"
+kind = "tool"
+name = "ILCE-7RM3A QEMU boot profile"
+aliases = ["ILCE-7RM3A", "a7R IIIA", "qemu-a7rm3a"]
+summary = "Profile that prepares an ILCE-7RM3A firmware capture from individual partition images and boots it on the related sony-a7c QEMU machine; the original partition table and model-specific peripheral fidelity remain open."
+
+[[claim]]
+id = "C17"
+entities = ["platform.ilce7rm3a-qemu"]
+status = "verified-offline"
+text = "The ILCE-7RM3A 2021 firmware capture boots on the related sony-a7c QEMU machine through Linux root mount, eMMC partition enumeration, raw filesystem fallbacks and AV-CAM startup; CRC-valid power-micro frames extracted from nflasha5.bin pass the liro-kliro_66 fault and the guest logs AIF-LV live-view DMA, while full camera UI behavior remains unverified."
+evidence = ["doc:notes/ilce-7rm3a-qemu.md"]
 
 [[claim]]
 id = "C01"
@@ -166,6 +195,41 @@ text = "The ILCE-6100 Ver.1.00 and ILCE-6400 captures are distinct builds of the
 evidence = ["E0707", "E9101", "E0415"]
 
 [[claim]]
+id = "C15"
+entities = ["platform.ilce7m3"]
+status = "verified-physical"
+text = "On owner-reported firmware 4.04 the ILCE-7M3 enumerates in Mass Storage as 054C:0C02 (bcdDevice 0x0100, USB 3.1, SCSI Sony/DSC/1.00) with three LUNs; LUN 2 is a read-only 2 MiB FAT12 volume whose 38 files are byte-identical to the 4.04 package's 0650_prfile/PMBP and whose unused clusters are all 0xFF. Backing by /dev/nflasha23 is not attested."
+evidence = ["E0789:ilce-7m3", "E0674"]
+
+[[claim]]
+id = "C16"
+entities = ["platform.ilce7m3"]
+status = "verified-offline"
+text = "The macOS 4.04 package yields the E0482 vmlinux.bin (175df4fc...), whose banner dates the build 2026-02-09, correcting E0482's 2026-05-02; libusbcmd.so equals the ZV-E10's, but the metadata-normalized usb_extcmd.ko matches no verified debugger target."
+evidence = ["E0789:ilce-7m3", "E0482"]
+
+[[claim]]
+id = "C18"
+entities = ["platform.ilce7m3"]
+status = "verified-physical"
+text = "On firmware 4.04 the ILCE-7M3's host-visible PID follows Setup > USB Connection: Auto enumerates as 054C:0C01 and Mass Storage as 054C:0C02, each with and without SD cards inserted, both with bcdDevice 0x0100, USB 3.1 and the same three LUNs answering Sony/DSC/1.00. Observed on one macOS host; the Mass Storage run with cards is E0789's."
+evidence = ["E0809", "E0789:ilce-7m3"]
+
+[[claim]]
+id = "C19"
+entities = ["platform.ilce7m3"]
+status = "verified-physical"
+text = "On the owner's ILCE-7M3 4.04, Jiritsu MOUNT 00 00, SET_FILE_PATH and SET_FILE2 of /tmp/jiritsu/libJit.so made the firmware load the library, and its DT_INIT constructor (vfork, setsid, close fds, execve /bin/sh -c) started a uid 0 worker that kept running after the host deleted libJit.so with FILE_DELETE2; im.elf stayed alive. The worker mounted its own tmpfs on /tmp_bt (size 3m) and exchanged files with the host through GET_FILE2 and FILE_DELETE2 with ../../tmp_bt names; it read 14 nflasha partitions and the first MiB of nflasha read-only, each verified by on-camera chunk SHA-1, a three-point re-read and an on-camera whole-partition SHA-256 (15/15), never reading nflasha2, 11, 12 or 23. /etc/ld.so.preload stayed absent and the nine top-level /setting files kept their SHA-256; the only NAND effects are libJit.so written to and deleted from nflasha6 and libJiritsu's /tmp/jiritsu entry on nflasha10. MemFree was 1,224 kB. Whether the constructor ran in im.elf is inferred from E0808."
+evidence = ["E0811", "E0808"]
+
+[[claim]]
+id = "C20"
+entities = ["platform.ilce7m3"]
+status = "verified-physical"
+text = "The owner's ILCE-7M3 4.04 nflasha3 (/system), nflasha5 (/wbi), nflasha7 (/) and nflasha15 (/usr) equal the 4.04 updater partition images byte for byte, followed only by zero bytes up to the partition size, so the images the sony-a7m3 QEMU machine boots are the camera's."
+evidence = ["E0811"]
+
+[[claim]]
 id = "R01"
 entities = ["platform.ipc-graph"]
 status = "retracted"
@@ -173,6 +237,20 @@ text = "libObj.so has 29 IPC call sites, 17 with a constant argument, and the ea
 evidence = ["E0483"]
 superseded_by = "C06"
 note = "E0663: the 29 'IPC call sites' were calls to other imports, mislabelled by a fixed-stride PLT map."
+
+[[hazard]]
+id = "H01"
+title = "macOS automounts a camera's SD LUNs read-write"
+effect = "On connection in Mass Storage or Auto, macOS mounted both ILCE-7M3 exFAT SD LUNs read-write before any command ran; only the read-only PMBP LUN was mounted read-only."
+rule = "For host-side read-only sessions remove the SD cards before connecting, or unmount their partitions first, and check partitions (diskN s1), not only whole disks."
+evidence = ["E0809"]
+
+[[hazard]]
+id = "H02"
+title = "The USB-debugger preload route does not apply to the ILCE-7M3"
+effect = "tools/setup_usb_debugger.py --check-only entered Senser on an ILCE-7M3 4.04, then readFile('/etc/ld.so.preload') failed with Senser file-control error 128; the camera answered the debugger's vendor SCSI command with sense 0x5/0x20/0x00 (no native debugger), and the body is not a qualified debugger target."
+rule = "Do not install a preload or debugger module on the ILCE-7M3; for in-camera reads use the Jiritsu SET_FILE2 RAM route of E0811 with per-command owner approval."
+evidence = ["E0811"]
 
 [[frontier]]
 id = "F01"
@@ -187,3 +265,44 @@ doc = "docs/PLATFORM_MODEL.md"
 section = "4. The update chain: what is checked, and what is not"
 observed = "Says whether a modified image is accepted is unknown and that none of the updater tree's files verifies a signature."
 current = "E0666 (physical) finds the camera-side sauu RSA-2048/SHA-256 FDAT signature check and a verified bypass procedure; section 4 should cite it."
+
+[[entity]]
+id = "platform.zve10-plugin-matrix"
+kind = "source"
+name = "ZVE10-Plugin CXD90045 cross-body parity matrix"
+aliases = ["ZVE10-Plugin", "CXD90045 cross-body parity"]
+summary = "Offline cross-body verification of nolan2628/ZVE10-Plugin (44d74f5b) contracts across ZV-E10 2.03, ILCE-6400 2.00, and ILCE-6400A 1.01."
+
+[[claim]]
+id = "C21"
+entities = ["platform.zve10-plugin-matrix"]
+status = "verified-offline"
+text = "Offline verification of ZVE10-Plugin (44d74f5b, GPL-3.0) across ZV-E10 2.03, ILCE-6400 2.00, and ILCE-6400A 1.01 confirms shared CXD90045 VPH 0xF3445300/0xF3445400 register counts (54 and 3), shared libObj.so GEN_CacheInsImg/sys_getInternalObject/onAnimate encodings, 32-byte avsystemsound .bin alignment, and EABI5 soft-float im.elf ABI, while proving body-specific VMAs, single-library viewUnified2.so menu layout on ILCE-6400/ILCE-6400A, and absence of isValidWifi5GHz on ILCE-6400/ILCE-6400A."
+evidence = ["E0812:zve10"]
+
+[[hazard]]
+id = "H03"
+title = "PrFILE2 drive-letter reversal (ZV-E10 B: SD vs ILCE-6400 B: internal flash)"
+effect = "ZVE10-Plugin targets B: as the physical SD card, whereas on ILCE-6400 (E0222) A:/dev/mmca is SD and B:/dev/nflasha23 is excluded internal flash; its camtool/Jiritsu staging, dmode=3p/preload, warm.mode=0, zvc_fl4.ko, /dev/mem writes, and LIRO code injection also violate local camera safety boundaries."
+rule = "Never transfer ZV-E10 B: drive paths or ZVE10-Plugin write-path/preload/LIRO-injection procedures to ILCE-6400."
+evidence = ["E0812:zve10", "E0222"]
+[[claim]]
+id = "C815"
+entities = ["platform.ilce7rm4a"]
+status = "verified-offline"
+text = "The ILCE-7RM4A 1.13 packaged firmware boots in QEMU sony-a7rm4a past DMP_2D_Initialize (3/3) with four opt-in models whose register contracts were each read from this body's own kernel and av-cam, and with its own sub-micro frames draws its first stock OSD screen; no address was taken from another body."
+evidence = ["E0812:ilce-7rm4a"]
+
+[[claim]]
+id = "C819"
+entities = ["platform.ilce7rm4a"]
+status = "verified-offline"
+text = "ILCE-7RM4A 1.13 mmc_drv maps its two PCI-bus SD slots to 1217:8750 and 1217:8751 on PCIe channel 1, not the 1217:8520 endpoint modelled for the ILCE-7C and a7 III; in QEMU the stock UI reaches the shooting screen from the rear keys and admits a hot-inserted card as SLOT 1."
+evidence = ["E0813:ilce-7rm4a"]
+
+[[claim]]
+id = "C823"
+entities = ["platform.ilce7rm4a"]
+status = "verified-offline"
+text = "ILCE-7RM4A 1.13 ships its own sabin/idt_cam.bin (45ffdff1, 176,528 B), not the ILCE-6400 / ILCE-7M3 file (d21e2c0b); in QEMU, with it and two front-end models, the stock firmware writes its folder tree to cards in both PCIe SD slots."
+evidence = ["E0816"]

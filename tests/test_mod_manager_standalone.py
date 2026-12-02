@@ -4,6 +4,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 import subprocess
+import sys
 import tempfile
 import threading
 import time
@@ -104,13 +105,29 @@ class WebViewRuntimeTests(unittest.TestCase):
         self.assertTrue(status["bundled"])
         self.assertEqual(status["version"], "131.0.2903.112")
 
+    def test_prepare_webview_uses_native_backend_off_windows(self) -> None:
+        for plat in ("darwin", "linux"):
+            with mock.patch.object(webview_runtime.sys, "platform", plat):
+                prepared = webview_runtime.prepare_webview(mock.Mock(), self.tmp / "data", base=self.tmp / "none")
+            self.assertNotIn("gui", prepared["start_kwargs"], plat)
+
+    def test_desktop_runtime_available_off_windows(self) -> None:
+        with mock.patch.object(webview_runtime.sys, "platform", "darwin"):
+            self.assertTrue(webview_runtime.desktop_runtime_available(self.tmp / "none"))
+        with mock.patch.object(webview_runtime.sys, "platform", "linux"):
+            with mock.patch.dict(webview_runtime.os.environ, {}, clear=True):
+                self.assertFalse(webview_runtime.desktop_runtime_available(self.tmp / "none"))
+            with mock.patch.dict(webview_runtime.os.environ, {"DISPLAY": ":0"}, clear=True):
+                self.assertTrue(webview_runtime.desktop_runtime_available(self.tmp / "none"))
+
     def test_prepare_webview_points_pywebview_at_bundle(self) -> None:
         fake_webview = mock.Mock()
         fake_webview.settings = {"WEBVIEW2_RUNTIME_PATH": None}
         calls: list[list[str]] = []
-        prepared = webview_runtime.prepare_webview(
-            fake_webview, self.tmp / "data", base=self.tmp, runner=lambda cmd: calls.append(cmd) or 0
-        )
+        with mock.patch.object(webview_runtime.sys, "platform", "win32"):
+            prepared = webview_runtime.prepare_webview(
+                fake_webview, self.tmp / "data", base=self.tmp, runner=lambda cmd: calls.append(cmd) or 0
+            )
         self.assertEqual(fake_webview.settings["WEBVIEW2_RUNTIME_PATH"], str(self.runtime.resolve()))
         kwargs = prepared["start_kwargs"]
         self.assertEqual(kwargs["gui"], "edgechromium")
@@ -244,7 +261,8 @@ class DesktopLaunchTests(unittest.TestCase):
     def test_main_falls_back_to_browser(self) -> None:
         with mock.patch.object(gui, "ModManagerApi", return_value=_FakeApi(self.tmp)), \
                 mock.patch.object(gui, "launch_desktop", side_effect=gui.DesktopUnavailable("no runtime")), \
-                mock.patch.object(gui, "launch_web_mode") as web:
+                mock.patch.object(gui, "launch_web_mode") as web, \
+                mock.patch.dict(gui.os.environ, {"DISPLAY": ":0"}):
             self.assertEqual(gui.main([]), 0)
         web.assert_called_once()
         self.assertTrue(web.call_args.kwargs["app_window"])  # Edge app window, not a browser tab
@@ -320,6 +338,26 @@ class EdgeAppWindowTests(unittest.TestCase):
         self.assertEqual(profile.parent, self.tmp / "edge-app")
         self.assertFalse(profile.exists())  # throwaway profile removed
 
+    def test_open_edge_app_window_preserves_live_pid_profiles_and_cleans_dead(self) -> None:
+        import os
+
+        profiles = self.tmp / "edge-app"
+        live_dir = profiles / f"run-{os.getpid()}"
+        dead_dir = profiles / "run-99999999"
+        live_dir.mkdir(parents=True)
+        dead_dir.mkdir(parents=True)
+        with mock.patch.object(gui, "_pid_is_alive", side_effect=lambda p: p == os.getpid()):
+            proc, created = gui._open_edge_app_window(
+                _FakeApi(self.tmp),
+                "http://127.0.0.1:1234/",
+                edge=self.edge,
+                popen=lambda cmd: _FakeProc(0.0),
+            )
+        self.assertTrue(live_dir.exists())
+        self.assertFalse(dead_dir.exists())
+        self.assertEqual(created, live_dir)
+        del proc
+
     def test_edge_exiting_at_once_falls_back_to_browser(self) -> None:
         api = _FakeApi(self.tmp)
         servers: list = []
@@ -361,6 +399,99 @@ class NativeDialogTests(unittest.TestCase):
             self.assertEqual(api._pick_folder_dialog("t"), "C:/mlv2")
         pick.assert_called_once_with("t", ("Sony Mod Files (*.mod)",))
         folder.assert_called_once_with("t")
+
+
+def _osascript_result(returncode: int = 0, stdout: str = "", stderr: str = "") -> subprocess.CompletedProcess:
+    return subprocess.CompletedProcess(["osascript"], returncode, stdout=stdout, stderr=stderr)
+
+
+class MacDialogTests(unittest.TestCase):
+    def test_open_file_passes_title_and_extensions_as_argv(self) -> None:
+        with mock.patch.object(native_dialogs.sys, "platform", "darwin"), \
+                mock.patch.object(native_dialogs.subprocess, "run", return_value=_osascript_result(stdout="/tmp/a.mod\n")) as run:
+            self.assertEqual(native_dialogs.mac_open_file("Pick it", ("Sony Mod Files (*.mod)",)), "/tmp/a.mod")
+        command = run.call_args.args[0]
+        self.assertEqual(command[0], "osascript")
+        self.assertEqual(command[command.index("--") + 1 :], ["Pick it", "mod"])
+        self.assertIn("choose file with prompt (item 1 of argv) of type (items 2 thru -1 of argv)", " ".join(command))
+        self.assertNotIn("System Events", " ".join(command))
+
+    def test_open_file_without_extensions_has_no_type_filter(self) -> None:
+        with mock.patch.object(native_dialogs.sys, "platform", "darwin"), \
+                mock.patch.object(native_dialogs.subprocess, "run", return_value=_osascript_result(stdout="/tmp/a\n")) as run:
+            native_dialogs.mac_open_file("t", ("no pattern here",))
+        self.assertNotIn(" of type ", " ".join(run.call_args.args[0]))
+
+    def test_cancel_returns_none(self) -> None:
+        cancelled = _osascript_result(1, stderr="execution error: User canceled. (-128)\n")
+        with mock.patch.object(native_dialogs.sys, "platform", "darwin"), \
+                mock.patch.object(native_dialogs.subprocess, "run", return_value=cancelled):
+            self.assertIsNone(native_dialogs.mac_open_file("t", ("Mod (*.mod)",)))
+            self.assertIsNone(native_dialogs.mac_pick_folder("t"))
+
+    def test_other_failure_raises(self) -> None:
+        failed = _osascript_result(1, stderr="execution error: boom (-1708)\n")
+        with mock.patch.object(native_dialogs.sys, "platform", "darwin"), \
+                mock.patch.object(native_dialogs.subprocess, "run", return_value=failed):
+            with self.assertRaisesRegex(OSError, "boom"):
+                native_dialogs.mac_pick_folder("t")
+
+    def test_pick_folder_strips_newline_and_trailing_slash(self) -> None:
+        with mock.patch.object(native_dialogs.sys, "platform", "darwin"), \
+                mock.patch.object(native_dialogs.subprocess, "run", return_value=_osascript_result(stdout="/Users/x/mlv2/\n")) as run:
+            self.assertEqual(native_dialogs.mac_pick_folder("Pick folder"), "/Users/x/mlv2")
+        self.assertIn("choose folder with prompt (item 1 of argv)", " ".join(run.call_args.args[0]))
+
+    def test_not_macos_is_rejected(self) -> None:
+        with mock.patch.object(native_dialogs.sys, "platform", "linux"):
+            with self.assertRaises(OSError):
+                native_dialogs.mac_open_file("t")
+            with self.assertRaises(OSError):
+                native_dialogs.mac_pick_folder("t")
+
+
+class WebDialogDispatchTests(unittest.TestCase):
+    def _api(self) -> gui.ModManagerApi:
+        api = gui.ModManagerApi.__new__(gui.ModManagerApi)
+        api._window = None
+        return api
+
+    def test_macos_uses_osascript_pickers_not_tk(self) -> None:
+        with mock.patch.object(gui.os, "name", "posix"), \
+                mock.patch.object(gui.sys, "platform", "darwin"), \
+                mock.patch.dict(sys.modules, {"tkinter": None}), \
+                mock.patch.object(native_dialogs, "mac_open_file", return_value="/x.mod") as pick, \
+                mock.patch.object(native_dialogs, "mac_pick_folder", return_value="/mlv2") as folder:
+            api = self._api()
+            self.assertEqual(api._pick_file_dialog("t", ("Sony Mod Files (*.mod)",)), "/x.mod")
+            self.assertEqual(api._pick_folder_dialog("t"), "/mlv2")
+        pick.assert_called_once_with("t", ("Sony Mod Files (*.mod)",))
+        folder.assert_called_once_with("t")
+
+    def test_linux_without_display_raises_clear_error(self) -> None:
+        with mock.patch.object(gui.os, "name", "posix"), \
+                mock.patch.object(gui.sys, "platform", "linux"), \
+                mock.patch.dict(gui.os.environ, {}, clear=True):
+            api = self._api()
+            with self.assertRaises(RuntimeError):
+                api._pick_file_dialog("t", ("Sony Mod Files (*.mod)",))
+
+    def test_linux_still_uses_tk(self) -> None:
+        fake_tk = mock.MagicMock()
+        fake_dialogs = mock.MagicMock()
+        fake_dialogs.askopenfilename.return_value = "/x.mod"
+        fake_dialogs.askdirectory.return_value = "/mlv2"
+        fake_tk.filedialog = fake_dialogs
+        with mock.patch.object(gui.os, "name", "posix"), \
+                mock.patch.object(gui.sys, "platform", "linux"), \
+                mock.patch.dict(gui.os.environ, {"DISPLAY": ":0"}), \
+                mock.patch.dict(sys.modules, {"tkinter": fake_tk, "tkinter.filedialog": fake_dialogs}), \
+                mock.patch.object(native_dialogs, "mac_open_file") as mac_pick:
+            api = self._api()
+            self.assertEqual(api._pick_file_dialog("t", ("Sony Mod Files (*.mod)",)), "/x.mod")
+            self.assertEqual(api._pick_folder_dialog("t"), "/mlv2")
+        mac_pick.assert_not_called()
+        fake_tk.Tk.assert_called()
 
 
 class ElevationTests(unittest.TestCase):

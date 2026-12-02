@@ -27,13 +27,19 @@ if str(ROOT) not in sys.path:
 from src.a6400.mod_manager.camera_service import CameraService
 from src.a6400.mod_manager.practice_service import PracticeCameraService
 from src.a6400.mod_manager.catalog import (
+    SUPPORTED_CATALOG_TARGETS,
     build_catalog,
     custom_mods_dir,
     import_custom_mod,
     import_custom_mod_bytes,
     remove_custom_mod,
 )
-from src.a6400.mod_manager.sd_sync import execute_sd_sync, list_sd_drives, plan_sd_sync
+from src.a6400.mod_manager.sd_sync import (
+    execute_sd_sync,
+    export_sd_boot_package,
+    list_sd_drives,
+    plan_sd_sync,
+)
 from src.a6400.mod_manager.smod import SMOD_MAX_TOTAL_BYTES
 from src.a6400.mod_manager import usb_driver
 from src.a6400.mod_manager.tools_bundle import (
@@ -47,6 +53,9 @@ from src.a6400.mod_manager.tools_bundle import (
     user_data_dir,
     validate_mlv2_build,
 )
+
+# The install already succeeded when the post-install camera re-read starts; never let it hold up "done".
+POST_JOB_REFRESH_TIMEOUT_S = 20.0
 
 UI_DIR = bundle_root() / "tools" / "mod_manager_ui"
 
@@ -102,6 +111,7 @@ class ModManagerApi:
         self._events: deque[dict[str, Any]] = deque(maxlen=400)
         self._seq = 0
         self._job_active = False
+        self._refresh_thread: threading.Thread | None = None
         self._job_kind: str | None = None
         self._cancel_event: threading.Event | None = None
         self._last_camera: dict[str, Any] = {
@@ -178,7 +188,7 @@ class ModManagerApi:
 
     def _target_id(self) -> str:
         tid = str(load_settings(self.data_dir).get("target_id") or "ilce_6400")
-        return tid if tid in ("ilce_6400", "ilce_6400a") else "ilce_6400"
+        return tid if tid in SUPPORTED_CATALOG_TARGETS else "ilce_6400"
 
     def _toolchain(self) -> dict[str, Any]:
         return get_toolchain_status(root=self.root, data_dir=self.data_dir, target_id=self._target_id())
@@ -186,15 +196,31 @@ class ModManagerApi:
     def _catalog(self) -> dict[str, Any]:
         return build_catalog(root=self.root, data_dir=self.data_dir, target_id=self._target_id())
 
+    @staticmethod
+    def _offline_camera_snapshot() -> dict[str, Any]:
+        return {
+            "connected": False,
+            "state": "offline",
+            "transport": "none",
+            "debugger_active": False,
+            "model_name": None,
+            "firmware_version": None,
+            "mlv2_hook_state": "none",
+            "staged_mods": [],
+            "detail": "Click 'Scan Camera' after connecting your Sony camera via USB.",
+        }
+
     def set_target_profile(self, target_id: str) -> dict[str, Any]:
-        if target_id not in ("ilce_6400", "ilce_6400a"):
+        if target_id not in SUPPORTED_CATALOG_TARGETS:
             raise ValueError(f"Unsupported target profile: {target_id!r}")
         settings = save_settings(self.data_dir, {"target_id": target_id})
+        self._last_camera = self._offline_camera_snapshot()
         return {
             "target_id": target_id,
             "settings": settings,
             "catalog": self._catalog(),
             "toolchain": self._toolchain(),
+            "camera": self._last_camera,
         }
 
     def get_initial_state(self) -> dict[str, Any]:
@@ -204,7 +230,7 @@ class ModManagerApi:
             "camera": self._last_camera,
             "settings": load_settings(self.data_dir),
             "receipts": self.service.list_receipts(),
-            "platform": {"os": os.name, "frozen": is_frozen()},
+            "platform": {"os": os.name, "sys_platform": sys.platform, "frozen": is_frozen()},
             "practice": self.practice,
         }
 
@@ -221,18 +247,31 @@ class ModManagerApi:
         if len(base64_data) > (SMOD_MAX_TOTAL_BYTES * 2):
             raise ValueError("Encoded .mod file exceeds maximum 1 MiB loader size")
         raw = base64.b64decode(base64_data, validate=True)
-        added = import_custom_mod_bytes(filename, raw, self.data_dir)
+        added = import_custom_mod_bytes(
+            filename,
+            raw,
+            self.data_dir,
+            target_id=self._target_id(),
+            root=self.root,
+        )
         return {"added": added, "catalog": self._catalog()}
 
     def import_custom_mod_dialog(self) -> dict[str, Any]:
         chosen = self._pick_file_dialog("Select Sony .mod binary", ("Sony Mod Files (*.mod)",))
         if not chosen:
             return {"cancelled": True}
-        added = import_custom_mod(Path(chosen), self.data_dir)
+        raw = Path(chosen).read_bytes()
+        added = import_custom_mod_bytes(
+            Path(chosen).name,
+            raw,
+            self.data_dir,
+            target_id=self._target_id(),
+            root=self.root,
+        )
         return {"cancelled": False, "added": added, "catalog": self._catalog()}
 
     def remove_custom_mod(self, mod_id: str) -> dict[str, Any]:
-        removed = remove_custom_mod(mod_id, self.data_dir)
+        removed = remove_custom_mod(mod_id, self.data_dir, target_id=self._target_id())
         return {"removed": removed, "catalog": self._catalog()}
 
     def preview_install(
@@ -256,10 +295,33 @@ class ModManagerApi:
         )
         return {"plan": plan, "camera": camera, "toolchain": toolchain}
 
+    def _refresh_camera_best_effort(self, mlv2_status: dict[str, Any]) -> dict[str, Any]:
+        """Re-read the camera after a finished job, falling back to the last snapshot.
+
+        Right after an install the camera can be rebooting, and the USB read has no timeout of its own.
+        A hang or error here must not stop the terminal ``job_done`` event from reaching the UI.
+        """
+        fallback = self._last_camera
+        result: dict[str, Any] = {}
+
+        def _read() -> None:
+            try:
+                result["camera"] = self.service.detect_camera(mlv2_status=mlv2_status)
+            except Exception:
+                pass
+
+        reader = threading.Thread(target=_read, name="modmgr-refresh-camera", daemon=True)
+        self._refresh_thread = reader
+        reader.start()
+        reader.join(POST_JOB_REFRESH_TIMEOUT_S)
+        return result.get("camera") or fallback
+
     def _start_worker(self, kind: str, target_fn: Any) -> dict[str, Any]:
         with self._lock:
             if self._job_active:
                 raise RuntimeError(f"Another operation ({self._job_kind}) is already running")
+            if self._refresh_thread is not None and self._refresh_thread.is_alive():
+                raise RuntimeError("The camera is still answering the previous operation; try again in a few seconds")
             self._job_active = True
             self._job_kind = kind
             self._cancel_event = threading.Event()
@@ -328,7 +390,7 @@ class ModManagerApi:
                 progress_cb=lambda ev: self._emit_event("progress", ev),
                 cancel_event=cancel_event,
             )
-            refreshed_camera = self.service.detect_camera(mlv2_status=toolchain["mlv2"])
+            refreshed_camera = self._refresh_camera_best_effort(toolchain["mlv2"])
             self._last_camera = refreshed_camera
             self._emit_event(
                 "job_done",
@@ -374,6 +436,26 @@ class ModManagerApi:
         desired, managed = self._selected_mod_dicts(runtime_selection or {})
         plan = plan_sd_sync(drive_root, desired, managed)
         receipt = execute_sd_sync(drive_root, plan, data_dir=self.data_dir)
+        return {
+            "receipt": receipt,
+            "drives": list_sd_drives(drive_provider=self.drive_provider),
+            "receipts": self.service.list_receipts(),
+        }
+
+    def export_sd_boot_tar(self, drive_root: str, runtime_selection: dict[str, bool]) -> dict[str, Any]:
+        desired, _managed = self._selected_mod_dicts(runtime_selection or {})
+        mlv2 = self._toolchain()["mlv2"]
+        if not mlv2.get("available") or not mlv2.get("path"):
+            raise RuntimeError(
+                str(mlv2.get("error") or "Select or build a Mod Loader v2 directory for this target first.")
+            )
+        receipt = export_sd_boot_package(
+            drive_root,
+            str(mlv2["path"]),
+            desired,
+            target_id=self._target_id(),
+            data_dir=self.data_dir,
+        )
         return {
             "receipt": receipt,
             "drives": list_sd_drives(drive_provider=self.drive_provider),
@@ -523,7 +605,18 @@ class ModManagerApi:
 
     def set_mlv2_folder(self, folder_path: str) -> dict[str, Any]:
         verified = validate_mlv2_build(Path(folder_path))
-        key = "mlv2_dir_ilce_6400a" if verified.get("target_id") == "ilce_6400a" else "mlv2_dir"
+        tid = verified.get("target_id")
+        active_target = self._target_id()
+        if tid != active_target:
+            raise ValueError(
+                f"Selected Mod Loader v2 build targets {tid!r}, but active profile is {active_target!r}. "
+                "Switch target profile or select a matching build."
+            )
+        key = (
+            "mlv2_dir_ilce_6400a"
+            if tid == "ilce_6400a"
+            else ("mlv2_dir_ilce_6100" if tid == "ilce_6100" else "mlv2_dir")
+        )
         save_settings(self.data_dir, {key: str(Path(folder_path).resolve())})
         return {"toolchain": self._toolchain()}
 
@@ -544,16 +637,48 @@ class ModManagerApi:
             target = self.data_dir / "receipts"
             target.mkdir(parents=True, exist_ok=True)
         elif which == "custom_mods":
-            target = custom_mods_dir(self.data_dir)
+            target = custom_mods_dir(self.data_dir, target_id=self._target_id())
+        elif which == "sd_boot":
+            target = self.data_dir / "sd-boot" / self._target_id()
+            target.mkdir(parents=True, exist_ok=True)
         elif which == "mlv2":
             mlv2_path = self._toolchain()["mlv2"].get("path")
             target = Path(mlv2_path) if mlv2_path else self.data_dir
         else:
             raise ValueError(f"Unknown folder key: {which}")
 
-        if os.name == "nt":
-            os.startfile(str(target))  # type: ignore[attr-defined]
-        return {"opened": str(target)}
+        launched = False
+        try:
+            if os.name == "nt":
+                os.startfile(str(target))  # type: ignore[attr-defined]
+                launched = True
+            elif sys.platform == "darwin":
+                subprocess.Popen(["open", str(target)])
+                launched = True
+            elif sys.platform.startswith("linux") and shutil.which("xdg-open"):
+                subprocess.Popen(["xdg-open", str(target)])
+                launched = True
+        except OSError:
+            launched = False
+        return {"opened": str(target), "launched": launched}
+
+    @staticmethod
+    def _normalize_dialog_result(res: Any) -> str | None:
+        if not res:
+            return None
+        if isinstance(res, (str, Path)):
+            return str(res) or None
+        return str(res[0]) if len(res) > 0 else None
+
+    @staticmethod
+    def _can_use_tk_dialog() -> bool:
+        if threading.current_thread() is not threading.main_thread() and sys.platform == "darwin":
+            return False
+        if sys.platform.startswith("linux") and not (
+            os.environ.get("DISPLAY") or os.environ.get("WAYLAND_DISPLAY")
+        ):
+            return False
+        return True
 
     def _pick_file_dialog(self, title: str, file_types: tuple[str, ...]) -> str | None:
         if self._window is not None:
@@ -563,13 +688,22 @@ class ModManagerApi:
             res = self._window.create_file_dialog(
                 dialog_type, allow_multiple=False, file_types=file_types
             )
-            return str(res[0]) if res else None
+            return self._normalize_dialog_result(res)
         if os.name == "nt":
             from src.a6400.mod_manager import native_dialogs
 
             return native_dialogs.open_file(title, file_types)
-        import tkinter as tk
-        from tkinter import filedialog
+        if sys.platform == "darwin":
+            from src.a6400.mod_manager import native_dialogs
+
+            return native_dialogs.mac_open_file(title, file_types)
+        if not self._can_use_tk_dialog():
+            raise RuntimeError("Native file dialog unavailable in web mode; drag & drop or select the .mod file in your browser.")
+        try:
+            import tkinter as tk
+            from tkinter import filedialog
+        except Exception as exc:
+            raise RuntimeError("tkinter is not installed; drag & drop the .mod file onto the browser window.") from exc
 
         root = tk.Tk()
         root.withdraw()
@@ -586,13 +720,22 @@ class ModManagerApi:
 
             dialog_type = getattr(getattr(webview, "FileDialog", webview), "FOLDER", getattr(webview, "FOLDER_DIALOG", 20))
             res = self._window.create_file_dialog(dialog_type)
-            return str(res[0]) if res else None
+            return self._normalize_dialog_result(res)
         if os.name == "nt":
             from src.a6400.mod_manager import native_dialogs
 
             return native_dialogs.pick_folder(title)
-        import tkinter as tk
-        from tkinter import filedialog
+        if sys.platform == "darwin":
+            from src.a6400.mod_manager import native_dialogs
+
+            return native_dialogs.mac_pick_folder(title)
+        if not self._can_use_tk_dialog():
+            raise RuntimeError("Native folder picker unavailable in web mode; enter the Mod Loader v2 directory path directly.")
+        try:
+            import tkinter as tk
+            from tkinter import filedialog
+        except Exception as exc:
+            raise RuntimeError("tkinter is not installed; enter the Mod Loader v2 directory path directly.") from exc
 
         root = tk.Tk()
         root.withdraw()
@@ -618,6 +761,7 @@ API_DISPATCH_METHODS = (
     "list_sd_drives",
     "preview_sd_sync",
     "start_sd_sync",
+    "export_sd_boot_tar",
     "prepare_tools",
     "usb_driver_status",
     "install_usb_driver",
@@ -674,7 +818,29 @@ def create_web_server(
             self.end_headers()
             self.wfile.write(body)
 
+        def _allowed_hosts(self) -> set[str]:
+            p = self.server.server_port
+            if host in ("127.0.0.1", "localhost"):
+                return {f"127.0.0.1:{p}", f"localhost:{p}"}
+            return {f"{host}:{p}"}
+
+        def _check_request_origin(self, *, is_post: bool) -> bool:
+            allowed = self._allowed_hosts()
+            if self.headers.get("Host") not in allowed:
+                return False
+            if is_post:
+                origin = self.headers.get("Origin")
+                if origin is not None and origin not in {f"http://{h}" for h in allowed}:
+                    return False
+                sec_fetch = self.headers.get("Sec-Fetch-Site")
+                if sec_fetch is not None and sec_fetch not in ("same-origin", "none"):
+                    return False
+            return True
+
         def do_GET(self) -> None:  # noqa: N802
+            if not self._check_request_origin(is_post=False):
+                self.send_error(HTTPStatus.FORBIDDEN)
+                return
             parsed = urlparse(self.path).path
             rel = "index.html" if parsed in ("", "/") else parsed.lstrip("/")
             candidate = (resolved_ui / rel).resolve()
@@ -699,6 +865,9 @@ def create_web_server(
             self.wfile.write(data)
 
         def do_POST(self) -> None:  # noqa: N802
+            if not self._check_request_origin(is_post=True):
+                self._send_json(HTTPStatus.FORBIDDEN, {"ok": False, "error": "Forbidden host or origin"})
+                return
             if self.headers.get("X-ModManager-Token") != session_token:
                 self._send_json(HTTPStatus.FORBIDDEN, {"ok": False, "error": "Invalid session token"})
                 return
@@ -728,6 +897,29 @@ def create_web_server(
     return server, session_token
 
 
+def _pid_is_alive(pid: int) -> bool:
+    if pid <= 0:
+        return False
+    if os.name == "nt":
+        try:
+            import ctypes
+
+            handle = ctypes.windll.kernel32.OpenProcess(0x1000, False, pid)
+            if not handle:
+                return False
+            ctypes.windll.kernel32.CloseHandle(handle)
+            return True
+        except Exception:
+            return True
+    try:
+        os.kill(pid, 0)
+    except ProcessLookupError:
+        return False
+    except PermissionError:
+        return True
+    return True
+
+
 def _open_edge_app_window(
     api: ModManagerApi,
     url: str,
@@ -740,7 +932,10 @@ def _open_edge_app_window(
 
     profiles = Path(api.data_dir) / "edge-app"
     for stale in profiles.glob("run-*"):
-        shutil.rmtree(stale, ignore_errors=True)  # left behind by a crash; never the user's Edge profile
+        suffix = stale.name.removeprefix("run-")
+        if not suffix.isdigit() or _pid_is_alive(int(suffix)):
+            continue
+        shutil.rmtree(stale, ignore_errors=True)  # left behind by a dead process; never the user's Edge profile
     profile = profiles / f"run-{os.getpid()}"
     profile.mkdir(parents=True, exist_ok=True)
     proc = popen(webview_runtime.edge_app_command(edge, url, profile))
@@ -1037,11 +1232,18 @@ def main(argv: list[str] | None = None) -> int:
         launch_web_mode(api, port=args.port, open_browser=not args.no_open)
         return 0
 
+    if sys.platform.startswith("linux") and not (
+        os.environ.get("DISPLAY") or os.environ.get("WAYLAND_DISPLAY")
+    ):
+        print("No graphical DISPLAY/WAYLAND_DISPLAY detected; starting --web browser fallback.")
+        launch_web_mode(api, port=args.port, open_browser=False)
+        return 0
+
     try:
         launch_desktop(api)
     except DesktopUnavailable as exc:
         log_path = _log_desktop_failure(api, exc)
-        print(f"Desktop window unavailable ({exc}); opening the UI in an Edge app window. Log: {log_path}")
+        print(f"Desktop window unavailable ({exc}); opening the UI in an app window or browser. Log: {log_path}")
         launch_web_mode(api, port=args.port, open_browser=not args.no_open, app_window=True)
     return 0
 

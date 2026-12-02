@@ -23,3 +23,7 @@ These checks do not claim camera equivalence. Legacy screenshot generation lives
 `research/legacy/test_authentic_screens.py` and is not a fidelity test. Use `scenarios/TEMPLATE.md`
 for camera comparison cases: hardware runs must be opt-in and must not be invoked during
 ordinary repository checks.
+
+New tests, patch planners, and diagnostic kits should follow the six-tier
+[BIONZ Verification & Test Standard v1](../docs/TESTING_STANDARD.md) using the shared
+standard-library helpers in `src/a6400/testing/`.

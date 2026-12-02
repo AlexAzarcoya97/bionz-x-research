@@ -13,6 +13,7 @@ import importlib.util
 import io
 import os
 from pathlib import Path
+import re
 import shutil
 import struct
 import subprocess
@@ -34,8 +35,9 @@ _SPEC.loader.exec_module(synth)
 
 # Device models that only the A6000 board instantiates.
 A6000_ONLY_DEVICES = {
-    "cxd90014-aif", "cxd90014-campig", "cxd90014-cec", "cxd90014-ddrc",
-    "cxd90014-dmac", "cxd90014-hdmi", "cxd90014-idt", "cxd90014-jog",
+    "cxd90014-aif", "cxd90014-audio", "cxd90014-campig", "cxd90014-cec", "cxd90014-ddrc",
+    "cxd90014-dfe", "cxd90014-dmac", "cxd90014-hdmi", "cxd90014-idt",
+    "cxd90014-jog",
     "cxd90014-ldec", "cxd90014-mdma", "cxd90014-nand", "cxd90014-opd",
     "cxd90014-sysctl", "cxd90014-usbhdc", "a6k-nfc", "a6k-fbview",
     "ar6003-sdio",
@@ -112,6 +114,56 @@ class QemuA6000MachineTests(unittest.TestCase):
             [str(QEMU), "-device", "cxd90014-vph,help"],
             capture_output=True, text=True, timeout=30).stdout
         self.assertRegex(a6400, r"scan-without-arm=<bool>.*\(default: off\)")
+
+    def test_still_capture_is_opt_in(self) -> None:
+        still_only = ("cxd90014-pre", "cxd90014-ppu", "cxd90014-zma")
+        off = _hmp("sony-a6000", ["info qtree"], self.kernel).stdout
+        on = _hmp("sony-a6000,still-capture=on", ["info qtree"],
+                  self.kernel).stdout
+        for dev in still_only:
+            self.assertNotIn(f'dev: {dev},', off, dev)
+            self.assertIn(f'dev: {dev},', on, dev)
+        for dev, prop in (("cxd90014-gpio", "rearm-pulse=<bool>"),
+                          ("cxd90014-vph", "uyvy-by-shape=<bool>"),
+                          ("dmp-smaph-s30", "tex-yuv422=<bool>"),
+                          ("dmp-smaph-s30", "shader-accum-bank=<bool>")):
+            text = subprocess.run(
+                [str(QEMU), "-device", f"{dev},help"],
+                capture_output=True, text=True, timeout=30).stdout
+            self.assertRegex(text, re.escape(prop) + r".*\(default: off\)")
+        sio = subprocess.run(
+            [str(QEMU), "-device", "cxd90014-sio,help"],
+            capture_output=True, text=True, timeout=30).stdout
+        self.assertRegex(sio, r"done-us=<uint32>.*\(default: 0\)")
+
+    def test_gpu_properties_are_a6000_defaults_only(self) -> None:
+        a6000 = _hmp("sony-a6000",
+                     ["qom-get /machine/peripheral/gpu long-sublists",
+                      "qom-get /machine/peripheral/gpu threads",
+                      "qom-get /machine/peripheral/gpu async"], self.kernel).stdout
+        self.assertRegex(a6000, r"(?s)true.*\b4\b.*false")
+        shared = subprocess.run(
+            [str(QEMU), "-device", "dmp-smaph-s30,help"],
+            capture_output=True, text=True, timeout=30).stdout
+        self.assertRegex(shared, r"long-sublists=<bool>.*\(default: off\)")
+        self.assertRegex(shared, r"async=<bool>.*\(default: off\)")
+        self.assertRegex(shared, r"threads=<uint32>.*\(default: 1\)")
+
+    def test_speaker_output_is_opt_in(self) -> None:
+        # No audiodev: the player exists, no audio backend is attached.
+        plain = _hmp("sony-a6000", ["qom-get /machine/audio audiodev",
+                                    "qom-get /machine/audio muted"], self.kernel)
+        self.assertEqual(plain.returncode, 0, plain.stderr)
+        self.assertNotIn("snd0", plain.stdout)
+        self.assertIn("false", plain.stdout)
+        script = "qom-get /machine/audio audiodev\nquit\n"
+        wired = subprocess.run(
+            [str(QEMU), "-M", "sony-a6000,audiodev=snd0", "-audiodev", "none,id=snd0",
+             "-display", "none", "-S", "-monitor", "stdio", "-serial", "null",
+             "-kernel", str(self.kernel)],
+            input=script, capture_output=True, text=True, timeout=60)
+        self.assertEqual(wired.returncode, 0, wired.stderr)
+        self.assertIn("snd0", wired.stdout)
 
 
 class A6000InputManifestTests(unittest.TestCase):

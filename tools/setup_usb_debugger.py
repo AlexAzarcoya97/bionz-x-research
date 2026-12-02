@@ -138,14 +138,18 @@ def ensure_payload_binaries(
     return resolved
 
 
-def detect_msc_camera(driver_name: str | None = None) -> dict[str, str]:
+def detect_msc_camera() -> dict[str, str]:
     """Query connected Sony camera model, product code, and firmware in MSC mode."""
-    from pmca.commands.usb import importDriver, getDevice
+    from pmca.commands.usb import getDevice
     from pmca.usb.sony import SonyExtCmdCamera, SonyExtCmdDevice, SonyUpdaterCamera
+    from tools.camera_debugger import pmca_device_with_fallback
 
-    with importDriver(driver_name) as driver:
+    def find(driver):
         device = getDevice(driver)
-        if not device or not isinstance(device, SonyExtCmdDevice):
+        return device if isinstance(device, SonyExtCmdDevice) else None
+
+    with pmca_device_with_fallback(find) as device:
+        if not device:
             raise RuntimeError(
                 'No Sony camera found in Mass Storage / MTP mode. '
                 'Connect the camera in normal Mass Storage mode and try again.'
@@ -277,11 +281,17 @@ def run_setup(
             f"[RESULT] {spec.model_name} does not use the Senser FileControl installer. "
             "No Senser session was started and no camera file was written."
         )
-        print(
-            "The ILCE-6400A path is tools/research/a6400a_jiritsu_bootstrap.py. "
-            "audit-wbi is local. check, start-ram-debugger and jiritsu-dump stay closed "
-            "until the A6400A adjust-command IDs are verified."
-        )
+        if spec.bootstrap_mode == 'jiritsu_ram_only':
+            print(
+                "The ILCE-6400A path is tools/research/a6400a_jiritsu_bootstrap.py. "
+                "audit-wbi is local. check, start-ram-debugger and jiritsu-dump stay closed "
+                "until the A6400A adjust-command IDs are verified."
+            )
+        else:
+            print(
+                f"{spec.model_name} uses {spec.bootstrap_mode}; deploy Mod Loader v2 via SD-boot "
+                "(MLV2_TARGET=a6100) or an active native debugger session."
+            )
         return 2
     if spec is not None and not check_only:
         print('[2/4] Ensuring prebuilt debugger binaries...')

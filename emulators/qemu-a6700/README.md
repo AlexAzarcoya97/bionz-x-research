@@ -6,11 +6,18 @@ camera's own boot parameters, mounts its initrd as root, runs the real `/sbin/in
 DMA330 path (the ext2 superblock and directory blocks arrive in the cmmc window), mounts nflasha7
 as `/rootfs`, pivots into init2, loads the PCIe and OSAL modules against read-zero PCIe scaffold
 windows, and starts `im.elf` in user space. With the local live settings image it also mounts all
-other fstab partitions; the MWF monitor still fails because `backup.ko` does not find the
-bootloader-provided fixed-area state, so `im.elf` takes a user-mode SEGV in
-`MonQueue::GetQueueRemain`.**
+other fstab partitions; `Backup.bin` at PA `0x404000000` supplies the fixed-area state the MWF
+monitor needs, and `av-cam.bin` at PA `0x401000000` lets LIRO run `entry_pre`/`entry_main`. The
+PBL timer and the SCU PLL lock carry the boot to `CGL-VERSION` and the full 73-packet GPE init;
+the opt-in `gpe-execute` model executes the C-FIFO register writes and completes the PE-unit sync.
+The GPE0 handler is already registered (INTNO 54 -> `0x12eb988`, CPU 1) but stays masked: the
+kernel's `IRQ_NOAUTOEN` path skips `irq_startup`, and the firmware-owned `ena_int` runs only from
+`liro init gpe0`, downstream of task 3. Task 1 currently blocks in the PBL ADC wait: it sends a
+1-tick `utimer` sleep each iteration and aborts after a 999-tick timestamp delta, and the
+wakeup needs a hwtimer compare IRQ that the `0xF1042000` model does not emit (E9210). The default machine keeps the previous not-executed FIFO behaviour.**
 No UI, USB or TCP debugger exists yet. Inputs are camera-derived and stay under the
-git-ignored `artifacts/`; this page lists identities and facts only. Evidence: E9202.
+git-ignored `artifacts/`; this page lists identities and facts only. Evidence: E9202, E9208,
+E9209, E9210.
 
 The ILCE-6700 is an AArch64 SoC (`CXD90057`, four Cortex-A35), so it needs a new machine
 rather than a `TargetProfile` entry of the BIONZ X (`CXD90045`, ARM32) emulators.
@@ -19,7 +26,7 @@ rather than a `TargetProfile` entry of the BIONZ X (`CXD90045`, ARM32) emulators
 
 | Input | Source | SHA-256 |
 | --- | --- | --- |
-| `vmlinux.bin` (AArch64 `Image`, 7,008,256 bytes, text offset `0x80000`) | `nflasha3` of the 2.00 update | `bf878384f09ac2fc7ca5cd673e7ededb803a214f3fb410e19102ce575d6b16da` |
+| `vmlinux.bin` (AArch64 `Image`, 6,610,952 bytes measured, text offset `0x80000`) | `nflasha3` of the 2.00 update | `bf878384f09ac2fc7ca5cd673e7ededb803a214f3fb410e19102ce575d6b16da` |
 | `initrd.img` (raw ext2, 5,218,304 bytes) | `nflasha3` of the 2.00 update | `76e56da1585c60b3addede9e6180f8695a8aca7ab4077d3253300472df9a5a19` |
 | `cxd90057.dtb` (16,875 bytes) | `/setting` (`nflasha2`) read from the camera, E9201 | `c5735ad9c6da8c48fb24eeee0bb743d07c486a47d5db19bef13b5eaea24ad280` |
 | `kemco.txt` (kernel parameters) | `/setting` read from the camera | not recorded here |
@@ -31,7 +38,89 @@ The device tree exists only on the camera (not in the update).
 Everything comes from the camera's device tree: DRAM at `0x4_0000_0000`, GIC-400 (GICv2,
 480 interrupts) at `0xF13A1000`, five `arm,pl011` UARTs from `0xF1000000` (SPI `0xDA`..),
 generic timer at 2 MHz. The SoC windows `0xF0000000-0xF1FFFFFF` and `0xFE000000-0xFEFFFFFF`
-are unimplemented devices that read as zero and log every access (`-d unimp`).
+are unimplemented devices that read as zero and log every access (`-d unimp`). The first
+stateful models are the PBL timer at `0xF1042000` (16 channels, control/compare/counter), the
+SCU PLL lock bit at `0xF1388100`, and the GPE0/GPE1 C-FIFO/S-FIFO/IRQ blocks at
+`0xF3090000`/`0xF3190000` (E9206-E9208).
+
+The GPE S-FIFO sync acknowledgement is opt-in: `-machine sony-a6700,sfifo-complete=on`
+(default off). It parses the `0xb000`/count/data/`0xdecaface`/`0xd000` stream, sets the
+GPE0 core-0 status bit 28 (`0x10000000`) after the drain that pops the sync, and raises
+the line only when the guest enabled that bit. SP register payloads are not executed.
+With the option off the drain logs the previous `a6700-gpe0: sfifo word ... (not
+executed)` lines and sets no bit. Observer-free receipt `run-sfifo-1` (models binary
+`1312f050...`): 37 queued S-FIFO words, 8 `core 0 SP-sync complete` lines, 9
+`irq core0=1` lines, first register 0x1 and then 0x3/0x4/0x5/0x6/0x7/0x7, and the guest
+pushes later commands instead of stalling. The static analysis and the default-machine
+control are in `artifacts/a6700-boot/analysis/sfifo-implementation.md` and
+`run-hwt-clean-1` (5 queued words, no sync completion).
+
+The SYSV timing sub-block at `0xF3402000` is a separate opt-in model:
+`-machine sony-a6700,sysv-clock=on[,sysv-tick-ns=<u64>]`. It provides the INTID 69 (SPI 37)
+status/enable pair, the 64-bit counter at `+0x108/+0x10c`, the 16-bit phase at `+0x94`, and the
+field parity at `+0x28`. Its `16666667` ns default tick is **[A] a placeholder, not a verified
+a6700 frame period and not a 60 Hz camera claim**; the period register `+0x3c` is stored and
+logged but its unit is unknown. The source enable at `+0x008` resets to `0x100` (bit 8): the
+first interrupt is one-shot and acknowledged by the guest, so no storm occurs. That reset
+value is a run-derived contract, not a hardware measurement. A 200 us per-tick pulse
+variant was tested and reverted: it lost the one-shot bootstrap (`liro-69` stayed 0 at
+guest 22.99 s), so the held level is the only verified delivery variant. The held level
+could storm if a later GIC re-enable is not followed by the handler's `dis_int(0x45)`;
+no storm was observed through guest uptime 27.90 s (`liro-69` stable at 1), but a re-enable
+beyond that window remains unmeasured. `sysv-clock` defaults to off, which leaves the
+`a6700-f2` catch-all reading zero.
+
+### Opt-in ADC result model (`adc-complete`, `adc-released`)
+
+`-machine sony-a6700,adc-complete=on` also latches a released conversion value into
+the twelve result registers at `+0x14 + 4*port` of each unit on START, for the ports
+enabled by `+0x00`; the result registers are read-only and read that latch.
+`adc-released` sets the value (uint16, default 1023 = `0x3FF`). The a6700 BK4 key
+table (Backup.bin backup id `0x01120000`, property 0 at file offset `0x74284`:
+0x2C-byte header, 64-byte records from `0x742B0`) has its first five records
+`0/0x5B -> 0x1AC`, `0x5C/0x111 -> 0x003`, `0x112/0x1B7 -> 0x015`,
+`0x1B8/0x257 -> 0x030`, `0x258/0x304 -> 0x1AF` (refs `0x11/0x12`). That matches
+the a7c `/proc/udm/input` port-F ladder and proves a 10-bit scale with top band
+`0x304`; released is above it, so `0x3FF` is the derived 10-bit full-scale value,
+not a value copied from the a6400. Only those five records are decoded (the
+record has no port field), not the full a6700 key table; GPIO polarity and port
+mapping remain open. av-cam's `0xFFFF` cache init is a software sentinel before
+the first scan, not the device result. Override with
+`-machine sony-a6700,adc-complete=on,adc-released=<value>` if the remaining table
+changes this. The region keeps av-cam's 16-bit access contract (`ldrh`), so a
+4-byte access is rejected rather than split; each result is the low half of its
+own 4-byte-strided slot, so one 32-bit word never carries two ports. The default
+machine (`adc-complete=off`) has no ADC device and is unchanged.
+
+### Opt-in GPIO block (`gpio-model`)
+
+`-machine sony-a6700,gpio-model=on` maps `a6700-gpio` over the 0xF0000000 catch-all
+at `0xF101D000 + 0x1000*port` for 19 ports (0..18). The layout is the Sony GPL
+`platform.h`/`regs-gpio.h` one: DIR `+0x00/+0x04/+0x08`, RDATA `+0x10`, INEN
+`+0x20/+0x24/+0x28`, FUNC `+0x30/+0x34/+0x38`, WDATA `+0x40/+0x44/+0x48`. RDATA reads
+the WDATA latch on DIR=1 (output) pins and the external qdev level on DIR=0 (input)
+pins. Port 17 (GPIO_INT) drives level IRQs: bits 0..23 to GIC inputs 56..79 (INTID
+88..111), bit 24 to input 187 (INTID 219), bit 25 to input 186 (INTID 218). All 19x32
+pins are qdev GPIO inputs. External lines reset low, and
+`gpio-reset-high=17.11:17.12:17.15` (comma, colon or semicolon separated) drives
+the listed lines high at reset. **Hazard:** with `gpio-model=on` and no
+reset-high list, every active-low input reads as pressed (active-low keys, and
+likely the eye sensor). `reset-high`/`gpio-reset-high` is an operator input
+derived from a decoded key table, not a decoded key table itself: the a6700 key
+table is not decoded, and this model invents no key values or polarity. Do not
+treat `gpio-model=on` alone as a "no key" state. `gpio-model=off` is the default
+and creates no GPIO device.
+
+The same `0xF102E000` page is registered twice by the GPL platform: as `gpio_p17`
+(`platform.c:104-127`) and as the FUSB CH0 channel named `usbgpio`
+(`platform.c:341-352`); the kernel's embedded UDIF table has both descriptors for PA
+`0xF102E000`. The observed FUSB VBUS path uses the kernel GPIO API
+(`gpio_get_data_bit(17, 11/12)`), i.e. GPIO RDATA `+0x10`, not a separate FUSB
+register bank. The FUSB `gpioint` base logged at boot is `0xF1030000`, one page past
+this 19-page model. Only the documented GPIO offsets are decoded; all other offsets
+read zero and ignore writes. If the FUSB/OTG probe regresses with `gpio-model=on`,
+fall back to `gpio-model=off` (default) and add a port-17 pass-through or exclusion
+only then.
 
 Boot contract observed from the image (offline and by running it):
 
@@ -72,6 +161,9 @@ errors; with them it loads.
 ```sh
 sh emulators/qemu-a6700/build_qemu.sh /path/to/qemu-10.0.0        # tarball SHA-256 22c07560...3896
 sh emulators/qemu-a6700/run_first_boot.sh /path/to/qemu-10.0.0/build /path/to/kernel-dir 30 /path/to/emmc.img
+# opt-in GPE command model (executes the C-FIFO register writes and the PE-unit sync)
+GPE_EXECUTE=1 EXTRA_QEMU="-device loader,file=/path/to/av-cam.bin,addr=0x401000000,force-raw=on" \
+  sh emulators/qemu-a6700/run_first_boot.sh /path/to/qemu-10.0.0/build /path/to/kernel-dir 30 /path/to/emmc.img
 ```
 
 ## Result (about 10 s of guest time, one CPU)
@@ -134,6 +226,41 @@ reads and `pci_ep_cp.ko`. Contracts found by disassembling the modules and by tr
 Not yet explained: `GIC CPU mask not found`; CPU 1-3 fail to come online (use `maxcpus=1`); the
 `osal_set_cpuset_cpus` cpuset write returns `-28`.
 
+## crypt-eMMC write-order model (opt-in, default off)
+
+`crypt-window-wait=on` models the `0xF8000000` window as a flow-controlled producer. The
+option is off by default; without it the window stays the previous RAM stub and no SDHCI
+callback is installed.
+
+- 64 MiB tracking window at `0xF8000000`; a CTRL `+0x0` write with bit 0 arms it and bit 5
+  selects the write direction.
+- In the write direction the SDHCI card-bound ADMA descriptor is deferred on the existing
+  `transfer_timer` (100 ns) until a write into the window has filled the requested range.
+  The DMA330 or the PIO path can be the producer.
+- A 10 ms virtual-time bound ends a starved deferral with an ADMA error, never a silent
+  success.
+- Build dependency: `install_machine.sh` applies `patch_sdhci_crypt_wait.py` to QEMU 10.0.0
+  (new `SDHCIState` fields plus the deferral and `MemTxAttrs.memory` window workaround).
+
+Verified with a fresh overlay: `nflasha3`/`nflasha8` boot sectors equal the base sector with
+byte `0x25` OR `0x01`; `/system` and `/setting` writes survive `drop_caches` and read back
+exactly; the default-option control still zeroes both boot sectors and returns garbage.
+Limits: ADMA only; the fill mark is a high-water mark (ascending producer writes assumed);
+the window VMState carries the 64 MiB buffer and no cross-version migration is claimed.
+
+## Backup fixed-area hand-off (resolved offline, 2026-11-28)
+
+`backupfile_init` (`backup.ko` `0x6540`) reads the first 0x100 bytes of `/setting/Backup.bin`, checks the
+cookie `0xAAAAAAAA` at `+4`, and takes header word 0 (`0x04000000`) as a 32-bit physical address that the
+boot loader has already filled with the file. `arch_p32_to_p64` maps it to `PA 0x404000000` (inside
+`memrsv=0x00C00000@0x404000000`). The machine did not provide that copy, so `Data_init` failed
+and `backup_init() error (file_load)` followed. Observation: with
+`QEMU_EXTRA="-device loader,file=Backup.bin,addr=0x404000000,force-raw=on" run_first_boot.sh ...`
+`backup.ko` loads, and the `im.elf` SEGV in `MonQueue::GetQueueRemain` no longer occurs in a 60 s run.
+New boundary: `UsbPortMonitor` (pid 432) takes a kernel instruction abort at PA/VA 0 (NULL function
+pointer) after `dwc3 f10c0000.usb: failed to initialize core: -19`; the USB device is not modelled.
+Not verified on the camera; the loader address is inferred from the module and `kemco.txt`.
+
 ## Next steps
 
 1. Reconstruct the bootloader/WBI hand-off of the backup fixed area (the live `Backup.bin` header
@@ -159,3 +286,9 @@ and the updater history are left out or zero-filled, and the unreadable MPR back
 zero-filled. A scan of the results finds no owner name, serial number, MAC address, lease,
 private IP, private key or personal e-mail pattern. This is data hygiene, not a factory reset
 of the camera and not a licence to redistribute Sony's firmware.
+
+## Warm snapshots (savevm/loadvm)
+
+`artifacts/a6700-boot/snap/save_snapshot.sh <tag> '<uart-marker-regex>' [smp]` cold-boots on a qcow2 overlay of `emmc.img` (never modified) and runs `savevm <tag>` when the marker appears.
+`artifacts/a6700-boot/run_from_snapshot.sh <rundir> <tag> [smp]` resumes via `-loadvm` on a private overlay copy, stops on the crash markers or a UART stall like `run_until_crash.sh`.
+Rebuilding `qemu-system-aarch64` or changing machine flags/SMP invalidates snapshots: re-run `save_snapshot.sh`. Needs `qemu-img` (brew qemu, only for `qemu-img`).

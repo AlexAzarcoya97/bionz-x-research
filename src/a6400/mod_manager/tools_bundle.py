@@ -18,38 +18,41 @@ from .smod import parse_smod
 
 RELOAD_MARKER = b"/tmp_bt/mlv2/reload"
 # Official ILCE-6400 FW 2.00 and ILCE-6400A FW 1.01 libtestcmd.so end at 0x2790 (vs 0x275c in CE Linux 8.2.6.0).
+# ILCE-6100 FW 1.00 libtestcmd.so ends at 0x2760 (E9103).
 FW200_SAFE_MIN_SHIM_ADDR = 0x05662790
 FW101_A6400A_SAFE_MIN_SHIM_ADDR = 0x05D76790
+FW100_A6100_SAFE_MIN_SHIM_ADDR = 0x05662760
 A6400_SHIM_RANGE = (0x05662000, 0x05663000)
 A6400A_SHIM_RANGE = (0x05D76000, 0x05D77000)
+SUPPORTED_MLV2_TARGETS: tuple[str, ...] = ("ilce_6400", "ilce_6400a", "ilce_6100")
 
 MLV2_RELEASE_REPO = "ivica00/bionz-x-research"
-MLV2_RELEASE_TAG = "mlv2-layout-build-4"
+MLV2_RELEASE_TAG = "mlv2-layout-build-5"
 MLV2_RELEASE_BASE_URL = f"https://github.com/{MLV2_RELEASE_REPO}/releases/download/{MLV2_RELEASE_TAG}"
 MLV2_RELEASE_ASSETS: dict[str, dict[str, object]] = {
     "build.json": {
-        "size": 1018,
-        "sha256": "c3edf987e026e56a0f7b9b15ce6c1684419768acda6b5cf6eaefd4c35587cd3e",
+        "size": 1036,
+        "sha256": "c33fe2868f502f18efd34cce1ad922f207e68a8d1f86dcf6110ad8b7a73b1166",
         "url": f"{MLV2_RELEASE_BASE_URL}/build.json",
     },
     "core.bin": {
-        "size": 7852,
-        "sha256": "f58335566dd7f26552ca3e05b0fbf8407406b4fbd6354bde4e38d1bc5ee971ab",
+        "size": 11136,
+        "sha256": "58a35fa1d13169d40a636911d2ecfb18d9d6cb95ec22ebae3509147691a2fcc2",
         "url": f"{MLV2_RELEASE_BASE_URL}/core.bin",
     },
     "mlv2.req": {
-        "size": 1124,
-        "sha256": "99d255c58dc8547b38e1c2a835f122fa88f28a86666e11384b25187b25512f85",
+        "size": 1136,
+        "sha256": "02dd9b7d2319674d8d4874c067b73dde0ecaf6614830215361c1ae69f91e2e10",
         "url": f"{MLV2_RELEASE_BASE_URL}/mlv2.req",
     },
     "mlv2_guard_arm": {
-        "size": 692532,
-        "sha256": "740c480cbd676a128fafa728a6b8396d33662a0fff9166505b076e589b3436c7",
+        "size": 692700,
+        "sha256": "ff42c9a8462c403d0cd32f1dc38cec217e49e579b478493ce1ee3596fe09dc36",
         "url": f"{MLV2_RELEASE_BASE_URL}/mlv2_guard_arm",
     },
     "shim.bin": {
-        "size": 1000,
-        "sha256": "87b9f1c546c375fd4ea22048b53d8131003d4a6ad362f243ea25367f569bd5fc",
+        "size": 1008,
+        "sha256": "bdd1ae95fd7fbfd0a95190d41250055808f2675b03ee28f1e8d026998c28a2a6",
         "url": f"{MLV2_RELEASE_BASE_URL}/shim.bin",
     },
 }
@@ -107,8 +110,14 @@ def user_data_dir(override: Path | None = None, *, root: Path | None = None) -> 
     if override is not None:
         path = Path(override)
     elif is_frozen():
-        base = os.environ.get("LOCALAPPDATA") or os.environ.get("APPDATA") or str(Path.home())
-        path = Path(base) / "BionzXModManager"
+        if os.name == "nt":
+            base = os.environ.get("LOCALAPPDATA") or os.environ.get("APPDATA") or str(Path.home())
+            path = Path(base) / "BionzXModManager"
+        elif sys.platform == "darwin":
+            path = Path.home() / "Library" / "Application Support" / "BionzXModManager"
+        else:
+            base = os.environ.get("XDG_DATA_HOME") or str(Path.home() / ".local" / "share")
+            path = Path(base) / "BionzXModManager"
     else:
         path = repo_root(root) / "artifacts" / "mod-manager"
     path.mkdir(parents=True, exist_ok=True)
@@ -228,9 +237,19 @@ def configure_libusb_backend() -> dict[str, object]:
                 if backend is not None:
                     backend_source = "system"
 
+            if backend is not None and backend_source != "system":
+                orig_get_backend = getattr(libusb1, "_bionzx_orig_get_backend", libusb1.get_backend)
+                libusb1._bionzx_orig_get_backend = orig_get_backend  # type: ignore[attr-defined]
+
+                def _patched_get_backend(find_library=None, _b=backend, _orig=orig_get_backend):
+                    res = _orig(find_library=find_library)
+                    return res if res is not None else _b
+
+                libusb1.get_backend = _patched_get_backend
+
             libusb_ok = backend is not None
             if not libusb_ok:
-                detail = "pyusb installed, but no libusb-1.0 backend DLL found"
+                detail = "pyusb installed, but no libusb-1.0 backend library found"
         except Exception as exc:
             detail = f"{type(exc).__name__}: {exc}"
     else:
@@ -263,6 +282,11 @@ def configure_libusb_backend() -> dict[str, object]:
         detail = "Missing: " + ", ".join(missing)
 
     pmca_deps_ok = not missing_pmca
+    ready_detail = (
+        "USB transport, Windows MSC/WPD & cryptography ready"
+        if os.name == "nt"
+        else "USB transport & cryptography ready"
+    )
     return {
         "pyusb_ok": pyusb_ok,
         "libusb_ok": libusb_ok,
@@ -271,7 +295,7 @@ def configure_libusb_backend() -> dict[str, object]:
         "pmca_deps_ok": pmca_deps_ok,
         "backend_source": backend_source,
         "ready": bool(pyusb_ok and libusb_ok and crypto_ok and elftools_ok and pmca_deps_ok),
-        "detail": detail or "USB transport, Windows MSC/WPD & cryptography ready",
+        "detail": detail or ready_detail,
     }
 
 
@@ -307,16 +331,43 @@ def validate_mlv2_build(build_dir: Path) -> dict[str, object]:
         raise ValueError("core.bin SHA-256 does not match build.json")
     if not expected_req or req_sha != expected_req:
         raise ValueError("mlv2.req SHA-256 does not match build.json")
-    if len(req_bytes) < 28:
-        raise ValueError("mlv2.req is truncated")
+    if len(core_bytes) < 4 or core_bytes[:4] != b"MLCR":
+        raise ValueError("core.bin does not start with MLCR magic")
+    if len(req_bytes) < 36:
+        raise ValueError("mlv2.req is truncated (< 36-byte ML2Q header)")
 
-    shim_addr = struct.unpack_from("<I", req_bytes, 8)[0]
+    req_magic, req_ver, shim_addr, shim_len = struct.unpack_from("<4I", req_bytes, 0)
+    if req_magic != 0x5132484D or req_ver not in (1, 2):
+        raise ValueError(f"mlv2.req has invalid ML2Q magic/version ({req_magic:#010x} v{req_ver})")
+    if shim_len == 0 or shim_len > 2048:
+        raise ValueError(f"mlv2.req has invalid shim length {shim_len}")
     entries = struct.unpack_from("<3I", req_bytes, 16)
-    target_id = (
-        "ilce_6400a"
-        if A6400A_SHIM_RANGE[0] <= shim_addr < A6400A_SHIM_RANGE[1]
-        else "ilce_6400"
-    )
+
+    in_a6400a_range = A6400A_SHIM_RANGE[0] <= shim_addr < A6400A_SHIM_RANGE[1]
+    in_a6400_range = A6400_SHIM_RANGE[0] <= shim_addr < A6400_SHIM_RANGE[1]
+    if not (in_a6400a_range or in_a6400_range):
+        raise ValueError(f"mlv2.req shim_addr {shim_addr:#010x} is outside supported cave ranges")
+    if not all((e & 1) and shim_addr <= (e & ~1) < shim_addr + shim_len for e in entries):
+        raise ValueError(f"mlv2.req entries {entries!r} are not valid Thumb addresses inside shim")
+
+    declared_target = info.get("target")
+    if isinstance(declared_target, str) and declared_target.strip():
+        norm_target = declared_target.strip().lower().replace("-", "_")
+        if norm_target == "a6100":
+            norm_target = "ilce_6100"
+        if norm_target not in SUPPORTED_MLV2_TARGETS:
+            raise ValueError(f"Unsupported MLv2 target in build.json: {declared_target!r}")
+        if norm_target == "ilce_6400a" and not in_a6400a_range:
+            raise ValueError(f"build.json declares ilce_6400a but shim_addr {shim_addr:#010x} is not in a6400A range")
+        if norm_target in ("ilce_6400", "ilce_6100") and not in_a6400_range:
+            raise ValueError(f"build.json declares {norm_target} but shim_addr {shim_addr:#010x} is not in 0x05662000..0x05663000")
+        target_id = norm_target
+    elif in_a6400a_range:
+        target_id = "ilce_6400a"
+    elif info.get("request", {}).get("v1_builds") == ["none"]:
+        target_id = "ilce_6100"
+    else:
+        target_id = "ilce_6400"
     result: dict[str, object] = {
         "available": True,
         "target_id": target_id,
@@ -346,7 +397,7 @@ def resolve_mlv2_build(
     target_id: str = "ilce_6400",
 ) -> dict[str, object]:
     """Locate and verify the active Mod Loader v2 build (override -> saved -> bundled -> release -> artifacts)."""
-    if target_id not in ("ilce_6400", "ilce_6400a"):
+    if target_id not in SUPPORTED_MLV2_TARGETS:
         raise ValueError(f"Unsupported Mod Loader v2 target_id: {target_id!r}")
     base_root = repo_root(root)
     b_root = Path(bundle_dir).resolve() if bundle_dir is not None else bundle_root()
@@ -355,13 +406,19 @@ def resolve_mlv2_build(
     if override_dir:
         candidates.append(("override", Path(override_dir)))
     if data_dir is not None:
-        saved_key = "mlv2_dir_ilce_6400a" if target_id == "ilce_6400a" else "mlv2_dir"
+        saved_key = (
+            "mlv2_dir_ilce_6400a"
+            if target_id == "ilce_6400a"
+            else ("mlv2_dir_ilce_6100" if target_id == "ilce_6100" else "mlv2_dir")
+        )
         saved_dir = load_settings(data_dir).get(saved_key)
         if saved_dir:
             candidates.append(("saved", Path(saved_dir)))
 
     if target_id == "ilce_6400a":
         candidates.append(("bundled", b_root / "bundled_tools" / "mlv2_ilce_6400a"))
+    elif target_id == "ilce_6100":
+        candidates.append(("bundled", b_root / "bundled_tools" / "mlv2_ilce_6100"))
     else:
         candidates.append(("bundled", b_root / "bundled_tools" / "mlv2"))
         candidates.append(("release", base_root / ".cache" / MLV2_RELEASE_TAG))
@@ -402,7 +459,11 @@ def resolve_mlv2_build(
             if source in ("override", "saved") and first_explicit_error is None:
                 first_explicit_error = f"Configured MLv2 build invalid ({candidate}): {exc}"
 
-    safe_min = FW101_A6400A_SAFE_MIN_SHIM_ADDR if target_id == "ilce_6400a" else FW200_SAFE_MIN_SHIM_ADDR
+    safe_min = (
+        FW101_A6400A_SAFE_MIN_SHIM_ADDR
+        if target_id == "ilce_6400a"
+        else (FW100_A6100_SAFE_MIN_SHIM_ADDR if target_id == "ilce_6100" else FW200_SAFE_MIN_SHIM_ADDR)
+    )
     if auto_valid:
         for verified in auto_valid:
             if int(verified.get("shim_addr") or 0) >= safe_min:

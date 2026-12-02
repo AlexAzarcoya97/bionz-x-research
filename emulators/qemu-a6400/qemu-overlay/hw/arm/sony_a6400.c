@@ -6,7 +6,8 @@
  *   - Machine ID: 0x00000DA9 (3497, ARM-CXD900X0)
  *   - RAM bank 0: 0x00000000 .. 0x40000000 (1 GiB)
  *   - RAM bank 1: 0x80000000 .. 0xBF800000 (1016 MiB)
- *   - SRAM:       0xFE000000 .. 0xFE100000 (1 MiB)
+ *   - SRAM:       0xFE000000 .. 0xFE220000 (2 MiB + 128 KiB; backs the two 0xA0480-byte
+ *                 Y8 live-view planes the guest programs at 0xFE060000 / 0xFE16A400, E0712)
  *   - A9MPCore:   0xF8000000 (GIC CPU @ 0xF8000100, GIC Dist @ 0xF8001000)
  *   - PL011 UART0:0xF2000000 (IRQ 150 -> SPI 118)
  *   - PL011 UART3:0xF2003000 (IRQ 120 -> SPI 88, null chardev)
@@ -39,7 +40,11 @@
 #include "hw/sd/sdhci.h"
 #include "hw/misc/cxd90014_sio.h"
 #include "hw/misc/cxd90014_adc.h"
+#include "qemu/cutils.h"
+#include "hw/core/or-irq.h"
 #include "hw/misc/cxd90045_cam.h"
+#include "hw/misc/cxd90045_dfe.h"
+#include "hw/misc/cxd90045_fe.h"
 #include "hw/misc/cxd90045_i2c.h"
 #include "hw/misc/cxd90045_jpeg.h"
 #include "hw/misc/cxd90045_peripherals.h"
@@ -63,7 +68,13 @@
 #define CXD90045_RAM1_BASE       0x80000000ULL
 #define CXD90045_RAM1_SIZE       (1016 * MiB)
 #define CXD90045_SRAM_BASE       0xFE000000ULL
-#define CXD90045_SRAM_SIZE       (1 * MiB)
+/*
+ * The stock guest programs two 1024-wide Y8 live-view planes at 0xFE060000 and 0xFE16A400
+ * (pitch 0x480 x 570 lines = 0xA0480 bytes each), so a 1 MiB window truncates the second plane:
+ * its DMA writes fall into unassigned memory and the VPH composes zeros (E0712, re-confirmed by
+ * the 2026-11-29 probe: fe060000 held bars, fe16a400 read back all zero).  0x220000 covers both.
+ */
+#define CXD90045_SRAM_SIZE       (0x220000ULL)
 
 #define CXD90045_PERIPH_BASE     0xF8000000ULL
 #define CXD90045_UART0_BASE      0xF2000000ULL
@@ -104,6 +115,19 @@
  * P7.15 (CPU output), CS F900B1/6D = P5.14.  All idle low.
  */
 #define CXD90045_GPIO_RESET_HIGH "0.1,0.3,0.4,0.7,0.10,0.11,0.13,1.1,1.4,1.5"
+/*
+ * NFC RF-detect input (opt-in nfc-rfdet-idle=on).  Backup 0xF904DC/DD = 0/6
+ * in every ILCE-6400 2.00 regional Backup (CX62600_*): RFDET = P0.6.  nfc.ko
+ * nfc_rsrc_get_approach reads it with gpio_get_data_bit(); 0 = reader field
+ * present.  On the start event (state 0 -> 1) a 0 makes the driver pend its
+ * own RFDET IRQ (nfc_rsrc_set_irq_rfdet), and the RFDET handler then powers
+ * the chip (SW = P7.10, Backup F904D8/D9) and sends the 9-byte set-parameter
+ * frame through the SIO service.  No NFC chip is modelled, so that transfer
+ * never completes: schedule_timeout(3000) at HZ=100 returns -ETIMEDOUT after
+ * 30 s and nfc_rsrc_event_thread hits BUG() at nfc_event.c:319.  The idle
+ * level with no phone near the camera is 1 (a6000 a6k_nfc.c, same driver).
+ */
+#define CXD90045_NFC_RFDET_PIN   "0.6"
 #define CXD90045_SHUTTER_S1_LINE  1
 #define CXD90045_SHUTTER_S2_LINE  (32 + 5)
 #define CXD90045_SM_REQ_LINE     (2 * 32 + 5)
@@ -241,6 +265,992 @@ static void sony_set_crcdc_model(Object *obj, bool enabled, Error **errp)
         return;
     }
     sony_a6400_crcdc_model = enabled;
+}
+
+/*
+ * Opt-in PCIe root complex link-up shell (pcie-linkup=on, default off).
+ *
+ * ILCE-7M3 4.04 vmlinux (175df4fc...): pcie_ctl_init (0x60122e90) records
+ * channel 0 DBI at 0xF0140000, channel 1 at 0xF0180000, and each control block
+ * at DBI + 0x20000; pcie_ctl_start (0x60122b24) programs the control block and
+ * then polls ctrl+0x000 bit 30 (0x60122bb4) up to 1,000,000 times (0x000F4240)
+ * before BUG() at pcie_ctl.c (movw r2, #0x1ab).  The a7 III kemco.txt enables
+ * both channels (pcie.ch0_enable=Y, pcie.ch1_enable=Y), so without this shell
+ * mmc_drv's deferred PCI start oopses at about 0.89 s.  The same contract is
+ * modelled by qemu-a7c's sony_a7c.c (A7C_PCIE0_DBI / A7C_PCIE_LINK_UP).
+ *
+ * [assumption] Every register is plain storage and ctrl+0x000 always reports
+ * the link as trained.  Without pcie-rootport=on no root-port header, config
+ * window or endpoint is modelled (empty bus); this is not an observed camera
+ * register trace.
+ *
+ * Opt-in root port on channel 1 (pcie-rootport=on, requires pcie-linkup=on).
+ * ILCE-7M3 4.04 vmlinux: pcie_ctl_root_config (0x60122938) reads the root
+ * port's own config space straight from DBI; pcie_ctl_cfg_io_set (0x6012295c)
+ * writes (type << 16 | bus << 8 | slot << 3 | func) to DBI + 0x1110;
+ * pcie_ctl_cfg_read (0x60122994) writes ~0 to DBI + 0x1000, reads the config
+ * window, and returns 0x86 (unsupported request) when DBI + 0x1000 is then
+ * non-zero.  pcie_ctl_start loads the channel 1 config window 0xBFE00000.
+ * Without a root-port header, pcie_root_ctrl BUG()s at pcie.c:841 ("RC not
+ * found") at about 11.35 s, as qemu-a7c's sony_a7c.c documents for the ILCE-7C.
+ * The header values below are qemu-a7c's (vendor/device ids are placeholders
+ * [?]; slot 2 hot-plug capable with a power controller, presence detected
+ * [assumption: the card reader is soldered on], slot power off at reset).
+ * No endpoint is modelled: every config-window access answers unsupported
+ * request, so the bus below the root port is empty.
+ *
+ * Opt-in card reader endpoint (pcie-card-reader=on, requires pcie-rootport=on).
+ * ILCE-7M3 4.04 /usr/kmod/mmc_drv.ko carries a PCI id table with 1217:8520
+ * (O2 Micro), and with the root port present mmc_drv reports "Slot 1 is PCI
+ * Bus" and waits for that reader.  f_pcie2_dme_map_irq (0x60121470) maps
+ * channel 1 INTA to ((1 + 0x1D) << 3) = GIC 240 (SPI 208).  The endpoint is
+ * qemu-a7c's a7c_create_card_reader: 1217:8520, class SD host / SDHCI with
+ * DMA, config byte 0xDF = 0x11 (mmc_drv's "FUJIN2" check on the ILCE-7C
+ * [?: not re-derived for this body]), BAR0 4 KiB = a standard QEMU SDHCI,
+ * BAR1 2 KiB plain storage [?].  The slot is empty: no SD card is attached
+ * and the ILCE-7C card-detect GPIO at 0xF2915010 is not ported, because this
+ * machine already models MODEREAD there.  Endpoint answers type-0 accesses
+ * to slot 0 function 0 only.
+ */
+#define CXD90045_PCIE0_DBI       0xF0140000ULL
+#define CXD90045_PCIE_STRIDE     0x40000ULL
+#define CXD90045_PCIE_CTRL_OFF   0x20000ULL
+#define CXD90045_PCIE_LINK_UP    0x40000000U
+#define CXD90045_PCIE_ERR_OFF    0x1000
+#define CXD90045_PCIE_RP_CAP     0x70
+#define CXD90045_PCIE1_CFGWIN    0xBFE00000ULL
+#define CXD90045_PCIE_TARGET_OFF 0x1110
+#define CXD90045_PCIE1_INTA_SPI  (240 - 32)
+
+typedef struct CxdPcieEp {
+    MemoryRegion *sysmem;
+    MemoryRegion bar[2];
+    uint32_t bar_mask[2];
+    uint32_t cfg[64];
+    uint32_t bar1_store[0x800 / 4];
+} CxdPcieEp;
+
+typedef struct CxdPcieShell {
+    MemoryRegion mmio;
+    MemoryRegion cfgwin;
+    bool root_port;
+    CxdPcieEp *ep[2];               /* function 0, function 1 */
+    uint32_t regs[CXD90045_PCIE_STRIDE / 4];
+} CxdPcieShell;
+
+static bool sony_a6400_pcie_linkup;
+static bool sony_a6400_pcie_rootport;
+static bool sony_a6400_pcie_card_reader;
+static bool sony_a6400_sd_uhs_u3;          /* sd-uhs-u3: also the PCIe reader */
+/*
+ * PCI device id of the card reader endpoint.  0x8520 is the qemu-a7c /
+ * ILCE-7M3 contract.  ILCE-7RM4A 1.13 mmc_drv.ko (2db1e4a8...) binds
+ * 1217:8520/8750/8751 (mmc_pci_id_table, .data+0x2A0) but its slot table
+ * (.rodata+0xCE) maps only 1217:8750 to the first PCI-bus slot and 1217:8751
+ * to the second; mmc_pci_sd_probe (.text+0x8558) rejects 8520 with
+ * "Not found a corresponding slot" (E0813).  The slot table gives both
+ * entries PCIe channel 1 (byte +4), and the only RC1 link is one root port,
+ * so "0x8750+0x8751" models one two-function device: function 0 = 8750,
+ * function 1 = 8751, each an SDHCI, sharing INTA / GIC 240 (mmc_drv requests
+ * it with IRQF_SHARED, mmc_pci_regist_irq_handler .text+0x8DD8) [I: the
+ * device topology is inferred; no board schematic].
+ */
+static uint16_t sony_a6400_pcie_card_reader_ids[2] = { 0x8520, 0 };
+/*
+ * Optional cards in the reader: drive "pcie-sd0" on function 0, "pcie-sd1"
+ * on function 1.  ILCE-7RM4A card detect (E0813): mcmn_drv.ko (0b8d66b2...)
+ * mcmnd_core_getmmccddata (.text+0x878) reads MODEREAD 0xF2915010 bit 24 for
+ * MMC0/RM1 and bit 26 for MMC1/RM2 (active low).  A card also sets its
+ * sub-micro slot A byte 2 bit (function 0: bit 4, function 1: bit 6); without
+ * it a hot-inserted card is never powered up (E0813/E0816 runs).  The
+ * consumer is not identified: the link-mode-1 decoder 0x63AAD9F0 is idle on
+ * this body (config +0x14 reads mode 0 at run time).
+ */
+static SDBus *sony_a6400_pcie_sd_bus[2];
+
+static uint32_t cxd90045_pcie_merge(uint32_t old, hwaddr offset,
+                                    uint64_t value, unsigned size)
+{
+    unsigned sh = (offset & 3) * 8;
+    uint32_t mask = size >= 4 ? 0xFFFFFFFFU : ((1U << (size * 8)) - 1) << sh;
+
+    return (old & ~mask) | (((uint32_t)value << sh) & mask);
+}
+
+static void cxd90045_pcie_rp_init(CxdPcieShell *s)
+{
+    uint32_t *c = s->regs;
+    const unsigned cap = CXD90045_PCIE_RP_CAP / 4;
+
+    c[0x00 / 4] = 0x200010CF;       /* vendor/device: placeholder ids [?] */
+    c[0x04 / 4] = 0x00100000;       /* status: capabilities list */
+    c[0x08 / 4] = 0x06040001;       /* PCI-PCI bridge */
+    c[0x0C / 4] = 0x00010000;       /* header type 1 */
+    c[0x34 / 4] = CXD90045_PCIE_RP_CAP;
+    c[0x3C / 4] = 0x00000100;       /* INTA */
+    c[cap + 0] = 0x01420010;        /* PCIe cap v2, root port, slot */
+    c[cap + 1] = 0x00008000;        /* device cap: role-based errors */
+    c[cap + 3] = 0x00100011;        /* link cap: 2.5 GT/s x1, DLL active */
+    c[cap + 4] = 0x20110000;        /* link status: x1 2.5 GT/s, DLL active */
+    /* slot cap: physical slot 2, NCCS, hot-plug capable, power controller */
+    c[cap + 5] = (2U << 19) | BIT(18) | BIT(6) | BIT(1);
+    /* slot status: presence detected; slot control: power off */
+    c[cap + 6] = (BIT(6) << 16) | BIT(10);
+}
+
+static bool cxd90045_pcie_rp_write(CxdPcieShell *s, hwaddr offset,
+                                   uint64_t value, unsigned size)
+{
+    unsigned reg = offset & ~3U, idx = reg / 4;
+    uint32_t v = cxd90045_pcie_merge(s->regs[idx], offset, value, size);
+
+    if (reg == CXD90045_PCIE_RP_CAP + 0x18) {
+        /* slot control RW; slot status RW1C, presence detect state kept */
+        uint32_t clr = ((uint32_t)value << ((offset & 3) * 8)) >> 16;
+        s->regs[idx] = (v & 0xFFFF) |
+                       ((((s->regs[idx] >> 16) & ~clr) | BIT(6)) << 16);
+        return true;
+    }
+    if (reg == CXD90045_PCIE_RP_CAP + 0x08 ||
+        reg == CXD90045_PCIE_RP_CAP + 0x10 ||
+        reg == CXD90045_PCIE_RP_CAP + 0x1C) {
+        /* device / link / root control: low half writable */
+        s->regs[idx] = (s->regs[idx] & 0xFFFF0000U) | (v & 0xFFFF);
+        return true;
+    }
+    if (reg >= CXD90045_PCIE_RP_CAP || reg == 0x00 || reg == 0x08 ||
+        reg == 0x10 || reg == 0x14 || reg == 0x34 || reg == 0x38) {
+        return true;                /* ids, class, header, BARs: read-only */
+    }
+    if (reg == 0x04) {
+        /* command RW; status keeps the capabilities list bit */
+        s->regs[1] = (v & 0xFFFF) | 0x00100000;
+        return true;
+    }
+    return false;
+}
+
+static uint64_t cxd90045_pcie_shell_read(void *opaque, hwaddr offset,
+                                         unsigned size)
+{
+    CxdPcieShell *s = opaque;
+    uint32_t v = s->regs[offset >> 2];
+
+    if ((offset & ~3ULL) == CXD90045_PCIE_CTRL_OFF) {
+        v |= CXD90045_PCIE_LINK_UP;
+    }
+    if (size < 4) {
+        v = (v >> ((offset & 3) * 8)) & ((1U << (size * 8)) - 1);
+    }
+    return v;
+}
+
+static void cxd90045_pcie_shell_write(void *opaque, hwaddr offset,
+                                      uint64_t value, unsigned size)
+{
+    CxdPcieShell *s = opaque;
+    size_t idx = offset >> 2;
+
+    if (s->root_port && offset < 0x100 &&
+        cxd90045_pcie_rp_write(s, offset, value, size)) {
+        return;
+    }
+    if (s->root_port && (offset & ~3ULL) == CXD90045_PCIE_ERR_OFF) {
+        s->regs[idx] &= ~(uint32_t)value;   /* write 1 to clear */
+        return;
+    }
+    s->regs[idx] = cxd90045_pcie_merge(s->regs[idx], offset, value, size);
+}
+
+static const MemoryRegionOps cxd90045_pcie_shell_ops = {
+    .read = cxd90045_pcie_shell_read,
+    .write = cxd90045_pcie_shell_write,
+    .endianness = DEVICE_LITTLE_ENDIAN,
+    .valid = { .min_access_size = 1, .max_access_size = 4 },
+    .impl = { .min_access_size = 1, .max_access_size = 4 },
+};
+
+static void cxd90045_pcie_ep_update_bars(CxdPcieEp *e)
+{
+    bool mem = e->cfg[1] & 2;
+
+    for (int i = 0; i < 2; i++) {
+        uint32_t addr = e->cfg[4 + i] & ~0xFU;
+
+        if (memory_region_is_mapped(&e->bar[i])) {
+            memory_region_del_subregion(e->sysmem, &e->bar[i]);
+        }
+        if (mem && addr && addr != (e->bar_mask[i] & ~0xFU)) {
+            memory_region_add_subregion_overlap(e->sysmem, addr, &e->bar[i], 2);
+        }
+    }
+}
+
+static void cxd90045_pcie_ep_write(CxdPcieEp *e, hwaddr offset,
+                                   uint64_t value, unsigned size)
+{
+    unsigned reg = offset & ~3U;
+    uint32_t v;
+
+    if (reg >= 0x100) {
+        return;
+    }
+    v = cxd90045_pcie_merge(e->cfg[reg / 4], offset, value, size);
+    switch (reg) {
+    case 0x04:                      /* command; status bits read-only */
+        e->cfg[1] = (e->cfg[1] & 0xFFFF0000U) | (v & 0x0547);
+        cxd90045_pcie_ep_update_bars(e);
+        return;
+    case 0x10:
+    case 0x14:
+        e->cfg[reg / 4] = v & e->bar_mask[(reg - 0x10) / 4];
+        cxd90045_pcie_ep_update_bars(e);
+        return;
+    case 0x0C:
+        e->cfg[3] = (e->cfg[3] & ~0xFFU) | (v & 0xFF);   /* cache line */
+        return;
+    case 0x3C:
+        e->cfg[15] = (e->cfg[15] & ~0xFFU) | (v & 0xFF); /* interrupt line */
+        return;
+    default:
+        return;                     /* everything else read-only */
+    }
+}
+
+/* The endpoint answers type-0 accesses to device 0, functions 0 and 1. */
+static CxdPcieEp *cxd90045_pcie_target(CxdPcieShell *s)
+{
+    uint32_t t = s->regs[CXD90045_PCIE_TARGET_OFF / 4];
+    unsigned fn = t & 7;
+
+    if (((t >> 16) & 1) || ((t >> 3) & 0x1F) != 0 || fn >= 2) {
+        return NULL;
+    }
+    return s->ep[fn];
+}
+
+static uint64_t cxd90045_pcie_cfgwin_read(void *opaque, hwaddr offset,
+                                          unsigned size)
+{
+    CxdPcieShell *s = opaque;
+    CxdPcieEp *e = cxd90045_pcie_target(s);
+    uint32_t v;
+
+    if (!e) {
+        s->regs[CXD90045_PCIE_ERR_OFF / 4] |= 1;   /* unsupported request */
+        return size >= 4 ? 0xFFFFFFFFU : (1U << (size * 8)) - 1;
+    }
+    v = (offset & 0xFFC) < 0x100 ? e->cfg[(offset & 0xFFC) / 4] : 0;
+    if (size < 4) {
+        v = (v >> ((offset & 3) * 8)) & ((1U << (size * 8)) - 1);
+    }
+    return v;
+}
+
+static void cxd90045_pcie_cfgwin_write(void *opaque, hwaddr offset,
+                                       uint64_t value, unsigned size)
+{
+    CxdPcieShell *s = opaque;
+    CxdPcieEp *e = cxd90045_pcie_target(s);
+
+    if (!e) {
+        s->regs[CXD90045_PCIE_ERR_OFF / 4] |= 1;
+        return;
+    }
+    cxd90045_pcie_ep_write(e, offset & 0xFFF, value, size);
+}
+
+static uint64_t cxd90045_pcie_bar1_read(void *opaque, hwaddr offset,
+                                        unsigned size)
+{
+    CxdPcieEp *e = opaque;
+    uint32_t v = e->bar1_store[(offset & 0x7FF) >> 2];
+
+    if (size < 4) {
+        v = (v >> ((offset & 3) * 8)) & ((1U << (size * 8)) - 1);
+    }
+    return v;
+}
+
+static void cxd90045_pcie_bar1_write(void *opaque, hwaddr offset,
+                                     uint64_t value, unsigned size)
+{
+    CxdPcieEp *e = opaque;
+    unsigned i = (offset & 0x7FF) >> 2;
+
+    e->bar1_store[i] = cxd90045_pcie_merge(e->bar1_store[i], offset, value, size);
+}
+
+static const MemoryRegionOps cxd90045_pcie_bar1_ops = {
+    .read = cxd90045_pcie_bar1_read,
+    .write = cxd90045_pcie_bar1_write,
+    .endianness = DEVICE_LITTLE_ENDIAN,
+    .valid = { .min_access_size = 1, .max_access_size = 4 },
+    .impl = { .min_access_size = 1, .max_access_size = 4 },
+};
+
+static CxdPcieEp *cxd90045_create_card_reader(MemoryRegion *sysmem, qemu_irq irq,
+                                              uint16_t device, bool multifunction)
+{
+    CxdPcieEp *e = g_new0(CxdPcieEp, 1);
+    DeviceState *sdhci = qdev_new(TYPE_SYSBUS_SDHCI);
+    uint32_t ids = ((uint32_t)device << 16) | 0x1217;
+
+    e->sysmem = sysmem;
+    e->cfg[0x00 / 4] = ids;         /* O2 Micro (mmc_drv.ko id table) */
+    e->cfg[0x08 / 4] = 0x08050101;  /* SD host controller, SDHCI w/ DMA */
+    e->cfg[0x2C / 4] = ids;         /* subsystem ids [?] */
+    if (multifunction) {
+        e->cfg[0x0C / 4] = 0x00800000;  /* header type 0, multi-function */
+    }
+    e->cfg[0x3C / 4] = 0x00000100;  /* INTA */
+    e->cfg[0xDC / 4] = 0x11000000;  /* byte 0xDF = 0x11 [?] */
+    e->bar_mask[0] = ~(0x1000U - 1);
+    e->bar_mask[1] = ~(0x800U - 1);
+
+    /* BAR0: a standard SDHCI, empty slot */
+    qdev_prop_set_uint8(sdhci, "sd-spec-version", 3);
+    if (sony_a6400_sd_uhs_u3) {
+        /* sd-uhs-u3=on: UHS-I host (SDR50/SDR104/DDR50), as on mmc0. */
+        qdev_prop_set_uint8(sdhci, "uhs", UHS_I);
+        qdev_prop_set_uint64(sdhci, "capareg", 0x00000007056830b0ULL);
+    } else {
+        qdev_prop_set_uint64(sdhci, "capareg", 0x05e830b0);
+    }
+    sysbus_realize_and_unref(SYS_BUS_DEVICE(sdhci), &error_fatal);
+    sysbus_connect_irq(SYS_BUS_DEVICE(sdhci), 0, irq);
+    memory_region_init(&e->bar[0], NULL, "cxd90045.pcie1.card.bar0", 0x1000);
+    memory_region_add_subregion(&e->bar[0], 0,
+                                sysbus_mmio_get_region(SYS_BUS_DEVICE(sdhci), 0));
+    {
+        /* 1217:8751 serves the second slot in mmc_drv's table: drive pcie-sd1. */
+        unsigned fn = device == 0x8751;
+        BlockBackend *blk = blk_by_name(fn ? "pcie-sd1" : "pcie-sd0");
+
+        if (blk) {
+            DeviceState *card = qdev_new(TYPE_SD_CARD);
+            SDBus *bus = &SYSBUS_SDHCI(sdhci)->sdbus;
+
+            qdev_prop_set_drive_err(card, "drive", blk, &error_fatal);
+            if (sony_a6400_sd_uhs_u3) {
+                qdev_prop_set_uint8(card, "speed-class", 10);
+                qdev_prop_set_uint8(card, "uhs-speed-grade", 3);
+            }
+            qdev_realize_and_unref(card, BUS(bus), &error_fatal);
+            sony_a6400_pcie_sd_bus[fn] = bus;
+        }
+    }
+    /* BAR1: O2-specific registers, plain storage [?] */
+    memory_region_init_io(&e->bar[1], NULL, &cxd90045_pcie_bar1_ops, e,
+                          "cxd90045.pcie1.card.bar1", 0x800);
+    return e;
+}
+
+static const MemoryRegionOps cxd90045_pcie_cfgwin_ops = {
+    .read = cxd90045_pcie_cfgwin_read,
+    .write = cxd90045_pcie_cfgwin_write,
+    .endianness = DEVICE_LITTLE_ENDIAN,
+    .valid = { .min_access_size = 1, .max_access_size = 4 },
+    .impl = { .min_access_size = 1, .max_access_size = 4 },
+};
+
+static void cxd90045_pcie_shell_reset(void *opaque)
+{
+    CxdPcieShell *s = opaque;
+
+    memset(s->regs, 0, sizeof(s->regs));
+    if (s->root_port) {
+        cxd90045_pcie_rp_init(s);
+    }
+}
+
+static void cxd90045_create_pcie_shells(MemoryRegion *sysmem, qemu_irq *pic)
+{
+    for (int ch = 0; ch < 2; ch++) {
+        CxdPcieShell *s = g_new0(CxdPcieShell, 1);
+
+        s->root_port = ch == 1 && sony_a6400_pcie_rootport;
+        cxd90045_pcie_shell_reset(s);
+        memory_region_init_io(&s->mmio, NULL, &cxd90045_pcie_shell_ops, s,
+                              ch ? "cxd90045.pcie1" : "cxd90045.pcie0",
+                              CXD90045_PCIE_STRIDE);
+        memory_region_add_subregion_overlap(sysmem,
+            CXD90045_PCIE0_DBI + ch * CXD90045_PCIE_STRIDE, &s->mmio, 0);
+        if (s->root_port && sony_a6400_pcie_card_reader) {
+            const uint16_t *ids = sony_a6400_pcie_card_reader_ids;
+
+            if (ids[1]) {
+                DeviceState *orgate = qdev_new(TYPE_OR_IRQ);
+
+                qdev_prop_set_uint16(orgate, "num-lines", 2);
+                qdev_realize_and_unref(orgate, NULL, &error_fatal);
+                qdev_connect_gpio_out(orgate, 0, pic[CXD90045_PCIE1_INTA_SPI]);
+                for (int fn = 0; fn < 2; fn++) {
+                    s->ep[fn] = cxd90045_create_card_reader(sysmem,
+                        qdev_get_gpio_in(orgate, fn), ids[fn], true);
+                }
+            } else {
+                s->ep[0] = cxd90045_create_card_reader(sysmem,
+                    pic[CXD90045_PCIE1_INTA_SPI], ids[0], false);
+            }
+        }
+        if (s->root_port) {
+            memory_region_init_io(&s->cfgwin, NULL, &cxd90045_pcie_cfgwin_ops,
+                                  s, "cxd90045.pcie1.cfg", 0x1000);
+            memory_region_add_subregion_overlap(sysmem, CXD90045_PCIE1_CFGWIN,
+                                                &s->cfgwin, 0);
+        }
+        qemu_register_reset(cxd90045_pcie_shell_reset, s);
+    }
+}
+
+static bool sony_get_pcie_card_reader(Object *obj, Error **errp)
+{
+    return sony_a6400_pcie_card_reader;
+}
+
+static void sony_set_pcie_card_reader(Object *obj, bool enabled, Error **errp)
+{
+    if (phase_check(PHASE_MACHINE_INITIALIZED)) {
+        error_setg(errp, "pcie-card-reader is a startup option");
+        return;
+    }
+    sony_a6400_pcie_card_reader = enabled;
+}
+
+static char *sony_get_pcie_card_reader_device(Object *obj, Error **errp)
+{
+    const uint16_t *ids = sony_a6400_pcie_card_reader_ids;
+
+    return ids[1] ? g_strdup_printf("0x%04x+0x%04x", ids[0], ids[1])
+                  : g_strdup_printf("0x%04x", ids[0]);
+}
+
+static void sony_set_pcie_card_reader_device(Object *obj, const char *value,
+                                             Error **errp)
+{
+    uint64_t id;
+
+    if (phase_check(PHASE_MACHINE_INITIALIZED)) {
+        error_setg(errp, "pcie-card-reader-device is a startup option");
+        return;
+    }
+    if (!strcmp(value, "0x8750+0x8751")) {
+        sony_a6400_pcie_card_reader_ids[0] = 0x8750;
+        sony_a6400_pcie_card_reader_ids[1] = 0x8751;
+        return;
+    }
+    if (qemu_strtou64(value, NULL, 0, &id) < 0 ||
+        (id != 0x8520 && id != 0x8750 && id != 0x8751)) {
+        error_setg(errp, "pcie-card-reader-device must be 0x8520, 0x8750, "
+                   "0x8751 or 0x8750+0x8751 (O2 Micro ids in mmc_drv.ko)");
+        return;
+    }
+    sony_a6400_pcie_card_reader_ids[0] = id;
+    sony_a6400_pcie_card_reader_ids[1] = 0;
+}
+
+static bool sony_get_pcie_rootport(Object *obj, Error **errp)
+{
+    return sony_a6400_pcie_rootport;
+}
+
+static void sony_set_pcie_rootport(Object *obj, bool enabled, Error **errp)
+{
+    if (phase_check(PHASE_MACHINE_INITIALIZED)) {
+        error_setg(errp, "pcie-rootport is a startup option");
+        return;
+    }
+    sony_a6400_pcie_rootport = enabled;
+}
+
+/*
+ * Opt-in polled Front-End DMAC (fe-dmac-poll=on, default off).
+ *
+ * ILCE-7M3 4.04 av-cam.bin (ORIL at 0x635C6000): the channel dispatcher
+ * 0x637AB50C (ch, desc, cb, cb_arg, flags) programs channel ch at
+ * 0xFC01D000 + ch * 0x10: it refuses a start while +0x10 bit 31 is set,
+ * clears +0x10/+0x14, writes 0x80000000 to 0xFC01D000, src = desc[0] to +0x18,
+ * dst = desc[4] to +0x1C, +0x14 = flags | 0x08000000 (| 0x00180000 when a
+ * callback is given), then +0x10 = 0xA0800000 | (desc[8] / 4 - 1).  Channels
+ * above 4 are accepted only without a callback (error 0x11 otherwise).  With
+ * no callback it tail-calls the poll loop 0x63CE8CCA, which has no timeout: it
+ * reads +0x14 until a bit of 0x00070000 is set (it returns 8 at once when
+ * 0x00180000 is set), clears +0x10/+0x14, and the classifier 0x63CE8C6A maps
+ * status (+0x14 >> 16) & 7 == 5 to success (0); 1, 2, 3, 4, 7 are returned as
+ * error codes, 6 as 0xFF.
+ *
+ * Observed (TCG probe, packaged 4.04 boot): the only call before the boot
+ * stalls is 0x637A67B8, an indirect register read: channel 5, src 0x0101C0E8,
+ * dst 0x0103BFF0, 4 bytes, flags 0 (FE-local window 0x01000000..0x011FFFFF =
+ * 0xFC000000..0xFC1FFFFF), after which it reads 0xFC03BFF0.  Without a model
+ * the address falls into the generic 0xFC000000 register file, the loop spins
+ * forever, and when it lands on CPU 0 it starves the eMMC IRQ thread (GIC 227).
+ *
+ * Model: channels 0..5.  A polled start (+0x14 & 0x00180000 == 0) whose src
+ * and dst both lie in the FE-local window copies the words synchronously,
+ * clears +0x10 bit 31 and sets +0x14 status to 5.  [assumption] The copy is
+ * synchronous and status 5 is the hardware's success code (inferred from the
+ * classifier, not from a camera register trace).  Every other start (callback
+ * mode, addresses outside the FE-local window, channel > 5) is logged as
+ * LOG_UNIMP and left busy, as before.
+ *
+ * With still-capture / movie-codec-hle the Front-End model (cxd90045_fe.c)
+ * owns the DMAC window but services channels 0..4 only (+0x10..+0x5F).  In
+ * that case this model is mapped only over channel 5 (+0x60..+0x6F, an alias
+ * above the Front-End model), so the ILCE-7M3 polled channel-5 register read
+ * keeps working while channels 0..4 stay with the Front-End model.
+ */
+#define CXD90045_FE_DMAC_BASE       0xFC01D000ULL
+#define CXD90045_FE_DMAC_CHANS      6u
+#define CXD90045_FE_LOCAL_LO        0x01000000u
+#define CXD90045_FE_LOCAL_SIZE      0x00200000u
+#define CXD90045_FE_LOCAL_BUS       0xFC000000u
+#define CXD90045_FE_DMAC_IRQ_MODE   0x00180000u
+#define CXD90045_FE_DMAC_STATUS     0x00070000u
+#define CXD90045_FE_DMAC_STATUS_OK  0x00050000u
+
+typedef struct CxdFeDmacPoll {
+    MemoryRegion mmio;
+    uint32_t regs[0x100 / 4];
+} CxdFeDmacPoll;
+
+static bool sony_a6400_fe_dmac_poll;
+
+static bool cxd90045_fe_local(uint32_t pa, uint32_t len)
+{
+    return pa >= CXD90045_FE_LOCAL_LO && len <= CXD90045_FE_LOCAL_SIZE &&
+           pa - CXD90045_FE_LOCAL_LO <= CXD90045_FE_LOCAL_SIZE - len;
+}
+
+static uint64_t cxd90045_fe_dmac_poll_read(void *opaque, hwaddr off,
+                                           unsigned size)
+{
+    CxdFeDmacPoll *s = opaque;
+
+    return s->regs[(off & 0xFC) >> 2] >> ((off & 3) * 8);
+}
+
+static void cxd90045_fe_dmac_poll_start(CxdFeDmacPoll *s, unsigned ch,
+                                        uint32_t ctrl)
+{
+    uint32_t *r = &s->regs[(0x10 + ch * 0x10) >> 2];
+    uint32_t cfg = r[1], src = r[2], dst = r[3];
+    uint32_t bytes = ((ctrl & 0xFFFFFu) + 1u) * 4u;
+    uint8_t buf[256];
+
+    if ((cfg & CXD90045_FE_DMAC_IRQ_MODE) || !cxd90045_fe_local(src, bytes) ||
+        !cxd90045_fe_local(dst, bytes)) {
+        qemu_log_mask(LOG_UNIMP,
+                      "cxd90045.fe-dmac-poll: unmodelled start ch=%u "
+                      "ctrl=0x%08x cfg=0x%08x src=0x%08x dst=0x%08x\n",
+                      ch, ctrl, cfg, src, dst);
+        return;
+    }
+    for (uint32_t pos = 0; pos < bytes; pos += sizeof(buf)) {
+        uint32_t n = MIN(bytes - pos, (uint32_t)sizeof(buf));
+        hwaddr from = src - CXD90045_FE_LOCAL_LO + CXD90045_FE_LOCAL_BUS + pos;
+        hwaddr to = dst - CXD90045_FE_LOCAL_LO + CXD90045_FE_LOCAL_BUS + pos;
+
+        if (address_space_read(&address_space_memory, from,
+                               MEMTXATTRS_UNSPECIFIED, buf, n) != MEMTX_OK ||
+            address_space_write(&address_space_memory, to,
+                                MEMTXATTRS_UNSPECIFIED, buf, n) != MEMTX_OK) {
+            qemu_log_mask(LOG_GUEST_ERROR,
+                          "cxd90045.fe-dmac-poll: bus error ch=%u pos=0x%x\n",
+                          ch, pos);
+            return;
+        }
+    }
+    r[0] = ctrl & ~0x80000000u;
+    r[1] = (cfg & ~CXD90045_FE_DMAC_STATUS) | CXD90045_FE_DMAC_STATUS_OK;
+}
+
+static void cxd90045_fe_dmac_poll_write(void *opaque, hwaddr off,
+                                        uint64_t val, unsigned size)
+{
+    CxdFeDmacPoll *s = opaque;
+    unsigned idx = (off & 0xFC) >> 2;
+    uint32_t v = cxd90045_pcie_merge(s->regs[idx], off, val, size);
+
+    s->regs[idx] = v;
+    if ((off & ~3) >= 0x10 && (off & ~3) < 0x10 + CXD90045_FE_DMAC_CHANS * 0x10 &&
+        (off & 0xC) == 0 && (v & 0x80000000u)) {
+        cxd90045_fe_dmac_poll_start(s, ((off & ~3) - 0x10) >> 4, v);
+    }
+}
+
+static const MemoryRegionOps cxd90045_fe_dmac_poll_ops = {
+    .read = cxd90045_fe_dmac_poll_read,
+    .write = cxd90045_fe_dmac_poll_write,
+    .endianness = DEVICE_LITTLE_ENDIAN,
+    .valid = { .min_access_size = 1, .max_access_size = 4 },
+};
+
+static void cxd90045_fe_dmac_poll_reset(void *opaque)
+{
+    CxdFeDmacPoll *s = opaque;
+
+    memset(s->regs, 0, sizeof(s->regs));
+}
+
+static void cxd90045_create_fe_dmac_poll(MemoryRegion *sysmem, bool ch5_only)
+{
+    CxdFeDmacPoll *s = g_new0(CxdFeDmacPoll, 1);
+
+    memory_region_init_io(&s->mmio, NULL, &cxd90045_fe_dmac_poll_ops, s,
+                          "cxd90045.fe-dmac-poll", 0x100);
+    if (ch5_only) {
+        MemoryRegion *ch5 = g_new(MemoryRegion, 1);
+
+        memory_region_init_alias(ch5, NULL, "cxd90045.fe-dmac-poll-ch5",
+                                 &s->mmio, 0x60, 0x10);
+        memory_region_add_subregion_overlap(sysmem,
+                                            CXD90045_FE_DMAC_BASE + 0x60,
+                                            ch5, -300);
+    } else {
+        memory_region_add_subregion_overlap(sysmem, CXD90045_FE_DMAC_BASE,
+                                            &s->mmio, -400);
+    }
+    qemu_register_reset(cxd90045_fe_dmac_poll_reset, s);
+}
+
+/*
+ * Opt-in DFE DDR3 ready flags (dfe-ddr-ready=on, default off).
+ *
+ * ILCE-7M3 4.04 av-cam.bin "DFE DDR3 Init" (0x637A7100..0x637A7420) polls,
+ * each with a 2000001-tick timeout on the 0xF3C30000 +0xE0 counter:
+ *   - pollingWait_Denali_0E8 (0x637A6840, id, mask): reads the Cadence Denali
+ *     DDR controller's INT_STATUS 0xFC01C0E8 through the polled Front-End DMAC
+ *     (0x637A67B8, channel 5) until (value & mask) != 0; id 0 waits for
+ *     mask 0x8, ids 1/2/3 for 0x10000.
+ *   - pollingWait_DdyPhy_F20 (0x637A6884, id): reads 0xFC02CF20 directly
+ *     while bit 0 is set (tst #1 / beq exit) after the init sequence writes
+ *     1 there, i.e. a self-clearing start/busy bit (8 call sites).
+ * The ILCE-7C bring-up (qemu-a7c sony_a7c.c, a7c_denali_read) models the same
+ * Denali block as +0x0E8 bit 16 set.  Without ready flags each poll spins on
+ * one CPU for 2 s of guest time; on CPU 0 that starves the eMMC IRQ thread.
+ *
+ * Model: plain storage at 0xFC01C000 (4 KiB) and 0xFC02CF00 (256 B); +0x0E8
+ * reads with bits 16 and 3 set, +0xF20 reads with bit 0 clear (the busy bit
+ * completes at once).
+ * [assumption] The DDR3 behind the controller is not modelled and the flags
+ * never clear; anything that relies on DFE DRAM contents is the next stop.
+ */
+#define CXD90045_DFE_DENALI_BASE    0xFC01C000ULL
+#define CXD90045_DFE_DENALI_INT     0x0E8
+#define CXD90045_DFE_DENALI_DONE    0x00010008u
+#define CXD90045_DFE_DDYPHY_BASE    0xFC02CF00ULL
+#define CXD90045_DFE_DDYPHY_F20     0x020
+#define CXD90045_DFE_DDYPHY_BUSY    0x00000001u
+
+/*
+ * Opt-in DFE DDR low-power handshake (dfe-ddr-lp=on, requires dfe-ddr-ready).
+ *
+ * ILCE-7M3 4.04 av-cam 0x637A75B8 (reached through 0x63CE60D8, which first
+ * runs DFE DDR3 Init 0x637A7544, and through 0x63CE557A; both only by function
+ * pointer) writes Denali +0x044 = 0 and +0x05C = 0x20203, then either
+ * +0x070 = 0x30000, +0x060 = 0x16E and pollingWait_Denali_060 (0x637A68C4)
+ * id 0 for (+0x060 & 0x3F0000) == 0x330000, or +0x060 = 0x066 and id 1 for
+ * == 0x240000.  The poller reads +0x060 through the polled FE-DMAC helper
+ * 0x637A67B8 with the same 2000001-tick timeout as the +0x0E8 poll; without
+ * an answer the packaged boot logs "pollingWait_Denali_060 : polling
+ * timeout. ID=1" after the first-boot wizard.
+ *
+ * Model: a write to +0x060 stores the value and, for the two commands the
+ * firmware uses, reports the state it waits for in bits 21:16 at once.  Other
+ * values are stored unchanged.  [assumption] The low-power transition
+ * completes instantly; the meaning of the command and state codes (Cadence
+ * LP_CMD / LP_STATE) is inferred from the firmware's own pairs only.
+ */
+#define CXD90045_DFE_DENALI_LP      0x060
+#define CXD90045_DFE_LP_STATE_MASK  0x003F0000u
+
+/*
+ * Opt-in DFE DRAM mode-register reads (dfe-dram-mr8=<byte>, requires
+ * dfe-ddr-ready; default off).
+ *
+ * ILCE-7M3 4.04 av-cam DFE DDR3 Init: 0x637A73B4 writes Denali +0x080 =
+ * 0x1000800 (CS0) and, when training kept two ranks, 0x1010800 (CS1), waits
+ * INT_STATUS, reads +0x084 through the polled FE-DMAC and stores the byte at
+ * VA 0x646EE9DD / 0x646EE9DE; 0x637A7234 sends 0x1000500 and stores +0x084 at
+ * 0x646EE9DF.  Read as an LPDDR mode-register read: 0x01 << 24 | CS << 16 |
+ * MR << 8 (MR8 = type/density/width, MR5 = manufacturer).  The ids are then
+ * matched against the 14-entry table at 0x63E14E04; with +0x084 at 0 nothing
+ * matches and the firmware logs "DFE DDR Initialize : CS0/1 combination not
+ * found".  Before detection the firmware's own compiled defaults at
+ * 0x646EE9C5..C9 (type 3, 8 Gb, 8 Gb, 0, 0) equal the parameters of table
+ * entry 7 (CS0 = CS1 = 0x1F).
+ *
+ * Model: after a write of 0x01xx08xx to +0x080, +0x084 holds the configured
+ * MR8 byte (both ranks); after any other mode-register read it holds 0
+ * (manufacturer unknown, which keeps the firmware's default low-power branch).
+ * [assumption] The MR8 value is chosen by the user (0x1F: the firmware's
+ * default, entry 7); it is not read from a camera.
+ */
+#define CXD90045_DFE_DENALI_MRR     0x080
+#define CXD90045_DFE_DENALI_MRDATA  0x084
+
+typedef struct CxdDfeDdrReady {
+    MemoryRegion mmio;
+    uint32_t ready_off;
+    uint32_t ready_set;
+    uint32_t ready_clear;
+    bool lp_handshake;
+    uint32_t mr8;
+    uint32_t regs[0x1000 / 4];
+} CxdDfeDdrReady;
+
+static bool sony_a6400_dfe_ddr_ready;
+static bool sony_a6400_dfe_ddr_lp;
+/*
+ * Opt-in RCRAW/IDT register read-back (idt-reg-readback=on).  The 0xF3030000
+ * page rules come from the ILCE-6400 L0105 boot, where 520 offsets are only
+ * written (bulk loader 0x63788006) and so read 0.  The ILCE-7M3 4.04 av-cam
+ * reads some of them back: 0x63B3EB4E loads +0x17C4 (an a6400 buffer address
+ * 0x16796000), converts it through the liro service table (+0x304, kind 3)
+ * and the liro-kliro_80 task dereferences the NULL result at 0x637C6B6E
+ * (Unhandled fault 0x01b at 0x000000b0) when the shooting screen opens.
+ * DECLARED ASSUMPTION: the page is a read/write register file, so a ZERO
+ * word that the guest wrote reads back its last value; words never written
+ * still read 0 and RF/CONST rules are unchanged.  Default off.
+ */
+static bool sony_a6400_idt_reg_readback;
+static bool sony_a6400_imager_thermistor;
+/*
+ * Opt-in HDMI TX wait status (hdmi-lwaitstat=on, needs hdmi-cec or
+ * peripherals).  hdmi.ko's executor reads 0xF292C160 (read_sync_burst of the
+ * register object addr_0xF292_C160_0, mask 1, ioread32) and
+ * hdmi_core_check_oLWAITSTAT (hdmi.ko 4.04 +0xA534) accepts the read only when
+ * bit 0 is set; otherwise it returns "retry".  The word is answered by the
+ * hdmi-cec device's cxd90045.hdmi-phy-wait region (prio -400, above the
+ * F-0101 f292-c rule), which reports 1 only with hdmi-plugged=on.  Unplugged,
+ * the executor ends with -5 after 21 retries and hpd_exec_on_completed calls
+ * the HPD stop on the HDMI TX worker itself, which then waits for its own
+ * work item, so a later warm suspend blocks in hdmi_detect_exec_suspend
+ * (E0798).  DECLARED ASSUMPTION: the wait status reports done (bit 0 = 1)
+ * with no sink attached too; writes do not change it.  Default off.
+ */
+static bool sony_a6400_hdmi_lwaitstat;
+static uint32_t sony_a6400_dfe_dram_mr8;      /* 0 = off */
+
+static uint32_t cxd90045_dfe_lp_state(uint32_t cmd)
+{
+    switch (cmd & 0x1FFu) {
+    case 0x066:
+        return 0x24u << 16;
+    case 0x16E:
+        return 0x33u << 16;
+    default:
+        return UINT32_MAX;
+    }
+}
+/* Opt-in NFC RF-detect idle level (nfc-rfdet-idle=on, default off). */
+static bool sony_a6400_nfc_rfdet_idle;
+
+static uint64_t cxd90045_dfe_ddr_ready_read(void *opaque, hwaddr off,
+                                            unsigned size)
+{
+    CxdDfeDdrReady *s = opaque;
+    uint32_t v = s->regs[(off & ~3) >> 2];
+
+    if ((off & ~3) == s->ready_off) {
+        v = (v | s->ready_set) & ~s->ready_clear;
+    }
+    return v >> ((off & 3) * 8);
+}
+
+static void cxd90045_dfe_ddr_ready_write(void *opaque, hwaddr off,
+                                         uint64_t val, unsigned size)
+{
+    CxdDfeDdrReady *s = opaque;
+    unsigned idx = (off & ~3) >> 2;
+
+    s->regs[idx] = cxd90045_pcie_merge(s->regs[idx], off, val, size);
+    if (s->mr8 && (off & ~3) == CXD90045_DFE_DENALI_MRR &&
+        (s->regs[idx] >> 24) == 0x01) {
+        unsigned mr = (s->regs[idx] >> 8) & 0xFF;
+
+        s->regs[CXD90045_DFE_DENALI_MRDATA / 4] = mr == 8 ? s->mr8 : 0;
+    }
+    if (s->lp_handshake && (off & ~3) == CXD90045_DFE_DENALI_LP) {
+        uint32_t state = cxd90045_dfe_lp_state(s->regs[idx]);
+
+        if (state != UINT32_MAX) {
+            s->regs[idx] = (s->regs[idx] & ~CXD90045_DFE_LP_STATE_MASK) | state;
+        }
+    }
+}
+
+static const MemoryRegionOps cxd90045_dfe_ddr_ready_ops = {
+    .read = cxd90045_dfe_ddr_ready_read,
+    .write = cxd90045_dfe_ddr_ready_write,
+    .endianness = DEVICE_LITTLE_ENDIAN,
+    .valid = { .min_access_size = 1, .max_access_size = 4 },
+};
+
+static void cxd90045_dfe_ddr_ready_reset(void *opaque)
+{
+    CxdDfeDdrReady *s = opaque;
+
+    memset(s->regs, 0, sizeof(s->regs));
+}
+
+static void cxd90045_create_dfe_ddr_ready_block(MemoryRegion *sysmem,
+                                                const char *name, hwaddr base,
+                                                uint64_t size, uint32_t off,
+                                                uint32_t set, uint32_t clear,
+                                                bool lp_handshake,
+                                                uint32_t mr8)
+{
+    CxdDfeDdrReady *s = g_new0(CxdDfeDdrReady, 1);
+
+    s->lp_handshake = lp_handshake;
+    s->mr8 = mr8;
+    s->ready_off = off;
+    s->ready_set = set;
+    s->ready_clear = clear;
+    memory_region_init_io(&s->mmio, NULL, &cxd90045_dfe_ddr_ready_ops, s,
+                          name, size);
+    memory_region_add_subregion_overlap(sysmem, base, &s->mmio, -400);
+    qemu_register_reset(cxd90045_dfe_ddr_ready_reset, s);
+}
+
+static bool sony_get_dfe_ddr_ready(Object *obj, Error **errp)
+{
+    return sony_a6400_dfe_ddr_ready;
+}
+
+static void sony_set_dfe_ddr_ready(Object *obj, bool enabled, Error **errp)
+{
+    if (phase_check(PHASE_MACHINE_INITIALIZED)) {
+        error_setg(errp, "dfe-ddr-ready is a startup option");
+        return;
+    }
+    sony_a6400_dfe_ddr_ready = enabled;
+}
+
+static bool sony_get_dfe_ddr_lp(Object *obj, Error **errp)
+{
+    return sony_a6400_dfe_ddr_lp;
+}
+
+static void sony_set_dfe_ddr_lp(Object *obj, bool enabled, Error **errp)
+{
+    if (phase_check(PHASE_MACHINE_INITIALIZED)) {
+        error_setg(errp, "dfe-ddr-lp is a startup option");
+        return;
+    }
+    sony_a6400_dfe_ddr_lp = enabled;
+}
+
+static bool sony_get_idt_reg_readback(Object *obj, Error **errp)
+{
+    return sony_a6400_idt_reg_readback;
+}
+
+static void sony_set_idt_reg_readback(Object *obj, bool enabled, Error **errp)
+{
+    if (phase_check(PHASE_MACHINE_INITIALIZED)) {
+        error_setg(errp, "idt-reg-readback is a startup option");
+        return;
+    }
+    sony_a6400_idt_reg_readback = enabled;
+}
+
+static bool sony_get_imager_thermistor(Object *obj, Error **errp)
+{
+    return sony_a6400_imager_thermistor;
+}
+
+static void sony_set_imager_thermistor(Object *obj, bool enabled, Error **errp)
+{
+    if (phase_check(PHASE_MACHINE_INITIALIZED)) {
+        error_setg(errp, "imager-thermistor is a startup option");
+        return;
+    }
+    sony_a6400_imager_thermistor = enabled;
+}
+
+static bool sony_get_hdmi_lwaitstat(Object *obj, Error **errp)
+{
+    return sony_a6400_hdmi_lwaitstat;
+}
+
+static void sony_set_hdmi_lwaitstat(Object *obj, bool enabled, Error **errp)
+{
+    if (phase_check(PHASE_MACHINE_INITIALIZED)) {
+        error_setg(errp, "hdmi-lwaitstat is a startup option");
+        return;
+    }
+    sony_a6400_hdmi_lwaitstat = enabled;
+}
+
+static char *sony_get_dfe_dram_mr8(Object *obj, Error **errp)
+{
+    return sony_a6400_dfe_dram_mr8 ?
+        g_strdup_printf("0x%02x", sony_a6400_dfe_dram_mr8) : g_strdup("off");
+}
+
+static void sony_set_dfe_dram_mr8(Object *obj, const char *value, Error **errp)
+{
+    unsigned int v;
+
+    if (phase_check(PHASE_MACHINE_INITIALIZED)) {
+        error_setg(errp, "dfe-dram-mr8 is a startup option");
+        return;
+    }
+    if (!strcmp(value, "off")) {
+        sony_a6400_dfe_dram_mr8 = 0;
+        return;
+    }
+    if (qemu_strtoui(value, NULL, 0, &v) < 0 || v == 0 || v > 0xFF) {
+        error_setg(errp, "dfe-dram-mr8 must be off or a byte 0x01..0xff");
+        return;
+    }
+    sony_a6400_dfe_dram_mr8 = v;
+}
+
+static bool sony_get_nfc_rfdet_idle(Object *obj, Error **errp)
+{
+    return sony_a6400_nfc_rfdet_idle;
+}
+
+static void sony_set_nfc_rfdet_idle(Object *obj, bool enabled, Error **errp)
+{
+    if (phase_check(PHASE_MACHINE_INITIALIZED)) {
+        error_setg(errp, "nfc-rfdet-idle is a startup option");
+        return;
+    }
+    sony_a6400_nfc_rfdet_idle = enabled;
+}
+
+static bool sony_get_fe_dmac_poll(Object *obj, Error **errp)
+{
+    return sony_a6400_fe_dmac_poll;
+}
+
+static void sony_set_fe_dmac_poll(Object *obj, bool enabled, Error **errp)
+{
+    if (phase_check(PHASE_MACHINE_INITIALIZED)) {
+        error_setg(errp, "fe-dmac-poll is a startup option");
+        return;
+    }
+    sony_a6400_fe_dmac_poll = enabled;
+}
+
+static bool sony_get_pcie_linkup(Object *obj, Error **errp)
+{
+    return sony_a6400_pcie_linkup;
+}
+
+static void sony_set_pcie_linkup(Object *obj, bool enabled, Error **errp)
+{
+    if (phase_check(PHASE_MACHINE_INITIALIZED)) {
+        error_setg(errp, "pcie-linkup is a startup option");
+        return;
+    }
+    sony_a6400_pcie_linkup = enabled;
 }
 
 static bool sony_a6400_pl310;
@@ -878,6 +1888,41 @@ static void cxd90045_create_ldec(MemoryRegion *sysmem, hwaddr base, qemu_irq irq
     vmstate_register(NULL, 0, &vmstate_cxd_ldec, s);
 }
 
+/*
+ * XDMAC0/1 at 0xF0000000/0xF0010000, four channels from +0x10, stride 0x30.
+ * Channel block (offsets from the channel base): +0x00 TBC = byte count - 1,
+ * +0x04 SSA source, +0x08 DSA destination, +0x0C SAC / +0x10 DAC access
+ * configuration, +0x14 descriptor link, +0x18 DES (non-zero starts the job),
+ * +0x1C DPC, +0x20 DSD status (0x8 = normal end; writing 0 acknowledges;
+ * XDMAC_DSD_ERROR below for a job that did not complete).
+ * The block layout matches the Milbeaut XDMAC (Linux milbeaut-xdmac.c,
+ * XDTBC..XDDSD, IS_NORMAL 0x8).  A job completes synchronously.
+ *
+ * Descriptor chain (E0804): av-cam's movie writer moves the stream from its
+ * staging buffer to the 4 MiB card-write buffer on XDMAC0 channel 1, one job
+ * per 256 KiB unit of that buffer.  The registers hold the first segment;
+ * +0x14 holds a 32-byte aligned descriptor address with bit 0 set.  Each
+ * descriptor repeats the block +0x00..+0x14 (TBC, SSA, DSA, SAC, DAC, link)
+ * for the next segment; link 0 ends the chain.  Words 6 and 7 were 0 in every
+ * captured descriptor and are not interpreted.  In all 40 chained jobs of a
+ * stock movie run the segments are contiguous in the destination and end
+ * exactly at the next unit, so the chain is part of the job: copying only the
+ * register segment left every access unit that starts inside a unit zero in
+ * the clip.  A segment whose source cannot be read or whose destination
+ * cannot be written, a segment longer than XDMAC_SEG_MAX, a descriptor that
+ * cannot be read, or a chain longer than XDMAC_CHAIN_MAX stops the job there
+ * (logged under -d guest_errors) and ends it with DSD = XDMAC_DSD_ERROR
+ * instead of the normal end 0x8; the IRQ is raised either way, so the guest is
+ * never left waiting.  XDMAC_DSD_ERROR is the model's own value: Linux
+ * milbeaut-xdmac.c names only the normal end (0x8), and the camera's error
+ * codes and how av-cam reacts to one are not known.  0x8 is published only
+ * when every byte of every segment was copied.
+ */
+#define XDMAC_CHAIN_MAX          4096u
+#define XDMAC_SEG_MAX            (16u * 1024u * 1024u)
+#define XDMAC_DSD_NORMAL         0x8u
+#define XDMAC_DSD_ERROR          0x1u
+
 typedef struct CxdXdmac {
     MemoryRegion mmio;
     qemu_irq irqs[4];
@@ -904,6 +1949,86 @@ static uint64_t cxd90045_xdmac_read(void *opaque, hwaddr offset, unsigned size)
     return 0;
 }
 
+/*
+ * One segment: count bytes (TBC + 1) from ssa to dsa.  Returns false, with
+ * nothing written past the failed chunk, when a read or write fails or the
+ * count is out of range.  The LDEC input window keeps its own path.
+ */
+static bool cxd90045_xdmac_segment(int ch, uint32_t ssa, uint32_t dsa,
+                                   uint32_t count)
+{
+    uint8_t buf[4096];
+    uint32_t rem = count;
+    uint32_t off = 0;
+
+    if (dsa >= CXD90045_LDEC_IN_BASE &&
+        dsa < CXD90045_LDEC_IN_BASE + CXD90045_LDEC_IN_SIZE) {
+        cxd90045_ldec_feed((uint32_t)(dsa - CXD90045_LDEC_IN_BASE), ssa, count);
+        return true;
+    }
+    if (count == 0 || count > XDMAC_SEG_MAX) {
+        qemu_log_mask(LOG_GUEST_ERROR, "cxd90045.xdmac: ch%d segment of %u bytes "
+                      "out of range, job stopped\n", ch, count);
+        return false;
+    }
+    while (rem > 0) {
+        uint32_t chunk = rem > sizeof(buf) ? sizeof(buf) : rem;
+        if (address_space_read(&address_space_memory, ssa + off,
+                               MEMTXATTRS_UNSPECIFIED, buf, chunk) != MEMTX_OK) {
+            qemu_log_mask(LOG_GUEST_ERROR, "cxd90045.xdmac: ch%d source 0x%08x "
+                          "not readable, job stopped\n", ch, ssa + off);
+            return false;
+        }
+        if (address_space_write(&address_space_memory, dsa + off,
+                                MEMTXATTRS_UNSPECIFIED, buf, chunk) != MEMTX_OK) {
+            qemu_log_mask(LOG_GUEST_ERROR, "cxd90045.xdmac: ch%d destination "
+                          "0x%08x not writable, job stopped\n", ch, dsa + off);
+            return false;
+        }
+        off += chunk;
+        rem -= chunk;
+    }
+    return true;
+}
+
+/*
+ * The register segment, then every descriptor linked from +0x14.  Returns
+ * true only when the whole chain was copied.
+ */
+static bool cxd90045_xdmac_run(CxdXdmac *s, int ch, hwaddr ch_base)
+{
+    uint32_t link = s->regs[(ch_base + 0x14) >> 2];
+    unsigned n;
+
+    if (!cxd90045_xdmac_segment(ch, s->regs[(ch_base + 0x04) >> 2],
+                                s->regs[(ch_base + 0x08) >> 2],
+                                s->regs[(ch_base + 0x00) >> 2] + 1)) {
+        return false;
+    }
+    for (n = 0; (link & 1u) && n < XDMAC_CHAIN_MAX; n++) {
+        uint8_t d[32];
+        hwaddr pa = link & ~0x1Fu;
+        if (address_space_read(&address_space_memory, pa, MEMTXATTRS_UNSPECIFIED,
+                               d, sizeof(d)) != MEMTX_OK) {
+            qemu_log_mask(LOG_GUEST_ERROR, "cxd90045.xdmac: ch%d descriptor at "
+                          "0x%08" HWADDR_PRIx " not readable, chain stopped\n",
+                          ch, pa);
+            return false;
+        }
+        if (!cxd90045_xdmac_segment(ch, ldl_le_p(d + 0x04), ldl_le_p(d + 0x08),
+                                    ldl_le_p(d + 0x00) + 1)) {
+            return false;
+        }
+        link = ldl_le_p(d + 0x14);
+    }
+    if (link & 1u) {
+        qemu_log_mask(LOG_GUEST_ERROR, "cxd90045.xdmac: ch%d chain longer than %u "
+                      "descriptors, stopped\n", ch, XDMAC_CHAIN_MAX);
+        return false;
+    }
+    return true;
+}
+
 static void cxd90045_xdmac_write(void *opaque, hwaddr offset, uint64_t value,
                                  unsigned size)
 {
@@ -917,28 +2042,8 @@ static void cxd90045_xdmac_write(void *opaque, hwaddr offset, uint64_t value,
         hwaddr ch_off = (offset - 0x10) % 0x30;
         hwaddr ch_base = 0x10 + (hwaddr)ch * 0x30;
         if (ch_off == 0x18 && value != 0) {
-            uint32_t tbc = s->regs[(ch_base + 0x00) >> 2] + 1;
-            uint32_t ssa = s->regs[(ch_base + 0x04) >> 2];
-            uint32_t dsa = s->regs[(ch_base + 0x08) >> 2];
-            if (dsa >= CXD90045_LDEC_IN_BASE &&
-                dsa < CXD90045_LDEC_IN_BASE + CXD90045_LDEC_IN_SIZE) {
-                cxd90045_ldec_feed((uint32_t)(dsa - CXD90045_LDEC_IN_BASE),
-                                   ssa, tbc);
-            } else if (tbc > 0 && tbc <= (16 * 1024 * 1024)) {
-                uint8_t buf[4096];
-                uint32_t rem = tbc;
-                uint32_t off = 0;
-                while (rem > 0) {
-                    uint32_t chunk = rem > sizeof(buf) ? sizeof(buf) : rem;
-                    address_space_read(&address_space_memory, ssa + off,
-                                       MEMTXATTRS_UNSPECIFIED, buf, chunk);
-                    address_space_write(&address_space_memory, dsa + off,
-                                        MEMTXATTRS_UNSPECIFIED, buf, chunk);
-                    off += chunk;
-                    rem -= chunk;
-                }
-            }
-            s->regs[(ch_base + 0x20) >> 2] = 0x8;
+            s->regs[(ch_base + 0x20) >> 2] = cxd90045_xdmac_run(s, ch, ch_base)
+                                             ? XDMAC_DSD_NORMAL : XDMAC_DSD_ERROR;
             qemu_irq_raise(s->irqs[ch]);
         } else if (ch_off == 0x20 && value == 0) {
             s->regs[(ch_base + 0x20) >> 2] = 0;
@@ -1409,7 +2514,11 @@ typedef struct CxdDdrbControl {
     bool allow_self_refresh;
 } CxdDdrbControl;
 
-static bool sony_a6400_ddrb_control;
+/* Default on since L0128 (human decision 2026-11-25): the native DDR-B
+ * idle/active sequence (E0650) is state-neutral for the boot (F-0091) and
+ * serves the rank-idle poll at +0xA0. ddrb-control=off restores the old
+ * unmodelled behaviour. */
+static bool sony_a6400_ddrb_control = true;
 
 static uint64_t cxd90045_ddrb_read(void *opaque, hwaddr offset, unsigned size)
 {
@@ -1995,14 +3104,22 @@ static void sony_a6400_load_boot_contract(MachineState *machine,
 static DeviceState *sony_a6400_gpio;
 static QEMUTimer *sony_a6400_sm_timer;
 static int sony_a6400_sm_step;
+/* Tracks ONLY sony_a6400_submicro_tick()'s 1 ms heartbeat pulse (untouched by caif_strobe_tick()). */
+static bool sony_a6400_sm_in_pulse;
 static bool sony_a6400_caif_rx_active;
+static bool sony_a6400_caif_tx_active;
+static bool sony_a6400_caif_is_busy(void);
 
 static void sony_a6400_submicro_tick(void *opaque)
 {
-    if (!sony_a6400_caif_rx_active) {
-        qemu_set_irq(qdev_get_gpio_in(sony_a6400_gpio, CXD90045_SM_REQ_LINE), 0);
+    if (!sony_a6400_sm_in_pulse && sony_a6400_caif_is_busy()) {
+        timer_mod(sony_a6400_sm_timer,
+                  qemu_clock_get_ns(QEMU_CLOCK_VIRTUAL) + 50 * SCALE_MS);
+        return;
     }
+    qemu_set_irq(qdev_get_gpio_in(sony_a6400_gpio, CXD90045_SM_REQ_LINE), 0);
     sony_a6400_sm_step ^= 1;
+    sony_a6400_sm_in_pulse = (sony_a6400_sm_step != 0);
     qemu_set_irq(qdev_get_gpio_in(sony_a6400_gpio, CXD90045_SM_STROBE_LINE),
                  sony_a6400_sm_step);
     timer_mod(sony_a6400_sm_timer, qemu_clock_get_ns(QEMU_CLOCK_VIRTUAL) +
@@ -2065,8 +3182,28 @@ static bool sony_a6400_sm_loaded;
 static bool sony_a6400_sm_synthetic;
 static bool sony_a6400_sm_lens_power;
 static SDBus *sony_a6400_sd_bus;
-static bool sony_a6400_sd_uhs_u3;
 static bool sony_a6400_rear_controls;
+/*
+ * Opt-in imager thermistor (imager-thermistor=on, default off).
+ *
+ * ILCE-7M3 4.04 av-cam C_Imager vtable +0x9C (0x635C9F30, reached from
+ * GetImagerTemperature(ushort*) 0x63CECC1A through +0x98) reads ADC unit 0
+ * channel 1 through 0x63D7FCAA -> 0x63A82340 (0xF2406014 + 4 * ch, 10 bit)
+ * and converts it as an NTC divider: V = 3.1 * adc / 1023, R = 4700 * V /
+ * (3.1 - V), beta 3380 against 10 kOhm at 298.15 K.  With every unmodelled
+ * channel at 1023 (full scale) the divider has a zero denominator, the
+ * getter returns 5 and the application logs "Error : GetImagerTemperature".
+ *
+ * Model: ADC unit 0 channel 1 reads 696 after every reset (cxd90014-adc
+ * fixed-channel / fixed-level properties), which the
+ * firmware's own formula converts to 25.0 C.  [assumption] 25 C is a chosen
+ * operating point, not a measured camera value; the channel's other users
+ * (if any) are not traced.
+ */
+#define CXD90045_IMAGER_THERM_UNIT  0
+#define CXD90045_IMAGER_THERM_CH    1
+#define CXD90045_IMAGER_THERM_25C   696
+
 static DeviceState *sony_a6400_rear_adc;
 static QKeyCode sony_a6400_adc_owner[2];
 static uint16_t sony_a6400_front_pressed;
@@ -2132,6 +3269,28 @@ static const MemoryRegionOps cxd90045_efuse_chipid_ops = {
     .impl = { .min_access_size = 1, .max_access_size = 4 },
 };
 
+/*
+ * PCIe reader card detect: bit 24 = function 0, bit 26 = function 1, low =
+ * card; write protect (mcmnd_core_getmmcwpdata .text+0x7D8/0x7E0): bit 25 =
+ * function 0, bit 27 = function 1, high = protected.
+ */
+static uint32_t cxd90045_pcie_sd_detect(uint32_t val)
+{
+    static const unsigned bit[2] = { 24, 26 };
+
+    for (int fn = 0; fn < 2; fn++) {
+        SDBus *bus = sony_a6400_pcie_sd_bus[fn];
+        unsigned cd = bit[fn], wp = bit[fn] + 1;
+
+        if (bus) {
+            val &= ~(BIT(cd) | BIT(wp));
+            val |= sdbus_get_inserted(bus) ? 0 : BIT(cd);
+            val |= sdbus_get_readonly(bus) ? BIT(wp) : 0;
+        }
+    }
+    return val;
+}
+
 static uint64_t cxd90045_miscreg_moderead(void *opaque, hwaddr offset,
                                           unsigned size)
 {
@@ -2141,8 +3300,34 @@ static uint64_t cxd90045_miscreg_moderead(void *opaque, hwaddr offset,
         ((sony_a6400_sd_bus && sdbus_get_readonly(sony_a6400_sd_bus)) ?
          BIT(25) : 0);
 
+    val = cxd90045_pcie_sd_detect(val);
     return ((uint64_t)val >> (offset * 8)) & MAKE_64BIT_MASK(0, size * 8);
 }
+
+static uint64_t cxd90045_pcie_sd_moderead(void *opaque, hwaddr offset,
+                                          unsigned size)
+{
+    /* No Memory Stick (bit 16, active low); both card-detect lines idle high. */
+    uint32_t val = cxd90045_pcie_sd_detect(BIT(16) | BIT(24) | BIT(26));
+
+    return ((uint64_t)val >> (offset * 8)) & MAKE_64BIT_MASK(0, size * 8);
+}
+
+static void cxd90045_pcie_sd_modewrite(void *opaque, hwaddr offset,
+                                       uint64_t value, unsigned size)
+{
+    qemu_log_mask(LOG_GUEST_ERROR | LOG_UNIMP,
+                  "cxd90045: write to MODEREAD (0xF2915010+0x%" HWADDR_PRIx
+                  ") = 0x%" PRIx64 " ignored\n", offset, value);
+}
+
+static const MemoryRegionOps cxd90045_pcie_sd_mode_ops = {
+    .read = cxd90045_pcie_sd_moderead,
+    .write = cxd90045_pcie_sd_modewrite,
+    .endianness = DEVICE_LITTLE_ENDIAN,
+    .valid = { .min_access_size = 1, .max_access_size = 4 },
+    .impl = { .min_access_size = 1, .max_access_size = 4 },
+};
 
 static void cxd90045_miscreg_modewrite(void *opaque, hwaddr offset,
                                        uint64_t value, unsigned size)
@@ -2980,12 +4165,14 @@ static const MemoryRegionOps cxd90045_sif_ops = {
 typedef enum Cxd90045F292Kind {
     CXD90045_F292_ZERO, /* read 0 (status never written, or write-only) */
     CXD90045_F292_RF,   /* read back the last value written */
+    CXD90045_F292_CONST, /* read a captured constant; writes do not change it */
 } Cxd90045F292Kind;
 
 typedef struct Cxd90045F292Rule {
     uint32_t off;
     Cxd90045F292Kind kind;
     const char *why;
+    uint32_t value;      /* CXD90045_F292_CONST only */
 } Cxd90045F292Rule;
 
 /* Kernel FUSB/OTG window 0xF2920000..0xF2922FFF (F-0099). */
@@ -3695,6 +4882,10 @@ static const Cxd90045F292Rule cxd90045_f303_rules[] = {
  * certified catch-all reply.  Writes are stored for every offset.  Unruled
  * offsets inside the window still log as cxd90045.f304.unmodelled, so the
  * window is not a blanket zero.
+ *
+ * L0179 DECLARED ASSUMPTION: a 4-byte write of 0 to +0x100 clears the stored
+ * +0x110 value (the firmware's own stop-and-wait sequence; no hardware
+ * capture).
  */
 static const Cxd90045F292Rule cxd90045_f304_rules[] = {
     { 0x0004, CXD90045_F292_ZERO,
@@ -3773,14 +4964,18 @@ static const Cxd90045F292Rule cxd90045_f022_rules[] = {
  * clkrst3 clock/reset bank at PA 0xF2900000, size 0x1000 (F-0104, L0116).
  * The kernel clk-init and av-cam clock code write these offsets; the reads
  * the catch-all used to answer are 0, and the rows below keep that value.
- * Every row is ZERO (read 0, writes stored and never read back), so the
- * guest sees no change.  +0x030 gets NO row on purpose: its read is
- * branched on (F-0104), so a constant would be a guess, and it must still
- * log as cxd90045.f290.unmodelled.  The 4 KiB page is the only range this
+ * Every ZERO row reads 0 and stores writes that are never read back, so the
+ * guest sees no change.  +0x030 is read and branched on (F-0104).  It returns
+ * the value observed on an ILCE-6100 (idle, no lens; a different camera and
+ * kernel build from the emulated ILCE-6400), a post-init observation, not a
+ * reset value.  The 4 KiB page is the only range this
  * window covers; the LDEC page at 0xF2903000 and the 0xF2800000 regfile are
  * separate.  Unruled offsets still log, so the window is not a blanket zero.
  */
 static const Cxd90045F292Rule cxd90045_f290_rules[] = {
+    { 0x030, CXD90045_F292_CONST,
+      "PCIe power-save status; captured 0x008E56FC, observed on ILCE-6100, "
+      "idle", 0x008e56fc },
     { 0x004, CXD90045_F292_ZERO,
       "write/read pair; read returns 0, the catch-all value (F-0104) (L0116)" },
     { 0x008, CXD90045_F292_ZERO,
@@ -3799,6 +4994,20 @@ static const Cxd90045F292Rule cxd90045_f290_rules[] = {
       "write-only; the value is stored but never read back (F-0104) (L0116)" },
     { 0x0C4, CXD90045_F292_ZERO,
       "kernel clk-init write/read pair; read returns 0 (F-0104) (L0116)" },
+};
+
+/*
+ * L0128b: with ddrb-control on by default the UPM/DFS chain (E0650) writes
+ * these three clock/reset-group words; write-only in the captured boot
+ * (F-0128).  Each value is the one write from the L0128b boot log.
+ */
+static const Cxd90045F292Rule cxd90045_f290e_rules[] = {
+    { 0x004, CXD90045_F292_ZERO,
+      "write-only in the captured L0128 boot (one write 0); read returns 0, the catch-all value (L0128b)" },
+    { 0x008, CXD90045_F292_ZERO,
+      "write-only in the captured L0128 boot (one write 0); read returns 0, the catch-all value (L0128b)" },
+    { 0x210, CXD90045_F292_ZERO,
+      "write-only in the captured L0128 boot (one write 0); read returns 0, the catch-all value (L0128b)" },
 };
 
 /*
@@ -3899,6 +5108,9 @@ typedef struct Cxd90045F292 {
     hwaddr base;
     uint64_t size;
     const char *name;
+    uint8_t *written;    /* idt-reg-readback: one flag per word, else NULL */
+    uint32_t mig_nregs;  /* migration: number of words in regs */
+    uint32_t mig_nwritten; /* migration: bytes in written (0 when NULL) */
 } Cxd90045F292;
 
 static const Cxd90045F292Rule *cxd90045_f292_rule(const Cxd90045F292 *s,
@@ -3941,6 +5153,12 @@ static uint64_t cxd90045_f292_read(void *opaque, hwaddr off, unsigned size)
         cxd90045_f292_log_unlisted(s, false, off, size, 0);
     } else if (r->kind == CXD90045_F292_RF) {
         v = s->regs[w >> 2];
+    } else if (r->kind == CXD90045_F292_CONST) {
+        v = r->value;
+    } else if (r->kind == CXD90045_F292_ZERO && s->written &&
+               s->written[w >> 2]) {
+        /* idt-reg-readback: a ZERO word the guest wrote reads back. */
+        v = s->regs[w >> 2];
     }
     /* ZERO and unlisted offsets read 0, as the certified catch-all did. */
     v >>= (off & 3) * 8;
@@ -3963,6 +5181,19 @@ static void cxd90045_f292_write(void *opaque, hwaddr off, uint64_t v,
         cxd90045_f292_log_unlisted(s, true, off, size, v);
     }
     s->regs[w >> 2] = (old & ~mask) | (((uint32_t)v << sh) & mask);
+    if (s->written) {
+        s->written[w >> 2] = 1;
+    }
+    /*
+     * L0179 DECLARED ASSUMPTION (no hardware capture): the av-cam stop-and-
+     * wait sequence writes 0 to +0x100 and then polls +0x110 for 0
+     * (CPU2 loop 0x637881D2).  A 4-byte write of 0 to +0x100 clears the
+     * stored +0x110 value so that wait can exit.  Only the cxd90045.f304
+     * window is affected; writes to +0x110 still read back.
+     */
+    if (s->base == 0xF3040000ULL && w == 0x100 && size == 4 && v == 0) {
+        s->regs[0x110 >> 2] = 0;
+    }
 }
 
 static const MemoryRegionOps cxd90045_f292_ops = {
@@ -3973,10 +5204,61 @@ static const MemoryRegionOps cxd90045_f292_ops = {
     .impl = { .min_access_size = 1, .max_access_size = 4 },
 };
 
-static void cxd90045_f292_create(MemoryRegion *sysmem, hwaddr base,
-                                 uint64_t size, const char *name,
-                                 const Cxd90045F292Rule *rules,
-                                 size_t nrules)
+/*
+ * Snapshot state: the stored words of every rule window (RF reads them back) and, when
+ * idt-reg-readback allocated it, the per-word "written" flags. Without this a loadvm
+ * restored the guest RAM but left these words 0 (E0797: av-cam's 0xF30317C4 read-back
+ * faulted again after resuming a snapshot taken on the shooting screen).
+ */
+static bool cxd90045_f292_written_needed(void *opaque)
+{
+    Cxd90045F292 *s = opaque;
+
+    return s->written != NULL;
+}
+
+static int cxd90045_f292_pre_save(void *opaque)
+{
+    Cxd90045F292 *s = opaque;
+
+    s->mig_nwritten = s->written ? s->mig_nregs : 0;
+    return 0;
+}
+
+static const VMStateDescription vmstate_cxd90045_f292_written = {
+    .name = "cxd90045-f292/written",
+    .version_id = 1,
+    .minimum_version_id = 1,
+    .needed = cxd90045_f292_written_needed,
+    .fields = (const VMStateField[]) {
+        VMSTATE_UINT32(mig_nwritten, Cxd90045F292),
+        VMSTATE_VBUFFER_ALLOC_UINT32(written, Cxd90045F292, 0, NULL,
+                                     mig_nwritten),
+        VMSTATE_END_OF_LIST()
+    }
+};
+
+static const VMStateDescription vmstate_cxd90045_f292 = {
+    .name = "cxd90045-f292",
+    .version_id = 1,
+    .minimum_version_id = 1,
+    .pre_save = cxd90045_f292_pre_save,
+    .fields = (const VMStateField[]) {
+        VMSTATE_UINT32(mig_nregs, Cxd90045F292),
+        VMSTATE_VARRAY_UINT32(regs, Cxd90045F292, mig_nregs, 0,
+                              vmstate_info_uint32, uint32_t),
+        VMSTATE_END_OF_LIST()
+    },
+    .subsections = (const VMStateDescription * const []) {
+        &vmstate_cxd90045_f292_written,
+        NULL
+    }
+};
+
+static Cxd90045F292 *cxd90045_f292_create(MemoryRegion *sysmem, hwaddr base,
+                                           uint64_t size, const char *name,
+                                           const Cxd90045F292Rule *rules,
+                                           size_t nrules)
 {
     Cxd90045F292 *s = g_new0(Cxd90045F292, 1);
 
@@ -3986,8 +5268,12 @@ static void cxd90045_f292_create(MemoryRegion *sysmem, hwaddr base,
     s->rules = rules;
     s->nrules = nrules;
     s->regs = g_new0(uint32_t, size / sizeof(uint32_t));
+    s->mig_nregs = (uint32_t)(size / sizeof(uint32_t));
     memory_region_init_io(&s->mmio, NULL, &cxd90045_f292_ops, s, name, size);
     memory_region_add_subregion_overlap(sysmem, base, &s->mmio, -600);
+    /* Instance ids follow creation order: two windows share 0xF2931000. */
+    vmstate_register(NULL, VMSTATE_INSTANCE_ID_ANY, &vmstate_cxd90045_f292, s);
+    return s;
 }
 
 /*
@@ -4058,10 +5344,40 @@ static const Cxd90045F292Rule cxd90045_cal_nor_rules[] = {
 typedef struct Cxd90045GpDmac1 {
     MemoryRegion mmio;
     uint32_t regs[0x1000 >> 2];
+    bool still_capture;
 } Cxd90045GpDmac1;
 
-static bool cxd90045_gpdmac1_known(hwaddr off)
+static Cxd90045GpDmac1 *sony_a6400_gpdmac1;
+
+bool cxd90045_gpdmac1_consume_pbl_lli(uint64_t resizer_base, uint32_t *out_lli)
 {
+    if (!sony_a6400_gpdmac1 || !out_lli) {
+        return false;
+    }
+    for (unsigned ch = 0; ch < 8; ch++) {
+        hwaddr off = 0x100 + 0x20 * ch;
+        uint32_t dst = sony_a6400_gpdmac1->regs[(off + 0x04) >> 2];
+        uint32_t lli = sony_a6400_gpdmac1->regs[(off + 0x08) >> 2];
+        if (dst == (uint32_t)(resizer_base + 0x0044ULL) &&
+            lli >= 0x04000000u && lli < 0x40000000u) {
+            *out_lli = lli;
+            sony_a6400_gpdmac1->regs[(off + 0x08) >> 2] = 0;
+            return true;
+        }
+    }
+    return false;
+}
+
+static bool cxd90045_gpdmac1_known(const Cxd90045GpDmac1 *s, hwaddr off)
+{
+    if (off >= 0x100 && off < 0x200) {
+        if (s->still_capture && (off & 0x1c) <= 0x10) {
+            return true;
+        }
+        if ((off & 0x1c) <= 0x08) {
+            return true;
+        }
+    }
     switch (off) {
     case 0x008:
     case 0x010:
@@ -4079,12 +5395,22 @@ static bool cxd90045_gpdmac1_known(hwaddr off)
     }
 }
 
+static bool cxd90045_gpdmac1_is_cfg(const Cxd90045GpDmac1 *s, hwaddr w)
+{
+    if (s->still_capture && w >= 0x100 && w < 0x200 &&
+        (w & 0x1c) == 0x10) {
+        return true;
+    }
+    return w == 0x110 || w == 0x170 || w == 0x190;
+}
+
 static uint64_t cxd90045_gpdmac1_read(void *opaque, hwaddr off, unsigned size)
 {
     Cxd90045GpDmac1 *s = opaque;
     hwaddr w = off & ~3ULL;
 
-    if (!cxd90045_gpdmac1_known(w) || w == 0x008) {
+    (void)size;
+    if (!cxd90045_gpdmac1_known(s, w) || w == 0x008) {
         uint64_t o = (0xF0103000ULL + off) - CXD90045_F292_UNMODELLED_BASE;
         qemu_log_mask(LOG_UNIMP,
                       "cxd90045.gpdmac1.unmodelled: unimplemented device read "
@@ -4092,10 +5418,10 @@ static uint64_t cxd90045_gpdmac1_read(void *opaque, hwaddr off, unsigned size)
         return 0;
     }
     uint32_t v = s->regs[w >> 2];
-    if (w == 0x110 || w == 0x170 || w == 0x190) {
+    if (cxd90045_gpdmac1_is_cfg(s, w)) {
         v &= ~((1U << 18) | 1U); /* busy == 0, start self-cleared */
     }
-    return (v >> ((off & 3) * 8)) & (size >= 4 ? 0xFFFFFFFFU : ((1U << (size * 8)) - 1));
+    return v;
 }
 
 static void cxd90045_gpdmac1_write(void *opaque, hwaddr off, uint64_t v,
@@ -4104,7 +5430,7 @@ static void cxd90045_gpdmac1_write(void *opaque, hwaddr off, uint64_t v,
     Cxd90045GpDmac1 *s = opaque;
     hwaddr w = off & ~3ULL;
 
-    if (!cxd90045_gpdmac1_known(w)) {
+    if (!cxd90045_gpdmac1_known(s, w)) {
         uint64_t o = (0xF0103000ULL + off) - CXD90045_F292_UNMODELLED_BASE;
         qemu_log_mask(LOG_UNIMP,
                       "cxd90045.gpdmac1.unmodelled: unimplemented device write "
@@ -4117,7 +5443,7 @@ static void cxd90045_gpdmac1_write(void *opaque, hwaddr off, uint64_t v,
         return;
     }
     s->regs[w >> 2] = (uint32_t)v;
-    if ((w == 0x110 || w == 0x170 || w == 0x190) && (v & 1U)) {
+    if (cxd90045_gpdmac1_is_cfg(s, w) && (v & 1U)) {
         s->regs[w >> 2] &= ~1U;
     }
 }
@@ -4127,7 +5453,7 @@ static const MemoryRegionOps cxd90045_gpdmac1_ops = {
     .write = cxd90045_gpdmac1_write,
     .endianness = DEVICE_LITTLE_ENDIAN,
     .valid = { .min_access_size = 1, .max_access_size = 4 },
-    .impl = { .min_access_size = 1, .max_access_size = 4 },
+    .impl = { .min_access_size = 4, .max_access_size = 4 },
 };
 
 /*
@@ -4145,6 +5471,7 @@ static bool sony_a6400_clkrst_model;
 static bool sony_a6400_pmic_reset;
 static bool sony_a6400_remote_suspend_bypass;
 static bool sony_a6400_still_capture;
+static bool sony_a6400_movie_codec_hle;
 
 /*
  * Active 0xF3030000 IDT/RCRAW compressor/decompressor (still-capture=on,
@@ -4155,17 +5482,112 @@ static bool sony_a6400_still_capture;
  *       0x00050004 DecompressRaw -> unpacks cRAW2 blocks, reply 0x00050000
  *   - +0x100 clear, +0x104 factor (W1C), +0x108 mask -> GIC IRQ 88
  */
+static const hwaddr rcraw_idt_bank_base[7] = {
+    0x0100, 0x0140, 0x0200, 0x0300, 0x0400, 0x0500, 0x0600,
+};
+
 typedef struct Cxd90045RcrawIdtState {
     MemoryRegion mr;
-    qemu_irq irq88;
+    qemu_irq irqs[7]; /* GIC IRQs 88..94 */
+    QEMUTimer *ch_timer;
     uint32_t regs[0x10000 >> 2];
-    uint32_t factor_104;
-    uint32_t mask_108;
+    uint32_t factor[7];
+    uint32_t mask[7];
+    uint32_t pending_ch_mask;
 } Cxd90045RcrawIdtState;
 
 static void cxd90045_rcraw_idt_update_irq(Cxd90045RcrawIdtState *s)
 {
-    qemu_set_irq(s->irq88, (s->factor_104 & s->mask_108) != 0);
+    for (unsigned i = 0; i < 7; i++) {
+        if (s->irqs[i]) {
+            qemu_set_irq(s->irqs[i], (s->factor[i] & s->mask[i]) != 0);
+        }
+    }
+}
+
+static bool rcraw_pa_valid(uint32_t pa, size_t len)
+{
+    if (pa >= 0x04000000u && (uint64_t)pa + len <= 0x40000000ULL) {
+        return true;
+    }
+    if (pa >= CXD90045_RAM1_BASE &&
+        (uint64_t)pa + len <= CXD90045_RAM1_BASE + CXD90045_RAM1_SIZE) {
+        return true;
+    }
+    return false;
+}
+
+static bool cxd90045_rcraw_idt_fill_opd_result(uint32_t out_pa)
+{
+    if (!rcraw_pa_valid(out_pa, 0x1000)) {
+        return false;
+    }
+
+    uint8_t buf[0x1000] = {0};
+    for (unsigned i = 0; i < 99; i++) {
+        uint8_t *cell = buf + i * 12;
+        stw_le_p(cell + 0, 64u);
+        stw_le_p(cell + 2, 64u);
+        stl_le_p(cell + 4, 64u * 0x0800u);
+        stl_le_p(cell + 8, 64u * 0x0800u);
+
+        stw_le_p(buf + 0x538 + i * 2, 0x0800u);
+        stl_le_p(buf + 0x600 + i * 4, 0x0800u);
+
+        uint8_t *s16 = buf + 0x78C + i * 16;
+        stw_le_p(s16 + 0, 0x0800u);
+        stl_le_p(s16 + 4, 0x0400u);
+        stl_le_p(s16 + 8, 64u);
+        stl_le_p(s16 + 12, 0x0400u);
+
+        uint8_t *p2 = buf + 0xDBC + i * 4;
+        stw_le_p(p2 + 0, 0x0800u);
+        stw_le_p(p2 + 2, 0x0800u);
+    }
+    return address_space_write(&address_space_memory, out_pa,
+                               MEMTXATTRS_UNSPECIFIED, buf,
+                               sizeof(buf)) == MEMTX_OK;
+}
+
+static void cxd90045_rcraw_idt_fire_ch(Cxd90045RcrawIdtState *s, uint32_t ch)
+{
+    s->regs[0x000C >> 2] &= ~(ch & ((1u << 2) | (1u << 3) | (1u << 4)));
+    qemu_log_mask(LOG_UNIMP, "cxd90045.rcraw-idt: ch_cb fire ch=0x%x\n", ch);
+    /* +0x00C bit 2 -> bank 3 (+0x300, IRQ 91); bit 3 -> bank 4 (IRQ 92); bit 4 -> bank 5 (IRQ 93) */
+    if (ch & (1u << 2)) {
+        uint32_t cap_out = s->regs[0x155C >> 2];
+        uint32_t ee_out = s->regs[0x109C >> 2];
+        qemu_log_mask(LOG_UNIMP,
+                      "cxd90045.rcraw-idt: idtsa ch2 in=0x%08x cap_out=0x%08x ee_out=0x%08x\n",
+                      s->regs[0x1558 >> 2], cap_out, ee_out);
+        if (cxd90045_rcraw_idt_fill_opd_result(cap_out)) {
+            s->regs[0x1578 >> 2] = 0x1000u;
+        }
+        if (ee_out != cap_out && cxd90045_rcraw_idt_fill_opd_result(ee_out)) {
+            s->regs[0x10B8 >> 2] = 0x1000u;
+        }
+        s->factor[3] |= 0x01u;
+    }
+    if (ch & (1u << 3)) {
+        s->factor[4] |= 0x01u;
+    }
+    if (ch & (1u << 4)) {
+        s->factor[5] |= 0x01u;
+    }
+    uint32_t fdt_slots = (ch >> 8) & 0xFu;
+    if (fdt_slots) {
+        s->factor[1] |= fdt_slots;
+    }
+    cxd90045_rcraw_idt_update_irq(s);
+}
+
+static void cxd90045_rcraw_idt_ch_cb(void *opaque)
+{
+    Cxd90045RcrawIdtState *s = opaque;
+    uint32_t ch = s->pending_ch_mask;
+
+    s->pending_ch_mask = 0;
+    cxd90045_rcraw_idt_fire_ch(s, ch);
 }
 
 static void cxd90045_rcraw_idt_exec(Cxd90045RcrawIdtState *s)
@@ -4174,88 +5596,157 @@ static void cxd90045_rcraw_idt_exec(Cxd90045RcrawIdtState *s)
 
     if (cmd == 0x00040000u) {
         s->regs[0x120 >> 2] = 0x00040000u;
+        s->factor[0] |= 0x01u;
+    } else if (cmd == 0x00040001u) {
+        s->regs[0x120 >> 2] = 0x00040001u;
+        s->factor[0] |= 0x02u;
     } else if ((cmd & 0xFFFFFFFEu) == 0x00060000u) {
         uint32_t dst_pa = s->regs[0x1180 >> 2];
-        if (dst_pa < 0x04000000u || dst_pa >= 0x40000000u) {
+        if (!rcraw_pa_valid(dst_pa, 1)) {
             dst_pa = s->regs[0x1164 >> 2];
         }
         uint32_t w_px = 6000, h_ln = 4000;
         size_t total_bytes = (size_t)w_px * h_ln; /* 1 byte/px in ARW 2.3 cRAW2 */
-        if (dst_pa >= 0x04000000u &&
-            (uint64_t)dst_pa + total_bytes <= 0x40000000ULL) {
-            static const uint16_t bars[8][3] = {
-                { 14800, 14800, 14800 }, { 14800, 14800,  1024 },
-                {  1024, 14800, 14800 }, {  1024, 14800,  1024 },
-                { 14800,  1024, 14800 }, { 14800,  1024,  1024 },
-                {  1024,  1024, 14800 }, {  1024,  1024,  1024 },
-            };
-            g_autofree uint8_t *crow = g_malloc(w_px);
-            for (uint32_t y = 0; y < h_ln; y++) {
-                for (uint32_t x = 0; x < w_px; x += 16) {
-                    uint16_t grp[16];
-                    unsigned bar = ((x + 8) * 8) / w_px;
-                    for (unsigned i = 0; i < 16; i++) {
-                        unsigned px = x + i;
-                        if ((y & 1) == 0) {
-                            grp[i] = (px & 1) ? bars[bar][1] : bars[bar][0];
-                        } else {
-                            grp[i] = (px & 1) ? bars[bar][2] : bars[bar][1];
-                        }
+        qemu_log_mask(LOG_UNIMP,
+                      "cxd90045.rcraw-idt: exec cmd=0x%08x dst=0x%08x bytes=%zu\n",
+                      cmd, dst_pa, total_bytes);
+        if (!rcraw_pa_valid(dst_pa, total_bytes)) {
+            qemu_log_mask(LOG_GUEST_ERROR,
+                          "cxd90045.rcraw-idt: invalid cRAW2 dst=0x%08x bytes=%zu\n",
+                          dst_pa, total_bytes);
+            s->regs[0x13F0 >> 2] = 0;
+            return;
+        }
+        static const uint16_t bars[8][3] = {
+            { 14800, 14800, 14800 }, { 14800, 14800,  1024 },
+            {  1024, 14800, 14800 }, {  1024, 14800,  1024 },
+            { 14800,  1024, 14800 }, { 14800,  1024,  1024 },
+            {  1024,  1024, 14800 }, {  1024,  1024,  1024 },
+        };
+        g_autofree uint8_t *crow = g_malloc(w_px);
+        for (uint32_t y = 0; y < h_ln; y++) {
+            for (uint32_t x = 0; x < w_px; x += 16) {
+                uint16_t grp[16];
+                unsigned bar = ((x + 8) * 8) / w_px;
+                for (unsigned i = 0; i < 16; i++) {
+                    unsigned px = x + i;
+                    if ((y & 1) == 0) {
+                        grp[i] = (px & 1) ? bars[bar][1] : bars[bar][0];
+                    } else {
+                        grp[i] = (px & 1) ? bars[bar][2] : bars[bar][1];
                     }
-                    cxd90045_craw2_pack_block16(grp, crow + x);
                 }
-                address_space_write(&address_space_memory,
-                                    (hwaddr)dst_pa + (uint64_t)y * w_px,
-                                    MEMTXATTRS_UNSPECIFIED, crow, w_px);
+                cxd90045_craw2_pack_block16(grp, crow + x);
+            }
+            hwaddr row_pa = (hwaddr)dst_pa + (uint64_t)y * w_px;
+            MemTxResult res = address_space_write(&address_space_memory,
+                                                  row_pa,
+                                                  MEMTXATTRS_UNSPECIFIED,
+                                                  crow, w_px);
+            if (res != MEMTX_OK) {
+                qemu_log_mask(LOG_GUEST_ERROR,
+                              "cxd90045.rcraw-idt: cRAW2 write failed row=%u pa=0x%"
+                              HWADDR_PRIx " res=%d\n",
+                              y, row_pa, res);
+                s->regs[0x13F0 >> 2] = 0;
+                return;
             }
         }
         s->regs[0x13F0 >> 2] = (uint32_t)total_bytes;
         s->regs[0x120 >> 2] = cmd & ~0xF0u;
+        s->factor[0] |= 0x01u;
+    } else if ((cmd & 0xFFFF00FFu) == 0x00050003u) {
+        s->regs[0x120 >> 2] = cmd & ~0xF0u;
+        s->factor[0] |= 0x03u;
+        uint32_t slots = (s->regs[0x13F0 >> 2] ? 1u : 0u) |
+                         (s->regs[0x13F4 >> 2] ? 2u : 0u);
+        if (slots) {
+            s->pending_ch_mask |= (slots << 8);
+            timer_mod(s->ch_timer,
+                      qemu_clock_get_ns(QEMU_CLOCK_VIRTUAL) + 500 * SCALE_US);
+        }
     } else if (cmd == 0x00050004u) {
-        s->regs[0x120 >> 2] = 0x00050000u;
+        s->regs[0x120 >> 2] = 0x00050004u;
+        s->factor[0] |= 0x04u;
+        if (s->regs[0x13F8 >> 2] != 0) {
+            s->pending_ch_mask |= (0x4u << 8);
+            timer_mod(s->ch_timer,
+                      qemu_clock_get_ns(QEMU_CLOCK_VIRTUAL) + 500 * SCALE_US);
+        }
+    } else if ((cmd & 0xFFFF00FFu) == 0x00060007u) {
+        s->regs[0x120 >> 2] = cmd & ~0xF0u;
+        s->factor[0] |= 0x06u;
+        if (s->regs[0x13FC >> 2] != 0) {
+            s->pending_ch_mask |= (0x8u << 8);
+            timer_mod(s->ch_timer,
+                      qemu_clock_get_ns(QEMU_CLOCK_VIRTUAL) + 500 * SCALE_US);
+        }
+    } else if (cmd == 0x00070009u) {
+        s->regs[0x120 >> 2] = 0x00070009u;
+        s->factor[0] |= 0x07u;
+    } else if (cmd == 0x0007000Au) {
+        s->regs[0x120 >> 2] = 0x0007000Au;
+        s->factor[0] |= 0x08u;
+    } else if (cmd == 0x0007000Cu) {
+        s->regs[0x120 >> 2] = 0x0007000Cu;
+        s->factor[0] |= 0x0Au;
     } else {
         /* Preserve E0702 non-still OPD/TOP baseline without spurious IRQ 88 */
         return;
     }
-    s->factor_104 |= 0x01u;
     cxd90045_rcraw_idt_update_irq(s);
+}
+
+static int rcraw_idt_bank_for_off(hwaddr w, hwaddr *reg_off)
+{
+    for (unsigned i = 0; i < 7; i++) {
+        hwaddr b = rcraw_idt_bank_base[i];
+        if (w >= b && w < b + 0x0C) {
+            *reg_off = w - b;
+            return (int)i;
+        }
+    }
+    return -1;
 }
 
 static uint64_t cxd90045_rcraw_idt_read(void *opaque, hwaddr off, unsigned sz)
 {
     Cxd90045RcrawIdtState *s = opaque;
     hwaddr w = off & ~3ULL;
+    hwaddr breg = 0;
     uint32_t v = 0;
 
-    switch (w) {
-    case 0x0104:
-        v = s->factor_104;
-        break;
-    case 0x0108:
-        v = s->mask_108;
-        break;
-    case 0x0004:
-    case 0x000C:
-    case 0x0110:
-    case 0x0120:
-    case 0x1090:
-    case 0x1094:
-    case 0x10A8:
-    case 0x10AC:
-    case 0x10B8:
-    case 0x10C0:
-    case 0x10C4:
-    case 0x10F8:
-    case 0x1180:
-    case 0x13F0:
-    case 0x17C0:
-    case 0x17C8:
+    int bank = rcraw_idt_bank_for_off(w, &breg);
+    if (bank >= 0) {
+        if (breg == 0x04) {
+            v = s->factor[bank];
+        } else if (breg == 0x08) {
+            v = s->mask[bank];
+        } else {
+            v = 0;
+        }
+        return (v >> ((off & 3) * 8)) &
+               (sz >= 4 ? 0xFFFFFFFFU : ((1U << (sz * 8)) - 1));
+    }
+
+    if (w >= 0x1000 && w < 0x2000) {
         v = s->regs[w >> 2];
-        break;
-    default:
-        /* Self-clearing reset/trigger/status words (E0702 ZERO contract) */
-        v = 0;
-        break;
+    } else {
+        switch (w) {
+        case 0x0004:
+        case 0x000C:
+        case 0x0110:
+        case 0x0120:
+        case 0x0128:
+        case 0x0150:
+        case 0x0164:
+            v = s->regs[w >> 2];
+            break;
+        default:
+            /* Self-clearing reset/trigger/status words (E0702 ZERO contract) */
+            v = 0;
+            break;
+        }
     }
     return (v >> ((off & 3) * 8)) & (sz >= 4 ? 0xFFFFFFFFU : ((1U << (sz * 8)) - 1));
 }
@@ -4265,23 +5756,71 @@ static void cxd90045_rcraw_idt_write(void *opaque, hwaddr off, uint64_t val,
 {
     Cxd90045RcrawIdtState *s = opaque;
     hwaddr w = off & ~3ULL;
-    uint32_t v = (uint32_t)val;
+    hwaddr breg = 0;
+    unsigned sh = (off & 3) * 8;
+    uint32_t m = sz >= 4 ? 0xFFFFFFFFU : ((1U << (sz * 8)) - 1) << sh;
+    uint32_t wv = ((uint32_t)val << sh) & m;
 
-    if (w == 0x0100 || w == 0x0104) {
-        s->factor_104 &= ~v;
+    if (w == 0x0100) {
+        s->factor[0] &= ~wv;
         cxd90045_rcraw_idt_update_irq(s);
         return;
     }
-    if (w == 0x0108) {
-        s->mask_108 = v;
+    int bank = rcraw_idt_bank_for_off(w, &breg);
+    if (bank >= 0 && (breg == 0x04 || breg == 0x08)) {
+        if (breg == 0x04) {
+            s->factor[bank] &= ~wv;
+        } else {
+            uint32_t v = (s->mask[bank] & ~m) | wv;
+            s->mask[bank] = v;
+            qemu_log_mask(LOG_UNIMP,
+                          "cxd90045.rcraw-idt: bank%d mask = 0x%08x (reg00C=0x%08x)\n",
+                          bank, v, s->regs[0x000C >> 2]);
+            if (v != 0 && bank >= 3 && bank <= 5 &&
+                (s->regs[0x000C >> 2] & (1u << (bank - 1)))) {
+                cxd90045_rcraw_idt_fire_ch(s, 1u << (bank - 1));
+                return;
+            }
+        }
         cxd90045_rcraw_idt_update_irq(s);
         return;
     }
+    uint32_t v = wv;
     if ((w >> 2) < ARRAY_SIZE(s->regs)) {
+        v = (s->regs[w >> 2] & ~m) | wv;
         s->regs[w >> 2] = v;
     }
-    if (w == 0x000C && (v & 1u)) {
-        cxd90045_rcraw_idt_exec(s);
+    if (w == 0x0110) {
+        qemu_log_mask(LOG_UNIMP, "cxd90045.rcraw-idt: wr +0x110 cmd = 0x%08x\n", v);
+    }
+    if (w == 0x000C) {
+        qemu_log_mask(LOG_UNIMP,
+                      "cxd90045.rcraw-idt: wr +0x00C = 0x%08x (m3=0x%x m4=0x%x m5=0x%x)\n",
+                      wv, s->mask[3], s->mask[4], s->mask[5]);
+        if (wv & 1u) {
+            cxd90045_rcraw_idt_exec(s);
+        }
+        if (wv & (1u << 16)) {
+            uint32_t cmd_b = s->regs[0x150 >> 2];
+            if (cmd_b == 0x00050005u) {
+                s->regs[0x164 >> 2] = 0x00050005u;
+                s->factor[0] |= 0x05u;
+                cxd90045_rcraw_idt_update_irq(s);
+            }
+        }
+        uint32_t trig = 0;
+        if ((wv & (1u << 2)) && s->mask[3]) {
+            trig |= (1u << 2);
+        }
+        if ((wv & (1u << 3)) && s->mask[4]) {
+            trig |= (1u << 3);
+        }
+        if ((wv & (1u << 4)) && s->mask[5]) {
+            trig |= (1u << 4);
+        }
+        if (trig) {
+            cxd90045_rcraw_idt_fire_ch(s, trig);
+        }
     }
 }
 
@@ -4293,10 +5832,251 @@ static const MemoryRegionOps cxd90045_rcraw_idt_ops = {
     .impl = { .min_access_size = 1, .max_access_size = 4 },
 };
 
+static void cxd90045_rcraw_idt_reset(void *opaque)
+{
+    Cxd90045RcrawIdtState *s = opaque;
+
+    timer_del(s->ch_timer);
+    memset(s->regs, 0, sizeof(s->regs));
+    memset(s->factor, 0, sizeof(s->factor));
+    memset(s->mask, 0, sizeof(s->mask));
+    s->pending_ch_mask = 0;
+    cxd90045_rcraw_idt_update_irq(s);
+}
+
+static const VMStateDescription vmstate_cxd_rcraw_idt = {
+    .name = "cxd90045-rcraw-idt",
+    .version_id = 1,
+    .minimum_version_id = 1,
+    .fields = (const VMStateField[]) {
+        VMSTATE_UINT32_ARRAY(regs, Cxd90045RcrawIdtState, 0x10000 >> 2),
+        VMSTATE_UINT32_ARRAY(factor, Cxd90045RcrawIdtState, 7),
+        VMSTATE_UINT32_ARRAY(mask, Cxd90045RcrawIdtState, 7),
+        VMSTATE_UINT32(pending_ch_mask, Cxd90045RcrawIdtState),
+        VMSTATE_TIMER_PTR(ch_timer, Cxd90045RcrawIdtState),
+        VMSTATE_END_OF_LIST()
+    }
+};
+
+/*
+ * Stateful PRC (0xF3040000..0xF30402FF, opt-in when clkrst-model=on,
+ * priority -450 above cxd90045.f304 -600).
+ * av-cam.bin PRC stop (0x637794a0) writes 0 to +0x100 (PRC_EN) and polls
+ * +0x110 (PRC_RUN) == 0 via 0x63cd5f14 -> 0x637796bc. Under the static L0108
+ * RF rule on +0x110, writing 0 to +0x100 never cleared +0x110, stalling
+ * EE_STOP (0x010e) on CPU#2/#3.
+ */
+typedef struct Cxd90045Prc {
+    MemoryRegion mr;
+    qemu_irq irq;
+    QEMUTimer *done_timer;
+    uint32_t irq_status;
+    uint32_t irq_enable;
+    uint32_t enabled;
+    uint32_t cfg_108;
+    uint32_t run_110;
+    uint32_t cfg_120;
+    uint32_t reg_200;
+    uint32_t reg_284;
+    uint32_t reg_288;
+} Cxd90045Prc;
+
+static void cxd90045_prc_update_irq(Cxd90045Prc *s)
+{
+    if (s->irq) {
+        qemu_set_irq(s->irq, (s->irq_status & s->irq_enable) != 0);
+    }
+}
+
+static void cxd90045_prc_done_cb(void *opaque)
+{
+    Cxd90045Prc *s = opaque;
+
+    s->run_110 &= ~1u;
+    if (s->enabled) {
+        s->irq_status |= 0x2u;
+    }
+    cxd90045_prc_update_irq(s);
+}
+
+static void cxd90045_prc_reset(void *opaque)
+{
+    Cxd90045Prc *s = opaque;
+
+    if (s->done_timer) {
+        timer_del(s->done_timer);
+    }
+    s->irq_status = 0;
+    s->irq_enable = 0;
+    s->enabled = 0;
+    s->cfg_108 = 0;
+    s->run_110 = 0;
+    s->cfg_120 = 0;
+    s->reg_200 = 0;
+    s->reg_284 = 0;
+    s->reg_288 = 0;
+    if (s->irq) {
+        qemu_irq_lower(s->irq);
+    }
+}
+
+static uint64_t cxd90045_prc_read(void *opaque, hwaddr offset, unsigned size)
+{
+    Cxd90045Prc *s = opaque;
+
+    switch (offset) {
+    case 0x000:
+    case 0x100: /* L0108 Z0.0100_reads_zero */
+    case 0x11C:
+    case 0x124:
+    case 0x128:
+    case 0x12C:
+    case 0x130:
+    case 0x134:
+    case 0x138:
+    case 0x13C:
+        return 0;
+    case 0x004:
+        return s->irq_status & 0xFu;
+    case 0x008:
+        return s->irq_enable & 0xFu;
+    case 0x108:
+        return s->cfg_108;
+    case 0x110:
+        return s->run_110;
+    case 0x120:
+        return s->cfg_120;
+    case 0x200:
+        return s->reg_200;
+    case 0x284:
+        return s->reg_284;
+    case 0x288:
+        return s->reg_288;
+    default:
+        qemu_log_mask(LOG_UNIMP, "cxd90045.prc: unmodelled read at +0x%"
+                      HWADDR_PRIx "\n", offset);
+        return 0;
+    }
+}
+
+static void cxd90045_prc_write(void *opaque, hwaddr offset, uint64_t value,
+                               unsigned size)
+{
+    Cxd90045Prc *s = opaque;
+    uint32_t v = (uint32_t)value;
+
+    switch (offset) {
+    case 0x000:
+        if (v & 0xFu) {
+            s->irq_status |= (v & 0xFu);
+            cxd90045_prc_update_irq(s);
+        }
+        return;
+    case 0x004:
+        s->irq_status &= ~(v & 0xFu);
+        cxd90045_prc_update_irq(s);
+        return;
+    case 0x008:
+        s->irq_enable = v & 0xFu;
+        cxd90045_prc_update_irq(s);
+        return;
+    case 0x11C:
+    case 0x124:
+    case 0x128:
+    case 0x12C:
+    case 0x130:
+    case 0x134:
+    case 0x138:
+    case 0x13C:
+        return;
+    case 0x100:
+        s->enabled = v & 1u;
+        if (!s->enabled) {
+            if (s->done_timer) {
+                timer_del(s->done_timer);
+            }
+            s->run_110 &= ~1u;
+        }
+        return;
+    case 0x108:
+        s->cfg_108 = v;
+        return;
+    case 0x110:
+        s->run_110 = v;
+        if (s->enabled && (v & 1u)) {
+            if (s->done_timer) {
+                timer_mod(s->done_timer,
+                          qemu_clock_get_ns(QEMU_CLOCK_VIRTUAL) +
+                          200 * SCALE_US);
+            }
+        } else if (s->done_timer) {
+            timer_del(s->done_timer);
+        }
+        return;
+    case 0x120:
+        s->cfg_120 = v;
+        return;
+    case 0x200:
+        s->reg_200 = v & 0x6u;
+        return;
+    case 0x284:
+        s->reg_284 = v & (1u << 30);
+        return;
+    case 0x288:
+        s->reg_288 = v & (1u << 31);
+        return;
+    default:
+        qemu_log_mask(LOG_UNIMP, "cxd90045.prc: unmodelled write +0x%"
+                      HWADDR_PRIx " = 0x%x\n", offset, v);
+        return;
+    }
+}
+
+static const MemoryRegionOps cxd90045_prc_ops = {
+    .read = cxd90045_prc_read,
+    .write = cxd90045_prc_write,
+    .endianness = DEVICE_LITTLE_ENDIAN,
+    .valid = { .min_access_size = 4, .max_access_size = 4 },
+    .impl = { .min_access_size = 4, .max_access_size = 4 },
+};
+
+static int cxd90045_prc_post_load(void *opaque, int version_id)
+{
+    Cxd90045Prc *s = opaque;
+
+    cxd90045_prc_update_irq(s);
+    return 0;
+}
+
+static const VMStateDescription vmstate_cxd_prc = {
+    .name = "cxd90045-prc",
+    .version_id = 2,
+    .minimum_version_id = 2,
+    .post_load = cxd90045_prc_post_load,
+    .fields = (const VMStateField[]) {
+        VMSTATE_UINT32(irq_status, Cxd90045Prc),
+        VMSTATE_UINT32(irq_enable, Cxd90045Prc),
+        VMSTATE_UINT32(enabled, Cxd90045Prc),
+        VMSTATE_UINT32(cfg_108, Cxd90045Prc),
+        VMSTATE_UINT32(run_110, Cxd90045Prc),
+        VMSTATE_UINT32(cfg_120, Cxd90045Prc),
+        VMSTATE_UINT32(reg_200, Cxd90045Prc),
+        VMSTATE_UINT32(reg_284, Cxd90045Prc),
+        VMSTATE_UINT32(reg_288, Cxd90045Prc),
+        VMSTATE_TIMER_PTR(done_timer, Cxd90045Prc),
+        VMSTATE_END_OF_LIST()
+    }
+};
+
 /*
  * Post-boot Sub-Micro CAIF shutter/exposure command state machine
  * (av-cam CaptureUtilityCAIF.cpp 0x6375a9e4..0x6375df98, enabled when
  * still-capture=on).
+ * Exact Backup.bin GPIO mapping (av-cam.bin 0x6374ce3c / setting.tar):
+ *   S2REQ      F90455/56 = P7.15 (cmd=0/3)
+ *   EXP_READY  F9045D/5E = P7.14 (cmd=2/7)
+ *   READ_START F90457/58 = P7.13 (cmd=5/6)
+ *   EXP_IRQ    F90200/01 = P1.2  (ISR 0x6374c6a0, GIC IRQ 139)
  */
 typedef struct CaifMsg {
     uint8_t cat;
@@ -4311,20 +6091,111 @@ typedef struct Cxd90045CaifState {
     bool rx_active;
     bool rx_hdr_sent;
     uint16_t rx_rem;
+    bool tx_active;
+    uint16_t tx_rem;
     uint8_t cur_cat;
     uint8_t cur_sub;
     uint16_t cur_len;
     int last_s2req;
-    int last_exp_ready;
-    int last_read_start;
+    int last_exp_ready[2];
+    int last_read_start[2];
     int exp_pulse_step;
     QEMUTimer *strobe_timer;
     QEMUTimer *exp_timer;
-    DeviceState *sg_dev;
 } Cxd90045CaifState;
 
 static Cxd90045CaifState *sony_a6400_caif;
 static DeviceState *sony_a6400_frames_split;
+static DeviceState *sony_a6400_fe_dev;
+
+static void cxd90045_caif_reset(void *opaque)
+{
+    Cxd90045CaifState *c = opaque;
+
+    timer_del(c->strobe_timer);
+    timer_del(c->exp_timer);
+    memset(c->queue, 0, sizeof(c->queue));
+    c->q_head = 0;
+    c->q_tail = 0;
+    c->rx_active = false;
+    c->rx_hdr_sent = false;
+    c->rx_rem = 0;
+    c->tx_active = false;
+    c->tx_rem = 0;
+    c->cur_cat = 0;
+    c->cur_sub = 0;
+    c->cur_len = 0;
+    c->last_s2req = 0;
+    c->last_exp_ready[0] = 0;
+    c->last_exp_ready[1] = 0;
+    c->last_read_start[0] = 0;
+    c->last_read_start[1] = 0;
+    c->exp_pulse_step = 0;
+    sony_a6400_caif_rx_active = false;
+    sony_a6400_caif_tx_active = false;
+    sony_a6400_sm_in_pulse = false;
+}
+
+static int cxd90045_caif_post_load(void *opaque, int version_id)
+{
+    Cxd90045CaifState *c = opaque;
+
+    (void)version_id;
+    if (c->q_head >= ARRAY_SIZE(c->queue) || c->q_tail >= ARRAY_SIZE(c->queue)) {
+        return -EINVAL;
+    }
+    sony_a6400_caif_rx_active = c->rx_active;
+    sony_a6400_caif_tx_active = c->tx_active;
+    return 0;
+}
+
+static bool sony_a6400_caif_is_busy(void)
+{
+    return sony_a6400_caif_rx_active || sony_a6400_caif_tx_active ||
+           (sony_a6400_caif &&
+            (sony_a6400_caif->q_head != sony_a6400_caif->q_tail ||
+             sony_a6400_caif->last_s2req != 0));
+}
+
+static const VMStateDescription vmstate_cxd_caif_msg = {
+    .name = "cxd90045-caif-msg",
+    .version_id = 1,
+    .minimum_version_id = 1,
+    .fields = (const VMStateField[]) {
+        VMSTATE_UINT8(cat, CaifMsg),
+        VMSTATE_UINT8(subcmd, CaifMsg),
+        VMSTATE_UINT16(len, CaifMsg),
+        VMSTATE_END_OF_LIST()
+    }
+};
+
+static const VMStateDescription vmstate_cxd_caif = {
+    .name = "cxd90045-caif",
+    .version_id = 1,
+    .minimum_version_id = 1,
+    .post_load = cxd90045_caif_post_load,
+    .fields = (const VMStateField[]) {
+        VMSTATE_STRUCT_ARRAY(queue, Cxd90045CaifState, 16, 1,
+                             vmstate_cxd_caif_msg, CaifMsg),
+        VMSTATE_UINT32(q_head, Cxd90045CaifState),
+        VMSTATE_UINT32(q_tail, Cxd90045CaifState),
+        VMSTATE_BOOL(rx_active, Cxd90045CaifState),
+        VMSTATE_BOOL(rx_hdr_sent, Cxd90045CaifState),
+        VMSTATE_UINT16(rx_rem, Cxd90045CaifState),
+        VMSTATE_BOOL(tx_active, Cxd90045CaifState),
+        VMSTATE_UINT16(tx_rem, Cxd90045CaifState),
+        VMSTATE_UINT8(cur_cat, Cxd90045CaifState),
+        VMSTATE_UINT8(cur_sub, Cxd90045CaifState),
+        VMSTATE_UINT16(cur_len, Cxd90045CaifState),
+        VMSTATE_INT32(last_s2req, Cxd90045CaifState),
+        VMSTATE_INT32_ARRAY(last_exp_ready, Cxd90045CaifState, 2),
+        VMSTATE_INT32_ARRAY(last_read_start, Cxd90045CaifState, 2),
+        VMSTATE_INT32(exp_pulse_step, Cxd90045CaifState),
+        VMSTATE_TIMER_PTR(strobe_timer, Cxd90045CaifState),
+        VMSTATE_TIMER_PTR(exp_timer, Cxd90045CaifState),
+        VMSTATE_END_OF_LIST()
+    }
+};
 
 static void caif_pulse_strobe(Cxd90045CaifState *c, int64_t delay_us)
 {
@@ -4334,12 +6205,28 @@ static void caif_pulse_strobe(Cxd90045CaifState *c, int64_t delay_us)
 
 static void caif_strobe_tick(void *opaque)
 {
-    /* Pulse P0.8 (SM_STROBE, IRQ 129) high then low on nextsubmicro tick */
-    qemu_set_irq(qdev_get_gpio_in(sony_a6400_gpio, CXD90045_SM_STROBE_LINE), 1);
-    qemu_set_irq(qdev_get_gpio_in(sony_a6400_gpio, CXD90045_SM_STROBE_LINE), 0);
+    Cxd90045CaifState *c = opaque;
+
+    if (!c || ((!c->rx_active || c->rx_hdr_sent) && !c->tx_active)) {
+        return;
+    }
+
+    if (c->rx_active && !c->rx_hdr_sent) {
+        qemu_set_irq(qdev_get_gpio_in(sony_a6400_gpio, CXD90045_SM_REQ_LINE), 1);
+    }
+
+    /* Single-edge toggle on P0.8 (SM_STROBE, IRQ 129) */
+    sony_a6400_sm_step ^= 1;
+    qemu_log_mask(LOG_UNIMP, "cxd90045.caif: strobe_tick step=%d\n",
+                  sony_a6400_sm_step);
+    qemu_set_irq(qdev_get_gpio_in(sony_a6400_gpio, CXD90045_SM_STROBE_LINE),
+                 sony_a6400_sm_step);
+    if ((c->rx_active && !c->rx_hdr_sent) || c->tx_active) {
+        caif_pulse_strobe(c, 10000);
+    }
 }
 
-static void caif_kick_next_rx(Cxd90045CaifState *c)
+static void caif_kick_next_rx(Cxd90045CaifState *c, int64_t delay_us)
 {
     if (c->rx_active || c->q_head == c->q_tail) {
         return;
@@ -4353,9 +6240,8 @@ static void caif_kick_next_rx(Cxd90045CaifState *c)
     c->cur_sub = m.subcmd;
     c->cur_len = m.len;
     c->rx_rem = m.len;
-    /* Assert P2.5 (SM_REQ = 1) and pulse P0.8 (IRQ 129) */
-    qemu_set_irq(qdev_get_gpio_in(sony_a6400_gpio, CXD90045_SM_REQ_LINE), 1);
-    caif_pulse_strobe(c, 150);
+    /* Assert P2.5 (SM_REQ = 1) atomically on strobe_tick after delay_us gap */
+    caif_pulse_strobe(c, delay_us);
 }
 
 static void caif_enqueue(Cxd90045CaifState *c, uint8_t cat, uint8_t sub,
@@ -4363,11 +6249,14 @@ static void caif_enqueue(Cxd90045CaifState *c, uint8_t cat, uint8_t sub,
 {
     unsigned next = (c->q_tail + 1) % ARRAY_SIZE(c->queue);
     if (next == c->q_head) {
+        qemu_log_mask(LOG_GUEST_ERROR,
+                      "cxd90045.caif: rx queue full, dropping (%u,%u len=%u)\n",
+                      cat, sub, len);
         return;
     }
     c->queue[c->q_tail] = (CaifMsg){ .cat = cat, .subcmd = sub, .len = len };
     c->q_tail = next;
-    caif_kick_next_rx(c);
+    caif_kick_next_rx(c, sony_a6400_sm_in_pulse ? 2000 : 500);
 }
 
 static void caif_exp_tick(void *opaque)
@@ -4376,54 +6265,149 @@ static void caif_exp_tick(void *opaque)
     int exp_line = 1 * 32 + 2; /* P1.2 exposure IRQ 139 */
 
     if (c->exp_pulse_step == 0) {
+        /* Leave P1.2 HIGH so av-cam ISR (0x6374c6a0) reads 1 -> CA_BEFORE_EXP */
         qemu_set_irq(qdev_get_gpio_in(sony_a6400_gpio, exp_line), 1);
-        qemu_set_irq(qdev_get_gpio_in(sony_a6400_gpio, exp_line), 0);
         c->exp_pulse_step = 1;
         timer_mod(c->exp_timer,
-                  qemu_clock_get_ns(QEMU_CLOCK_VIRTUAL) + 1000 * SCALE_US);
+                  qemu_clock_get_ns(QEMU_CLOCK_VIRTUAL) + 2000 * SCALE_US);
     } else if (c->exp_pulse_step == 1) {
-        qemu_set_irq(qdev_get_gpio_in(sony_a6400_gpio, exp_line), 1);
+        /* Falling edge so av-cam ISR (0x6374c6a0) reads 0 -> CA_EXP_END */
         qemu_set_irq(qdev_get_gpio_in(sony_a6400_gpio, exp_line), 0);
         c->exp_pulse_step = 2;
         timer_mod(c->exp_timer,
-                  qemu_clock_get_ns(QEMU_CLOCK_VIRTUAL) + 1000 * SCALE_US);
+                  qemu_clock_get_ns(QEMU_CLOCK_VIRTUAL) + 2000 * SCALE_US);
     } else {
-        caif_enqueue(c, 3, 3, 0x000A); /* (3, 3) START_END */
+        caif_enqueue(c, 3, 3, 0x000A);  /* (3, 3) START_END */
+        caif_enqueue(c, 3, 5, 0x0608);  /* (3, 5) CAP_DATA (1544 B) */
+        caif_enqueue(c, 3, 12, 0x000E); /* (3, 12) EBC (14 B) */
     }
 }
 
 static void caif_on_s2req_gpio(void *opaque, int n, int level)
 {
     Cxd90045CaifState *c = opaque;
-    if (c->last_s2req == 1 && level == 0) {
-        caif_enqueue(c, 3, 0, 0x0014); /* (3, 0) CAP_START */
-    }
+    int prev_s2req = c->last_s2req;
+
     c->last_s2req = level;
+    if (prev_s2req == 0 && level == 1) {
+        qemu_log_mask(LOG_UNIMP, "cxd90045.caif: s2req 0->1 -> enqueue (3,0)+(3,2)+(3,10)\n");
+        if (sony_a6400_sm_timer && !sony_a6400_sm_in_pulse) {
+            timer_mod(sony_a6400_sm_timer,
+                      qemu_clock_get_ns(QEMU_CLOCK_VIRTUAL) + 50 * SCALE_MS);
+        }
+        caif_enqueue(c, 3, 0, 0x0014); /* (3, 0) CAP_START */
+        caif_enqueue(c, 3, 2, 0x0060); /* (3, 2) exposure/shutter params */
+        caif_enqueue(c, 3, 10, 0x000A); /* (3, 10) post-setting ack */
+    } else if (prev_s2req == 1 && level == 0) {
+        qemu_log_mask(LOG_UNIMP, "cxd90045.caif: s2req 1->0 (CAP_REQ_CLR)\n");
+    }
 }
 
 static void caif_on_exp_ready_gpio(void *opaque, int n, int level)
 {
     Cxd90045CaifState *c = opaque;
-    if (c->last_exp_ready == 1 && level == 0) {
+    int idx = (n >= 0 && n < 2) ? n : 0;
+    if (c->last_exp_ready[idx] == 0 && level == 1) {
+        qemu_log_mask(LOG_UNIMP, "cxd90045.caif: exp_ready[%d] 0->1\n", idx);
         c->exp_pulse_step = 0;
         timer_mod(c->exp_timer,
                   qemu_clock_get_ns(QEMU_CLOCK_VIRTUAL) + 500 * SCALE_US);
     }
-    c->last_exp_ready = level;
+    c->last_exp_ready[idx] = level;
 }
 
 static void caif_on_read_start_gpio(void *opaque, int n, int level)
 {
     Cxd90045CaifState *c = opaque;
-    if (c->last_read_start == 1 && level == 0) {
+    int idx = (n >= 0 && n < 2) ? n : 0;
+    if (c->last_read_start[idx] == 0 && level == 1) {
+        qemu_log_mask(LOG_UNIMP, "cxd90045.caif: read_start[%d] 0->1 -> pulse frames_split\n", idx);
         if (sony_a6400_frames_split) {
             qemu_set_irq(qdev_get_gpio_in(sony_a6400_frames_split, 0), 1);
             qemu_set_irq(qdev_get_gpio_in(sony_a6400_frames_split, 0), 0);
         }
-        caif_enqueue(c, 3, 5, 0x0608);  /* (3, 5) CAP_DATA (1544 B) */
-        caif_enqueue(c, 3, 12, 0x000E); /* (3, 12) EBC (14 B) */
+        cxd90045_fe_kick_irq_banks(sony_a6400_fe_dev);
     }
-    c->last_read_start = level;
+    c->last_read_start[idx] = level;
+}
+
+typedef struct Cxd90045RcCore {
+    MemoryRegion mr;
+    uint32_t regs[0x1000 >> 2];
+} Cxd90045RcCore;
+
+static Cxd90045RcCore *sony_a6400_rc0_core;
+static DeviceState *sony_a6400_rc0_aif;
+
+static uint64_t cxd90045_rc_core_read(void *opaque, hwaddr off, unsigned size)
+{
+    Cxd90045RcCore *s = opaque;
+    hwaddr w = off & ~3ULL;
+    unsigned sh = (off & 3) * 8;
+    uint32_t v = (w < 0x1000) ? s->regs[w >> 2] : 0;
+
+    return size == 4 ? v : (v >> sh) & ((1U << (size * 8)) - 1);
+}
+
+static void cxd90045_rc_core_write(void *opaque, hwaddr off, uint64_t val,
+                                   unsigned size)
+{
+    Cxd90045RcCore *s = opaque;
+    hwaddr w = off & ~3ULL;
+    unsigned sh = (off & 3) * 8;
+    uint32_t m = size == 4 ? 0xFFFFFFFFU : ((1U << (size * 8)) - 1) << sh;
+    uint32_t v;
+
+    if (w >= 0x1000) {
+        return;
+    }
+    v = (s->regs[w >> 2] & ~m) | (((uint32_t)val << sh) & m);
+    if (w == 0x000C) {
+        s->regs[w >> 2] &= ~(((uint32_t)val << sh) & m);
+        return;
+    }
+    if (w == 0x0034) {
+        s->regs[w >> 2] = v & ~0x101U;
+        return;
+    }
+    s->regs[w >> 2] = v;
+}
+
+static const MemoryRegionOps cxd90045_rc_core_ops = {
+    .read = cxd90045_rc_core_read,
+    .write = cxd90045_rc_core_write,
+    .endianness = DEVICE_LITTLE_ENDIAN,
+    .valid = { .min_access_size = 1, .max_access_size = 4 },
+    .impl = { .min_access_size = 1, .max_access_size = 4 },
+};
+
+static void cxd90045_rc_core_reset(void *opaque)
+{
+    Cxd90045RcCore *s = opaque;
+    memset(s->regs, 0, sizeof(s->regs));
+}
+
+static const VMStateDescription vmstate_cxd_rc_core = {
+    .name = "cxd90045-rc-core",
+    .version_id = 1,
+    .minimum_version_id = 1,
+    .fields = (const VMStateField[]) {
+        VMSTATE_UINT32_ARRAY(regs, Cxd90045RcCore, 0x1000 >> 2),
+        VMSTATE_END_OF_LIST()
+    }
+};
+
+static void sony_a6400_on_fe_frame(void *opaque, int n, int level)
+{
+    (void)opaque;
+    (void)n;
+    if (level && sony_a6400_fe_dev) {
+        cxd90045_fe_kick_irq_banks(sony_a6400_fe_dev);
+    }
+    if (level && sony_a6400_movie_codec_hle && sony_a6400_rc0_core &&
+        sony_a6400_rc0_aif && (sony_a6400_rc0_core->regs[0x40 >> 2] & 0x2u)) {
+        cxd90045_aif_trigger_pipe1(sony_a6400_rc0_aif);
+    }
 }
 
 typedef struct Cxd90045ClkRstBank {
@@ -4461,7 +6445,9 @@ static void cxd90045_clkrst_bank_write(void *opaque, hwaddr off, uint64_t val,
     Cxd90045ClkRstBank *b = opaque;
     unsigned slot = (off & ~3ULL) >> 4;
     unsigned sub = (off & ~3ULL) & 0xFU;
-    uint32_t v = (uint32_t)val;
+    unsigned sh = (off & 3) * 8;
+    uint32_t m = sz >= 4 ? 0xFFFFFFFFU : ((1U << (sz * 8)) - 1) << sh;
+    uint32_t v = ((uint32_t)val << sh) & m;
 
     if (slot >= 64 || !((b->valid_slot_bitmap >> slot) & 1ULL)) {
         qemu_log_mask(LOG_UNIMP, "%s: unimp write +0x%03" HWADDR_PRIx
@@ -4469,13 +6455,13 @@ static void cxd90045_clkrst_bank_write(void *opaque, hwaddr off, uint64_t val,
         return;
     }
     if (sub == 0x0) {
-        b->val[slot] = v;
+        b->val[slot] = (b->val[slot] & ~m) | v;
     } else if (sub == 0x4) {
         b->val[slot] |= v;
     } else if (sub == 0x8) {
         b->val[slot] &= ~v;
     } else if (sub == 0xC) {
-        b->aux[slot] = v;
+        b->aux[slot] = (b->aux[slot] & ~m) | v;
     }
 }
 
@@ -4782,15 +6768,19 @@ static void sony_a6400_create_liveview_pipeline(MachineState *machine,
 
     sg = qdev_new(TYPE_CXD90045_CAMPIG);
     qdev_prop_set_bit(sg, "is-sg", true);
+    qdev_prop_set_bit(sg, "still-capture",
+                      sony_a6400_still_capture || sony_a6400_movie_codec_hle);
     qdev_prop_set_uint32(sg, "mmio-size", 0x2000);
     sysbus_realize_and_unref(SYS_BUS_DEVICE(sg), &error_fatal);
     sysbus_mmio_map_overlap(SYS_BUS_DEVICE(sg), 0, 0xF3120000ULL, -400);
     sysbus_connect_irq(SYS_BUS_DEVICE(sg), 0, pic[35 - 32]);
 
     frames = qdev_new(TYPE_SPLIT_IRQ);
-    qdev_prop_set_uint16(frames, "num-lines", ARRAY_SIZE(pig));
+    qdev_prop_set_uint16(frames, "num-lines", ARRAY_SIZE(pig) + 1);
     qdev_realize_and_unref(frames, NULL, &error_fatal);
     qdev_connect_gpio_out_named(sg, "frame", 0, qdev_get_gpio_in(frames, 0));
+    qdev_connect_gpio_out(frames, ARRAY_SIZE(pig),
+                          qemu_allocate_irq(sony_a6400_on_fe_frame, NULL, 0));
     sony_a6400_frames_split = frames;
 
     memory_region_init_io(sif_mmio, OBJECT(machine), &cxd90045_sif_ops,
@@ -4802,6 +6792,8 @@ static void sony_a6400_create_liveview_pipeline(MachineState *machine,
         hwaddr fe_base = 0xF3000000ULL + (hwaddr)u * 0x100000ULL;
 
         pig[u] = qdev_new(TYPE_CXD90045_CAMPIG);
+        qdev_prop_set_bit(pig[u], "still-capture",
+                          sony_a6400_still_capture || sony_a6400_movie_codec_hle);
         qdev_prop_set_uint32(pig[u], "mmio-size", 0x20000);
         sysbus_realize_and_unref(SYS_BUS_DEVICE(pig[u]), &error_fatal);
         cxd90045_campig_set_source(pig[u], &sony_a6400_lv_src);
@@ -4832,23 +6824,62 @@ static void sony_a6400_create_liveview_pipeline(MachineState *machine,
                                 core_regfiles[k].base, -400);
     }
 
+    if (sony_a6400_movie_codec_hle) {
+        Cxd90045RcCore *rc0_core = g_new0(Cxd90045RcCore, 1);
+        memory_region_init_io(&rc0_core->mr, NULL, &cxd90045_rc_core_ops,
+                              rc0_core, "cxd90045.rc0-core-movie", 0x1000);
+        memory_region_add_subregion_overlap(sysmem, 0xF3880000ULL,
+                                            &rc0_core->mr, -350);
+        qemu_register_reset(cxd90045_rc_core_reset, rc0_core);
+        vmstate_register(NULL, VMSTATE_INSTANCE_ID_ANY,
+                         &vmstate_cxd_rc_core, rc0_core);
+        sony_a6400_rc0_core = rc0_core;
+    }
+
     for (size_t k = 0; k < ARRAY_SIZE(aif_groups); k++) {
         DeviceState *aif = qdev_new(TYPE_CXD90045_AIF);
         bool fe_rcraw = (sony_a6400_still_capture &&
                          aif_groups[k].base == 0xF3020000ULL);
+        bool rc1_still = (sony_a6400_still_capture &&
+                          aif_groups[k].base == 0xF3981000ULL);
+        bool rcv_movie = ((sony_a6400_still_capture ||
+                           sony_a6400_movie_codec_hle) &&
+                          aif_groups[k].base == 0xF3501000ULL);
+        bool vfx_still = (sony_a6400_still_capture &&
+                          (aif_groups[k].base == 0xF30A1000ULL ||
+                           aif_groups[k].base == 0xF30B1000ULL ||
+                           aif_groups[k].base == 0xF31A1000ULL ||
+                           aif_groups[k].base == 0xF31B1000ULL ||
+                           aif_groups[k].base == 0xF31C1000ULL));
+        bool vfx_f380 = (sony_a6400_still_capture &&
+                         (aif_groups[k].base == 0xF3800000ULL ||
+                          aif_groups[k].base == 0xF3900000ULL));
+        uint32_t irq0_mask = vfx_f380 ? 0x000FFFFFu :
+                             ((rc1_still || rcv_movie || vfx_still)
+                              ? 0x000000FFu
+                              : aif_groups[k].irq0_mask);
+        int irq0 = vfx_f380 ? (aif_groups[k].base == 0xF3800000ULL ? 77 : 78)
+                            : aif_groups[k].irq0;
+        int32_t lv_ch = rc1_still ? -1 : aif_groups[k].lv_ch;
 
         qdev_prop_set_uint32(aif, "nch", aif_groups[k].nch);
-        qdev_prop_set_uint32(aif, "irq0-mask", aif_groups[k].irq0_mask);
-        qdev_prop_set_int32(aif, "liveview-ch", aif_groups[k].lv_ch);
+        qdev_prop_set_uint32(aif, "irq0-mask", irq0_mask);
+        if (rc1_still || rcv_movie) {
+            qdev_prop_set_uint32(aif, "irq1-mask", 0x0000FF00u);
+        }
+        qdev_prop_set_int32(aif, "liveview-ch", lv_ch);
+        qdev_prop_set_uint64(aif, "mmio-base", aif_groups[k].base);
         sysbus_realize_and_unref(SYS_BUS_DEVICE(aif), &error_fatal);
-        if (aif_groups[k].lv_ch >= 0) {
+        if (aif_groups[k].lv_ch >= 0 || rc1_still) {
             cxd90045_aif_set_source(aif, &sony_a6400_lv_src);
         }
         sysbus_mmio_map_overlap(SYS_BUS_DEVICE(aif), 0,
                                 aif_groups[k].base, -300);
-        if (aif_groups[k].irq0) {
-            sysbus_connect_irq(SYS_BUS_DEVICE(aif), 0,
-                               pic[aif_groups[k].irq0 - 32]);
+        if (aif_groups[k].base == 0xF3881000ULL) {
+            sony_a6400_rc0_aif = aif;
+        }
+        if (irq0) {
+            sysbus_connect_irq(SYS_BUS_DEVICE(aif), 0, pic[irq0 - 32]);
         }
         if (aif_groups[k].irq1) {
             sysbus_connect_irq(SYS_BUS_DEVICE(aif), 1,
@@ -4859,6 +6890,46 @@ static void sony_a6400_create_liveview_pipeline(MachineState *machine,
                 sysbus_connect_irq(SYS_BUS_DEVICE(aif), 2 + rch,
                                    pic[(70 + rch) - 32]);
             }
+        }
+    }
+
+    if (sony_a6400_still_capture || sony_a6400_movie_codec_hle) {
+        static const struct {
+            hwaddr base;
+            int irq;
+        } f381_units[] = {
+            { 0xF3810000ULL, 81 },
+            { 0xF3910000ULL, 82 },
+        };
+        static const struct {
+            const char *name;
+            hwaddr base;
+        } still_regfiles[] = {
+            { "cxd90045.f381-lut",  0xF3817000ULL },
+            { "cxd90045.f391-lut",  0xF3917000ULL },
+            { "cxd90045.vfx1-core", 0xF30B0000ULL },
+            { "cxd90045.vfx-f3801", 0xF3801000ULL },
+            { "cxd90045.vfx-f3901", 0xF3901000ULL },
+            { "cxd90045.vfx-f3802", 0xF3802000ULL },
+            { "cxd90045.vfx-f3902", 0xF3902000ULL },
+        };
+        for (size_t k = 0; k < ARRAY_SIZE(f381_units); k++) {
+            DeviceState *f381 = qdev_new(TYPE_CXD90045_F381);
+            qdev_prop_set_uint64(f381, "mmio-base", f381_units[k].base);
+            sysbus_realize_and_unref(SYS_BUS_DEVICE(f381), &error_fatal);
+            sysbus_mmio_map_overlap(SYS_BUS_DEVICE(f381), 0,
+                                    f381_units[k].base, -300);
+            sysbus_connect_irq(SYS_BUS_DEVICE(f381), 0,
+                               pic[f381_units[k].irq - 32]);
+        }
+        for (size_t k = 0; k < ARRAY_SIZE(still_regfiles); k++) {
+            DeviceState *rf = qdev_new("cxd90014-regfile");
+            qdev_prop_set_string(rf, "name", still_regfiles[k].name);
+            qdev_prop_set_uint64(rf, "size", 0x1000);
+            qdev_prop_set_uint64(rf, "base", still_regfiles[k].base);
+            sysbus_realize_and_unref(SYS_BUS_DEVICE(rf), &error_fatal);
+            sysbus_mmio_map_overlap(SYS_BUS_DEVICE(rf), 0,
+                                    still_regfiles[k].base, -400);
         }
     }
 }
@@ -4949,6 +7020,8 @@ static void sony_a6400_init_synthetic_submicro(uint8_t frames[384])
 }
 static DeviceState *sony_a6400_hdmi_cec_dev;
 static bool sony_a6400_sm_rail_on;
+static bool sony_a6400_sm_movie_0d09;
+static bool sony_a6400_sm_mode_0d20;
 
 static bool sony_a6400_submicro_frame_valid(const uint8_t frame[128])
 {
@@ -5008,6 +7081,136 @@ static void sony_a6400_submicro_init_rail_state(void)
     const uint8_t *status =
         sony_a6400_submicro_tlv(sony_a6400_sm_frames + 256, 0x03, 4);
     sony_a6400_sm_rail_on = status ? ((status[3] & BIT(0)) != 0) : false;
+    sony_a6400_sm_movie_0d09 = status ? ((status[1] & BIT(0)) != 0) : false;
+    sony_a6400_sm_mode_0d20 = status ? ((status[1] & BIT(6)) != 0) : false;
+}
+
+/*
+ * Opt-in sub-micro memory window (submicro-mem=on, default off).
+ *
+ * A CPU frame of type 0x41 is a sub-micro memory request: bytes 1..4 =
+ * micro address (LE), byte 5 = length (<= 0x78; bit 7 = write, data at
+ * 6..).  The micro answers in the same position of the NEXT exchange with
+ * type 0x40: bytes 1..4 address echo, byte 5 length, data at 6.. (a write is
+ * answered with length 0).  Contract and region table as modelled by the
+ * sony-a6000 (emulators/a6000 sony_a6000.c, from docs/reference/RE_REBOOT.md
+ * A.4 of that project) and qemu-a7c (sony_a7c.c) machines.
+ *
+ * ILCE-7M3 4.04 av-cam: the power-off path of the sub-micro mode controller
+ * (0x637719D4, request 0x0D20) sends {0x20000500, 0x100} and then
+ * {0x00030100, 0x100} to the RAM-access task (queue 0x2804C1, receive
+ * 0x63A8B7A8).  That task fills both 128-byte halves of a 256-byte exchange
+ * with type 0x41 (0x63A92698, payload 0x63A91478, 0xF0 bytes per exchange)
+ * and accepts the answer only when both halves are type 0x40 (0x63A91FE6 ->
+ * 0x63A91724: length at +5 & 0x7F, data at +6, into a 0x200 buffer); it
+ * then logs RAM_ACC_RECV_DWN_FIN and replies to the controller.
+ * The 256-byte exchange reaches the link as two 128-byte transfers (TCG
+ * probes on 0x63A91FE6: with a per-transfer answer the reply pairs arrive
+ * shifted by one frame and are discarded), so the model tracks the position
+ * inside each logical exchange: 0x21 opens one (position 0), 0x61 is its
+ * second frame, and a 0x41 is position 1 only right after a position-0
+ * 0x21/0x41.  A request latched at position p is answered at position p of
+ * the next logical exchange; slot-B frames (0x31) are left alone.
+ * Limit (ILCE-7M3 E0801): av-cam's receiver accepts these pairs but the
+ * transfer does not complete; it only ever processes the answers to its
+ * second request pair.  The micro's answer timing for back-to-back request
+ * exchanges is not known, so the power-off read stays open.
+ * [assumption] The region contents are unknown and start zero-filled, as on
+ * the other two machines; nothing on the power-off path is known to check
+ * them.  Requests outside the four regions are answered with zeros.
+ */
+static bool sony_a6400_sm_mem_enabled;
+static bool sony_a6400_sm_rd_cur[2];       /* latched in this exchange */
+static bool sony_a6400_sm_rd_due[2];       /* answered in this exchange */
+static uint8_t sony_a6400_sm_rd_cur_hdr[2][5];
+static uint8_t sony_a6400_sm_rd_due_hdr[2][5];
+static uint8_t sony_a6400_sm_next_pos;
+static uint8_t sony_a6400_sm_mem[4][0x180];
+
+static const struct {
+    uint32_t addr, len;
+} sony_a6400_sm_regions[4] = {
+    { 0x00010100, 0x080 },
+    { 0x00020280, 0x180 },
+    { 0x20000500, 0x100 },
+    { 0x00030100, 0x100 },
+};
+
+static uint8_t *sony_a6400_sm_mem_ptr(uint32_t addr, unsigned n)
+{
+    for (unsigned i = 0; i < ARRAY_SIZE(sony_a6400_sm_regions); i++) {
+        uint32_t off = addr - sony_a6400_sm_regions[i].addr;
+        if (addr >= sony_a6400_sm_regions[i].addr &&
+            off + n <= sony_a6400_sm_regions[i].len) {
+            return sony_a6400_sm_mem[i] + off;
+        }
+    }
+    qemu_log_mask(LOG_UNIMP, "sony-a6400: sub-micro memory 0x%08x+%u "
+                  "outside the known regions (zeros)\n", addr, n);
+    return NULL;
+}
+
+static void sony_a6400_submicro_crc(uint8_t frame[128]);
+
+/* Position of this 128-byte CPU frame in its logical exchange. */
+static unsigned sony_a6400_submicro_mem_pos(uint8_t type)
+{
+    unsigned p;
+
+    if (type == 0x21) {
+        p = 0;
+    } else if (type == 0x61) {
+        p = 1;
+    } else if (type == 0x41) {
+        p = sony_a6400_sm_next_pos;
+    } else {
+        /* slot B (0x31) and other frames: outside the A/C pair, no answer */
+        return 2;
+    }
+    if (p == 0) {
+        memcpy(sony_a6400_sm_rd_due, sony_a6400_sm_rd_cur,
+               sizeof(sony_a6400_sm_rd_due));
+        memcpy(sony_a6400_sm_rd_due_hdr, sony_a6400_sm_rd_cur_hdr,
+               sizeof(sony_a6400_sm_rd_due_hdr));
+        memset(sony_a6400_sm_rd_cur, 0, sizeof(sony_a6400_sm_rd_cur));
+    }
+    sony_a6400_sm_next_pos = (p == 0 && (type == 0x21 || type == 0x41)) ? 1 : 0;
+    return p;
+}
+
+/* Answer the request latched at this position in the previous exchange. */
+static void sony_a6400_submicro_mem_reply(unsigned k, uint8_t out[128])
+{
+    const uint8_t *hdr = sony_a6400_sm_rd_due_hdr[k];
+    bool wr = (hdr[4] & 0x80) != 0;
+    unsigned n = wr ? 0 : MIN(hdr[4] & 0x7fu, 0x78u);
+    uint8_t *m = n ? sony_a6400_sm_mem_ptr(ldl_le_p(hdr), n) : NULL;
+
+    memset(out, 0, 128);
+    out[0] = 0x40;
+    memcpy(out + 1, hdr, 4);
+    out[5] = n;
+    if (m) {
+        memcpy(out + 6, m, n);
+    }
+    sony_a6400_submicro_crc(out);
+}
+
+/* Latch this exchange's request at position k (answered next exchange). */
+static void sony_a6400_submicro_mem_tx(unsigned k, const uint8_t tx[128])
+{
+    sony_a6400_sm_rd_cur[k] = tx[0] == 0x41;
+    if (!sony_a6400_sm_rd_cur[k]) {
+        return;
+    }
+    memcpy(sony_a6400_sm_rd_cur_hdr[k], tx + 1, 5);
+    if (tx[5] & 0x80) {
+        unsigned n = MIN(tx[5] & 0x7fu, 0x78u);
+        uint8_t *m = sony_a6400_sm_mem_ptr(ldl_le_p(tx + 1), n);
+        if (m) {
+            memcpy(m, tx + 6, n);
+        }
+    }
 }
 
 static void sony_a6400_submicro_lens_reply(const uint8_t tx[128],
@@ -5023,6 +7226,10 @@ static void sony_a6400_submicro_lens_reply(const uint8_t tx[128],
     }
     if (request) {
         sony_a6400_sm_rail_on = (request[1] & BIT(0)) != 0;
+        if (sony_a6400_movie_codec_hle) {
+            sony_a6400_sm_movie_0d09 = (request[1] & BIT(1)) != 0;
+            sony_a6400_sm_mode_0d20 = (request[1] & BIT(6)) != 0;
+        }
     } else if (sony_a6400_submicro_has_tlv_id(tx, 0x0a)) {
         /* Truncated TLV 0x0a (< 2 bytes): refuse without altering reply. */
         qemu_log_mask(LOG_UNIMP, "sony-a6400: truncated lens power TLV\n");
@@ -5032,7 +7239,81 @@ static void sony_a6400_submicro_lens_reply(const uint8_t tx[128],
      * Persist the latched rail state across Slot-B polls that omit TLV 0x0a. */
     pos = (status - reply) + 3;
     reply[pos] = (reply[pos] & ~BIT(0)) | (sony_a6400_sm_rail_on ? BIT(0) : 0);
+    if (sony_a6400_movie_codec_hle) {
+        unsigned pos1 = (status - reply) + 1;
+        reply[pos1] = (reply[pos1] & ~(BIT(0) | BIT(6))) |
+                      (sony_a6400_sm_movie_0d09 ? BIT(0) : 0) |
+                      (sony_a6400_sm_mode_0d20 ? BIT(6) : 0);
+    }
     sony_a6400_submicro_crc(reply);
+}
+
+static void sony_a6400_advance_rtc(uint8_t out[6], const uint8_t base[6],
+                                   uint64_t add_s)
+{
+    static const uint8_t mdays[12] = {
+        31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31
+    };
+    uint32_t yy = base[0];
+    uint32_t mo = base[1];
+    uint32_t dd = base[2];
+    uint32_t hh = base[3];
+    uint32_t mm = base[4];
+    uint32_t ss = base[5];
+
+    if (yy == 0 && mo == 0 && dd == 0) {
+        yy = 19;
+        mo = 1;
+        dd = 4;
+        hh = 9;
+        mm = 37;
+        ss = 47;
+    }
+    if (mo < 1 || mo > 12) {
+        mo = 1;
+    }
+    uint32_t init_dim = mdays[mo - 1];
+    if (mo == 2 && (yy % 4u) == 0) {
+        init_dim = 29;
+    }
+    if (dd < 1 || dd > init_dim) {
+        dd = 1;
+    }
+
+    uint64_t total_s = (uint64_t)ss + add_s;
+    ss = total_s % 60;
+    uint64_t total_m = (uint64_t)mm + total_s / 60;
+    mm = total_m % 60;
+    uint64_t total_h = (uint64_t)hh + total_m / 60;
+    hh = total_h % 24;
+    uint64_t carry_d = total_h / 24;
+
+    while (carry_d > 0) {
+        uint32_t dim = mdays[mo - 1];
+        if (mo == 2 && (yy % 4u) == 0) {
+            dim = 29;
+        }
+        uint32_t rem = dim - dd + 1;
+        if (carry_d < rem) {
+            dd += (uint32_t)carry_d;
+            carry_d = 0;
+        } else {
+            carry_d -= rem;
+            dd = 1;
+            mo++;
+            if (mo > 12) {
+                mo = 1;
+                yy = (yy + 1) % 100;
+            }
+        }
+    }
+
+    out[0] = (uint8_t)yy;
+    out[1] = (uint8_t)mo;
+    out[2] = (uint8_t)dd;
+    out[3] = (uint8_t)hh;
+    out[4] = (uint8_t)mm;
+    out[5] = (uint8_t)ss;
 }
 
 static void sony_a6400_patch_slot_a(uint8_t slot[128])
@@ -5041,15 +7322,39 @@ static void sony_a6400_patch_slot_a(uint8_t slot[128])
         return;
     }
     if (!sony_a6400_sd_bus && !sony_a6400_hdmi_cec_dev &&
+        !sony_a6400_pcie_sd_bus[0] && !sony_a6400_pcie_sd_bus[1] &&
+        !sony_a6400_movie_codec_hle &&
         !(sony_a6400_rear_controls &&
           (sony_a6400_front_pressed || sony_a6400_power_off))) {
         return;
+    }
+    if (sony_a6400_movie_codec_hle) {
+        uint64_t elapsed_s =
+            (uint64_t)qemu_clock_get_ns(QEMU_CLOCK_VIRTUAL) /
+            NANOSECONDS_PER_SECOND;
+        sony_a6400_advance_rtc(slot + 7, slot + 7, elapsed_s);
     }
     /* Captured ORIL 0x63A755C6 decodes slot A byte 2 bit 4 as SD0 presence. */
     if (sony_a6400_sd_bus) {
         slot[2] &= ~BIT(4);
         if (sdbus_get_inserted(sony_a6400_sd_bus)) {
             slot[2] |= BIT(4);
+        }
+    }
+    /*
+     * PCIe reader media presence (E0813, E0816): slot 1 (function 0) is
+     * slot A byte 2 bit 4, slot 2 (function 1) is bit 6.  Found by runs: a
+     * sweep of byte 2 bits 0-3 and 5-7 for slot 2 powered the reader only
+     * for bit 6.
+     */
+    for (int fn = 0; fn < 2; fn++) {
+        if (sony_a6400_pcie_sd_bus[fn]) {
+            unsigned bit = fn ? 6 : 4;
+
+            slot[2] &= ~BIT(bit);
+            if (sdbus_get_inserted(sony_a6400_pcie_sd_bus[fn])) {
+                slot[2] |= BIT(bit);
+            }
         }
     }
     /* Sub-micro Slot A byte 29 (CAkey2) bit 6 = HDMI cable HPD (0x63A64C7E). */
@@ -5090,14 +7395,25 @@ static size_t sony_a6400_submicro_slot_offset(uint8_t req_cmd, size_t fallback)
 static void sony_a6400_submicro_xfer(void *opaque, int ch, uint32_t mode,
                                     uint8_t *buf, int len)
 {
-    uint8_t out[256];
+    uint8_t out[384];
+    bool rx_only = ((mode & 0x20000000u) == 0);
+    bool is_slot_tx = !rx_only && len > 0 &&
+                      (buf[0] == 0x21 || buf[0] == 0x31 || buf[0] == 0x61);
 
     sony_a6400_sio_log(opaque, ch, mode, buf, len);
     if (sony_a6400_caif && len > 0 &&
-        buf[0] != 0x21 && buf[0] != 0x31 && buf[0] != 0x61) {
+        ((sony_a6400_caif->rx_active && sony_a6400_caif->rx_hdr_sent &&
+          rx_only) || !is_slot_tx)) {
         Cxd90045CaifState *c = sony_a6400_caif;
+        qemu_log_mask(LOG_UNIMP,
+                      "cxd90045.caif: xfer ch=%d mode=0x%08x len=%d rx=%d hdr=%d "
+                      "tx=%d rem=%u b0=0x%02x b1=0x%02x b2=0x%02x\n",
+                      ch, mode, len, c->rx_active, c->rx_hdr_sent, c->tx_active,
+                      c->rx_active ? c->rx_rem : c->tx_rem,
+                      buf[0], len > 1 ? buf[1] : 0, len > 2 ? buf[2] : 0);
         if (c->rx_active) {
-            if (!c->rx_hdr_sent && len == 8) {
+            if (!c->rx_hdr_sent && len == 8 &&
+                buf[1] == 0 && buf[2] == 0 && buf[4] == 0 && buf[5] == 0) {
                 uint8_t hdr[8] = {
                     0x00, c->cur_cat, c->cur_sub, 0x00,
                     (uint8_t)(c->cur_len & 0xFFu),
@@ -5106,58 +7422,96 @@ static void sony_a6400_submicro_xfer(void *opaque, int ch, uint32_t mode,
                 };
                 memcpy(buf, hdr, 8);
                 c->rx_hdr_sent = true;
-                caif_pulse_strobe(c, 100);
+                timer_del(c->strobe_timer);
                 return;
             }
-            if (c->rx_hdr_sent) {
-                uint16_t take = MIN((uint16_t)len, c->rx_rem);
+            if (c->rx_hdr_sent && (rx_only || !is_slot_tx)) {
+                uint16_t take = (uint16_t)MIN((uint32_t)len, (uint32_t)c->rx_rem);
                 memset(buf, 0, len);
                 c->rx_rem -= take;
                 if (c->rx_rem == 0) {
                     c->rx_active = false;
+                    c->rx_hdr_sent = false;
                     sony_a6400_caif_rx_active = false;
+                    timer_del(c->strobe_timer);
                     qemu_set_irq(qdev_get_gpio_in(sony_a6400_gpio,
                                                   CXD90045_SM_REQ_LINE), 0);
-                    caif_pulse_strobe(c, 100);
-                    caif_kick_next_rx(c);
-                } else {
-                    caif_pulse_strobe(c, 100);
+                    caif_kick_next_rx(c, 2000);
                 }
                 return;
             }
         }
         /* Post-boot CPU -> Sub-Micro command TX (e.g. (3, 4) CAP_SETTING) */
-        if (len <= 128) {
-            caif_pulse_strobe(c, 100);
+        if (!c->tx_active && len == 8) {
+            if (buf[1] != 0 || buf[2] != 0 || buf[4] != 0 || buf[5] != 0) {
+                uint16_t tlen = (uint16_t)buf[4] | ((uint16_t)buf[5] << 8);
+                if (tlen > 0) {
+                    c->tx_active = true;
+                    c->tx_rem = tlen;
+                    sony_a6400_caif_tx_active = true;
+                    caif_pulse_strobe(c, 200);
+                }
+            }
+            return;
+        }
+        if (c->tx_active) {
+            uint16_t take = (uint16_t)MIN((uint32_t)len, (uint32_t)c->tx_rem);
+            c->tx_rem -= take;
+            if (c->tx_rem == 0) {
+                c->tx_active = false;
+                sony_a6400_caif_tx_active = false;
+                timer_del(c->strobe_timer);
+            } else {
+                caif_pulse_strobe(c, 200);
+            }
             return;
         }
     }
     if (!sony_a6400_sm_loaded || len < 128) {
         return;
     }
-    memcpy(out, sony_a6400_sm_frames + sony_a6400_submicro_slot_offset(buf[0], 0),
-           128);
-    if (out[0] == 0x20) {
-        sony_a6400_patch_slot_a(out);
-    } else if (sony_a6400_sm_lens_power && buf[0] == 0x31 && out[0] == 0x30) {
-        sony_a6400_submicro_lens_reply(buf, out);
-    }
-    if (len >= 256) {
-        size_t off1 = sony_a6400_submicro_slot_offset(buf[128], 256);
-        memcpy(out + 128, sony_a6400_sm_frames + off1, 128);
-        if (out[128] == 0x20) {
-            sony_a6400_patch_slot_a(out + 128);
-        } else if (sony_a6400_sm_lens_power && buf[128] == 0x31 &&
-                   out[128] == 0x30) {
-            sony_a6400_submicro_lens_reply(buf + 128, out + 128);
+    size_t n = (size_t)MIN(len, 384) & ~(size_t)127;
+    for (size_t off = 0; off + 128 <= n; off += 128) {
+        unsigned k = sony_a6400_sm_mem_enabled ?
+                     sony_a6400_submicro_mem_pos(buf[off]) : 2;
+        if (k < 2 && sony_a6400_sm_rd_due[k]) {
+            sony_a6400_sm_rd_due[k] = false;
+            sony_a6400_submicro_mem_reply(k, out + off);
+        } else {
+            size_t slot_off = sony_a6400_submicro_slot_offset(
+                buf[off], off == 0 ? 0 : 256);
+            memcpy(out + off, sony_a6400_sm_frames + slot_off, 128);
+            if (out[off] == 0x20) {
+                sony_a6400_patch_slot_a(out + off);
+            } else if (sony_a6400_sm_lens_power && buf[off] == 0x31 &&
+                       out[off] == 0x30) {
+                sony_a6400_submicro_lens_reply(buf + off, out + off);
+            }
+        }
+        if (k < 2) {
+            sony_a6400_submicro_mem_tx(k, buf + off);
         }
     }
-    memcpy(buf, out, len >= 256 ? 256 : 128);
+    memcpy(buf, out, n);
 }
 
 static char *sony_a6400_get_sm_file(Object *obj, Error **errp)
 {
     return g_strdup(sony_a6400_sm_file);
+}
+
+static bool sony_a6400_get_sm_mem(Object *obj, Error **errp)
+{
+    return sony_a6400_sm_mem_enabled;
+}
+
+static void sony_a6400_set_sm_mem(Object *obj, bool enabled, Error **errp)
+{
+    if (phase_check(PHASE_MACHINE_INITIALIZED)) {
+        error_setg(errp, "submicro-mem is a startup option");
+        return;
+    }
+    sony_a6400_sm_mem_enabled = enabled;
 }
 
 static bool sony_a6400_get_sm_lens_power(Object *obj, Error **errp)
@@ -5215,6 +7569,7 @@ static void sony_a6400_set_sm_file(Object *obj, const char *value,
 typedef struct SonyA6400BoardMig {
     QEMUTimer *sm_timer;
     int32_t sm_step;
+    bool sm_in_pulse;
     uint8_t sm_frames[384];
     bool sm_loaded;
     uint16_t front_pressed;
@@ -5225,6 +7580,12 @@ typedef struct SonyA6400BoardMig {
     bool shutter_full;
     uint16_t wheel_count;
     int32_t adc_owner[2];
+    bool sm_rd_cur[2];
+    bool sm_rd_due[2];
+    uint8_t sm_rd_cur_hdr[2 * 5];
+    uint8_t sm_rd_due_hdr[2 * 5];
+    uint8_t sm_next_pos;
+    uint8_t sm_mem[4 * 0x180];
 } SonyA6400BoardMig;
 
 static SonyA6400BoardMig sony_a6400_board_mig;
@@ -5234,6 +7595,7 @@ static int sony_a6400_board_pre_save(void *opaque)
     SonyA6400BoardMig *m = opaque;
     m->sm_timer = sony_a6400_sm_timer;
     m->sm_step = sony_a6400_sm_step;
+    m->sm_in_pulse = sony_a6400_sm_in_pulse;
     memcpy(m->sm_frames, sony_a6400_sm_frames, sizeof(m->sm_frames));
     m->sm_loaded = sony_a6400_sm_loaded;
     m->front_pressed = sony_a6400_front_pressed;
@@ -5245,6 +7607,12 @@ static int sony_a6400_board_pre_save(void *opaque)
     m->wheel_count = sony_a6400_wheel_count;
     m->adc_owner[0] = (int32_t)sony_a6400_adc_owner[0];
     m->adc_owner[1] = (int32_t)sony_a6400_adc_owner[1];
+    memcpy(m->sm_rd_cur, sony_a6400_sm_rd_cur, sizeof(m->sm_rd_cur));
+    memcpy(m->sm_rd_due, sony_a6400_sm_rd_due, sizeof(m->sm_rd_due));
+    memcpy(m->sm_rd_cur_hdr, sony_a6400_sm_rd_cur_hdr, sizeof(m->sm_rd_cur_hdr));
+    memcpy(m->sm_rd_due_hdr, sony_a6400_sm_rd_due_hdr, sizeof(m->sm_rd_due_hdr));
+    m->sm_next_pos = sony_a6400_sm_next_pos;
+    memcpy(m->sm_mem, sony_a6400_sm_mem, sizeof(m->sm_mem));
     return 0;
 }
 
@@ -5252,6 +7620,9 @@ static int sony_a6400_board_post_load(void *opaque, int version_id)
 {
     SonyA6400BoardMig *m = opaque;
     sony_a6400_sm_step = m->sm_step;
+    sony_a6400_sm_in_pulse = (version_id >= 2)
+        ? m->sm_in_pulse
+        : (!sony_a6400_caif_is_busy() && sony_a6400_sm_step != 0);
     memcpy(sony_a6400_sm_frames, m->sm_frames, sizeof(m->sm_frames));
     sony_a6400_sm_loaded = m->sm_loaded;
     sony_a6400_front_pressed = m->front_pressed;
@@ -5263,18 +7634,50 @@ static int sony_a6400_board_post_load(void *opaque, int version_id)
     sony_a6400_wheel_count = m->wheel_count;
     sony_a6400_adc_owner[0] = (QKeyCode)m->adc_owner[0];
     sony_a6400_adc_owner[1] = (QKeyCode)m->adc_owner[1];
+    if (sony_a6400_sm_mem_enabled) {
+        memcpy(sony_a6400_sm_rd_cur, m->sm_rd_cur, sizeof(m->sm_rd_cur));
+        memcpy(sony_a6400_sm_rd_due, m->sm_rd_due, sizeof(m->sm_rd_due));
+        memcpy(sony_a6400_sm_rd_cur_hdr, m->sm_rd_cur_hdr,
+               sizeof(m->sm_rd_cur_hdr));
+        memcpy(sony_a6400_sm_rd_due_hdr, m->sm_rd_due_hdr,
+               sizeof(m->sm_rd_due_hdr));
+        sony_a6400_sm_next_pos = m->sm_next_pos & 1;
+        memcpy(sony_a6400_sm_mem, m->sm_mem, sizeof(m->sm_mem));
+    }
     return 0;
 }
 
+static bool sony_a6400_board_sm_mem_needed(void *opaque)
+{
+    return sony_a6400_sm_mem_enabled;
+}
+
+static const VMStateDescription vmstate_sony_a6400_board_sm_mem = {
+    .name = "sony-a6400-board/submicro-mem",
+    .version_id = 1,
+    .minimum_version_id = 1,
+    .needed = sony_a6400_board_sm_mem_needed,
+    .fields = (const VMStateField[]) {
+        VMSTATE_BOOL_ARRAY(sm_rd_cur, SonyA6400BoardMig, 2),
+        VMSTATE_BOOL_ARRAY(sm_rd_due, SonyA6400BoardMig, 2),
+        VMSTATE_UINT8_ARRAY(sm_rd_cur_hdr, SonyA6400BoardMig, 2 * 5),
+        VMSTATE_UINT8_ARRAY(sm_rd_due_hdr, SonyA6400BoardMig, 2 * 5),
+        VMSTATE_UINT8(sm_next_pos, SonyA6400BoardMig),
+        VMSTATE_UINT8_ARRAY(sm_mem, SonyA6400BoardMig, 4 * 0x180),
+        VMSTATE_END_OF_LIST()
+    },
+};
+
 static const VMStateDescription vmstate_sony_a6400_board = {
     .name = "sony-a6400-board",
-    .version_id = 1,
+    .version_id = 2,
     .minimum_version_id = 1,
     .pre_save = sony_a6400_board_pre_save,
     .post_load = sony_a6400_board_post_load,
     .fields = (const VMStateField[]) {
         VMSTATE_TIMER_PTR(sm_timer, SonyA6400BoardMig),
         VMSTATE_INT32(sm_step, SonyA6400BoardMig),
+        VMSTATE_BOOL_V(sm_in_pulse, SonyA6400BoardMig, 2),
         VMSTATE_UINT8_ARRAY(sm_frames, SonyA6400BoardMig, 384),
         VMSTATE_BOOL(sm_loaded, SonyA6400BoardMig),
         VMSTATE_UINT16(front_pressed, SonyA6400BoardMig),
@@ -5286,6 +7689,10 @@ static const VMStateDescription vmstate_sony_a6400_board = {
         VMSTATE_UINT16(wheel_count, SonyA6400BoardMig),
         VMSTATE_INT32_ARRAY(adc_owner, SonyA6400BoardMig, 2),
         VMSTATE_END_OF_LIST()
+    },
+    .subsections = (const VMStateDescription * const []) {
+        &vmstate_sony_a6400_board_sm_mem,
+        NULL
     }
 };
 
@@ -5625,6 +8032,66 @@ static void sony_set_still_capture(Object *obj, bool enabled, Error **errp)
     sony_a6400_still_capture = enabled;
 }
 
+static bool sony_get_movie_codec_hle(Object *obj, Error **errp)
+{
+    return sony_a6400_movie_codec_hle;
+}
+
+static void sony_set_movie_codec_hle(Object *obj, bool enabled, Error **errp)
+{
+    if (phase_check(PHASE_MACHINE_INITIALIZED)) {
+        error_setg(errp, "movie-codec-hle is a startup option");
+        return;
+    }
+    sony_a6400_movie_codec_hle = enabled;
+}
+
+static bool sony_a6400_dfe_sensor;
+static bool sony_a6400_dfe_path_end;
+static bool sony_a6400_sysv_cold;
+
+static bool sony_get_dfe_path_end(Object *obj, Error **errp)
+{
+    return sony_a6400_dfe_path_end;
+}
+
+static void sony_set_dfe_path_end(Object *obj, bool enabled, Error **errp)
+{
+    if (phase_check(PHASE_MACHINE_INITIALIZED)) {
+        error_setg(errp, "dfe-path-end is a startup option");
+        return;
+    }
+    sony_a6400_dfe_path_end = enabled;
+}
+
+static bool sony_get_dfe_sensor(Object *obj, Error **errp)
+{
+    return sony_a6400_dfe_sensor;
+}
+
+static void sony_set_dfe_sensor(Object *obj, bool enabled, Error **errp)
+{
+    if (phase_check(PHASE_MACHINE_INITIALIZED)) {
+        error_setg(errp, "dfe-sensor is a startup option");
+        return;
+    }
+    sony_a6400_dfe_sensor = enabled;
+}
+
+static bool sony_get_sysv_cold(Object *obj, Error **errp)
+{
+    return sony_a6400_sysv_cold;
+}
+
+static void sony_set_sysv_cold(Object *obj, bool enabled, Error **errp)
+{
+    if (phase_check(PHASE_MACHINE_INITIALIZED)) {
+        error_setg(errp, "sysv-cold is a startup option");
+        return;
+    }
+    sony_a6400_sysv_cold = enabled;
+}
+
 /*
  * Stationary 6-axis MEMS IMU responder on SIO channel 4 (0xF2405800, IRQ 205)
  * for IBIS and active-gyro bodies (ZV-E10, ILCE-6600, ILCE-7C, ILCE-7M3,
@@ -5720,7 +8187,12 @@ static void sony_a6400_init(MachineState *machine)
     sony_a6400_hdmi_cec_dev = NULL;
     sony_a6400_caif = NULL;
     sony_a6400_caif_rx_active = false;
+    sony_a6400_caif_tx_active = false;
+    sony_a6400_gpdmac1 = NULL;
+    sony_a6400_rc0_core = NULL;
+    sony_a6400_rc0_aif = NULL;
     sony_a6400_frames_split = NULL;
+    sony_a6400_fe_dev = NULL;
     if (strcmp(body->target_id, "ilce_6400a") == 0) {
         sony_active_gate_force_pa = GATE_FORCE_PA_A6400A;
         sony_active_entry_force_pa = ENTRY_FORCE_PA_A6400A;
@@ -5764,6 +8236,7 @@ static void sony_a6400_init(MachineState *machine)
     int i;
 
     sony_a6400_sd_bus = NULL;
+    sony_a6400_pcie_sd_bus[0] = sony_a6400_pcie_sd_bus[1] = NULL;
     sony_a6400_hdmi_dev = NULL;
 
     for (unsigned c = 0; c < ncpu; c++) {
@@ -5789,6 +8262,13 @@ static void sony_a6400_init(MachineState *machine)
     memory_region_init_ram(sram, NULL, "sony_a6400.sram",
                            CXD90045_SRAM_SIZE, &error_fatal);
     memory_region_add_subregion(sysmem, CXD90045_SRAM_BASE, sram);
+
+    if (sony_a6400_still_capture || sony_a6400_movie_codec_hle) {
+        MemoryRegion *esram = g_new(MemoryRegion, 1);
+        memory_region_init_ram(esram, NULL, "sony_a6400.esram",
+                               7 * MiB, &error_fatal);
+        memory_region_add_subregion(sysmem, 0xFE100000ULL, esram);
+    }
 
     a9mp = qdev_new(TYPE_A9MPCORE_PRIV);
     qdev_prop_set_uint32(a9mp, "num-cpu", ncpu);
@@ -5925,6 +8405,8 @@ static void sony_a6400_init(MachineState *machine)
         qdev_prop_set_uint32(pl330, "num_chnls", 4);
         qdev_prop_set_uint8(pl330, "num_periph_req", 0);
         qdev_prop_set_uint8(pl330, "num_events", 4);
+        qdev_prop_set_uint32(pl330, "INS", 0xffffffffU);
+        qdev_prop_set_uint32(pl330, "PNS", 0xffffffffU);
         sysbus_realize_and_unref(pl330_sbd, &error_fatal);
         sysbus_mmio_map_overlap(pl330_sbd, 0, 0xF0030000ULL, 1);
         sysbus_connect_irq(pl330_sbd, 0, pic[119 - 32]); /* dm330_abort */
@@ -6181,9 +8663,14 @@ static void sony_a6400_init(MachineState *machine)
      * page.  Unruled offsets inside the window still log (see
      * cxd90045_f292_* above), so the window is not a blanket zero.
      */
-    cxd90045_f292_create(sysmem, 0xF3030000ULL, 0x10000ULL,
-                         "cxd90045.f303", cxd90045_f303_rules,
-                         ARRAY_SIZE(cxd90045_f303_rules));
+    {
+        Cxd90045F292 *f303 = cxd90045_f292_create(
+            sysmem, 0xF3030000ULL, 0x10000ULL, "cxd90045.f303",
+            cxd90045_f303_rules, ARRAY_SIZE(cxd90045_f303_rules));
+        if (sony_a6400_idt_reg_readback) {
+            f303->written = g_new0(uint8_t, 0x10000 / sizeof(uint32_t));
+        }
+    }
 
     /*
      * L0108: 0xF3040000 page.  The certified 120 s boot logs 17 distinct
@@ -6215,6 +8702,15 @@ static void sony_a6400_init(MachineState *machine)
                          ARRAY_SIZE(cxd90045_f290_rules));
 
     /*
+     * L0128b: three write-only clock/reset-group words in the 0xF290E000
+     * page exposed by DDR-B control (F-0128).  One page window with ZERO
+     * rows retires them; any other offset in the page still logs.
+     */
+    cxd90045_f292_create(sysmem, 0xF290E000ULL, 0x1000ULL,
+                         "cxd90045.f290e", cxd90045_f290e_rules,
+                         ARRAY_SIZE(cxd90045_f290e_rules));
+
+    /*
      * L0118: clock/reset-group pages beside f2a_clk, ZERO-only, priority -600.
      * The f2a_clk siblings at 0xF2A01000/0xF2A11000/... are separate pages.
      */
@@ -6234,6 +8730,9 @@ static void sony_a6400_init(MachineState *machine)
     /* Remaining E0705 / main scored-boot peripheral windows (-600). */
     {
         Cxd90045GpDmac1 *dmac1 = g_new0(Cxd90045GpDmac1, 1);
+        dmac1->still_capture = sony_a6400_still_capture ||
+                               sony_a6400_movie_codec_hle;
+        sony_a6400_gpdmac1 = dmac1;
         memory_region_init_io(&dmac1->mmio, NULL, &cxd90045_gpdmac1_ops, dmac1,
                               "cxd90045.gpdmac1", 0x1000);
         memory_region_add_subregion_overlap(sysmem, 0xF0103000ULL,
@@ -6316,6 +8815,20 @@ static void sony_a6400_init(MachineState *machine)
         sysbus_realize_and_unref(SYS_BUS_DEVICE(sa4_dev), &error_fatal);
         sysbus_mmio_map_overlap(SYS_BUS_DEVICE(sa4_dev), 0, 0xF35D0000ULL,
                                 -450);
+    }
+
+    if (sony_a6400_clkrst_model) {
+        Cxd90045Prc *prc = g_new0(Cxd90045Prc, 1);
+        prc->irq = pic[73 - 32];
+        prc->done_timer = timer_new_ns(QEMU_CLOCK_VIRTUAL,
+                                       cxd90045_prc_done_cb, prc);
+        cxd90045_prc_reset(prc);
+        memory_region_init_io(&prc->mr, NULL, &cxd90045_prc_ops, prc,
+                              "cxd90045.prc", 0x300);
+        memory_region_add_subregion_overlap(sysmem, 0xF3040000ULL, &prc->mr,
+                                            -450);
+        qemu_register_reset(cxd90045_prc_reset, prc);
+        vmstate_register(NULL, VMSTATE_INSTANCE_ID_ANY, &vmstate_cxd_prc, prc);
     }
 
     /*
@@ -6430,10 +8943,16 @@ static void sony_a6400_init(MachineState *machine)
         if (touch_on) {
             g_string_append(rst, ",0.12,5.9");
         }
+        if (sony_a6400_nfc_rfdet_idle) {
+            g_string_append(rst, "," CXD90045_NFC_RFDET_PIN);
+        }
         qdev_prop_set_string(gpio, "reset-high", rst->str);
         sysbus_realize_and_unref(SYS_BUS_DEVICE(gpio), &error_fatal);
         sysbus_mmio_map(SYS_BUS_DEVICE(gpio), 0, CXD90045_GPIO_BASE);
         for (i = 0; i <= 16; i++) {
+            if (sony_a6400_dfe_sensor && (i == 14 || i == 15)) {
+                continue;
+            }
             sysbus_connect_irq(SYS_BUS_DEVICE(gpio), i,
                                pic[(i < 16 ? 121 + i : 144) - 32]);
         }
@@ -6449,9 +8968,16 @@ static void sony_a6400_init(MachineState *machine)
 
     /* ADC units 0/1: all channels start at 1023 (released). */
     for (i = 0; i < 2; i++) {
-        DeviceState *adc = sysbus_create_simple(
-            "cxd90014-adc", CXD90045_ADC_BASE + i * 0x1000,
-            pic[CXD90045_ADC_IRQ0 + i - 32]);
+        DeviceState *adc = qdev_new("cxd90014-adc");
+
+        if (i == CXD90045_IMAGER_THERM_UNIT && sony_a6400_imager_thermistor) {
+            qdev_prop_set_int32(adc, "fixed-channel", CXD90045_IMAGER_THERM_CH);
+            qdev_prop_set_uint32(adc, "fixed-level", CXD90045_IMAGER_THERM_25C);
+        }
+        sysbus_realize_and_unref(SYS_BUS_DEVICE(adc), &error_fatal);
+        sysbus_mmio_map(SYS_BUS_DEVICE(adc), 0, CXD90045_ADC_BASE + i * 0x1000);
+        sysbus_connect_irq(SYS_BUS_DEVICE(adc), 0,
+                           pic[CXD90045_ADC_IRQ0 + i - 32]);
         if (i == 1) {
             sony_a6400_rear_adc = adc;
         }
@@ -6512,37 +9038,72 @@ static void sony_a6400_init(MachineState *machine)
         }
     }
 
+    if (sony_a6400_movie_codec_hle) {
+        DeviceState *imola = qdev_new("cxd90045-imola");
+        sysbus_realize_and_unref(SYS_BUS_DEVICE(imola), &error_fatal);
+        sysbus_mmio_map_overlap(SYS_BUS_DEVICE(imola), 0, 0xF4000000ULL, -450);
+        sysbus_connect_irq(SYS_BUS_DEVICE(imola), 0, pic[58 - 32]);
+    }
+
+    if (sony_a6400_still_capture || sony_a6400_movie_codec_hle) {
+        static const struct {
+            const char *name;
+            hwaddr base;
+            int irq;
+        } ccnr_units[] = {
+            { "cxd90045-ccnr-0", 0xF3850000ULL, 74 },
+            { "cxd90045-ccnr-1", 0xF3950000ULL, 75 },
+        };
+        for (size_t k = 0; k < ARRAY_SIZE(ccnr_units); k++) {
+            DeviceState *ccnr = qdev_new(TYPE_CXD90045_CCNR);
+            qdev_prop_set_uint64(ccnr, "mmio-base", ccnr_units[k].base);
+            object_property_add_child(OBJECT(machine), ccnr_units[k].name,
+                                      OBJECT(ccnr));
+            sysbus_realize_and_unref(SYS_BUS_DEVICE(ccnr), &error_fatal);
+            sysbus_mmio_map_overlap(SYS_BUS_DEVICE(ccnr), 0,
+                                    ccnr_units[k].base, -400);
+            sysbus_connect_irq(SYS_BUS_DEVICE(ccnr), 0,
+                               pic[ccnr_units[k].irq - 32]);
+        }
+    }
+
     if (sony_a6400_still_capture) {
         Cxd90045RcrawIdtState *idt = g_new0(Cxd90045RcrawIdtState, 1);
-        idt->irq88 = pic[88 - 32];
+        for (unsigned i = 0; i < 7; i++) {
+            idt->irqs[i] = pic[(88 + i) - 32];
+        }
+        idt->ch_timer = timer_new_ns(QEMU_CLOCK_VIRTUAL,
+                                     cxd90045_rcraw_idt_ch_cb, idt);
         memory_region_init_io(&idt->mr, NULL, &cxd90045_rcraw_idt_ops, idt,
                               "cxd90045.rcraw-idt-active", 0x10000);
         memory_region_add_subregion_overlap(sysmem, 0xF3030000ULL, &idt->mr,
                                             -450);
+        qemu_register_reset(cxd90045_rcraw_idt_reset, idt);
+        vmstate_register(NULL, VMSTATE_INSTANCE_ID_ANY,
+                         &vmstate_cxd_rcraw_idt, idt);
 
         Cxd90045CaifState *caif = g_new0(Cxd90045CaifState, 1);
-        caif->last_s2req = 1;
-        caif->last_exp_ready = 1;
-        caif->last_read_start = 1;
+        caif->last_s2req = 0;
+        caif->last_exp_ready[0] = 0;
+        caif->last_exp_ready[1] = 0;
+        caif->last_read_start[0] = 0;
+        caif->last_read_start[1] = 0;
         caif->strobe_timer = timer_new_ns(QEMU_CLOCK_VIRTUAL, caif_strobe_tick,
                                           caif);
         caif->exp_timer = timer_new_ns(QEMU_CLOCK_VIRTUAL, caif_exp_tick, caif);
         sony_a6400_caif = caif;
+        qemu_register_reset(cxd90045_caif_reset, caif);
+        vmstate_register(NULL, VMSTATE_INSTANCE_ID_ANY, &vmstate_cxd_caif,
+                         caif);
         qdev_connect_gpio_out_named(
             sony_a6400_gpio, "out", 7 * 32 + 15,
             qemu_allocate_irq(caif_on_s2req_gpio, caif, 0));
         qdev_connect_gpio_out_named(
-            sony_a6400_gpio, "out", 5 * 32 + 29,
+            sony_a6400_gpio, "out", 7 * 32 + 14,
             qemu_allocate_irq(caif_on_exp_ready_gpio, caif, 0));
         qdev_connect_gpio_out_named(
-            sony_a6400_gpio, "out", 5 * 32 + 30,
-            qemu_allocate_irq(caif_on_exp_ready_gpio, caif, 1));
-        qdev_connect_gpio_out_named(
-            sony_a6400_gpio, "out", 5 * 32 + 23,
+            sony_a6400_gpio, "out", 7 * 32 + 13,
             qemu_allocate_irq(caif_on_read_start_gpio, caif, 0));
-        qdev_connect_gpio_out_named(
-            sony_a6400_gpio, "out", 5 * 32 + 24,
-            qemu_allocate_irq(caif_on_read_start_gpio, caif, 1));
 
     }
 
@@ -6563,6 +9124,7 @@ static void sony_a6400_init(MachineState *machine)
          */
         DeviceState *vph = qdev_new("cxd90014-vph");
         DeviceState *ev = qdev_new("cxd90014-evsel");
+        qdev_prop_set_bit(vph, "sysv-cold", sony_a6400_sysv_cold);
         qdev_set_id(vph, g_strdup("vph"), &error_fatal);
         sysbus_realize_and_unref(SYS_BUS_DEVICE(vph), &error_fatal);
         sysbus_mmio_map(SYS_BUS_DEVICE(vph), 0, 0xF3440000ULL);
@@ -6592,6 +9154,13 @@ static void sony_a6400_init(MachineState *machine)
         sony_a6400_hdmi_dev = sony_a6400_hdmi_cec_dev;
         object_property_set_bool(OBJECT(sony_a6400_hdmi_cec_dev), "hdmi-plugged",
                                  sony_a6400_hdmi_plugged, &error_fatal);
+        object_property_set_bool(OBJECT(sony_a6400_hdmi_cec_dev),
+                                 "lwaitstat-done", sony_a6400_hdmi_lwaitstat,
+                                 &error_fatal);
+    } else if (sony_a6400_hdmi_lwaitstat) {
+        error_report("hdmi-lwaitstat=on needs hdmi-cec=on or peripherals=on "
+                     "(0xF292C160 is the hdmi-cec hdmi-phy-wait region)");
+        exit(1);
     }
     if (bcm4339_on) {
         cxd90045_bcm4339_sdio_create(sysmem, CXD90045_MMC1_BASE,
@@ -6629,6 +9198,45 @@ static void sony_a6400_init(MachineState *machine)
         memory_region_init_io(crcdc_mmio, NULL, &cxd90045_crcdc_ops, NULL,
                               "cxd90045.crcdc", 0x1000);
         memory_region_add_subregion(sysmem, CXD90045_CRCDC_BASE, crcdc_mmio);
+    }
+
+    if (sony_a6400_pcie_rootport && !sony_a6400_pcie_linkup) {
+        error_report("pcie-rootport=on requires pcie-linkup=on");
+        exit(1);
+    }
+    if (sony_a6400_pcie_card_reader && !sony_a6400_pcie_rootport) {
+        error_report("pcie-card-reader=on requires pcie-rootport=on");
+        exit(1);
+    }
+    if (sony_a6400_pcie_linkup) {
+        cxd90045_create_pcie_shells(sysmem, pic);
+    }
+    if (sony_a6400_dfe_path_end && !sony_a6400_dfe_sensor) {
+        error_report("dfe-path-end=on requires dfe-sensor=on");
+        exit(1);
+    }
+    if (sony_a6400_fe_dmac_poll) {
+        /* Channel 5 only when the Front-End model owns channels 0..4. */
+        cxd90045_create_fe_dmac_poll(sysmem, sony_a6400_still_capture ||
+                                             sony_a6400_movie_codec_hle);
+    }
+    if (sony_a6400_dfe_ddr_ready) {
+        cxd90045_create_dfe_ddr_ready_block(sysmem, "cxd90045.dfe-denali",
+                                            CXD90045_DFE_DENALI_BASE, 0x1000,
+                                            CXD90045_DFE_DENALI_INT,
+                                            CXD90045_DFE_DENALI_DONE, 0,
+                                            sony_a6400_dfe_ddr_lp,
+                                            sony_a6400_dfe_dram_mr8);
+        cxd90045_create_dfe_ddr_ready_block(sysmem, "cxd90045.dfe-ddyphy",
+                                            CXD90045_DFE_DDYPHY_BASE, 0x100,
+                                            CXD90045_DFE_DDYPHY_F20,
+                                            0, CXD90045_DFE_DDYPHY_BUSY, false, 0);
+    } else if (sony_a6400_dfe_ddr_lp) {
+        error_report("dfe-ddr-lp=on requires dfe-ddr-ready=on");
+        exit(1);
+    } else if (sony_a6400_dfe_dram_mr8) {
+        error_report("dfe-dram-mr8 requires dfe-ddr-ready=on");
+        exit(1);
     }
 
     if (sony_a6400_pl310) {
@@ -6700,21 +9308,79 @@ static void sony_a6400_init(MachineState *machine)
      * forever after the first one (RE_SENSOR_ISP.md).  IRQ 38.
      */
     {
+        bool p2s_mode2 = sony_a6400_still_capture || sony_a6400_movie_codec_hle;
         DeviceState *p2s = qdev_new("cxd90014-p2s");
+        if (p2s_mode2) {
+            qdev_prop_set_bit(p2s, "mode2-kick", true);
+        }
         object_property_add_child(OBJECT(machine), "cxd90014-p2s-ch0",
                                   OBJECT(p2s));
         sysbus_realize_and_unref(SYS_BUS_DEVICE(p2s), &error_fatal);
         sysbus_mmio_map(SYS_BUS_DEVICE(p2s), 0, 0xF3C00000ULL);
-        sysbus_connect_irq(SYS_BUS_DEVICE(p2s), 0, pic[38 - 32]);
 
         /* CXD90045 P2S channel 1 (IMX284 4-wire sensor serializer @ 0xFC088000) */
         DeviceState *p2s1 = qdev_new("cxd90014-p2s");
         qdev_prop_set_uint64(p2s1, "base", 0xFC088000ULL);
         qdev_prop_set_uint32(p2s1, "channel-id", 1);
+        if (p2s_mode2) {
+            qdev_prop_set_bit(p2s1, "mode2-kick", true);
+        }
+        if (sony_a6400_dfe_sensor) {
+            qdev_prop_set_bit(p2s1, "frame-sync-gated", true);
+        }
         object_property_add_child(OBJECT(machine), "cxd90014-p2s-ch1",
                                   OBJECT(p2s1));
         sysbus_realize_and_unref(SYS_BUS_DEVICE(p2s1), &error_fatal);
         sysbus_mmio_map_overlap(SYS_BUS_DEVICE(p2s1), 0, 0xFC088000ULL, -400);
+
+        sysbus_connect_irq(SYS_BUS_DEVICE(p2s), 0, pic[38 - 32]);
+
+        if (sony_a6400_dfe_sensor) {
+            if (!liveview) {
+                cxd90045_liveview_source_parse(&sony_a6400_lv_src,
+                                               sony_a6400_liveview_source,
+                                               &error_fatal);
+            }
+            DeviceState *dfe = cxd90045_dfe_create(machine, sysmem, p2s1,
+                                                   vph_dev,
+                                                   &sony_a6400_lv_src,
+                                                   pic[CXD90045_DFE_IRQ_MAIN_GIC - 32],
+                                                   pic[CXD90045_DFE_IRQ_ERR_GIC - 32]);
+            cxd90045_dfe_set_path_end_hle(dfe, sony_a6400_dfe_path_end);
+        } else if (sony_a6400_still_capture || sony_a6400_movie_codec_hle) {
+            DeviceState *fe = qdev_new(TYPE_CXD90045_FE);
+            SysBusDevice *fesbd = SYS_BUS_DEVICE(fe);
+            static const struct {
+                hwaddr base;
+                int prio;
+            } fe_mmios[11] = {
+                { 0xFC01F000ULL, -400 }, /* 0: fe-intc */
+                { 0xFC0AD000ULL, -400 }, /* 1: ofmt0 */
+                { 0xFC01D000ULL, -400 }, /* 2: fe-dmac */
+                { 0xFC098900ULL, -400 }, /* 3: fe-irq-bank0 */
+                { 0xFC02BC00ULL, -400 }, /* 4: fe-irq-bank1 */
+                { 0xFC0A0000ULL, -400 }, /* 5: fe-img-intc */
+                { 0xF3020500ULL, -200 }, /* 6: fopd */
+                { 0xFC0A1100ULL, -400 }, /* 7: fe-drv0 */
+                { 0xFC0A1400ULL, -400 }, /* 8: fe-rcv0 */
+                { 0xFC0A1900ULL, -400 }, /* 9: fe-lnk0 */
+                { 0xFC099100ULL, -400 }, /* 10: fe-zpd */
+            };
+            object_property_add_child(OBJECT(machine), "cxd90045-fe",
+                                      OBJECT(fe));
+            sysbus_realize_and_unref(fesbd, &error_fatal);
+            for (unsigned i = 0; i < ARRAY_SIZE(fe_mmios); i++) {
+                sysbus_mmio_map_overlap(fesbd, i, fe_mmios[i].base,
+                                        fe_mmios[i].prio);
+            }
+            sysbus_connect_irq(fesbd, 0, pic[136 - 32]);
+            for (unsigned ch = 0; ch < 3; ch++) {
+                sysbus_connect_irq(fesbd, 1 + ch, pic[(70 + ch) - 32]);
+            }
+            sysbus_connect_irq(SYS_BUS_DEVICE(p2s1), 0,
+                               qdev_get_gpio_in_named(fe, "p2s1-irq", 0));
+            sony_a6400_fe_dev = fe;
+        }
     }
 
     /*
@@ -6849,8 +9515,19 @@ static void sony_a6400_init(MachineState *machine)
             qdev_realize_and_unref(card2, BUS(bus2), &error_fatal);
         }
     }
+    if (sony_a6400_pcie_sd_bus[0] && sony_a6400_sd_bus) {
+        error_report("drives a6400-sd and pcie-sd0 both claim MODEREAD bit 24");
+        exit(1);
+    }
     if (sony_a6400_miscreg) {
         cxd90045_create_miscreg(sysmem);
+    } else if (sony_a6400_pcie_sd_bus[0] || sony_a6400_pcie_sd_bus[1]) {
+        MemoryRegion *mode_read = g_new(MemoryRegion, 1);
+
+        memory_region_init_io(mode_read, OBJECT(machine),
+                              &cxd90045_pcie_sd_mode_ops, NULL,
+                              "cxd90045.pcie-sd-moderead", 4);
+        memory_region_add_subregion(sysmem, CXD90045_SD_MODEREAD, mode_read);
     }
 
     sony_a6400_board_mig.sm_timer = sony_a6400_sm_timer;
@@ -6885,6 +9562,12 @@ static void sony_cxd90045_common_machine_init(MachineClass *mc,
                                    sony_a6400_set_sm_lens_power);
     object_class_property_set_description(OBJECT_CLASS(mc), "submicro-lens-power",
         "Model the sub-micro lens power rail status (no lens protocol)");
+    object_class_property_add_bool(OBJECT_CLASS(mc), "submicro-mem",
+                                   sony_a6400_get_sm_mem,
+                                   sony_a6400_set_sm_mem);
+    object_class_property_set_description(OBJECT_CLASS(mc), "submicro-mem",
+        "Answer sub-micro memory requests (CPU frame 0x41 -> type 0x40 in the "
+        "next exchange) from zero-filled regions (sony-a6000/qemu-a7c contract)");
     object_class_property_add_str(OBJECT_CLASS(mc), "hostwin",
                                   sony_a6400_get_hostwin, sony_a6400_set_hostwin);
     object_class_property_set_description(OBJECT_CLASS(mc), "hostwin",
@@ -6974,7 +9657,8 @@ static void sony_cxd90045_common_machine_init(MachineClass *mc,
     object_class_property_add_bool(OBJECT_CLASS(mc), "ddrb-control",
                                    sony_get_ddrb_control, sony_set_ddrb_control);
     object_class_property_set_description(OBJECT_CLASS(mc), "ddrb-control",
-        "Model the DDR-B controller's initialized idle/active-mode sequence");
+        "Model the DDR-B controller's initialized idle/active-mode sequence "
+        "(on by default; ddrb-control=off disables it)");
     object_class_property_add_bool(OBJECT_CLASS(mc), "dfs-control",
                                    sony_get_dfs_control, sony_set_dfs_control);
     object_class_property_set_description(OBJECT_CLASS(mc), "dfs-control",
@@ -6995,6 +9679,86 @@ static void sony_cxd90045_common_machine_init(MachineClass *mc,
     object_class_property_set_description(OBJECT_CLASS(mc), "pl310",
         "Instantiate the ARM PL310 L2 cache controller (l2x0) at 0xF8002000 "
         "instead of the +0x77C read stub (E0416, E0655)");
+    object_class_property_add_bool(OBJECT_CLASS(mc), "pcie-linkup",
+                                   sony_get_pcie_linkup, sony_set_pcie_linkup);
+    object_class_property_set_description(OBJECT_CLASS(mc), "pcie-linkup",
+        "Map plain-storage PCIe RC0/RC1 DBI shells at 0xF0140000/0xF0180000 "
+        "whose control word +0x20000 reports link up (bit 30); empty bus, "
+        "no root port or endpoint (ILCE-7M3 pcie_ctl_start contract)");
+    object_class_property_add_bool(OBJECT_CLASS(mc), "dfe-ddr-ready",
+                                   sony_get_dfe_ddr_ready, sony_set_dfe_ddr_ready);
+    object_class_property_set_description(OBJECT_CLASS(mc), "dfe-ddr-ready",
+        "Map DFE DDR3 status blocks: Denali 0xFC01C000 +0x0E8 reads bits 16 "
+        "and 3 set, DdyPhy 0xFC02CF00 +0x020 busy bit 0 reads clear (ILCE-7M3 av-cam "
+        "DFE DDR3 Init; qemu-a7c Denali contract); DRAM not modelled");
+    object_class_property_add_bool(OBJECT_CLASS(mc), "dfe-ddr-lp",
+                                   sony_get_dfe_ddr_lp, sony_set_dfe_ddr_lp);
+    object_class_property_set_description(OBJECT_CLASS(mc), "dfe-ddr-lp",
+        "With dfe-ddr-ready: Denali 0xFC01C000 +0x060 reports low-power state "
+        "0x24 / 0x33 in bits 21:16 at once after command 0x066 / 0x16E "
+        "(ILCE-7M3 av-cam pollingWait_Denali_060 contract)");
+    object_class_property_add_bool(OBJECT_CLASS(mc), "idt-reg-readback",
+                                   sony_get_idt_reg_readback,
+                                   sony_set_idt_reg_readback);
+    object_class_property_set_description(OBJECT_CLASS(mc), "idt-reg-readback",
+        "RCRAW/IDT page 0xF3030000: words ruled write-only (read 0) return "
+        "the value the guest last wrote (ILCE-7M3 av-cam reads +0x17C4 back "
+        "at 0x63B3EB4E); never-written words still read 0");
+    object_class_property_add_bool(OBJECT_CLASS(mc), "imager-thermistor",
+                                   sony_get_imager_thermistor,
+                                   sony_set_imager_thermistor);
+    object_class_property_set_description(OBJECT_CLASS(mc), "imager-thermistor",
+        "ADC unit 0 channel 1 reads 696 (25.0 C on the ILCE-7M3 av-cam NTC "
+        "formula of C_Imager GetImagerTemperature) instead of full scale");
+    object_class_property_add_bool(OBJECT_CLASS(mc), "hdmi-lwaitstat",
+                                   sony_get_hdmi_lwaitstat,
+                                   sony_set_hdmi_lwaitstat);
+    object_class_property_set_description(OBJECT_CLASS(mc), "hdmi-lwaitstat",
+        "With hdmi-cec: 0xF292C160 bit 0 (hdmi-phy-wait, oLWAITSTAT) reads 1 "
+        "also with no HDMI sink, the value hdmi.ko's hdmi_core_check_oLWAITSTAT "
+        "waits for (an assumption; avoids the 21-retry executor end that "
+        "deadlocks the HDMI TX worker and a later warm suspend)");
+    object_class_property_add_str(OBJECT_CLASS(mc), "dfe-dram-mr8",
+                                  sony_get_dfe_dram_mr8, sony_set_dfe_dram_mr8);
+    object_class_property_set_description(OBJECT_CLASS(mc), "dfe-dram-mr8",
+        "With dfe-ddr-ready: Denali 0xFC01C084 answers mode-register reads "
+        "of MR8 on both ranks with this byte (0x1F = the ILCE-7M3 av-cam "
+        "compiled default, an assumption) and 0 for other registers");
+    object_class_property_add_bool(OBJECT_CLASS(mc), "nfc-rfdet-idle",
+                                   sony_get_nfc_rfdet_idle,
+                                   sony_set_nfc_rfdet_idle);
+    object_class_property_set_description(OBJECT_CLASS(mc), "nfc-rfdet-idle",
+        "Hold the NFC RF-detect input P0.6 (Backup 0xF904DC/DD) at its idle "
+        "level 1, no reader field, so nfc.ko does not start an NFC transfer "
+        "that no modelled chip answers (nfc_event.c:319 BUG after 30 s); "
+        "no NFC chip or SIO link is modelled");
+    object_class_property_add_bool(OBJECT_CLASS(mc), "fe-dmac-poll",
+                                   sony_get_fe_dmac_poll, sony_set_fe_dmac_poll);
+    object_class_property_set_description(OBJECT_CLASS(mc), "fe-dmac-poll",
+        "Map a polled Front-End DMAC at 0xFC01D000 (channels 0..5): starts "
+        "without IRQ mode between FE-local addresses copy at once and report "
+        "status 5 in +0x14 (ILCE-7M3 av-cam 0x637AB50C contract)");
+    object_class_property_add_bool(OBJECT_CLASS(mc), "pcie-card-reader",
+                                   sony_get_pcie_card_reader,
+                                   sony_set_pcie_card_reader);
+    object_class_property_set_description(OBJECT_CLASS(mc), "pcie-card-reader",
+        "With pcie-rootport=on, put an O2 Micro 1217:8520 SDHCI card reader "
+        "(empty slot) behind PCIe RC1 on GIC 240 (qemu-a7c contract)");
+    object_class_property_add_str(OBJECT_CLASS(mc), "pcie-card-reader-device",
+                                  sony_get_pcie_card_reader_device,
+                                  sony_set_pcie_card_reader_device);
+    object_class_property_set_description(OBJECT_CLASS(mc),
+        "pcie-card-reader-device",
+        "PCI device id of the pcie-card-reader endpoint: 0x8520 (default, "
+        "qemu-a7c / ILCE-7M3), 0x8750 / 0x8751 (the ids ILCE-7RM4A "
+        "mmc_drv.ko maps to its first / second PCI-bus slot), or "
+        "0x8750+0x8751 for one two-function device with both (E0813)");
+    object_class_property_add_bool(OBJECT_CLASS(mc), "pcie-rootport",
+                                   sony_get_pcie_rootport, sony_set_pcie_rootport);
+    object_class_property_set_description(OBJECT_CLASS(mc), "pcie-rootport",
+        "With pcie-linkup=on, give PCIe RC1 a type-1 root-port header (slot 2 "
+        "hot-plug, presence detected, power off) and an empty config window "
+        "at 0xBFE00000 (qemu-a7c contract)");
     object_class_property_add_bool(OBJECT_CLASS(mc), "crcdc-model",
                                    sony_get_crcdc_model, sony_set_crcdc_model);
     object_class_property_set_description(OBJECT_CLASS(mc), "crcdc-model",
@@ -7096,6 +9860,30 @@ static void sony_cxd90045_common_machine_init(MachineClass *mc,
     object_class_property_set_description(OBJECT_CLASS(mc), "still-capture",
         "Enable post-boot Sub-Micro CAIF shutter/exposure link, active "
         "0xF3030000 IDT/RCRAW cRAW2 codec (IRQ 88), and FE-AIF IRQs 70..72");
+    object_class_property_add_bool(OBJECT_CLASS(mc), "movie-codec-hle",
+                                   sony_get_movie_codec_hle,
+                                   sony_set_movie_codec_hle);
+    object_class_property_set_description(OBJECT_CLASS(mc), "movie-codec-hle",
+        "Enable opt-in IMOLA H.264 VCD HLE (0xF4000000 IRQ 58) and CCNR (0xF3850000/0xF3950000)");
+    object_class_property_add_bool(OBJECT_CLASS(mc), "dfe-sensor",
+                                   sony_get_dfe_sensor,
+                                   sony_set_dfe_sensor);
+    object_class_property_set_description(OBJECT_CLASS(mc), "dfe-sensor",
+        "Enable stateful CXD90045 DFE sensor front-end (Leo CRG, DFE mailbox, "
+        "DfeTop, SyncSeq, DrvSGC0/1, P2S frame-sync gate, SLVS-EC, RdcW0)");
+    object_class_property_add_bool(OBJECT_CLASS(mc), "dfe-path-end",
+                                   sony_get_dfe_path_end,
+                                   sony_set_dfe_path_end);
+    object_class_property_set_description(OBJECT_CLASS(mc), "dfe-path-end",
+        "With dfe-sensor: DfeTop +0x14/+0x20/+0x2C read as status and newly "
+        "enabled path-end bits latch after 5 ms on VIC channel 23 (ILCE-7M3 "
+        "DFECore complex-callback contract)");
+    object_class_property_add_bool(OBJECT_CLASS(mc), "sysv-cold",
+                                   sony_get_sysv_cold,
+                                   sony_set_sysv_cold);
+    object_class_property_set_description(OBJECT_CLASS(mc), "sysv-cold",
+        "Hold SYSV 0xF3402000 master V-clock stopped at cold reset until the "
+        "guest writes non-zero to SYSV control (+0x010/+0x020/+0x02C/+0x030/+0x100)");
 }
 
 #define DEFINE_SONY_CXD90045_BODY(fn_suffix, mname, mdesc)                  \

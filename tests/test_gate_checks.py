@@ -92,6 +92,26 @@ class VphItemTests(unittest.TestCase):
         self.assertFalse(item['r140_ok'])
 
 
+class CamReadyTests(unittest.TestCase):
+    """The handshake is the display-ready marker, independent of the replay's duration."""
+
+    def test_display_ready_marker_passes(self):
+        item = gate_checks.marker_items(
+            'IML cam_ready 1 (display-ready after LIRO/act/dmmrule; replay reported separately)')
+        self.assertTrue(item['cam_ready']['ok'], item['cam_ready'])
+
+    def test_absent_or_zero_marker_fails(self):
+        for text in ('', 'IML cam_ready 0 (timeout)', 'IML cam_ready 10'):
+            item = gate_checks.marker_items(text)
+            self.assertFalse(item['cam_ready']['ok'], (text, item['cam_ready']))
+
+    def test_slow_replay_does_not_suppress_handshake(self):
+        """No replay status yet is fine: the replay runs after the handshake on the camera."""
+        item = gate_checks.marker_items('IML cam_ready 1')
+        self.assertTrue(item['cam_ready']['ok'])
+        self.assertFalse(item['replay']['ok'])
+
+
 class PngRoiTests(unittest.TestCase):
     def test_composed_bars_and_ui_pass(self):
         with tempfile.TemporaryDirectory(dir=PROJECT_ROOT / 'artifacts/tests') as tmp:

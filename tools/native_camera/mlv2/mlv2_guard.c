@@ -69,6 +69,15 @@
 #define RECT_TBL2_SLOT6       (REF_VIEW_BASE + 0x9ff388u)
 #define RECT_TBL1_SLOT6_FW200 (REF_VIEW_BASE + 0x9ff308u)
 #define RECT_TBL2_SLOT6_FW200 (REF_VIEW_BASE + 0x9ff388u)
+#elif defined(MLV2_TARGET_ILCE7M3)
+/* ILCE-7M3 4.04 viewUnified2.so f561a1e5... (E0807, ilce7m3_layout.py). */
+#define HOOK_SET_ROOT         (REF_VIEW_BASE + 0x5828cau)
+#define HOOK_REFRESH          (REF_VIEW_BASE + 0x582a20u)
+#define HOOK_OPEN_ITEM        (REF_VIEW_BASE + 0x582fd0u)
+#define RECT_TBL1_SLOT6       (REF_VIEW_BASE + 0x790de4u)
+#define RECT_TBL2_SLOT6       (REF_VIEW_BASE + 0x790e64u)
+#define RECT_TBL1_SLOT6_FW200 (REF_VIEW_BASE + 0x790de4u)
+#define RECT_TBL2_SLOT6_FW200 (REF_VIEW_BASE + 0x790e64u)
 #else
 #define HOOK_SET_ROOT         0x15b91654u
 #define HOOK_REFRESH          0x15b91a80u
@@ -84,12 +93,25 @@
 #endif
 #define MAX_RELOCS            256u
 
+#ifdef MLV2_TARGET_ILCE7M3
+/* 4.04: root at menu + 0x181ac; refresh frame 0x5c/0x10; openLevel2Popup prologue. */
+static const unsigned char orig_set_root[16] = {
+    0x04, 0x46, 0x00, 0xaf, 0x51, 0xb1, 0x00, 0xf5, 0xc0, 0x33, 0x03, 0xf5, 0xd6, 0x73, 0x19, 0x60};
+static const unsigned char orig_refresh[16] = {
+    0x2d, 0xe9, 0xf0, 0x4f, 0x97, 0xb0, 0x04, 0xaf, 0x04, 0x46, 0x07, 0xf1, 0x18, 0x00, 0x4f, 0xf0};
+static const unsigned char orig_open_item[12] = {
+    0x2d, 0xe9, 0xf0, 0x43, 0x0d, 0x46, 0x8b, 0xb0, 0x04, 0x46, 0x00, 0xaf};
+/* The set_root site is 2 mod 4: a 2-byte nop first keeps the ldr.w pc literal word-aligned. */
+#define SET_ROOT_PAD 2u
+#else
 static const unsigned char orig_set_root[16] = {
     0x04, 0x46, 0x00, 0xaf, 0x51, 0xb1, 0x00, 0xf5, 0xc2, 0x33, 0x03, 0xf5, 0x2b, 0x73, 0x19, 0x60};
 static const unsigned char orig_refresh[16] = {
     0x2d, 0xe9, 0xf0, 0x4f, 0x9b, 0xb0, 0x06, 0xaf, 0x04, 0x46, 0x07, 0xf1, 0x20, 0x00, 0x4f, 0xf0};
 static const unsigned char orig_open_item[12] = {
     0x00, 0xf5, 0xc2, 0x33, 0x03, 0xf5, 0x2c, 0x73, 0x2d, 0xe9, 0xf0, 0x43};
+#define SET_ROOT_PAD 0u
+#endif
 static const unsigned char orig_rect_prefix[48] = {
     0x11, 0x00, 0x00, 0x00, 0x5b, 0x00, 0x42, 0x00, 0x67, 0x00, 0x00, 0x00, 0x5b, 0x00, 0x42, 0x00,
     0xbd, 0x00, 0x00, 0x00, 0x5b, 0x00, 0x42, 0x00, 0x13, 0x01, 0x00, 0x00, 0x5b, 0x00, 0x42, 0x00,
@@ -206,12 +228,12 @@ static uint32_t fnv(const unsigned char *b, uint32_t n) {
 static void branches(uint32_t sr, uint32_t rf, uint32_t oi, unsigned char b_sr[16], unsigned char b_rf[16],
                      unsigned char b_oi[12]) {
     static const unsigned char head[4] = {0xdf, 0xf8, 0x00, 0xf0};
-    memcpy(b_sr, head, 4); memcpy(b_sr + 4, &sr, 4);
-    memcpy(b_sr + 8, "\x00\xbf\x00\xbf\x00\xbf\x00\xbf", 8);
+    memcpy(b_sr, "\x00\xbf\x00\xbf\x00\xbf\x00\xbf\x00\xbf\x00\xbf\x00\xbf\x00\xbf", 16);
+    memcpy(b_sr + SET_ROOT_PAD, head, 4); memcpy(b_sr + SET_ROOT_PAD + 4, &sr, 4);
     memcpy(b_rf, head, 4); memcpy(b_rf + 4, &rf, 4);
     memcpy(b_rf + 8, "\x00\xbf\x00\xbf\x00\xbf\x4f\xf0", 8);
     memcpy(b_oi, head, 4); memcpy(b_oi + 4, &oi, 4);
-    memcpy(b_oi + 8, "\x2d\xe9\xf0\x43", 4);
+    memcpy(b_oi + 8, orig_open_item + 8, 4);   /* original instructions after the replayed 8 bytes */
 }
 
 struct patch { uint32_t addr, size; const unsigned char *from, *to; };
@@ -389,15 +411,18 @@ int main(int argc, char **argv) {
     const unsigned char *rect_from = op == 1 ? orig_rect : patch_rect;
     uint32_t rect1_addr = V(RECT_TBL1_SLOT6), rect2_addr = V(RECT_TBL2_SLOT6);
     if (memcmp(cur_rect1, rect_from, 8) || memcmp(cur_rect2, rect_from, 8)) {
-        unsigned char pre1[48], pre2[48], fw_r1[8], fw_r2[8];
-        if (readmem(fd, V(RECT_TBL1_SLOT6_FW200) - 48u, pre1, 48) ||
-            readmem(fd, V(RECT_TBL1_SLOT6_FW200), fw_r1, 8) ||
-            readmem(fd, V(RECT_TBL2_SLOT6_FW200) - 48u, pre2, 48) ||
+        unsigned char fw_r1[8], fw_r2[8];
+        if (readmem(fd, V(RECT_TBL1_SLOT6_FW200), fw_r1, 8) ||
             readmem(fd, V(RECT_TBL2_SLOT6_FW200), fw_r2, 8)) { result = -11; goto done; }
-        if (memcmp(pre1, orig_rect_prefix, 48) || memcmp(pre2, orig_rect_prefix, 48) ||
-            memcmp(fw_r1, rect_from, 8) || memcmp(fw_r2, rect_from, 8)) { result = -14; goto done; }
+        if (memcmp(fw_r1, rect_from, 8) || memcmp(fw_r2, rect_from, 8)) { result = -14; goto done; }
         rect1_addr = V(RECT_TBL1_SLOT6_FW200);
         rect2_addr = V(RECT_TBL2_SLOT6_FW200);
+    }
+    {
+        unsigned char pre1[48], pre2[48];
+        if (readmem(fd, rect1_addr - 48u, pre1, 48) ||
+            readmem(fd, rect2_addr - 48u, pre2, 48)) { result = -11; goto done; }
+        if (memcmp(pre1, orig_rect_prefix, 48) || memcmp(pre2, orig_rect_prefix, 48)) { result = -14; goto done; }
     }
     if ((result = pcs_clear())) goto done;
 

@@ -219,22 +219,29 @@ class StatusSnapshot:
 
 STATUS_SNAPSHOT = StatusSnapshot(
     schema_version=1,
-    as_of="2026-11-27",
+    as_of="2026-11-30",
     latest=EvidenceRef(
-        evidence_id="E9204",
-        path="docs/evidence/9204-ilce-7c-menu-after-liveview-and-focus-bracket.md",
-        date="2026-11-27",
-        title="ILCE-7C QEMU: MENU after live view, S-Ele panel crash, black-LCD cause, and FocusBracket.mod",
+        evidence_id="E9315",
+        path="docs/evidence/9315-a6700-bk4-idt-cam-preload.md",
+        date="2026-11-30",
+        title="ILCE-6700 CP: preloading the sabin/idt_cam.bin block at 0x09139000 opens the IDT TOP gate 0x17AF0D8 after the 0x7B overlay",
         demonstrated=(
-            "The stock 2.00 kernel runs from EL3 on a QEMU machine with GIC-400, the 2 MHz timer and five PL011 UARTs, "
-            "mounts its ext2 initrd as root and runs the real /sbin/init, which loads devno.ko and dma330.ko; the boot "
-            "stops when dma330 needs the unmodelled PL330."
+            "The retail BK4 item 0x00FA007B points at 0x8_09139000, where E9313 places the /system "
+            "preload sabin/idt_cam.bin (167,312 B, a418791b..., first halfword 0x003D). Supplying that "
+            "block as cp-preload=0x9139000=<idt_cam.bin> together with the derived 6C+7B overlay makes "
+            "the 0x7B resolver run: the HMP dump reads the IDT TOP mode gate 0x17AF0D8 = 1 and the "
+            "cached word 0x17AF0E0 = 0xB03B003D, exactly idt_cam.bin's first word. The 0x002F95A6 NULL "
+            "read does not recur in a 20 s or a 40 s run, and the control without the preload keeps the "
+            "gate at 0 and the page zero (E9315)."
         ),
         boundary=(
-            "Only UART, GIC, timer and RAM are modelled; no UI, USB gadget or debugger exists for this body, and the "
-            "machine is not a verified model of the CXD90057 SoC."
+            "Offline QEMU contract, not firmware compatibility or a frame. The preload is a derived "
+            "input; whether real hardware places the chained block that way is [U]. The FUN_005F278C "
+            "page-table-level acceptance is inferred from the absence of the 0x2F95A6 fault, and full "
+            "CAM_INIT/Init_Biz completion, the numeric virtual time and the CP [IDT] log sink are not "
+            "established. No visible UI, no pixels and no camera, USB, SD or /dev/mem access."
         ),
-        tier="OFFLINE EMULATION (QEMU, camera-derived device tree)",
+        tier="OFFLINE QEMU + STATIC ANALYSIS (TECHNICAL CONTRACT)",
     ),
     headline="ILCE-6700 kernel boot & partitions | ILCE-6400A SD boot & 10 mods | ILCE-6100 MLCR & Film Sims",
     cards=(
@@ -1072,10 +1079,12 @@ STATUS_SNAPSHOT = StatusSnapshot(
         ),
     ),
     suite=SuiteRecord(
-        test_count=2091,
-        recorded_at="2026-11-18",
-        evidence_id="E0578",
-        command="PowerShell here-string | .\\.venv\\Scripts\\python.exe - (physical-volume denied + per-case GC; docs/TOOLCHAIN.md rebase recipe)",
+        test_count=4616,
+        recorded_at="2026-11-30",
+        evidence_id="E9314",
+        command=(
+            "python -m unittest discover -s tests -q (Python 3.15, macOS; 4616 run, 500 skipped)"
+        ),
     ),
     footer=(
         "Independent results, not a compatibility percentage. "
@@ -1202,6 +1211,27 @@ DAILY_TEST_HISTORY: tuple[DailyTestPoint, ...] = (
     DailyTestPoint("2026-11-16", 1905, 2, "E0524", "Captured QEMU boot inputs, eMMC addressing & qualified LIRO waits"),
     DailyTestPoint("2026-11-17", 1992, 87, "E0577", "QEMU Ydet boundary, mod reload and QEMU mod hot reload"),
     DailyTestPoint("2026-11-18", 2091, 99, "E0578", "Integrated upstream, native Unicorn and guarded USB/GPU research"),
+    DailyTestPoint(
+        "2026-11-28",
+        2899,
+        808,
+        "E9212",
+        "a6700 S-FIFO SP sync, SYSV line 69, GPIO/FUSB poll and UIPC 0x86F boundary",
+    ),
+    DailyTestPoint(
+        "2026-11-29",
+        3206,
+        307,
+        "E9216",
+        "a6700 CP reply chain to the first GPE draw, framebuffer capture, cp reply property tests",
+    ),
+    DailyTestPoint(
+        "2026-11-30",
+        4616,
+        1410,
+        "E9315",
+        "a6700 CP: idt_cam.bin preload at 0x09139000 opens the IDT TOP gate after the 6C+7B overlay; retail 0x7B values, the send-only 0x4037 row and the 0x4022 stop",
+    ),
 )
 
 

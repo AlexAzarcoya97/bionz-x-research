@@ -20,6 +20,12 @@
 # EVSEL_LATE_US (opt-in source-30 delay in us, E0557; unset = off),
 # CAMPIG_ENABLE_READBACK=1 (opt-in CamPig IRQ enable register, E0566),
 # SGC1_EVENT_A=1 (opt-in Sgc1 event A and IRQ 35, E0569).
+# DFE_SENSOR=1 (opt-in CXD90045 DFE sensor front-end: Leo CRG, DFE mailbox,
+#   DfeTop, SyncSeq, DrvSGC0/1, P2S Ch 1 frame-sync gate, SLVS-EC, RdcW0).
+# DFE_PATH_END=1 (with DFE_SENSOR=1: DfeTop +0x14/+0x20/+0x2C read as status; newly enabled
+#   path-end bits latch after 5 ms on VIC channel 23; ILCE-7M3 DFECore complex callbacks).
+# SYSV_COLD=1 (opt-in cold SYSV start: hold SYSV 0xF3402000 stopped at reset
+#   until guest writes SYSV control).
 # GATE_FORCE_PROBE=1 (declared stimulus cond. PROBE gate-force: one-shot patch
 # of the av-cam step-26 producer cbz at PA 0x03874fd0 to a NOP; not a fix).
 # ENTRY_FORCE_PROBE=1 (declared stimulus cond. PROBE entry-force: while the
@@ -44,6 +50,31 @@
 # physical address holes, E0647).
 # PL310=1 (opt-in ARM PL310 L2 cache controller at 0xF8002000, E0416/E0655).
 # CRCDC_MODEL=1 (opt-in stateful CRCDC clock block at 0xF2A31000 with self-clearing +0x30 bit 0, E0423).
+# PCIE_LINKUP=1 (opt-in PCIe RC0/RC1 DBI shells at 0xF0140000/0xF0180000 reporting link up at
+# +0x20000 bit 30; empty bus, no root port or endpoint; ILCE-7M3 pcie_ctl_start contract).
+# PCIE_ROOTPORT=1 (with PCIE_LINKUP=1: RC1 type-1 root-port header, slot 2 hot-plug, and an
+# empty config window at 0xBFE00000; no endpoint; qemu-a7c contract).
+# PCIE_CARD_READER=1 (with PCIE_ROOTPORT=1: O2 Micro 1217:8520 SDHCI card reader behind RC1 on
+# GIC 240, empty slot; qemu-a7c contract).
+# PCIE_CARD_READER_DEVICE=0x8750|0x8751|0x8750+0x8751 (with PCIE_CARD_READER=1: the reader's PCI device id;
+# ILCE-7RM4A mmc_drv maps only 1217:8750 / 8751 to its PCI-bus slots, E0813; default 0x8520).
+# FE_DMAC_POLL=1 (opt-in polled Front-End DMAC at 0xFC01D000, channels 0..5: FE-local copies
+# without IRQ mode complete at once with +0x14 status 5; ILCE-7M3 av-cam 0x637AB50C contract;
+# with STILL_CAPTURE / MOVIE_CODEC_HLE it covers channel 5 only, above the Front-End DMAC model).
+# DFE_DDR_READY=1 (opt-in DFE DDR3 status: Denali 0xFC01C0E8 reads bits 16|3, DdyPhy 0xFC02CF20
+# busy bit 0 reads clear; ILCE-7M3 av-cam DFE DDR3 Init, qemu-a7c Denali contract; DRAM not modelled).
+# DFE_DDR_LP=1 (with DFE_DDR_READY=1: Denali 0xFC01C060 low-power state 0x24/0x33 in bits 21:16
+#   right after command 0x066/0x16E; ILCE-7M3 av-cam pollingWait_Denali_060 contract).
+# IMAGER_THERMISTOR=1 (ADC unit 0 channel 1 reads 696 = 25.0 C on the ILCE-7M3 av-cam C_Imager NTC
+#   formula, instead of full scale 1023, which makes GetImagerTemperature return 5).
+# DFE_DRAM_MR8=0x1F (with DFE_DDR_READY=1: Denali 0xFC01C084 answers MR8 mode-register reads on both ranks
+#   with this byte, others with 0; 0x1F is the ILCE-7M3 av-cam compiled default, an assumption).
+# IDT_REG_READBACK=1 (RCRAW/IDT page 0xF3030000: words ruled write-only read back their last written
+#   value instead of 0; ILCE-7M3 av-cam reads +0x17C4 at 0x63B3EB4E; an assumption, never-written words read 0).
+# NFC_RFDET_IDLE=1 (opt-in NFC RF-detect input P0.6 idle high, no reader field: without it nfc.ko
+# sees a phone, starts an NFC transfer no modelled chip answers and BUGs at nfc_event.c:319 at ~34 s).
+# HDMI_LWAITSTAT=1 (with HDMI_CEC=1 or PERIPHERALS=1: 0xF292C160 bit 0, hdmi.ko's oLWAITSTAT, reads 1 also
+#   with no HDMI sink; an assumption; unplugged, the HDMI TX worker otherwise deadlocks after 21 retries).
 # MISCREG=1 (opt-in CXD90045 EFUSE_CHIPID 0xF2915000, MODEREAD 0xF2915010, and ASV 0xF2927000, E0643).
 # LINUX_BOOT=1 (opt-in standard ARMv7 Linux ATAGS/DTB boot contract on 1..4 cores with initrd at
 # 0x10000000; optional DTB=/path/to/board.dtb passes -dtb "$DTB").
@@ -57,10 +88,18 @@
 # (the verified 384-byte A/C/B extract from that same capture), or
 # SUBMICRO_SYNTHETIC=1 (opt-in seed-free powered idle A/C/B synthesis in QEMU).
 # SUBMICRO_LENS_POWER=1 (opt-in lens rail status in slot B; no lens protocol).
+# SUBMICRO_MEM=1 (opt-in sub-micro memory window: CPU frame 0x41 answered with type 0x40 in the
+#   next exchange from zero-filled regions; sony-a6000 / qemu-a7c contract, ILCE-7M3 power-off reads).
 # HDMI_PLUGGED=0/1 (opt-in initial HDMI HPD cable state when HDMI_CEC=1 or PERIPHERALS=1).
 # IDT_CAM (opt-in original sabin/idt_cam.bin, captured boot profile only).
 # SD_IMAGE and SD_SHA256 (opt-in checked raw card; starts ejected).
+# SD_SLOT=empty (opt-in removable slot with no card and no block node, so savevm/loadvm keep
+#   working; attach the checked card later with `python -m tools.research.qemu_media sd-attach`).
 # SD_UHS_U3=1 (opt-in virtual UHS-I U3 / Class 10 / V30 speed-class advertising on mmc0/mmc2).
+# CODEC_LIMITS=1 (with MOVIE_CODEC_HLE=1: opt-in IMOLA codec-limits measurement layer; access
+# units follow the requested bit rate, SPS follows the start message, report-only headroom vs
+# class B/C references). CODEC_REPORT=PATH appends its JSON report; CODEC_REF_CARD_BPS and
+# CODEC_REF_ENCODER_MBPS override the report-only references (B/s, macroblocks/s).
 # SNAPSHOT_OVERLAY (opt-in qcow2 with saved VM state) and LOADVM (opt-in snapshot tag
 # passed to QEMU -loadvm): resume an already-booted machine in < 1 s.
 # KERNEL and INITRD (Custom OS tests only): boot this kernel/initrd pair instead of the captured
@@ -68,6 +107,8 @@
 # verified, so the override is one declared file each, not a replacement data dir. With INITRD set
 # the cmdline's initrd=0x...,size token is rewritten to the file's real size.
 # SERIAL (QEMU -serial backend for ttyAM0; default mon:stdio). The mod tools use a unix socket.
+# BACKUP_PICK_NEWER=1 (with a reused PERSIST_EMMC_OVERLAY: preload /setting/Backup.bin or
+#   /setting/Backup.bak, whichever backup.ko's own Data_check load rule picks; E0797).
 # SETTING_FILES ("HOST_PATH:NAME ..." added to /setting on the run's disposable overlay only;
 # host paths must not contain spaces). Mod development stages the guard and request this way.
 # The machine models 4 Cortex-A5 cores by default (E0522); -smp 1 still works.
@@ -151,6 +192,8 @@ elif [ -n "${A6400_PACKAGED_DATA_DIR:-}" ]; then
         exit 1
     fi
     PACKAGED=1
+elif [ -f "$D/manifest.json" ]; then
+    PACKAGED=1
 fi
 VERSION="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["qemu"]["version"])' "$E/../../tools/toolchain.json")"
 Q="${A6400_QEMU_DIR:-$HOME/sony-a6400-qemu-$VERSION}"
@@ -191,6 +234,8 @@ if [ -n "$DTB_OVERRIDE" ] && [ "${LINUX_BOOT:-0}" != 1 ]; then
     exit 1
 fi
 IDT_BOOT=()
+# The pinned sabin/idt_cam.bin of the admitted pair (ILCE-6400 / 6400A / 7M3 share one file).
+IDT_SHA=d21e2c0b6b87f49f70ccf451781093037db8093b5a378587ec0029a16dcaef92
 if [ -n "${IDT_CAM:-}" ]; then
     AVCAM_OK=0
     if [ "$PREPARED" = 1 ] || [ "$PACKAGED" = 1 ]; then
@@ -204,17 +249,38 @@ if [ -n "${IDT_CAM:-}" ]; then
             9d51ab60df8246f10cb2afb12fb504d7f148fae437ee404f5b9837cc3b8f85ca "$D/nflasha3-Image" \
             | sha256_check; then
             AVCAM_OK=1
+        elif printf '%s  %s\n' \
+            90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e "$AVCAM" \
+            12eeec829407595e28265f7d0db3b88c56f63a9f0fdd725c9c53c66a49643707 "$D/nflasha3-Image" \
+            | sha256_check; then
+            AVCAM_OK=1
+        elif printf '%s  %s\n' \
+            e1b0f84e8323005a34b43de6dd0083fca712d2c654f0d9716512e0a54631bbe7 "$AVCAM" \
+            175df4fc47ddf51c1677cb71066e76552c62cfbe0df1ea5fe752589098a06f4d "$D/nflasha3-Image" \
+            | sha256_check; then
+            # ILCE-7M3 4.04 packaged av-cam + kernel; its sabin/idt_cam.bin is
+            # byte-identical to the ILCE-6400 one (same SHA-256 below).
+            AVCAM_OK=1
+        elif printf '%s  %s\n' \
+            44e0c17bde9477fca8e2b3b6c2b0c93f309491a78134a4ec230dceeecb9c49fa "$AVCAM" \
+            8d02896458cd8927d3122d72548852d274c21962f5130faba71361ad10f44905 "$D/nflasha3-Image" \
+            | sha256_check; then
+            # ILCE-7RM4A 1.13 packaged av-cam + kernel (E0816): its own
+            # sabin/idt_cam.bin differs from the ILCE-6400 one; its av-cam logs
+            # "IDT : Init NG : address = 20152000" without it.
+            AVCAM_OK=1
+            IDT_SHA=45ffdff1354dd236111572df69b63e902c3d4603e0a04016706de6b163794778
         fi
     fi
     if [ "$AVCAM_OK" != 1 ]; then
-        echo 'IDT_CAM requires the verified captured ILCE-6400 or ILCE-6400A kernel and av-cam.' >&2
+        echo 'IDT_CAM requires the verified captured or packaged ILCE-6400 / ILCE-6400A / ILCE-7M3 / ILCE-7RM4A kernel and av-cam.' >&2
         exit 1
     fi
     if [ ! -f "$IDT_CAM" ] || [ "$(file_size "$IDT_CAM")" != 176528 ] ||
         ! printf '%s  %s\n' \
-        d21e2c0b6b87f49f70ccf451781093037db8093b5a378587ec0029a16dcaef92 "$IDT_CAM" \
+        "$IDT_SHA" "$IDT_CAM" \
         | sha256_check; then
-        echo 'IDT_CAM is not the original 176528-byte sabin/idt_cam.bin.' >&2
+        echo 'IDT_CAM is not the original 176528-byte sabin/idt_cam.bin of this body.' >&2
         exit 1
     fi
 fi
@@ -223,6 +289,11 @@ if [ -n "${SD_IMAGE:-}${SD_SHA256:-}" ]; then
     SD_NODE=$(cd "$E/../.." && python3 -m tools.research.qemu_media sd-blockdev \
         --image "${SD_IMAGE:-}" --sha256 "${SD_SHA256:-}" --inputs "$D" --run-dir "$R")
     SD=(-drive if=none,id=a6400-sd -blockdev "$SD_NODE")
+elif [ "${SD_SLOT:-}" = empty ]; then
+    SD=(-drive if=none,id=a6400-sd)
+elif [ -n "${SD_SLOT:-}" ]; then
+    echo 'SD_SLOT accepts only "empty" (use SD_IMAGE and SD_SHA256 for a card).' >&2
+    exit 1
 fi
 mkdir -p "$R"
 
@@ -240,10 +311,14 @@ fi
 # so stage the preload inputs under $R.
 SET_OFF=$((0x1000000)); SET_LEN=$((0x1400000))
 if [ "$OVERLAY_REUSED" = 1 ]; then
-    "$Q/build/qemu-img" dd -f qcow2 -O raw bs=1M skip=$((SET_OFF >> 20)) count=$((SET_LEN >> 20)) \
-        if="$EMMC_OVERLAY" of="$R/setting-part.img"
+    # qemu-img dd counts input blocks from the start of the image, skipped blocks included.
+    "$Q/build/qemu-img" dd -f qcow2 -O raw bs=1M skip=$((SET_OFF >> 20)) \
+        count=$(((SET_OFF + SET_LEN) >> 20)) if="$EMMC_OVERLAY" of="$R/setting-part.img"
+    BACKUP_PICK=bin
+    if [ "${BACKUP_PICK_NEWER:-0}" = 1 ]; then BACKUP_PICK=newer; fi
     (cd "$E/../.." && python3 -m tools.research.qemu_media extract-setting-backup \
-        --part-image "$R/setting-part.img" --out "$R/Backup.bin" >/dev/null)
+        --part-image "$R/setting-part.img" --out "$R/Backup.bin" --pick "$BACKUP_PICK") \
+        | grep -E '"(source|save_count|sha256)"' >&2
 else
     tar xOf "$D/setting.tar" ./Backup.bin > "$R/Backup.bin"
 fi
@@ -252,7 +327,7 @@ BACKUP_PA=$(printf '0x%08X' "$(od -An -tu4 -N4 "$R/Backup.bin" | tr -d ' ')")
 if [ -n "${IDT_CAM:-}" ]; then
     cp -- "$IDT_CAM" "$R/idt_cam.bin"
     if ! printf '%s  %s\n' \
-        d21e2c0b6b87f49f70ccf451781093037db8093b5a378587ec0029a16dcaef92 "$R/idt_cam.bin" \
+        "$IDT_SHA" "$R/idt_cam.bin" \
         | sha256_check; then
         echo 'IDT_CAM changed during staging.' >&2
         exit 1
@@ -289,7 +364,9 @@ if [ -n "${SNAPSHOT_OVERLAY:-}" ]; then
         echo "SNAPSHOT_OVERLAY is missing or unreadable: $SNAPSHOT_OVERLAY" >&2
         exit 1
     fi
-    cp --reflink=auto -- "$SNAPSHOT_OVERLAY" "$EMMC_OVERLAY"
+    # GNU cp can clone; BSD/macOS cp has no --reflink.
+    cp --reflink=auto -- "$SNAPSHOT_OVERLAY" "$EMMC_OVERLAY" 2>/dev/null ||
+        cp -- "$SNAPSHOT_OVERLAY" "$EMMC_OVERLAY"
     chmod u+w "$EMMC_OVERLAY"
 else
 # /setting/ulogio.bin (E0525): without it osal_ulogio.ko fails, nobody serves
@@ -398,6 +475,9 @@ fi
 if [ "${SUBMICRO_LENS_POWER:-0}" = 1 ]; then
     MACHINE="$MACHINE,submicro-lens-power=on"
 fi
+if [ "${SUBMICRO_MEM:-0}" = 1 ]; then
+    MACHINE="$MACHINE,submicro-mem=on"
+fi
 if [ "${SD_UHS_U3:-0}" = 1 ]; then
     MACHINE="$MACHINE,sd-uhs-u3=on"
 fi
@@ -462,6 +542,42 @@ fi
 if [ "${CRCDC_MODEL:-0}" = 1 ]; then
     MACHINE="$MACHINE,crcdc-model=on"
 fi
+if [ "${PCIE_LINKUP:-0}" = 1 ]; then
+    MACHINE="$MACHINE,pcie-linkup=on"
+fi
+if [ "${PCIE_ROOTPORT:-0}" = 1 ]; then
+    MACHINE="$MACHINE,pcie-rootport=on"
+fi
+if [ "${PCIE_CARD_READER:-0}" = 1 ]; then
+    MACHINE="$MACHINE,pcie-card-reader=on"
+fi
+if [ -n "${PCIE_CARD_READER_DEVICE:-}" ]; then
+    MACHINE="$MACHINE,pcie-card-reader-device=$PCIE_CARD_READER_DEVICE"
+fi
+if [ "${FE_DMAC_POLL:-0}" = 1 ]; then
+    MACHINE="$MACHINE,fe-dmac-poll=on"
+fi
+if [ "${DFE_DDR_READY:-0}" = 1 ]; then
+    MACHINE="$MACHINE,dfe-ddr-ready=on"
+fi
+if [ "${DFE_DDR_LP:-0}" = 1 ]; then
+    MACHINE="$MACHINE,dfe-ddr-lp=on"
+fi
+if [ "${IMAGER_THERMISTOR:-0}" = 1 ]; then
+    MACHINE="$MACHINE,imager-thermistor=on"
+fi
+if [ -n "${DFE_DRAM_MR8:-}" ]; then
+    MACHINE="$MACHINE,dfe-dram-mr8=$DFE_DRAM_MR8"
+fi
+if [ "${IDT_REG_READBACK:-0}" = 1 ]; then
+    MACHINE="$MACHINE,idt-reg-readback=on"
+fi
+if [ "${NFC_RFDET_IDLE:-0}" = 1 ]; then
+    MACHINE="$MACHINE,nfc-rfdet-idle=on"
+fi
+if [ "${HDMI_LWAITSTAT:-0}" = 1 ]; then
+    MACHINE="$MACHINE,hdmi-lwaitstat=on"
+fi
 if [ "${MISCREG:-0}" = 1 ]; then
     MACHINE="$MACHINE,miscreg=on"
 fi
@@ -480,11 +596,17 @@ fi
 if [ "${REMOTE_SUSPEND_BYPASS:-0}" = 1 ]; then
     MACHINE="$MACHINE,remote-suspend-bypass=on"
 fi
-if [ "${SD_UHS_U3:-0}" = 1 ]; then
-    MACHINE="$MACHINE,sd-uhs-u3=on"
-fi
 if [ "${STILL_CAPTURE:-0}" = 1 ]; then
     MACHINE="$MACHINE,still-capture=on"
+fi
+if [ "${DFE_SENSOR:-0}" = 1 ]; then
+    MACHINE="$MACHINE,dfe-sensor=on"
+fi
+if [ "${DFE_PATH_END:-0}" = 1 ]; then
+    MACHINE="$MACHINE,dfe-path-end=on"
+fi
+if [ "${SYSV_COLD:-0}" = 1 ]; then
+    MACHINE="$MACHINE,sysv-cold=on"
 fi
 LIVEVIEW_ARGS=()
 if [ -n "${LIVEVIEW_SOURCE:-}" ]; then
@@ -517,7 +639,27 @@ if [ "${ZMA1_JPEG_DECODE:-0}" = 1 ]; then
     SA+=(-global cxd90014-sa.zma1-jpeg-decode=on)
 fi
 if [ "${MOVIE_CODEC_HLE:-0}" = 1 ]; then
+    MACHINE="$MACHINE,movie-codec-hle=on"
     SA+=(-global cxd90014-sa.movie-codec-hle=on)
+fi
+if [ "${CODEC_LIMITS:-0}" = 1 ]; then
+    if [ "${MOVIE_CODEC_HLE:-0}" != 1 ]; then
+        echo "CODEC_LIMITS=1 needs MOVIE_CODEC_HLE=1" >&2
+        exit 2
+    fi
+    SA+=(-global cxd90045-imola.codec-limits=on)
+    if [ -n "${CODEC_REPORT:-}" ]; then
+        SA+=(-global "cxd90045-imola.codec-report=$CODEC_REPORT")
+    fi
+    if [ -n "${CODEC_REF_CARD_BPS:-}" ]; then
+        SA+=(-global "cxd90045-imola.ref-card-write-bps=$CODEC_REF_CARD_BPS")
+    fi
+    if [ -n "${CODEC_REF_ENCODER_MBPS:-}" ]; then
+        SA+=(-global "cxd90045-imola.ref-encoder-mbps=$CODEC_REF_ENCODER_MBPS")
+    fi
+elif [ -n "${CODEC_REPORT:-}" ]; then
+    echo "CODEC_REPORT needs CODEC_LIMITS=1" >&2
+    exit 2
 fi
 
 echo "machine: $MACHINE" >&2
