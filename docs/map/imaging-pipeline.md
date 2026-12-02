@@ -4,7 +4,7 @@
 
 - **Scope:** av-cam CC 3D LUT and gamma, the Arrivederci/ARRI color work, debayer/PSF/detail stages, RAW develop, IMX284, CXD90045 DFE sensor front-end (DrvSGC0, SyncSeq, DfeTop, SLVS-EC, RdcW0), Open Gate and high-bit-depth paths, AIF DMA, the RCRAW probes, and the candidate mobile GPU 36-exposure ARW roll pipelines (SpektraFilm and fotufilm-engine).
 - **Evidence span:** see record index; last reviewed 2026-12-01.
-- **Deep review:** 0 of 507 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 0 of 508 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -794,6 +794,7 @@ Current knowledge:
 - **C8129** `OFFLINE` Nineteen default drive IDs reach original mode parameter programming and start. All twenty experiments, including a dedicated AIF comparison, record 10188 ordered writes. A source comparison locates differences from the separate ZV-E10 standalone path. ([E8129](../evidence/8129-dfeout-preview-setup-and-standalone-comparison.md))
 - **C8138** `OFFLINE` A native formatter delay reaches the original kernel timer, programs the CPU-zero counter comparator and enters the real scheduler. The bounded replay stops on unavailable runqueue state before wakeup. ([E8138](../evidence/8138-dfeout-formatter-native-timer.md))
 - **C8139** `OFFLINE` Thirteen additional string operands reach original register naming, trace-ring or filename consumers, including the native kernel tmonitor implementation. ([E8139](../evidence/8139-dfeout-register-names-trace-and-file-operands.md))
+- **C8131** `OFFLINE` Original receiver code programs two ports from 19 mode rows and four runtime overrides. None of the 26 populated resource masks enables Ofmt2, and all 19 default replayed drive programs leave its register page untouched. ([E8131](../evidence/8131-dfeout-receiver-mode-descriptors-and-formatter-banks.md))
 
 Related: [Open Gate, high-bit-depth and RAW video paths](#img-recording-paths), [RCRAW block (0xF3031xxx) and its probes](#img-rcraw)
 
@@ -864,7 +865,7 @@ Current knowledge:
 
 - **C0812-2** `OFFLINE` All 20 ZV-E10 2.03 .data/vtable slot pointers in ZVE10-Plugin zvp_craw_shm.h match local ZV-E10 2.03 av-cam.bin (20/20, image end 0x646430AC). The 8 corresponding class/module strings (SplitEEController, EEController, SplitCapController, Sequence_Movie.cpp, RdcW0, RdcW1, CamAif, hsMovieRec) are present in ILCE-6400 2.00 (0x63EA1C63..0x63F163AC, end 0x645ACE98) and ILCE-6400A 1.01 (0x63EBB986..0x63F30483, end 0x645D106C) at build-specific VMAs. ([E0812](../evidence/0812-zve10-plugin-cxd90045-cross-body-contract-verification.md))
 
-## Record index (507 files)
+## Record index (508 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -1363,6 +1364,7 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E8128](../evidence/8128-dfeout-iif-controller-and-mif-selection.md) |  | E8128. IIF controller configuration and MIF selection on ILCE-6400 |  |  |
 | [E8129](../evidence/8129-dfeout-preview-setup-and-standalone-comparison.md) |  | E8129. DFE setup and start by drive ID, with a ranked standalone comparison |  |  |
 | [E8130](../evidence/8130-dfeout-crossbar-clocks-and-native-graph.md) |  | E8130. DFE clock selection, crossbar and native graph construction |  |  |
+| [E8131](../evidence/8131-dfeout-receiver-mode-descriptors-and-formatter-banks.md) |  | E8131. SLVS receiver mode rows and the third OfSgc bank |  |  |
 | [E8136](../evidence/8136-dfeout-rdcw-aif-reporting.md) |  | RdcW and AIF status operands and the standalone page |  |  |
 | [E8137](../evidence/8137-dfeout-diagnostic-caller-operands.md) |  | E8137. Diagnostic caller operands, shared tails and a source-file index |  |  |
 | [E8138](../evidence/8138-dfeout-formatter-native-timer.md) |  | Formatter readiness wait through the stock timer and scheduler |  |  |

@@ -1596,7 +1596,8 @@
         "C8137",
         "C8129",
         "C8138",
-        "C8139"
+        "C8139",
+        "C8131"
       ],
       "inactive_claims": []
     },
@@ -28791,6 +28792,15 @@
         "status": "verified-offline"
       }
     ],
+    "E8131": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C8131",
+        "file": "8131-dfeout-receiver-mode-descriptors-and-formatter-banks.md",
+        "status": "verified-offline"
+      }
+    ],
     "E8136": [
       {
         "area": "imaging-pipeline",
@@ -37281,6 +37291,9 @@
       "imaging-pipeline"
     ],
     "8130-dfeout-crossbar-clocks-and-native-graph.md": [
+      "imaging-pipeline"
+    ],
+    "8131-dfeout-receiver-mode-descriptors-and-formatter-banks.md": [
       "imaging-pipeline"
     ],
     "8136-dfeout-rdcw-aif-reporting.md": [

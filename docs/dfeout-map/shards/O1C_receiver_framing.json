@@ -12,15 +12,17 @@
       "description": "Ifmt_RcvSgc receive window and how it gates a complete, valid pixel stream into the formatter",
       "state": "DECOMPILED",
       "evidence": [
-        "E8122"
+        "E8122",
+        "E8131"
       ]
     },
     {
       "id": "slvsec-link-window",
       "description": "SLVS-EC lane count, data type and line/frame window programmed per sensor mode",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E8122"
+        "E8122",
+        "E8131"
       ]
     }
   ],
