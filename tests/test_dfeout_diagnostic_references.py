@@ -9,6 +9,7 @@ import unicorn as u
 from unicorn import arm_const as arm
 
 from project_paths import PROJECT_ROOT
+from tools.research.dfeout_dashboard import load_shards
 from tests.test_avcam_s2c_mif_and_isp_contracts import BASE, IMAGE_SHA256, _find_avcam_image
 
 RECEIPTS = PROJECT_ROOT / "docs/dfeout-map/diagnostic-operands.csv"
@@ -60,6 +61,9 @@ class DiagnosticReferences(unittest.TestCase):
         rows = read_receipts()
         self.assertTrue(rows)
         self.assertEqual(len({row["string"] for row in rows}), len(rows))
+        mapped = {(shard["domain"], item["va"]) for shard in load_shards(RECEIPTS.parent)
+                  for item in shard["strings"] if "E8119" in item["evidence"]}
+        self.assertEqual({(row["domain"], row["string"]) for row in rows}, mapped)
         for row in rows:
             self.assertIn(int(row["sink"], 16), {*WRAPPERS, DISCARD})
             self.assertIn(int(row["arg"]), range(4))

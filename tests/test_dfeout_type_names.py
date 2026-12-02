@@ -9,6 +9,7 @@ import unicorn as u
 from unicorn import arm_const as arm
 
 from project_paths import PROJECT_ROOT
+from tools.research.dfeout_dashboard import load_shards
 from tests.test_avcam_s2c_mif_and_isp_contracts import BASE, IMAGE_SHA256, _find_avcam_image
 
 TABLE = PROJECT_ROOT / "docs/dfeout-map/type-name-operands.csv"
@@ -20,6 +21,18 @@ STOP = 0x410000
 
 
 class TypeNames(unittest.TestCase):
+    def receipts(self):
+        with TABLE.open(encoding="ascii", newline="") as stream:
+            return list(csv.DictReader(stream))
+
+    def test_recorded_names_match_the_shards(self):
+        rows = self.receipts()
+        mapped = {(shard["domain"], item["va"]) for shard in load_shards(TABLE.parent)
+                  for item in shard["strings"] if "E8120" in item["evidence"]}
+        self.assertTrue(rows)
+        self.assertEqual(len({row["name"] for row in rows}), len(rows))
+        self.assertEqual({(row["domain"], row["name"]) for row in rows}, mapped)
+
     def test_native_type_name_equality(self):
         path = _find_avcam_image()
         if path is None:
@@ -38,11 +51,7 @@ class TypeNames(unittest.TestCase):
         vm.hook_add(u.UC_HOOK_CODE, lambda uc, va, *_: visits.append(
             (uc.reg_read(arm.UC_ARM_REG_R0), uc.reg_read(arm.UC_ARM_REG_R1))),
             begin=STRCMP, end=STRCMP)
-        with TABLE.open(encoding="ascii", newline="") as stream:
-            rows = list(csv.DictReader(stream))
-        self.assertTrue(rows)
-        self.assertEqual(len({r['name'] for r in rows}), len(rows))
-        for row in rows:
+        for row in self.receipts():
             name, descriptor, vptr = (int(row[k], 16) for k in ("name", "descriptor", "vptr"))
             self.assertEqual(struct.unpack_from("<II", image, descriptor - BASE), (vptr, name))
             self.assertIn(vptr, (0x64501568, 0x64501598, 0x645016D0))
