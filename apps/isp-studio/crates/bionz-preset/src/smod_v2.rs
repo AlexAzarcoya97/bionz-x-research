@@ -634,6 +634,65 @@ fn check_consistent_stock(looks: &[(String, CompiledTables)], context: &str) -> 
     Ok(())
 }
 
+/// Default `FilmPost` `cfg[4]` for Fujifilm recipes: Halation Off (4), 100% mix (0),
+/// Grain Off (0), High JPEG quality (0). Matches `frs_default_cfg` in `fuji_recipe_state.h`.
+pub const DEFAULT_FILM_POST_CFG: [u8; 4] = [4, 0, 0, 0];
+
+/// Parse optional `[film_post]` fields (`halation`, `halation_mix`, `grain`, `quality`) from a
+/// recipe TOML string into a bounded 4-byte `FilmPost` config (`fuji_recipe_state.h` `FRS_*`).
+pub fn film_post_cfg_for_recipe(recipe_toml: &str) -> [u8; 4] {
+    let mut cfg = DEFAULT_FILM_POST_CFG;
+    let mut in_section = false;
+    for raw in recipe_toml.lines() {
+        let line = raw.split('#').next().unwrap_or("").trim();
+        if line.is_empty() {
+            continue;
+        }
+        if line.starts_with('[') && line.ends_with(']') {
+            in_section = line == "[film_post]";
+            continue;
+        }
+        if !in_section {
+            continue;
+        }
+        let Some((k, v)) = line.split_once('=') else { continue };
+        let key = k.trim();
+        let val = v.trim();
+        let Ok(n) = val.parse::<u8>() else { continue };
+        match key {
+            "halation" if n <= 4 => cfg[0] = n,
+            "halation_mix" if n <= 3 => cfg[1] = n,
+            "grain" if n <= 4 => cfg[2] = n,
+            "quality" if n <= 4 => cfg[3] = n,
+            _ => {}
+        }
+    }
+    cfg
+}
+
+fn write_live_film_post_cfgs(
+    buf: &mut [u8],
+    cfg_off: usize,
+    cfgs: Option<&[[u8; 4]]>,
+    n_looks: usize,
+) -> Result<()> {
+    let total_bytes = (LIVE_MAX_LOOKS + 1) * 4;
+    if cfg_off + total_bytes > buf.len() {
+        return Err(err("film_post_cfg exceeds live template buffer"));
+    }
+    buf[cfg_off..cfg_off + total_bytes].fill(0);
+    buf[cfg_off..cfg_off + 4].copy_from_slice(&DEFAULT_FILM_POST_CFG);
+    for slot in 1..=n_looks {
+        let val = cfgs
+            .and_then(|list| list.get(slot - 1))
+            .copied()
+            .unwrap_or(DEFAULT_FILM_POST_CFG);
+        let at = cfg_off + slot * 4;
+        buf[at..at + 4].copy_from_slice(&val);
+    }
+    Ok(())
+}
+
 fn write_live_names_and_lut_idx(
     buf: &mut [u8],
     names_off: usize,
@@ -764,6 +823,9 @@ pub fn emit_live_smod_v2(target: &str, looks: &[(String, CompiledTables)]) -> Re
 
     write_live_names_and_lut_idx(&mut out, at("names")?, at("lut_idx")?, looks)?;
     write_inline_bank0(&mut out, looks, at)?;
+    if let Some(cfg_off) = layout.optional_code_field("film_post_cfg") {
+        write_live_film_post_cfgs(&mut out, cfg_off, None, looks.len())?;
+    }
 
     let checksum = fnv1a_32(&out[layout.code_offset..layout.code_offset + layout.code_len]);
     out[48..52].copy_from_slice(&checksum.to_le_bytes());
@@ -953,6 +1015,9 @@ pub fn emit_universal_live_smod_v2(targets: &[UniversalTargetLooks<'_>]) -> Resu
     if let Some(bss_rel_at) = layout.optional_code_field("bss_rel_off") {
         let bss_rel = (code.len() - payload_off) as u32;
         put_u32(&mut code, bss_rel_at - layout.code_offset, bss_rel);
+    }
+    if let Some(cfg_at) = layout.optional_code_field("film_post_cfg") {
+        write_live_film_post_cfgs(&mut code, cfg_at - layout.code_offset, None, first_looks.len())?;
     }
 
     // Populate LVT1 tail inside live_payload.
@@ -1568,5 +1633,14 @@ mod tests {
         let filename = mod_filename(long_name);
         assert!(filename.ends_with(".mod"));
         assert!(filename.len() <= 47, "len was {}: {filename}", filename.len());
+    }
+
+    #[test]
+    fn film_post_cfg_for_recipe_defaults_and_parses_section() {
+        assert_eq!(film_post_cfg_for_recipe("name = \"Classic Chrome\"\n"), [4, 0, 0, 0]);
+        let custom = "[film_post]\nhalation = 2\nhalation_mix = 1\ngrain = 3\nquality = 1\n";
+        assert_eq!(film_post_cfg_for_recipe(custom), [2, 1, 3, 1]);
+        let out_of_range = "[film_post]\nhalation = 99\ngrain = 5\n";
+        assert_eq!(film_post_cfg_for_recipe(out_of_range), [4, 0, 0, 0]);
     }
 }
