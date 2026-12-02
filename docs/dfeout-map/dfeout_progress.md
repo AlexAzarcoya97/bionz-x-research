@@ -3,14 +3,14 @@
 - image `av-cam.bin` (`16,674,456` B)
 - sha256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`
 
-**Overall maturity: 50.26 %**
+**Overall maturity: 52.32 %**
 
 | Metric | Weight | Maturity | Denominator |
 | --- | ---: | ---: | ---: |
-| Research contracts | 20% | 49.29 % | 21 |
-| Target MMIO pages | 10% | 42.07 % | 29 |
+| Research contracts | 20% | 50.48 % | 21 |
+| Target MMIO pages | 10% | 48.97 % | 29 |
 | Register sites | 30% | 84.92 % | 592 |
-| Accessor functions | 25% | 41.89 % | 66 |
+| Accessor functions | 25% | 46.44 % | 66 |
 | DFE-path strings | 15% | 1.62 % | 477 |
 
 ## Domains
@@ -23,6 +23,6 @@
 | O2A Formatter core & Ofmt_OfSgc | 2 | 2 | 6 | 168 | 5 | 23 | 83.33 % |
 | O2B Formatter output: Ofmt_OutSgc, Mwrap & TrsSgc | 2 | 3 | 2 | 80 | 25 | 13 | 56.71 % |
 | O2C RdcW0 & AIF RAW DMA writers | 2 | 3 | 5 | 0 | 5 | 97 | 12.00 % |
-| O2D IIF/MIF handoff into the ISP | 2 | 2 | 4 | 12 | 16 | 10 | 0.00 % |
+| O2D IIF/MIF handoff into the ISP | 2 | 2 | 4 | 12 | 16 | 10 | 11.93 % |
 | O2E Stock preview arming sequence | 2 | 3 | 0 | 0 | 0 | 60 | 0.79 % |
 | O9R Residue: unattributed DFE-path items | 2 | 0 | 0 | 0 | 0 | 0 | 0.00 % |

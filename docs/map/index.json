@@ -1579,7 +1579,8 @@
         "C8114",
         "C8115",
         "C8116",
-        "C8117"
+        "C8117",
+        "C8118"
       ],
       "inactive_claims": []
     },
@@ -28657,6 +28658,15 @@
         "status": "verified-offline"
       }
     ],
+    "E8118": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C8118",
+        "file": "8118-dfeout-iif-mif-coverage.md",
+        "status": "verified-offline"
+      }
+    ],
     "E8501": [
       {
         "area": "l3-userspace",
@@ -37072,6 +37082,9 @@
       "imaging-pipeline"
     ],
     "8117-dfeout-receiver-report-and-register-accessors.md": [
+      "imaging-pipeline"
+    ],
+    "8118-dfeout-iif-mif-coverage.md": [
       "imaging-pipeline"
     ],
     "8501-libobj-o1b-viewbase-model-bridge.md": [

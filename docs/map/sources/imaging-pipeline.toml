@@ -471,6 +471,7 @@ records = [
   "E8115",
   "E8116",
   "E8117",
+  "E8118",
   "E8111",
 ]
 
@@ -3865,3 +3866,10 @@ entities = ["img.dfe-sgc0-syncseq"]
 status = "verified-offline"
 text = "On ILCE-6400 2.00, 0x6377ddf8 reports 41 receiver samples in three argument vectors of lengths 13, 16 and 12. Four setters at 0x6378a69c through 0x6378a6d0 each preserve every bit outside their own field at 0xfc0f0000."
 evidence = ["E8117"]
+
+[[claim]]
+id = "C8118"
+entities = ["img.dfe-sgc0-syncseq"]
+status = "verified-offline"
+text = "The DFE index shares IIF0/IIF1 geometry and MIF0/MIF1 mode setters with the CamPig map. Replays confirm two bank selections, the 64 IIF register leaves and the MIF mode writes. The stock preview producer remains open."
+evidence = ["E8118"]

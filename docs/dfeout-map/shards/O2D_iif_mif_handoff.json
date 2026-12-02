@@ -16,8 +16,10 @@
     {
       "id": "mif-handoff",
       "description": "MIF0/MIF1 INSEL/virtual channel/drive values that accept the DFE output",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E8118"
+      ]
     }
   ],
   "pages": [
@@ -46,8 +48,10 @@
       "prior_evidence": [
         "E5000"
       ],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8118"
+      ]
     },
     {
       "page": "0xf3123000",
@@ -55,8 +59,10 @@
       "prior_evidence": [
         "E5000"
       ],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8118"
+      ]
     }
   ],
   "registers": [
@@ -326,8 +332,10 @@
       "bases": 1,
       "direct_callers": 1,
       "chain_roots": 0,
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8118"
+      ]
     },
     {
       "va": "0x6375b03e",
@@ -436,8 +444,10 @@
       "bases": 1,
       "direct_callers": 1,
       "chain_roots": 0,
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8118"
+      ]
     },
     {
       "va": "0x6378adb4",
@@ -474,8 +484,10 @@
       "bases": 2,
       "direct_callers": 0,
       "chain_roots": 0,
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8118"
+      ]
     }
   ],
   "strings": [
