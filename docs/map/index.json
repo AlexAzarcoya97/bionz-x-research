@@ -669,7 +669,8 @@
         "C8543",
         "C8544",
         "C8560",
-        "C8561"
+        "C8561",
+        "C8562"
       ],
       "inactive_claims": [
         "R01",
@@ -28961,6 +28962,15 @@
         "status": "verified-offline"
       }
     ],
+    "E8562": [
+      {
+        "area": "l3-userspace",
+        "kind": "claim",
+        "id": "C8562",
+        "file": "8562-libobj-effect-metadata.md",
+        "status": "verified-offline"
+      }
+    ],
     "E9001": [
       {
         "area": "l3-userspace",
@@ -37154,6 +37164,9 @@
       "l3-userspace"
     ],
     "8561-libobj-image-geometry.md": [
+      "l3-userspace"
+    ],
+    "8562-libobj-effect-metadata.md": [
       "l3-userspace"
     ],
     "9001-l3-grm-osd-unit-4092e-refusal-and-newselect-timer-fix.md": [
