@@ -500,6 +500,8 @@ records = [
   "E8147",
   "E8148",
   "E8149",
+  "E8150",
+  "E8151",
   "E8111",
 ]
 
@@ -4053,7 +4055,7 @@ evidence = ["E8142"]
 id = "C8143"
 entities = ["img.dfe-sgc0-syncseq"]
 status = "verified-offline"
-text = "The first stock still, 59.94p and 119.88p formatter acquisitions, setup and starts match original-code replays. All three choose resource 0x39. Still setup has 791 stores and each movie setup has 345."
+text = "The first stock still, 59.94p and 119.88p formatter acquisitions, setup and starts match original-code replays. All three choose resource 0x39. Still setup has 791 stores and each movie setup has 345. A matched idle comparison separates periodic writers from recording-specific configurations. One recording run orders IIF geometry, MIF row 11, SLVS row 11 and formatter start."
 evidence = ["E8143"]
 
 [[claim]]
@@ -4097,3 +4099,17 @@ entities = ["img.dfe-sgc0-syncseq"]
 status = "verified-offline"
 text = "The packaged a6400 boot and observation-only stock mode tracing procedure identifies the original inputs, watchpoints and user-interface actions for comparing still, 60p and 120p."
 evidence = ["E8149"]
+
+[[claim]]
+id = "C8150"
+entities = ["img.dfe-sgc0-syncseq"]
+status = "verified-offline"
+text = "Among 19 native receiver programs, key 3 uniquely matches all 36 corresponding words in the physical M-mode sample under one uniform byte projection. The same rule matches all 23 SLVS setup addresses and 83 of 85 input/link addresses in two stock preview runs. The input precision field is 11 and the profile is 1996 by 800."
+evidence = ["E8150"]
+
+[[claim]]
+id = "C8151"
+entities = ["img.dfe-sgc0-syncseq"]
+status = "verified-offline"
+text = "A second key-3 link-window program matches the physical M-mode register profile at all 85 compared addresses under the E8150 byte rule. Two observed guest transactions and an independent original-code replay reach that state. Physical shutter state and accepted sensor frames are unresolved."
+evidence = ["E8150", "E8151"]

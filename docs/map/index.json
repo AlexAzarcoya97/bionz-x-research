@@ -1608,7 +1608,9 @@
         "C8146",
         "C8147",
         "C8148",
-        "C8149"
+        "C8149",
+        "C8150",
+        "C8151"
       ],
       "inactive_claims": []
     },
@@ -28947,6 +28949,31 @@
         "status": "verified-offline"
       }
     ],
+    "E8150": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C8150",
+        "file": "8150-dfeout-physical-preview-receiver-profile.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C8151",
+        "file": "8150-dfeout-physical-preview-receiver-profile.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E8151": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C8151",
+        "file": "8151-dfeout-preview-link-window-selector.md",
+        "status": "verified-offline"
+      }
+    ],
     "E8501": [
       {
         "area": "l3-userspace",
@@ -37449,6 +37476,12 @@
       "imaging-pipeline"
     ],
     "8149-dfeout-stock-mode-trace-recipe.md": [
+      "imaging-pipeline"
+    ],
+    "8150-dfeout-physical-preview-receiver-profile.md": [
+      "imaging-pipeline"
+    ],
+    "8151-dfeout-preview-link-window-selector.md": [
       "imaging-pipeline"
     ],
     "8501-libobj-o1b-viewbase-model-bridge.md": [
