@@ -1811,16 +1811,20 @@
       "vaddr": "0x0041db90",
       "size": 14,
       "cpp_class": "PrmNumberList",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8552"
+      ]
     },
     {
       "symbol": "_ZN13PrmNumberList9getNumberEj",
       "vaddr": "0x0041dbae",
       "size": 14,
       "cpp_class": "PrmNumberList",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8552"
+      ]
     },
     {
       "symbol": "_ZN13PrmNumberList9getLengthEv",
@@ -21510,9 +21514,10 @@
       "tag": "PARAMID_CURRENT_MEDIA_DV",
       "occurrences": 1,
       "sample_vaddr": "0x00f9d604",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2742"
+        "E2742",
+        "E8552"
       ]
     },
     {
@@ -21645,9 +21650,10 @@
       "tag": "PARAMID_IS_CNT_LOADED",
       "occurrences": 1,
       "sample_vaddr": "0x00f9d859",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2742"
+        "E2742",
+        "E8552"
       ]
     },
     {
@@ -21663,9 +21669,10 @@
       "tag": "PARAMID_IS_FAKE_MEDIA",
       "occurrences": 1,
       "sample_vaddr": "0x00f9d99b",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2742"
+        "E2742",
+        "E8552"
       ]
     },
     {
