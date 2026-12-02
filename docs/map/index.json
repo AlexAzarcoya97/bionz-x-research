@@ -862,7 +862,8 @@
         "C2407",
         "C2436",
         "C2438",
-        "C2440"
+        "C2440",
+        "C2452"
       ],
       "inactive_claims": [
         "C7940"
@@ -1087,7 +1088,8 @@
         "C487",
         "C2378",
         "C2380",
-        "C2446"
+        "C2446",
+        "C2453"
       ],
       "inactive_claims": []
     },
@@ -1212,7 +1214,9 @@
       "active_claims": [
         "C40",
         "C291",
-        "C2409"
+        "C2409",
+        "C2450",
+        "C2454"
       ],
       "inactive_claims": []
     },
@@ -1371,7 +1375,9 @@
       "active_claims": [
         "C50",
         "C384",
-        "C386"
+        "C386",
+        "C2449",
+        "C2451"
       ],
       "inactive_claims": []
     },
@@ -3685,7 +3691,13 @@
         "C665",
         "C666",
         "C667",
-        "C668"
+        "C668",
+        "C669",
+        "C670",
+        "C671",
+        "C672",
+        "C673",
+        "C674"
       ],
       "inactive_claims": [
         "R06",
@@ -25355,6 +25367,102 @@
         "status": "verified-offline"
       }
     ],
+    "E2449": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2449",
+        "file": "2449-avcam-populated-exif-trailer-records.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C669",
+        "file": "2449-avcam-populated-exif-trailer-records.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2450": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2450",
+        "file": "2450-avcam-makernote-parent-field-windows.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C670",
+        "file": "2450-avcam-makernote-parent-field-windows.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2451": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2451",
+        "file": "2451-avcam-populated-exif-wrapper-geometry-handoff.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C671",
+        "file": "2451-avcam-populated-exif-wrapper-geometry-handoff.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2452": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2452",
+        "file": "2452-avcam-photographic-color-coordinate-sine.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C672",
+        "file": "2452-avcam-photographic-color-coordinate-sine.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2453": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2453",
+        "file": "2453-avcam-yc-noise-reduction-coefficient-interpolation.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C673",
+        "file": "2453-avcam-yc-noise-reduction-coefficient-interpolation.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2454": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2454",
+        "file": "2454-avcam-contiguous-makernote-record-assembly.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C674",
+        "file": "2454-avcam-contiguous-makernote-record-assembly.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2701": [
       {
         "area": "qemu-a6400",
@@ -37490,6 +37598,30 @@
       "qemu-a6400"
     ],
     "2448-avcam-stock-distortion-coordinate-returns-on-prepared-grids.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2449-avcam-populated-exif-trailer-records.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2450-avcam-makernote-parent-field-windows.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2451-avcam-populated-exif-wrapper-geometry-handoff.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2452-avcam-photographic-color-coordinate-sine.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2453-avcam-yc-noise-reduction-coefficient-interpolation.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2454-avcam-contiguous-makernote-record-assembly.md": [
       "imaging-pipeline",
       "qemu-a6400"
     ],

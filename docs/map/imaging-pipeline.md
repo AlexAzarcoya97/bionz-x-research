@@ -4,7 +4,7 @@
 
 - **Scope:** av-cam CC 3D LUT and gamma, the Arrivederci/ARRI color work, debayer/PSF/detail stages, RAW develop, IMX284, CXD90045 DFE sensor front-end (DrvSGC0, SyncSeq, DfeTop, SLVS-EC, RdcW0), Open Gate and high-bit-depth paths, AIF DMA, the RCRAW probes, and the candidate mobile GPU 36-exposure ARW roll pipelines (SpektraFilm and fotufilm-engine).
 - **Evidence span:** see record index; last reviewed 2026-12-01.
-- **Deep review:** 0 of 535 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 0 of 541 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -140,6 +140,7 @@ Current knowledge:
 - **C2436** `OFFLINE` Two original callers reach the white-balance dispatcher. A separate suffix tests calibration bit 5, conditionally runs the native history reduction, and hands the working object to the next stage. Both extracts reproduced 48 enabled and 48 disabled cases. ([E2436](../evidence/2436-avcam-white-balance-history-enable.md))
 - **C2438** `OFFLINE` The first ordinary white-balance child maps a sensor halfword to Q8 and applies ordered mode and calibration overrides. Two original caller windows produced 690 complete child returns per extract, covering 71 local instructions and both edges of all nine branches. ([E2438](../evidence/2438-avcam-white-balance-q8-ramp-and-overrides.md))
 - **C2440** `OFFLINE` The original white-balance child sums the absolute four-neighbor differences over a seven-by-nine interior and converts the sum into two Q8 weights. Both stock extracts reproduce 40 returns and all 12,600 ordered sample reads. ([E2440](../evidence/2440-avcam-white-balance-grid-contrast.md))
+- **C2452** `OFFLINE` A stock color-coordinate routine computes Q30 sine from an integer angle. Its original caller reproduces all 65,536 halfword inputs and 65,943 wider unsigned inputs. A second caller supplies paired phases in 24 color-coordinate windows. ([E2452](../evidence/2452-avcam-photographic-color-coordinate-sine.md))
 
 Do not rely on:
 
@@ -349,6 +350,7 @@ Current knowledge:
 - **C2378** `OFFLINE` The YC ISO-control predicate selects its Boolean from the override, mode and unsigned threshold. Strict replay produced 100 quiet returns and verified the format and ISO arguments in 50 reporting cases before their first modeled dependency. ([E2378](../evidence/2378-avcam-yc-iso-control-return.md), [E2380](../evidence/2380-avcam-yc-dfe-mode-gate.md))
 - **C2380** `OFFLINE` The YC noise-reduction gate selects from the high mode nibble and an input byte. On each extraction 104 quiet cases returned and 56 reached the stock diagnostic with the expected arguments. ([E2380](../evidence/2380-avcam-yc-dfe-mode-gate.md))
 - **C2446** `OFFLINE` Two photographic callers initialize four work records and select three sharpening gain handoffs. A separate stock suffix caps the gain at 511 and the byte lanes at 15. Each extract reproduces 192 entry handoffs and 576 publication returns, plus 576 hook-free controls. ([E2446](../evidence/2446-avcam-yc-sharpening-gain-dispatch-and-output-clamps.md))
+- **C2453** `OFFLINE` The YC four-knot byte and eleven-knot halfword paths publish noise-reduction coefficients. Each stock extraction makes 180 and 3,207 complete returns. The latter routine retains three unresolved diagnostic branches. ([E2453](../evidence/2453-avcam-yc-noise-reduction-coefficient-interpolation.md))
 
 ### <a id="img-frame-geometry"></a>Frame coordinates for distortion, subject detection, and exposure metering
 
@@ -470,6 +472,8 @@ Current knowledge:
 - **C40** `OFFLINE` Two complete FC MakerNote helpers read a word from different source layouts and write its low halfword as two bytes. Other verified windows copy paired fields, gather seven flag bits and export three halfword arrays. The destination bit 7 is preserved in the flag update. ([E1847](../evidence/1847-avcam-fc-makernote-byte-packing.md))
 - **C291** `OFFLINE` Two FC MakerNote writers select five and thirteen records through the original lookup. Complete returns reproduce all byte stores, source read widths, field order and preserved destination bits. ([E2178](../evidence/2178-avcam-complete-fc-makernote-field-serialization.md))
 - **C2409** `OFFLINE` The original MakerNote caller orders up to three prepared records by their unsigned key. Native replay verifies the typed exchange and the separate metering history assignment, which preserves embedded point table pointers. ([E2409](../evidence/2409-avcam-makernote-ordering-and-metering-history.md))
+- **C2450** `OFFLINE` Two separated MakerNote paths establish their destination references and scalar byte order. Each numerical window produces 135 ordered byte stores across 18 packaged lookups. ([E2450](../evidence/2450-avcam-makernote-parent-field-windows.md))
+- **C2454** `OFFLINE` Two original MakerNote caller suffixes reach their respective parent entries and assemble all 552 bytes under the packaged reset state. The results match for 32 observed runs and 32 hook-free controls per extraction at the feature query boundary. ([E2454](../evidence/2454-avcam-contiguous-makernote-record-assembly.md))
 
 ### <a id="img-yc-coring"></a>YC coring output parameters
 
@@ -610,6 +614,8 @@ Current knowledge:
 - **C50** `OFFLINE` Each of four FC wrappers produced a complete 390-byte EXIF record in the zero-face mode. Two original trailer writers cleared 296 bytes and wrote the zero count. All 48 calls returned 390. ([E1868](../evidence/1868-avcam-fc-exif-zero-face-trailers.md))
 - **C384** `OFFLINE` Two EXIF trailer writers traverse populated private face records and emit the verified fields for type zero. Four local helpers preserve the list sentinel and advance the cursor. ([E2271](../evidence/2271-avcam-exif-face-record-iteration.md))
 - **C386** `OFFLINE` The original EXIF writers rescale populated type-two rectangles and serialize their four coordinates in the measured order. The photographic cursor helper advances to the next entry. ([E2273](../evidence/2273-avcam-exif-face-box-normalization.md))
+- **C2449** `OFFLINE` Two EXIF trailer writers return with all 390 destination bytes checked for one or two records with the virtual geometry flag clear. Each extraction produces 32 original returns. ([E2449](../evidence/2449-avcam-populated-exif-trailer-records.md))
+- **C2451** `OFFLINE` All four EXIF wrappers construct their 94-byte prefixes and enable virtual geometry dispatch for a populated list. Each extraction reproduces 64 populated handoffs and 16 complete zero-face returns. ([E2451](../evidence/2451-avcam-populated-exif-wrapper-geometry-handoff.md))
 
 ### <a id="img-proxy-geometry-report"></a>Proxy image geometry report
 
@@ -894,7 +900,7 @@ Current knowledge:
 
 - **C0812-2** `OFFLINE` All 20 ZV-E10 2.03 .data/vtable slot pointers in ZVE10-Plugin zvp_craw_shm.h match local ZV-E10 2.03 av-cam.bin (20/20, image end 0x646430AC). The 8 corresponding class/module strings (SplitEEController, EEController, SplitCapController, Sequence_Movie.cpp, RdcW0, RdcW1, CamAif, hsMovieRec) are present in ILCE-6400 2.00 (0x63EA1C63..0x63F163AC, end 0x645ACE98) and ILCE-6400A 1.01 (0x63EBB986..0x63F30483, end 0x645D106C) at build-specific VMAs. ([E0812](../evidence/0812-zve10-plugin-cxd90045-cross-body-contract-verification.md))
 
-## Record index (535 files)
+## Record index (541 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -1390,6 +1396,12 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E2446](../evidence/2446-avcam-yc-sharpening-gain-dispatch-and-output-clamps.md) |  | YC sharpening gain dispatch and output clamps |  | The two indexed photographic callers enter `CalcApgain` at `0x6399efc0`. The corrected index assigns this 1,128-byte prologue to S9R. Each caller produces the output and source addresses in its own frame before calling t |
 | [E2447](../evidence/2447-avcam-capture-logarithmic-reference-and-metering-quotient.md) |  | Stock capture logarithmic reference and EC metering quotient |  | The corrected 58,144-row index has SHA-256 |
 | [E2448](../evidence/2448-avcam-stock-distortion-coordinate-returns-on-prepared-grids.md) |  | Stock distortion-coordinate returns on prepared grids |  | The local dispatcher first maps each Q8 coordinate to a Q16 fraction by integer division of `coord << 8` by the image extent on these positive inputs. The first adapter reflects around 65,536. The second folds via `abs(2 / Another 2,700 native calls exercise the kernel and its reflection and fold adapters directly, with two prepared tables per axis, both signs, and 15 coordinates per axis. The direct cases compare both ordered kernel store |
+| [E2449](../evidence/2449-avcam-populated-exif-trailer-records.md) |  | Combined populated EXIF trailer replay |  |  |
+| [E2450](../evidence/2450-avcam-makernote-parent-field-windows.md) |  | MakerNote destination selection and field windows |  | The corrected index gives one incoming edge per parent and exact code/prologue rows. At both 2ed05404 and 65ef8e79 the E1847 rows are LOCATED, E2178 is present, and neither parent has an exact entry in the checked avcam- / The corrected index has 58,144 candidate rows. Its logical SHA-256 is `e41c44f2695b38229bee2d5c1c0ccb3c0a0e9636251550bf07e862eb5eeb22b1`. The verifier checks the schema and every row, normalizing the source path stored i |
+| [E2451](../evidence/2451-avcam-populated-exif-wrapper-geometry-handoff.md) |  | Exact EXIF wrappers reach populated geometry dispatch |  |  |
+| [E2452](../evidence/2452-avcam-photographic-color-coordinate-sine.md) |  | Q30 sine in a photographic color-coordinate path |  | The fixed S9R key and native Thumb entry are both `0x63ad6860`. The corrected stock index assigns a 92-byte code/prologue row, of which 76 bytes are the function's executable body. The routine divides an unsigned angle b / The corrected index has logical SHA-256 `e41c44f2695b38229bee2d5c1c0ccb3c0a0e9636251550bf07e862eb5eeb22b1`. The historic extraction's SQLite file SHA-256 was `14b13d2e57f5168716820139561cea87c5f685c61eb2d1189f6690a1fe72b |
+| [E2453](../evidence/2453-avcam-yc-noise-reduction-coefficient-interpolation.md) |  | YC noise-reduction coefficient interpolation and publication |  | \| Exact S9R key \| Corrected index extent \| Complete returns per extract \| Observed body PCs \| Supported grade \| / The corrected index has 58,144 rows. The two independent extraction paths have the same 16,674,456-byte image at `0x635c6000`, digest `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`. The ownership audi |
+| [E2454](../evidence/2454-avcam-contiguous-makernote-record-assembly.md) |  | Continuous assembly of two MakerNote records under packaged reset state |  | The corrected index has 58,144 candidate rows. Its logical SHA-256 is `e41c44f2695b38229bee2d5c1c0ccb3c0a0e9636251550bf07e862eb5eeb22b1`. The verifier checks the schema and every row, normalizing the source path stored i |
 | [E5000](../evidence/5000-avcam-s2c-mif-pages-and-isp-contracts.md) | 2026-11-29 | S2C MIF0/MIF1 register pages (`0xF3122000`, `0xF3123000`) and 13 ISP/checker function contracts |  |  |
 | [E5001](../evidence/5001-avcam-s2c-aif-pqd-pages-and-trk-contracts.md) | 2026-11-29 | S2C AIF0/AIF1 (`0xF3002000`, `0xF3102000`) & PQD0/PQD1 (`0xF3015000`, `0xF3115000`) register contracts and 9 S2C functions |  |  |
 | [E5002](../evidence/5002-avcam-s2c-iif-arc-and-camcore-subblock-contracts.md) | 2026-11-29 | S2C IIF0/IIF1 (`0xF3120000`, `0xF3121000`), ARC0/ARC1 (`0xF3011000`, `0xF3111000`), & CamCore Sub-Block (`0xF300C000`, `0xF300D000`) Contracts and 8 S2C Functions |  |  |

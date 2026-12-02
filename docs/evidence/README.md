@@ -964,6 +964,12 @@ snapshot or its recorded test count.
 | [E2446](2446-avcam-yc-sharpening-gain-dispatch-and-output-clamps.md) | 2026-12-02 | YC sharpening gain dispatch and output clamps |
 | [E2447](2447-avcam-capture-logarithmic-reference-and-metering-quotient.md) | 2026-12-02 | Stock capture logarithmic reference and EC metering quotient |
 | [E2448](2448-avcam-stock-distortion-coordinate-returns-on-prepared-grids.md) | 2026-12-02 | Stock distortion-coordinate returns on prepared grids |
+| [E2449](2449-avcam-populated-exif-trailer-records.md) | 2026-12-02 | Combined populated EXIF trailer replay |
+| [E2450](2450-avcam-makernote-parent-field-windows.md) | 2026-12-02 | MakerNote destination selection and field windows |
+| [E2451](2451-avcam-populated-exif-wrapper-geometry-handoff.md) | 2026-12-02 | Exact EXIF wrappers reach populated geometry dispatch |
+| [E2452](2452-avcam-photographic-color-coordinate-sine.md) | 2026-12-02 | Q30 sine in a photographic color-coordinate path |
+| [E2453](2453-avcam-yc-noise-reduction-coefficient-interpolation.md) | 2026-12-02 | YC noise-reduction coefficient interpolation and publication |
+| [E2454](2454-avcam-contiguous-makernote-record-assembly.md) | 2026-12-02 | Continuous assembly of two MakerNote records under packaged reset state |
 | [E1790](1790-avcam-main-yc-jpeg-request.md) | 2026-11-28 | Two original JPEG selectors and an exact source-format correction for the Main YC registrar. |
 | [E1789](1789-avcam-apsc-and-frame-size-crop.md) | 2026-11-28 | Original crop computation, checker gates and three named camera-setting diagnostics. |
 | [E1788](1788-avcam-color-lut-and-gamma-inverse.md) | 2026-11-28 | Original per-node color LUT packing and local inverse gamma interpolation against independent scalar formulas. |

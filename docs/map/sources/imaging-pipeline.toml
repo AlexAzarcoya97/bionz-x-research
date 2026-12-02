@@ -517,6 +517,12 @@ records = [
   "E2446",
   "E2447",
   "E2448",
+  "E2449",
+  "E2450",
+  "E2451",
+  "E2452",
+  "E2453",
+  "E2454",
 ]
 
 [[entity]]
@@ -4225,3 +4231,45 @@ entities = ["img.frame-geometry"]
 status = "verified-offline"
 text = "The stock forward and inverse distortion wrappers reproduce 128 valid image-coordinate returns on prepared signed grids. The shared kernel corrects Y first and uses the corrected Y position for X. Its connection to a packaged lens calibration grid remains open."
 evidence = ["E2448"]
+
+[[claim]]
+id = "C2449"
+entities = ["img.fc-exif-trailer"]
+status = "verified-offline"
+text = "Two EXIF trailer writers return with all 390 destination bytes checked for one or two records with the virtual geometry flag clear. Each extraction produces 32 original returns."
+evidence = ["E2449"]
+
+[[claim]]
+id = "C2450"
+entities = ["img.fc-makernote"]
+status = "verified-offline"
+text = "Two separated MakerNote paths establish their destination references and scalar byte order. Each numerical window produces 135 ordered byte stores across 18 packaged lookups."
+evidence = ["E2450"]
+
+[[claim]]
+id = "C2451"
+entities = ["img.fc-exif-trailer"]
+status = "verified-offline"
+text = "All four EXIF wrappers construct their 94-byte prefixes and enable virtual geometry dispatch for a populated list. Each extraction reproduces 64 populated handoffs and 16 complete zero-face returns."
+evidence = ["E2451"]
+
+[[claim]]
+id = "C2452"
+entities = ["img.cc-lut"]
+status = "verified-offline"
+text = "A stock color-coordinate routine computes Q30 sine from an integer angle. Its original caller reproduces all 65,536 halfword inputs and 65,943 wider unsigned inputs. A second caller supplies paired phases in 24 color-coordinate windows."
+evidence = ["E2452"]
+
+[[claim]]
+id = "C2453"
+entities = ["img.yc-parameters"]
+status = "verified-offline"
+text = "The YC four-knot byte and eleven-knot halfword paths publish noise-reduction coefficients. Each stock extraction makes 180 and 3,207 complete returns. The latter routine retains three unresolved diagnostic branches."
+evidence = ["E2453"]
+
+[[claim]]
+id = "C2454"
+entities = ["img.fc-makernote"]
+status = "verified-offline"
+text = "Two original MakerNote caller suffixes reach their respective parent entries and assemble all 552 bytes under the packaged reset state. The results match for 32 observed runs and 32 hook-free controls per extraction at the feature query boundary."
+evidence = ["E2454"]
