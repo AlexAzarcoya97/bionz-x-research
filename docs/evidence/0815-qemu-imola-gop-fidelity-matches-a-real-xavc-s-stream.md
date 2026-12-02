@@ -56,12 +56,12 @@
   - A first variant with an AUD before the IDR's SPS stopped av-cam from closing the clip. The AUD is now written on non-IDR pictures only.
   - **qtests:** `test_qemu_imola_gop_fidelity.py` 8/8; `test_qemu_imola_codec_limits.py` + `test_qemu_xdmac_chain.py` 20/20.
 - **Alternative explanations:**
-  - That Nd is the IDR distance is inferred from the real clip, which has IDR every 30 with Nd = 30 in the 4K message (E0814).
+  - That Nd is the IDR distance is inferred from the real clip, which has IDR every 30 with Nd = 30 in the 4K message (E0817).
   - B-picture content is synthetic; only the structure is modelled.
   - The S-Log3 full-range VUI is passed through from the message's VFullRange (+0x43) and colour-description fields but was not exercised: the packaged settings have no picture profile.
 - **Confidence and limitations:**
   - High for the structure fields that are compared one to one.
   - Not modelled: CABAC, PPS 1–3 selection, rate-control QP, Sony's 5 SEI per picture.
-  - Not run in a full recording: 4K (it needs E0814's `iif1-model`).
+  - Not run in a full recording: 4K (it needs E0817's `iif1-model`).
 - **Dependent implementation/scenarios:** codec-limits reports (E0802), BitrateBoost and GOP mod checks, any comparison between emulator clips and real-camera clips.
 - **Next experiment:** read a stock HD 59.94p clip from a real camera and check the HD prediction: I every 30, IDR every 60, 4 slices, transfer 11. If it holds, make gop-fidelity the codec-limits default.

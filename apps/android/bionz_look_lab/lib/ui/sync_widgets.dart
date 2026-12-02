@@ -101,7 +101,10 @@ class SyncActivity extends StatelessWidget {
                 style: LabType.caption.copyWith(color: LabColors.warning),
               ),
             ],
-            if (s.cameraMayBeAsleep) ...[
+            if (s.phoneWifiOff) ...[
+              const SizedBox(height: Space.xs),
+              Text(l.cameraLinkWifiOff, style: LabType.caption),
+            ] else if (s.cameraMayBeAsleep) ...[
               const SizedBox(height: Space.xs),
               Text(l.cameraLinkAsleepHint, style: LabType.caption),
             ] else if (s.serviceRunning && s.queueLen > 0 && !live) ...[

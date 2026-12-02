@@ -8,7 +8,7 @@ title = "Imaging pipeline: color, RAW, RCRAW and recording paths"
 scope = """
 av-cam CC 3D LUT and gamma, the Arrivederci/ARRI color work, debayer/PSF/detail stages, RAW develop, IMX284, CXD90045 DFE sensor front-end (DrvSGC0, SyncSeq, DfeTop, SLVS-EC, RdcW0), Open Gate and high-bit-depth paths, AIF DMA, the RCRAW probes, and the candidate mobile GPU 36-exposure ARW roll pipelines (SpektraFilm and fotufilm-engine)."""
 evidence_span = "see record index"
-reviewed = "2026-11-28"
+reviewed = "2026-12-01"
 records = [
   "E0505",
   "E1788",
@@ -108,6 +108,9 @@ records = [
   "E5018",
   "E5019",
   "E5020",
+  "E0812:zve10",
+  "E0813:a6400",
+  "E0814",
   "E5004",
   "E5000",
   "E5001",
@@ -449,6 +452,7 @@ records = [
   "E8105",
   "E8106",
   "E8107",
+  "E8108",
 ]
 
 [[entity]]
@@ -3664,8 +3668,67 @@ status = "verified-offline"
 text = "On ILCE-6400 2.00 av-cam.bin (90d515cf...), original-code Unicorn Cortex-A9 replays with stub_hits == [] (tests.test_dfeout_o1a_dfetop_replay) verify the 17-code DFE top ISR 0x6377dc08 (GIC 0x85) across all 16 tbb codes (0xFC01FF00 = 0..15, ack = 1), 0x6377d9f0/0x6377daae across all 19 VIC registers (0xfc01f010/014/01c/110..17c), 0x63788cf0 (DFE SRAM 0xfc040000/0xfc060000), 0x639ad62c/0x639ad64c, 0x6378236c/0x63cd84b2 (0xfc0a0014/020/02c), and bof bit-0 readers 0x6378059c/0x6378621c (0xFC0A112C/0xFC0AD64C), promoting dfetop-isr-source-map, 4 pages, 3 functions, and 22 registers in O1A_dfetop_irq_status.json to SPEC_READY; stopped replays (0x63782130 at 0x635dcfa4/0x6393ff0c, 0x63780ed4 at 0x635dd340, 0x63780910 at blx r3, 0x6377dc08 code 16 at 0x6393ff0c) promote formatter-bof-semantics, 0xfc030000, 3 functions, 20 0xfc0a0000 registers, and O1A shard string 0x63ef2287 to DECOMPILED (156 UNMAPPED; 0x63ef2ef3 observed in 0x63782130 and 0x63ef2d1d in 0x63780910 literal pool are not in any shard)."
 evidence = ["E8105", "E4006", "E0757:dfe"]
 
+[[entity]]
+id = "img.vph-lcd-cal"
+kind = "device"
+name = "VPH 11-bit LCD calibration (3x3 CCM and 3x33 1D LUT)"
+aliases = ["VPH CCM", "VPH 1D LUT", "PanelOut", "zvp_color_cal"]
+addresses = ["0xF3445300", "0xF3445400", "0xF3445000", "0xF3445100", "0xF3445200", "0xF3445218", "0xF3445500", "0xF3445600"]
+summary = "VPH display-only panel color matrix (0xF3445300) and 3x33 11-bit 1D LUT (0xF3445400) referenced in av-cam.bin across ZV-E10, ILCE-6400, and ILCE-6400A."
+
+[[claim]]
+id = "C0812"
+entities = ["img.vph-lcd-cal"]
+status = "verified-offline"
+text = "Literal-pool scans of av-cam.bin (0x635C6000) across ZV-E10 2.03 (bc6cba98...), ILCE-6400 2.00 (90d515cf...), and ILCE-6400A 1.01 (3029a174...) find the exact same VPH calibration register references: 54 occurrences of 0xF3445300 (stride 0x10, starting at 0x63A5AA70 / 0x63A27374 / 0x63A38620) and 3 occurrences of 0xF3445400 (0x63A5AE20.. / 0x63A27724.. / 0x63A389D0..), plus the same 8 base literals 0xF3445000..0xF3445600 and 0xF3445218. Upstream ZVE10-Plugin (44d74f5b, GPL-3.0) reports 0xF3445300 as a 3x3 Q2.9 CCM and 0xF3445400 as a 3x33 11-bit [R, G, B] 1D LUT (LCD-only PanelOut) persisted across playback/AF via 16 .data source templates and a dirty flag; ILCE-6400 .data slot addresses are not yet derived."
+evidence = ["E0812:zve10"]
+
+[[entity]]
+id = "img.avcam-liro-craw-vtables"
+kind = "function"
+name = "av-cam.bin LIRO / DFE / CamCore vtable slots and strings"
+aliases = ["SplitEEController", "EEController", "SplitCapController", "CamRdc", "CamAif", "RdcW1", "Sequence_Movie.cpp", "hsMovieRec"]
+summary = "Writable .data/vtable hooks in av-cam.bin for Sequence_Movie, CamRdc, DFECore::RdcW0, CamCore::RdcW1, CamAif, and SplitEEController."
+
+[[claim]]
+id = "C0812-2"
+entities = ["img.avcam-liro-craw-vtables"]
+status = "verified-offline"
+text = "All 20 ZV-E10 2.03 .data/vtable slot pointers in ZVE10-Plugin zvp_craw_shm.h match local ZV-E10 2.03 av-cam.bin (20/20, image end 0x646430AC). The 8 corresponding class/module strings (SplitEEController, EEController, SplitCapController, Sequence_Movie.cpp, RdcW0, RdcW1, CamAif, hsMovieRec) are present in ILCE-6400 2.00 (0x63EA1C63..0x63F163AC, end 0x645ACE98) and ILCE-6400A 1.01 (0x63EBB986..0x63F30483, end 0x645D106C) at build-specific VMAs."
+evidence = ["E0812:zve10"]
+
+[[claim]]
+id = "C0813"
+entities = ["img.recording-paths"]
+status = "verified-physical"
+text = "The RAM-only camera_lab kit (sd_clip_read_arm 6,424 B on /dev/mmca1 O_RDONLY, ram_patch_ctl_arm 5,496 B, ptp_cli.py 0xD2C8 MovieRec + 1024x576 liveview JPEG over USB PC Remote + Wi-Fi tcp_debugd) was verified on live ILCE-6400 2.00 (C0075.MP4 8,392,334 B probe pull and C0079.MP4 4,197,995 B full pull, 148 SD files listed without MSC, 5 dd8f8d0c specs including 19-site hd_comp0.spec checked STATE=STOCK). Applying og_hd_m10_only.spec (HD Mode 10 0x44 + PA_T10_NTSC 1820->2275 without ExlHelper) produced a 1024x576 liveview JPEG with top ~35% black + 1 px green tear and bottom ~65% stock 16:9 framing, followed by a WPD shutdown and TCP timeout during b_rec."
+evidence = ["E0813:a6400"]
+
+[[claim]]
+id = "C0813-2"
+entities = ["img.opengate-user-space-gates"]
+status = "verified-offline"
+text = "Capstone disassembly and cross-build translation of all 7 tkhd (0x746b6864) literal sites in ILCE-6400 2.00 libmpr.so (updater 40a86215... -> captured bb31351c..., -0xF480) shows E0803's active writers +0x7F4FF4 (+0x7E5B74) and +0x82F258 (+0x81FDD8) belong to the 0x7Fxxxx..0x83xxxx MP4 box module, where +0x837238 (+0x827DB8, callers 0x7F9736 and 0x8306E0) builds the 0x54/0x60-byte tkhd box and calls +0x836FA4 (+0x827B24, unique 16-byte PIC prologue 2de9f04fb7b004af4ff000084ff00009), which serializes 16.16 width [r5+0x5C] and height [r5+0x60] into big-endian offsets +0x24 and +0x28."
+evidence = ["E0813:a6400", "E0803"]
+
 [[claim]]
 id = "C8106"
+entities = ["img.opengate-user-space-gates"]
+status = "verified-offline"
+text = "Bounded Unicorn execution of libmpr.so tkhd payload serializer +0x836FA4 (updater 40a86215...) and +0x827B24 (captured bb31351c...) with stubbed box I/O helpers emits exact 84-byte (0x54) tkhd boxes with big-endian 16.16 dimensions 0654000004380000 (1620x1080) and 0ca8000008700000 (3240x2160) at offsets +0x24/+0x28 (4/4 PASS); E0753's dd8f8d0c 4K output descriptor tables (0xAC 0x03E11D28, 0x34 0x03E11890, 0xA0 0x03E0E664, 0x1A4 0x03E0F384) are cross-mapped to 90d515cf."
+evidence = ["E0814", "E0753"]
+
+[[frontier]]
+id = "F04"
+title = "Derive ILCE-6400 VPH LCD calibration .data slots and observe in QEMU"
+state = "open"
+entities = ["img.vph-lcd-cal"]
+evidence = ["E0812:zve10"]
+next = "Disassemble ILCE-6400 av-cam.bin around 0x63A27374 (0xF3445300) and 0x63A27724 (0xF3445400) to map the ILCE-6400 .data template/dirty-flag addresses and add VPH CCM/1D-LUT register observability to qemu-a6400."
+
+
+[[claim]]
+id = "C0814"
 entities = ["img.dfe-sgc0-syncseq"]
 status = "verified-offline"
 text = "On ILCE-6400 2.00 av-cam.bin (90d515cf...), original-code Unicorn Cortex-A9 replays with stub_hits == [] (tests.test_dfeout_o1a_mailbox_replay) verify the DFE ARM mailbox protocol across 0xFC0300EC..0xFC0300FC and doorbell 0xFC01E018 = 0x08000000: 0x63d48ebc (descriptor setup via 0x639ad62c/0x639ad64c), 0x63d48dba (0xFC030000 binding), 0x63d4c0ae (0xFC0300FC init + 0xFC0300F4 read-clear), 0x63d4c162 (0xFC0300F8 poll + 0xFC0300F4 timeout read-clear), 0x63d4c1ba (bit 16 + doorbell + ack 0x00), 0x63d4c1de (mode 0/1 gate clearing 0xFC0300FC bit 0 via 0x63d4ca38 returning 1 or falling back to 0x63d4c1ba returning 0), 0x63d4c258/0x63d4c2de (bits 20/28 + doorbell + ack 0xFE/0xFF), and 0x63d4c360/0x63d4c39a/0x63d4c3b2 (0xFC0300F8/0xFC0300F0/0xFC0300EC readers), promoting dfe-mailbox-protocol (UNMAPPED -> SPEC_READY) and 0xfc030000 (DECOMPILED -> SPEC_READY, keeping E8105 and adding E8106) in O1A_dfetop_irq_status.json while formatter-bof-semantics remains DECOMPILED and 156 O1A strings remain UNMAPPED."
@@ -3677,3 +3740,10 @@ entities = ["img.dfe-sgc0-syncseq"]
 status = "verified-offline"
 text = "On ILCE-6400 2.00 av-cam.bin (90d515cf...), original-code Unicorn Cortex-A9 replays with stub_hits == [] (tests.test_dfeout_o1b_syncseq_replay) verify SyncSeq_Setup 0x635c85f0 across [r1+4] == 1 (single-frame [r0+0xa4] == 1 with 0xFC080038 = 0x00125430 and 0xFC0800F4 = 0x00012B58, multi-burst [r0+0xa4] == 3 with 0xFC080040..0x0FC, and [sb+0x14] != 0 with 0xFC08006C/084/09C) and [r1+4] != 1 (ext-trig disabled), pure-MMIO helpers (0x63787104 init, 0x63787180 +0x024, 0x63cda80e pulse +0x014/+0x028, 0x63cda826 +0x104 W1C, 0x63cda83a +0x110 W1C), RdcW1 ctor 0x63786fd0..0x63786fe6 + all 23 SyncSeq leaf accessors 0x63786ff0..0x63787100 (0xFC080014..0xFC080114), and 4-binary linked diagnostic ring capture 0x639a79c8 (reading 0xFC080100..0xFC080114, 0xFC01E000..0xFC01E018, 0xFC020028 across ring-enabled and ring-disabled branches), promoting syncseq-frame-boundary, 0xfc080000, 0x63786fd0, 0x639a79c8, and all 23 0xfc080014..0xFC080114 registers in O1B_sensor_timing.json to SPEC_READY."
 evidence = ["E8107", "E8104", "E4006", "E0757:dfe"]
+
+[[claim]]
+id = "C8108"
+entities = ["img.dfe-sgc0-syncseq"]
+status = "verified-offline"
+text = "On ILCE-6400 2.00 av-cam.bin (90d515cf...), every word of the 13 DFE drive-mode headers returned by 0x637899bc is played through 0x63789740 by vtable slot [3] of one Camera::DFECore class, selected by the instance byte this+8. Original-code replays against all 13 headers show Ifmt_RcvSgc [3] 0x63cd90ce playing +0x00 (35 pairs on 0xFC0A1208..0xFC0A12C0, 13/13) and +0x04 (1 header), Ofmt_OfSgc [3] 0x63cd9ae2 playing +0x24 (19 pairs on 0xFC0AD000..0xFC0AD654, 13/13) and ZpdPre_PreSgc [3] 0x63cd7c56 playing +0x54 (12 pairs on 0xFC099100..0xFC09913C, 10/13), each writing exactly its script in table order; the Ifmt_LnkSgcSub, Nr_nrSgc, Ofmt_OutSgc, TrsSgc and Ofmt_OfSgc id 1/2 slots are 0 in every header and their players write nothing."
+evidence = ["E8108", "E8101", "E8100", "E4006"]
