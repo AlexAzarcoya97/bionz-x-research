@@ -8,13 +8,14 @@ title = "Mod Loader and firmware mods"
 scope = """
 Mod Loader v2 in QEMU and on cameras, command items, nested SMNU submenus, standalone SD auto-boot, the ILCE-6100 Picture Profile unlock and Mod Loader port, mod qualification, candidate 36-exposure film-roll tracking, the external ZV-E10 adapted menu, and the external ILCE-6000 (CXD90014) Mods menu rows (Look, PhotonBin 6MP)."""
 evidence_span = "see record index"
-reviewed = "2026-12-01"
+reviewed = "2026-12-02"
 records = [
   "E9245:bm74",
   "E9257:bm74",
   "E0802:bm-blockers",
   "E9283:m4",
   "E9316",
+  "E9317",
   "E0575-E0577",
   "E0592",
   "E9101-E9104",
@@ -435,6 +436,13 @@ entities = ["mod.film-sims-live-picker", "mod.loader-v2"]
 status = "verified-offline"
 text = "FilmSimulations.mod (universal TGT1+LVT1, a6400/a6400_8257, LIVE_PUBLISH_FILM_POST_CFG 1) packs per-recipe [film_post] settings into film_post_cfg[21][4] via bionz-preset/bionz-cli/bionz-app and publishes /tmp_bt/mods/fuji_recipe_state.bin (FRC1, 32 B) for FilmPost.mod Follow mode; verified with Round-4 safety hardening across Unicorn (62/62 LivePicker, 9/9 FilmPost), Ubuntu Linux ptrace (test_mlv2_guard_host.py), and packaged sony-a6400 QEMU Follow-mode IPC (DSC00002.JPG 6000x4000, frs_follow 00000001 cfg=00000002, fp_jpg #0001, 0 faults). No physical camera or hardware /dev/mem run."
 evidence = ["E9316", "E9283:m4"]
+
+[[claim]]
+id = "C38"
+entities = ["mod.film-sims-live-picker", "mod.loader-v2"]
+status = "verified-physical"
+text = "Universal FilmSimulations.mod (TGT1+LVT1, 13 looks, is_picker_event + SYS_sched_yield lock hardening, 45,556 B), universal Follow-mode FilmPost.mod (42,636 B), and mlv2 core.bin with 8.2.5.7 post_menu_key dispatch (g_pEvtMgr +0x1424d70, _Znwj +0x00fd974, Event::Event +0x0840fed, EventManager::push +0x0842599 on oril_b8=0x644d3380) passed physical ILCE-6400 2.00 (8.2.5.7) verification: MENU auto-close, all 13 looks cleanly rendered through the live BIONZ X ISP (DSC04062 Stock vs DSC04063..DSC04075; Acros chroma 3.51->0.35; Fujifilm looks 4.91-7.58 dE00 vs offline bionz-cli simulation against Stock 6.19 dE00, zero artifacts), rapid cycling soak, LCD/EVF banner switching, Playback disarm/re-arm, Mode Dial transitions, KEY_POWER_OFF H01 stock restore, and FilmPost Follow-mode single-shot/RAW+JPEG burst/fp_off detach."
+evidence = ["E9317"]
 
 [[frontier]]
 id = "F02"

@@ -193,6 +193,56 @@ BUILTIN_RUNTIME_MODS: tuple[BuiltinModSpec, ...] = (
         requires_ack=True,
         warning=_WIFISYNC_WARNING,
     ),
+    BuiltinModSpec(
+        id="film_simulations",
+        title="Fujifilm Film Simulations (Live Picker)",
+        filename="FilmSimulations.mod",
+        summary=(
+            "13 Fujifilm & film looks (Classic Chrome, Classic Neg, ETERNA, Velvia, Acros, etc.) "
+            "with Live View picker and FilmPost Follow-mode IPC."
+        ),
+        details=(
+            "Universal SMOD v2 Live Picker (ILCE-6400 FW 2.00 builds 8.2.5.7 & 8.2.6.0): cycles "
+            "13 calibrated ISP looks live in Live View with Left/Right (ENTER locks, MENU leaves "
+            "armed) and publishes /tmp_bt/mods/fuji_recipe_state.bin for FilmPost.mod Follow mode."
+        ),
+        status="verified",
+        target_note="ILCE-6400 (FW 2.00, 8.2.5.7) · Hardware-Verified (13 looks, E9317)",
+        candidate_paths=(
+            "bundled_mods/FilmSimulations.mod",
+            "mods/film_sims/FilmSimulations.mod",
+        ),
+        requires_ack=True,
+        warning=(
+            "Hardware-verified on ILCE-6400 8.2.5.7 (all 13 looks, cycling soak, LCD/EVF, Playback, "
+            "Mode Dial, and KEY_POWER_OFF H01 auto-restore, E9317). Uses Live View picker and pairs with FilmPost.mod."
+        ),
+    ),
+    BuiltinModSpec(
+        id="film_post",
+        title="Film Post (Grain, Chrome & Clarity)",
+        filename="FilmPost.mod",
+        summary=(
+            "In-camera JPEG post-processing (film grain, Color Chrome, clarity, monochrome toning) "
+            "with automatic Follow mode synced to FilmSimulations.mod."
+        ),
+        details=(
+            "Hooks JPEG encode to apply configurable film grain, color chrome, clarity, and toning. "
+            "Follow-mode build automatically reads /tmp_bt/mods/fuji_recipe_state.bin published by FilmSimulations.mod."
+        ),
+        status="usable",
+        target_note="ILCE-6400 (FW 2.00, 8.2.5.7) · Hardware-Verified (Follow + Burst, E9317)",
+        candidate_paths=(
+            "bundled_mods/FilmPost.mod",
+            "mods/film_sims/film_post_mod/FilmPost.mod",
+        ),
+        artifact_globs=("artifacts/tests/universal-filmpost/FilmPost.mod",),
+        requires_ack=True,
+        warning=(
+            "Hardware-verified on ILCE-6400 8.2.5.7 across Follow-mode single shots, RAW+JPEG bursts, "
+            "and clean fp_off detach (E9317)."
+        ),
+    ),
 )
 
 SUPPORTED_CATALOG_TARGETS: tuple[str, ...] = ("ilce_6400", "ilce_6400a")

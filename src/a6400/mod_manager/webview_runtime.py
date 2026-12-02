@@ -119,7 +119,10 @@ def prepare_webview(
             )
         settings["WEBVIEW2_RUNTIME_PATH"] = str(runtime_dir)
         report["acl"] = ensure_app_container_acl(runtime_dir, runner=runner)
-    return {"start_kwargs": {"gui": "edgechromium", "debug": False, "storage_path": str(storage)}, "report": report}
+    start_kwargs: dict[str, Any] = {"debug": False, "storage_path": str(storage)}
+    if sys.platform == "win32" or runtime_dir is not None:
+        start_kwargs["gui"] = "edgechromium"
+    return {"start_kwargs": start_kwargs, "report": report}
 
 
 EVERGREEN_CLIENT_KEY = r"Microsoft\EdgeUpdate\Clients\{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}"
@@ -148,11 +151,14 @@ def evergreen_runtime_installed() -> bool:
 
 
 def desktop_runtime_available(base: Path | None = None) -> bool:
-    """True when either the bundled runtime or the Evergreen runtime can host the window.
+    """True when either the bundled runtime, Evergreen WebView2, or a native non-Windows backend can host the window.
 
-    Without one, pywebview would silently fall back to the legacy MSHTML engine, which
-    cannot run the UI, so the caller should switch to the browser fallback instead.
+    On Windows without WebView2, pywebview would silently fall back to the legacy MSHTML engine,
+    which cannot run the UI, so the caller should switch to the Edge/browser fallback instead.
+    On macOS/Linux, pywebview uses Cocoa/QT/GTK directly.
     """
+    if sys.platform != "win32":
+        return True
     return bundled_runtime_dir(base) is not None or evergreen_runtime_installed()
 
 

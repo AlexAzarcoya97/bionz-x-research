@@ -179,6 +179,7 @@ def ensure_pmca(
     fetcher: Callable[[str], bytes] | None = None,
 ) -> Path:
     """Ensure ``pmca`` is on ``sys.path``, downloading ``Sony-PMCA-RE`` if absent."""
+    install_pyusb_libusb_backend()
     existing = find_pmca_dir(root=root, data_dir=data_dir)
     if existing is not None:
         return existing
@@ -190,8 +191,57 @@ def ensure_pmca(
     return ensure_pmca_on_path(root=target_root, fetcher=fetcher)
 
 
+_PYUSB_BACKEND_PATCHED = False
+
+
+def install_pyusb_libusb_backend() -> bool:
+    """Ensure ``usb.core.find()`` can resolve ``libusb_package`` or bundled ``libusb-1.0.dll``.
+
+    PMCA's ``libusb.py`` calls ``usb.core.find(find_all=True, idVendor=vendor)`` without an
+    explicit ``backend=`` argument, which fails with ``NoBackendError`` on Windows checkouts
+    (and macOS without Homebrew ``libusb``) even when ``libusb_package`` is installed.
+    """
+    global _PYUSB_BACKEND_PATCHED
+    if _PYUSB_BACKEND_PATCHED:
+        return True
+    try:
+        import usb.backend.libusb1 as libusb1
+    except Exception:
+        return False
+
+    orig_get_backend = getattr(libusb1, "get_backend", None)
+    if not callable(orig_get_backend):
+        return False
+
+    def _get_backend_with_fallback(find_library: Any = None) -> Any:
+        if find_library is not None:
+            return orig_get_backend(find_library=find_library)
+        backend = orig_get_backend()
+        if backend is not None:
+            return backend
+        try:
+            import libusb_package
+
+            backend = libusb_package.get_libusb1_backend()
+            if backend is not None:
+                return backend
+        except Exception:
+            pass
+        bundled_dll = bundle_root() / "libusb-1.0.dll"
+        if bundled_dll.is_file():
+            backend = orig_get_backend(find_library=lambda _name: str(bundled_dll))
+            if backend is not None:
+                return backend
+        return None
+
+    libusb1.get_backend = _get_backend_with_fallback  # type: ignore[assignment]
+    _PYUSB_BACKEND_PATCHED = True
+    return True
+
+
 def configure_libusb_backend() -> dict[str, object]:
     """Check Python USB/crypto dependencies and register bundled libusb if available."""
+    install_pyusb_libusb_backend()
     pyusb_ok = (
         importlib.util.find_spec("usb") is not None
         and importlib.util.find_spec("usb.core") is not None

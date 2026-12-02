@@ -58,7 +58,7 @@
     "mods": {
       "title": "Mod Loader and firmware mods",
       "doc": "docs/map/mods.md",
-      "reviewed": "2026-12-01",
+      "reviewed": "2026-12-02",
       "evidence_span": "see record index"
     },
     "native-debugger": {
@@ -2226,7 +2226,8 @@
         "C31",
         "C35",
         "C36",
-        "C37"
+        "C37",
+        "C38"
       ],
       "inactive_claims": []
     },
@@ -2340,7 +2341,8 @@
       "active_claims": [
         "C997",
         "C998",
-        "C37"
+        "C37",
+        "C38"
       ],
       "inactive_claims": []
     },
@@ -31055,6 +31057,15 @@
         "status": "verified-offline"
       }
     ],
+    "E9317": [
+      {
+        "area": "mods",
+        "kind": "claim",
+        "id": "C38",
+        "file": "9317-a6400-8257-physical-hardware-filmsims-and-mlv2-post-menu-fix.md",
+        "status": "verified-physical"
+      }
+    ],
     "README": [
       {
         "area": "a6000-emulator",
@@ -37363,6 +37374,9 @@
       "qemu-a6700"
     ],
     "9316-m4-filmsims-round4-hardening-and-qemu-follow-ipc.md": [
+      "mods"
+    ],
+    "9317-a6400-8257-physical-hardware-filmsims-and-mlv2-post-menu-fix.md": [
       "mods"
     ],
     "cross_model/a6400-scalarwebapi-2026-11-20-transcript.jsonl": [
