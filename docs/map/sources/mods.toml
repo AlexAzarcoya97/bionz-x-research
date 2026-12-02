@@ -41,6 +41,7 @@ records = [
   "E2766",
   "E2768",
   "E2770",
+  "E0820:qemu-pc-remote",
 ]
 
 [[entity]]
@@ -114,6 +115,20 @@ entities = ["mod.film-sims-live-picker"]
 status = "verified-offline"
 text = "The Live Picker template handles the power lever: the lever-exclusive push id 0x15010012 (E9256; no release id, the lever latches) clears `armed`, clears the OSD banner, restores the stock EC/FC/A0/A1/B2 tables and the BM-7.3 captured CC word via `apply_preset(0)`, logs `power_off_disarm`, and still forwards the event to `live_original_event_push` without adding a payload field (48-byte bss). The restore is defensive because the power-off -> Unit 0x30001 flush ordering is still open (E9256). Playback is handled too (E9245): the press 0x150100E2 disarms into a playback-marked `armed` without any stock restore (the look persists in ISP RAM; only the banner is cleared and `playback_disarm` logged), and the shooting return 0x150702A2 re-arms, re-applies the look and redraws the banner, but only after a Playback disarm. The Mode-Dial half stays emulator-input-blocked (E9276). Verified by 21/21 Unicorn cases over the rebuilt 41,908-byte skeleton (3cee83e2…)."
 evidence = ["E9257:bm74", "E9256:cp13", "E9276:bm74", "E9245:bm74"]
+
+[[entity]]
+id = "mod.remote-keypad"
+kind = "module"
+name = "Remote Keypad (kpguard)"
+aliases = ["kpguard", "remote_keypad", "CtrlCode2InputKey", "0xD2F1"]
+summary = "RAM-only ptrace-guard patch of libInfraRemote.so (ILCE-6400 2.00, 8.2.5.7) adding PC Remote 0x9207 codes 0xD2F1-0xD2FA for MENU, Fn, C1, Enter, Play and the body arrows; emulator only."
+
+[[claim]]
+id = "C942"
+entities = ["mod.remote-keypad"]
+status = "verified-offline"
+text = "The Remote Keypad guard (mods/remote_keypad, kpguard 7ec47540..., 8,664 B) adds 0x9207 codes 0xD2F1 MENU, 0xD2F2 Fn, 0xD2F3 C1, 0xD2F5 Enter, 0xD2F6 Play and 0xD2F7-0xD2FA body Up/Down/Left/Right to libInfraRemote.so (sha256 5e4685fb...) in RAM: 158 of the 274 bytes of CtrlCode2InputKey (0xb522) rewritten as a table lookup (Unicorn, 65,536 codes x 6 values: only the nine new codes differ, stock returns 0 for them), 9 tbh halfwords (0xb8f6) from the no-op 0xbc76 to the value-1 click handler 0xbbfc, and 9 entries of the heap copy of PhyKeyConfig(0x1A) (slots of indices 0x2F-0x34, never sent, and of 0x13/0x15/0x26). In QEMU sony-a6400 every key acted (menus, Fn panel, C1 dialog, Play refused by the firmware in PC Remote), stock codes behaved as without it, remove and a fresh boot gave stock, and after a VBUS cycle the text stayed patched, the heap copy came back stock and the new keys were inert until install ran again. Nothing is written to Backup, NAND, files or /tmp; power and format are excluded. Never run on a camera."
+evidence = ["E0820:qemu-pc-remote"]
 
 [[entity]]
 id = "mod.bitrate-boost"
