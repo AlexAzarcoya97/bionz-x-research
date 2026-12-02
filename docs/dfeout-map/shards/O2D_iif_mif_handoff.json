@@ -10,8 +10,10 @@
     {
       "id": "iif-input-select-preview",
       "description": "IIF0/IIF1 input select and timing used by stock preview (secondary CamPig front end)",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E8118"
+      ]
     },
     {
       "id": "mif-handoff",
@@ -29,8 +31,10 @@
       "prior_evidence": [
         "E5002"
       ],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8118"
+      ]
     },
     {
       "page": "0xf3121000",
@@ -39,8 +43,10 @@
         "E5002",
         "E1786"
       ],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8118"
+      ]
     },
     {
       "page": "0xf3122000",
@@ -242,8 +248,10 @@
       "bases": 1,
       "direct_callers": 0,
       "chain_roots": 0,
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8118"
+      ]
     },
     {
       "va": "0x6375a120",
@@ -260,8 +268,10 @@
       "bases": 1,
       "direct_callers": 0,
       "chain_roots": 0,
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8118"
+      ]
     },
     {
       "va": "0x6375a1d0",
@@ -278,8 +288,10 @@
       "bases": 1,
       "direct_callers": 0,
       "chain_roots": 0,
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8118"
+      ]
     },
     {
       "va": "0x6375a2b0",
@@ -296,8 +308,10 @@
       "bases": 1,
       "direct_callers": 1,
       "chain_roots": 0,
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8118"
+      ]
     },
     {
       "va": "0x6375a9a6",
@@ -314,8 +328,10 @@
       "bases": 0,
       "direct_callers": 0,
       "chain_roots": 0,
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8118"
+      ]
     },
     {
       "va": "0x6375af74",
@@ -390,8 +406,10 @@
       "bases": 1,
       "direct_callers": 1,
       "chain_roots": 0,
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8118"
+      ]
     },
     {
       "va": "0x6375bcc8",
