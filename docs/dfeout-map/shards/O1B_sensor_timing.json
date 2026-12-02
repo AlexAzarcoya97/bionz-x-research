@@ -18,8 +18,10 @@
     {
       "id": "p2s-sensor-mode-commands",
       "description": "P2S channel command bursts that put the sensor into each readout mode before the formatter starts",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E8121"
+      ]
     },
     {
       "id": "syncseq-frame-boundary",
@@ -49,8 +51,10 @@
       "prior_evidence": [
         "doc:external-a6000-emulator/README.md"
       ],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8121"
+      ]
     },
     {
       "page": "0xfc089000",
@@ -58,8 +62,10 @@
       "prior_evidence": [
         "doc:external-a6000-emulator/README.md"
       ],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8121"
+      ]
     },
     {
       "page": "0xfc099000",

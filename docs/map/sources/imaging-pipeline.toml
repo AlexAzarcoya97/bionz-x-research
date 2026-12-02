@@ -474,6 +474,7 @@ records = [
   "E8118",
   "E8119",
   "E8120",
+  "E8121",
   "E8111",
 ]
 
@@ -3889,3 +3890,10 @@ entities = ["img.dfe-sgc0-syncseq"]
 status = "verified-offline"
 text = "The stock type comparator reads each recorded name from a genuine class type descriptor and compares it through the terminating NUL. Changing its last byte changes the native result from one to zero."
 evidence = ["E8120"]
+
+[[claim]]
+id = "C8121"
+entities = ["img.dfe-sgc0-syncseq"]
+status = "verified-offline"
+text = "The stock P2S transfer helper indexes two DFE pages through three table rows, writes zero-extended bytes at four-byte intervals up to 256 bytes and rejects 257 without a write. Two selectors share the payload window and use distinct control banks."
+evidence = ["E8121"]
