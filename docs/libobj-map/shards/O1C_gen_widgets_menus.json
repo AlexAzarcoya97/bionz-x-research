@@ -446,8 +446,10 @@
       "vaddr": "0x003cc500",
       "size": 74,
       "cpp_class": "GEN_BarScroll",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8587"
+      ]
     },
     {
       "symbol": "_ZN13GEN_BarScroll13setBarTopLineEt",
@@ -464,16 +466,20 @@
       "vaddr": "0x003cc58c",
       "size": 102,
       "cpp_class": "GEN_BarScroll",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8587"
+      ]
     },
     {
       "symbol": "_ZN13GEN_BarScroll7setSizeEff",
       "vaddr": "0x003cc626",
       "size": 68,
       "cpp_class": "GEN_BarScroll",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8587"
+      ]
     },
     {
       "symbol": "_ZN13GEN_BarScrollD1Ev",
@@ -516,16 +522,20 @@
       "vaddr": "0x003cce4a",
       "size": 690,
       "cpp_class": "GEN_BarScroll",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8587"
+      ]
     },
     {
       "symbol": "_ZN13GEN_BarScroll12setBarTopPosEt",
       "vaddr": "0x003cd488",
       "size": 44,
       "cpp_class": "GEN_BarScroll",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8587"
+      ]
     },
     {
       "symbol": "_ZN11GEN_Balloon16setLineBreakTypeE17WGT_LineBreakType",
