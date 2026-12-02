@@ -3,14 +3,14 @@
 - image `av-cam.bin` (`16,674,456` B)
 - sha256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`
 
-**Overall maturity: 25.29 %**
+**Overall maturity: 31.86 %**
 
 | Metric | Weight | Maturity | Denominator |
 | --- | ---: | ---: | ---: |
-| Research contracts | 20% | 37.38 % | 21 |
-| Target MMIO pages | 10% | 38.62 % | 29 |
-| Register sites | 30% | 21.16 % | 592 |
-| Accessor functions | 25% | 29.92 % | 66 |
+| Research contracts | 20% | 39.76 % | 21 |
+| Target MMIO pages | 10% | 42.07 % | 29 |
+| Register sites | 30% | 39.40 % | 592 |
+| Accessor functions | 25% | 31.06 % | 66 |
 | DFE-path strings | 15% | 0.80 % | 477 |
 
 ## Domains
@@ -18,11 +18,11 @@
 | Domain | Phase | Contracts | Pages | Registers | Functions | Strings | Maturity |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | O1A DfeTop IRQ router, mailbox & status bits | 1 | 3 | 5 | 44 | 6 | 157 | 22.09 % |
-| O1B Sensor timing: DrvSGC, SyncSeq & P2S | 1 | 3 | 5 | 215 | 5 | 39 | 28.09 % |
+| O1B Sensor timing: DrvSGC, SyncSeq & P2S | 1 | 3 | 5 | 215 | 5 | 39 | 69.57 % |
 | O1C Receiver: SLVS-EC & Ifmt framing | 1 | 2 | 2 | 73 | 4 | 78 | 0.00 % |
 | O2A Formatter core & Ofmt_OfSgc | 2 | 2 | 6 | 168 | 5 | 23 | 0.00 % |
 | O2B Formatter output: Ofmt_OutSgc, Mwrap & TrsSgc | 2 | 3 | 2 | 80 | 25 | 13 | 25.73 % |
 | O2C RdcW0 & AIF RAW DMA writers | 2 | 3 | 5 | 0 | 5 | 97 | 12.00 % |
 | O2D IIF/MIF handoff into the ISP | 2 | 2 | 4 | 12 | 16 | 10 | 0.00 % |
-| O2E Stock preview arming sequence | 2 | 3 | 0 | 0 | 0 | 60 | 0.79 % |
+| O2E Stock preview arming sequence | 2 | 3 | 0 | 0 | 0 | 60 | 0.00 % |
 | O9R Residue: unattributed DFE-path items | 2 | 0 | 0 | 0 | 0 | 0 | 0.00 % |
