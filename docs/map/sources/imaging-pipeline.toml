@@ -506,6 +506,7 @@ records = [
   "E8153",
   "E8154",
   "E8155",
+  "E8156",
   "E8111",
 ]
 
@@ -4145,3 +4146,10 @@ entities = ["img.dfe-sgc0-syncseq"]
 status = "verified-offline"
 text = "Stock P preview, still, 59.94p and first-arm 119.88p establish the ordered firmware origins of all 436 writer instructions observed across the three action windows. The 60p reference has 355 writer PCs and 1205 writer-address pairs. A fresh public-observer replay attributes all 1534 sampled contexts, including 65 LIRO interrupts. The startup census separately identifies 172 writer PCs absent from the 60p action window."
 evidence = ["E8143", "E8152", "E8153", "E8155"]
+
+[[claim]]
+id = "C8156"
+entities = ["img.dfe-sgc0-syncseq"]
+status = "verified-offline"
+text = "The ILCE-6400 schematic routes eight differential pairs in two groups. All 19 original receiver modes select eight lanes. A single-field differential reproduces masks for eight, six, four, two and one. A separate native lookup distinguishes three mode classes and the original initializer publishes them in the mode packet. Varying the class changes the exported value with identical MIF setup stores. One class covers different sensor precisions."
+evidence = ["E8131", "E8150", "E8156"]

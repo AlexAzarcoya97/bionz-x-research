@@ -1614,7 +1614,8 @@
         "C8152",
         "C8153",
         "C8154",
-        "C8155"
+        "C8155",
+        "C8156"
       ],
       "inactive_claims": []
     },
@@ -28816,6 +28817,13 @@
         "id": "C8131",
         "file": "8131-dfeout-receiver-mode-descriptors-and-formatter-banks.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C8156",
+        "file": "8131-dfeout-receiver-mode-descriptors-and-formatter-banks.md",
+        "status": "verified-offline"
       }
     ],
     "E8135": [
@@ -28974,6 +28982,13 @@
         "id": "C8151",
         "file": "8150-dfeout-physical-preview-receiver-profile.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C8156",
+        "file": "8150-dfeout-physical-preview-receiver-profile.md",
+        "status": "verified-offline"
       }
     ],
     "E8151": [
@@ -29032,6 +29047,15 @@
         "kind": "claim",
         "id": "C8155",
         "file": "8155-dfeout-stock-writer-roots.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E8156": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C8156",
+        "file": "8156-dfeout-receiver-lane-count-and-mode-class.md",
         "status": "verified-offline"
       }
     ],
@@ -37555,6 +37579,9 @@
       "imaging-pipeline"
     ],
     "8155-dfeout-stock-writer-roots.md": [
+      "imaging-pipeline"
+    ],
+    "8156-dfeout-receiver-lane-count-and-mode-class.md": [
       "imaging-pipeline"
     ],
     "8501-libobj-o1b-viewbase-model-bridge.md": [
