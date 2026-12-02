@@ -40,6 +40,13 @@ pub struct TargetFile {
     /// Address the hook trampoline resumes at inside `EventManager::push` (Thumb bit included).
     #[serde(default)]
     pub event_push_resume_va: u32,
+    /// `libObj.so` `ux::gfxeng::GraphicsEngine::checkResourceGc` VA (post-SwapBuffers render-thread hook).
+    #[serde(default)]
+    pub render_end_va: u32,
+    #[serde(default)]
+    pub render_end_orig_bytes: Option<String>,
+    #[serde(default)]
+    pub render_end_resume_va: u32,
     /// `libmpr.so` `MprIf::WriteStill` / `EncodeStill` VAs and 12-byte prologues.
     #[serde(default)]
     pub write_still_va: u32,

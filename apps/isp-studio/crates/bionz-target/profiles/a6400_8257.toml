@@ -52,6 +52,12 @@ event_push_va = 0x0655A598
 event_push_orig_bytes = "2de9f04184b0044602af0846"
 event_push_resume_va = 0x0655A5A5
 
+# libObj.so ux::gfxeng::GraphicsEngine::checkResourceGc (called at 0x5F3522 right after SwapBuffers).
+# File offset 0x5EC1C4 under E0261 base 0x05D18000 -> VA 0x063041C4, resume at +12 (0x063041D1).
+render_end_va = 0x063041C4
+render_end_orig_bytes = "b0b594b0044602af90f83830"
+render_end_resume_va = 0x063041D1
+
 # BM-5.1: live shooting-mode / Picture Profile words, as recorded in the BM blockers todo for
 # 8.2.5.7 (E0802). PP_Mode and PP_ColorMode are u32, PP_GammaType is u8, the SET_* words are u32.
 # In the read-back boot all six read 0 (no Picture Profile selected), which is consistent with an

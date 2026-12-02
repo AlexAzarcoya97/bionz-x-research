@@ -559,6 +559,12 @@ pub struct TargetAddrs {
     pub event_push_orig_bytes: &'static str,
     /// Address the trampoline resumes at inside `EventManager::push`, 0 when unmapped.
     pub event_push_resume_va: u32,
+    /// `libObj.so` `ux::gfxeng::GraphicsEngine::checkResourceGc` VA (post-SwapBuffers), 0 when unmapped.
+    pub render_end_va: u32,
+    /// The 12 prologue bytes at `render_end_va`, lowercase hex; empty when not captured.
+    pub render_end_orig_bytes: &'static str,
+    /// Address the render-end trampoline resumes at, 0 when unmapped.
+    pub render_end_resume_va: u32,
     /// `ORIL` header words at PA 0x035C6000 + 0xB8/0xBC; 0 when not verified.
     pub oril_b8: u32,
     pub oril_bc: u32,
@@ -633,6 +639,9 @@ pub fn known_target(key: &str) -> Option<TargetAddrs> {
             event_push_va: 0x0655A528,
             event_push_orig_bytes: "2de9f04184b0044602af0846",
             event_push_resume_va: 0x0655A535,
+            render_end_va: 0,
+            render_end_orig_bytes: "",
+            render_end_resume_va: 0,
             // Verified ORIL header words at PA 0x035C6000 + 0xB8 / 0xBC (open_gate.c:159-160).
             oril_b8: 0x644F1000,
             oril_bc: 0x000D0798,
@@ -661,6 +670,9 @@ pub fn known_target(key: &str) -> Option<TargetAddrs> {
             event_push_va: 0x0655A528,
             event_push_orig_bytes: "2de9f04184b0044602af0846",
             event_push_resume_va: 0x0655A535,
+            render_end_va: 0,
+            render_end_orig_bytes: "",
+            render_end_resume_va: 0,
             oril_b8: 0,
             oril_bc: 0,
             osd_a_pa: 0x23A80000,
@@ -693,6 +705,10 @@ pub fn known_target(key: &str) -> Option<TargetAddrs> {
             // prologue `2de9f04184b0044602af0846`, resume at 0x8425A4 (Thumb 0x0655A5A5).
             event_push_orig_bytes: "2de9f04184b0044602af0846",
             event_push_resume_va: 0x0655A5A5,
+            // `libObj.so` 60ffd2b0... file offset 0x5EC1C4 (ux::gfxeng::GraphicsEngine::checkResourceGc).
+            render_end_va: 0x063041C4,
+            render_end_orig_bytes: "b0b594b0044602af90f83830",
+            render_end_resume_va: 0x063041D1,
             oril_b8: 0x644D3380,
             oril_bc: 0x000CEE64,
             // VPH ch53 scanout bases in the packaged 8.2.5.7 boot (E9256, E0535).

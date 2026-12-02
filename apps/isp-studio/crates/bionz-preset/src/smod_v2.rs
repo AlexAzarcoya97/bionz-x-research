@@ -362,6 +362,10 @@ struct LiveTemplateRecord {
     code_fnv1a_32: String,
     event_push_offset: String,
     resume_event_push_offset: String,
+    #[serde(default)]
+    render_hook_offset: Option<String>,
+    #[serde(default)]
+    resume_render_end_offset: Option<String>,
     payload: TemplatePayloadRecord,
 }
 
@@ -393,6 +397,8 @@ pub struct LiveTemplateLayout {
     pub reloc_words: Vec<u32>,
     pub event_push_offset: u32,
     pub resume_event_push_offset: usize,
+    pub render_hook_offset: u32,
+    pub resume_render_end_offset: usize,
     fields: BTreeMap<String, usize>,
 }
 
@@ -482,6 +488,14 @@ fn load_live_layout() -> std::result::Result<LiveTemplateLayout, String> {
         .collect::<Vec<u32>>();
     let event_push_offset = parse_hex(&record.event_push_offset).map_err(|e| e.to_string())?;
     let resume_event_push_offset = parse_hex(&record.resume_event_push_offset).map_err(|e| e.to_string())? as usize;
+    let render_hook_offset = match record.render_hook_offset.as_deref() {
+        Some(s) => parse_hex(s).map_err(|e| e.to_string())?,
+        None => 0,
+    };
+    let resume_render_end_offset = match record.resume_render_end_offset.as_deref() {
+        Some(s) => parse_hex(s).map_err(|e| e.to_string())? as usize,
+        None => 0,
+    };
     let layout = LiveTemplateLayout {
         mod_bytes: record.mod_bytes,
         name: record.name,
@@ -500,6 +514,8 @@ fn load_live_layout() -> std::result::Result<LiveTemplateLayout, String> {
         reloc_words,
         event_push_offset,
         resume_event_push_offset,
+        render_hook_offset,
+        resume_render_end_offset,
         fields: payload.fields.clone(),
     };
     for name in [
@@ -1576,12 +1592,18 @@ pub fn emit_universal_live_smod_v2_with_cfgs(
         let lib_off = p.event_push_va - REF_LIBOBJ_BASE;
         let resume_off = p.event_push_resume_va - REF_LIBOBJ_BASE;
         let (tmpl, fix) = thumb_abs_template(lib_off, layout.event_push_offset, 12)?;
+        let has_render = p.render_end_va >= REF_LIBOBJ_BASE
+            && p.render_end_resume_va >= REF_LIBOBJ_BASE
+            && !p.render_end_orig_bytes.is_empty()
+            && layout.render_hook_offset != 0
+            && layout.resume_render_end_offset != 0;
+        let n_hooks: u8 = if has_render { 2 } else { 1 };
         tgt.extend_from_slice(&p.oril_b8.to_le_bytes());
         tgt.extend_from_slice(&p.oril_bc.to_le_bytes());
-        tgt.push(1); // hook_count
-        tgt.push(1); // patch_count
+        tgt.push(n_hooks); // hook_count
+        tgt.push(n_hooks); // patch_count
         tgt.extend_from_slice(&0u16.to_le_bytes());
-        // SmodTargetHook (64 B)
+        // SmodTargetHook 0 (64 B): EventManager::push
         tgt.extend_from_slice(&lib_name);
         tgt.extend_from_slice(&lib_off.to_le_bytes());
         tgt.push(12);
@@ -1590,10 +1612,31 @@ pub fn emit_universal_live_smod_v2_with_cfgs(
         tgt.extend_from_slice(&layout.hook_orig_bytes);
         tgt.extend_from_slice(&[0u8; 4]);
         tgt.extend_from_slice(&tmpl);
-        // SmodTargetWord (32 B): patch live_resume_event_push
+        if has_render {
+            let r_off = p.render_end_va - REF_LIBOBJ_BASE;
+            let r_orig = decode_hex_bytes(p.render_end_orig_bytes, 12)?;
+            let (r_tmpl, r_fix) = thumb_abs_template(r_off, layout.render_hook_offset, 12)?;
+            // SmodTargetHook 1 (64 B): GraphicsEngine::checkResourceGc (post-SwapBuffers)
+            tgt.extend_from_slice(&lib_name);
+            tgt.extend_from_slice(&r_off.to_le_bytes());
+            tgt.push(12);
+            tgt.push(r_fix);
+            tgt.extend_from_slice(&0u16.to_le_bytes());
+            tgt.extend_from_slice(&r_orig);
+            tgt.extend_from_slice(&[0u8; 4]);
+            tgt.extend_from_slice(&r_tmpl);
+        }
+        // SmodTargetWord 0 (32 B): patch live_resume_event_push
         tgt.extend_from_slice(&(layout.resume_event_push_offset as u32).to_le_bytes());
         tgt.extend_from_slice(&lib_name);
         tgt.extend_from_slice(&resume_off.to_le_bytes());
+        if has_render {
+            let r_resume_off = p.render_end_resume_va - REF_LIBOBJ_BASE;
+            // SmodTargetWord 1 (32 B): patch live_resume_render_end
+            tgt.extend_from_slice(&(layout.resume_render_end_offset as u32).to_le_bytes());
+            tgt.extend_from_slice(&lib_name);
+            tgt.extend_from_slice(&r_resume_off.to_le_bytes());
+        }
     }
     tgt.extend_from_slice(&fnv1a_32(&tgt).to_le_bytes());
     out.extend_from_slice(&tgt);
