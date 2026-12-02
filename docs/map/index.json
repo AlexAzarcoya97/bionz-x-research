@@ -863,7 +863,8 @@
         "C2436",
         "C2438",
         "C2440",
-        "C2452"
+        "C2452",
+        "C2470"
       ],
       "inactive_claims": [
         "C7940"
@@ -1092,7 +1093,9 @@
         "C2453",
         "C2457",
         "C2461",
-        "C2465"
+        "C2465",
+        "C2467",
+        "C2468"
       ],
       "inactive_claims": []
     },
@@ -1203,7 +1206,8 @@
         "C2445",
         "C2448",
         "C2455",
-        "C2456"
+        "C2456",
+        "C2466"
       ],
       "inactive_claims": []
     },
@@ -1384,7 +1388,8 @@
         "C384",
         "C386",
         "C2449",
-        "C2451"
+        "C2451",
+        "C2469"
       ],
       "inactive_claims": []
     },
@@ -3714,7 +3719,12 @@
         "C681",
         "C682",
         "C684",
-        "C685"
+        "C685",
+        "C686",
+        "C687",
+        "C688",
+        "C689",
+        "C690"
       ],
       "inactive_claims": [
         "R06",
@@ -25619,6 +25629,86 @@
         "status": "verified-offline"
       }
     ],
+    "E2466": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2466",
+        "file": "2466-avcam-ordinary-lens-distortion-coefficient-grid.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C686",
+        "file": "2466-avcam-ordinary-lens-distortion-coefficient-grid.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2467": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2467",
+        "file": "2467-avcam-yc-dark-frame-signed-q6-mean.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C687",
+        "file": "2467-avcam-yc-dark-frame-signed-q6-mean.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2468": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2468",
+        "file": "2468-avcam-zero-key-noise-reduction-curve-selection.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C688",
+        "file": "2468-avcam-zero-key-noise-reduction-curve-selection.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2469": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2469",
+        "file": "2469-avcam-enabled-exif-face-rectangle-encoding.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C689",
+        "file": "2469-avcam-enabled-exif-face-rectangle-encoding.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2470": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2470",
+        "file": "2470-avcam-white-balance-grid-classification-and-first-smoothed-result.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C690",
+        "file": "2470-avcam-white-balance-grid-classification-and-first-smoothed-result.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2701": [
       {
         "area": "qemu-a6400",
@@ -37815,6 +37905,26 @@
       "qemu-a6400"
     ],
     "2465-avcam-yc-noise-reduction-profile-producers.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2466-avcam-ordinary-lens-distortion-coefficient-grid.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2467-avcam-yc-dark-frame-signed-q6-mean.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2468-avcam-zero-key-noise-reduction-curve-selection.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2469-avcam-enabled-exif-face-rectangle-encoding.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2470-avcam-white-balance-grid-classification-and-first-smoothed-result.md": [
       "imaging-pipeline",
       "qemu-a6400"
     ],

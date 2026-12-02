@@ -988,6 +988,11 @@ records = [
   "E2462",
   "E2464",
   "E2465",
+  "E2466",
+  "E2467",
+  "E2468",
+  "E2469",
+  "E2470",
 ]
 
 [[entity]]
@@ -7245,3 +7250,38 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "The two original CalcSk callers produce profile 7 or profiles 0 through 6 with bounded coefficient selectors on their ordinary paths. Separate producer and call windows reproduce 2,829 numerical returns per stock extract."
 evidence = ["E2465"]
+
+[[claim]]
+id = "C686"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "A prepared stock lens-grid caller generated both coordinate sequences and returned from the ordinary coefficient-pair child. Across 432 paths per extract, an independent cell model reproduced 69,984 ordered halfword stores. The mode-4/5 path and packaged lens provenance remain open."
+evidence = ["E2466"]
+
+[[claim]]
+id = "C687"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The stock Q6 dark-frame mean reproduced signed rounding, count reduction, saturation and both status writes. Each extract covered all 73 callable instructions, four original publication sites, 137 scalar returns and eight joined windows with matching hook-free controls."
+evidence = ["E2467"]
+
+[[claim]]
+id = "C688"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Both ordinary CalcSk callers can supply zero from the documented input halfword. Fixed profiles select the fixed bank and curve profiles select the minimum-knot endpoint, including different results on constant zero and constant positive axes. Each extract reproduced 206 direct and 206 call-window returns."
+evidence = ["E2468"]
+
+[[claim]]
+id = "C689"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Both EXIF writers scale three of four copied frame halfwords and store the second, first, third and third results. Per extract, 252 prepared groups reproduced 2,016 ordered byte writes, including independent zero-dimension defaults. Stock list payload provenance remains open."
+evidence = ["E2469"]
+
+[[claim]]
+id = "C690"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "A prepared white-balance dispatcher suffix runs through the ordinary enabled 99-cell classifier, Q8 ramp and first smoothed halfword. Two bypasses and 14 native prefixes per stock extract reproduced both output pages. Runtime calibration provenance and the remaining grid calculation stay open."
+evidence = ["E2470"]

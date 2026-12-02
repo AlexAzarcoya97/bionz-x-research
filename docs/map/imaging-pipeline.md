@@ -4,7 +4,7 @@
 
 - **Scope:** av-cam CC 3D LUT and gamma, the Arrivederci/ARRI color work, debayer/PSF/detail stages, RAW develop, IMX284, CXD90045 DFE sensor front-end (DrvSGC0, SyncSeq, DfeTop, SLVS-EC, RdcW0), Open Gate and high-bit-depth paths, AIF DMA, the RCRAW probes, and the candidate mobile GPU 36-exposure ARW roll pipelines (SpektraFilm and fotufilm-engine).
 - **Evidence span:** see record index; last reviewed 2026-12-01.
-- **Deep review:** 0 of 548 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 0 of 553 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -141,6 +141,7 @@ Current knowledge:
 - **C2438** `OFFLINE` The first ordinary white-balance child maps a sensor halfword to Q8 and applies ordered mode and calibration overrides. Two original caller windows produced 690 complete child returns per extract, covering 71 local instructions and both edges of all nine branches. ([E2438](../evidence/2438-avcam-white-balance-q8-ramp-and-overrides.md))
 - **C2440** `OFFLINE` The original white-balance child sums the absolute four-neighbor differences over a seven-by-nine interior and converts the sum into two Q8 weights. Both stock extracts reproduce 40 returns and all 12,600 ordered sample reads. ([E2440](../evidence/2440-avcam-white-balance-grid-contrast.md))
 - **C2452** `OFFLINE` A stock color-coordinate routine computes Q30 sine from an integer angle. Its original caller reproduces all 65,536 halfword inputs and 65,943 wider unsigned inputs. A second caller supplies paired phases in 24 color-coordinate windows. ([E2452](../evidence/2452-avcam-photographic-color-coordinate-sine.md))
+- **C2470** `OFFLINE` A prepared white-balance dispatcher suffix runs through the ordinary enabled 99-cell classifier, Q8 ramp and first smoothed halfword. Two bypasses and 14 native prefixes per stock extract reproduced both output pages. Runtime calibration provenance and the remaining grid calculation stay open. ([E2470](../evidence/2470-avcam-white-balance-grid-classification-and-first-smoothed-result.md))
 
 Do not rely on:
 
@@ -354,6 +355,8 @@ Current knowledge:
 - **C2457** `OFFLINE` Two distinct YC capture-frame callers use separate placements of the same three-by-three unsigned median routine. Each placement reproduces all 512 binary neighborhoods with each of two intensity pairs, plus mixed grids and hook-free controls. ([E2457](../evidence/2457-avcam-yc-capture-frame-median-kernels.md))
 - **C2461** `OFFLINE` Two YC dark-frame reducers accumulate four interleaved photo sample sums and counts. Both original callers run through reduction, four native mean calculations and publication of the Q6 or integer results. ([E2461](../evidence/2461-avcam-yc-dark-frame-sums-and-mean-publication.md))
 - **C2465** `OFFLINE` The two original CalcSk callers produce profile 7 or profiles 0 through 6 with bounded coefficient selectors on their ordinary paths. Separate producer and call windows reproduce 2,829 numerical returns per stock extract. ([E2465](../evidence/2465-avcam-yc-noise-reduction-profile-producers.md))
+- **C2467** `OFFLINE` The stock Q6 dark-frame mean reproduced signed rounding, count reduction, saturation and both status writes. Each extract covered all 73 callable instructions, four original publication sites, 137 scalar returns and eight joined windows with matching hook-free controls. ([E2467](../evidence/2467-avcam-yc-dark-frame-signed-q6-mean.md))
+- **C2468** `OFFLINE` Both ordinary CalcSk callers can supply zero from the documented input halfword. Fixed profiles select the fixed bank and curve profiles select the minimum-knot endpoint, including different results on constant zero and constant positive axes. Each extract reproduced 206 direct and 206 call-window returns. ([E2468](../evidence/2468-avcam-zero-key-noise-reduction-curve-selection.md))
 
 ### <a id="img-frame-geometry"></a>Frame coordinates for distortion, subject detection, and exposure metering
 
@@ -463,6 +466,7 @@ Current knowledge:
 - **C2448** `OFFLINE` The stock forward and inverse distortion wrappers reproduce 128 valid image-coordinate returns on prepared signed grids. The shared kernel corrects Y first and uses the corrected Y position for X. Its connection to a packaged lens calibration grid remains open. ([E2448](../evidence/2448-avcam-stock-distortion-coordinate-returns-on-prepared-grids.md))
 - **C2455** `OFFLINE` From the original grid-generator call, a stock optical coefficient routine interpolates two signed nine-by-nine planes from adjacent slabs and conditionally applies Q14 attenuation. Both extractions reproduce 288 returns across all 125 local instructions, including signed halfword limits. ([E2455](../evidence/2455-avcam-two-plane-optical-distortion-grid-interpolation.md))
 - **C2456** `OFFLINE` The optical sampler reads the same planes populated and postprocessed by the stock grid generator in 96 paired fixtures. A separate stock caller produces 1,056 quadratic sampler returns from its two call sites. ([E2456](../evidence/2456-avcam-optical-grid-bilinear-and-quadratic-sampling.md))
+- **C2466** `OFFLINE` A prepared stock lens-grid caller generated both coordinate sequences and returned from the ordinary coefficient-pair child. Across 432 paths per extract, an independent cell model reproduced 69,984 ordered halfword stores. The mode-4/5 path and packaged lens provenance remain open. ([E2466](../evidence/2466-avcam-ordinary-lens-distortion-coefficient-grid.md))
 
 ### <a id="img-fc-makernote"></a>FC MakerNote metadata fields
 
@@ -623,6 +627,7 @@ Current knowledge:
 - **C386** `OFFLINE` The original EXIF writers rescale populated type-two rectangles and serialize their four coordinates in the measured order. The photographic cursor helper advances to the next entry. ([E2273](../evidence/2273-avcam-exif-face-box-normalization.md))
 - **C2449** `OFFLINE` Two EXIF trailer writers return with all 390 destination bytes checked for one or two records with the virtual geometry flag clear. Each extraction produces 32 original returns. ([E2449](../evidence/2449-avcam-populated-exif-trailer-records.md))
 - **C2451** `OFFLINE` All four EXIF wrappers construct their 94-byte prefixes and enable virtual geometry dispatch for a populated list. Each extraction reproduces 64 populated handoffs and 16 complete zero-face returns. ([E2451](../evidence/2451-avcam-populated-exif-wrapper-geometry-handoff.md))
+- **C2469** `OFFLINE` Both EXIF writers scale three of four copied frame halfwords and store the second, first, third and third results. Per extract, 252 prepared groups reproduced 2,016 ordered byte writes, including independent zero-dimension defaults. Stock list payload provenance remains open. ([E2469](../evidence/2469-avcam-enabled-exif-face-rectangle-encoding.md))
 
 ### <a id="img-proxy-geometry-report"></a>Proxy image geometry report
 
@@ -907,7 +912,7 @@ Current knowledge:
 
 - **C0812-2** `OFFLINE` All 20 ZV-E10 2.03 .data/vtable slot pointers in ZVE10-Plugin zvp_craw_shm.h match local ZV-E10 2.03 av-cam.bin (20/20, image end 0x646430AC). The 8 corresponding class/module strings (SplitEEController, EEController, SplitCapController, Sequence_Movie.cpp, RdcW0, RdcW1, CamAif, hsMovieRec) are present in ILCE-6400 2.00 (0x63EA1C63..0x63F163AC, end 0x645ACE98) and ILCE-6400A 1.01 (0x63EBB986..0x63F30483, end 0x645D106C) at build-specific VMAs. ([E0812](../evidence/0812-zve10-plugin-cxd90045-cross-body-contract-verification.md))
 
-## Record index (548 files)
+## Record index (553 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -1416,6 +1421,11 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E2461](../evidence/2461-avcam-yc-dark-frame-sums-and-mean-publication.md) |  | YC dark-frame four-lane sums and published means |  | Run from the checkout root with assertions enabled, Capstone 5.0.7 and Unicorn 2.1.4. Set `IMAGE_A` and `IMAGE_B` to separately extracted ILCE-6400 v2.00 stock ORIL images. Each image has SHA-256 `90d515cfec8b936f1ba9a69 |
 | [E2464](../evidence/2464-avcam-panorama-sweep-dimensions-and-partition-count.md) |  | Sweep-end dimensions, composition rectangle and initial row count |  | Save the Python fence as `replay2464.py` under a temporary directory named by `PACKET`. Save `index_identity.py` from [E2450](../evidence/2450-avcam-makernote-parent-field-windows.md) in the same directory. Run from the  |
 | [E2465](../evidence/2465-avcam-yc-noise-reduction-profile-producers.md) |  | Ordinary CalcSk request producers |  | Save the Python fences as `replay2465.py` and `calcsk_producer.py` under a temporary directory named by `PACKET`. Save `index_identity.py` from [E2450](../evidence/2450-avcam-makernote-parent-field-windows.md) in the sam |
+| [E2466](../evidence/2466-avcam-ordinary-lens-distortion-coefficient-grid.md) |  | Ordinary lens distortion coefficient grid |  | The planes use byte offset 24 and a 22-byte row stride. The test compares each destination address and value, both complete 242-byte buffers, the coefficient inputs, SP and the child's callee-saved registers. The observe / Save the Python fence as `lens_grid.py` under a temporary directory named by `PACKET`. Save `index_identity.py` from [E2450](../evidence/2450-avcam-makernote-parent-field-windows.md) alongside it. Use Python with asserti |
+| [E2467](../evidence/2467-avcam-yc-dark-frame-signed-q6-mean.md) |  | Signed Q6 mean of dark-frame photo samples |  | Save the Python fence as `dark_mean.py` under a temporary directory named by `PACKET`. Save `index_identity.py` from [E2450](../evidence/2450-avcam-makernote-parent-field-windows.md) alongside it. Use Python with asserti |
+| [E2468](../evidence/2468-avcam-zero-key-noise-reduction-curve-selection.md) |  | Zero-key noise-reduction curve selection |  |  |
+| [E2469](../evidence/2469-avcam-enabled-exif-face-rectangle-encoding.md) |  | Enabled EXIF face rectangle encoding |  | Save the Python fences under their indicated filenames in a temporary directory named by `PACKET`. Place `index_identity.py` from [E2450](../evidence/2450-avcam-makernote-parent-field-windows.md) in the same directory. F |
+| [E2470](../evidence/2470-avcam-white-balance-grid-classification-and-first-smoothed-result.md) |  | Conditional AWB grid classification and first Q8 history result |  | Save the Python fences under their indicated filenames in a temporary directory named by `PACKET`. Place `index_identity.py` from [E2450](../evidence/2450-avcam-makernote-parent-field-windows.md) in the same directory. F |
 | [E5000](../evidence/5000-avcam-s2c-mif-pages-and-isp-contracts.md) | 2026-11-29 | S2C MIF0/MIF1 register pages (`0xF3122000`, `0xF3123000`) and 13 ISP/checker function contracts |  |  |
 | [E5001](../evidence/5001-avcam-s2c-aif-pqd-pages-and-trk-contracts.md) | 2026-11-29 | S2C AIF0/AIF1 (`0xF3002000`, `0xF3102000`) & PQD0/PQD1 (`0xF3015000`, `0xF3115000`) register contracts and 9 S2C functions |  |  |
 | [E5002](../evidence/5002-avcam-s2c-iif-arc-and-camcore-subblock-contracts.md) | 2026-11-29 | S2C IIF0/IIF1 (`0xF3120000`, `0xF3121000`), ARC0/ARC1 (`0xF3011000`, `0xF3111000`), & CamCore Sub-Block (`0xF300C000`, `0xF300D000`) Contracts and 8 S2C Functions |  |  |
