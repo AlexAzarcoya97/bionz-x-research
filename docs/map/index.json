@@ -878,7 +878,8 @@
         "C2501",
         "C2502",
         "C2503",
-        "C2504"
+        "C2504",
+        "C2505"
       ],
       "inactive_claims": [
         "C7940"
@@ -3794,7 +3795,8 @@
         "C724",
         "C726",
         "C727",
-        "C728"
+        "C728",
+        "C725"
       ],
       "inactive_claims": [
         "R06",
@@ -26291,6 +26293,22 @@
         "status": "verified-offline"
       }
     ],
+    "E2505": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2505",
+        "file": "2505-avcam-signed-64-bit-quotient-in-photographic-color-arithmetic.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C725",
+        "file": "2505-avcam-signed-64-bit-quotient-in-photographic-color-arithmetic.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2506": [
       {
         "area": "imaging-pipeline",
@@ -38683,6 +38701,10 @@
       "qemu-a6400"
     ],
     "2504-avcam-white-balance-division-adapter-return-words.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2505-avcam-signed-64-bit-quotient-in-photographic-color-arithmetic.md": [
       "imaging-pipeline",
       "qemu-a6400"
     ],

@@ -570,6 +570,7 @@ records = [
   "E2506",
   "E2507",
   "E2508",
+  "E2505",
 ]
 
 [[entity]]
@@ -4649,3 +4650,10 @@ entities = ["img.panorama-geometry"]
 status = "verified-offline"
 text = "At 7,644 direct and 7,644 original caller cases per extraction, the four-halfword panorama cell classifier publishes strength and class across all 97 instructions and all 14 conditional branches. A distinct crop-origin suffix reproduces two Q12 stores across 8,028 fixtures."
 evidence = ["E2508"]
+
+[[claim]]
+id = "C2505"
+entities = ["img.cc-lut"]
+status = "verified-offline"
+text = "The signed 892-byte quotient returns division toward zero for nonzero divisors with representable quotient. Five double-correction constructions, one exact carry and 238 original color-dot cases account for every observed outcome or domain exclusion."
+evidence = ["E2505"]

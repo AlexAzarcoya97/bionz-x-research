@@ -1017,6 +1017,7 @@ snapshot or its recorded test count.
 | [E2502](2502-avcam-color-mixing-interpolation-and-quadratic-thresholds.md) | 2026-12-02 | Color mixing, coefficient interpolation and quadratic thresholds |
 | [E2503](2503-avcam-signed-quotient-and-remainder-for-color-dot-products.md) | 2026-12-02 | Signed quotient and remainder in calibrated color dot products |
 | [E2504](2504-avcam-white-balance-division-adapter-return-words.md) | 2026-12-02 | Four return words from the white-balance division adapter |
+| [E2505](2505-avcam-signed-64-bit-quotient-in-photographic-color-arithmetic.md) | 2026-12-02 | Signed 64-bit quotient in stock photographic color arithmetic |
 | [E2506](2506-avcam-panorama-encoder-strip-projection-and-cumulative-origin.md) | 2026-12-02 | Panorama encoder strip projection and cumulative origin |
 | [E2507](2507-avcam-panorama-resize-trim-fields-and-containment.md) | 2026-12-02 | Panorama resize and trim fields with widened containment checks |
 | [E2508](2508-avcam-panorama-cell-strength-sector-and-crop-origins.md) | 2026-12-02 | Panorama cell strength, sector and crop origins |
