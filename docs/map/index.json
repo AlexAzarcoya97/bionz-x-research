@@ -847,9 +847,15 @@
         "C434",
         "C435",
         "C436",
-        "C5004"
+        "C5004",
+        "C995",
+        "C7939",
+        "C7941",
+        "C7943"
       ],
-      "inactive_claims": []
+      "inactive_claims": [
+        "C7940"
+      ]
     },
     "mod.arrivederci": {
       "area": "imaging-pipeline",
@@ -2222,7 +2228,8 @@
         "C22",
         "C31",
         "C35",
-        "C36"
+        "C36",
+        "C37"
       ],
       "inactive_claims": []
     },
@@ -2319,6 +2326,24 @@
       "active_claims": [
         "C18",
         "C23"
+      ],
+      "inactive_claims": []
+    },
+    "mod.film-sims-live-picker": {
+      "area": "mods",
+      "name": "FilmSimulations Live Picker",
+      "kind": "module",
+      "address": null,
+      "aliases": [
+        "FilmSimulations.mod",
+        "live picker",
+        "Film Simulations mod"
+      ],
+      "anchor": "mods.md#mod-film-sims-live-picker",
+      "active_claims": [
+        "C997",
+        "C998",
+        "C37"
       ],
       "inactive_claims": []
     },
@@ -29969,6 +29994,20 @@
     ],
     "E9245": [
       {
+        "area": "mods",
+        "kind": "claim",
+        "id": "C997",
+        "file": "9245-bm74-playback-disarm-and-rearm.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "mods",
+        "kind": "claim",
+        "id": "C998",
+        "file": "9245-bm74-playback-disarm-and-rearm.md",
+        "status": "verified-offline"
+      },
+      {
         "area": "qemu-a6700",
         "kind": "claim",
         "id": "C62",
@@ -30179,6 +30218,13 @@
     ],
     "E9256": [
       {
+        "area": "mods",
+        "kind": "claim",
+        "id": "C998",
+        "file": "9256-cp13-hub-live-power-off-ids-and-cc-out-pointers.md",
+        "status": "verified-offline"
+      },
+      {
         "area": "qemu-a6700",
         "kind": "claim",
         "id": "C75",
@@ -30205,6 +30251,13 @@
       }
     ],
     "E9257": [
+      {
+        "area": "mods",
+        "kind": "claim",
+        "id": "C998",
+        "file": "9257-bm74-live-picker-power-off-disarm-and-stock-restore.md",
+        "status": "verified-offline"
+      },
       {
         "area": "qemu-a6700",
         "kind": "claim",
@@ -30445,6 +30498,13 @@
     ],
     "E9275": [
       {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C995",
+        "file": "9275-bm35-multilook-movie-header-runtime-cc-out-and-derived-8257-movie-variant.md",
+        "status": "verified-offline"
+      },
+      {
         "area": "qemu-a6700",
         "kind": "claim",
         "id": "C83",
@@ -30453,6 +30513,13 @@
       }
     ],
     "E9276": [
+      {
+        "area": "mods",
+        "kind": "claim",
+        "id": "C998",
+        "file": "9276-bm74-playback-ids-and-mode-dial-input-limit.md",
+        "status": "verified-offline"
+      },
       {
         "area": "qemu-a6700",
         "kind": "claim",
@@ -30508,6 +30575,13 @@
     ],
     "E9280": [
       {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C7939",
+        "file": "9280-bm35-movie-mod-container-and-kernel-space-cc-hook-boundary.md",
+        "status": "verified-offline"
+      },
+      {
         "area": "qemu-a6700",
         "kind": "claim",
         "id": "C101",
@@ -30522,6 +30596,13 @@
       }
     ],
     "E9281": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C7940",
+        "file": "9281-bm35-kernel-module-cc-hook-route.md",
+        "status": "retracted"
+      },
       {
         "area": "qemu-a6700",
         "kind": "claim",
@@ -30547,6 +30628,13 @@
     ],
     "E9283": [
       {
+        "area": "mods",
+        "kind": "claim",
+        "id": "C37",
+        "file": "9283-m4-recipe-state-ipc-publish-contract-and-grain-modes.md",
+        "status": "verified-offline"
+      },
+      {
         "area": "qemu-a6700",
         "kind": "claim",
         "id": "C92",
@@ -30570,6 +30658,13 @@
       }
     ],
     "E9285": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C7941",
+        "file": "9285-m3-continuation-gate-0x63ad2178.md",
+        "status": "verified-offline"
+      },
       {
         "area": "qemu-a6700",
         "kind": "claim",
@@ -30600,6 +30695,13 @@
       }
     ],
     "E9287": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C7943",
+        "file": "9287-m3-subgates-lutmode-b8-live-verify.md",
+        "status": "verified-offline"
+      },
       {
         "area": "qemu-a6700",
         "kind": "claim",
@@ -31069,6 +31171,15 @@
         "kind": "frontier",
         "id": "F25",
         "file": "9315-a6700-bk4-idt-cam-preload.md"
+      }
+    ],
+    "E9316": [
+      {
+        "area": "mods",
+        "kind": "claim",
+        "id": "C37",
+        "file": "9316-m4-filmsims-round4-hardening-and-qemu-follow-ipc.md",
+        "status": "verified-offline"
       }
     ],
     "README": [
@@ -33844,6 +33955,10 @@
     ],
     "0801-ilce-7m3-power-off-capture-dfe-path-end-and-submicro-ram-access.md": [
       "qemu-a6400"
+    ],
+    "0802-bm-blockers-phase-a-8257-profile-live-picker-hardening.md": [
+      "imaging-pipeline",
+      "mods"
     ],
     "0802-qemu-imola-codec-limits-measurement-layer.md": [
       "qemu-a6400"
@@ -37038,130 +37153,271 @@
     "9245-a6700-cp-port17-window.md": [
       "qemu-a6700"
     ],
+    "9245-bm74-playback-disarm-and-rearm.md": [
+      "mods",
+      "qemu-a6700"
+    ],
     "9246-a6700-cp-dmac-model.md": [
+      "qemu-a6700"
+    ],
+    "9246-cp5-8257-live-cc-tuning-and-color-mode-structure.md": [
+      "imaging-pipeline",
       "qemu-a6700"
     ],
     "9247-a6700-cp-f348-group.md": [
       "qemu-a6700"
     ],
+    "9247-cp6-8257-power-off-event-and-backup-ordering-dead-end.md": [
+      "qemu-a6700"
+    ],
     "9248-a6700-cp-icdt-reply.md": [
+      "qemu-a6700"
+    ],
+    "9248-cp8-8257-libobj-mapping-and-aslr-anchor.md": [
       "qemu-a6700"
     ],
     "9249-a6700-pciedma-cp-transfer.md": [
       "qemu-a6700"
     ],
+    "9249-cp7-8257-cc-dispatcher-never-runs-in-stills-boot.md": [
+      "imaging-pipeline",
+      "qemu-a6700"
+    ],
     "9250-a6700-adf-016a.md": [
+      "qemu-a6700"
+    ],
+    "9250-cp9-gdbstub-breakpoints-and-bm22-retry-negative.md": [
       "qemu-a6700"
     ],
     "9251-a6700-adf-async-completions.md": [
       "qemu-a6700"
     ],
+    "9251-cp9-norandmaps-fixed-base-and-push-never-runs.md": [
+      "qemu-a6700"
+    ],
     "9252-a6700-panel-evf-geometry.md": [
+      "qemu-a6700"
+    ],
+    "9252-bm3-8257-cc-lutmode-gate-and-movie-pack-gate.md": [
+      "imaging-pipeline",
       "qemu-a6700"
     ],
     "9253-a6700-scanout-stage1.md": [
       "qemu-a6700"
     ],
+    "9253-cp11-app-ui-gated-on-ulogio-input.md": [
+      "qemu-a6700"
+    ],
     "9254-a6700-cp-link-transport.md": [
+      "qemu-a6700"
+    ],
+    "9254-cp12-ulogio-input-absent-from-repo.md": [
       "qemu-a6700"
     ],
     "9255-a6700-link-both-sides.md": [
       "qemu-a6700"
     ],
+    "9255-cp12-resumed-ui-gate-native-ulogio-and-macos-filmpost-build.md": [
+      "qemu-a6700"
+    ],
     "9256-a6700-dmatx-queue5.md": [
+      "qemu-a6700"
+    ],
+    "9256-cp13-hub-live-power-off-ids-and-cc-out-pointers.md": [
       "qemu-a6700"
     ],
     "9257-a6700-cp-aif-family.md": [
       "qemu-a6700"
     ],
+    "9257-bm74-live-picker-power-off-disarm-and-stock-restore.md": [
+      "mods",
+      "qemu-a6700"
+    ],
     "9258-a6700-cp-f348-window.md": [
+      "qemu-a6700"
+    ],
+    "9258-qm4-filmpost-2c-negative-loader-enable-and-capture-exception.md": [
       "qemu-a6700"
     ],
     "9259-a6700-pcie-aspm-l0.md": [
       "qemu-a6700"
     ],
+    "9259-qm4-filmpost-auto-on-enable-and-capture-fault.md": [
+      "qemu-a6700"
+    ],
     "9260-a6700-cp-f580-block.md": [
+      "qemu-a6700"
+    ],
+    "9260-qm4-fault-isolation-hook-executes-environment-race.md": [
       "qemu-a6700"
     ],
     "9261-a6700-cp-zpd-window.md": [
       "qemu-a6700"
     ],
+    "9261-qm4-pipeline-bisect-worker-batch-then-fault.md": [
+      "qemu-a6700"
+    ],
     "9262-a6700-cp-f340-block.md": [
+      "qemu-a6700"
+    ],
+    "9262-qm4-inline-encode-experiment-pool-exonerated.md": [
       "qemu-a6700"
     ],
     "9263-a6700-cp-camtdl-window.md": [
       "qemu-a6700"
     ],
+    "9263-qm4-stock-sustained-capture-control.md": [
+      "qemu-a6700"
+    ],
     "9264-a6700-cp-f3a2e800-block.md": [
+      "qemu-a6700"
+    ],
+    "9264-bm42-loader-arm-matrix.md": [
       "qemu-a6700"
     ],
     "9265-a6700-cp-tdlaif-window.md": [
       "qemu-a6700"
     ],
+    "9265-bm42-guard-only-arm.md": [
+      "qemu-a6700"
+    ],
     "9266-a6700-cp-f382e000-block.md": [
+      "qemu-a6700"
+    ],
+    "9266-bm42-restore-and-zero-write-arms.md": [
       "qemu-a6700"
     ],
     "9267-a6700-adf-async-0118.md": [
       "qemu-a6700"
     ],
+    "9267-bm42-cave-only-arm.md": [
+      "qemu-a6700"
+    ],
     "9268-a6700-cp-camtdl0-port-family.md": [
+      "qemu-a6700"
+    ],
+    "9268-bm42-per-signature-workflow-probe.md": [
       "qemu-a6700"
     ],
     "9269-a6700-cp-camtdl0-port-window.md": [
       "qemu-a6700"
     ],
+    "9269-bm42-timed-qm4-attempt-deadline-blocked.md": [
+      "qemu-a6700"
+    ],
     "9270-a6700-imaging-90030001.md": [
+      "qemu-a6700"
+    ],
+    "9270-bm42-hook-dispatch-discriminator.md": [
       "qemu-a6700"
     ],
     "9271-a6700-display-scanout.md": [
       "qemu-a6700"
     ],
+    "9271-bm42-single-pass-endgame.md": [
+      "qemu-a6700"
+    ],
     "9272-a6700-ghidra-crosscheck.md": [
+      "qemu-a6700"
+    ],
+    "9272-bm42-quality-78-first-try.md": [
       "qemu-a6700"
     ],
     "9273-a6700-adf-rows-0159-013d-014c.md": [
       "qemu-a6700"
     ],
+    "9273-bm42-batch-rate-measurement.md": [
+      "qemu-a6700"
+    ],
     "9274-a6700-img-set-ack.md": [
+      "qemu-a6700"
+    ],
+    "9274-bm42-image-size-menu-discovery.md": [
       "qemu-a6700"
     ],
     "9275-a6700-adf-status-reply.md": [
       "qemu-a6700"
     ],
+    "9275-bm35-multilook-movie-header-runtime-cc-out-and-derived-8257-movie-variant.md": [
+      "imaging-pipeline",
+      "qemu-a6700"
+    ],
     "9276-a6700-adf-row-011a.md": [
+      "qemu-a6700"
+    ],
+    "9276-bm74-playback-ids-and-mode-dial-input-limit.md": [
       "qemu-a6700"
     ],
     "9277-a6700-cp-tdlaif1-block.md": [
       "qemu-a6700"
     ],
+    "9277-qm4-filmpost-2c-and-2d-movie-pass-with-nfc-rfdet-idle.md": [
+      "qemu-a6700"
+    ],
     "9278-a6700-cp-aif-alias-coupling.md": [
+      "qemu-a6700"
+    ],
+    "9278-qm4-nfc-rfdet-idle-confirmation-and-q78-overflow.md": [
       "qemu-a6700"
     ],
     "9279-a6700-cp-tdlaif2-block.md": [
       "qemu-a6700"
     ],
+    "9279-bm22-flush-ordering-probe-on-stable-guest.md": [
+      "qemu-a6700"
+    ],
     "9280-a6700-cp-boot-window-roadmap.md": [
+      "qemu-a6700"
+    ],
+    "9280-bm35-movie-mod-container-and-kernel-space-cc-hook-boundary.md": [
+      "imaging-pipeline",
       "qemu-a6700"
     ],
     "9281-a6700-cp-tdlaif-family.md": [
       "qemu-a6700"
     ],
+    "9281-bm35-kernel-module-cc-hook-route.md": [
+      "imaging-pipeline",
+      "qemu-a6700"
+    ],
     "9282-a6700-fbdump-hmp-path.md": [
+      "qemu-a6700"
+    ],
+    "9282-m2-look-lint-five-gates-waivers-and-bridge-glue.md": [
+      "imaging-pipeline",
       "qemu-a6700"
     ],
     "9283-a6700-dwc3-integration-assessment.md": [
       "qemu-a6700"
     ],
+    "9283-m4-recipe-state-ipc-publish-contract-and-grain-modes.md": [
+      "mods",
+      "qemu-a6700"
+    ],
     "9284-a6700-removable-sd-assessment.md": [
+      "qemu-a6700"
+    ],
+    "9284-qm1-packaged-runner-and-qm3-pp8-pp9.md": [
       "qemu-a6700"
     ],
     "9285-a6700-kernel-aspm-decode.md": [
       "qemu-a6700"
     ],
+    "9285-m3-continuation-gate-0x63ad2178.md": [
+      "imaging-pipeline",
+      "qemu-a6700"
+    ],
     "9286-a6700-ap-vfx-mix-pages.md": [
       "qemu-a6700"
     ],
+    "9286-qm4-dispatch-rate-and-q78-overflow.md": [
+      "qemu-a6700"
+    ],
     "9287-a6700-upm-queued-rows.md": [
+      "qemu-a6700"
+    ],
+    "9287-m3-subgates-lutmode-b8-live-verify.md": [
+      "imaging-pipeline",
       "qemu-a6700"
     ],
     "9288-a6700-adf-status-011a.md": [
@@ -37247,6 +37503,9 @@
     ],
     "9315-a6700-bk4-idt-cam-preload.md": [
       "qemu-a6700"
+    ],
+    "9316-m4-filmsims-round4-hardening-and-qemu-follow-ipc.md": [
+      "mods"
     ],
     "cross_model/a6400-scalarwebapi-2026-11-20-transcript.jsonl": [
       "wifi-and-remote"
@@ -37397,6 +37656,9 @@
     ],
     "notes/a6400-menu-inventory.md": [
       "menu-touch-ui"
+    ],
+    "notes/bm74-playback-capture-receipts.md": [
+      "platform-multidevice"
     ],
     "notes/ilce-7rm3a-qemu.md": [
       "platform-multidevice"

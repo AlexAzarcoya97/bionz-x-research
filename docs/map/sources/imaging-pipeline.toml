@@ -441,6 +441,16 @@ records = [
   "E2373",
   "E2375",
   "E2376",
+  "E9275:bm35",
+  "E9280:bm35",
+  "E9281:bm35",
+  "E9282:m2",
+  "E9285:m3",
+  "E9287:m3",
+  "E9252:bm3",
+  "E9249:cp7",
+  "E9246:cp5",
+  "E0802:bm-blockers",
   "E5008",
   "E5009",
   "E0803",
@@ -3504,6 +3514,13 @@ text = "Seven-binary linked Unicorn execution (av-cam.bin + vmlinux.bin + osal_u
 evidence = ["E5007", "E5005", "E2078"]
 
 [[claim]]
+id = "C995"
+entities = ["img.cc-lut"]
+status = "verified-offline"
+text = "The movie emission carries no constant CC output address: it records the av-cam.bin CC dispatcher entry 0x63d8fec6 (12 stock bytes 70b505460c4644f5a4fa2846, resume 0x63d8fed2) and resolves cc_out = *(r1 + 0x0c) per call, matching E9256's two alternating pointers. The header is multi-look (LIVE_MAX_LOOKS 20 slots, one stock EC/B8 set plus per-look EC/B8) and a6400_8257's Movie variant is derived from a stored S-Log3 Movie variant (record-31 stock EC, identity A0/A1/B2, 8.2.5.7 digest, baked B8). Host-only; the mod container and the guest dispatch are not verified."
+evidence = ["E9275:bm35"]
+
+[[claim]]
 id = "C5008"
 entities = ["img.rcraw", "img.recording-paths"]
 status = "verified-offline"
@@ -3729,6 +3746,35 @@ entities = ["img.vph-lcd-cal"]
 evidence = ["E0812:zve10"]
 next = "Disassemble ILCE-6400 av-cam.bin around 0x63A27374 (0xF3445300) and 0x63A27724 (0xF3445400) to map the ILCE-6400 .data template/dirty-flag addresses and add VPH CCM/1D-LUT register observability to qemu-a6400."
 
+[[claim]]
+id = "C7939"
+entities = ["img.cc-lut"]
+status = "verified-offline"
+text = "A MovieFilmSims container is built from the multi-look movie header: the shared Live Picker source compiles a LIVE_MOVIE branch that validates MOVIE_N_LOOKS, embeds the EC/B8 tables and installs a movie_cc_hook which replays the 12-byte dispatcher prologue, calls the PC-relative bl at +6 at its decoded absolute target 0x63ad4418 and resumes at 0x63d8fed2, logging cc_out = *(r1 + 0x0c) for the first 8 calls. The container is 9,336 B (ef469701...) and 27/27 Unicorn cases pass. The dispatcher executes in kernel LIRO context (TCG probe: 232 hits, cpsr SVC, cc_out 0x643afb84/0x643ae994), so the user-space SMOD v2 loader cannot install the hook: its ml_memcmp faults on the supervisor-only page before any write, while loader-only and payload-only boots are clean. A kernel-space installation route is required."
+evidence = ["E9280:bm35"]
+
+[[claim]]
+id = "C7940"
+entities = ["img.cc-lut"]
+status = "retracted"
+superseded_by = "C7941"
+note = "The installation, trampoline and cc_out observations stand; E9285 root-causes the continuation fault and supersedes the 'no working hook' outcome."
+text = "A kernel-space route installs the movie CC hook from a loadable module: user-space insmod enters sys_init_module, the loader allocates the module .text from the boot module region 0x5f000000-0x60000000 (observed trampoline 0x5f5582a4..0x5f55849c), and init_module rewrites the 12 stock bytes at 0x63d8fec6 (70b505460c4644f5a4fa2846) with MOVW/MOVT r12 + BLX r12 + NOP to the module trampoline under stop_machine, verifying the readback (48f2...). On the stable QEMU guest the trampoline runs on a real SVC dispatch, replays the stock callee 0x63ad4418 (returns r0=0xff), reads cc_out = *(ctx+0x0c) = 0xffff0000 at ~3.4 s, then the stock continuation 0x63d8fed4 bl 0x63ad2178 faults (page domain fault 0x01b at 0, PC 0x63ad2178, LR 0x63d8fed9, r0=0, liro-kliro_81 pid 232) and the guest enters the exception monitor; no working hook is claimed. The first trampoline resumed with an unaligned Thumb ldr.w pc literal (guest PC 0xfed3f000), fixed with MOVW/MOVT+BX; the 3.0.27 loader lacks R_ARM_THM_MOVW_ABS_NC (unknown relocation 47), so the patch constants are built from a supported ABS32 relocation."
+evidence = ["E9281:bm35"]
+
+[[claim]]
+id = "C7941"
+entities = ["img.cc-lut"]
+status = "verified-offline"
+text = "The E9281 continuation fault is the dispatcher frame's saved link word, and the hook now continues cleanly: the old 12-byte patch replaced the stock push {r4,r5,r6,lr} and entered through a patched BLX, so the trampoline's push saved the BLX return 0x63d8fed1 instead of the dispatcher entry LR (0x63d8f539); the tail pop restored 0x63d8fed1 and the tail-called continuation returned to the relocated mov r0,r5 (now a NOP) with r0 = the tail call's return (0), and ldr r3,[r0] at 0x63ad2178 faulted (page domain 0x01b at 0). Paired stock/hooked TCG captures show the stock contract (0x63d8fed2 and 0x63ad2178 receive the dispatcher entry r0, sp = entry-16, lr 0x63d8fed9) and the hooked arrival at the popped frame (sp = entry, r4/r5 caller-restored, r0=0). The fix keeps the stock push/mov r5/mov r4 and writes only 8 bytes at 0x63d8fecc: ldr.w pc,[pc,#0] plus the trampoline|1 literal at 0x63d8fed0; the trampoline replays 0x63ad4418, restores r0=r5/r1=r4 and resumes at 0x63d8fed4. Observer-free runs log five hooked dispatches (trace build entry LR 0x63d8f539) with the module Live and no fault; a probe boot records 57 trampoline entries with zero hits at the two clobbered PCs; the refusal control stays rc=22 with stock bytes intact; TestKernelRoute is 36/36. Residual boundary: a task preempted between the stock BL return and 0x63d8fed0 would resume on the literal (stop_machine does not retire saved PCs); not observed, not claimed safe, SMP/rmmod untested."
+evidence = ["E9285:m3"]
+
+[[claim]]
+id = "C7943"
+entities = ["img.cc-lut"]
+status = "verified-offline"
+text = "The movie CC-row LutMode is selected by FUN_63ad396c from the CC tuning object at GOT 0x645a6d1c (0x6442d768): MOV/MON reads +0x150 (or +0x152 when ctx[0x2e] == 1), CAP +0x154/+0x156 and SA +0x158/+0x15c; FUN_63ad4418 stores it at cc_out+4 (0x63ad4aa8) and FUN_63ad0fc8 maps (LutMode & 0xf) to RefAdr[0..2] (0x64490025/0x64490659/0x64490cf9) at cc_out+0x64, writes the LUT type at +0x68 and ConvSD = bit 4 at +0x69 (FUN_63ad08c8; only when LutMode != 0xFF and (LutMode & 0x60) == 0). The packaged QEMU boot runs the MOV/MON row at 0x02: 51 dispatches read cc_out+0x64 = RefAdr[2] and the live RefAdr[2] (679 nonzero bytes) packs byte-exactly to the SRAM bank (d0b9b04b...). A kernel-route write of +0x150/+0x152 = 0x00 with a staged 3-plane RefAdr[0] makes the dispatcher pack that table exactly as the image's 405-node permutation predicts (1ff51661..., observed and observer-free) at Level = 8 on the unscaled path; 0xFF selects nothing (cc_out+0x64 = 0, bank stays stock) while 0x10 sets ConvSD = 1 and runs the E0505 Q14 BT.601<->709 conversion for all 405 nodes per pack (3aa296c1...). Boundaries: the guest runs the monitor row, not 4K S-Log3 recording; the Level <= 7 scaling branch is unexercised; the live B8 block reads zero in this boot."
+evidence = ["E9287:m3"]
 
 [[claim]]
 id = "C0814"
