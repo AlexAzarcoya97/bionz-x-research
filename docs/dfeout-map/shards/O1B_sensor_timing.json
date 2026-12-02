@@ -3729,8 +3729,10 @@
       "referencing_functions": [
         "0x6377d918"
       ],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8137"
+      ]
     },
     {
       "va": "0x63ef2814",
@@ -3855,8 +3857,10 @@
       "va": "0x63ef7662",
       "keyword": "p2s",
       "referencing_functions": [],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8137"
+      ]
     },
     {
       "va": "0x63f060fa",
@@ -3864,8 +3868,10 @@
       "referencing_functions": [
         "0x638a746e"
       ],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8137"
+      ]
     },
     {
       "va": "0x63f0612b",
