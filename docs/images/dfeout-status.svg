@@ -1,15 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="920" height="785" viewBox="0 0 920 785" role="img" aria-label="DFE output-path research progress: 94.06%">
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="785" viewBox="0 0 920 785" role="img" aria-label="DFE output-path research progress: 94.40%">
 <style>.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}.sans{font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif}</style>
 <rect width="920" height="785" rx="10" fill="#0d1117" stroke="#30363d"/>
 <text x="24" y="42" fill="#f0f6fc" font-size="18" font-weight="700" class="sans">ILCE-6400 DFE Output Path: Formatter → Mwrap → RdcW0</text>
 <text x="24" y="64" fill="#8b949e" font-size="12" class="mono">av-cam.bin ORIL | 16,674,456 B | sha256:90d515cfec8b...</text>
-<text x="876" y="66" text-anchor="end" fill="#f0883e" font-size="28" font-weight="700" class="mono">94.06%</text>
+<text x="876" y="66" text-anchor="end" fill="#f0883e" font-size="28" font-weight="700" class="mono">94.40%</text>
 <rect x="24" y="88" width="872" height="224" rx="8" fill="#161b22" stroke="#30363d"/>
 <text x="44" y="114" fill="#f0f6fc" font-size="14" font-weight="600" class="sans">Weighted Maturity Metrics</text>
 <text x="44" y="148" fill="#c9d1d9" font-size="12" font-weight="600" class="sans">Research contracts</text>
 <text x="220" y="148" fill="#8b949e" font-size="11" class="mono">w=20%</text>
-<rect x="270" y="137" width="470" height="12" rx="4" fill="#21262d"/><rect x="270" y="137" width="354.7" height="12" rx="4" fill="#f0883e"/>
-<text x="876" y="148" text-anchor="end" fill="#f0f6fc" font-size="12" class="mono"> 75.48%  (n=21)</text>
+<rect x="270" y="137" width="470" height="12" rx="4" fill="#21262d"/><rect x="270" y="137" width="362.6" height="12" rx="4" fill="#f0883e"/>
+<text x="876" y="148" text-anchor="end" fill="#f0f6fc" font-size="12" class="mono"> 77.14%  (n=21)</text>
 <text x="44" y="180" fill="#c9d1d9" font-size="12" font-weight="600" class="sans">Target MMIO pages</text>
 <text x="220" y="180" fill="#8b949e" font-size="11" class="mono">w=10%</text>
 <rect x="270" y="169" width="470" height="12" rx="4" fill="#21262d"/><rect x="270" y="169" width="453.8" height="12" rx="4" fill="#f0883e"/>
@@ -34,8 +34,8 @@
 <text x="876" y="394" text-anchor="end" fill="#f0f6fc" font-size="12" class="mono"> 94.70%</text>
 <text x="44" y="429" fill="#c9d1d9" font-size="12" class="sans">O1B  Sensor timing: DrvSGC, SyncSeq &amp; P2S</text>
 <text x="370" y="429" fill="#8b949e" font-size="11" class="mono">reg=215 fn=5 q=3</text>
-<rect x="560" y="419" width="220" height="10" rx="4" fill="#21262d"/><rect x="560" y="419" width="217.7" height="10" rx="4" fill="#58a6ff"/>
-<text x="876" y="429" text-anchor="end" fill="#f0f6fc" font-size="12" class="mono"> 98.97%</text>
+<rect x="560" y="419" width="220" height="10" rx="4" fill="#21262d"/><rect x="560" y="419" width="218.0" height="10" rx="4" fill="#58a6ff"/>
+<text x="876" y="429" text-anchor="end" fill="#f0f6fc" font-size="12" class="mono"> 99.10%</text>
 <text x="44" y="464" fill="#c9d1d9" font-size="12" class="sans">O1C  Receiver: SLVS-EC &amp; Ifmt framing</text>
 <text x="370" y="464" fill="#8b949e" font-size="11" class="mono">reg=73 fn=4 q=2</text>
 <rect x="560" y="454" width="220" height="10" rx="4" fill="#21262d"/><rect x="560" y="454" width="217.5" height="10" rx="4" fill="#58a6ff"/>

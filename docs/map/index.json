@@ -1598,7 +1598,8 @@
         "C8138",
         "C8139",
         "C8131",
-        "C8140"
+        "C8140",
+        "C8135"
       ],
       "inactive_claims": []
     },
@@ -28802,6 +28803,15 @@
         "status": "verified-offline"
       }
     ],
+    "E8135": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C8135",
+        "file": "8135-dfeout-sensor-mode-wire-payloads.md",
+        "status": "verified-offline"
+      }
+    ],
     "E8136": [
       {
         "area": "imaging-pipeline",
@@ -37304,6 +37314,9 @@
       "imaging-pipeline"
     ],
     "8131-dfeout-receiver-mode-descriptors-and-formatter-banks.md": [
+      "imaging-pipeline"
+    ],
+    "8135-dfeout-sensor-mode-wire-payloads.md": [
       "imaging-pipeline"
     ],
     "8136-dfeout-rdcw-aif-reporting.md": [

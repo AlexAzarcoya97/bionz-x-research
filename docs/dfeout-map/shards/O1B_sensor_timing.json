@@ -18,9 +18,10 @@
     {
       "id": "p2s-sensor-mode-commands",
       "description": "P2S channel command bursts that put the sensor into each readout mode before the formatter starts",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E8121"
+        "E8121",
+        "E8135"
       ]
     },
     {
