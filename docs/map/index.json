@@ -1190,7 +1190,8 @@
         "C2430",
         "C2433",
         "C2437",
-        "C2441"
+        "C2441",
+        "C2442"
       ],
       "inactive_claims": []
     },
@@ -3673,7 +3674,8 @@
         "C657",
         "C658",
         "C660",
-        "C661"
+        "C661",
+        "C662"
       ],
       "inactive_claims": [
         "R06",
@@ -25247,6 +25249,22 @@
         "status": "verified-offline"
       }
     ],
+    "E2442": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2442",
+        "file": "2442-avcam-numerical-rectangle-update-step.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C662",
+        "file": "2442-avcam-numerical-rectangle-update-step.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2701": [
       {
         "area": "qemu-a6400",
@@ -37358,6 +37376,10 @@
       "qemu-a6400"
     ],
     "2441-avcam-typed-focus-frame-copies-and-axis-constraints.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2442-avcam-numerical-rectangle-update-step.md": [
       "imaging-pipeline",
       "qemu-a6400"
     ],

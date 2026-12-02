@@ -966,6 +966,7 @@ records = [
   "E2438",
   "E2440",
   "E2441",
+  "E2442",
 ]
 
 [[entity]]
@@ -7069,3 +7070,10 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Original callers construct typed signed and unsigned frame copies, fit a centered 20-by-20 focus box, and clip a positive-area rectangle. Both stock extracts reproduce 81 caller-window returns and 108 method returns across three canvas sizes."
 evidence = ["E2441"]
+
+[[claim]]
+id = "C662"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The original rectangle update selects a byte step for each of four slots, applies two unsigned thresholds, and passes the result with doubled-center coordinates. Both stock extracts reproduce 288 numerical calls and argument handoffs."
+evidence = ["E2442"]
