@@ -667,7 +667,8 @@
         "C8540",
         "C8542",
         "C8543",
-        "C8544"
+        "C8544",
+        "C8559"
       ],
       "inactive_claims": [
         "R01",
@@ -28941,6 +28942,15 @@
         "status": "verified-offline"
       }
     ],
+    "E8559": [
+      {
+        "area": "l3-userspace",
+        "kind": "claim",
+        "id": "C8559",
+        "file": "8559-libobj-clock-event-fields.md",
+        "status": "verified-offline"
+      }
+    ],
     "E9001": [
       {
         "area": "l3-userspace",
@@ -37128,6 +37138,9 @@
       "l3-userspace"
     ],
     "8544-libobj-o1c-gen-label.md": [
+      "l3-userspace"
+    ],
+    "8559-libobj-clock-event-fields.md": [
       "l3-userspace"
     ],
     "9001-l3-grm-osd-unit-4092e-refusal-and-newselect-timer-fix.md": [
