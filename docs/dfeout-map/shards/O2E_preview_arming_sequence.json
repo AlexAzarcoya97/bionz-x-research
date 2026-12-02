@@ -10,10 +10,11 @@
     {
       "id": "per-mode-arm-order",
       "description": "Golden ordered register-write script per drive mode (movie, still, HFR)",
-      "state": "DECOMPILED",
+      "state": "SPEC_READY",
       "evidence": [
         "E8110",
-        "E8129"
+        "E8129",
+        "E8143"
       ]
     },
     {
@@ -23,7 +24,8 @@
       "evidence": [
         "E8109",
         "E8111",
-        "E8129"
+        "E8129",
+        "E8143"
       ]
     },
     {
