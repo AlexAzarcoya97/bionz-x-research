@@ -104,6 +104,7 @@ MATCH ilce6100-fwunk-8260 suspend hook
 MATCH ilce6400-fw200-8257 suspend hook (the same file)
 MATCH ilce6400-fw200-8260 suspend hook
 no    ilce6400a-fw101-8276 suspend hook: differs at ...
+MATCH ilce6600-fw110-8260 suspend hook
 MATCH ilce7rm3a-fwunk-8260 suspend hook
 The analysis of this file agrees: one function writes /sys/power/state, through these PLT stubs and GOT words.
 The mod would use the suspend hook of ilce6400-fw200-8257 on this im.elf: expect 'hook_profile 2254907883' then 'suspend_hook 1' in its log at ON.
@@ -135,8 +136,8 @@ On `8.2.6.0`: the committed `ilce6400-fw200-8260` profile was made from a read-o
 package pinned, so `LIBRARIES MATCH ilce6400-fw200-8260` (`camera_profile 2797975078`)
 means your libraries are those. That dump's `im.elf` (21,820 bytes) differs from the
 `8.2.5.7` one but has the same suspend writer, path, PLT stubs and GOT words, so on such an
-`im.elf` every section but the ILCE-6400A's prints `MATCH` (the ILCE-6100 and ILCE-7RM3A
-profiles carry this very `im.elf`); the mod uses its own profile's first, and `check` names it: `The mod would use the suspend hook of
+`im.elf` every section but the ILCE-6400A's prints `MATCH` (the ILCE-6100, ILCE-6600 and
+ILCE-7RM3A profiles carry this very `im.elf`); the mod uses its own profile's first, and `check` names it: `The mod would use the suspend hook of
 ilce6400-fw200-8260 on this im.elf: expect 'hook_profile 2877222145'`.
 
 Exit code 0 means nothing to port: build the package (step 5), run the checks (step 6) and
@@ -807,3 +808,40 @@ the package can start: its first ON drives WL_REG_ON, loads `bcmdhd` and writes 
 jump into `libmpr.so`, on a body WiFiSync has never run on, not even emulated. Make that
 first ON a supervised session (Part 1, step 7). `emulators/qemu-a7c` needs the settings
 partition, which the ILCE-7C dump does not have, and no 7C profile is in the package.
+
+### ILCE-6600 1.10 from Sony's updater
+
+The ILCE-6600's profile comes from Sony's public updater, not from a camera:
+`Update_ILCE6600V110.exe` (1.10 is the latest; 326,069,208 bytes, SHA-256
+`67a1d92be9b9d1ea3c483502918edf6423653ecadcf4b0184303b096a601d76f`). `python -m tools.fw_profiles
+ingest` unpacked it as data with fwtool.py, in a container without network; nothing from it was
+run. Its FDAT header names the body (model `0x81030014`, ILCE-6600) and the menu version (1.10);
+its root `version.txt` is `38114_02.2020071501`; its programs are Sony CE Linux `8.2.6.0`.
+
+| Piece | ILCE-6600 1.10 against ILCE-6400 2.00 `8.2.6.0` |
+| --- | --- |
+| `im.elf` | the same file (SHA-256 `ab7eed01...`): the `8.2.6.0` suspend-hook section, `hook_profile 2877222145` |
+| `libInfraFsys.so` | the same file: the six Fsys entries at the same offsets with the same identity bytes |
+| `libmpr.so` | its own (12,741,872 bytes, FNV-1a of 4096 bytes `0xE3AC9758`); `ConPutWriteStill` exported at `+0x008798CC` with the replayed 12 bytes, literal word `0x00B2D7AC` (`R_ARM_RELATIVE`, into `.rodata`) |
+| `ConPutWriteStill` code | before its literal pool (`+0x10C`), 98 instructions with the same 29 calls in the same order (`ConPutEntryId`, `CnvErrCd`, local helpers) as the ILCE-6400 `8.2.6.0` one, addresses masked; one direct call (`+0x53ACF6`: Thumb `BL`/`BLX` decoded at every 2-byte offset of `.text`, ARM ones at every 4-byte offset; no relocation names the function; the only word equal to its address is its `.dynsym` entry), after which the caller reads only callee-saved registers and ignores `r0`; no other file of the 1.10 `/usr` tree contains the symbol's name (byte search of every file) |
+| `libWlanResource.so`, `dhcpd`, BusyBox 1.29.3, `high/bcm4339_H_14.txt` | the same files |
+| Wi-Fi modules | `wlanIrq`, `compat`, `mmc_core`, `mmcioWrapper`: the same files; `cfg80211` and `bcmdhd` rebuilt (same vermagic, `bcmdhd` driver 1.141.67, the same `firmware_path`, `nvram_path` and `op_mode` parameters) |
+| `wpa_supplicant`, `wpa_cli`, `wl`, `iw` | rebuilds of the same programs (`v2.1-devel`; `iw` differs only in `.comment`, `wl` in its debug sections); `wpa_cli` is in `/usr/bin` |
+| `bcm4339.bin` (chip firmware) | the ILCE-6400 `8.2.5.7` file (6.37.39.81), not the `8.2.6.0` one |
+| WL_REG_ON | the updater has no camera's settings; Sony's 22 per-region default presets in it (`0110_backup`, BK4) all give group 9, bit 18 (Backup `0x00F905ED`/`0x00F905EE`, the only two units read), as the 11 presets of the ILCE-6400 2.00 updater do |
+| `camera_id` | `0xA6442D46` (log `camera_profile 2789485894`) |
+
+`analyze` made `ilce6600-fw110-8260.json` from those files with no `REVIEW`, `WARNING` or
+`NOTE` line; `verify` passes 19 of 19 checks on them, and the Unicorn suite passes every
+`profile_ilce6600-fw110-8260` check, `mod_picks_it_from_its_libraries_and_body` and
+`trampoline_arrives_as_the_original_code` included.
+
+Not checked: whether ILCE-6600 cameras sold or serviced later run another `8.2.6.0` build of
+these libraries (as the ILCE-6400 2.00 has two builds), and the WL_REG_ON values in a real
+camera's settings. Mod Loader v2 has no ILCE-6600 target, so WiFiSync cannot be loaded on this
+body today. `tools/fw_profiles` resolves all 13 of its sites on the 1.10 files, none left to a
+person (2 confirmed by two or more methods, 11 by one: by name, by the ILCE-6400's bytes, or a
+free area), with this body's own offsets in `viewUnified2.so` and `libObj.so`; a target also
+needs those library bases read on a camera (a read-only
+`/proc/<pid>/maps`), a way to start it, and a supervised first run. The `sony-a6600` QEMU
+machine has never booted ILCE-6600 firmware.
