@@ -4,7 +4,7 @@
 
 - **Scope:** av-cam CC 3D LUT and gamma, the Arrivederci/ARRI color work, debayer/PSF/detail stages, RAW develop, IMX284, CXD90045 DFE sensor front-end (DrvSGC0, SyncSeq, DfeTop, SLVS-EC, RdcW0), Open Gate and high-bit-depth paths, AIF DMA, the RCRAW probes, and the candidate mobile GPU 36-exposure ARW roll pipelines (SpektraFilm and fotufilm-engine).
 - **Evidence span:** see record index; last reviewed 2026-12-01.
-- **Deep review:** 0 of 553 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 0 of 556 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -142,6 +142,7 @@ Current knowledge:
 - **C2440** `OFFLINE` The original white-balance child sums the absolute four-neighbor differences over a seven-by-nine interior and converts the sum into two Q8 weights. Both stock extracts reproduce 40 returns and all 12,600 ordered sample reads. ([E2440](../evidence/2440-avcam-white-balance-grid-contrast.md))
 - **C2452** `OFFLINE` A stock color-coordinate routine computes Q30 sine from an integer angle. Its original caller reproduces all 65,536 halfword inputs and 65,943 wider unsigned inputs. A second caller supplies paired phases in 24 color-coordinate windows. ([E2452](../evidence/2452-avcam-photographic-color-coordinate-sine.md))
 - **C2470** `OFFLINE` A prepared white-balance dispatcher suffix runs through the ordinary enabled 99-cell classifier, Q8 ramp and first smoothed halfword. Two bypasses and 14 native prefixes per stock extract reproduced both output pages. Runtime calibration provenance and the remaining grid calculation stay open. ([E2470](../evidence/2470-avcam-white-balance-grid-classification-and-first-smoothed-result.md))
+- **C2471** `OFFLINE` Three stock callers use the same rounded interpolator for a photometric Q8 adjustment, an exposure record byte and an intermediate YKNEE value. Each extract reproduced 276 bounded numerical windows. ([E2471](../evidence/2471-avcam-rounded-interpolation-in-three-photographic-callers.md))
 
 Do not rely on:
 
@@ -214,6 +215,7 @@ Current knowledge:
 - **C2382** `OFFLINE` The ExtInfo lookup selects among 41 inclusive threshold rows and changes the result from 180 to 170 for keys 4496 through 4559 when the mode word equals two. Each stock extraction reproduced 744 returns. A further 2,916 caller-prefix cases verify the optional key cap and a separate 28-row table. ([E2382](../evidence/2382-avcam-extinfo-exposure-threshold-lookup.md))
 - **C2405** `OFFLINE` Two stock metering predicates test singleton words against 2 and 4 respectively. The binary32 position constructor copies the coordinate bit patterns into a typed record, and native publication stores the coordinate words at singleton offsets +0x6c and +0x70. ([E2405](../evidence/2405-avcam-metering-state-and-binary32-position.md))
 - **C2447** `OFFLINE` The stock capture caller divides its reference by a positive halfword before logarithmic conversion. Native calls cover all 512 table entries, the rollover and zero. The separate metering calculation now has verified rounded and truncating results on prepared inputs. ([E2447](../evidence/2447-avcam-capture-logarithmic-reference-and-metering-quotient.md))
+- **C2473** `OFFLINE` The stock exposure owner visits eight prepared records, preserves inactive bytes and publishes 255 or the rounded result at +0x11. Each extract reproduced 28 configured native returns and four packaged-configuration loop stops. ([E2473](../evidence/2473-avcam-exposure-record-traversal-and-return.md))
 
 ### <a id="img-motion-sample-transform"></a>Motion sample coordinate transforms
 
@@ -528,6 +530,7 @@ Current knowledge:
 - **C445** `OFFLINE` Three original YKNEE modes publish a constant pair, a preset pair, or the calculated histogram and derived-knee pair. ([E2328](../evidence/2328-avcam-yknee-numerical-mode-selection-and-publication.md))
 - **C447** `OFFLINE` The original YKNEE style owner selects a calibration bank, applies optional bin shifts and publishes its fixed, manual or calculated pair. ([E2330](../evidence/2330-avcam-yknee-style-bank-calibration-and-output-arbitration.md))
 - **C2391** `OFFLINE` The YKNEE caller combines a native ratio and knee pair with seven calibration bits to publish disabled, fixed or style-dependent output. Stock replay covers 870 complete returns across the three selected styles. ([E2391](../evidence/2391-avcam-yknee-output-overrides.md))
+- **C2472** `OFFLINE` The stock YKNEE owner selects one of 15 rows, publishes the selector, interpolates a byte and applies the final override. Both original calls and full-width controls reproduced 9,474 returns per extract with matching hook-free results. ([E2472](../evidence/2472-avcam-yknee-tone-curve-selection-and-final-override.md))
 
 ### <a id="img-fc-attributes"></a>FC face-attribute and blink estimates
 
@@ -912,7 +915,7 @@ Current knowledge:
 
 - **C0812-2** `OFFLINE` All 20 ZV-E10 2.03 .data/vtable slot pointers in ZVE10-Plugin zvp_craw_shm.h match local ZV-E10 2.03 av-cam.bin (20/20, image end 0x646430AC). The 8 corresponding class/module strings (SplitEEController, EEController, SplitCapController, Sequence_Movie.cpp, RdcW0, RdcW1, CamAif, hsMovieRec) are present in ILCE-6400 2.00 (0x63EA1C63..0x63F163AC, end 0x645ACE98) and ILCE-6400A 1.01 (0x63EBB986..0x63F30483, end 0x645D106C) at build-specific VMAs. ([E0812](../evidence/0812-zve10-plugin-cxd90045-cross-body-contract-verification.md))
 
-## Record index (553 files)
+## Record index (556 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -1426,6 +1429,9 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E2468](../evidence/2468-avcam-zero-key-noise-reduction-curve-selection.md) |  | Zero-key noise-reduction curve selection |  |  |
 | [E2469](../evidence/2469-avcam-enabled-exif-face-rectangle-encoding.md) |  | Enabled EXIF face rectangle encoding |  | Save the Python fences under their indicated filenames in a temporary directory named by `PACKET`. Place `index_identity.py` from [E2450](../evidence/2450-avcam-makernote-parent-field-windows.md) in the same directory. F |
 | [E2470](../evidence/2470-avcam-white-balance-grid-classification-and-first-smoothed-result.md) |  | Conditional AWB grid classification and first Q8 history result |  | Save the Python fences under their indicated filenames in a temporary directory named by `PACKET`. Place `index_identity.py` from [E2450](../evidence/2450-avcam-makernote-parent-field-windows.md) in the same directory. F |
+| [E2471](../evidence/2471-avcam-rounded-interpolation-in-three-photographic-callers.md) |  | Rounded interpolation in three photographic callers |  | Save the Python fence as `caller_windows.py` under a temporary directory named by `PACKET`. Place the shared `index_identity.py` from [E2450](../evidence/2450-avcam-makernote-parent-field-windows.md) in the same director |
+| [E2472](../evidence/2472-avcam-yknee-tone-curve-selection-and-final-override.md) |  | YKNEE tone-curve selection and final override |  | An initial model assigned selector 3 to the wrong table. The original code loads bank +0x24. A later zero-marker case exposed a Unicorn 2.1.4 observation error after a conditional load. It skipped the comparison at `0x63 / Both `dcb07874` and `2ed05404` contain the same E7020 DECOMPILED key. The corrected index contains one exact 452-byte owner and no separate odd-address key. E2391 credits the calling worker and E2403 the scalar. The dash |
+| [E2473](../evidence/2473-avcam-exposure-record-traversal-and-return.md) |  | Exposure compensation record traversal and return |  | The corrected index gives `0x63b95b3a → 0x63ba50d0` and `0x63ba51c2 → 0x63ba4c04`. Replay starts on the real BL at `0x63ba51c2` with prepared registers and stack arguments. It executes the owner from its prologue. A fixt / Active producer entries, record allocation or matching, other tail states including record clearing, and subsequent caller publication remain open. The fixture getter and subtraction clamp execute native instructions ins |
 | [E5000](../evidence/5000-avcam-s2c-mif-pages-and-isp-contracts.md) | 2026-11-29 | S2C MIF0/MIF1 register pages (`0xF3122000`, `0xF3123000`) and 13 ISP/checker function contracts |  |  |
 | [E5001](../evidence/5001-avcam-s2c-aif-pqd-pages-and-trk-contracts.md) | 2026-11-29 | S2C AIF0/AIF1 (`0xF3002000`, `0xF3102000`) & PQD0/PQD1 (`0xF3015000`, `0xF3115000`) register contracts and 9 S2C functions |  |  |
 | [E5002](../evidence/5002-avcam-s2c-iif-arc-and-camcore-subblock-contracts.md) | 2026-11-29 | S2C IIF0/IIF1 (`0xF3120000`, `0xF3121000`), ARC0/ARC1 (`0xF3011000`, `0xF3111000`), & CamCore Sub-Block (`0xF300C000`, `0xF300D000`) Contracts and 8 S2C Functions |  |  |

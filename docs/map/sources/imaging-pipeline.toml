@@ -535,6 +535,9 @@ records = [
   "E2468",
   "E2469",
   "E2470",
+  "E2471",
+  "E2472",
+  "E2473",
 ]
 
 [[entity]]
@@ -4369,3 +4372,24 @@ entities = ["img.cc-lut"]
 status = "verified-offline"
 text = "A prepared white-balance dispatcher suffix runs through the ordinary enabled 99-cell classifier, Q8 ramp and first smoothed halfword. Two bypasses and 14 native prefixes per stock extract reproduced both output pages. Runtime calibration provenance and the remaining grid calculation stay open."
 evidence = ["E2470"]
+
+[[claim]]
+id = "C2471"
+entities = ["img.cc-lut"]
+status = "verified-offline"
+text = "Three stock callers use the same rounded interpolator for a photometric Q8 adjustment, an exposure record byte and an intermediate YKNEE value. Each extract reproduced 276 bounded numerical windows."
+evidence = ["E2471"]
+
+[[claim]]
+id = "C2472"
+entities = ["img.yknee"]
+status = "verified-offline"
+text = "The stock YKNEE owner selects one of 15 rows, publishes the selector, interpolates a byte and applies the final override. Both original calls and full-width controls reproduced 9,474 returns per extract with matching hook-free results."
+evidence = ["E2472"]
+
+[[claim]]
+id = "C2473"
+entities = ["img.exposure-arithmetic"]
+status = "verified-offline"
+text = "The stock exposure owner visits eight prepared records, preserves inactive bytes and publishes 255 or the rounded result at +0x11. Each extract reproduced 28 configured native returns and four packaged-configuration loop stops."
+evidence = ["E2473"]

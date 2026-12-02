@@ -985,6 +985,9 @@ snapshot or its recorded test count.
 | [E2468](2468-avcam-zero-key-noise-reduction-curve-selection.md) | 2026-12-02 | Zero-key noise-reduction curve selection |
 | [E2469](2469-avcam-enabled-exif-face-rectangle-encoding.md) | 2026-12-02 | Enabled EXIF face rectangle encoding |
 | [E2470](2470-avcam-white-balance-grid-classification-and-first-smoothed-result.md) | 2026-12-02 | Conditional AWB grid classification and first Q8 history result |
+| [E2471](2471-avcam-rounded-interpolation-in-three-photographic-callers.md) | 2026-12-02 | Rounded interpolation in three photographic callers |
+| [E2472](2472-avcam-yknee-tone-curve-selection-and-final-override.md) | 2026-12-02 | YKNEE tone-curve selection and final override |
+| [E2473](2473-avcam-exposure-record-traversal-and-return.md) | 2026-12-02 | Exposure compensation record traversal and return |
 | [E1790](1790-avcam-main-yc-jpeg-request.md) | 2026-11-28 | Two original JPEG selectors and an exact source-format correction for the Main YC registrar. |
 | [E1789](1789-avcam-apsc-and-frame-size-crop.md) | 2026-11-28 | Original crop computation, checker gates and three named camera-setting diagnostics. |
 | [E1788](1788-avcam-color-lut-and-gamma-inverse.md) | 2026-11-28 | Original per-node color LUT packing and local inverse gamma interpolation against independent scalar formulas. |

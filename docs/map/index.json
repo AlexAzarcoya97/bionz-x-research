@@ -864,7 +864,8 @@
         "C2438",
         "C2440",
         "C2452",
-        "C2470"
+        "C2470",
+        "C2471"
       ],
       "inactive_claims": [
         "C7940"
@@ -941,7 +942,8 @@
         "C2381",
         "C2382",
         "C2405",
-        "C2447"
+        "C2447",
+        "C2473"
       ],
       "inactive_claims": []
     },
@@ -1279,7 +1281,8 @@
         "C314",
         "C445",
         "C447",
-        "C2391"
+        "C2391",
+        "C2472"
       ],
       "inactive_claims": []
     },
@@ -3724,7 +3727,10 @@
         "C687",
         "C688",
         "C689",
-        "C690"
+        "C690",
+        "C691",
+        "C692",
+        "C693"
       ],
       "inactive_claims": [
         "R06",
@@ -25709,6 +25715,54 @@
         "status": "verified-offline"
       }
     ],
+    "E2471": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2471",
+        "file": "2471-avcam-rounded-interpolation-in-three-photographic-callers.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C691",
+        "file": "2471-avcam-rounded-interpolation-in-three-photographic-callers.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2472": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2472",
+        "file": "2472-avcam-yknee-tone-curve-selection-and-final-override.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C692",
+        "file": "2472-avcam-yknee-tone-curve-selection-and-final-override.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2473": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2473",
+        "file": "2473-avcam-exposure-record-traversal-and-return.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C693",
+        "file": "2473-avcam-exposure-record-traversal-and-return.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2701": [
       {
         "area": "qemu-a6400",
@@ -37925,6 +37979,18 @@
       "qemu-a6400"
     ],
     "2470-avcam-white-balance-grid-classification-and-first-smoothed-result.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2471-avcam-rounded-interpolation-in-three-photographic-callers.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2472-avcam-yknee-tone-curve-selection-and-final-override.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2473-avcam-exposure-record-traversal-and-return.md": [
       "imaging-pipeline",
       "qemu-a6400"
     ],
