@@ -10,8 +10,10 @@
     {
       "id": "drvsgc-window-per-mode",
       "description": "DrvSGC0 H/V window, NLR LUT and trig_mode per drive mode (movie, still, HFR) from .rodata tables",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8109"
+      ]
     },
     {
       "id": "p2s-sensor-mode-commands",
@@ -74,8 +76,10 @@
       "prior_evidence": [
         "E0757:dfe"
       ],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8109"
+      ]
     }
   ],
   "registers": [
@@ -1082,9 +1086,10 @@
       "constant_values": [
         "0x00000000"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8101"
+        "E8101",
+        "E8109"
       ]
     },
     {
@@ -1096,9 +1101,10 @@
       "constant_values": [
         "0x00000000"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8101"
+        "E8101",
+        "E8109"
       ]
     },
     {
@@ -1111,9 +1117,10 @@
         "0x00000000",
         "0x00000003"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8101"
+        "E8101",
+        "E8109"
       ]
     },
     {
@@ -1136,9 +1143,10 @@
         "0x06501024",
         "0x065202fd"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8101"
+        "E8101",
+        "E8109"
       ]
     },
     {
@@ -1156,9 +1164,10 @@
         "0x00000650",
         "0x00000652"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8101"
+        "E8101",
+        "E8109"
       ]
     },
     {
@@ -1170,9 +1179,10 @@
       "constant_values": [
         "0x3ffe3ffe"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8101"
+        "E8101",
+        "E8109"
       ]
     },
     {
@@ -1184,9 +1194,10 @@
       "constant_values": [
         "0x3ffe3ffe"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8101"
+        "E8101",
+        "E8109"
       ]
     },
     {
@@ -1198,9 +1209,10 @@
       "constant_values": [
         "0x3ffe3ffe"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8101"
+        "E8101",
+        "E8109"
       ]
     },
     {
@@ -1212,9 +1224,10 @@
       "constant_values": [
         "0x3ffe3ffe"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8101"
+        "E8101",
+        "E8109"
       ]
     },
     {
@@ -1226,9 +1239,10 @@
       "constant_values": [
         "0x00000000"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8101"
+        "E8101",
+        "E8109"
       ]
     },
     {
@@ -1251,9 +1265,10 @@
         "0x05f61024",
         "0x05f802fd"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8101"
+        "E8101",
+        "E8109"
       ]
     },
     {
@@ -1265,9 +1280,10 @@
       "constant_values": [
         "0x3ffe3ffe"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8101"
+        "E8101",
+        "E8109"
       ]
     },
     {
@@ -1279,9 +1295,10 @@
       "constant_values": [
         "0x3ffe3ffe"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8101"
+        "E8101",
+        "E8109"
       ]
     },
     {
@@ -1296,9 +1313,10 @@
         "0x000d0000",
         "0x000e0000"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8101"
+        "E8101",
+        "E8109"
       ]
     },
     {
@@ -1315,9 +1333,10 @@
         "0x05f51024",
         "0x05f702fd"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8101"
+        "E8101",
+        "E8109"
       ]
     },
     {
@@ -1333,9 +1352,10 @@
         "0x000e0050",
         "0x00100030"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8101"
+        "E8101",
+        "E8109"
       ]
     },
     {
@@ -1352,9 +1372,10 @@
         "0x05f60fef",
         "0x05f702f3"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8101"
+        "E8101",
+        "E8109"
       ]
     },
     {
@@ -1366,9 +1387,10 @@
       "constant_values": [
         "0x3ffe3ffe"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8101"
+        "E8101",
+        "E8109"
       ]
     },
     {
@@ -1380,9 +1402,10 @@
       "constant_values": [
         "0x3ffe3ffe"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8101"
+        "E8101",
+        "E8109"
       ]
     },
     {
@@ -1400,9 +1423,10 @@
         "0x06473fff",
         "0x06493fff"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8101"
+        "E8101",
+        "E8109"
       ]
     },
     {
@@ -1420,9 +1444,10 @@
         "0x06413fff",
         "0x06433fff"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8101"
+        "E8101",
+        "E8109"
       ]
     },
     {
@@ -1440,9 +1465,10 @@
         "0x06223fff",
         "0x06243fff"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8101"
+        "E8101",
+        "E8109"
       ]
     },
     {
@@ -1460,9 +1486,10 @@
         "0x06473fff",
         "0x06493fff"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8101"
+        "E8101",
+        "E8109"
       ]
     },
     {
@@ -1482,9 +1509,10 @@
         "0x000e0050",
         "0x00100030"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8101"
+        "E8101",
+        "E8109"
       ]
     },
     {
@@ -1506,9 +1534,10 @@
         "0x05f0100f",
         "0x05f702f3"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8101"
+        "E8101",
+        "E8109"
       ]
     },
     {
@@ -1520,9 +1549,10 @@
       "constant_values": [
         "0x3ffe3ffe"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8101"
+        "E8101",
+        "E8109"
       ]
     },
     {
@@ -1534,9 +1564,10 @@
       "constant_values": [
         "0x3ffe3ffe"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8101"
+        "E8101",
+        "E8109"
       ]
     },
     {
@@ -1548,9 +1579,10 @@
       "constant_values": [
         "0x3ffe3ffe"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8101"
+        "E8101",
+        "E8109"
       ]
     },
     {
@@ -1562,9 +1594,10 @@
       "constant_values": [
         "0x3ffe3ffe"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8101"
+        "E8101",
+        "E8109"
       ]
     },
     {
@@ -1577,9 +1610,10 @@
         "0x00000000",
         "0x00000001"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8101"
+        "E8101",
+        "E8109"
       ]
     },
     {
@@ -1593,9 +1627,10 @@
         "0x00030000",
         "0x00040000"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8101"
+        "E8101",
+        "E8109"
       ]
     },
     {
@@ -1608,9 +1643,10 @@
         "0x00000000",
         "0x00000001"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8101"
+        "E8101",
+        "E8109"
       ]
     },
     {
@@ -1626,9 +1662,10 @@
         "0x05f505f0",
         "0x05f705f3"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8101"
+        "E8101",
+        "E8109"
       ]
     },
     {
@@ -1640,9 +1677,10 @@
       "constant_values": [
         "0x00000000"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8101"
+        "E8101",
+        "E8109"
       ]
     },
     {
@@ -1654,9 +1692,10 @@
       "constant_values": [
         "0x00000000"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8101"
+        "E8101",
+        "E8109"
       ]
     },
     {
@@ -1668,9 +1707,10 @@
       "constant_values": [
         "0x00010101"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8101"
+        "E8101",
+        "E8109"
       ]
     },
     {
@@ -1682,9 +1722,10 @@
       "constant_values": [
         "0x00000000"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8101"
+        "E8101",
+        "E8109"
       ]
     },
     {
@@ -1696,9 +1737,10 @@
       "constant_values": [
         "0x002d0025"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8101"
+        "E8101",
+        "E8109"
       ]
     },
     {
@@ -1710,9 +1752,10 @@
       "constant_values": [
         "0x0023001b"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8101"
+        "E8101",
+        "E8109"
       ]
     },
     {
@@ -1724,9 +1767,10 @@
       "constant_values": [
         "0x00040000"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8101"
+        "E8101",
+        "E8109"
       ]
     },
     {
@@ -1749,9 +1793,10 @@
         "0x10120000",
         "0x10240000"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8101"
+        "E8101",
+        "E8109"
       ]
     },
     {
@@ -1763,9 +1808,10 @@
       "constant_values": [
         "0x00000000"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8101"
+        "E8101",
+        "E8109"
       ]
     },
     {
@@ -1777,9 +1823,10 @@
       "constant_values": [
         "0x00000436"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8101"
+        "E8101",
+        "E8109"
       ]
     },
     {
@@ -1791,9 +1838,10 @@
       "constant_values": [
         "0x00020000"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8101"
+        "E8101",
+        "E8109"
       ]
     },
     {
@@ -1805,9 +1853,10 @@
       "constant_values": [
         "0x3ffe3ffe"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8101"
+        "E8101",
+        "E8109"
       ]
     },
     {
@@ -1819,9 +1868,10 @@
       "constant_values": [
         "0x3ffe3ffe"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8101"
+        "E8101",
+        "E8109"
       ]
     },
     {
@@ -1833,9 +1883,10 @@
       "constant_values": [
         "0x00000000"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8101"
+        "E8101",
+        "E8109"
       ]
     },
     {
@@ -1847,9 +1898,10 @@
       "constant_values": [
         "0x00000000"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8101"
+        "E8101",
+        "E8109"
       ]
     },
     {
@@ -1861,9 +1913,10 @@
       "constant_values": [
         "0x00000001"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8101"
+        "E8101",
+        "E8109"
       ]
     },
     {
@@ -1875,9 +1928,10 @@
       "constant_values": [
         "0x00000000"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8101"
+        "E8101",
+        "E8109"
       ]
     },
     {
@@ -1894,9 +1948,10 @@
         "0x064e0d7b",
         "0x065602fd"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8101"
+        "E8101",
+        "E8109"
       ]
     },
     {
@@ -1911,9 +1966,10 @@
         "0x0000064e",
         "0x00000656"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8101"
+        "E8101",
+        "E8109"
       ]
     },
     {
@@ -1925,9 +1981,10 @@
       "constant_values": [
         "0x00000000"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8101"
+        "E8101",
+        "E8109"
       ]
     },
     {
@@ -1944,9 +2001,10 @@
         "0x05ef0d7b",
         "0x05f702fd"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8101"
+        "E8101",
+        "E8109"
       ]
     },
     {
@@ -1958,9 +2016,10 @@
       "constant_values": [
         "0x00000000"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8101"
+        "E8101",
+        "E8109"
       ]
     },
     {
@@ -1977,9 +2036,10 @@
         "0x05ef0d76",
         "0x05f702f8"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8101"
+        "E8101",
+        "E8109"
       ]
     },
     {
@@ -1994,9 +2054,10 @@
         "0x064a3fff",
         "0x06523fff"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8101"
+        "E8101",
+        "E8109"
       ]
     },
     {
@@ -2011,9 +2072,10 @@
         "0x064d3fff",
         "0x06553fff"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8101"
+        "E8101",
+        "E8109"
       ]
     },
     {
@@ -2028,9 +2090,10 @@
         "0x062d3ffc",
         "0x06353ffc"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8101"
+        "E8101",
+        "E8109"
       ]
     },
     {
@@ -2045,9 +2108,10 @@
         "0x05f13ffc",
         "0x05f93ffc"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8101"
+        "E8101",
+        "E8109"
       ]
     },
     {
@@ -2063,9 +2127,10 @@
         "0x00080030",
         "0x00100030"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8101"
+        "E8101",
+        "E8109"
       ]
     },
     {
@@ -2082,9 +2147,10 @@
         "0x05ef0d73",
         "0x05f302f3"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8101"
+        "E8101",
+        "E8109"
       ]
     },
     {
@@ -2096,9 +2162,10 @@
       "constant_values": [
         "0x004e004a"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8101"
+        "E8101",
+        "E8109"
       ]
     },
     {
@@ -2113,9 +2180,10 @@
         "0x06340630",
         "0x063c0638"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8101"
+        "E8101",
+        "E8109"
       ]
     },
     {
@@ -2127,9 +2195,10 @@
       "constant_values": [
         "0x00000001"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8101"
+        "E8101",
+        "E8109"
       ]
     },
     {
@@ -2144,9 +2213,10 @@
         "0x06233ffc",
         "0x062b3ffc"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8101"
+        "E8101",
+        "E8109"
       ]
     },
     {
@@ -2158,9 +2228,10 @@
       "constant_values": [
         "0x00000001"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8101"
+        "E8101",
+        "E8109"
       ]
     },
     {
@@ -2172,9 +2243,10 @@
       "constant_values": [
         "0x00010001"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8101"
+        "E8101",
+        "E8109"
       ]
     },
     {
@@ -2187,9 +2259,10 @@
         "0x00003ffe",
         "0x00003fff"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8101"
+        "E8101",
+        "E8109"
       ]
     },
     {
@@ -2202,9 +2275,10 @@
         "0x00000000",
         "0x00000003"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8101"
+        "E8101",
+        "E8109"
       ]
     },
     {
@@ -2217,9 +2291,10 @@
         "0x00000000",
         "0x00000003"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8101"
+        "E8101",
+        "E8109"
       ]
     },
     {
@@ -2234,9 +2309,10 @@
         "0x013c0101",
         "0x02700101"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8101"
+        "E8101",
+        "E8109"
       ]
     },
     {
@@ -2248,9 +2324,10 @@
       "constant_values": [
         "0x00000001"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8101"
+        "E8101",
+        "E8109"
       ]
     },
     {
@@ -2272,9 +2349,10 @@
         "0x0d430000",
         "0x0fbf0000"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8101"
+        "E8101",
+        "E8109"
       ]
     },
     {
@@ -2286,9 +2364,10 @@
       "constant_values": [
         "0x00000000"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8101"
+        "E8101",
+        "E8109"
       ]
     },
     {
@@ -2300,9 +2379,10 @@
       "constant_values": [
         "0x00000000"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8101"
+        "E8101",
+        "E8109"
       ]
     },
     {
@@ -2321,9 +2401,10 @@
         "0x05f6000e",
         "0x05f70010"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8101"
+        "E8101",
+        "E8109"
       ]
     },
     {
@@ -2335,9 +2416,10 @@
       "constant_values": [
         "0x00000000"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8101"
+        "E8101",
+        "E8109"
       ]
     },
     {
@@ -2349,9 +2431,10 @@
       "constant_values": [
         "0x0000000a"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8101"
+        "E8101",
+        "E8109"
       ]
     },
     {
@@ -2373,9 +2456,10 @@
         "0x0d430000",
         "0x0fbf0000"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8101"
+        "E8101",
+        "E8109"
       ]
     },
     {
@@ -2392,9 +2476,10 @@
         "0x05f30010",
         "0x05f40011"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8101"
+        "E8101",
+        "E8109"
       ]
     },
     {
@@ -2407,9 +2492,10 @@
         "0x00000000",
         "0x00000001"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8101"
+        "E8101",
+        "E8109"
       ]
     },
     {
@@ -2429,9 +2515,10 @@
         "0x10120050",
         "0x10240050"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8101"
+        "E8101",
+        "E8109"
       ]
     },
     {
@@ -2443,9 +2530,10 @@
       "constant_values": [
         "0x00000000"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8101"
+        "E8101",
+        "E8109"
       ]
     },
     {
@@ -2457,9 +2545,10 @@
       "constant_values": [
         "0x00000000"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8101"
+        "E8101",
+        "E8109"
       ]
     },
     {
@@ -2474,9 +2563,10 @@
         "0x05f0000d",
         "0x05f0000e"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8101"
+        "E8101",
+        "E8109"
       ]
     },
     {
@@ -2488,9 +2578,10 @@
       "constant_values": [
         "0x00000000"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8101"
+        "E8101",
+        "E8109"
       ]
     },
     {
@@ -2503,9 +2594,10 @@
         "0x00000000",
         "0x0000000a"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8101"
+        "E8101",
+        "E8109"
       ]
     },
     {
@@ -2517,9 +2609,10 @@
       "constant_values": [
         "0x00000000"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8101"
+        "E8101",
+        "E8109"
       ]
     },
     {
@@ -2531,9 +2624,10 @@
       "constant_values": [
         "0x00000000"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8101"
+        "E8101",
+        "E8109"
       ]
     },
     {
@@ -2545,9 +2639,10 @@
       "constant_values": [
         "0x00000000"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8101"
+        "E8101",
+        "E8109"
       ]
     },
     {
@@ -2567,9 +2662,10 @@
         "0x10120050",
         "0x10240050"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8101"
+        "E8101",
+        "E8109"
       ]
     },
     {
@@ -2584,9 +2680,10 @@
         "0x05f0000d",
         "0x05f0000e"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8101"
+        "E8101",
+        "E8109"
       ]
     },
     {
@@ -2598,9 +2695,10 @@
       "constant_values": [
         "0x00000000"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8101"
+        "E8101",
+        "E8109"
       ]
     },
     {
@@ -2612,9 +2710,10 @@
       "constant_values": [
         "0x00000000"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8101"
+        "E8101",
+        "E8109"
       ]
     },
     {
@@ -2626,9 +2725,10 @@
       "constant_values": [
         "0x00030003"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8101"
+        "E8101",
+        "E8109"
       ]
     },
     {
@@ -2644,9 +2744,10 @@
         "0x013c0101",
         "0x02700101"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8101"
+        "E8101",
+        "E8109"
       ]
     },
     {
@@ -2663,9 +2764,10 @@
         "0x0d7b0000",
         "0x10240000"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8101"
+        "E8101",
+        "E8109"
       ]
     },
     {
@@ -2677,9 +2779,10 @@
       "constant_values": [
         "0x00000000"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8101"
+        "E8101",
+        "E8109"
       ]
     },
     {
@@ -2691,9 +2794,10 @@
       "constant_values": [
         "0x00000000"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8101"
+        "E8101",
+        "E8109"
       ]
     },
     {
@@ -2708,9 +2812,10 @@
         "0x064e0000",
         "0x06560000"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8101"
+        "E8101",
+        "E8109"
       ]
     },
     {
@@ -2722,9 +2827,10 @@
       "constant_values": [
         "0x00000000"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8101"
+        "E8101",
+        "E8109"
       ]
     },
     {
@@ -2736,9 +2842,10 @@
       "constant_values": [
         "0x0000000a"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8101"
+        "E8101",
+        "E8109"
       ]
     },
     {
@@ -2755,9 +2862,10 @@
         "0x0d430000",
         "0x0fbf0000"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8101"
+        "E8101",
+        "E8109"
       ]
     },
     {
@@ -2772,9 +2880,10 @@
         "0x05ef0008",
         "0x05f30010"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8101"
+        "E8101",
+        "E8109"
       ]
     },
     {
@@ -2787,9 +2896,10 @@
         "0x00000000",
         "0x00000001"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8101"
+        "E8101",
+        "E8109"
       ]
     },
     {
@@ -2806,9 +2916,10 @@
         "0x0d7b0000",
         "0x10240000"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8101"
+        "E8101",
+        "E8109"
       ]
     },
     {
@@ -2820,9 +2931,10 @@
       "constant_values": [
         "0x00000000"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8101"
+        "E8101",
+        "E8109"
       ]
     },
     {
@@ -2834,9 +2946,10 @@
       "constant_values": [
         "0x00000000"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8101"
+        "E8101",
+        "E8109"
       ]
     },
     {
@@ -2851,9 +2964,10 @@
         "0x064e0000",
         "0x06560000"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8101"
+        "E8101",
+        "E8109"
       ]
     },
     {
@@ -2865,9 +2979,10 @@
       "constant_values": [
         "0x00000000"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8101"
+        "E8101",
+        "E8109"
       ]
     },
     {
@@ -2879,9 +2994,10 @@
       "constant_values": [
         "0x00000001"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8101"
+        "E8101",
+        "E8109"
       ]
     },
     {
@@ -2898,9 +3014,10 @@
         "0x0d430000",
         "0x0fbf0000"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8101"
+        "E8101",
+        "E8109"
       ]
     },
     {
@@ -2915,9 +3032,10 @@
         "0x05ef0008",
         "0x05f30010"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8101"
+        "E8101",
+        "E8109"
       ]
     },
     {
@@ -2929,9 +3047,10 @@
       "constant_values": [
         "0x00000000"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8101"
+        "E8101",
+        "E8109"
       ]
     },
     {
@@ -2943,9 +3062,10 @@
       "constant_values": [
         "0x00000000"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8101"
+        "E8101",
+        "E8109"
       ]
     },
     {
@@ -2957,9 +3077,10 @@
       "constant_values": [
         "0x00000303"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8101"
+        "E8101",
+        "E8109"
       ]
     },
     {
@@ -2971,9 +3092,10 @@
       "constant_values": [
         "0x00000fff"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8101"
+        "E8101",
+        "E8109"
       ]
     },
     {
@@ -2985,9 +3107,10 @@
       "constant_values": [
         "0x00000000"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8101"
+        "E8101",
+        "E8109"
       ]
     },
     {
@@ -2999,9 +3122,10 @@
       "constant_values": [
         "0x00000000"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8101"
+        "E8101",
+        "E8109"
       ]
     },
     {
@@ -3018,9 +3142,10 @@
         "0x0d7b0000",
         "0x10240000"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8101"
+        "E8101",
+        "E8109"
       ]
     },
     {
@@ -3032,9 +3157,10 @@
       "constant_values": [
         "0x00000000"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8101"
+        "E8101",
+        "E8109"
       ]
     },
     {
@@ -3046,9 +3172,10 @@
       "constant_values": [
         "0x00000000"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8101"
+        "E8101",
+        "E8109"
       ]
     },
     {
@@ -3060,9 +3187,10 @@
       "constant_values": [
         "0x000b0000"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8101"
+        "E8101",
+        "E8109"
       ]
     },
     {
@@ -3077,9 +3205,10 @@
         "0x00080000",
         "0x00100000"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8101"
+        "E8101",
+        "E8109"
       ]
     },
     {
@@ -3096,9 +3225,10 @@
         "0x05ef0d43",
         "0x05f302c3"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8101"
+        "E8101",
+        "E8109"
       ]
     },
     {
@@ -3110,9 +3240,10 @@
       "constant_values": [
         "0x00000001"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8101"
+        "E8101",
+        "E8109"
       ]
     },
     {
@@ -3129,9 +3260,10 @@
         "0x0d7b0000",
         "0x10240000"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8101"
+        "E8101",
+        "E8109"
       ]
     },
     {
@@ -3143,9 +3275,10 @@
       "constant_values": [
         "0x00000000"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8101"
+        "E8101",
+        "E8109"
       ]
     },
     {
@@ -3157,9 +3290,10 @@
       "constant_values": [
         "0x00000000"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8101"
+        "E8101",
+        "E8109"
       ]
     },
     {
@@ -3171,9 +3305,10 @@
       "constant_values": [
         "0x00000000"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8101"
+        "E8101",
+        "E8109"
       ]
     },
     {
@@ -3188,9 +3323,10 @@
         "0x064e0000",
         "0x06560000"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8101"
+        "E8101",
+        "E8109"
       ]
     },
     {
@@ -3202,9 +3338,10 @@
       "constant_values": [
         "0x00000000"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8101"
+        "E8101",
+        "E8109"
       ]
     },
     {
@@ -3216,9 +3353,10 @@
       "constant_values": [
         "0x00000002"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8101"
+        "E8101",
+        "E8109"
       ]
     },
     {
@@ -3230,9 +3368,10 @@
       "constant_values": [
         "0x00000008"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8101"
+        "E8101",
+        "E8109"
       ]
     },
     {
@@ -3244,9 +3383,10 @@
       "constant_values": [
         "0x00000002"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8101"
+        "E8101",
+        "E8109"
       ]
     },
     {
@@ -3258,9 +3398,10 @@
       "constant_values": [
         "0x00000008"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8101"
+        "E8101",
+        "E8109"
       ]
     },
     {
@@ -3272,9 +3413,10 @@
       "constant_values": [
         "0x00000001"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8101"
+        "E8101",
+        "E8109"
       ]
     },
     {
@@ -3286,9 +3428,10 @@
       "constant_values": [
         "0x00000000"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8101"
+        "E8101",
+        "E8109"
       ]
     },
     {
@@ -3300,9 +3443,10 @@
       "constant_values": [
         "0x00000004"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8101"
+        "E8101",
+        "E8109"
       ]
     },
     {
@@ -3314,9 +3458,10 @@
       "constant_values": [
         "0x00000000"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8101"
+        "E8101",
+        "E8109"
       ]
     },
     {
@@ -3331,9 +3476,10 @@
         "0x00080000",
         "0x00100000"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8101"
+        "E8101",
+        "E8109"
       ]
     },
     {
@@ -3350,9 +3496,10 @@
         "0x05ef0d43",
         "0x05f302c3"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8101"
+        "E8101",
+        "E8109"
       ]
     },
     {
@@ -3364,9 +3511,10 @@
       "constant_values": [
         "0x00000001"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8101"
+        "E8101",
+        "E8109"
       ]
     }
   ],
@@ -3425,10 +3573,11 @@
       "bases": 0,
       "direct_callers": 5,
       "chain_roots": 0,
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
         "E8100",
-        "E8101"
+        "E8101",
+        "E8109"
       ]
     },
     {
