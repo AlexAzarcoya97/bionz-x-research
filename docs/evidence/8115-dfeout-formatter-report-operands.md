@@ -207,3 +207,17 @@ timing, electrical state and hardware effects of writes are separate questions.
 | `0xfc0a4968` | `+0x968` | — | `0x63952086` / `0x63952088` / `0x63f21b41` / 3 |
 | `0xfc0a496c` | `+0x96c` | — | `0x63952076` / `0x63952088` / `0x63f21b41` / 4 |
 | `0xfc0a4970` | `+0x970` | — | `0x639520cc` / `0x639520d6` / `0x63f21bef` / 1 |
+
+### Registers `0xfc0a4974..0xfc0a4a04`
+
+| Register | Page offset | Compact dump (load / call / format / argument) | Extended dump (load / call / format / argument) |
+| --- | --- | --- | --- |
+| `0xfc0a4974` | `+0x974` | — | `0x639520d0` / `0x639520d6` / `0x63f21bef` / 2 |
+| `0xfc0a4978` | `+0x978` | — | `0x639520d4` / `0x639520d6` / `0x63f21bef` / 3 |
+| `0xfc0a497c` | `+0x97c` | — | `0x639520c4` / `0x639520d6` / `0x63f21bef` / 4 |
+| `0xfc0a4980` | `+0x980` | — | `0x639520e6` / `0x639520f0` / `0x63f21c29` / 1 |
+| `0xfc0a4984` | `+0x984` | — | `0x639520ea` / `0x639520f0` / `0x63f21c29` / 2 |
+| `0xfc0a4988` | `+0x988` | — | `0x639520ee` / `0x639520f0` / `0x63f21c29` / 3 |
+| `0xfc0a498c` | `+0x98c` | — | `0x639520de` / `0x639520f0` / `0x63f21c29` / 4 |
+| `0xfc0a4a00` | `+0xa00` | — | `0x63951c9e` / `0x63951ca8` / `0x63f21523` / 1 |
+| `0xfc0a4a04` | `+0xa04` | — | `0x63951ca2` / `0x63951ca8` / `0x63f21523` / 2 |
