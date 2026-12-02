@@ -1951,14 +1951,12 @@ class TestIlce6100Support(unittest.TestCase):
     def test_parses_ilce_6100_shipped_mods_and_catalog(self):
         a6100_dir = PROJECT_ROOT / "mods" / "ilce_6100"
         mod_files = sorted(a6100_dir.glob("*.mod"), key=lambda p: p.name)
-        self.assertEqual([p.name for p in mod_files], ["OpenGate32.mod", "OpenGateSensor.mod", "PhotonBin6MP.mod"])
-        for p in mod_files:
-            info = parse_smod(p.read_bytes(), filename=p.name)
-            self.assertEqual(info.version, 2)
-            self.assertGreater(info.code_size, 0)
-            self.assertTrue(info.flags & 0x20)
-            if p.name == "PhotonBin6MP.mod":
-                self.assertEqual(info.hook_count, 1)
+        self.assertEqual([p.name for p in mod_files], ["PhotonBin6MP.mod"])
+        info = parse_smod(mod_files[0].read_bytes(), filename=mod_files[0].name)
+        self.assertEqual(info.version, 2)
+        self.assertGreater(info.code_size, 0)
+        self.assertEqual(info.hook_count, 1)
+        self.assertTrue(info.flags & 0x20)
 
         with tempfile.TemporaryDirectory() as tmp:
             cat = build_catalog(root=PROJECT_ROOT, data_dir=Path(tmp) / "data", target_id="ilce_6100")

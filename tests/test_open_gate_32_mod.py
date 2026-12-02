@@ -282,77 +282,6 @@ COORDS_6400A = TargetCoords(
     mpr_res_conv_fn_off=0x00870668,
 )
 
-COORDS_6100 = TargetCoords(
-    target_id="ilce_6100",
-    oril_data_va=0x644F1000,
-    oril_data_sz=0x000D0798,
-    pa_sel24_4k=0x03909EA8,
-    pa_sel24_hd=0x03909ED0,
-    pa_sel25_4k=0x03909FAE,
-    pa_sel25_hd=0x0390A002,
-    pa_sel30_4k=0x03D4DB1A,
-    pa_sel30_hd=0x03D4DB2E,
-    pa_exl_main=0x0376E16A,
-    pa_exl_sub=0x03CE2314,
-    pa_buf_bne=0x03CAEB58,
-    pa_t10_ntsc=0x03E2597C,
-    pa_t10_pal=0x03E25B44,
-    pa_rt_t14_m10=0x04201744,
-    pa_reglist_r1_al=0x0454C4A6,
-    pa_reglist_r10_al=0x0454C55A,
-    pa_reglist_r11_al=0x0454C56E,
-    pa_reglist_r12_al=0x0454C582,
-    pa_reglist_r13_al=0x0454C596,
-    pa_fe6_base=0x03E14F14,
-    pa_fe9_base=0x03E15ED4,
-    pa_m16_vact=0x03E254EC,
-    pa_m17_vact=0x03E25538,
-    pa_rcv_base=0x03E197C0,
-    pa_t16_ntsc=0x03E25A0C,
-    pa_t17_ntsc=0x03E25A24,
-    pa_t16_pal=0x03E25BD4,
-    pa_t17_pal=0x03E25BEC,
-    pa_rt_t14_m16=0x04201A14,
-    pa_rt_t14_m17=0x04201A8C,
-    pa_sele_crash=0x039078D4,
-    pa_dmm_0=0x03DF1A1C,
-    pa_dmm_1=0x03DF1AC4,
-    pa_dmm_2=0x03DF1B6C,
-    pa_vpi_0=0x03DF1F40,
-    pa_vpi_1=0x0454388C,
-    pa_vpi_2=0x04570198,
-    venc_4k_pas=(
-        0x03E36A74, 0x03E36AD4, 0x03E36C54, 0x03E36CB8, 0x03E36D1C, 0x03E36D80, 0x03E36DE4,
-        0x03E36E48, 0x03E37AC8, 0x03E37B2C, 0x03E37B90, 0x03E37BF4, 0x03E37C58, 0x03E37CBC,
-    ),
-    venc_hd_pas=(
-        0x03E36B34, 0x03E36B94, 0x03E36EAC, 0x03E36F10, 0x03E36F74, 0x03E36FD8, 0x03E3703C,
-        0x03E370A0, 0x03E37104, 0x03E37168, 0x03E371CC, 0x03E37230, 0x03E37294, 0x03E372F8,
-        0x03E3735C, 0x03E373C0, 0x03E37424, 0x03E37488, 0x03E374EC, 0x03E37550, 0x03E375B4,
-        0x03E37618, 0x03E3767C, 0x03E376E0, 0x03E37744, 0x03E377A8, 0x03E3780C, 0x03E37D20,
-    ),
-    mpr_encopen_hd_off=0x0087025A,
-    mpr_encopen_4k_off=0x00870266,
-    mpr_4k_u32_offs=(0x00A2F114, 0x00A2F124, 0x00A2F134, 0x00A2F144, 0x00A2F154, 0x00A59E78),
-    mpr_4k_u16_offs=(0x007C7FD0, 0x007C9868, 0x008EBC28, 0x00A5A0C4),
-    mpr_hd_u32_offs=(0x00A2F1F4, 0x00A2F214, 0x00A2F234, 0x00A2F244, 0x00A2F254, 0x00A59DDC),
-    mpr_hd_u16_offs=(0x007C9864, 0x008EBC24, 0x00A5A004),
-    va_sel24_fn=0x63909E08,
-    va_sel25_fn=0x63909EDC,
-    va_sel30_fn=0x63D4DAC6,
-    va_imager_singleton_fn=0x6379C108,
-    va_is_supported_fn=0x63CEF5C8,
-    va_drive_key_lookup_fn=0x63CEF84C,
-    va_drive_keys=0x63E25594,
-    va_stripe_chk_fn=0x63764640,
-    va_fe_sel_fn=0x63771BA4,
-    va_fe_rec4=0x63E14494,
-    va_exl_sub_fn=0x63CE230E,
-    va_buf_sel_fn=0x63CAEB4E,
-    va_reglist_apply_fn=0x6379D544,
-    mpr_res_conv_fn_off=0x0087022C,
-)
-
 
 COORDS_6400_8257 = TargetCoords(
     target_id="ilce_6400_8257",
@@ -495,36 +424,6 @@ class SyntheticModHarness:
         self._w16(c.pa_exl_main, 0x6F05)
         self._w16(c.pa_exl_sub, 0x6F19)
         self._w16(c.pa_buf_bne, 0xD112)
-        if c.target_id == "ilce_6100":
-            for pa, v in (
-                (0x03909E78, 0x2007), (0x03909E8C, 0x2007),
-                (0x03909F6C, 0x2005), (0x03909F80, 0x2005),
-                (0x03D4DAFE, 0x2005), (0x03D4DB12, 0x2005),
-                (0x0376F41E, 0x2101), (0x03CE28F6, 0x2101),
-            ):
-                self._w16(pa, v)
-            self._w16(0x0454C55C, 0x006A)
-            self._w16(0x0454C584, 0x006C)
-            self._w16(0x0454C598, 0x0004)
-            cc44 = 0x03E14494
-            cc44_3c = (1616, 1192, 0, 0, 1616, 1192, 6, 2, 1600, 1188)
-            cc44_6c = (1632, 1192, 8, 0, 1616, 1192, 14, 2, 1600, 1188)
-            cc44_d0 = (1600, 1188, 400, 297, 0, 0, 400, 297)
-            for base_off in (0x3C, 0x50):
-                for i, v in enumerate(cc44_3c):
-                    self._w16(cc44 + base_off + i * 2, v)
-            for base_off in (0x6C, 0x80, 0x94):
-                for i, v in enumerate(cc44_6c):
-                    self._w16(cc44 + base_off + i * 2, v)
-            for i, v in enumerate(cc44_d0):
-                self._w16(cc44 + 0xD0 + i * 2, v)
-            self._w32(cc44 + 0x290, 0x063704AB)
-            self._w32(cc44 + 0x2F0, 1)
-            for off, v in (
-                (0x208, 1616), (0x20A, 1192), (0x230, 1195), (0x242, 1192), (0x25A, 1616),
-                (0x288, 1196), (0x28C, 1195), (0x2A2, 1188), (0x2B8, 1616), (0x2BA, 1192),
-            ):
-                self._w16(cc44 + off, v)
 
         # Populate stock Mode 10 timings
         for off in (0x00, 0x0C):
@@ -743,7 +642,6 @@ class TestOpenGateModPackagingAndSyntheticUnicorn(unittest.TestCase):
         ("ilce_6400", COORDS_6400, PROJECT_ROOT / "mods/open_gate"),
         ("ilce_6400a", COORDS_6400A, PROJECT_ROOT / "mods/ilce_6400a"),
         ("ilce_6400_8257", COORDS_6400_8257, PROJECT_ROOT / "mods/ilce_6400_8257"),
-        ("ilce_6100", COORDS_6100, PROJECT_ROOT / "mods/ilce_6100"),
     )
 
     def test_smod_headers_and_smnu_trailers(self) -> None:
@@ -817,8 +715,7 @@ class TestOpenGateModPackagingAndSyntheticUnicorn(unittest.TestCase):
                     h.call_entry(h.cfg_off, 2)
                     self.assertEqual(h.r16(coords.pa_reglist_r1_al), 0x4141)   # 6K Reg01 reverted cleanly!
                     self.assertEqual(h.r16(coords.pa_fe6_base + 0x00A), 3392)
-                    exp_sele = 0xBF00 if coords.target_id == "ilce_6100" else 0x603F
-                    self.assertEqual(h.r16(coords.pa_sele_crash), exp_sele)
+                    self.assertEqual(h.r16(coords.pa_sele_crash), 0x603F)
                     self.assertEqual(h.r16(coords.pa_sel24_4k), 0x201F)        # 4K restored (HD Only)!
                     self.assertEqual(h.r16(coords.pa_sel24_hd), 0x2044)        # HD stays Open Gate 0x44!
                     self.assertEqual((h.r32(coords.pa_t10_ntsc), h.r32(coords.pa_t10_ntsc + 4)), (660, 1820))
@@ -1312,38 +1209,6 @@ class TestOpenGateRealFirmwareUnicorn(unittest.TestCase):
             mpr_bytes=mpr_path.read_bytes(),
             mod_path=PROJECT_ROOT / "mods/ilce_6400a/OpenGate32.mod",
             coords=COORDS_6400A,
-        )
-
-    def test_real_ilce_6100_v100_firmware_e2e(self) -> None:
-        env_avcam = os.environ.get("A6100_V100_AVCAM")
-        env_mpr = os.environ.get("A6100_V100_LIBMPR")
-        av_candidates = tuple(
-            p
-            for p in (
-                Path(env_avcam) if env_avcam else None,
-                PROJECT_ROOT / "artifacts/analysis/a6100/av-cam.bin",
-                Path(r"\\wsl.localhost\Ubuntu\home\alex\a6100-qemu-inputs\av-cam.bin"),
-            )
-            if p is not None
-        )
-        mpr_candidates = tuple(
-            p
-            for p in (
-                Path(env_mpr) if env_mpr else None,
-                PROJECT_ROOT / "artifacts/analysis/a6100/libmpr.so",
-            )
-            if p is not None
-        )
-        av_path = next((p for p in av_candidates if p.is_file()), None)
-        mpr_path = next((p for p in mpr_candidates if p.is_file()), None)
-        if av_path is None:
-            self.skipTest("ILCE-6100 V1.00 av-cam.bin not staged locally")
-        self._run_real_firmware_e2e(
-            avcam_path=av_path,
-            avcam_sha="58b2118db858f3eb1594ae6cef3f628b7fa3cc6db9173b094565535d48e6ff9e",
-            mpr_bytes=mpr_path.read_bytes() if mpr_path is not None else None,
-            mod_path=PROJECT_ROOT / "mods/ilce_6100/OpenGate32.mod",
-            coords=COORDS_6100,
         )
 
 

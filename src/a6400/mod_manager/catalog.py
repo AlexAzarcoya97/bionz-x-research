@@ -448,51 +448,6 @@ BUILTIN_RUNTIME_MODS_ILCE6100: tuple[BuiltinModSpec, ...] = (
         default_enabled=True,
     ),
     BuiltinModSpec(
-        id="open_gate_32",
-        title="Open Gate 3:2 (5.1K / 6K / Full-FOV -> 3240x2160 + Submenu)",
-        filename="OpenGate32.mod",
-        summary="3-tier 3:2 Open Gate Movie recording (5.1K True 4K 5064x3376, 6K Reg01 6000x4000, Full-FOV 2K) -> 3240x2160 / 1620x1080.",
-        details=(
-            "Full SMOD v2 + 4-row SMNU submenu port for ILCE-6100 1.00: defaults to 5.1K True 4K (5064x3376 "
-            "@ 24p/25p & 4140x2760 @ 30p -> 3240x2160), plus 6K Reg01 Full (reg 0x0001=0x40 + 6000x4000 + S-Ele "
-            "crash guard) and Full-FOV 2K (Mode 10 1996x1332), synchronized across DMM/VPI/DVENC/libmpr."
-        ),
-        status="experimental",
-        target_note="ILCE-6100 (FW 1.00) · QEMU/Unicorn Verified",
-        candidate_paths=(
-            "bundled_mods/ilce_6100/OpenGate32.mod",
-            "mods/ilce_6100/OpenGate32.mod",
-        ),
-        exclusive_group="open_gate",
-        requires_ack=True,
-        warning=(
-            "Emulator-verified. Defaults to 5.1K True 4K (5064x3376 -> 3240x2160 3:2) and restores stock on OFF. "
-            "Not yet tested on physical ILCE-6100 hardware."
-        ),
-    ),
-    BuiltinModSpec(
-        id="open_gate_sensor",
-        title="Open Gate Sensor Only (Anamorphic 3840x2160 / 1920x1080)",
-        filename="OpenGateSensor.mod",
-        summary="3-tier 3:2 Open Gate sensor & ExlHelper mod keeping stock 16:9 encoder/MP4 dimensions.",
-        details=(
-            "SMOD v2 + 3-row SMNU submenu port for ILCE-6100 1.00: keeps DMM/VPI/DVENC/libmpr.so stock "
-            "while applying 5.1K True 4K, 6K Reg01 Full, or Full-FOV 2K sensor routing."
-        ),
-        status="experimental",
-        target_note="ILCE-6100 (FW 1.00) · Unicorn Verified",
-        candidate_paths=(
-            "bundled_mods/ilce_6100/OpenGateSensor.mod",
-            "mods/ilce_6100/OpenGateSensor.mod",
-        ),
-        exclusive_group="open_gate",
-        requires_ack=True,
-        warning=(
-            "Emulator-verified sensor-only variant (anamorphic 1.33x squeeze in 3840x2160 / 1920x1080). "
-            "Not yet tested on physical ILCE-6100 hardware."
-        ),
-    ),
-    BuiltinModSpec(
         id="classic_chrome",
         title="Classic Chrome (Film Simulation)",
         filename="ClassicChrome.mod",
