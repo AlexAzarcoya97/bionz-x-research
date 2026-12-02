@@ -29,23 +29,31 @@ class SelectorDispatch(unittest.TestCase):
         for i, obj in enumerate((0x641E3FF4, 0x641E4058)):
             entry = BIT_REGISTRY + 8*(22+i)
             self.assertEqual((f.word(entry), f.word(entry+4)), (0x800 << i, obj))
-            f.call(0x63780AC0, obj, i)
-            self.assertEqual(f.word(obj), 0x644FAC90)
+            child = (0x641E3FA4, 0x641E3CDC)[i]
+            self.assertEqual((f.word(obj), f.word(obj + 12)), (0x644FB038, child))
+            self.assertEqual((f.word(child), f.word(child + 4)), (0x644FAC90, 0xFC0A7C00 + 0x100*i))
 
         visits = []
 
         def observe(uc, _pc, _width, _data):
-            visits.append((uc.reg_read(arm.UC_ARM_REG_R0), uc.reg_read(arm.UC_ARM_REG_R1)))
+            visits.append((_pc, uc.reg_read(arm.UC_ARM_REG_R0), uc.reg_read(arm.UC_ARM_REG_R1)))
 
-        f.vm.hook_add(UC_HOOK_CODE, observe, begin=0x63CD79B6, end=0x63CD79B6)
+        for pc in (0x63CD9C82, 0x63CD79B6):
+            f.vm.hook_add(UC_HOOK_CODE, observe, begin=pc, end=pc)
         f.vm.ctl_flush_tb()
         for mask, indexes in ((0, ()), (0x800, (0,)), (0x1000, (1,)), (0x1800, (0, 1))):
             f.put(f.obj, 1)
             f.put(f.obj + 0x28, mask)
             for value in (0, 1, 0x97):
+                f.put(f.obj + 0x210, int(value == 1))
                 f.call(0x6377D318, f.arg, f.obj + 0x200, f.obj + 0x400, value)
                 self.assertEqual(f.vm.mem_read(f.arg + 8, 1)[0], value)
                 visits.clear()
                 self.assertEqual(f.call(0x6377EC4C, f.obj, 1, f.arg, 0), 0)
-                self.assertEqual(visits, [((0x641E3FF4, 0x641E4058)[i], f.arg) for i in indexes])
+                expected = []
+                for i in indexes:
+                    wrapper, child = ((0x641E3FF4, 0x641E3FA4), (0x641E4058, 0x641E3CDC))[i]
+                    expected.extend([(0x63CD9C82, wrapper, f.arg), (0x63CD79B6, child, f.arg)])
+                    self.assertEqual(f.vm.mem_read(wrapper + 16, 1)[0], int(value == 1))
+                self.assertEqual(visits, expected)
                 f.check_io([(output.W, 0xFC0A7C1C + 0x100*i, value) for i in indexes])

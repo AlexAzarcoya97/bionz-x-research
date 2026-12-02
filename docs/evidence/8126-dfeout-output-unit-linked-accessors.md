@@ -94,9 +94,13 @@ python -m unittest -v tests.test_dfeout_output_selector_dispatch
 This additional linked replay starts the stock resource constructor
 `0x6377fce8`. All 26 records in `0x6452c244` have identical mask words
 at +0x20/+0x28, and **none** includes bits 11 or 12. Registry entries 22/23
-in `0x6452c134` pair those bits with OutSgc objects
-`0x641e3ff4/0x641e4058`. Thus the built-in resource masks do not select
-either OutSgc unit in the loop at `0x6377ec6e..0x6377ec8a`.
+in `0x6452c134` pair those bits with **Ofmt_Swrap** objects at
+`0x641e3ff4/0x641e4058`. The original E8126 fixture constructed OutSgc
+directly at the two wrapper addresses. E8146's full-system guest RAM and
+the linked graph identify the actual OutSgc children at wrapper +0xc as
+`0x641e3fa4/0x641e3cdc`. The corrected replay keeps both wrapper and
+child vtables intact. Stock masks skip both wrappers in the loop at
+`0x6377ec6e..0x6377ec8a`. [E8146](8146-dfeout-resource-mask-lifetime.md)
 
 The earlier slot-4 interpretation in E8100 described +8 as a destination
 object ID. The stock caller at `0x6377d7e8..0x6377d7fc` passes a **stack
@@ -108,7 +112,8 @@ offset +0x26 in a second input can override it with 0 (nibble 1) or 1
 selected unit's slot 4 at `0x6377ec84`.
 
 With only mask bits 11/12 set in a fixture, the original constructor,
-configuration builder and dispatcher deliver input values 0, 1 and 0x97
+configuration builder, dispatcher and the native wrapper slot at
+`0x63cd9c82` deliver input values 0, 1 and 0x97
 unchanged to `0xfc0a7c1c`, `0xfc0a7d1c` or both, in that order. Mask zero
 makes no write. All measured calls return with zero service/adapter visits.
 This establishes the software selection and propagation path. No mapping
