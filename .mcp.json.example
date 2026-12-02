@@ -88,7 +88,7 @@
       ],
       "env": {
         "GHIDRA_INSTALL": "artifacts/tools/ghidra_12.1.4_PUBLIC",
-        "GHIDRA_WORKSPACE": "/home/alex/Bionz-x-research-QEMU/artifacts/ghidra-workspace",
+        "GHIDRA_WORKSPACE": "artifacts/ghidra-workspace",
         "GHIDRA_HEADLESS_MAXMEM": "4G"
       }
     }
