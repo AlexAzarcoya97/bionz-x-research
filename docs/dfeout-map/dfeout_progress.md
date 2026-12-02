@@ -3,14 +3,14 @@
 - image `av-cam.bin` (`16,674,456` B)
 - sha256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`
 
-**Overall maturity: 66.67 %**
+**Overall maturity: 67.82 %**
 
 | Metric | Weight | Maturity | Denominator |
 | --- | ---: | ---: | ---: |
 | Research contracts | 20% | 52.86 % | 21 |
-| Target MMIO pages | 10% | 62.76 % | 29 |
-| Register sites | 30% | 84.92 % | 592 |
-| Accessor functions | 25% | 55.53 % | 66 |
+| Target MMIO pages | 10% | 66.21 % | 29 |
+| Register sites | 30% | 85.09 % | 592 |
+| Accessor functions | 25% | 58.56 % | 66 |
 | DFE-path strings | 15% | 69.76 % | 477 |
 
 ## Domains
@@ -18,7 +18,7 @@
 | Domain | Phase | Contracts | Pages | Registers | Functions | Strings | Maturity |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | O1A DfeTop IRQ router, mailbox & status bits | 1 | 3 | 5 | 44 | 6 | 157 | 70.93 % |
-| O1B Sensor timing: DrvSGC, SyncSeq & P2S | 1 | 3 | 5 | 215 | 5 | 39 | 83.15 % |
+| O1B Sensor timing: DrvSGC, SyncSeq & P2S | 1 | 3 | 5 | 215 | 5 | 39 | 84.64 % |
 | O1C Receiver: SLVS-EC & Ifmt framing | 1 | 2 | 2 | 73 | 4 | 78 | 86.16 % |
 | O2A Formatter core & Ofmt_OfSgc | 2 | 2 | 6 | 168 | 5 | 23 | 92.65 % |
 | O2B Formatter output: Ofmt_OutSgc, Mwrap & TrsSgc | 2 | 3 | 2 | 80 | 25 | 13 | 56.71 % |

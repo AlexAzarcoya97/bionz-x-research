@@ -73,8 +73,10 @@
       "prior_evidence": [
         "doc:external-a6000-emulator/README.md"
       ],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8122"
+      ]
     },
     {
       "page": "0xfc0a1000",
@@ -544,8 +546,10 @@
       "writes": 1,
       "functions": 1,
       "constant_values": [],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8122"
+      ]
     },
     {
       "address": "0xfc0a1208",
@@ -3560,8 +3564,10 @@
       "bases": 0,
       "direct_callers": 1,
       "chain_roots": 0,
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8122"
+      ]
     },
     {
       "va": "0x63789740",
@@ -3621,8 +3627,10 @@
       "bases": 1,
       "direct_callers": 1,
       "chain_roots": 0,
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8122"
+      ]
     }
   ],
   "strings": [

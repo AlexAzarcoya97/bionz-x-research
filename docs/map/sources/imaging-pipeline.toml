@@ -475,6 +475,7 @@ records = [
   "E8119",
   "E8120",
   "E8121",
+  "E8122",
   "E8111",
 ]
 
@@ -3897,3 +3898,10 @@ entities = ["img.dfe-sgc0-syncseq"]
 status = "verified-offline"
 text = "The stock P2S transfer helper indexes two DFE pages through three table rows, writes zero-extended bytes at four-byte intervals up to 256 bytes and rejects 257 without a write. Two selectors share the payload window and use distinct control banks."
 evidence = ["E8121"]
+
+[[claim]]
+id = "C8122"
+entities = ["img.dfe-sgc0-syncseq"]
+status = "verified-offline"
+text = "Original linked replays separate the ZpdPre page, the AIF channel-pair dispatch and the five Ifmt receiver timing pairs. Invalid timing and formatter selectors return without a device access."
+evidence = ["E8122"]
