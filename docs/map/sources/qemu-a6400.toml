@@ -968,6 +968,10 @@ records = [
   "E2441",
   "E2442",
   "E2443",
+  "E2445",
+  "E2446",
+  "E2447",
+  "E2448",
 ]
 
 [[entity]]
@@ -7085,3 +7089,31 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "The original rectangle update computes doubled centers and applies four signed history counters. The center and extent calls use different reset flags. Both stock extracts reproduce 1,296 four-call paths and 5,184 returns from positive-area rectangle fixtures."
 evidence = ["E2443"]
+
+[[claim]]
+id = "C665"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "In 1,296 uninterrupted paths per stock extract, the caller uses a multiplier of two for every rectangle slot. It clamps the prior transformed center within twice the supplied bound and reconstructs pixel coordinates with the selected extents."
+evidence = ["E2445"]
+
+[[claim]]
+id = "C666"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Two photographic callers initialize four work records and select three sharpening gain handoffs. A separate stock suffix caps the gain at 511 and the byte lanes at 15. Each extract reproduces 192 entry handoffs and 576 publication returns, plus 576 hook-free controls."
+evidence = ["E2446"]
+
+[[claim]]
+id = "C667"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The stock capture caller divides its reference by a positive halfword before logarithmic conversion. Native calls cover all 512 table entries, the rollover and zero. The separate metering calculation now has verified rounded and truncating results on prepared inputs."
+evidence = ["E2447"]
+
+[[claim]]
+id = "C668"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The stock forward and inverse distortion wrappers reproduce 128 valid image-coordinate returns on prepared signed grids. The shared kernel corrects Y first and uses the corrected Y position for X. Its connection to a packaged lens calibration grid remains open."
+evidence = ["E2448"]

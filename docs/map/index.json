@@ -938,7 +938,8 @@
         "C476",
         "C2381",
         "C2382",
-        "C2405"
+        "C2405",
+        "C2447"
       ],
       "inactive_claims": []
     },
@@ -1085,7 +1086,8 @@
         "C484",
         "C487",
         "C2378",
-        "C2380"
+        "C2380",
+        "C2446"
       ],
       "inactive_claims": []
     },
@@ -1192,7 +1194,9 @@
         "C2437",
         "C2441",
         "C2442",
-        "C2443"
+        "C2443",
+        "C2445",
+        "C2448"
       ],
       "inactive_claims": []
     },
@@ -3677,7 +3681,11 @@
         "C660",
         "C661",
         "C662",
-        "C663"
+        "C663",
+        "C665",
+        "C666",
+        "C667",
+        "C668"
       ],
       "inactive_claims": [
         "R06",
@@ -25283,6 +25291,70 @@
         "status": "verified-offline"
       }
     ],
+    "E2445": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2445",
+        "file": "2445-avcam-pixel-rectangle-reconstruction-after-history-selection.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C665",
+        "file": "2445-avcam-pixel-rectangle-reconstruction-after-history-selection.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2446": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2446",
+        "file": "2446-avcam-yc-sharpening-gain-dispatch-and-output-clamps.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C666",
+        "file": "2446-avcam-yc-sharpening-gain-dispatch-and-output-clamps.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2447": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2447",
+        "file": "2447-avcam-capture-logarithmic-reference-and-metering-quotient.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C667",
+        "file": "2447-avcam-capture-logarithmic-reference-and-metering-quotient.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2448": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2448",
+        "file": "2448-avcam-stock-distortion-coordinate-returns-on-prepared-grids.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C668",
+        "file": "2448-avcam-stock-distortion-coordinate-returns-on-prepared-grids.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2701": [
       {
         "area": "qemu-a6400",
@@ -37402,6 +37474,22 @@
       "qemu-a6400"
     ],
     "2443-avcam-rectangle-update-history-for-centers-and-extents.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2445-avcam-pixel-rectangle-reconstruction-after-history-selection.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2446-avcam-yc-sharpening-gain-dispatch-and-output-clamps.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2447-avcam-capture-logarithmic-reference-and-metering-quotient.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2448-avcam-stock-distortion-coordinate-returns-on-prepared-grids.md": [
       "imaging-pipeline",
       "qemu-a6400"
     ],

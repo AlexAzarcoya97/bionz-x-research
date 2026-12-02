@@ -960,6 +960,10 @@ snapshot or its recorded test count.
 | [E2441](2441-avcam-typed-focus-frame-copies-and-axis-constraints.md) | 2026-12-02 | Typed focus-frame copies and two axis constraints |
 | [E2442](2442-avcam-numerical-rectangle-update-step.md) | 2026-12-02 | Numerical rectangle update step selection |
 | [E2443](2443-avcam-rectangle-update-history-for-centers-and-extents.md) | 2026-12-02 | Rectangle update history for centers and extents |
+| [E2445](2445-avcam-pixel-rectangle-reconstruction-after-history-selection.md) | 2026-12-02 | Pixel rectangle reconstruction after center and extent selection |
+| [E2446](2446-avcam-yc-sharpening-gain-dispatch-and-output-clamps.md) | 2026-12-02 | YC sharpening gain dispatch and output clamps |
+| [E2447](2447-avcam-capture-logarithmic-reference-and-metering-quotient.md) | 2026-12-02 | Stock capture logarithmic reference and EC metering quotient |
+| [E2448](2448-avcam-stock-distortion-coordinate-returns-on-prepared-grids.md) | 2026-12-02 | Stock distortion-coordinate returns on prepared grids |
 | [E1790](1790-avcam-main-yc-jpeg-request.md) | 2026-11-28 | Two original JPEG selectors and an exact source-format correction for the Main YC registrar. |
 | [E1789](1789-avcam-apsc-and-frame-size-crop.md) | 2026-11-28 | Original crop computation, checker gates and three named camera-setting diagnostics. |
 | [E1788](1788-avcam-color-lut-and-gamma-inverse.md) | 2026-11-28 | Original per-node color LUT packing and local inverse gamma interpolation against independent scalar formulas. |
