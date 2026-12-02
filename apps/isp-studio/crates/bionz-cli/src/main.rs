@@ -51,6 +51,16 @@ enum Command {
         /// Comma-separated targets for a universal TGT1/LVT1 `.mod` (e.g. a6400,a6400_8257).
         #[arg(long)]
         targets: Option<String>,
+        /// Output `.mod` path.
+        #[arg(short, long)]
+        output: PathBuf,
+    },
+    /// Write a S-Log3 Movie Live Picker `MovieFilmSims.mod` from a folder of `.bzlook` presets.
+    MovieMod {
+        /// Folder holding the `.bzlook` presets (sorted by file name).
+        presets: PathBuf,
+        #[arg(long, default_value = "a6400_8257")]
+        target: String,
         #[arg(short, long)]
         output: PathBuf,
     },
@@ -619,6 +629,64 @@ fn main() -> anyhow::Result<()> {
                 "output": output.display().to_string(),
                 "bytes": blob.len(),
                 "looks": per_target[0].1.iter().map(|(name, _)| name.clone()).collect::<Vec<_>>(),
+                "skipped": skipped,
+                "sha256": bionz_compare::file_sha256(&output).unwrap_or_default(),
+            });
+            println!("{}", serde_json::to_string_pretty(&info)?);
+        }
+        Command::MovieMod { presets, target, output } => {
+            anyhow::ensure!(presets.is_dir(), "{} is not a folder", presets.display());
+            let mut paths: Vec<PathBuf> = std::fs::read_dir(&presets)?
+                .flatten()
+                .map(|e| e.path())
+                .filter(|p| p.extension().is_some_and(|x| x.eq_ignore_ascii_case("bzlook")))
+                .collect();
+            paths.sort();
+            anyhow::ensure!(!paths.is_empty(), "no .bzlook presets in {}", presets.display());
+            let mut looks = Vec::new();
+            let mut skipped = Vec::new();
+            for path in &paths {
+                let look = load_bzlook(path)?;
+                if !look.spatial.is_empty() {
+                    skipped.push(format!("{} (spatial tables)", look.meta.name));
+                    continue;
+                }
+                let mut table = match bionz_preset::movie_variant_for(&target, &look) {
+                    Ok(t) => t,
+                    Err(e) => {
+                        skipped.push(format!("{} ({e})", look.meta.name));
+                        continue;
+                    }
+                };
+                if let Err(e) = bionz_preset::bake_camera_b8(&target, &mut table) {
+                    skipped.push(format!("{} ({e})", look.meta.name));
+                    continue;
+                }
+                if looks.len() >= bionz_preset::smod_v2::LIVE_MAX_LOOKS {
+                    skipped.push(format!(
+                        "{} (the picker carries at most {} looks)",
+                        look.meta.name,
+                        bionz_preset::smod_v2::LIVE_MAX_LOOKS
+                    ));
+                    continue;
+                }
+                looks.push((look.meta.name, table));
+            }
+            anyhow::ensure!(
+                !looks.is_empty(),
+                "no look in {} can go into MovieFilmSims for {target}: {}",
+                presets.display(),
+                skipped.join(", ")
+            );
+            let blob = bionz_preset::emit_movie_live_smod_v2(&target, &looks)?;
+            ensure_parent_dir(&output)?;
+            std::fs::write(&output, &blob)?;
+            let info = serde_json::json!({
+                "kind": "movie-live",
+                "target": target,
+                "output": output.display().to_string(),
+                "bytes": blob.len(),
+                "looks": looks.iter().map(|(name, _)| name.clone()).collect::<Vec<_>>(),
                 "skipped": skipped,
                 "sha256": bionz_compare::file_sha256(&output).unwrap_or_default(),
             });

@@ -34,6 +34,7 @@ for optional_mod in (
     # One package for both catalog targets (ilce_6400 and ilce_6400a).
     ROOT / "mods" / "wifisync" / "WiFiSync.mod",
     ROOT / "mods" / "film_sims" / "FilmSimulations.mod",
+    ROOT / "mods" / "film_sims" / "MovieFilmSims.mod",
     ROOT / "mods" / "film_sims" / "film_post_mod" / "FilmPost.mod",
 ):
     if optional_mod.is_file():

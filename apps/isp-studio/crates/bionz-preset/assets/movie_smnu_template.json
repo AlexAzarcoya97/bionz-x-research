@@ -1,0 +1,35 @@
+{
+  "schema": "bionz-movie-smnu-template/1",
+  "mod_bytes": 28252,
+  "mod_sha256": "37b72b7547be5b748ab26cae3c2637cce5930f814b5a820a75ee9114f365c1b6",
+  "name": "MovieFilmSims",
+  "bss_size": 32,
+  "on_off": "0x1",
+  "off_off": "0x1",
+  "code_offset": 68,
+  "code_len": 28184,
+  "code_fnv1a_32": "0x01f218f7",
+  "payload": {
+    "magic": "0x4d565331",
+    "offset": 1692,
+    "size": 26408,
+    "fields": {
+      "magic": 0,
+      "oril_b8": 4,
+      "oril_bc": 8,
+      "record31_ec_pa": 12,
+      "color_b8_pa": 16,
+      "movie_cc_pa": 20,
+      "refadr0_pa": 24,
+      "n_looks": 28,
+      "log_path": 32,
+      "lut_enabled": 96,
+      "group_map": 112,
+      "ec_stock": 132,
+      "b8_stock": 516,
+      "ec": 536,
+      "b8": 6680,
+      "refadr": 6968
+    }
+  }
+}

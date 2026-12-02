@@ -93,6 +93,7 @@ BUILTIN_RUNTIME_MODS: tuple[BuiltinModSpec, ...] = (
             "artifacts/tests/arrivederci-v3-build-*/Arrivederci.mod",
             "artifacts/tests/arrivederci-v2-build-*/Arrivederci.mod",
         ),
+        exclusive_group="movie_slog3",
         requires_ack=True,
         warning=(
             "Turn Arrivederci OFF in camera MENU -> Mods before power-off "
@@ -241,6 +242,35 @@ BUILTIN_RUNTIME_MODS: tuple[BuiltinModSpec, ...] = (
         warning=(
             "Hardware-verified on ILCE-6400 8.2.5.7 across Follow-mode single shots, RAW+JPEG bursts, "
             "and clean fp_off detach (E0818)."
+        ),
+    ),
+    BuiltinModSpec(
+        id="movie_film_sims",
+        title="Fujifilm Movie Film Simulations (S-Log3 Submenu)",
+        filename="MovieFilmSims.mod",
+        summary=(
+            "13 Fujifilm & film looks for Movie S-Log3 / S-Gamut3.Cine (PP8) via a hookless "
+            "MENU -> Mods -> MovieFilmSims > submenu."
+        ),
+        details=(
+            "Hookless SMOD v2 + SMNU submenu mod for ILCE-6400 FW 2.00 (8.2.5.7): writes S-Log3 "
+            "Record-31 EC, composed Color Mode B8 (S-Gamut3.Cine) 3x3 matrix, RefAdr[0] 5x9x9 3D "
+            "LUT, and MOV/MON LutMode (+0x150/+0x152, E9287). Exiting MENU triggers Sony's E0555 "
+            "B8 matrix recompute automatically; zero hook conflict with Photo FilmSimulations.mod."
+        ),
+        status="experimental",
+        target_note="ILCE-6400 (FW 2.00, 8.2.5.7) · Movie PP8 S-Log3 (SMNU)",
+        candidate_paths=(
+            "bundled_mods/MovieFilmSims.mod",
+            "mods/film_sims/MovieFilmSims.mod",
+        ),
+        exclusive_group="movie_slog3",
+        requires_ack=True,
+        warning=(
+            "Experimental hookless SMNU S-Log3 Movie mod (Unicorn + QEMU verified). Use in Movie "
+            "mode with Picture Profile PP8 (S-Log3 / S-Gamut3.Cine, Gamma Disp. Assist OFF). "
+            "Turn Enable: OFF in MENU -> Mods -> MovieFilmSims > before power-off (Hazard H01: "
+            "B8 matrix persists in Backup.bin while ON)."
         ),
     ),
 )

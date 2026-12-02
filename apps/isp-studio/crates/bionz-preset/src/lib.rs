@@ -15,9 +15,10 @@ pub const BZLK_MAGIC: &[u8; 4] = b"BZLK";
 /// compiler, WSL or Python on the user's machine.
 pub mod smod_v2;
 pub use smod_v2::{
-    emit_live_smod_v2, emit_live_smod_v2_with_cfgs, emit_smod_v2, emit_universal_live_smod_v2,
-    emit_universal_live_smod_v2_with_cfgs, film_post_cfg_for_recipe, live_template_layout, mod_filename,
-    template_layout, UniversalTargetLooks,
+    compose_movie_b8, emit_live_smod_v2, emit_live_smod_v2_with_cfgs, emit_movie_live_smod_v2,
+    emit_smod_v2, emit_universal_live_smod_v2, emit_universal_live_smod_v2_with_cfgs,
+    film_post_cfg_for_recipe, live_template_layout, mod_filename, template_layout,
+    UniversalTargetLooks,
 };
 /// redlamp `RecipeChart` v2 five-gate look linter (see `look_lint.rs`).
 pub mod look_lint;
