@@ -22,6 +22,29 @@ bits**. With those, the standalone path can be compared with stock without new
 | Generated data | `artifacts/analysis/dfeout-map/` (`dfeout_map.sqlite`, `access-sites.jsonl`, `call-chains.jsonl`, `dfeout_index_report.json`) |
 | Tracked shards | [`docs/dfeout-map/`](dfeout-map/README.md) |
 
+## Verified offline coverage on ILCE-6400 v2.00
+
+The dashboard reaches **94.40%** (94.39763749588082 before rounding). It credits 592 of 592 register sites, 65 of 66 accessor functions, 28 of 29 pages, 460 of 477 strings and nine of 21 research contracts as `SPEC_READY`. The remaining twelve contracts and one accessor have `DECOMPILED` evidence. The denominator and maturity weights are the original ones. Each term below gives the additional evidence needed to change the score.
+
+| Outstanding entries | Weighted points to 100 | Evidence needed |
+| --- | ---: | --- |
+| 12 contracts | 4.57143 | Each requires a separate observation described below. |
+| 1 page | 0.34483 | A stock writer attributed to 0xfc0e1000. A 256-byte zero sample at 0xfc0e1100 and the modeled device address establish no producer. [E8136](evidence/8136-dfeout-rdcw-aif-reporting.md) |
+| 1 function | 0.15152 | An original kernel timer expiry and wakeup that resumes the formatter wait at 0x6378a3e0. The existing replay programs the comparator and reaches the scheduler's missing runqueue. [E8138](evidence/8138-dfeout-formatter-native-timer.md) |
+| 17 strings | 0.53459 | An original consumer for each byte address. Direct, table, suffix and PC-relative searches have positive controls. Computed or externally supplied references remain possible. [E8140](evidence/8140-dfeout-formatter-link-flag-and-residual-format.md) · [E8141](evidence/8141-dfeout-string-consumer-boundary.md) |
+
+| Contract group | Established on the pinned image | Missing discriminator |
+| --- | --- | --- |
+| `formatter-bof-semantics` | Native link status reads bit zero and acquisition clears it. | An ILCE-6400 sequence capturing the event that latches the flag. The saved M-mode observation already has it clear. [E8140](evidence/8140-dfeout-formatter-link-flag-and-residual-format.md) |
+| `p2s-sensor-mode-commands` | The controller serializes 124 commands in two buffers for each of 19 modes. | The second transfer's completion event, sensor acceptance and relative order of the first successful formatter start. [E8135](evidence/8135-dfeout-sensor-mode-wire-payloads.md) |
+| `slvsec-link-window`, `ifmt-rcv-framing` | Two-port programming, 19 descriptor rows, runtime fields and receiver writes. | Mode-labeled packet data, window boundaries and a complete accepted frame. [E8125](evidence/8125-dfeout-receiver-and-zpd-script-words.md) · [E8131](evidence/8131-dfeout-receiver-mode-descriptors-and-formatter-banks.md) |
+| `ofmt-input-select`, `ofmt-ofsgc-timing` | Six route settings. The third bank receives zero writes under all 19 default programs. | The active stock preview source and the timing state or outside producer of bank two. [E8130](evidence/8130-dfeout-crossbar-clocks-and-native-graph.md) · [E8131](evidence/8131-dfeout-receiver-mode-descriptors-and-formatter-banks.md) |
+| `outsgc-routing` | The selector propagates to either or both OutSgc units. All 26 populated stock resource masks omit these selector bits. | A stock selector value linked to a separately identified destination. [E8126](evidence/8126-dfeout-output-unit-linked-accessors.md) |
+| `iif-input-select-preview`, `mif-handoff` | The original IIF controller, MIF records and an independent sensor-side MIF producer execute. | A selected live-view input with matching timing and a correlated producer-to-receiver frame. [E8128](evidence/8128-dfeout-iif-controller-and-mif-selection.md) · [E8135](evidence/8135-dfeout-sensor-mode-wire-payloads.md) |
+| `per-mode-arm-order`, `preview-call-chain`, `standalone-diff-checklist` | The driver performs acquire, parameter programming and start. Twenty runs capture 10,188 exact writes. The dedicated AIF path has a ranked comparison with the ZV-E10 standalone source. | A trace from the mode-change root with actual movie, still and HFR parameters, and a matched working/stalled comparison that distinguishes necessary writes. [E8129](evidence/8129-dfeout-preview-setup-and-standalone-comparison.md) |
+
+The listed gaps account for all 5.60236 outstanding percentage points. This is the coverage supported by the audited inputs and replays. A new caller, identity-matched capture or restored guest execution context can change it.
+
 ## 1. Reproduce
 
 ```powershell
