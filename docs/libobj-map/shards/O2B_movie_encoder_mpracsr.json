@@ -284,13 +284,17 @@
     },
     {
       "symbol": "_ZN5MprIf12AudioDecOpenEPNS_17AudioDecOpenParamE",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8566"
+      ]
     },
     {
       "symbol": "_ZN5MprIf12AudioDecStopEPNS_17AudioDecStopParamE",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8566"
+      ]
     },
     {
       "symbol": "_ZN5MprIf12CancelDeleteEv",
@@ -369,13 +373,17 @@
     },
     {
       "symbol": "_ZN5MprIf13AudioDecCloseEPNS_18AudioDecCloseParamE",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8566"
+      ]
     },
     {
       "symbol": "_ZN5MprIf13AudioDecStartEPNS_18AudioDecStartParamE",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8566"
+      ]
     },
     {
       "symbol": "_ZN5MprIf13CancelProtectEv",
@@ -1119,8 +1127,10 @@
     },
     {
       "symbol": "_ZN5MprIf19AudioDecChangeSpeedEPNS_24AudioDecChangeSpeedParamE",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8566"
+      ]
     },
     {
       "symbol": "_ZN5MprIf19CancelGetRepairInfoEm",
