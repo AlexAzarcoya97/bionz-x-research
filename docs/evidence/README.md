@@ -907,6 +907,126 @@ snapshot or its recorded test count.
 | [E2373](2373-avcam-rounded-color-quotient.md) | 2026-11-30 | Rounded halfword quotient in color calibration |
 | [E2375](2375-avcam-astra-image-size-caches.md) | 2026-11-30 | Astra image dimensions, geometry and retained size state |
 | [E2376](2376-avcam-astra-image-size-presets-and-geometry-calls.md) | 2026-11-30 | Astra image-size presets and local geometry calls |
+| [E2377](2377-avcam-audio-status-tag-consumers.md) | 2026-11-30 | Audio status labels in the av-cam getter and setter |
+| [E2378](2378-avcam-yc-iso-control-return.md) | 2026-11-30 | YC ISO-control predicate and report return |
+| [E2380](2380-avcam-yc-dfe-mode-gate.md) | 2026-11-30 | YC noise-reduction gate and strict ISO diagnostic boundaries |
+| [E2381](2381-avcam-extinfo-exposure-factor.md) | 2026-11-30 | ExtInfo exposure-factor calculation and unsigned maximum |
+| [E2382](2382-avcam-extinfo-exposure-threshold-lookup.md) | 2026-11-30 | ExtInfo exposure thresholds and mode-two override |
+| [E2383](2383-avcam-color-grid-and-matrix-copy.md) | 2026-11-30 | Color-grid presets, optional payload and ordered nine-word matrix copy |
+| [E2384](2384-avcam-still-makernote-diagnostic-text.md) | 2026-11-30 | Still-image MakerNote diagnostic text and first output handoff |
+| [E2385](2385-avcam-matrix-widening-and-coefficient-seed.md) | 2026-11-30 | Signed matrix widening and color coefficient staging |
+| [E2386](2386-avcam-calibration-line-and-region-selection.md) | 2026-11-30 | Calibration line arithmetic, region membership and preset selection |
+| [E2388](2388-avcam-signed-color-history-weight-wrap.md) | 2026-11-30 | Signed color history with byte-weight wrap |
+| [E2389](2389-avcam-panorama-rectangle-projection-and-clipping.md) | 2026-11-30 | Panorama rectangle projection and clipping |
+| [E2390](2390-avcam-lens-calibration-bracket-search.md) | 2026-11-30 | Unsigned lens calibration bracket search |
+| [E2391](2391-avcam-yknee-output-overrides.md) | 2026-11-30 | YKNEE style and final output overrides |
+| [E2392](2392-avcam-panorama-multiple-row-clipping.md) | 2026-11-30 | Multi-row panorama projection and clipping |
+| [E2394](2394-avcam-frame-position-constructors.md) | 2026-11-30 | Photographic frame and position constructors |
+| [E2395](2395-avcam-lens-grid-interpolation.md) | 2026-11-30 | Lens calibration grid interpolation and Q7 phase |
+| [E2397](2397-avcam-gamma-bank-log-lookups.md) | 2026-11-30 | Native EC gamma bank and logarithm lookups |
+| [E2398](2398-avcam-gamma-work-record-selection.md) | 2026-11-30 | Gamma work-record preparation and row selection |
+| [E2401](2401-avcam-panorama-sweep-end-record-producer.md) | 2026-11-30 | Native panorama sweep-end record preparation and image-plane handoff |
+| [E2402](2402-avcam-panorama-composition-geometry.md) | 2026-11-30 | Packed panorama configuration and composition geometry |
+| [E2403](2403-avcam-gamma-inverse-interpolation-scalar.md) | 2026-11-30 | Rounded inverse gamma segment interpolation |
+| [E2404](2404-avcam-lens-calibration-descriptor-builder.md) | 2026-11-30 | Packaged lens descriptor builder and Q7 grid consumer |
+| [E2405](2405-avcam-metering-state-and-binary32-position.md) | 2026-11-30 | Metering-state predicates and binary32 position publication |
+| [E2406](2406-avcam-lens-calibration-numerics.md) | 2026-11-30 | Lens calibration curve scaling and reciprocal normalization |
+| [E2407](2407-avcam-photometric-table-arithmetic.md) | 2026-11-30 | Packaged EC gamma curves and signed threshold interpolation |
+| [E2408](2408-avcam-panorama-composition-initialization.md) | 2026-11-30 | Panorama composition initialization and scratch partition |
+| [E2409](2409-avcam-makernote-ordering-and-metering-history.md) | 2026-11-30 | MakerNote ordering, typed exchange and metering history assignment |
+| [E2410](2410-avcam-pending-photographic-credit-reconciliation.md) | 2026-11-30 | Six prior photographic credits in the pending S9R ledgers |
+| [E2411](2411-avcam-panorama-partition-row-initialization.md) | 2026-12-02 | Panorama partition and row initialization through native return |
+| [E2412](2412-avcam-packaged-lens-grid-bounds.md) | 2026-12-02 | Packaged lens grid dimensions and interpolation bounds |
+| [E2413](2413-avcam-photographic-grade-integration.md) | 2026-12-02 | Photographic S9R grade integration audit |
+| [E2414](2414-avcam-lens-profile-normalization.md) | 2026-12-02 | Packed lens scale normalization and auxiliary curve |
+| [E2415](2415-avcam-restored-function-ledger-credits.md) | 2026-12-02 | S9R first-parent function accounting |
+| [E2416](2416-avcam-parallel-stitch-geometry-query.md) | 2026-12-02 | Parallel-stitch input geometry and native query handoff |
+| [E2417](2417-avcam-restored-ledger-body-identities.md) | 2026-12-02 | Stock identity of 29 restored S9R ledger rows |
+| [E2418](2418-avcam-restored-function-prerequisites.md) | 2026-12-02 | Omitted S9R prerequisite credits |
+| [E2419](2419-avcam-four-historical-function-upgrades.md) | 2026-12-02 | Four E6019 upgrades with report provenance |
+| [E2420](2420-avcam-fixed-dashboard-ceiling.md) | 2026-12-02 | Verified non-code ceiling in the fixed av-cam dashboard |
+| [E2421](2421-avcam-prior-function-credit-audit.md) | 2026-12-02 | Remaining E7043 prior-credit audit |
+| [E2422](2422-avcam-lens-state-snapshot-correction.md) | 2026-12-02 | Published lens-state snapshot and optical scalar correction |
+| [E2426](2426-avcam-packaged-q7-curve-coordinate-preparation.md) | 2026-12-02 | Packaged Q7 curve coordinate preparation |
+| [E2428](2428-avcam-panorama-query-numeric-normalization.md) | 2026-12-02 | Panorama query normalization before allocation |
+| [E2429](2429-avcam-metering-history-point-initialization.md) | 2026-12-02 | Three-point initialization in the metering history record |
+| [E2430](2430-avcam-face-and-human-part-frame-initialization.md) | 2026-12-02 | Face and human-part rectangle initialization |
+| [E2431](2431-avcam-q7-coordinate-and-q11-lens-normalization.md) | 2026-12-02 | Lens Q7 coordinate return and Q11 publication |
+| [E2433](2433-avcam-distortion-fallback-typed-frame-assignment.md) | 2026-12-02 | Seven typed frame assignments in the distortion fallback |
+| [E2434](2434-avcam-lens-query-offset-and-exponential-factor.md) | 2026-12-02 | Native lens query offset from a packaged exponential table |
+| [E2436](2436-avcam-white-balance-history-enable.md) | 2026-12-02 | Calibration flag for white-balance history reduction |
+| [E2437](2437-avcam-af-overlap-orientation-caller.md) | 2026-12-02 | Native caller for the ordinary AF overlap orientation modes |
+| [E2438](2438-avcam-white-balance-q8-ramp-and-overrides.md) | 2026-12-02 | White-balance Q8 ramp and mode overrides |
+| [E2440](2440-avcam-white-balance-grid-contrast.md) | 2026-12-02 | White-balance grid activity and two inverse Q8 weights |
+| [E2441](2441-avcam-typed-focus-frame-copies-and-axis-constraints.md) | 2026-12-02 | Typed focus-frame copies and two axis constraints |
+| [E2442](2442-avcam-numerical-rectangle-update-step.md) | 2026-12-02 | Numerical rectangle update step selection |
+| [E2443](2443-avcam-rectangle-update-history-for-centers-and-extents.md) | 2026-12-02 | Rectangle update history for centers and extents |
+| [E2445](2445-avcam-pixel-rectangle-reconstruction-after-history-selection.md) | 2026-12-02 | Pixel rectangle reconstruction after center and extent selection |
+| [E2446](2446-avcam-yc-sharpening-gain-dispatch-and-output-clamps.md) | 2026-12-02 | YC sharpening gain dispatch and output clamps |
+| [E2447](2447-avcam-capture-logarithmic-reference-and-metering-quotient.md) | 2026-12-02 | Stock capture logarithmic reference and EC metering quotient |
+| [E2448](2448-avcam-stock-distortion-coordinate-returns-on-prepared-grids.md) | 2026-12-02 | Stock distortion-coordinate returns on prepared grids |
+| [E2449](2449-avcam-populated-exif-trailer-records.md) | 2026-12-02 | Combined populated EXIF trailer replay |
+| [E2450](2450-avcam-makernote-parent-field-windows.md) | 2026-12-02 | MakerNote destination selection and field windows |
+| [E2451](2451-avcam-populated-exif-wrapper-geometry-handoff.md) | 2026-12-02 | Exact EXIF wrappers reach populated geometry dispatch |
+| [E2452](2452-avcam-photographic-color-coordinate-sine.md) | 2026-12-02 | Q30 sine in a photographic color-coordinate path |
+| [E2453](2453-avcam-yc-noise-reduction-coefficient-interpolation.md) | 2026-12-02 | YC noise-reduction coefficient interpolation and publication |
+| [E2454](2454-avcam-contiguous-makernote-record-assembly.md) | 2026-12-02 | Continuous assembly of two MakerNote records under packaged reset state |
+| [E2455](2455-avcam-two-plane-optical-distortion-grid-interpolation.md) | 2026-12-02 | Two-plane optical distortion grid interpolation |
+| [E2456](2456-avcam-optical-grid-bilinear-and-quadratic-sampling.md) | 2026-12-02 | Optical-grid sampling from original coefficient producers |
+| [E2457](2457-avcam-yc-capture-frame-median-kernels.md) | 2026-12-02 | Two YC capture-frame median kernels |
+| [E2458](2458-avcam-six-duplicate-historical-function-credits.md) | 2026-12-02 | Trace six historical S9R function counter overlaps |
+| [E2459](2459-avcam-panorama-resize-and-sweep-label-attribution.md) | 2026-12-02 | Four panorama labels without a verified method owner |
+| [E2460](2460-avcam-reconcile-376-duplicated-settings-promotions.md) | 2026-12-02 | Duplicate S9R photographic setting-selector transitions |
+| [E2461](2461-avcam-yc-dark-frame-sums-and-mean-publication.md) | 2026-12-02 | YC dark-frame four-lane sums and published means |
+| [E2462](2462-avcam-pre-batch-function-counter-reconciliation.md) | 2026-12-02 | Resolve the early carry of 21 duplicate function bookings |
+| [E2464](2464-avcam-panorama-sweep-dimensions-and-partition-count.md) | 2026-12-02 | Sweep-end dimensions, composition rectangle and initial row count |
+| [E2465](2465-avcam-yc-noise-reduction-profile-producers.md) | 2026-12-02 | Ordinary CalcSk request producers |
+| [E2466](2466-avcam-ordinary-lens-distortion-coefficient-grid.md) | 2026-12-02 | Ordinary lens distortion coefficient grid |
+| [E2467](2467-avcam-yc-dark-frame-signed-q6-mean.md) | 2026-12-02 | Signed Q6 mean of dark-frame photo samples |
+| [E2468](2468-avcam-zero-key-noise-reduction-curve-selection.md) | 2026-12-02 | Zero-key noise-reduction curve selection |
+| [E2469](2469-avcam-enabled-exif-face-rectangle-encoding.md) | 2026-12-02 | Enabled EXIF face rectangle encoding |
+| [E2470](2470-avcam-white-balance-grid-classification-and-first-smoothed-result.md) | 2026-12-02 | Conditional AWB grid classification and first Q8 history result |
+| [E2471](2471-avcam-rounded-interpolation-in-three-photographic-callers.md) | 2026-12-02 | Rounded interpolation in three photographic callers |
+| [E2472](2472-avcam-yknee-tone-curve-selection-and-final-override.md) | 2026-12-02 | YKNEE tone-curve selection and final override |
+| [E2473](2473-avcam-exposure-record-traversal-and-return.md) | 2026-12-02 | Exposure compensation record traversal and return |
+| [E2475](2475-avcam-type-3-exposure-records-to-published-average.md) | 2026-12-02 | Type-3 exposure records from source coordinates to the published average |
+| [E2476](2476-avcam-exposure-dispatcher-gates-state-and-return.md) | 2026-12-02 | Exposure dispatcher gates, state and return |
+| [E2478](2478-avcam-exposure-record-matching-flags-and-expiry.md) | 2026-12-02 | Exposure record matching, flags and expiry |
+| [E2479](2479-avcam-second-exposure-caller-and-writer-contract.md) | 2026-12-02 | Second exposure caller and writer contract |
+| [E2480](2480-avcam-distortion-coefficient-integer-scaling.md) | 2026-12-02 | Distortion coefficients in optical modes 4 and 5 |
+| [E2481](2481-avcam-optical-mode-selection-and-grid-publication.md) | 2026-12-02 | Optical mode selection and grid publication |
+| [E2482](2482-avcam-optical-calibration-writer-field-readback.md) | 2026-12-02 | Optical calibration writer fields and selector readback |
+| [E2483](2483-avcam-auxiliary-distortion-outputs-and-counter-centers.md) | 2026-12-02 | Auxiliary distortion outputs and counter-driven centers |
+| [E2484](2484-avcam-distortion-grid-child-numerical-contract.md) | 2026-12-02 | Numerical contract for the distortion grid child |
+| [E2485](2485-avcam-lens-distortion-parent-fallback-return.md) | 2026-12-02 | Lens-distortion fallback from the original call to both grid outputs |
+| [E2486](2486-avcam-white-balance-region-labels-and-first-cutoff.md) | 2026-12-02 | White-balance region labels and first smoothed cutoff across calibration banks |
+| [E2487](2487-avcam-white-balance-residual-votes-and-second-history.md) | 2026-12-02 | White-balance residual votes and second smoothed result |
+| [E2488](2488-avcam-white-balance-neighborhood-score-and-ordinary-return.md) | 2026-12-02 | White-balance neighborhood statistics and ordinary-bank return |
+| [E2489](2489-avcam-white-balance-overlap-ratio-and-alternate-return.md) | 2026-12-02 | Alternate white-balance bank overlap, ratio and return |
+| [E2490](2490-avcam-active-distortion-parent-return.md) | 2026-12-02 | Active distortion output from the original lens parent |
+| [E2491](2491-avcam-bank-change-history-reset.md) | 2026-12-02 | White-balance bank changes clear five histories before the next grid |
+| [E2492](2492-avcam-optical-focal-knot-indices-and-q16-fraction.md) | 2026-12-02 | Optical focal-knot indices and rounded Q16 fraction |
+| [E2493](2493-avcam-lens-feature-gates-without-override.md) | 2026-12-02 | Lens-grid selection with the coefficient override cleared |
+| [E2494](2494-avcam-white-balance-bank-switch-through-child-return.md) | 2026-12-02 | Switching white-balance banks through the native return |
+| [E2495](2495-avcam-mode-4-and-5-lens-parent-metadata.md) | 2026-12-02 | Mode-4/5 lens parent return and optical metadata |
+| [E2496](2496-avcam-white-balance-frame-override-and-halfword-ramps.md) | 2026-12-02 | White-balance frame override and halfword ramp boundaries |
+| [E2497](2497-avcam-white-balance-and-signed-calibration-ramps.md) | 2026-12-02 | White-balance and signed color-calibration ramps |
+| [E2498](2498-avcam-optical-grid-border-extrapolation.md) | 2026-12-02 | Optical-grid border extrapolation from four signed samples |
+| [E2499](2499-avcam-panorama-fields-and-fixed-tag-identities.md) | 2026-12-02 | Panorama metadata projection and eight fixed tag identities |
+| [E2500](2500-avcam-weighted-white-balance-quotient-and-remainder.md) | 2026-12-02 | Weighted white-balance quotient and remainder |
+| [E2501](2501-avcam-white-balance-positive-divisor-quotient-corrections.md) | 2026-12-02 | Unsigned quotient corrections in weighted white balance |
+| [E2502](2502-avcam-color-mixing-interpolation-and-quadratic-thresholds.md) | 2026-12-02 | Color mixing, coefficient interpolation and quadratic thresholds |
+| [E2503](2503-avcam-signed-quotient-and-remainder-for-color-dot-products.md) | 2026-12-02 | Signed quotient and remainder in calibrated color dot products |
+| [E2504](2504-avcam-white-balance-division-adapter-return-words.md) | 2026-12-02 | Four return words from the white-balance division adapter |
+| [E2505](2505-avcam-signed-64-bit-quotient-in-photographic-color-arithmetic.md) | 2026-12-02 | Signed 64-bit quotient in stock photographic color arithmetic |
+| [E2506](2506-avcam-panorama-encoder-strip-projection-and-cumulative-origin.md) | 2026-12-02 | Panorama encoder strip projection and cumulative origin |
+| [E2507](2507-avcam-panorama-resize-trim-fields-and-containment.md) | 2026-12-02 | Panorama resize and trim fields with widened containment checks |
+| [E2508](2508-avcam-panorama-cell-strength-sector-and-crop-origins.md) | 2026-12-02 | Panorama cell strength, sector and crop origins |
+| [E2512](2512-avcam-color-scalar-powered-lanes-and-selector-clear-return.md) | 2026-12-02 | Packed color powers and selector-clear returns |
+| [E2513](2513-avcam-panorama-aspect-fit-edge-fields-and-crop-inputs.md) | 2026-12-02 | Panorama aspect fit, edge fields and crop inputs |
+| [E2514](2514-avcam-yc-byte-and-halfword-calibration-interpolators.md) | 2026-12-02 | YC byte and halfword calibration interpolation |
+| [E2515](2515-avcam-yc-four-knot-calibration-record-composition.md) | 2026-12-02 | Four-knot YC calibration record composition |
+| [E2516](2516-avcam-reciprocal-color-table-reader-and-pair-normalization.md) | 2026-12-02 | Reciprocal color table reader and pair normalization |
 | [E1790](1790-avcam-main-yc-jpeg-request.md) | 2026-11-28 | Two original JPEG selectors and an exact source-format correction for the Main YC registrar. |
 | [E1789](1789-avcam-apsc-and-frame-size-crop.md) | 2026-11-28 | Original crop computation, checker gates and three named camera-setting diagnostics. |
 | [E1788](1788-avcam-color-lut-and-gamma-inverse.md) | 2026-11-28 | Original per-node color LUT packing and local inverse gamma interpolation against independent scalar formulas. |

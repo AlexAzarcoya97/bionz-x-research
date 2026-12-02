@@ -509,6 +509,114 @@ records = [
   "E8156",
   "E8157",
   "E8111",
+  "E2378",
+  "E2380",
+  "E2381",
+  "E2382",
+  "E2383",
+  "E2384",
+  "E2385",
+  "E2386",
+  "E2388",
+  "E2389",
+  "E2390",
+  "E2391",
+  "E2392",
+  "E2394",
+  "E2395",
+  "E2397",
+  "E2398",
+  "E2401",
+  "E2402",
+  "E2403",
+  "E2404",
+  "E2405",
+  "E2406",
+  "E2407",
+  "E2408",
+  "E2409",
+  "E2411",
+  "E2412",
+  "E2414",
+  "E2416",
+  "E2422",
+  "E2426",
+  "E2428",
+  "E2429",
+  "E2430",
+  "E2431",
+  "E2433",
+  "E2434",
+  "E2436",
+  "E2437",
+  "E2438",
+  "E2440",
+  "E2441",
+  "E2442",
+  "E2443",
+  "E2445",
+  "E2446",
+  "E2447",
+  "E2448",
+  "E2449",
+  "E2450",
+  "E2451",
+  "E2452",
+  "E2453",
+  "E2454",
+  "E2455",
+  "E2456",
+  "E2457",
+  "E2459",
+  "E2461",
+  "E2464",
+  "E2465",
+  "E2466",
+  "E2467",
+  "E2468",
+  "E2469",
+  "E2470",
+  "E2471",
+  "E2472",
+  "E2473",
+  "E2475",
+  "E2476",
+  "E2478",
+  "E2479",
+  "E2480",
+  "E2481",
+  "E2482",
+  "E2483",
+  "E2484",
+  "E2485",
+  "E2486",
+  "E2487",
+  "E2488",
+  "E2489",
+  "E2490",
+  "E2491",
+  "E2492",
+  "E2493",
+  "E2494",
+  "E2495",
+  "E2496",
+  "E2497",
+  "E2498",
+  "E2499",
+  "E2500",
+  "E2501",
+  "E2502",
+  "E2503",
+  "E2504",
+  "E2506",
+  "E2507",
+  "E2508",
+  "E2505",
+  "E2512",
+  "E2513",
+  "E2514",
+  "E2515",
+  "E2516",
 ]
 
 [[entity]]
@@ -4161,3 +4269,757 @@ entities = ["img.dfe-sgc0-syncseq"]
 status = "verified-offline"
 text = "The original P2S interrupt callback releases the firmware event wait for both explicit transfer triggers. All 19 native sensor-mode calls return with three payloads and four successful waits. Two packaged guest boots issue 12 and 15 uploads before the first observed OfSgc0 start. The software sequence does not measure optical output or when the sensor applied a command."
 evidence = ["E8135", "E8148", "E8157"]
+id = "C2378"
+entities = ["img.yc-parameters"]
+status = "verified-offline"
+text = "The YC ISO-control predicate selects its Boolean from the override, mode and unsigned threshold. Strict replay produced 100 quiet returns and verified the format and ISO arguments in 50 reporting cases before their first modeled dependency."
+evidence = ["E2378", "E2380"]
+
+[[claim]]
+id = "C2380"
+entities = ["img.yc-parameters"]
+status = "verified-offline"
+text = "The YC noise-reduction gate selects from the high mode nibble and an input byte. On each extraction 104 quiet cases returned and 56 reached the stock diagnostic with the expected arguments."
+evidence = ["E2380"]
+
+[[claim]]
+id = "C2381"
+entities = ["img.exposure-arithmetic"]
+status = "verified-offline"
+text = "The ExtInfo exposure helper selects one of eight lanes, multiplies a stock coefficient by the sample and writes the unsigned maximum of the low product word and the previous value. Each stock extract reproduced 94,074 returns."
+evidence = ["E2381"]
+
+[[claim]]
+id = "C2382"
+entities = ["img.exposure-arithmetic"]
+status = "verified-offline"
+text = "The ExtInfo lookup selects among 41 inclusive threshold rows and changes the result from 180 to 170 for keys 4496 through 4559 when the mode word equals two. Each stock extraction reproduced 744 returns. A further 2,916 caller-prefix cases verify the optional key cap and a separate 28-row table."
+evidence = ["E2382"]
+
+[[claim]]
+id = "C2383"
+entities = ["img.cc-lut"]
+status = "verified-offline"
+text = "The stock color-grid publisher verifies a 78-byte optional payload and three dimension pairs across all preset bytes. The matrix helper copies nine words in forward order, including every aligned overlap in 608 cases per extraction."
+evidence = ["E2383"]
+
+[[claim]]
+id = "C2384"
+entities = ["img.recording-paths"]
+status = "verified-offline"
+text = "The original still-image diagnostic formats both admitted file-format values when the MakerNote pointer is zero. It supplies the 73-byte message length, channel 1 and the terminated buffer at the first output handoff."
+evidence = ["E2384"]
+
+[[claim]]
+id = "C2385"
+entities = ["img.cc-lut"]
+status = "verified-offline"
+text = "Stock color helpers sign-extend nine matrix halfwords and stage six unsigned calibration coefficients plus one zero. Replay verifies the ordered stores and original returns in 527 cases per extraction."
+evidence = ["E2385"]
+
+[[claim]]
+id = "C2386"
+entities = ["img.cc-lut"]
+status = "verified-offline"
+text = "Three original color-calibration routines derive fixed-point lines, test points inside half-open rectangles with strict line boundaries, and choose among eight presets. Stock replay covers all 256 preset admission masks and both signs of wrapped division operands. The packaged zero-filled bank returns fallback 10 on all 25 tested points."
+evidence = ["E2386"]
+
+[[claim]]
+id = "C2388"
+entities = ["img.cc-lut"]
+status = "verified-offline"
+text = "The signed calibration history updater reduces the sum of its weights to one byte before division. Native replay verifies all 256 reduced denominators, both signs of the numerator and the stored low word of wide quotients."
+evidence = ["E2388"]
+
+[[claim]]
+id = "C2389"
+entities = ["img.panorama-geometry"]
+status = "verified-offline"
+text = "The stock panorama wrapper supplies two scale factors, a row bank and a marker to the native geometry calculation. Single-row fixtures verify the projected rectangle, clipping and ordered writes in three layouts."
+evidence = ["E2389"]
+
+[[claim]]
+id = "C2390"
+entities = ["img.optical-curve-fit"]
+status = "verified-offline"
+text = "The lens bracket search returns a matching midpoint immediately and tests the upper endpoint when two candidates remain. Stock replay verifies every local edge, including duplicate keys, in 22,126 complete returns per extraction."
+evidence = ["E2390"]
+
+[[claim]]
+id = "C2391"
+entities = ["img.yknee"]
+status = "verified-offline"
+text = "The YKNEE caller combines a native ratio and knee pair with seven calibration bits to publish disabled, fixed or style-dependent output. Stock replay covers 870 complete returns across the three selected styles."
+evidence = ["E2391"]
+
+[[claim]]
+id = "C2392"
+entities = ["img.panorama-geometry"]
+status = "verified-offline"
+text = "The panorama projector snapshots each row count, processes the original index range in order and clips each projected rectangle to the local bounds. A full positive-capacity row reuses its last slot. Stock replay checks direct and wrapper returns."
+evidence = ["E2392"]
+
+[[claim]]
+id = "C2394"
+entities = ["img.frame-geometry"]
+status = "verified-offline"
+text = "The stock rectangle and signed and unsigned position constructors store low-halfword coordinates and original class vtable pointers. Native replay checks 960 complete returns per extraction across the three fixed index keys."
+evidence = ["E2394"]
+
+[[claim]]
+id = "C2395"
+entities = ["img.optical-curve-fit"]
+status = "verified-offline"
+text = "The stock lens routine performs unsigned fixed-point interpolation over rectangular calibration grids in mode 1 and returns the first sample in mode 2. Normal-table replay checks 9,504 complete returns per extraction, with the guard paths outside the tested contract."
+evidence = ["E2395"]
+
+[[claim]]
+id = "C2397"
+entities = ["img.cc-lut"]
+status = "verified-offline"
+text = "The stock EC gamma bank publishes four halfword coefficients from verified nonnull packaged slots. The native logarithm helper normalizes the low 12 bits and interpolates an original table, with 77,824 complete log returns per extraction."
+evidence = ["E2397"]
+
+[[claim]]
+id = "C2398"
+entities = ["img.cc-lut"]
+status = "verified-offline"
+text = "The original caller executes both native 56-byte gamma copies and publishes three row-selector outputs by the observed boundary at 0x63ba83ea. Replay reaches that boundary in 300 cases per extraction across normal and alternate rows and the override gate."
+evidence = ["E2398"]
+
+[[claim]]
+id = "C2401"
+entities = ["img.panorama-geometry"]
+status = "verified-offline"
+text = "The stock caller suffix builds an 84-byte panorama sweep-end input in mode zero and conditionally supplies two image planes. Each stock extraction verifies 36 early reports, 54 end reports, 54 geometry handoffs and 72 skips across 216 cases."
+evidence = ["E2401"]
+
+[[claim]]
+id = "C2402"
+entities = ["img.panorama-geometry"]
+status = "verified-offline"
+text = "The stock panorama bridge converts a packed 21-byte configuration, passes aligned geometry and optional image planes to the composition entry, and selects 100 or 150 for its first initializer. Replay verifies 432 handoffs and 12 direct rejection returns per extraction."
+evidence = ["E2402"]
+
+[[claim]]
+id = "C2403"
+entities = ["img.cc-lut"]
+status = "verified-offline"
+text = "The stock inverse gamma scalar applies unsigned endpoint precedence and rounded interior interpolation using a low-halfword span and a signed divider. Replay checks 77,568 complete returns per extraction and both outcomes of all three conditional branches."
+evidence = ["E2403"]
+
+[[claim]]
+id = "C2404"
+entities = ["img.optical-curve-fit"]
+status = "verified-offline"
+text = "The stock lens lookup selects among 45 packaged records. The builder copies descriptor and sample pointers into the lens object, and the native Q7 consumer uses those pointers. Replay verifies 1,620 builder returns and 270 consumer returns per extraction."
+evidence = ["E2404"]
+
+[[claim]]
+id = "C2405"
+entities = ["img.exposure-arithmetic", "img.frame-geometry"]
+status = "verified-offline"
+text = "Two stock metering predicates test singleton words against 2 and 4 respectively. The binary32 position constructor copies the coordinate bit patterns into a typed record, and native publication stores the coordinate words at singleton offsets +0x6c and +0x70."
+evidence = ["E2405"]
+
+[[claim]]
+id = "C2406"
+entities = ["img.optical-curve-fit"]
+status = "verified-offline"
+text = "Two original lens consumers use the calibration grid result for auxiliary curve scaling and reciprocal normalization. Each extraction verifies 7,322 complete returns per consumer using all 45 packaged lens records and constructed boundary controls."
+evidence = ["E2406"]
+
+[[claim]]
+id = "C2407"
+entities = ["img.cc-lut"]
+status = "verified-offline"
+text = "The original EC inverse gamma caller publishes the interpolated result from a prepared work record. Replay verifies 12,572 stock queries across all 36 nonnull packaged rows and separately tests the signed threshold operator."
+evidence = ["E2407"]
+
+[[claim]]
+id = "C2408"
+entities = ["img.panorama-geometry"]
+status = "verified-offline"
+text = "The original composition initializes shared panorama state and partitions a prepared scratch span into three contiguous segments. Each extraction verifies 128 cold and warm paths through five segment registrations to the first row-setup consumer."
+evidence = ["E2408"]
+
+[[claim]]
+id = "C2409"
+entities = ["img.fc-makernote", "img.frame-geometry"]
+status = "verified-offline"
+text = "The original MakerNote caller orders up to three prepared records by their unsigned key. Native replay verifies the typed exchange and the separate metering history assignment, which preserves embedded point table pointers."
+evidence = ["E2409"]
+
+[[claim]]
+id = "C2411"
+entities = ["img.panorama-geometry"]
+status = "verified-offline"
+text = "The stock composition caller and wrapper carry the partition routine through its five segment registrations, row-table setup and return. Sixty-four successful allocations on each extraction reproduce the cubic and reciprocal tables and 62,464 ordered stores."
+evidence = ["E2411"]
+
+[[claim]]
+id = "C2412"
+entities = ["img.optical-curve-fit"]
+status = "verified-offline"
+text = "Across 45 packaged lens records the X bound is at most 16 and the Y bound at most 274. The native interpolation replay reproduces 708 stock-value cases and 9,504 numerical controls per extraction."
+evidence = ["E2412"]
+
+[[claim]]
+id = "C2414"
+entities = ["img.optical-curve-fit"]
+status = "verified-offline"
+text = "The native lens-profile scalar consumes the grid and auxiliary threshold and coefficient arrays. Each stock extraction produced 3,699 numerical returns and 216 zero-pitch logger handoffs across all 45 packaged profiles."
+evidence = ["E2414"]
+
+[[claim]]
+id = "C2416"
+entities = ["img.panorama-geometry"]
+status = "verified-offline"
+text = "The original parallel-stitch caller prepares a 24-byte descriptor and an 88-byte query from an ordinary selected row. Both stock extractions reproduce 96 native paths to the query entry. E2428 follows this query through normalization. The complete stitch remains open."
+evidence = ["E2416"]
+
+[[claim]]
+id = "C2422"
+entities = ["img.optical-curve-fit"]
+status = "verified-offline"
+text = "The stock lens-state writer publishes the source word consumed by the optical scalar. Both stock extractions reproduced 90 native snapshot publications and 528 positive applied terms using private source-record values. The physical units and zero-pitch logger return remain open."
+evidence = ["E2422"]
+
+[[claim]]
+id = "C2426"
+entities = ["img.optical-curve-fit"]
+status = "verified-offline"
+text = "The lens caller builds the Q7 curve coordinate and forwards the independent consumer phase. Across ten active profiles on each stock extraction, 27,120 equal-phase and 180 distinct-phase calls returned. Eighty inactive calls passed through. The caller covered all 23 instructions and both edges of each gate."
+evidence = ["E2426"]
+
+[[claim]]
+id = "C2428"
+entities = ["img.panorama-geometry"]
+status = "verified-offline"
+text = "The stock panorama query normalizes an 88-byte descriptor to a 92-byte local record. Both extracts reproduced the 23 ordered writes and the final record in 192 cases, stopping before allocation. The fixed entry 0x63d2b860 earns DECOMPILED for the numerical path."
+evidence = ["E2428"]
+
+[[claim]]
+id = "C2429"
+entities = ["img.frame-geometry"]
+status = "verified-offline"
+text = "The metering history constructor initializes three typed position records and returns its input pointer. Both stock extracts reproduced all nine ordered stores and the original returns in 32 cases, including the two original singleton caller sites."
+evidence = ["E2429"]
+
+[[claim]]
+id = "C2430"
+entities = ["img.frame-geometry"]
+status = "verified-offline"
+text = "The FaceBase and HumanPartImpl constructors install their native type tables and initialize unsigned-halfword frame records at different offsets. Both stock extracts reproduced all writes and the original returns in 40 cases."
+evidence = ["E2430"]
+
+[[claim]]
+id = "C2431"
+entities = ["img.optical-curve-fit"]
+status = "verified-offline"
+text = "The original direct lens caller returns a Q7 coordinate after four stock tail branches. Each extract completed 210 active and 80 inactive calls through that path. The Q11 normalizer also returned 1,050 active and 80 inactive results through its original wrapper. The packaged keys exclude equal endpoints."
+evidence = ["E2431"]
+
+[[claim]]
+id = "C2433"
+entities = ["img.frame-geometry"]
+status = "verified-offline"
+text = "Seven original distortion-fallback assignments copy four numerical halfwords per rectangle while preserving the original type words. Both stock extracts reproduced all 28 ordered writes in 24 full returns."
+evidence = ["E2433"]
+
+[[claim]]
+id = "C2434"
+entities = ["img.optical-curve-fit"]
+status = "verified-offline"
+text = "The original lens caller combines a packaged exponential-table factor with the reset scale to offset its query. Both extracts reproduced 580 returns. Other stock callers can pass a zero factor, so the scalar retains DECOMPILED."
+evidence = ["E2434"]
+
+[[claim]]
+id = "C2436"
+entities = ["img.cc-lut"]
+status = "verified-offline"
+text = "Two original callers reach the white-balance dispatcher. A separate suffix tests calibration bit 5, conditionally runs the native history reduction, and hands the working object to the next stage. Both extracts reproduced 48 enabled and 48 disabled cases."
+evidence = ["E2436"]
+
+[[claim]]
+id = "C2437"
+entities = ["img.frame-geometry"]
+status = "verified-offline"
+text = "The original autofocus overlap caller copies the input rectangle, loads its orientation selector, and returns with the measured clipped result. Both stock extracts reproduced 81 cases across selectors 0, 1 and 2. The remaining selector route enters diagnostics."
+evidence = ["E2437"]
+
+[[claim]]
+id = "C2438"
+entities = ["img.cc-lut"]
+status = "verified-offline"
+text = "The first ordinary white-balance child maps a sensor halfword to Q8 and applies ordered mode and calibration overrides. Two original caller windows produced 690 complete child returns per extract, covering 71 local instructions and both edges of all nine branches."
+evidence = ["E2438"]
+
+[[claim]]
+id = "C2440"
+entities = ["img.cc-lut"]
+status = "verified-offline"
+text = "The original white-balance child sums the absolute four-neighbor differences over a seven-by-nine interior and converts the sum into two Q8 weights. Both stock extracts reproduce 40 returns and all 12,600 ordered sample reads."
+evidence = ["E2440"]
+
+[[claim]]
+id = "C2441"
+entities = ["img.frame-geometry"]
+status = "verified-offline"
+text = "Original callers construct typed signed and unsigned frame copies, fit a centered 20-by-20 focus box, and clip a positive-area rectangle. Both stock extracts reproduce 81 caller-window returns and 108 method returns across three canvas sizes."
+evidence = ["E2441"]
+
+[[claim]]
+id = "C2442"
+entities = ["img.frame-geometry"]
+status = "verified-offline"
+text = "The original rectangle update selects a byte step for each of four slots, applies two unsigned thresholds, and passes the result with doubled-center coordinates. Both stock extracts reproduce 288 numerical calls and argument handoffs."
+evidence = ["E2442"]
+
+[[claim]]
+id = "C2443"
+entities = ["img.frame-geometry"]
+status = "verified-offline"
+text = "The original rectangle update computes doubled centers and applies four signed history counters. The center and extent calls use different reset flags. Both stock extracts reproduce 1,296 four-call paths and 5,184 returns from positive-area rectangle fixtures."
+evidence = ["E2443"]
+
+[[claim]]
+id = "C2445"
+entities = ["img.frame-geometry"]
+status = "verified-offline"
+text = "In 1,296 uninterrupted paths per stock extract, the caller uses a multiplier of two for every rectangle slot. It clamps the prior transformed center within twice the supplied bound and reconstructs pixel coordinates with the selected extents."
+evidence = ["E2445"]
+
+[[claim]]
+id = "C2446"
+entities = ["img.yc-parameters"]
+status = "verified-offline"
+text = "Two photographic callers initialize four work records and select three sharpening gain handoffs. A separate stock suffix caps the gain at 511 and the byte lanes at 15. Each extract reproduces 192 entry handoffs and 576 publication returns, plus 576 hook-free controls."
+evidence = ["E2446"]
+
+[[claim]]
+id = "C2447"
+entities = ["img.exposure-arithmetic"]
+status = "verified-offline"
+text = "The stock capture caller divides its reference by a positive halfword before logarithmic conversion. Native calls cover all 512 table entries, the rollover and zero. The separate metering calculation now has verified rounded and truncating results on prepared inputs."
+evidence = ["E2447"]
+
+[[claim]]
+id = "C2448"
+entities = ["img.frame-geometry"]
+status = "verified-offline"
+text = "The stock forward and inverse distortion wrappers reproduce 128 valid image-coordinate returns on prepared signed grids. The shared kernel corrects Y first and uses the corrected Y position for X. Its connection to a packaged lens calibration grid remains open."
+evidence = ["E2448"]
+
+[[claim]]
+id = "C2449"
+entities = ["img.fc-exif-trailer"]
+status = "verified-offline"
+text = "Two EXIF trailer writers return with all 390 destination bytes checked for one or two records with the virtual geometry flag clear. Each extraction produces 32 original returns."
+evidence = ["E2449"]
+
+[[claim]]
+id = "C2450"
+entities = ["img.fc-makernote"]
+status = "verified-offline"
+text = "Two separated MakerNote paths establish their destination references and scalar byte order. Each numerical window produces 135 ordered byte stores across 18 packaged lookups."
+evidence = ["E2450"]
+
+[[claim]]
+id = "C2451"
+entities = ["img.fc-exif-trailer"]
+status = "verified-offline"
+text = "All four EXIF wrappers construct their 94-byte prefixes and enable virtual geometry dispatch for a populated list. Each extraction reproduces 64 populated handoffs and 16 complete zero-face returns."
+evidence = ["E2451"]
+
+[[claim]]
+id = "C2452"
+entities = ["img.cc-lut"]
+status = "verified-offline"
+text = "A stock color-coordinate routine computes Q30 sine from an integer angle. Its original caller reproduces all 65,536 halfword inputs and 65,943 wider unsigned inputs. A second caller supplies paired phases in 24 color-coordinate windows."
+evidence = ["E2452"]
+
+[[claim]]
+id = "C2453"
+entities = ["img.yc-parameters"]
+status = "verified-offline"
+text = "The YC four-knot byte and eleven-knot halfword paths publish noise-reduction coefficients. Each stock extraction makes 180 and 3,207 complete returns. The latter routine retains three unresolved diagnostic branches."
+evidence = ["E2453"]
+
+[[claim]]
+id = "C2454"
+entities = ["img.fc-makernote"]
+status = "verified-offline"
+text = "Two original MakerNote caller suffixes reach their respective parent entries and assemble all 552 bytes under the packaged reset state. The results match for 32 observed runs and 32 hook-free controls per extraction at the feature query boundary."
+evidence = ["E2454"]
+
+[[claim]]
+id = "C2455"
+entities = ["img.frame-geometry"]
+status = "verified-offline"
+text = "From the original grid-generator call, a stock optical coefficient routine interpolates two signed nine-by-nine planes from adjacent slabs and conditionally applies Q14 attenuation. Both extractions reproduce 288 returns across all 125 local instructions, including signed halfword limits."
+evidence = ["E2455"]
+
+[[claim]]
+id = "C2456"
+entities = ["img.frame-geometry"]
+status = "verified-offline"
+text = "The optical sampler reads the same planes populated and postprocessed by the stock grid generator in 96 paired fixtures. A separate stock caller produces 1,056 quadratic sampler returns from its two call sites."
+evidence = ["E2456"]
+
+[[claim]]
+id = "C2457"
+entities = ["img.yc-parameters"]
+status = "verified-offline"
+text = "Two distinct YC capture-frame callers use separate placements of the same three-by-three unsigned median routine. Each placement reproduces all 512 binary neighborhoods with each of two intensity pairs, plus mixed grids and hook-free controls."
+evidence = ["E2457"]
+
+[[claim]]
+id = "C2459"
+entities = ["img.panorama-geometry"]
+status = "verified-offline"
+text = "Fifteen stock diagnostic strings carry four panorama resize and JPEG metadata labels. Ten apparent references resolve to neighboring PanoramaStitch reports and an apparent relative pointer belongs to a numerical flag table. The four tags retain UNMAPPED."
+evidence = ["E2459"]
+
+[[claim]]
+id = "C2461"
+entities = ["img.yc-parameters"]
+status = "verified-offline"
+text = "Two YC dark-frame reducers accumulate four interleaved photo sample sums and counts. Both original callers run through reduction, four native mean calculations and publication of the Q6 or integer results."
+evidence = ["E2461"]
+
+[[claim]]
+id = "C2464"
+entities = ["img.panorama-geometry"]
+status = "verified-offline"
+text = "Across 864 ordinary paths per stock extract, the sweep caller preserves its input dimensions and the bridge independently composes the rectangle from work-record fields. The original setter stores 150 rows for selector byte 3 and 100 otherwise."
+evidence = ["E2464"]
+
+[[claim]]
+id = "C2465"
+entities = ["img.yc-parameters"]
+status = "verified-offline"
+text = "The two original CalcSk callers produce profile 7 or profiles 0 through 6 with bounded coefficient selectors on their ordinary paths. Separate producer and call windows reproduce 2,829 numerical returns per stock extract."
+evidence = ["E2465"]
+
+[[claim]]
+id = "C2466"
+entities = ["img.frame-geometry"]
+status = "verified-offline"
+text = "A prepared stock lens-grid caller generated both coordinate sequences and returned from the ordinary coefficient-pair child. Across 432 paths per extract, an independent cell model reproduced 69,984 ordered halfword stores. The mode-4/5 path and packaged lens provenance remain open."
+evidence = ["E2466"]
+
+[[claim]]
+id = "C2467"
+entities = ["img.yc-parameters"]
+status = "verified-offline"
+text = "The stock Q6 dark-frame mean reproduced signed rounding, count reduction, saturation and both status writes. Each extract covered all 73 callable instructions, four original publication sites, 137 scalar returns and eight joined windows with matching hook-free controls."
+evidence = ["E2467"]
+
+[[claim]]
+id = "C2468"
+entities = ["img.yc-parameters"]
+status = "verified-offline"
+text = "Both ordinary CalcSk callers can supply zero from the documented input halfword. Fixed profiles select the fixed bank and curve profiles select the minimum-knot endpoint, including different results on constant zero and constant positive axes. Each extract reproduced 206 direct and 206 call-window returns."
+evidence = ["E2468"]
+
+[[claim]]
+id = "C2469"
+entities = ["img.fc-exif-trailer"]
+status = "verified-offline"
+text = "Both EXIF writers scale three of four copied frame halfwords and store the second, first, third and third results. Per extract, 252 prepared groups reproduced 2,016 ordered byte writes, including independent zero-dimension defaults. Stock list payload provenance remains open."
+evidence = ["E2469"]
+
+[[claim]]
+id = "C2470"
+entities = ["img.cc-lut"]
+status = "verified-offline"
+text = "A prepared white-balance dispatcher suffix runs through the ordinary enabled 99-cell classifier, Q8 ramp and first smoothed halfword. Two bypasses and 14 native prefixes per stock extract reproduced both output pages. Runtime calibration provenance and the remaining grid calculation stay open."
+evidence = ["E2470"]
+
+[[claim]]
+id = "C2471"
+entities = ["img.cc-lut"]
+status = "verified-offline"
+text = "Three stock callers use the same rounded interpolator for a photometric Q8 adjustment, an exposure record byte and an intermediate YKNEE value. Each extract reproduced 276 bounded numerical windows."
+evidence = ["E2471"]
+
+[[claim]]
+id = "C2472"
+entities = ["img.yknee"]
+status = "verified-offline"
+text = "The stock YKNEE owner selects one of 15 rows, publishes the selector, interpolates a byte and applies the final override. Both original calls and full-width controls reproduced 9,474 returns per extract with matching hook-free results."
+evidence = ["E2472"]
+
+[[claim]]
+id = "C2473"
+entities = ["img.exposure-arithmetic"]
+status = "verified-offline"
+text = "The stock exposure owner visits eight prepared records, preserves inactive bytes and publishes 255 or the rounded result at +0x11. Each extract reproduced 28 configured native returns and four packaged-configuration loop stops. The downstream aggregate reads a 32-bit word at +0x14. The exposure tail updates a halfword at +0x1a."
+evidence = ["E2473"]
+
+[[claim]]
+id = "C2475"
+entities = ["img.exposure-arithmetic"]
+status = "verified-offline"
+text = "The original exposure writer copies a source word to each matched or allocated type-3 record. The stock aggregate averages the surviving words at offset 0x14. Each extract returned from the dispatcher in 90 observed and 90 hook-free fixtures."
+evidence = ["E2475"]
+
+[[claim]]
+id = "C2476"
+entities = ["img.exposure-arithmetic"]
+status = "verified-offline"
+text = "The exposure dispatcher checks the stock selector and override, advances bounded capture state and prepares both child calls. The gate fixtures and E2475 ordinary return cover all 123 dispatcher instructions and support one function upgrade."
+evidence = ["E2476"]
+
+[[claim]]
+id = "C2478"
+entities = ["img.exposure-arithmetic"]
+status = "verified-offline"
+text = "Across 640 original writer returns per extract, class 3 refreshes duplicate matches or allocates the highest free record. Three gated classes update existing matches. The checked lifetime updates saturate, decay or clear the record."
+evidence = ["E2478"]
+
+[[claim]]
+id = "C2479"
+entities = ["img.exposure-arithmetic"]
+status = "verified-offline"
+text = "Both stock capture callers now reach the exposure writer and return with independently matched record fields and lifetimes. Threshold, force-word and selector-26 controls support one SPEC_READY upgrade for the 1,228-byte writer."
+evidence = ["E2479"]
+
+[[claim]]
+id = "C2480"
+entities = ["img.frame-geometry"]
+status = "verified-offline"
+text = "A prepared positive optical input and divisor produce the saturated reciprocal-square coefficient shared by distortion modes 4 and 5. All 270 scalar cases per extract reached the checked continuation."
+evidence = ["E2480"]
+
+[[claim]]
+id = "C2481"
+entities = ["img.frame-geometry"]
+status = "verified-offline"
+text = "The optical child selects modes 4 and 5 and narrows both fallback input paths to 16 bits. Across 480 stock child returns per extract, both caller coordinate arrays and all 77,760 ordered grid stores match the independent model."
+evidence = ["E2481"]
+
+[[claim]]
+id = "C2482"
+entities = ["img.frame-geometry"]
+status = "verified-offline"
+text = "Two optical writer prefixes populate the mode and 304-byte calibration record. In shared private memory the stock child reads back the low-three-bit mode and, on modes 4 and 5, the divisor halfword and its four neighboring bytes."
+evidence = ["E2482"]
+
+[[claim]]
+id = "C2483"
+entities = ["img.frame-geometry"]
+status = "verified-offline"
+text = "The mode-4/5 auxiliary gate publishes two signed centers, a scaled coefficient and an input halfword. All 1,344 gate pairs preserved the grid. The counter, auxiliary and cell writes matched over 2,688 original returns per extract."
+evidence = ["E2483"]
+
+[[claim]]
+id = "C2484"
+entities = ["img.frame-geometry"]
+status = "verified-offline"
+text = "The ordinary distortion export writes three words and preserves the mode-4/5 halfword. Independent sign and counter fixtures verify the alternate center cases. The combined receipts cover all 308 executable child instructions and support one child function upgrade."
+evidence = ["E2484"]
+
+[[claim]]
+id = "C2485"
+entities = ["img.frame-geometry"]
+status = "verified-offline"
+text = "From the original lens call and direct entry, six prepared records produce truncated eighth spacings, cleared 11 by 11 planes and a checked output descriptor. Twelve stock parent returns per extract cover the disabled fallback."
+evidence = ["E2485"]
+
+[[claim]]
+id = "C2486"
+entities = ["img.cc-lut"]
+status = "verified-offline"
+text = "The first matching region supplies each of 99 white-balance labels. Both calibration banks, signed slanted edges, halfword narrowing and strict first-output cutoff are verified in 63 observed cases and 63 hook-free controls per extract."
+evidence = ["E2486"]
+
+[[claim]]
+id = "C2487"
+entities = ["img.cc-lut"]
+status = "verified-offline"
+text = "The second white-balance history combines signed directional counts, their integer magnitude and an inverted Q8 ramp. Both threshold banks and the independent statistic pointer are checked in 45 observed cases and 45 hook-free controls per extract."
+evidence = ["E2487"]
+
+[[claim]]
+id = "C2488"
+entities = ["img.cc-lut"]
+status = "verified-offline"
+text = "The ordinary white-balance bank computes a 7 by 9 interior mean, 3 by 3 comparison score and five decision codes. All 20 observed cases and 20 hook-free controls per extract return through the original child epilogue and reproduce seven records."
+evidence = ["E2488"]
+
+[[claim]]
+id = "C2489"
+entities = ["img.cc-lut"]
+status = "verified-offline"
+text = "The alternate bank smooths a four-weight overlap and a separately normalized total ratio. Seventeen paired returns per stock extract verify both histories, strict versus inclusive cutoffs, the history latch gate and snapshot decisions."
+evidence = ["E2489"]
+
+[[claim]]
+id = "C2490"
+entities = ["img.frame-geometry"]
+status = "verified-offline"
+text = "From the original lens call and parent entry, three optical profiles distinguish the two configuration-word sources. Twelve active and 24 disabled parent returns per extract reproduce both planes, including border extrapolation on the active path."
+evidence = ["E2490"]
+
+[[claim]]
+id = "C2491"
+entities = ["img.cc-lut"]
+status = "verified-offline"
+text = "The stock change-of-bank call clears five Q16 histories and seeds the countdown and weighted pair. Eight switches, eight matches and two gate-clear controls per extract verify the resulting first grid score."
+evidence = ["E2491"]
+
+[[claim]]
+id = "C2492"
+entities = ["img.frame-geometry"]
+status = "verified-offline"
+text = "The focal-knot helper returns two bracketing indices and a nearest-rounded Q16 fraction. Five original BL sites, both clamps, duplicate knots and every reachable instruction support one DECOMPILED to SPEC_READY function transition."
+evidence = ["E2492"]
+
+[[claim]]
+id = "C2493"
+entities = ["img.frame-geometry"]
+status = "verified-offline"
+text = "With the override cleared, the ordinary optical feature and request enable a nonzero grid through parent return. Modes 4 and 5 use a separate byte and execute 162 ordered stores with the tested zero centers."
+evidence = ["E2493"]
+
+[[claim]]
+id = "C2494"
+entities = ["img.cc-lut"]
+status = "verified-offline"
+text = "Fourteen full child returns per extract distinguish a bank switch from the matched-bank control. Reset changes later neighborhood or overlap scores and can change the countdown, result kind and snapshot decision."
+evidence = ["E2494"]
+
+[[claim]]
+id = "C2495"
+entities = ["img.frame-geometry"]
+status = "verified-offline"
+text = "All 64 positive-divisor mode-4/5 lens cases per extract return through the complete parent. The signed-byte selection, metadata stores, descriptor and both planes match independent models and fresh hook-free controls."
+evidence = ["E2495"]
+
+[[claim]]
+id = "C2496"
+entities = ["img.cc-lut"]
+status = "verified-offline"
+text = "A frame guard and exact history class select the final ordinary-bank override. Two independent halfword subtractions can change the complemented Q8 from 0 to 256 at upper-knot equality. The complete result matches 43 observed and 43 hook-free returns per extract."
+evidence = ["E2496"]
+
+[[claim]]
+id = "C2497"
+entities = ["img.cc-lut"]
+status = "verified-offline"
+text = "Two separately indexed ramps specify wrapped unsigned interpolation and signed interpolation with arithmetic half-span bias. Each extract reproduces 2,423 native cases and 2,423 hook-free controls, including the original white-balance and color-calibration call windows."
+evidence = ["E2497"]
+
+[[claim]]
+id = "C2498"
+entities = ["img.frame-geometry"]
+status = "verified-offline"
+text = "From eight original optical border sites, four signed halfwords yield a saturated 4a minus 6b plus 4c minus d. Per extract, 637 direct cases and 1,040 calls in complete two-plane returns verify the scalar and signed edge and corner stores."
+evidence = ["E2498"]
+
+[[claim]]
+id = "C2499"
+entities = ["img.frame-geometry"]
+status = "verified-offline"
+text = "The packaged playback library projects four panorama metadata words in six original converter runs. A census of 787 stock companion files finds no exact reference linking eight fixed panorama or resize tags to that consumer."
+evidence = ["E2499"]
+
+[[claim]]
+id = "C2500"
+entities = ["img.cc-lut"]
+status = "verified-offline"
+text = "The stock white-balance snapshot rounds two unsigned weighted coordinates. At 132 complete snapshot returns and 5,957 scalar pairs per entry per extract, its 52-byte unsigned division wrapper returns the quotient and stores the eight-byte remainder."
+evidence = ["E2500"]
+
+[[claim]]
+id = "C2501"
+entities = ["img.cc-lut"]
+status = "verified-offline"
+text = "Six directed arithmetic cases and normalization bounds account for all 292 native instruction starts of the unsigned wide quotient for positive divisors. Both stock extracts reproduce 5,963 quotient comparisons and the targeted correction and carry branches."
+evidence = ["E2501"]
+
+[[claim]]
+id = "C2502"
+entities = ["img.cc-lut"]
+status = "verified-offline"
+text = "Three photographic routines blend packed color lanes, interpolate color coefficients and publish a pair of threshold bytes. Both stock extracts pass 1,648 direct and caller cases, including all local instruction starts and conditional branches."
+evidence = ["E2502"]
+
+[[claim]]
+id = "C2503"
+entities = ["img.cc-lut"]
+status = "verified-offline"
+text = "The signed 52-byte wrapper stores the two-word remainder and returns the signed quotient. Each stock extract reproduces 11,810 comparisons at each scalar entry and 238 full original color-dot returns, with positive and negative accumulators."
+evidence = ["E2503"]
+
+[[claim]]
+id = "C2504"
+entities = ["img.cc-lut"]
+status = "verified-offline"
+text = "The two original snapshot calls and 354 direct positive-divisor entries verify the four quotient and remainder return words, native scratch and restored stack. The existing E6012 adapter tail gains a single grade."
+evidence = ["E2504"]
+
+[[claim]]
+id = "C2506"
+entities = ["img.panorama-geometry"]
+status = "verified-offline"
+text = "The original panorama strip loop publishes 3,570 descriptors in 250 complete positive-geometry runs per stock extract. Its 240-row strips preserve four-pixel width alignment, signed edge coordinates and source origin through the caller return."
+evidence = ["E2506"]
+
+[[claim]]
+id = "C2507"
+entities = ["img.panorama-geometry"]
+status = "verified-offline"
+text = "The resize and trim function publishes two complete records and checks four widened halfword sums. The panorama caller runs selector 12 before supplying its mask. Both extracts cover all 155 ordinary instruction starts and the four 65,535 equality boundaries."
+evidence = ["E2507"]
+
+[[claim]]
+id = "C2508"
+entities = ["img.panorama-geometry"]
+status = "verified-offline"
+text = "At 7,644 direct and 7,644 original caller cases per extraction, the four-halfword panorama cell classifier publishes strength and class across all 97 instructions and all 14 conditional branches. A distinct crop-origin suffix reproduces two Q12 stores across 8,028 fixtures."
+evidence = ["E2508"]
+
+[[claim]]
+id = "C2505"
+entities = ["img.cc-lut"]
+status = "verified-offline"
+text = "The signed 892-byte quotient returns division toward zero for nonzero divisors with representable quotient. Five double-correction constructions, one exact carry and 238 original color-dot cases account for every observed outcome or domain exclusion."
+evidence = ["E2505"]
+
+[[claim]]
+id = "C2512"
+entities = ["img.cc-lut"]
+status = "verified-offline"
+text = "The original packed-color wrapper returns two rounded and capped powers or a selector-clear coefficient pair. The two stock extracts reproduce 600 enabled and 736 fallback cases per observation mode. A separate table alternative remains open."
+evidence = ["E2512"]
+
+[[claim]]
+id = "C2513"
+entities = ["img.panorama-geometry"]
+status = "verified-offline"
+text = "Panorama geometry windows verify two-pixel aspect alignment and side-dependent edge fields. Each stock extract reproduces 1,728 prepared crop-origin windows, 105 fits and 192 edge cases per observation mode."
+evidence = ["E2513"]
+
+[[claim]]
+id = "C2514"
+entities = ["img.yc-parameters"]
+status = "verified-offline"
+text = "Two YC interpolation functions use a signed 32-bit multiply-add and halfword or byte narrowing. Stock GNR and CalcSk publish the modeled coefficients, including the 37,644 and 27,891 outputs of a wide calibration fixture. Both exact rows receive numerical credit."
+evidence = ["E2514"]
+
+[[claim]]
+id = "C2515"
+entities = ["img.yc-parameters"]
+status = "verified-offline"
+text = "The original YC caller publishes six selected and nine interpolated words and returns the final coefficient. Both stock extracts cover the complete eight-instruction composer and 10,560 ordered stores across 704 observed cases apiece."
+evidence = ["E2515"]
+
+[[claim]]
+id = "C2516"
+entities = ["img.cc-lut"]
+status = "verified-offline"
+text = "The original color dispatcher obtains a packed two-lane result from a four-row reciprocal table. The native reader returns through 126 of 186 local instructions, earning a partial grade for the reader. A separate set of controls verifies threshold ties and saturation."
+evidence = ["E2516"]
