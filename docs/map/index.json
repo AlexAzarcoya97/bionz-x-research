@@ -1580,7 +1580,8 @@
         "C8115",
         "C8116",
         "C8117",
-        "C8118"
+        "C8118",
+        "C8119"
       ],
       "inactive_claims": []
     },
@@ -28667,6 +28668,15 @@
         "status": "verified-offline"
       }
     ],
+    "E8119": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C8119",
+        "file": "8119-dfeout-diagnostic-operands.md",
+        "status": "verified-offline"
+      }
+    ],
     "E8501": [
       {
         "area": "l3-userspace",
@@ -37085,6 +37095,9 @@
       "imaging-pipeline"
     ],
     "8118-dfeout-iif-mif-coverage.md": [
+      "imaging-pipeline"
+    ],
+    "8119-dfeout-diagnostic-operands.md": [
       "imaging-pipeline"
     ],
     "8501-libobj-o1b-viewbase-model-bridge.md": [
