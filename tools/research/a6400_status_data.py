@@ -219,29 +219,27 @@ class StatusSnapshot:
 
 STATUS_SNAPSHOT = StatusSnapshot(
     schema_version=1,
-    as_of="2026-11-30",
+    as_of="2026-12-01",
     latest=EvidenceRef(
-        evidence_id="E9315",
-        path="docs/evidence/9315-a6700-bk4-idt-cam-preload.md",
-        date="2026-11-30",
-        title="ILCE-6700 CP: preloading the sabin/idt_cam.bin block at 0x09139000 opens the IDT TOP gate 0x17AF0D8 after the 0x7B overlay",
+        evidence_id="E9316",
+        path="docs/evidence/9316-m4-filmsims-round4-hardening-and-qemu-follow-ipc.md",
+        date="2026-12-01",
+        title="M4 FilmSims Round-4 hardening, per-recipe film_post_cfg wiring, and packaged QEMU Follow-mode IPC",
         demonstrated=(
-            "The retail BK4 item 0x00FA007B points at 0x8_09139000, where E9313 places the /system "
-            "preload sabin/idt_cam.bin (167,312 B, a418791b..., first halfword 0x003D). Supplying that "
-            "block as cp-preload=0x9139000=<idt_cam.bin> together with the derived 6C+7B overlay makes "
-            "the 0x7B resolver run: the HMP dump reads the IDT TOP mode gate 0x17AF0D8 = 1 and the "
-            "cached word 0x17AF0E0 = 0xB03B003D, exactly idt_cam.bin's first word. The 0x002F95A6 NULL "
-            "read does not recur in a 20 s or a 40 s run, and the control without the preload keeps the "
-            "gate at 0 and the page zero (E9315)."
+            "Twenty-one Round-4 safety/memory/SMP fixes across mlv2, live_picker, template, FilmPost, "
+            "fuji_recipe_state.h, and smod_v2.rs; Layer 1-4 color evaluation with unscaled lut_level=8; "
+            "M4 per-recipe [film_post] -> film_post_cfg[21][4] producer/host wiring; Ubuntu Linux "
+            "test_mlv2_guard_host.py ptrace CI; and packaged sony-a6400 QEMU Follow-mode IPC "
+            "(FilmSimulations_auto.mod -> fuji_recipe_state.bin FRC1 32 B -> FilmPost fp_mode follow "
+            "frs_follow 00000001 cfg=00000002 -> fp_jpg #0001, DSC00002.JPG 6000x4000 decoded, 0 faults) (E9316)."
         ),
         boundary=(
-            "Offline QEMU contract, not firmware compatibility or a frame. The preload is a derived "
-            "input; whether real hardware places the chained block that way is [U]. The FUN_005F278C "
-            "page-table-level acceptance is inferred from the absence of the 0x2F95A6 fault, and full "
-            "CAM_INIT/Init_Biz completion, the numeric virtual time and the CP [IDT] log sink are not "
-            "established. No visible UI, no pixels and no camera, USB, SD or /dev/mem access."
+            "Offline host, Unicorn, Ubuntu CI ptrace, and packaged sony-a6400 QEMU verification; "
+            "QEMU emits synthetic frames rather than running hardware 3-stage ISP pixel math. Physical "
+            "camera A/B qualification (M6), Backup Unit 0x30001 power-off flush ordering (QM-2), and "
+            "kernel movie hook SMP/rmmod remain open."
         ),
-        tier="OFFLINE QEMU + STATIC ANALYSIS (TECHNICAL CONTRACT)",
+        tier="OFFLINE + UNICORN + PACKAGED QEMU (TECHNICAL CONTRACT)",
     ),
     headline="ILCE-6700 kernel boot & partitions | ILCE-6400A SD boot & 10 mods | ILCE-6100 MLCR & Film Sims",
     cards=(

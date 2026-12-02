@@ -441,6 +441,16 @@ records = [
   "E2373",
   "E2375",
   "E2376",
+  "E9275:bm35",
+  "E9280:bm35",
+  "E9281:bm35",
+  "E9282:m2",
+  "E9285:m3",
+  "E9287:m3",
+  "E9252:bm3",
+  "E9249:cp7",
+  "E9246:cp5",
+  "E0802:bm-blockers",
   "E5008",
   "E5009",
   "E0803",
@@ -453,6 +463,11 @@ records = [
   "E8106",
   "E8107",
   "E8108",
+  "E8109:o2e",
+  "E8109:o1b",
+  "E8110:o2e",
+  "E8110:o2b",
+  "E8111",
 ]
 
 [[entity]]
@@ -3501,6 +3516,13 @@ text = "Seven-binary linked Unicorn execution (av-cam.bin + vmlinux.bin + osal_u
 evidence = ["E5007", "E5005", "E2078"]
 
 [[claim]]
+id = "C995"
+entities = ["img.cc-lut"]
+status = "verified-offline"
+text = "The movie emission carries no constant CC output address: it records the av-cam.bin CC dispatcher entry 0x63d8fec6 (12 stock bytes 70b505460c4644f5a4fa2846, resume 0x63d8fed2) and resolves cc_out = *(r1 + 0x0c) per call, matching E9256's two alternating pointers. The header is multi-look (LIVE_MAX_LOOKS 20 slots, one stock EC/B8 set plus per-look EC/B8) and a6400_8257's Movie variant is derived from a stored S-Log3 Movie variant (record-31 stock EC, identity A0/A1/B2, 8.2.5.7 digest, baked B8). Host-only; the mod container and the guest dispatch are not verified."
+evidence = ["E9275:bm35"]
+
+[[claim]]
 id = "C5008"
 entities = ["img.rcraw", "img.recording-paths"]
 status = "verified-offline"
@@ -3726,6 +3748,35 @@ entities = ["img.vph-lcd-cal"]
 evidence = ["E0812:zve10"]
 next = "Disassemble ILCE-6400 av-cam.bin around 0x63A27374 (0xF3445300) and 0x63A27724 (0xF3445400) to map the ILCE-6400 .data template/dirty-flag addresses and add VPH CCM/1D-LUT register observability to qemu-a6400."
 
+[[claim]]
+id = "C7939"
+entities = ["img.cc-lut"]
+status = "verified-offline"
+text = "A MovieFilmSims container is built from the multi-look movie header: the shared Live Picker source compiles a LIVE_MOVIE branch that validates MOVIE_N_LOOKS, embeds the EC/B8 tables and installs a movie_cc_hook which replays the 12-byte dispatcher prologue, calls the PC-relative bl at +6 at its decoded absolute target 0x63ad4418 and resumes at 0x63d8fed2, logging cc_out = *(r1 + 0x0c) for the first 8 calls. The container is 9,336 B (ef469701...) and 27/27 Unicorn cases pass. The dispatcher executes in kernel LIRO context (TCG probe: 232 hits, cpsr SVC, cc_out 0x643afb84/0x643ae994), so the user-space SMOD v2 loader cannot install the hook: its ml_memcmp faults on the supervisor-only page before any write, while loader-only and payload-only boots are clean. A kernel-space installation route is required."
+evidence = ["E9280:bm35"]
+
+[[claim]]
+id = "C7940"
+entities = ["img.cc-lut"]
+status = "retracted"
+superseded_by = "C7941"
+note = "The installation, trampoline and cc_out observations stand; E9285 root-causes the continuation fault and supersedes the 'no working hook' outcome."
+text = "A kernel-space route installs the movie CC hook from a loadable module: user-space insmod enters sys_init_module, the loader allocates the module .text from the boot module region 0x5f000000-0x60000000 (observed trampoline 0x5f5582a4..0x5f55849c), and init_module rewrites the 12 stock bytes at 0x63d8fec6 (70b505460c4644f5a4fa2846) with MOVW/MOVT r12 + BLX r12 + NOP to the module trampoline under stop_machine, verifying the readback (48f2...). On the stable QEMU guest the trampoline runs on a real SVC dispatch, replays the stock callee 0x63ad4418 (returns r0=0xff), reads cc_out = *(ctx+0x0c) = 0xffff0000 at ~3.4 s, then the stock continuation 0x63d8fed4 bl 0x63ad2178 faults (page domain fault 0x01b at 0, PC 0x63ad2178, LR 0x63d8fed9, r0=0, liro-kliro_81 pid 232) and the guest enters the exception monitor; no working hook is claimed. The first trampoline resumed with an unaligned Thumb ldr.w pc literal (guest PC 0xfed3f000), fixed with MOVW/MOVT+BX; the 3.0.27 loader lacks R_ARM_THM_MOVW_ABS_NC (unknown relocation 47), so the patch constants are built from a supported ABS32 relocation."
+evidence = ["E9281:bm35"]
+
+[[claim]]
+id = "C7941"
+entities = ["img.cc-lut"]
+status = "verified-offline"
+text = "The E9281 continuation fault is the dispatcher frame's saved link word, and the hook now continues cleanly: the old 12-byte patch replaced the stock push {r4,r5,r6,lr} and entered through a patched BLX, so the trampoline's push saved the BLX return 0x63d8fed1 instead of the dispatcher entry LR (0x63d8f539); the tail pop restored 0x63d8fed1 and the tail-called continuation returned to the relocated mov r0,r5 (now a NOP) with r0 = the tail call's return (0), and ldr r3,[r0] at 0x63ad2178 faulted (page domain 0x01b at 0). Paired stock/hooked TCG captures show the stock contract (0x63d8fed2 and 0x63ad2178 receive the dispatcher entry r0, sp = entry-16, lr 0x63d8fed9) and the hooked arrival at the popped frame (sp = entry, r4/r5 caller-restored, r0=0). The fix keeps the stock push/mov r5/mov r4 and writes only 8 bytes at 0x63d8fecc: ldr.w pc,[pc,#0] plus the trampoline|1 literal at 0x63d8fed0; the trampoline replays 0x63ad4418, restores r0=r5/r1=r4 and resumes at 0x63d8fed4. Observer-free runs log five hooked dispatches (trace build entry LR 0x63d8f539) with the module Live and no fault; a probe boot records 57 trampoline entries with zero hits at the two clobbered PCs; the refusal control stays rc=22 with stock bytes intact; TestKernelRoute is 36/36. Residual boundary: a task preempted between the stock BL return and 0x63d8fed0 would resume on the literal (stop_machine does not retire saved PCs); not observed, not claimed safe, SMP/rmmod untested."
+evidence = ["E9285:m3"]
+
+[[claim]]
+id = "C7943"
+entities = ["img.cc-lut"]
+status = "verified-offline"
+text = "The movie CC-row LutMode is selected by FUN_63ad396c from the CC tuning object at GOT 0x645a6d1c (0x6442d768): MOV/MON reads +0x150 (or +0x152 when ctx[0x2e] == 1), CAP +0x154/+0x156 and SA +0x158/+0x15c; FUN_63ad4418 stores it at cc_out+4 (0x63ad4aa8) and FUN_63ad0fc8 maps (LutMode & 0xf) to RefAdr[0..2] (0x64490025/0x64490659/0x64490cf9) at cc_out+0x64, writes the LUT type at +0x68 and ConvSD = bit 4 at +0x69 (FUN_63ad08c8; only when LutMode != 0xFF and (LutMode & 0x60) == 0). The packaged QEMU boot runs the MOV/MON row at 0x02: 51 dispatches read cc_out+0x64 = RefAdr[2] and the live RefAdr[2] (679 nonzero bytes) packs byte-exactly to the SRAM bank (d0b9b04b...). A kernel-route write of +0x150/+0x152 = 0x00 with a staged 3-plane RefAdr[0] makes the dispatcher pack that table exactly as the image's 405-node permutation predicts (1ff51661..., observed and observer-free) at Level = 8 on the unscaled path; 0xFF selects nothing (cc_out+0x64 = 0, bank stays stock) while 0x10 sets ConvSD = 1 and runs the E0505 Q14 BT.601<->709 conversion for all 405 nodes per pack (3aa296c1...). Boundaries: the guest runs the monitor row, not 4K S-Log3 recording; the Level <= 7 scaling branch is unexercised; the live B8 block reads zero in this boot."
+evidence = ["E9287:m3"]
 
 [[claim]]
 id = "C0814"
@@ -3747,3 +3798,38 @@ entities = ["img.dfe-sgc0-syncseq"]
 status = "verified-offline"
 text = "On ILCE-6400 2.00 av-cam.bin (90d515cf...), every word of the 13 DFE drive-mode headers returned by 0x637899bc is played through 0x63789740 by vtable slot [3] of one Camera::DFECore class, selected by the instance byte this+8. Original-code replays against all 13 headers show Ifmt_RcvSgc [3] 0x63cd90ce playing +0x00 (35 pairs on 0xFC0A1208..0xFC0A12C0, 13/13) and +0x04 (1 header), Ofmt_OfSgc [3] 0x63cd9ae2 playing +0x24 (19 pairs on 0xFC0AD000..0xFC0AD654, 13/13) and ZpdPre_PreSgc [3] 0x63cd7c56 playing +0x54 (12 pairs on 0xFC099100..0xFC09913C, 10/13), each writing exactly its script in table order; the Ifmt_LnkSgcSub, Nr_nrSgc, Ofmt_OutSgc, TrsSgc and Ofmt_OfSgc id 1/2 slots are 0 in every header and their players write nothing."
 evidence = ["E8108", "E8101", "E8100", "E4006"]
+
+[[claim]]
+id = "C8109"
+entities = ["img.dfe-sgc0-syncseq"]
+status = "verified-offline"
+text = "On ILCE-6400 2.00 av-cam.bin (90d515cf...), original-code Unicorn replays on the DFE object graph built by the original static initializer 0x63780ed4 show the DFE driver API Start 0x63d1fc4e reaching the channel start routine 0x6377f1d0 (via 0x63d20078 -> 0x63cd65b0), which calls method [2] of every unit enabled in the channel mask ch+0x28 in a fixed order: Ofmt_Swrap/OutSgc 0xFC0A7C10/0xFC0A7D10, Ofmt/OfSgc 0xFC0AD610/0xFC0AE610/0xFC0AF610, the CamAif RdcW0 AIF channels 0xFC0A9200/0xFC0A9280, Nr 0xFC0A1810, Img 0xFC0A1410/0xFC0A2410, IfmtSub 0xFC0A1910/0xFC0A2910, Ifmt (Ifmt_LnkSgc 0xFC0A1310 then Ifmt_RcvSgc 0xFC0A1210; unit 1 0xFC0A2310/0xFC0A2210), Aif type 4 0xFC0AC300/0xFC0AC380 and TrsSgc 0xFC0A1510/0xFC0A2510/0xFC0AB510, each setting bit 0; so the output side and the RdcW0 AIF channel are started before the input formatter, and neither Ofmt_Mwrap nor the DFE header scripts are started on this path. The per-mode channel mask is a fixture."
+evidence = ["E8109:o2e", "E2865", "E8104", "E8100"]
+
+[[claim]]
+id = "C8110"
+entities = ["img.dfe-sgc0-syncseq"]
+status = "verified-offline"
+text = "On ILCE-6400 2.00 av-cam.bin (90d515cf...), original-code Unicorn replays show 0x6377fce8 constructing the 26 DFE resources (each with a type id and a fixed unit mask at +0x20/+0x28) and the default lookup 0x637898ac(drive) mapping 19 drive IDs to resources 0x36/0x37/0x38/0x39/0x48 with the same mapping and masks as the ZV-E10 lookup 0x637a6d78; the static table 0x6452c134 pairs every mask bit with its unit (13..16 Ofmt_Mwrap, 20 ZpdPre, 21/22 the RdcW0 AIF channels), matching all 11 emulated mask getters. Through the driver API Start, every default resource arms OfSgc0 0xFC0AD610, then Img0 0xFC0A1410 for 0x38/0x39, then Ifmt0 (0xFC0A1310, 0xFC0A1210), enables Ofmt_Mwrap (0,0) outside that routine, and never arms the RdcW0 AIF channel 0xFC0A9200, which only the non-default resource 0x2f does."
+evidence = ["E8110:o2e", "E8109:o2e"]
+
+[[claim]]
+id = "C8111"
+entities = ["img.dfe-sgc0-syncseq"]
+status = "verified-offline"
+text = "On ILCE-6400 2.00 av-cam.bin (90d515cf...), original-code Unicorn replays show the DFE resource acquire 0x6377f56c (reached by 0x63cd64b6(type, &id)) writing the DfeTop crossbar through 0x63781af0 and then calling vptr[0] of every unit in the resource mask in the order of the bit table 0x6452c134. For every default resource this starts Ofmt_Mwrap (0,0) (0xFC0A0200 = 0x10, 0xFC0A7000 = 1) and stores 0 to 0xFC0A13DC during the Ifmt0 acquire, both before the unit starts of the driver API Start; ZpdPre acquire writes 0xFC099100 = 1, 0xFC098908 = 0x20000 and 0xFC098008 = 0x10. Written over a zero register state, the crossbar words equal the ZV-E10 live preview values (0xFC0A0150 = 0x02000000, 0xFC0A0178 = 0x00020000) for resources 0x36/0x37/0x48 and the ZV-E10 res=0x2f values for resource 0x2f."
+evidence = ["E8111", "E8110:o2e", "E8109:o2e", "E8100"]
+
+[[claim]]
+id = "C8112"
+entities = ["img.dfe-sgc0-syncseq"]
+status = "verified-offline"
+text = "On ILCE-6400 2.00 av-cam.bin (90d515cf...), original-code Unicorn Cortex-A9 replays with zero stubbed calls (stub_hits == [], unstubbed logger 0x6393ff0c, tests.test_dfeout_o1b_drvsgc_window_replay) verify 0x637899bc over drive IDs 0..255 (13 headers), 0x63789740 directly on all 13 headers' +0x08/+0x0c and +0x18 scripts (all 144 0xfc0a1304..0xfc0a1ed0 registers written in table order), clean completion of Ifmt_LnkSgc slot [3] (0x63783ca4 with [ARG+0]/[ARG+8] populated and [struct+0xc] == 0, avoiding the E8101 0x63783dfc fault) and Img_imgSgc slot [3] (0x63784c9c on all 7 +0x18 headers), and DrvSGC window accessors 0x63cda926 (0xFC0A1500) and 0x63cda9a6 (0xFC0A1520 bits [13:0]), promoting drvsgc-window-per-mode, 0xfc0a1000, 0x63789740, and all 144 0xfc0a1xxx registers in O1B_sensor_timing.json to SPEC_READY."
+evidence = ["E8109:o1b", "E8101", "E8100", "E8102"]
+
+[[claim]]
+id = "C8113"
+entities = ["img.dfe-sgc0-syncseq"]
+status = "verified-offline"
+text = "On ILCE-6400 2.00 av-cam.bin (90d515cf...), zero-stub 4-binary linked Unicorn Cortex-A9 replays (av-cam.bin + osal_uipc.ko + liro.ko + backup.ko, stub_hits == [], tests.test_dfeout_o2b_mwrap_linked_replay) execute all 6 Ofmt_Mwrap functions (0x63785d98 ctor, 0x63785c64 slot [0], 0x63cd9988 slot [6], 0x63785bd8 slot [7], 0x63785ddc stop, 0x63785d28 slot [10]), native 0x637856c8 pre-check (both precheck=1 and precheck=0 with [0x641e3c04+0x0c..0x13] and [0x641e3cac+0x0c..0x13] initialized), native liro.ko lock/unlock, native 0x6393ff0c logger, and slot [3] 0x63cd9906 across all 13 0x637899bc headers (+0x38), promoting mwrap-enable-sequence, mwrap-counter-semantics, all 6 Ofmt_Mwrap functions, all 38 0xfc0a7000..0xfc0a70ec / 0xfc0a7400..0xfc0a745c registers, and 3 log format strings (0x63ef4061, 0x63ef40bf, 0x63ef40f3) in O2B_formatter_output_mwrap.json to SPEC_READY."
+evidence = ["E8110:o2b", "E8100", "E8101", "E4003", "E4006"]
