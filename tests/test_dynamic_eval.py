@@ -8,18 +8,22 @@ import unittest
 import unittest.mock
 from pathlib import Path
 
-import numpy as np
+try:
+    import numpy as np
+except ImportError:  # pragma: no cover - optional in stdlib-only CI
+    np = None  # type: ignore[assignment]
 
 ROOT = Path(__file__).resolve().parents[1]
 CONVERTER = ROOT / "apps/lut-converter"
 if str(CONVERTER) not in sys.path:
     sys.path.insert(0, str(CONVERTER))
 
-from lut_core.color import slog3_encode, srgb_oetf  # noqa: E402
-from lut_core.cube import Cube  # noqa: E402
+if np is not None:
+    from lut_core.color import slog3_encode, srgb_oetf  # noqa: E402
+    from lut_core.cube import Cube  # noqa: E402
 
-from mods.film_sims import dynamic_eval as de  # noqa: E402
-from mods.film_sims import verify_official_luts as vol  # noqa: E402
+    from mods.film_sims import dynamic_eval as de  # noqa: E402
+    from mods.film_sims import verify_official_luts as vol  # noqa: E402
 
 
 def _synthetic_flog2_provia_cube(size: int = 17) -> Cube:
@@ -48,6 +52,7 @@ def _synthetic_slog3_provia_cube(size: int = 17) -> Cube:
     return Cube(size=size, domain_min=np.zeros(3), domain_max=np.ones(3), table=table, title="Synthetic S-Log3")
 
 
+@unittest.skipIf(np is None, "numpy is not installed")
 class TestDynamicEvalLayer1And2(unittest.TestCase):
     def test_probe_banks_shapes_and_pr865_split(self) -> None:
         banks = de.build_probe_banks()

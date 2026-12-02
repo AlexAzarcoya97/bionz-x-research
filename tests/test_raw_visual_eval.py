@@ -6,13 +6,19 @@ import unittest
 import unittest.mock
 from pathlib import Path
 
-import numpy as np
-from PIL import Image
+try:
+    import numpy as np
+    from PIL import Image
+except ImportError:  # pragma: no cover - optional in stdlib-only CI
+    np = None  # type: ignore[assignment]
+    Image = None  # type: ignore[assignment]
 
-from mods.film_sims import raw_visual_eval as rve
-from mods.film_sims import verify_official_luts as vol
+if np is not None:
+    from mods.film_sims import raw_visual_eval as rve
+    from mods.film_sims import verify_official_luts as vol
 
 
+@unittest.skipIf(np is None or Image is None, "numpy and Pillow are required")
 class TestRawVisualEval(unittest.TestCase):
     def test_provenance_is_real_camera_capture(self) -> None:
         self.assertEqual(rve.PROVENANCE, "real-camera-capture")
