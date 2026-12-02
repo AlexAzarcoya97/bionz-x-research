@@ -90,6 +90,7 @@ records = [
   "E8554",
   "E8565",
   "E8556",
+  "E8557",
 ]
 deep_reviewed = [
   "E0015-E0020",
@@ -1133,6 +1134,11 @@ entities = ["lib.libobj"]
 status = "verified-offline"
 text = "ObjConverterUtil::JpgCnvInfo holds separate 28-byte source and destination descriptors at +0xa0 and +0xbc. The original source transfer 0x009b4c54 and output transfer 0x009b4d5e returned in ten fixtures. The 0x009b4f38 diagnostic reads rotation, file type and color space at descriptor offsets +8, +0x0c and +0x10. It also distinguishes conversion status, output size and camera or media. E8556 verifies every indexed use for nineteen O9R tags and the O2A CAMERA tag at the MonCtrl::ConPrintfMessage boundary. Pixel conversion and the live producer of the destination record remain open."
 evidence = ["E8556"]
+id = "C8557"
+entities = ["lib.libobj"]
+status = "verified-offline"
+text = "GEN_Calendar maps a cell to a positive in-month date or a negative adjoining-month date. getIndexFmCntID returns the first matching content index plus the leading-cell count, or leading count minus one on a miss. setItemStepLine divides truncated dimensions by the step and line counts in the embedded GEN_GridList. calcCoordinate multiplies the cell column and row by the stored binary32 gaps. Five exports reach SPEC_READY. The onHighlightEnterKey handler returns on an adjoining-month cell or an invalid ID and reaches operator new(20) on a valid day, earning DECOMPILED. E8557 records 2,206 original returns and three allocation stops. Posting the playback event and the external date provider remain open."
+evidence = ["E8557"]
 
 [[frontier]]
 id = "F01"
