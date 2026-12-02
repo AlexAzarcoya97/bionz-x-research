@@ -651,16 +651,20 @@
       "vaddr": "0x00553050",
       "size": 36,
       "cpp_class": "<C/other>",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8549"
+      ]
     },
     {
       "symbol": "ModelFocusRevisionToInstance",
       "vaddr": "0x00554144",
       "size": 34,
       "cpp_class": "<C/other>",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8549"
+      ]
     },
     {
       "symbol": "ModelFolderToInstance",
@@ -779,8 +783,10 @@
       "vaddr": "0x005b047c",
       "size": 34,
       "cpp_class": "<C/other>",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8549"
+      ]
     },
     {
       "symbol": "ModelHighlightSaveToInstance",
@@ -795,8 +801,10 @@
       "vaddr": "0x005b303c",
       "size": 36,
       "cpp_class": "<C/other>",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8549"
+      ]
     },
     {
       "symbol": "ModelIndexPbToInstance",
@@ -995,8 +1003,10 @@
       "vaddr": "0x00668260",
       "size": 34,
       "cpp_class": "<C/other>",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8549"
+      ]
     },
     {
       "symbol": "ModelPanoramaPbToInstance",
@@ -1019,8 +1029,10 @@
       "vaddr": "0x0066c798",
       "size": 34,
       "cpp_class": "<C/other>",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8549"
+      ]
     },
     {
       "symbol": "ModelPostViewTransferToInstance",
@@ -1075,8 +1087,10 @@
       "vaddr": "0x0067bfb0",
       "size": 34,
       "cpp_class": "<C/other>",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8549"
+      ]
     },
     {
       "symbol": "ModelRemoteToInstance",
@@ -1115,8 +1129,10 @@
       "vaddr": "0x006ace94",
       "size": 34,
       "cpp_class": "<C/other>",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8549"
+      ]
     },
     {
       "symbol": "ModelRichSlideShowToInstance",
@@ -1139,8 +1155,10 @@
       "vaddr": "0x006b5c5c",
       "size": 34,
       "cpp_class": "<C/other>",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8549"
+      ]
     },
     {
       "symbol": "ModelSalvageToInstance",
@@ -1227,8 +1245,10 @@
       "vaddr": "0x00715c3c",
       "size": 34,
       "cpp_class": "<C/other>",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8549"
+      ]
     },
     {
       "symbol": "ModelUserUpdateToInstance",
