@@ -2360,7 +2360,8 @@
       "anchor": "imaging-pipeline.md#img-first-color-coordinate",
       "active_claims": [
         "C2661",
-        "C2663"
+        "C2663",
+        "C2664"
       ],
       "inactive_claims": []
     },
@@ -2433,6 +2434,20 @@
       "anchor": "imaging-pipeline.md#img-color-coefficient-selector",
       "active_claims": [
         "C2662"
+      ],
+      "inactive_claims": []
+    },
+    "img.capture-coordinate-weights": {
+      "area": "imaging-pipeline",
+      "name": "Capture coordinate weights and optical adjustment",
+      "kind": "function",
+      "address": null,
+      "aliases": [
+        "0x63af6e9c"
+      ],
+      "anchor": "imaging-pipeline.md#img-capture-coordinate-weights",
+      "active_claims": [
+        "C2664"
       ],
       "inactive_claims": []
     },
@@ -4618,7 +4633,8 @@
         "C2661",
         "C2659",
         "C2662",
-        "C2663"
+        "C2663",
+        "C2664"
       ],
       "inactive_claims": [
         "R06",
@@ -28144,6 +28160,22 @@
         "status": "verified-offline"
       }
     ],
+    "E2664": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2664",
+        "file": "2664-avcam-capture-mode-coordinate-weights-and-optical-adjustment.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C2664",
+        "file": "2664-avcam-capture-mode-coordinate-weights-and-optical-adjustment.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2701": [
       {
         "area": "qemu-a6400",
@@ -41485,6 +41517,10 @@
       "qemu-a6400"
     ],
     "2663-avcam-capture-mode-one-and-two-color-coordinate-providers.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2664-avcam-capture-mode-coordinate-weights-and-optical-adjustment.md": [
       "imaging-pipeline",
       "qemu-a6400"
     ],

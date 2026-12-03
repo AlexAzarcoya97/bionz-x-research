@@ -660,6 +660,7 @@ records = [
   "E2659",
   "E2662",
   "E2663",
+  "E2664",
 ]
 
 [[entity]]
@@ -1147,6 +1148,13 @@ kind = "function"
 name = "Three-valued color coefficient selector"
 aliases = ["0x63ad43b8", "0x63ad43b4"]
 summary = "Selects a coefficient route using scene, history, parameter and flag bytes."
+
+[[entity]]
+id = "img.capture-coordinate-weights"
+kind = "function"
+name = "Capture coordinate weights and optical adjustment"
+aliases = ["0x63af6e9c"]
+summary = "Computes independent coordinate contributions and publishes the clamped packed pair."
 
 [[claim]]
 id = "C01"
@@ -5670,3 +5678,10 @@ entities = ["img.first-color-coordinate"]
 status = "verified-offline"
 text = "Two stock caller windows reproduce both mode-specific coordinate providers through the selector return. The staged calibration distinguishes direct and adaptive inputs, reciprocal corrections, both linear transform banks, and the final packed pair."
 evidence = ["E2663"]
+
+[[claim]]
+id = "C2664"
+entities = ["img.first-color-coordinate", "img.capture-coordinate-weights"]
+status = "verified-offline"
+text = "Two mode-specific capture providers and a third optical-adjustment caller reproduce the coordinate worker's ramps, independent Q8 blends, curve clamp and packed return under staged calibration."
+evidence = ["E2664"]

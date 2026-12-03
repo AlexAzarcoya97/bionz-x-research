@@ -1107,6 +1107,7 @@ snapshot or its recorded test count.
 | [E2661](2661-avcam-photographic-coordinate-selection-limiting-and-gain-publication.md) | 2026-12-03 | Stock photographic coordinate selection, limiting and gain publication |
 | [E2662](2662-avcam-color-coefficient-publication-and-three-valued-selector.md) | 2026-12-03 | Eight color coefficient outputs, Q16 history and the three-valued selector |
 | [E2663](2663-avcam-capture-mode-one-and-two-color-coordinate-providers.md) | 2026-12-03 | Mode 1 and 2 color coordinates through the original selector return |
+| [E2664](2664-avcam-capture-mode-coordinate-weights-and-optical-adjustment.md) | 2026-12-03 | Coordinate weights and optical adjustment in capture modes 20 and 21 |
 | [E1790](1790-avcam-main-yc-jpeg-request.md) | 2026-11-28 | Two original JPEG selectors and an exact source-format correction for the Main YC registrar. |
 | [E1789](1789-avcam-apsc-and-frame-size-crop.md) | 2026-11-28 | Original crop computation, checker gates and three named camera-setting diagnostics. |
 | [E1788](1788-avcam-color-lut-and-gamma-inverse.md) | 2026-11-28 | Original per-node color LUT packing and local inverse gamma interpolation against independent scalar formulas. |

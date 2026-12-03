@@ -1081,6 +1081,7 @@ records = [
   "E2659",
   "E2662",
   "E2663",
+  "E2664",
 ]
 
 [[entity]]
@@ -8010,3 +8011,10 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Two stock caller windows reproduce both mode-specific coordinate providers through the selector return. The staged calibration distinguishes direct and adaptive inputs, reciprocal corrections, both linear transform banks, and the final packed pair."
 evidence = ["E2663"]
+
+[[claim]]
+id = "C2664"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Two mode-specific capture providers and a third optical-adjustment caller reproduce the coordinate worker's ramps, independent Q8 blends, curve clamp and packed return under staged calibration."
+evidence = ["E2664"]
