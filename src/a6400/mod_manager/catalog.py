@@ -77,7 +77,7 @@ BUILTIN_RUNTIME_MODS: tuple[BuiltinModSpec, ...] = (
             "bundled_mods/MenuTouchFull.mod",
             "mods/menu_touch_full/MenuTouchFull.mod",
         ),
-        artifact_globs=("artifacts/tests/mtf-v2-build-*/MenuTouchFull.mod",),
+        artifact_globs=("artifacts/tests/mtf-v2-build-8257/MenuTouchFull.mod",),
         default_enabled=False,
     ),
     BuiltinModSpec(
@@ -251,7 +251,6 @@ BUILTIN_RUNTIME_MODS: tuple[BuiltinModSpec, ...] = (
             "bundled_mods/FilmPost.mod",
             "mods/film_sims/film_post_mod/FilmPost.mod",
         ),
-        artifact_globs=("artifacts/tests/universal-filmpost/FilmPost.mod",),
         requires_ack=True,
         warning=(
             "User-toggled ON / OFF in MENU -> Mods; defaults to Follow FilmSim mode (zero-cost bypass "
