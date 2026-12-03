@@ -632,6 +632,10 @@ records = [
   "E2623",
   "E2628",
   "E2629",
+  "E2630",
+  "E2633",
+  "E2634",
+  "E2635",
 ]
 
 [[entity]]
@@ -930,6 +934,41 @@ kind = "function"
 name = "Binary64 division in photographic color powers"
 aliases = ["0x63ac36b8", "binary64 divider"]
 summary = "The software divider supplies two checked quotient results to each ordinary non-bypassed color power lane."
+
+[[entity]]
+id = "img.q13-color-converter"
+kind = "function"
+name = "Two-lane Q13 photographic color converter"
+aliases = ["0x635da09e", "0x635da098"]
+summary = "Converts selected calibration values to two packed halfwords."
+
+[[entity]]
+id = "img.color-power-wrapper"
+kind = "function"
+name = "Color power wrapper"
+aliases = ["0x63ab45d8"]
+summary = "Returns binary64 powers through both original Q13 converter calls."
+
+[[entity]]
+id = "img.color-power-kernel"
+kind = "function"
+name = "Color power kernel"
+aliases = ["0x635d67b8"]
+summary = "Evaluates the two finite base-two photographic powers."
+
+[[entity]]
+id = "img.power-exponent-scaler"
+kind = "function"
+name = "Binary64 exponent scaler"
+aliases = ["0x635d72e8"]
+summary = "Scales a binary64 value by a power of two with a signed word exponent."
+
+[[entity]]
+id = "img.shading-production-parent"
+kind = "function"
+name = "YC shading coefficient producer and rescaler caller"
+aliases = ["0x6398b5a0"]
+summary = "Produces five coefficients and passes them to the gated calibration bank writer."
 
 [[claim]]
 id = "C01"
@@ -5257,3 +5296,31 @@ entities = ["img.cc-lut", "img.binary64-divider"]
 status = "verified-offline"
 text = "The stock color power routine passes 840 checked division results to its original multiplication and subtraction across 300 two-lane windows. An exact integer oracle verifies the binary64 divider through subnormal rounding, overflow and special operands."
 evidence = ["E2629"]
+
+[[claim]]
+id = "C2630"
+entities = ["img.yc-shading-coefficient-rescaler"]
+status = "verified-offline"
+text = "Five original calls establish signed coefficient rescaling and four gated bank destinations. Two extraction paths reproduce 21,515 cases each per profile, including low-word product wrap and the signed shift-31 divisor."
+evidence = ["E2630"]
+
+[[claim]]
+id = "C2633"
+entities = ["img.cc-lut", "img.q13-color-converter", "img.color-power-wrapper", "img.color-power-kernel"]
+status = "verified-offline"
+text = "Across all 131,073 Q13 exponents on the complementary-lane sweep, the stock power result differs from the nearest-even binary64 reference by at most one encoding step, and every packed photographic halfword matches."
+evidence = ["E2633"]
+
+[[claim]]
+id = "C2634"
+entities = ["img.exposure-arithmetic", "img.power-exponent-scaler"]
+status = "verified-offline"
+text = "The stock exponent scaler matches an integer return-bit model across gradual underflow, overflow, signed zeros and special inputs. Five synthetic power-kernel runs reach the original call and three boundary controls bypass it."
+evidence = ["E2634"]
+
+[[claim]]
+id = "C2635"
+entities = ["img.yc-parameters", "img.shading-production-parent"]
+status = "verified-offline"
+text = "The ordinary parent suffix checks unity ratios, produces a five-word coefficient vector and passes the same buffer to the rescaler. Each extraction records 288 fixture-enabled bank publications in 720 cases per observation profile."
+evidence = ["E2635"]

@@ -4,7 +4,7 @@
 
 - **Scope:** av-cam CC 3D LUT and gamma, the Arrivederci/ARRI color work, debayer/PSF/detail stages, RAW develop, IMX284, CXD90045 DFE sensor front-end (DrvSGC0, SyncSeq, DfeTop, SLVS-EC, RdcW0), Open Gate and high-bit-depth paths, AIF DMA, the RCRAW probes, and the candidate mobile GPU 36-exposure ARW roll pipelines (SpektraFilm and fotufilm-engine).
 - **Evidence span:** see record index; last reviewed 2026-12-01.
-- **Deep review:** 0 of 650 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 0 of 654 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -162,6 +162,7 @@ Current knowledge:
 - **C2612** `OFFLINE` Three original color call sites reproduce the coordinate limiter, all five reason codes and both accepted routes. A separate integer oracle checks signed product and bias wrap before the native return. ([E2612](../evidence/2612-avcam-packed-color-coordinate-limiting-and-reason-publication.md))
 - **C2613** `OFFLINE` All 256 selector bytes are checked at four stock color callers. The 24 supported layouts return the exact packed strategy record, and rejected values stop before the original diagnostic calls. ([E2613](../evidence/2613-avcam-packed-color-strategy-record-selection.md))
 - **C2629** `OFFLINE` The stock color power routine passes 840 checked division results to its original multiplication and subtraction across 300 two-lane windows. An exact integer oracle verifies the binary64 divider through subnormal rounding, overflow and special operands. ([E2629](../evidence/2629-avcam-binary64-division-in-photographic-color-powers.md))
+- **C2633** `OFFLINE` Across all 131,073 Q13 exponents on the complementary-lane sweep, the stock power result differs from the nearest-even binary64 reference by at most one encoding step, and every packed photographic halfword matches. ([E2633](../evidence/2633-avcam-q13-photographic-color-powers-and-packed-halfwords.md))
 
 Do not rely on:
 
@@ -244,6 +245,7 @@ Current knowledge:
 - **C2616** `OFFLINE` The signed stock converter rounds 64-bit integers to binary64 with ties to even. Direct entry and the original source-record window reproduce the independent bit result. ([E2616](../evidence/2616-avcam-signed-integer-conversion-to-binary64.md))
 - **C2619** `OFFLINE` An exact-integer model verifies the stock binary64 multiplier across all 178 native instructions. The original magnitude kernel supplies and consumes 57,556 checked products in each stock extraction. ([E2619](../evidence/2619-avcam-binary64-multiplication-in-photographic-vector-lengths.md))
 - **C2620** `OFFLINE` The binary32 square-root return matches an integer midpoint oracle for 40,922 finite nonnegative inputs and signed zeros. The stock wrapper calls the software entry, while the verified lens inputs use the hardware square root. ([E2620](../evidence/2620-avcam-binary32-software-square-root-rounding-and-caller-conditions.md))
+- **C2634** `OFFLINE` The stock exponent scaler matches an integer return-bit model across gradual underflow, overflow, signed zeros and special inputs. Five synthetic power-kernel runs reach the original call and three boundary controls bypass it. ([E2634](../evidence/2634-avcam-binary64-exponent-scaling-and-power-kernel-returns.md))
 
 ### <a id="img-motion-sample-transform"></a>Motion sample coordinate transforms
 
@@ -394,6 +396,7 @@ Current knowledge:
 - **C2617** `OFFLINE` The stock Q4 matrix and signed-pair helpers reproduce nine per-column gain stores and two independently clamped signed coefficients through the original YC callers. ([E2617](../evidence/2617-avcam-yc-q4-gains-for-matrix-and-signed-coefficients.md))
 - **C2623** `OFFLINE` The stock YC lens-shading helper resamples four 32-byte banks in descending index order. All 256 scale bytes produce the expected outputs at direct entry and through the four original calls. ([E2623](../evidence/2623-avcam-yc-lens-shading-curve-resampling.md))
 - **C2628** `OFFLINE` The stock YC shading helper conditionally applies horizontal and vertical ratios, then divides all five signed coefficients by a shared power of two. At one original call site, 432 cases reproduce the private buffer with global publication disabled. ([E2628](../evidence/2628-avcam-yc-shading-coefficient-rescaling.md))
+- **C2635** `OFFLINE` The ordinary parent suffix checks unity ratios, produces a five-word coefficient vector and passes the same buffer to the rescaler. Each extraction records 288 fixture-enabled bank publications in 720 cases per observation profile. ([E2635](../evidence/2635-avcam-yc-shading-coefficient-producer-to-bank-publication.md))
 
 ### <a id="img-frame-geometry"></a>Frame coordinates for distortion, subject detection, and exposure metering
 
@@ -1123,6 +1126,7 @@ Aliases: `0x63983784`
 Current knowledge:
 
 - **C2628** `OFFLINE` The stock YC shading helper conditionally applies horizontal and vertical ratios, then divides all five signed coefficients by a shared power of two. At one original call site, 432 cases reproduce the private buffer with global publication disabled. ([E2628](../evidence/2628-avcam-yc-shading-coefficient-rescaling.md))
+- **C2630** `OFFLINE` Five original calls establish signed coefficient rescaling and four gated bank destinations. Two extraction paths reproduce 21,515 cases each per profile, including low-word product wrap and the signed shift-31 divisor. ([E2630](../evidence/2630-avcam-yc-shading-rescaling-and-calibration-bank-publication.md))
 
 ### <a id="img-binary64-divider"></a>Binary64 division in photographic color powers
 
@@ -1135,6 +1139,66 @@ Aliases: `0x63ac36b8`, `binary64 divider`
 Current knowledge:
 
 - **C2629** `OFFLINE` The stock color power routine passes 840 checked division results to its original multiplication and subtraction across 300 two-lane windows. An exact integer oracle verifies the binary64 divider through subnormal rounding, overflow and special operands. ([E2629](../evidence/2629-avcam-binary64-division-in-photographic-color-powers.md))
+
+### <a id="img-q13-color-converter"></a>Two-lane Q13 photographic color converter
+
+`img.q13-color-converter` | function
+
+Converts selected calibration values to two packed halfwords.
+
+Aliases: `0x635da09e`, `0x635da098`
+
+Current knowledge:
+
+- **C2633** `OFFLINE` Across all 131,073 Q13 exponents on the complementary-lane sweep, the stock power result differs from the nearest-even binary64 reference by at most one encoding step, and every packed photographic halfword matches. ([E2633](../evidence/2633-avcam-q13-photographic-color-powers-and-packed-halfwords.md))
+
+### <a id="img-color-power-wrapper"></a>Color power wrapper
+
+`img.color-power-wrapper` | function
+
+Returns binary64 powers through both original Q13 converter calls.
+
+Aliases: `0x63ab45d8`
+
+Current knowledge:
+
+- **C2633** `OFFLINE` Across all 131,073 Q13 exponents on the complementary-lane sweep, the stock power result differs from the nearest-even binary64 reference by at most one encoding step, and every packed photographic halfword matches. ([E2633](../evidence/2633-avcam-q13-photographic-color-powers-and-packed-halfwords.md))
+
+### <a id="img-color-power-kernel"></a>Color power kernel
+
+`img.color-power-kernel` | function
+
+Evaluates the two finite base-two photographic powers.
+
+Aliases: `0x635d67b8`
+
+Current knowledge:
+
+- **C2633** `OFFLINE` Across all 131,073 Q13 exponents on the complementary-lane sweep, the stock power result differs from the nearest-even binary64 reference by at most one encoding step, and every packed photographic halfword matches. ([E2633](../evidence/2633-avcam-q13-photographic-color-powers-and-packed-halfwords.md))
+
+### <a id="img-power-exponent-scaler"></a>Binary64 exponent scaler
+
+`img.power-exponent-scaler` | function
+
+Scales a binary64 value by a power of two with a signed word exponent.
+
+Aliases: `0x635d72e8`
+
+Current knowledge:
+
+- **C2634** `OFFLINE` The stock exponent scaler matches an integer return-bit model across gradual underflow, overflow, signed zeros and special inputs. Five synthetic power-kernel runs reach the original call and three boundary controls bypass it. ([E2634](../evidence/2634-avcam-binary64-exponent-scaling-and-power-kernel-returns.md))
+
+### <a id="img-shading-production-parent"></a>YC shading coefficient producer and rescaler caller
+
+`img.shading-production-parent` | function
+
+Produces five coefficients and passes them to the gated calibration bank writer.
+
+Aliases: `0x6398b5a0`
+
+Current knowledge:
+
+- **C2635** `OFFLINE` The ordinary parent suffix checks unity ratios, produces a five-word coefficient vector and passes the same buffer to the rescaler. Each extraction records 288 fixture-enabled bank publications in 720 cases per observation profile. ([E2635](../evidence/2635-avcam-yc-shading-coefficient-producer-to-bank-publication.md))
 
 ### <a id="img-opengate-user-space-gates"></a>Open Gate user-space recording gates and XAVC S muxer
 
@@ -1203,7 +1267,7 @@ Current knowledge:
 
 - **C0812-2** `OFFLINE` All 20 ZV-E10 2.03 .data/vtable slot pointers in ZVE10-Plugin zvp_craw_shm.h match local ZV-E10 2.03 av-cam.bin (20/20, image end 0x646430AC). The 8 corresponding class/module strings (SplitEEController, EEController, SplitCapController, Sequence_Movie.cpp, RdcW0, RdcW1, CamAif, hsMovieRec) are present in ILCE-6400 2.00 (0x63EA1C63..0x63F163AC, end 0x645ACE98) and ILCE-6400A 1.01 (0x63EBB986..0x63F30483, end 0x645D106C) at build-specific VMAs. ([E0812](../evidence/0812-zve10-plugin-cxd90045-cross-body-contract-verification.md))
 
-## Record index (650 files)
+## Record index (654 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -1773,6 +1837,10 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E2623](../evidence/2623-avcam-yc-lens-shading-curve-resampling.md) |  | In-place resampling of four YC lens-shading curves |  | Set `IMAGE_A` and `IMAGE_B` to two separate extractions of the stock ILCE-6400 v2.00 image. Both have 16,674,456 bytes and SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`, loaded at `0x635c6000 |
 | [E2628](../evidence/2628-avcam-yc-shading-coefficient-rescaling.md) |  | Rescaling five signed YC shading coefficients |  | The corrected index identifies `0x63983784` as a 400-byte code/prologue row, SHA-256 `463a67eec3db334e70396fae43508f1cef5ffecaa05532ad618626061d5d77a4`. Its 376-byte extent through the final return, `[0x63983784, 0x63983 / Use Python 3.11 or newer with assertions enabled and Unicorn 2.1.4. Set `IMAGE_A` and `IMAGE_B` to independent extractions of the stock ILCE-6400 v2.00 `av-cam.bin` (16,674,456 bytes, SHA-256 `90d515cfec8b936f1ba9a69dcac |
 | [E2629](../evidence/2629-avcam-binary64-division-in-photographic-color-powers.md) |  | Binary64 division inside the photographic color transform |  | The corrected index has 23 direct call sites. At one separate numerical caller, a prepared record supplies a binary64 numerator and two exponent-related fields. Starting at `0x63ac2acc`, the original code copies the deno / Set `IMAGE_A` and `IMAGE_B` to two separate extractions of the stock ILCE-6400 v2.00 image. Both have 16,674,456 bytes and SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`, loaded at `0x635c6000 |
+| [E2630](../evidence/2630-avcam-yc-shading-rescaling-and-calibration-bank-publication.md) |  | YC shading coefficient rescaling and calibration-bank publication |  | Control cases include selectors 0, 17, 65,537 and the largest unsigned word, fourth argument 3, and gate bytes 0, 4, 6 and 255. The oracle checks the local stores and final bank contents. Each extraction passed 21,515 ob / Set `IMAGE_A` and `IMAGE_B` to two separate extractions of the stock ILCE-6400 v2.00 image. Both have 16,674,456 bytes and SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`, loaded at `0x635c6000 |
+| [E2633](../evidence/2633-avcam-q13-photographic-color-powers-and-packed-halfwords.md) |  | Q13 photographic color powers and packed halfwords |  | Set `IMAGE_A` and `IMAGE_B` to two separate extractions of the stock ILCE-6400 v2.00 image. Both have 16,674,456 bytes and SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`, loaded at `0x635c6000 |
+| [E2634](../evidence/2634-avcam-binary64-exponent-scaling-and-power-kernel-returns.md) |  | Binary64 exponent scaling and power-kernel returns |  | Set `IMAGE_A` and `IMAGE_B` to two separate extractions of the stock ILCE-6400 v2.00 image. Both have 16,674,456 bytes and SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`, loaded at `0x635c6000 |
+| [E2635](../evidence/2635-avcam-yc-shading-coefficient-producer-to-bank-publication.md) |  | Stock YC shading coefficient production through bank publication |  | The corrected index has one 568-byte key for this parent. Across `3f861ca7`, `72a561c6` and `6f37988d` the prior bookings belong to its children. [E2301](../evidence/2301-avcam-yc-shading-shape-color-lanes.md) documents  / Set `IMAGE_A` and `IMAGE_B` to two separate extractions of the stock ILCE-6400 v2.00 image. Both have 16,674,456 bytes and SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`, loaded at `0x635c6000 |
 | [E5000](../evidence/5000-avcam-s2c-mif-pages-and-isp-contracts.md) | 2026-11-29 | S2C MIF0/MIF1 register pages (`0xF3122000`, `0xF3123000`) and 13 ISP/checker function contracts |  |  |
 | [E5001](../evidence/5001-avcam-s2c-aif-pqd-pages-and-trk-contracts.md) | 2026-11-29 | S2C AIF0/AIF1 (`0xF3002000`, `0xF3102000`) & PQD0/PQD1 (`0xF3015000`, `0xF3115000`) register contracts and 9 S2C functions |  |  |
 | [E5002](../evidence/5002-avcam-s2c-iif-arc-and-camcore-subblock-contracts.md) | 2026-11-29 | S2C IIF0/IIF1 (`0xF3120000`, `0xF3121000`), ARC0/ARC1 (`0xF3011000`, `0xF3111000`), & CamCore Sub-Block (`0xF300C000`, `0xF300D000`) Contracts and 8 S2C Functions |  |  |

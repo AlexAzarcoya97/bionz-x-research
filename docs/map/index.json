@@ -923,7 +923,8 @@
         "C2516",
         "C2612",
         "C2613",
-        "C2629"
+        "C2629",
+        "C2633"
       ],
       "inactive_claims": [
         "C7940"
@@ -1010,7 +1011,8 @@
         "C2615",
         "C2616",
         "C2619",
-        "C2620"
+        "C2620",
+        "C2634"
       ],
       "inactive_claims": []
     },
@@ -1171,7 +1173,8 @@
         "C2614",
         "C2617",
         "C2623",
-        "C2628"
+        "C2628",
+        "C2635"
       ],
       "inactive_claims": []
     },
@@ -2001,7 +2004,8 @@
       ],
       "anchor": "imaging-pipeline.md#img-yc-shading-coefficient-rescaler",
       "active_claims": [
-        "C2628"
+        "C2628",
+        "C2630"
       ],
       "inactive_claims": []
     },
@@ -2017,6 +2021,77 @@
       "anchor": "imaging-pipeline.md#img-binary64-divider",
       "active_claims": [
         "C2629"
+      ],
+      "inactive_claims": []
+    },
+    "img.q13-color-converter": {
+      "area": "imaging-pipeline",
+      "name": "Two-lane Q13 photographic color converter",
+      "kind": "function",
+      "address": null,
+      "aliases": [
+        "0x635da09e",
+        "0x635da098"
+      ],
+      "anchor": "imaging-pipeline.md#img-q13-color-converter",
+      "active_claims": [
+        "C2633"
+      ],
+      "inactive_claims": []
+    },
+    "img.color-power-wrapper": {
+      "area": "imaging-pipeline",
+      "name": "Color power wrapper",
+      "kind": "function",
+      "address": null,
+      "aliases": [
+        "0x63ab45d8"
+      ],
+      "anchor": "imaging-pipeline.md#img-color-power-wrapper",
+      "active_claims": [
+        "C2633"
+      ],
+      "inactive_claims": []
+    },
+    "img.color-power-kernel": {
+      "area": "imaging-pipeline",
+      "name": "Color power kernel",
+      "kind": "function",
+      "address": null,
+      "aliases": [
+        "0x635d67b8"
+      ],
+      "anchor": "imaging-pipeline.md#img-color-power-kernel",
+      "active_claims": [
+        "C2633"
+      ],
+      "inactive_claims": []
+    },
+    "img.power-exponent-scaler": {
+      "area": "imaging-pipeline",
+      "name": "Binary64 exponent scaler",
+      "kind": "function",
+      "address": null,
+      "aliases": [
+        "0x635d72e8"
+      ],
+      "anchor": "imaging-pipeline.md#img-power-exponent-scaler",
+      "active_claims": [
+        "C2634"
+      ],
+      "inactive_claims": []
+    },
+    "img.shading-production-parent": {
+      "area": "imaging-pipeline",
+      "name": "YC shading coefficient producer and rescaler caller",
+      "kind": "function",
+      "address": null,
+      "aliases": [
+        "0x6398b5a0"
+      ],
+      "anchor": "imaging-pipeline.md#img-shading-production-parent",
+      "active_claims": [
+        "C2635"
       ],
       "inactive_claims": []
     },
@@ -4174,7 +4249,11 @@
         "C2623",
         "C2626",
         "C2628",
-        "C2629"
+        "C2629",
+        "C2630",
+        "C2633",
+        "C2634",
+        "C2635"
       ],
       "inactive_claims": [
         "R06",
@@ -27252,6 +27331,70 @@
         "status": "verified-offline"
       }
     ],
+    "E2630": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2630",
+        "file": "2630-avcam-yc-shading-rescaling-and-calibration-bank-publication.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C2630",
+        "file": "2630-avcam-yc-shading-rescaling-and-calibration-bank-publication.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2633": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2633",
+        "file": "2633-avcam-q13-photographic-color-powers-and-packed-halfwords.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C2633",
+        "file": "2633-avcam-q13-photographic-color-powers-and-packed-halfwords.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2634": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2634",
+        "file": "2634-avcam-binary64-exponent-scaling-and-power-kernel-returns.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C2634",
+        "file": "2634-avcam-binary64-exponent-scaling-and-power-kernel-returns.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2635": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2635",
+        "file": "2635-avcam-yc-shading-coefficient-producer-to-bank-publication.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C2635",
+        "file": "2635-avcam-yc-shading-coefficient-producer-to-bank-publication.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2701": [
       {
         "area": "qemu-a6400",
@@ -40481,6 +40624,22 @@
       "qemu-a6400"
     ],
     "2629-avcam-binary64-division-in-photographic-color-powers.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2630-avcam-yc-shading-rescaling-and-calibration-bank-publication.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2633-avcam-q13-photographic-color-powers-and-packed-halfwords.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2634-avcam-binary64-exponent-scaling-and-power-kernel-returns.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2635-avcam-yc-shading-coefficient-producer-to-bank-publication.md": [
       "imaging-pipeline",
       "qemu-a6400"
     ],

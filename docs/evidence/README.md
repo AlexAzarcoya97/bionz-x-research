@@ -1079,6 +1079,10 @@ snapshot or its recorded test count.
 | [E2626](2626-avcam-reconcile-implicit-s4-function-upgrades.md) | 2026-12-03 | Reconcile 34 repeated S9R function promotions |
 | [E2628](2628-avcam-yc-shading-coefficient-rescaling.md) | 2026-12-03 | Rescaling five signed YC shading coefficients |
 | [E2629](2629-avcam-binary64-division-in-photographic-color-powers.md) | 2026-12-03 | Binary64 division inside the photographic color transform |
+| [E2630](2630-avcam-yc-shading-rescaling-and-calibration-bank-publication.md) | 2026-12-03 | YC shading coefficient rescaling and calibration-bank publication |
+| [E2633](2633-avcam-q13-photographic-color-powers-and-packed-halfwords.md) | 2026-12-03 | Q13 photographic color powers and packed halfwords |
+| [E2634](2634-avcam-binary64-exponent-scaling-and-power-kernel-returns.md) | 2026-12-03 | Binary64 exponent scaling and power-kernel returns |
+| [E2635](2635-avcam-yc-shading-coefficient-producer-to-bank-publication.md) | 2026-12-03 | Stock YC shading coefficient production through bank publication |
 | [E1790](1790-avcam-main-yc-jpeg-request.md) | 2026-11-28 | Two original JPEG selectors and an exact source-format correction for the Main YC registrar. |
 | [E1789](1789-avcam-apsc-and-frame-size-crop.md) | 2026-11-28 | Original crop computation, checker gates and three named camera-setting diagnostics. |
 | [E1788](1788-avcam-color-lut-and-gamma-inverse.md) | 2026-11-28 | Original per-node color LUT packing and local inverse gamma interpolation against independent scalar formulas. |

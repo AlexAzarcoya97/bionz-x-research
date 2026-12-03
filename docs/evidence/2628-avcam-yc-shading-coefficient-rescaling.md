@@ -4,7 +4,7 @@ The stock ILCE-6400 v2.00 YC shading caller rescales five signed 32-bit coeffici
 
 ## Arithmetic and store order
 
-The caller window starts with four register moves at `0x6398b60c`. Its preceding BL at `0x6398b608` calls the shading coefficient producer documented in [E2301](2301-avcam-yc-shading-shape-color-lanes.md). The replay supplies the five words present after that call.
+The caller window starts with four register moves at `0x6398b60c`. Its preceding BL at `0x6398b608` calls the shading coefficient producer documented in [E2301](2301-avcam-yc-shading-shape-color-lanes.md). The replay supplies the five words present after that call. [E2630](2630-avcam-yc-shading-rescaling-and-calibration-bank-publication.md) establishes that the earlier caller branch admits this particular BL only with subtype zero and four unity ratio bytes. The E2628 denominators 7 and 9 were staged after that branch. E2630 verifies the admitted unity case and the four other call sites.
 
 The source record has horizontal and vertical numerator/denominator byte pairs at `+0xdd/+0xde` and `+0xdf/+0xe0`. The fixtures use denominators 7 and 9 respectively, and set both preliminary range-check factors at `+8` and `+10` to one. For nonzero numerators `h` and `v`, the original code performs these stores in order. Each division truncates toward zero.
 
