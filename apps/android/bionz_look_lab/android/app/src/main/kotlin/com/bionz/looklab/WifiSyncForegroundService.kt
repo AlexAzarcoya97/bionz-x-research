@@ -2280,7 +2280,7 @@ class WifiSyncForegroundService : Service() {
                 "cameraQueue" to live.view.items.map { it.toMap() },
                 "liveSession" to live.view.sessionMap(),
                 "cameraCatalog" to catalog,
-                "syncPaused" to paused,
+                "downloadsPaused" to paused,
                 "cardVersion" to cardVersion,
                 "cardSync" to cardSync.toMap(),
                 "measuredRate" to measuredRate,

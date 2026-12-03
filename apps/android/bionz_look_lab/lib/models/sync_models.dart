@@ -186,7 +186,7 @@ class SyncSnapshot {
     this.cameraQueue = const [],
     this.live = const LiveSession(),
     this.catalog,
-    this.syncPaused = false,
+    this.downloadsPaused = false,
     this.cardVersion = 0,
     this.cardSync = const CardSyncProgress(),
     this.measuredRate = 0,
@@ -271,7 +271,8 @@ class SyncSnapshot {
   final bool? catalog;
 
   /// "Download all files" is paused (photos asked for one by one still come).
-  final bool syncPaused;
+  /// Not [syncPaused], which says why the sync stopped by itself.
+  final bool downloadsPaused;
 
   /// Moves whenever the phone's record of the card changes: read it again.
   final int cardVersion;
@@ -372,7 +373,7 @@ class SyncSnapshot {
         0 => false,
         _ => null,
       },
-      syncPaused: (map['syncPaused'] as bool?) ?? false,
+      downloadsPaused: (map['downloadsPaused'] as bool?) ?? false,
       cardVersion: (map['cardVersion'] as num?)?.toInt() ?? 0,
       cardSync: map['cardSync'] is Map
           ? CardSyncProgress.fromMap(map['cardSync'] as Map)

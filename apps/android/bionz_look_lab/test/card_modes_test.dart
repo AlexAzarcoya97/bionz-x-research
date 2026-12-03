@@ -46,7 +46,7 @@ void main() {
     test('says whether the camera has a catalog, the pause and the counts', () {
       final s = SyncSnapshot.fromMap({
         'cameraCatalog': 1,
-        'syncPaused': true,
+        'downloadsPaused': true,
         'cardVersion': 7,
         'measuredRate': 4.5e6,
         'cardSync': {
@@ -58,7 +58,7 @@ void main() {
         },
       });
       expect(s.catalog, isTrue);
-      expect(s.syncPaused, isTrue);
+      expect(s.downloadsPaused, isTrue);
       expect(s.cardVersion, 7);
       expect(s.measuredRate, 4.5e6);
       expect(s.cardSync.filesLeft, 3);
@@ -98,7 +98,7 @@ void main() {
       expect(SyncSnapshot.fromMap({'cameraCatalog': 0}).catalog, isFalse);
       expect(SyncSnapshot.fromMap({'cameraCatalog': -1}).catalog, isNull);
       expect(const SyncSnapshot().catalog, isNull);
-      expect(const SyncSnapshot().syncPaused, isFalse);
+      expect(const SyncSnapshot().downloadsPaused, isFalse);
     });
   });
 
@@ -160,7 +160,7 @@ void main() {
     test('"Download all files": what is left, paused or not', () {
       final s = SyncSnapshot.fromMap({
         'cameraCatalog': 1,
-        'syncPaused': true,
+        'downloadsPaused': true,
         'cardSync': {
           'filesDone': 3,
           'filesLeft': 12,
@@ -168,7 +168,7 @@ void main() {
           'paused': true,
         },
       });
-      expect(s.syncPaused, isTrue);
+      expect(s.downloadsPaused, isTrue);
       expect(s.cardSync.downloading, isTrue);
       expect(s.cardSync.filesDone, 3);
       // Cancelled or done: nothing left, what came stays on the phone.
