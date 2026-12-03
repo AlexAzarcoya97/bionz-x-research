@@ -1648,7 +1648,8 @@
         "C2595",
         "C2596",
         "C2598",
-        "C2597"
+        "C2597",
+        "C2602"
       ],
       "inactive_claims": []
     },
@@ -4071,7 +4072,8 @@
         "C2597",
         "C2599",
         "C2600",
-        "C2601"
+        "C2601",
+        "C2602"
       ],
       "inactive_claims": [
         "R06",
@@ -28214,6 +28216,22 @@
         "status": "verified-offline"
       }
     ],
+    "E2602": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2602",
+        "file": "2602-avcam-packaged-still-image-size-pairs-and-lookup-records.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C2602",
+        "file": "2602-avcam-packaged-still-image-size-pairs-and-lookup-records.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2701": [
       {
         "area": "qemu-a6400",
@@ -41710,6 +41728,10 @@
       "qemu-a6400"
     ],
     "2601-avcam-photometric-correction-selection-and-publication.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2602-avcam-packaged-still-image-size-pairs-and-lookup-records.md": [
       "imaging-pipeline",
       "qemu-a6400"
     ],

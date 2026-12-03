@@ -4,7 +4,7 @@
 
 - **Scope:** av-cam CC 3D LUT and gamma, the Arrivederci/ARRI color work, debayer/PSF/detail stages, RAW develop, IMX284, CXD90045 DFE sensor front-end (DrvSGC0, SyncSeq, DfeTop, SLVS-EC, RdcW0), Open Gate and high-bit-depth paths, AIF DMA, the RCRAW probes, and the candidate mobile GPU 36-exposure ARW roll pipelines (SpektraFilm and fotufilm-engine).
 - **Evidence span:** see record index; last reviewed 2026-12-01.
-- **Deep review:** 0 of 716 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 0 of 717 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -836,6 +836,7 @@ Current knowledge:
 - **C2596** `OFFLINE` All three original call sites produce the same twelve-byte dimension descriptor. The native body duplicates the two unsigned halfwords, clears two trailing halfwords and returns the destination pointer. Both stock extractions reproduce 180 observed and 180 hook-free returns. ([E2596](../evidence/2596-avcam-still-image-dimension-descriptor-in-three-callers.md))
 - **C2598** `OFFLINE` An original caller stores the mode predicate into the still-image context. Extent selector zero subsequently consumes that value on the same machine. Both stock extracts reproduce 450 observed and 450 hook-free fixture pairs. ([E2598](../evidence/2598-avcam-still-extent-width-predicate-and-native-context-producer.md))
 - **C2597** `OFFLINE` Eight original caller windows reproduce five complete still-image descriptors and an eight-field crop margin record. Each extraction covers 138 observed returns and 138 hook-free controls. ([E2597](../evidence/2597-avcam-five-still-crop-descriptors-and-eight-margin-fields.md))
+- **C2602** `OFFLINE` The stock UC2 and CEC presets contain the same 15 typed still-image size pairs. Three of eight separate lookup records begin with the same dimensions. The native provider return remains open. ([E2602](../evidence/2602-avcam-packaged-still-image-size-pairs-and-lookup-records.md))
 
 ### <a id="img-recording-paths"></a>Open Gate, high-bit-depth and RAW video paths
 
@@ -1075,7 +1076,7 @@ Current knowledge:
 
 - **C0812-2** `OFFLINE` All 20 ZV-E10 2.03 .data/vtable slot pointers in ZVE10-Plugin zvp_craw_shm.h match local ZV-E10 2.03 av-cam.bin (20/20, image end 0x646430AC). The 8 corresponding class/module strings (SplitEEController, EEController, SplitCapController, Sequence_Movie.cpp, RdcW0, RdcW1, CamAif, hsMovieRec) are present in ILCE-6400 2.00 (0x63EA1C63..0x63F163AC, end 0x645ACE98) and ILCE-6400A 1.01 (0x63EBB986..0x63F30483, end 0x645D106C) at build-specific VMAs. ([E0812](../evidence/0812-zve10-plugin-cxd90045-cross-body-contract-verification.md))
 
-## Record index (716 files)
+## Record index (717 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -1711,6 +1712,7 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E2599](../evidence/2599-avcam-photographic-color-projection-and-ordinate-normalization.md) |  | Photographic color projection and ordinate normalization |  | Two fixed 9R keys are eligible for scoped DECOMPILED → SPEC_READY. The correction for the projection uses its indexed key 0x63ad5e56 and its stock executable start 0x63ad5e50, a six-byte pre-prologue offset. Normalizatio / Set `IMAGE_A` and `IMAGE_B` to two separate extractions of the stock ILCE-6400 v2.00 image. Both have 16,674,456 bytes and SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`, loaded at `0x635c6000 |
 | [E2600](../evidence/2600-avcam-eight-knot-photometric-exposure-correction.md) |  | Eight-knot photometric exposure correction through both original callers |  | [E2471](../evidence/2471-avcam-rounded-interpolation-in-three-photographic-callers.md) identified the surrounding photometric routine. Two distinct calls inside that routine enter the same exposure correction at `0x63b62 / The corrected index has one 616-byte row at `0x63b62104`. Its native code ends at `0x63b62364`, before two literal words. The [E7025](../evidence/7025-avcam-linked-decompiled-contracts-batch-3.md) batch-3 ledger books th |
 | [E2601](../evidence/2601-avcam-photometric-correction-selection-and-publication.md) |  | Exposure correction selection and publication through the original caller |  | The exact 546-byte S9R row `0x63baaf3c` consumes photographic record fields and stages the selected exposure correction in the caller's record and the stock-resolved publication record. The replay starts at the original  / The native code projects six typed input fields into stock-resolved work cells. It uses record +0x5e as the unsigned interpolation axis. The low two bits of calibration byte +0x9f enable interpolation and correction calc |
+| [E2602](../evidence/2602-avcam-packaged-still-image-size-pairs-and-lookup-records.md) |  | Packaged still-image size pairs and lookup records |  |  |
 | [E5000](../evidence/5000-avcam-s2c-mif-pages-and-isp-contracts.md) | 2026-11-29 | S2C MIF0/MIF1 register pages (`0xF3122000`, `0xF3123000`) and 13 ISP/checker function contracts |  |  |
 | [E5001](../evidence/5001-avcam-s2c-aif-pqd-pages-and-trk-contracts.md) | 2026-11-29 | S2C AIF0/AIF1 (`0xF3002000`, `0xF3102000`) & PQD0/PQD1 (`0xF3015000`, `0xF3115000`) register contracts and 9 S2C functions |  |  |
 | [E5002](../evidence/5002-avcam-s2c-iif-arc-and-camcore-subblock-contracts.md) | 2026-11-29 | S2C IIF0/IIF1 (`0xF3120000`, `0xF3121000`), ARC0/ARC1 (`0xF3011000`, `0xF3111000`), & CamCore Sub-Block (`0xF300C000`, `0xF300D000`) Contracts and 8 S2C Functions |  |  |

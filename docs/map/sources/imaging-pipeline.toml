@@ -698,6 +698,7 @@ records = [
   "E2599",
   "E2600",
   "E2601",
+  "E2602",
 ]
 
 [[entity]]
@@ -5673,3 +5674,10 @@ entities = ["img.exposure-arithmetic"]
 status = "verified-offline"
 text = "The original photometric caller executes the correction calculation and publishes both the raw and selected halfwords. Each extraction verifies the order of the stores in 3,178 returns, with independent hook-free controls."
 evidence = ["E2601"]
+
+[[claim]]
+id = "C2602"
+entities = ["img.detail-psf"]
+status = "verified-offline"
+text = "The stock UC2 and CEC presets contain the same 15 typed still-image size pairs. Three of eight separate lookup records begin with the same dimensions. The native provider return remains open."
+evidence = ["E2602"]
