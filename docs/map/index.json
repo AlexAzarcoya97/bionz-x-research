@@ -930,7 +930,8 @@
         "C2532",
         "C2533",
         "C2587",
-        "C2593"
+        "C2593",
+        "C2599"
       ],
       "inactive_claims": [
         "C7940"
@@ -1012,7 +1013,9 @@
         "C2475",
         "C2476",
         "C2478",
-        "C2479"
+        "C2479",
+        "C2600",
+        "C2601"
       ],
       "inactive_claims": []
     },
@@ -1643,7 +1646,9 @@
         "C135",
         "C2594",
         "C2595",
-        "C2596"
+        "C2596",
+        "C2598",
+        "C2597"
       ],
       "inactive_claims": []
     },
@@ -4061,7 +4066,12 @@
         "C2594",
         "C2591",
         "C2595",
-        "C2596"
+        "C2596",
+        "C2598",
+        "C2597",
+        "C2599",
+        "C2600",
+        "C2601"
       ],
       "inactive_claims": [
         "R06",
@@ -28124,6 +28134,86 @@
         "status": "verified-offline"
       }
     ],
+    "E2597": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2597",
+        "file": "2597-avcam-five-still-crop-descriptors-and-eight-margin-fields.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C2597",
+        "file": "2597-avcam-five-still-crop-descriptors-and-eight-margin-fields.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2598": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2598",
+        "file": "2598-avcam-still-extent-width-predicate-and-native-context-producer.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C2598",
+        "file": "2598-avcam-still-extent-width-predicate-and-native-context-producer.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2599": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2599",
+        "file": "2599-avcam-photographic-color-projection-and-ordinate-normalization.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C2599",
+        "file": "2599-avcam-photographic-color-projection-and-ordinate-normalization.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2600": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2600",
+        "file": "2600-avcam-eight-knot-photometric-exposure-correction.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C2600",
+        "file": "2600-avcam-eight-knot-photometric-exposure-correction.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2601": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2601",
+        "file": "2601-avcam-photometric-correction-selection-and-publication.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C2601",
+        "file": "2601-avcam-photometric-correction-selection-and-publication.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2701": [
       {
         "area": "qemu-a6400",
@@ -41600,6 +41690,26 @@
       "qemu-a6400"
     ],
     "2596-avcam-still-image-dimension-descriptor-in-three-callers.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2597-avcam-five-still-crop-descriptors-and-eight-margin-fields.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2598-avcam-still-extent-width-predicate-and-native-context-producer.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2599-avcam-photographic-color-projection-and-ordinate-normalization.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2600-avcam-eight-knot-photometric-exposure-correction.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2601-avcam-photometric-correction-selection-and-publication.md": [
       "imaging-pipeline",
       "qemu-a6400"
     ],

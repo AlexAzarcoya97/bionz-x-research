@@ -1141,6 +1141,11 @@ snapshot or its recorded test count.
 | [E2594](2594-avcam-still-image-size-parameter-requests-and-three-consumers.md) | 2026-12-03 | Still-image size parameter requests and three consumers |
 | [E2595](2595-avcam-still-raw-reference-dimensions-in-five-callers.md) | 2026-12-03 | Still RAW reference dimensions in five original callers |
 | [E2596](2596-avcam-still-image-dimension-descriptor-in-three-callers.md) | 2026-12-03 | Still-image dimension descriptor in three original callers |
+| [E2597](2597-avcam-five-still-crop-descriptors-and-eight-margin-fields.md) | 2026-12-03 | Five still-image crop descriptors and eight margin fields |
+| [E2598](2598-avcam-still-extent-width-predicate-and-native-context-producer.md) | 2026-12-03 | Still-image width predicate from context production through extent selection |
+| [E2599](2599-avcam-photographic-color-projection-and-ordinate-normalization.md) | 2026-12-03 | Photographic color projection and ordinate normalization |
+| [E2600](2600-avcam-eight-knot-photometric-exposure-correction.md) | 2026-12-03 | Eight-knot photometric exposure correction through both original callers |
+| [E2601](2601-avcam-photometric-correction-selection-and-publication.md) | 2026-12-03 | Exposure correction selection and publication through the original caller |
 | [E1790](1790-avcam-main-yc-jpeg-request.md) | 2026-11-28 | Two original JPEG selectors and an exact source-format correction for the Main YC registrar. |
 | [E1789](1789-avcam-apsc-and-frame-size-crop.md) | 2026-11-28 | Original crop computation, checker gates and three named camera-setting diagnostics. |
 | [E1788](1788-avcam-color-lut-and-gamma-inverse.md) | 2026-11-28 | Original per-node color LUT packing and local inverse gamma interpolation against independent scalar formulas. |

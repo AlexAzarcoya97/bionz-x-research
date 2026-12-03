@@ -693,6 +693,11 @@ records = [
   "E2591",
   "E2595",
   "E2596",
+  "E2598",
+  "E2597",
+  "E2599",
+  "E2600",
+  "E2601",
 ]
 
 [[entity]]
@@ -5633,3 +5638,38 @@ entities = ["img.detail-psf"]
 status = "verified-offline"
 text = "All three original call sites produce the same twelve-byte dimension descriptor. The native body duplicates the two unsigned halfwords, clears two trailing halfwords and returns the destination pointer. Both stock extractions reproduce 180 observed and 180 hook-free returns."
 evidence = ["E2596"]
+
+[[claim]]
+id = "C2598"
+entities = ["img.detail-psf"]
+status = "verified-offline"
+text = "An original caller stores the mode predicate into the still-image context. Extent selector zero subsequently consumes that value on the same machine. Both stock extracts reproduce 450 observed and 450 hook-free fixture pairs."
+evidence = ["E2598"]
+
+[[claim]]
+id = "C2597"
+entities = ["img.detail-psf"]
+status = "verified-offline"
+text = "Eight original caller windows reproduce five complete still-image descriptors and an eight-field crop margin record. Each extraction covers 138 observed returns and 138 hook-free controls."
+evidence = ["E2597"]
+
+[[claim]]
+id = "C2599"
+entities = ["img.cc-lut"]
+status = "verified-offline"
+text = "Two existing color-calibration functions reproduce 840 projected color pairs and 2,933 normalized ordinates per stock extraction and observation profile. The original callers expose both return values and verify the packed output."
+evidence = ["E2599"]
+
+[[claim]]
+id = "C2600"
+entities = ["img.exposure-arithmetic"]
+status = "verified-offline"
+text = "The original photometric caller selects one of two measurements and executes a signed eight-knot exposure correction. Both stock extracts reproduce 9,716 observed and 9,716 hook-free returns, including all nine numerical regions and the final override."
+evidence = ["E2600"]
+
+[[claim]]
+id = "C2601"
+entities = ["img.exposure-arithmetic"]
+status = "verified-offline"
+text = "The original photometric caller executes the correction calculation and publishes both the raw and selected halfwords. Each extraction verifies the order of the stores in 3,178 returns, with independent hook-free controls."
+evidence = ["E2601"]
