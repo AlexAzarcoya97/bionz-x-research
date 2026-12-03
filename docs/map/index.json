@@ -3068,7 +3068,8 @@
         "C941",
         "C932",
         "C931",
-        "C2761"
+        "C2761",
+        "C984"
       ],
       "inactive_claims": []
     },
@@ -3123,7 +3124,8 @@
         "C813",
         "C822",
         "C982",
-        "C983"
+        "C983",
+        "C984"
       ],
       "inactive_claims": []
     },
@@ -16660,6 +16662,28 @@
         "id": "C983",
         "file": "0820-ilce-7rm4a-shutter-press-writes-jpeg-to-card.md",
         "status": "verified-offline"
+      }
+    ],
+    "E0821": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C983",
+        "file": "0821-ilce-6400-f01-osal-uipc-oops-from-caif-frame-lengths.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C984",
+        "file": "0821-ilce-6400-f01-osal-uipc-oops-from-caif-frame-lengths.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "frontier",
+        "id": "F01",
+        "file": "0821-ilce-6400-f01-osal-uipc-oops-from-caif-frame-lengths.md"
       }
     ],
     "E1777": [
@@ -39020,6 +39044,9 @@
       "mods",
       "qemu-a6400",
       "usb-emulated"
+    ],
+    "0821-ilce-6400-f01-osal-uipc-oops-from-caif-frame-lengths.md": [
+      "qemu-a6400"
     ],
     "1777-avcam-compound-imaging-and-lens-correction.md": [
       "qemu-a6400"
