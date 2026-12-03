@@ -1102,6 +1102,7 @@ snapshot or its recorded test count.
 | [E2656](2656-avcam-ordinary-yc-shading-mode-selector-at-both-callers.md) | 2026-12-03 | Ordinary YC shading mode selection at both callers |
 | [E2657](2657-avcam-photographic-color-coordinate-strategies-through-limiter-and-publication.md) | 2026-12-03 | Photographic color-coordinate strategies through selection, limiter return and publication |
 | [E2658](2658-avcam-color-coordinate-selectors-three-and-four-and-color-correction-handoff.md) | 2026-12-03 | Color-coordinate selectors 3 and 4 through publication and the color correction handoff |
+| [E2660](2660-avcam-color-coefficient-vectors-q8-blends-and-sample-corrections.md) | 2026-12-03 | Eight-lane color coefficient blends and their two correction sources |
 | [E1790](1790-avcam-main-yc-jpeg-request.md) | 2026-11-28 | Two original JPEG selectors and an exact source-format correction for the Main YC registrar. |
 | [E1789](1789-avcam-apsc-and-frame-size-crop.md) | 2026-11-28 | Original crop computation, checker gates and three named camera-setting diagnostics. |
 | [E1788](1788-avcam-color-lut-and-gamma-inverse.md) | 2026-11-28 | Original per-node color LUT packing and local inverse gamma interpolation against independent scalar formulas. |

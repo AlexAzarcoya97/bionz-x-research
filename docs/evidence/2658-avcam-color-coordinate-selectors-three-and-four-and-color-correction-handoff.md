@@ -2,13 +2,13 @@
 
 Selectors 3 and 4 install the same odd pointer `0x63d9640d` in the [E2613](2613-avcam-packed-color-strategy-record-selection.md) strategy record. The original `BLX r3` at `0x63d96328` enters at `0x63d9640c`. Its first move saves the incoming source pointer before the indexed push at `0x63d9640e`. The seven native instructions end immediately before `0x63d9641e`. The corrected index's 18-byte extent begins two bytes after the native entry and includes the first halfword of the next strategy. The wrapper supplies a byte at its own stack pointer plus seven to the stock child at `0x63d963c6`. The child fills it with the effective weight and returns a packed pair of coordinates. The wrapper preserves that return in `r0`.
 
-For the staged ordinary color mode, the weight source is the score from the 99-cell reference and residual grid. [E2657](2657-avcam-photographic-color-coordinate-strategies-through-limiter-and-publication.md) gives the gain equations, reciprocal rounding and sorted-cell calculation. The active calibration bank subtracts an enabled floor, clamps at zero, and applies an enabled integer percentage scale. Each byte value in 1–100 enables its corresponding operation. The stock callback supplies the two coordinate pairs. After their component clamps, each result lane is the integer quotient of `a*w + b*(100-w)` divided by 100 for effective weight `w` capped at 100. With inputs (120, 420) and (810, 790), the third caller returns (465, 605) at weight 50 for all six tested selector bytes. At baseline the conditional producer returns `0x01a40078` and the direct producer returns `0x02f102e5`. Three ordered word stores at `0x63d9632c`, `0x63d96330` and `0x63d96334` publish the return to disjoint records.
+For the staged ordinary color mode, the weight source is the score from the 99-cell reference and residual grid. [E2657](2657-avcam-photographic-color-coordinate-strategies-through-limiter-and-publication.md) gives the gain equations, reciprocal rounding and sorted-cell calculation. The active calibration bank subtracts an enabled floor, clamps at zero, and applies an enabled integer percentage scale. Each byte value in 1–100 enables its corresponding operation. The first mix operand originates at the seed record’s +8 word. The second originates at the stock callback’s return. Both pass through the selected geometry and clipping operations. After their component clamps, each result lane is the integer quotient of `a*w + b*(100-w)` divided by 100 for effective weight `w` capped at 100. With inputs (120, 420) and (810, 790), the third caller returns (465, 605) at weight 50 for all six tested selector bytes. At baseline the conditional producer returns `0x01a40078` and the direct producer returns `0x02f102e5`. Three ordered word stores at `0x63d9632c`, `0x63d96330` and `0x63d96334` publish the return to disjoint records.
 
-Two prepared caller windows begin at `0x63d8ed84` and `0x63d8edd6`. They run continuously through strategy selection, return and publication, then through the native bridge at `0x63d972b4`. Its staged mode reads a separate source pair at color record `+0x14`. Both baseline windows publish `0x026b020a` there and reproduce four gain vectors. The conditional caller tail-branches to the color correction dispatcher at `0x63d8edb0`. The direct caller reaches it by BL at `0x63d8edec`. The verifier checks the argument registers, stack and link register on each route. A separate control starts at the third caller's prologue at `0x63d9633a`, checks its saved frame, runs the BL at `0x63d96340` and checks the packed return and the same three stores at the continuation `0x63d96344`.
+Two prepared caller windows begin at `0x63d8ed84` and `0x63d8edd6`. They run continuously through strategy selection, return and publication, then through the native bridge at `0x63d972b4`. Its staged mode reads a separate source pair at color record `+0x14`. For the tested in-range coordinates, ascending input knots and positive ordinates in either order, with the biased product fitting a signed word, the bridge adds half the knot span to the signed product, then divides toward zero. It takes the reciprocal gain from the resulting positive value and caps it at 65535. With descending ordinates of 600 to 100 and 800 to 300 and coordinate (105, 205), the first gain pair is (3495, 2621). The endpoint and reciprocal-cap controls also check the ordered stores. Both baseline windows publish `0x026b020a` there and reproduce four gain vectors. The conditional caller tail-branches to the color correction dispatcher at `0x63d8edb0`. The direct caller reaches it by BL at `0x63d8edec`. The verifier checks the argument registers, stack and link register on each route. A separate control starts at the third caller's prologue at `0x63d9633a`, checks its saved frame, runs the BL at `0x63d96340` and checks the packed return and the same three stores at the continuation `0x63d96344`.
 
-Of 618 continuous cases per extraction and observation profile, 594 reach `0x63ad2332` inside the dispatcher's second child and 24 alternate-geometry cases stop on arrival at the dispatcher. Its first child returns 1 for the conditional fixture and 255 for the direct fixture. The second child reads another staged pair of coordinates. At the baseline, the two Q8 factors are 139 and 14, the three weights are (106, 150, 0), and the eight stack halfwords are (−3, 5, −7, 11, 0, 17, 19, 23). For the selected factory row the three packaged vectors are all zero. These outputs verify the common per-lane correction under that condition. The next stages, unequal factory vectors, and the complete dispatcher return remain open.
+Of 630 continuous cases per extraction and observation profile, 606 reach `0x63ad2332` inside the dispatcher's second child and 24 alternate-geometry cases stop on arrival at the dispatcher. Its first child returns 1 for the conditional fixture and 255 for the direct fixture. The second child reads another staged pair of coordinates. At the baseline, the two Q8 factors are 139 and 14, the three weights are (106, 150, 0), and the eight stack halfwords are (−3, 5, −7, 11, 0, 17, 19, 23). For the selected factory row the three packaged vectors are all zero. These outputs verify the common per-lane correction under that condition. [E2660](2660-avcam-color-coefficient-vectors-q8-blends-and-sample-corrections.md) verifies the coefficient arithmetic and correction reader with distinct staged vectors. The subsequent color correction calls and the full dispatcher return remain open.
 
-Each extraction reproduced the original 360 case records byte for byte. The expanded matrix exercises every effective grid weight from 0 to 100 for each selector and directed differences on both sides of the signed gain cutoffs. The instruction-and-write profile checks numerical arguments, the seven instruction starts, weight byte, ordered writes and native return. Fresh hook-free runs check complete fixture outputs. Twelve additional hook-free runs stop and resume at native return PCs to read the registers directly. The third caller contributes 42 more cases per profile with the original frame and a separate coordinate oracle. Together the two programs verify 660 cases per extraction in each observation profile. The longest continuous run took 96,030 instructions under the 160,000 cap. Initial setup attempts exposed an indexed-extent and body-hash mismatch, missing literal pages and an unstaged neutral halfword. The final programs pin both image and corrected index, distinguish the two extents and supply the recorded input fields.
+Each extraction reproduced the original 360 case records byte for byte. The expanded matrix exercises every effective grid weight from 0 to 100 for each selector and directed differences on both sides of the signed gain cutoffs. The instruction-and-write profile checks numerical arguments, the seven instruction starts, weight byte, ordered writes and native return. Fresh hook-free runs check complete fixture outputs. Twelve additional hook-free runs stop and resume at native return PCs to read the registers directly. The third caller contributes 42 more cases per profile with the original frame and a separate coordinate oracle. Together the two programs verify 672 cases per extraction in each observation profile. The longest continuous run took 96,030 instructions under the 160,000 cap. Initial setup attempts exposed an indexed-extent and body-hash mismatch, missing literal pages and an unstaged neutral halfword. The final programs pin both image and corrected index, distinguish the two extents and supply the recorded input fields.
 
 The selectors, disjoint records, calibration and output buffers are staged. Live acquisition, physical color-space attribution and the rest of the original callers remain open. The ownership audit at `3f861ca7`, `72a561c6`, `9086346a` and `b815f002` finds the [E7038](7038-avcam-linked-scale-engine-v6-3state-osal.md) DECOMPILED row at `0x63d9640e` and the [E7036](7036-avcam-linked-scale-engine-v5-and-s9r-sync.md) DECOMPILED row at `0x63d8fec6`. Only the former advances to SPEC_READY. The stock selector, shared arithmetic, bridge and the two earlier E2657 strategies retain their existing credit.
 
@@ -31,7 +31,7 @@ done
 
 | Verifier | Matching receipt SHA-256 |
 | --- | --- |
-| `coordinate_dispatch.py` | `fc56cb44fd169010be5043b9c9e7286c1df1df604feb6616f767fa62213df7f7` |
+| `coordinate_dispatch.py` | `f9f189ac86dd194284fc703220a985a52fa4020126fe48f5e82b6394d6de9ccb` |
 | `coordinate_wrapper.py` | `0a3161586b978d7eb87a059298a8782fc840b753a4d7dd4013a1fab10ce4b59a` |
 
 ## coordinate_dispatch.py
@@ -241,8 +241,12 @@ def predict(case):
         writes.extend(((COLOR+0x8C,4,0),(COLOR+0x50,4,bridge),(DEST+0x1D8,4,bridge)))
     def convert(in_value, line):
         out0,out1,in0,in1 = line
-        assert in0 <= in_value <= in1
-        output = out0 + ((in_value-in0)*(out1-out0) + (in1-in0)//2)//(in1-in0)
+        assert in0 < in1 and in0 <= in_value <= in1
+        span = in1-in0
+        numerator = (in_value-in0)*(out1-out0) + span//2
+        correction = abs(numerator)//span
+        output = out0 + (-correction if numerator < 0 else correction)
+        assert 1 <= output <= 65535
         return min(65535,(1<<21)//output)
 
     gain_vectors = [
@@ -431,6 +435,14 @@ def cases():
             SELECTOR_ADD, CALLERS):
         yield replace(Case(), label=f"gain-{delta}", low=low, source=source,
                       input_sum=8192+delta, normalized_sum=8192, selected_cells=0)
+    for low, source in product(SELECTOR_ADD, CALLERS):
+        base = replace(Case(), low=low, source=source, gain_reference=(3100,200),
+                       gain_previous=(101,201), bridge_coordinates=(100,3200))
+        yield replace(base, label="line-endpoints")
+        yield replace(base, label="reciprocal-cap", x_line=(1,32,100,3100),
+                      y_line=(31,60,200,3200))
+        yield replace(base, label="descending-lines", bridge_coordinates=(105,205),
+                      x_line=(600,100,100,3100), y_line=(800,300,200,3200))
 
 
 class Replay:

@@ -924,7 +924,8 @@
         "C2612",
         "C2613",
         "C2629",
-        "C2633"
+        "C2633",
+        "C2660"
       ],
       "inactive_claims": [
         "C7940"
@@ -2313,6 +2314,35 @@
       "anchor": "imaging-pipeline.md#img-grid-score-coordinate-strategy",
       "active_claims": [
         "C2658"
+      ],
+      "inactive_claims": []
+    },
+    "img.color-coefficient-q8-blends": {
+      "area": "imaging-pipeline",
+      "name": "Eight-lane color coefficient calculation",
+      "kind": "function",
+      "address": null,
+      "aliases": [
+        "0x63ad1f10"
+      ],
+      "anchor": "imaging-pipeline.md#img-color-coefficient-q8-blends",
+      "active_claims": [
+        "C2660"
+      ],
+      "inactive_claims": []
+    },
+    "img.color-vector-corrections": {
+      "area": "imaging-pipeline",
+      "name": "Color coefficient correction reader",
+      "kind": "function",
+      "address": null,
+      "aliases": [
+        "0x63ad3a9a",
+        "0x63ad3a98"
+      ],
+      "anchor": "imaging-pipeline.md#img-color-vector-corrections",
+      "active_claims": [
+        "C2660"
       ],
       "inactive_claims": []
     },
@@ -4493,7 +4523,8 @@
         "C2655",
         "C2656",
         "C2657",
-        "C2658"
+        "C2658",
+        "C2660"
       ],
       "inactive_claims": [
         "R06",
@@ -27939,6 +27970,22 @@
         "status": "verified-offline"
       }
     ],
+    "E2660": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2660",
+        "file": "2660-avcam-color-coefficient-vectors-q8-blends-and-sample-corrections.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C2660",
+        "file": "2660-avcam-color-coefficient-vectors-q8-blends-and-sample-corrections.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2701": [
       {
         "area": "qemu-a6400",
@@ -41260,6 +41307,10 @@
       "qemu-a6400"
     ],
     "2658-avcam-color-coordinate-selectors-three-and-four-and-color-correction-handoff.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2660-avcam-color-coefficient-vectors-q8-blends-and-sample-corrections.md": [
       "imaging-pipeline",
       "qemu-a6400"
     ],

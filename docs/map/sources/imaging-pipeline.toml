@@ -655,6 +655,7 @@ records = [
   "E2656",
   "E2657",
   "E2658",
+  "E2660",
 ]
 
 [[entity]]
@@ -1086,6 +1087,20 @@ kind = "function"
 name = "Color coordinates from the grid score"
 aliases = ["0x63d9640e", "0x63d9640c"]
 summary = "Uses the 99-cell score directly to weight the clipped coordinate pair for selectors 3 and 4."
+
+[[entity]]
+id = "img.color-coefficient-q8-blends"
+kind = "function"
+name = "Eight-lane color coefficient calculation"
+aliases = ["0x63ad1f10"]
+summary = "Blends signed calibration vectors in three Q8 stages and returns the cross factor."
+
+[[entity]]
+id = "img.color-vector-corrections"
+kind = "function"
+name = "Color coefficient correction reader"
+aliases = ["0x63ad3a9a", "0x63ad3a98"]
+summary = "Reads four signed bytes and four unsigned bytes from the selected adjustment record."
 
 [[claim]]
 id = "C01"
@@ -5574,3 +5589,10 @@ entities = ["img.color-strategy-record", "img.grid-score-coordinate-strategy"]
 status = "verified-offline"
 text = "Selectors 3 and 4 share one grid-score strategy. All three original dispatcher calls return the predicted coordinates. Two caller windows also reproduce the separate color correction handoff and a bounded coefficient calculation."
 evidence = ["E2658"]
+
+[[claim]]
+id = "C2660"
+entities = ["img.cc-lut", "img.color-coefficient-q8-blends", "img.color-vector-corrections"]
+status = "verified-offline"
+text = "Both original color paths reproduce the three signed Q8 blend stages and the eight packed outputs. The correction reader selects four signed and four unsigned source bytes. The calculator and reader return through their stock callers under staged calibration."
+evidence = ["E2660"]
