@@ -20,17 +20,17 @@ After selecting the initial source, the routine replaces it only if all four tes
 3. The unsigned word at `F+0xe4` is nonzero.
 4. `F[0x5a]` equals 2.
 
-A word value of 1 selects `T+0x3d4`. Every other nonzero value selects `T+0x3e6`. The override takes priority over both the normal and alternate rows. The original copy helper at `0x63d8ff3a` reads and writes all nine selected halfwords in order.
+A word value of 1 selects `T+0x3d4`. Every other nonzero value selects `T+0x3e6`. The override takes priority over both the normal and alternate rows. The original copy helper at `0x63d8ff3a` uses zero-extending `LDRH` loads and copies all nine raw halfwords in order. A coefficient such as −56 passes through the copy register as 65480 and keeps its 16-bit representation in the destination.
 
 The extended corpus changes one override input at a time through both primary call sites. With the feature byte at 0x82, a gate byte of 2 and a scene byte of 2, word 1 selects the first override, while 0x100, 0x101 and 0x80000000 select the second. Clearing feature bit 1, setting the word to zero or changing the scene byte to 3 restores the selected alternate row. Alternate bytes 127, 128 and 255 all select the ninth extended row. The original 500 fixture results reproduced exactly.
 
 ## Selector 5 blend and side byte
 
-For selector 5 and strength `s = F[0x29]` in 1–7, the original helper at `0x63d8fbb0` forms weight `w = 32*s` and overwrites the temporary matrix. For each lane let `S` be the coefficient just copied, including any override, and let `B` be the coefficient in standard row four at `T+0x248`. The signed result is `floor(((256-w)*B + w*S + 128)/256)`. The original arithmetic right shift therefore rounds exact half ties toward positive infinity.
+For selector 5 and strength `s = F[0x29]` in 1–7, the original helper at `0x63d8fbb0` forms weight `w = 32*s` and overwrites the temporary matrix. For each lane let `S` be the coefficient just copied, including any override, and let `B` be the coefficient in standard row four at `T+0x248`. The signed result is `floor(((256-w)*B + w*S + 128)/256)`. The blend uses sign-extending `LDRSH` loads and a 32-bit multiply-add with a single bias of 128. For two signed halfwords the biased numerator lies in [−8388480, 8388480]. The arithmetic right shift rounds exact half ties toward positive infinity.
 
 In the first palette at the `0x63ad2fec` call site, selector 5 and strength 1 blend zero-based lane 1 from `B = -53` and `S = -56`. The result is `-53` at weight 32. Reversing the weights would give `-56`. At strength 4, the same lane has an exact midpoint of `-54.5` and returns `-54`. Rounding away from zero would give `-55`. The replay checks the original signed loads, halfword stores and temporary matrix at return in both examples.
 
-The copy remains intact with an internal weight of 256 when selector 5 has strength zero or at least eight. Replay checks strengths zero, eight and 255 on that arm. Other selectors retain the copy and set the internal weight to zero. With `F[3]` nonzero, the store at `0x63ad5618` publishes `min(w,255)` at byte `+0x86` of the record pointed to by `*(r2+0x1c)`. In that arm `r0` returns the stored byte. With `F[3]` zero, the byte stays intact and `r0` returns the destination address. The replay verifies SP and r4–r11 at the original call boundary.
+The copy remains intact with an internal weight of 256 for selector-5 strength 0 or 8–255. The caller fixtures exercise 0, 8 and 255 on that arm. Other selectors retain the copy and set the internal weight to zero. With `F[3]` nonzero, the store at `0x63ad5618` publishes `min(w,255)` at byte `+0x86` of the record pointed to by `*(r2+0x1c)`. In that arm `r0` returns the stored byte. With `F[3]` zero, the byte stays intact and `r0` returns the destination address. The instruction trace verifies SP and r4–r11 across each selector call.
 
 ## Three original call sites
 
@@ -42,11 +42,11 @@ The copy remains intact with an internal weight of 256 when selector 5 has stren
 
 The first replay starts at the dispatcher argument moves at `0x63d8fed8`, takes the BL at `0x63d8fedc`, and ends at the original caller continuation `0x63d8fee0`. The caller reads the selector at byte zero of `*(context+0x0c)` and passes `SP+0x58`. The direct paths publish the matrix at output `+0x50` and copy it to a separate record at `+0xae`. In the four mode-24 and mode-25 fixtures this caller bypasses the selector. The staged history makes its separate interpolation choose matrix B, while the other caller picks A for the same modes under the ordinary straight selection. [E2665](2665-avcam-photographic-color-matrix-selection-and-dual-publication.md) verifies the wider interpolation and separate optional conversion. Here the optional conversion and identity replacement are inactive, and the window ends before the subsequent LUT-reference call.
 
-The other replay starts at native entry `0x63aeb448` and runs through its return to the supplied caller address. Its primary mode is the byte at `+0x14` of `*(root+4)`. It obtains the subsequent modes from the stock class lookup and TBB map using the staged codebook. The 13-slot fixture gives selectors `0,1,2,3,3,26,7,8,9,10,0,11,26` in order. Both call sites use the same local `SP+4` buffer. The original publication loops multiply the selected signed lanes by a gain, divide by 256 with signed rounding, clamp to a signed halfword and store low then high byte. The primary destination starts at `+0xb0e` and the class destinations at `+0x6a4` of their respective records. The gain fixtures cover unity, an interior value and the upper clamp. Each temporary matrix is checked at the selector return before the gain and publication.
+The other replay starts at native entry `0x63aeb448` and runs through its return to the supplied caller address. Its primary mode is the byte at `+0x14` of `*(root+4)`. It obtains the subsequent modes from the stock class lookup and TBB map using the staged codebook. The 13-slot fixture gives selectors `0,1,2,3,3,26,7,8,9,10,0,11,26` in order. Both call sites use the same local `SP+4` buffer. The original publication loops multiply the selected signed lanes by a gain, divide by 256 with signed rounding, clamp to a signed halfword and store low then high byte. The primary destination starts at `+0xb0e` and the class destinations at `+0x6a4` of their respective records. The gain fixtures cover unity, an interior value and the upper clamp. The instruction trace and the hook-free checkpoint runs check each temporary matrix at selector return, before the caller applies gain and publishes it.
 
 ## Replay coverage and bounds
 
-Per extract, 522 full caller fixtures yield 2,204 selector returns and 2,463 published matrices per profile. Fresh machines run with instruction and memory observation, without hooks from caller entry through return, and without hooks with snapshots at the stock return PCs. The observed runs check 19,836 signed copy operands, 19,836 ordered copy stores, 2,052 signed blend operands, 1,026 blend stores and 1,064 side-byte stores. Exact private-page comparisons, final stack digests and restored registers agree across the applicable profiles. All 102 selector instruction starts and 25 of 26 explicit conditional outcomes execute. The only untested outcome is the taken unsigned guard at `0x63ad5528` for `m > 26`. Static disassembly puts its target at the common POP before any root-record read. The longest observed caller run uses 17,204 instructions under a 32,000-instruction bound per execution window.
+Per extract, 522 full caller fixtures yield 2,204 selector returns and 2,463 published matrices per profile. Fresh machines run with instruction and memory observation, without hooks from caller entry through return, and without hooks with snapshots at the stock return PCs. The observed runs check 19,836 zero-extended halfword copy operands, 19,836 ordered copy stores, 2,052 signed blend operands, 1,026 blend stores and 1,064 side-byte stores. The uninterrupted hook-free runs confirm the final caller state for all 522 fixtures. The per-return matrix and side-byte checks come from the trace and the hook-free checkpoints. The two stock extractions yield identical receipts. All 102 selector instruction starts and 25 of 26 explicit conditional outcomes execute. The only untested outcome is the taken unsigned guard at `0x63ad5528` for `m > 26`. Static disassembly puts its target at the common POP before any root-record read. The longest observed caller run uses 17,204 instructions under a 32,000-instruction bound per execution window.
 
 The verifier uses the [E2450](2450-avcam-makernote-parent-field-windows.md) index identity check and authenticates each stock image before using its code, GOT pointers and identity matrix. It maps allowlisted stock pages and private records, stages two signed calibration palettes and compares each selected matrix with an independent oracle. The profiles use valid, disjoint records and six or thirteen class slots. Hook-free checkpoint runs flush Unicorn's translation cache before resuming at recurrent stop PCs. The continuous controls run uninterrupted. Live calibration, flags, codebook and history production, the meaning of the settings in the camera UI and physical output remain outside this offline evidence.
 
@@ -382,6 +382,22 @@ def run(image, case, rows, profile):
                        "blend_reads": [], "blend_stores": [], "status_stores": [],
                        "entry_sp": vm.reg_read(a.UC_ARM_REG_SP), "entry_saved": entry_saved}
             calls_seen.append(current)
+        if current is not None and pc in (0x63D8FF40, 0x63D8FF44):
+            lane = 0 if pc == 0x63D8FF40 else 1
+            assert vm.reg_read(R[3 + lane]) == current["call"]["copied"][lane] & 0xFFFF
+        if current is not None and pc in (0x63D8FBDA, 0x63D8FBDE, 0x63D8FBEA):
+            call = current["call"]
+            lane = len(current["blend_stores"])
+            selected = call["copied"][lane]
+            base = rows["standard/04"][1][lane]
+            if pc == 0x63D8FBDA:
+                assert vm.reg_read(R[9]) == selected & 0xFFFFFFFF
+            elif pc == 0x63D8FBDE:
+                assert vm.reg_read(R[10]) == base & 0xFFFFFFFF
+            else:
+                weight = call["blend_weight"]
+                biased = selected * weight + base * (256 - weight) + 128
+                assert vm.reg_read(R[9]) == biased & 0xFFFFFFFF
         if current is not None and pc == current["call"]["return"]:
             snapshot(current["call"])
             assert vm.reg_read(a.UC_ARM_REG_SP) == current["entry_sp"]
