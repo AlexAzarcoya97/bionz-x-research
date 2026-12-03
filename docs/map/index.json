@@ -928,7 +928,8 @@
         "C2529",
         "C2531",
         "C2532",
-        "C2533"
+        "C2533",
+        "C2587"
       ],
       "inactive_claims": [
         "C7940"
@@ -1347,7 +1348,8 @@
         "C2450",
         "C2454",
         "C2575",
-        "C2583"
+        "C2583",
+        "C2586"
       ],
       "inactive_claims": []
     },
@@ -1452,7 +1454,8 @@
         "C2550",
         "C2561",
         "C2577",
-        "C2578"
+        "C2578",
+        "C2588"
       ],
       "inactive_claims": []
     },
@@ -1531,7 +1534,8 @@
         "C2469",
         "C2580",
         "C2582",
-        "C2584"
+        "C2584",
+        "C2585"
       ],
       "inactive_claims": []
     },
@@ -4037,7 +4041,11 @@
         "C800",
         "C802",
         "C803",
-        "C804"
+        "C804",
+        "C805",
+        "C806",
+        "C807",
+        "C808"
       ],
       "inactive_claims": [
         "R06",
@@ -27908,6 +27916,70 @@
         "status": "verified-offline"
       }
     ],
+    "E2585": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2585",
+        "file": "2585-avcam-datadummy-exif-through-two-original-wrapper-returns.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C805",
+        "file": "2585-avcam-datadummy-exif-through-two-original-wrapper-returns.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2586": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2586",
+        "file": "2586-avcam-makernote-halfword-rescaling-and-binary32-position-copy.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C806",
+        "file": "2586-avcam-makernote-halfword-rescaling-and-binary32-position-copy.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2587": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2587",
+        "file": "2587-avcam-color-lane-coefficient-and-signed-calibration-interpolation.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C807",
+        "file": "2587-avcam-color-lane-coefficient-and-signed-calibration-interpolation.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2588": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2588",
+        "file": "2588-avcam-metering-resolver-construction-and-rectangle-override.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C808",
+        "file": "2588-avcam-metering-resolver-construction-and-rectangle-override.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2701": [
       {
         "area": "qemu-a6400",
@@ -41336,6 +41408,22 @@
       "qemu-a6400"
     ],
     "2584-avcam-oneshot-exif-three-record-types-and-wrapper-returns.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2585-avcam-datadummy-exif-through-two-original-wrapper-returns.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2586-avcam-makernote-halfword-rescaling-and-binary32-position-copy.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2587-avcam-color-lane-coefficient-and-signed-calibration-interpolation.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2588-avcam-metering-resolver-construction-and-rectangle-override.md": [
       "imaging-pipeline",
       "qemu-a6400"
     ],

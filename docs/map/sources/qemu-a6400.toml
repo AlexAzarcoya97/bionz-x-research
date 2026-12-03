@@ -1103,6 +1103,10 @@ records = [
   "E2582",
   "E2583",
   "E2584",
+  "E2585",
+  "E2586",
+  "E2587",
+  "E2588",
 ]
 
 [[entity]]
@@ -8186,3 +8190,31 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "The native Oneshot updater, marker classifier, trailer writer and two original wrapper calls return the expected full 390-byte records for mixed face types 0, 1 and 2. The tested corpus covers full population and independent width and height defaults."
 evidence = ["E2584"]
+
+[[claim]]
+id = "C805"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Both original DataDummy contexts clear their face lists and return exact 390-byte EXIF records through the stock wrappers. Each extraction passes 72 observed and 72 hook-free wrapper returns. The shared writer retains its grade pending an original populated geometry path."
+evidence = ["E2585"]
+
+[[claim]]
+id = "C806"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Original MakerNote and metering callers verify all 25 valid halfword rescaling mode pairs and the three nested position constructors of the long record copy. Both extractions reproduce 192 observed and 192 hook-free caller windows."
+evidence = ["E2586"]
+
+[[claim]]
+id = "C807"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Original photographic coefficient paths reproduce the signed interpolation and high-bin behavior for the two local numerical routines. The enclosing parent retains its existing grade."
+evidence = ["E2587"]
+
+[[claim]]
+id = "C808"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The original resolver constructors and virtual getter bind the metering configuration to its rectangle. Both extracts reproduce 4,050 observed and 4,050 hook-free method returns with complete local instruction coverage for the three owners."
+evidence = ["E2588"]
