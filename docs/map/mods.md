@@ -4,7 +4,7 @@
 
 - **Scope:** Mod Loader v2 in QEMU and on cameras, command items, nested SMNU submenus, standalone SD auto-boot, the ILCE-6100 Picture Profile unlock and Mod Loader port, mod qualification, candidate 36-exposure film-roll tracking, the external ZV-E10 adapted menu, and the external ILCE-6000 (CXD90014) Mods menu rows (Look, PhotonBin 6MP).
 - **Evidence span:** see record index; last reviewed 2026-12-01.
-- **Deep review:** 0 of 39 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 0 of 40 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -168,6 +168,18 @@ Current knowledge:
 
 - **C942** `OFFLINE` The Remote Keypad guard (mods/remote_keypad, kpguard 7ec47540..., 8,664 B) adds 0x9207 codes 0xD2F1 MENU, 0xD2F2 Fn, 0xD2F3 C1, 0xD2F5 Enter, 0xD2F6 Play and 0xD2F7-0xD2FA body Up/Down/Left/Right to libInfraRemote.so (sha256 5e4685fb...) in RAM: 158 of the 274 bytes of CtrlCode2InputKey (0xb522) rewritten as a table lookup (Unicorn, 65,536 codes x 6 values: only the nine new codes differ, stock returns 0 for them), 9 tbh halfwords (0xb8f6) from the no-op 0xbc76 to the value-1 click handler 0xbbfc, and 9 entries of the heap copy of PhyKeyConfig(0x1A) (slots of indices 0x2F-0x34, never sent, and of 0x13/0x15/0x26). In QEMU sony-a6400 every key acted (menus, Fn panel, C1 dialog, Play refused by the firmware in PC Remote), stock codes behaved as without it, remove and a fresh boot gave stock, and after a VBUS cycle the text stayed patched, the heap copy came back stock and the new keys were inert until install ran again. Nothing is written to Backup, NAND, files or /tmp; power and format are excluded. Never run on a camera. ([E0820](../evidence/0820-qemu-pc-remote-0x9207-controls-and-remote-keypad.md))
 
+### <a id="mod-liveview-quality"></a>LVQ+ live-view quality (lvqguard)
+
+`mod.liveview-quality` | module
+
+RAM-only, data-only /dev/mem patch of av-cam's PC Remote live-view JPEG object (ILCE-6400 2.00, 8.2.5.7): ratio 5 -> 6 and quality-index cap 40 -> 80 at 1024x680; emulator only.
+
+Aliases: `lvqguard`, `LVQ+`, `liveview_quality`, `SET_PATH`, `0xFFFFC002`
+
+Current knowledge:
+
+- **C944** `OFFLINE` In QEMU sony-a6400 (E0818 PC Remote session, packaged ILCE-6400 2.00 inputs, LIVEVIEW_SOURCE=pgm luma charts) the live-view JPEG (GetObject 0xFFFFC002) comes from a SET_PATH (0x2009) request Linux sends through IPC shared memory at PA 0x0883480c; JPEG open (av-cam 0x63A8293C) copies it into a static JPEG object at PA 0x043A6C8C, the selector 0x63A83080 derives the height from the width and the source aspect, and the rate controller 0x63A834A8 steps the quality index (+0x1D4) toward T = w*h*2/ratio, clamped to [5, 40] (max at +0x244). The source is the 1024x684 monitor plane: with width 1280 or 1920 the AIF copy is never issued and no frame comes out. The data-only LVQ+ guard (mods/liveview_quality, lvqguard c69613ec..., 2,656 B) writes two words through /dev/mem after a read-only preflight (ORIL build header, object fields, both words all stock or all LVQ+): ratio 5 -> 6 (+0x2B) and cap 40 -> 80 (+0x244). On the med1.5 chart frames grew from 164,986 B to 192,628-200,500 B with the index settling at 58 and the luma quant sum 825 -> 556 (IJG fit about 90 -> 93); 26/26 frames decoded, and after remove the frames were stock again (19/19). A JPEG open at USB reconnect reloads stock. Stock frames of the detail chart (339,790 B) exceed the 256,000 B encoder extent and wedge the QEMU live view (emulator behaviour). No code is loaded into im.elf and no ptrace is used; nothing is written to NAND, Backup or files. Cache coherence of the /dev/mem write on a real body is untested. Never run on a camera. ([E0826](../evidence/0826-qemu-pc-remote-live-view-jpeg-producer-and-lvq-plus.md))
+
 ### <a id="mod-bitrate-boost"></a>Bitrate Boost
 
 `mod.bitrate-boost` | module
@@ -265,7 +277,7 @@ Current knowledge:
 
 Related: [Mod Loader v2](#mod-loader-v2)
 
-## Record index (46 files)
+## Record index (47 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -286,6 +298,7 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E0807](../evidence/0807-ilce-7m3-mod-loader-v2-port-loads-smod-from-sd-in-qemu.md) | 2026-11-30 | ILCE-7M3 4.04 in QEMU `sony-a7m3`: Mod Loader v2 ported to 4.04 (guard, shim, core); the SD worker installs it on cold boot and SMOD v2 switch, action and submenu items from the virtual card work in a seventh "Mods" tab and stop when the card leaves |  |  |
 | [E0811](../evidence/0811-ilce-7m3-jiritsu-ram-route-and-read-only-partition-capture-on-the-camera.md) | 2026-12-01 | ILCE-7M3 4.04 on the camera: a Jiritsu `SET_FILE2` libJit.so constructor runs a RAM-only worker, the four updater partitions are byte-identical, and the Mod Loader v2 reference layout holds |  |  |
 | [E0820](../evidence/0820-qemu-pc-remote-0x9207-controls-and-remote-keypad.md) | 2026-12-02 | Stock PC Remote `0x9207` controls and a RAM-only "remote keypad" in QEMU `sony-a6400` |  | corrects an earlier static reading that listed `0x19` as reachable by no control code. |
+| [E0826](../evidence/0826-qemu-pc-remote-live-view-jpeg-producer-and-lvq-plus.md) | 2026-12-03 | PC Remote live-view JPEG producer in QEMU `sony-a6400`, and the LVQ+ quality mod |  |  |
 | [E2766](../evidence/2766-mlv2-a7c-settextdirect-and-setmode-plt-offsets.md) | 2026-11-30 | Mod Loader v2 `a7c` target: the `setTextDirect` and `setMode` PLT offsets were 0x40 too low |  | Corrects the two `SET_TEXT` / `SET_MODE` rows of |
 | [E2768](../evidence/2768-ilce-7rm3a-mod-loader-v2-port.md) | 2026-12-01 | ILCE-7RM3A 8.2.6.0: Mod Loader v2 `ilce_7rm3a` target; the five sites `tools/fw_profiles` left to a person, proved from the 7RM3A files; guard, shim, core and WiFiSync load checked in Unicorn |  |  |
 | [E2770](../evidence/2770-zve10-202-mod-loader-v2-target-and-two-hand-resolved-sites.md) | 2026-12-01 | ZV-E10 2.02 Mod Loader v2 target `zv_e10`: the two sites the profile tool left to a person, resolved offline |  |  |

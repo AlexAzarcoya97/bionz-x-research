@@ -3586,6 +3586,24 @@
       ],
       "inactive_claims": []
     },
+    "mod.liveview-quality": {
+      "area": "mods",
+      "name": "LVQ+ live-view quality (lvqguard)",
+      "kind": "module",
+      "address": null,
+      "aliases": [
+        "lvqguard",
+        "LVQ+",
+        "liveview_quality",
+        "SET_PATH",
+        "0xFFFFC002"
+      ],
+      "anchor": "mods.md#mod-liveview-quality",
+      "active_claims": [
+        "C944"
+      ],
+      "inactive_claims": []
+    },
     "mod.bitrate-boost": {
       "area": "mods",
       "name": "Bitrate Boost",
@@ -18196,6 +18214,15 @@
         "kind": "frontier",
         "id": "F01",
         "file": "0821-ilce-6400-f01-osal-uipc-oops-from-caif-frame-lengths.md"
+      }
+    ],
+    "E0826": [
+      {
+        "area": "mods",
+        "kind": "claim",
+        "id": "C944",
+        "file": "0826-qemu-pc-remote-live-view-jpeg-producer-and-lvq-plus.md",
+        "status": "verified-offline"
       }
     ],
     "E1777": [
@@ -47936,6 +47963,11 @@
     ],
     "0821-ilce-6400-f01-osal-uipc-oops-from-caif-frame-lengths.md": [
       "qemu-a6400"
+    ],
+    "0826-qemu-pc-remote-live-view-jpeg-producer-and-lvq-plus.md": [
+      "mods",
+      "qemu-a6400",
+      "usb-emulated"
     ],
     "1777-avcam-compound-imaging-and-lens-correction.md": [
       "qemu-a6400"
