@@ -11,7 +11,7 @@ mod loader writing `config/` on-device cannot use `.smod/` (see
 ```
 SD/PRIVATE/SMOD/
   config/            # payload.elf's own persistent configuration storage
-  boot_safemode       # "0" | "1" | "-1" -- read and enforced by payload.elf
+  boot_safemode      # "0" | "1" | "-1" -- read and enforced by payload.elf
   mods/              # .mod files
   tools/             # PROPOSAL -- see below
 ```
@@ -20,6 +20,11 @@ SD/PRIVATE/SMOD/
 
 `payload.elf`'s own persistent configuration storage. Format and per-mod
 layout are its own concern.
+
+On **RO-raw SD** devices (such as `a6400`), Linux cannot safely write-mount
+the SD card directly; persisting config changes on-device requires either a
+camera-local writable store (e.g. under `/setting/`) or a verified
+camera-service write path rather than direct POSIX writes to `SD/PRIVATE/SMOD/`.
 
 ## `boot_safemode`
 
@@ -30,10 +35,14 @@ layout are its own concern.
 | `-1` | Mods disabled **until manually cleared** |
 
 Enforced by `payload.elf` itself, not the SD ELF Loader -- intentionally;
-the loader always runs `payload.elf` regardless of this value. Same
-existence-plus-`1` flag rule as `PRIVATE/SBOOT/boot/`'s flags doesn't apply here
+the loader always runs `payload.elf` regardless of this value. The
+existence-plus-`1` flag rule from `PRIVATE/SBOOT/boot/` does not apply here
 since this is a three-value field, not a plain on/off flag; an unparseable
 value defaults to `0`, never to an active value.
+
+Note that on RO-raw SD devices, resetting `boot_safemode` from `1` back to
+`0` cannot be done via direct Linux SD writes; single-boot safemode on those
+devices would need a local flag or camera-service write path.
 
 ## `mods/`
 
