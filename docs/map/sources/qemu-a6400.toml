@@ -13,7 +13,7 @@ reviewed = "2026-12-01"
 deep_reviewed = ["E0521", "E0522:qemu", "E0524:reproducible", "E0525:qemu", "E0526:qemu", "E0527:real", "E0527:task43",
   "E0528", "E0529", "E0530:qemu", "E0531", "E0532:qemu", "E0533:qemu", "E0534:qemu", "E0535-E0544",
   "E0549-E0551", "E0553", "E0557", "E0561", "E0563-E0569", "E0571-E0574", "E0591",
-  "E0614-E0618", "E0636", "E0637", "E0638-E0642", "E0644", "E0650", "E0651", "E0652", "E0665", "E0700", "E0705", "E0706", "E0715", "E0729", "E0757:dfe", "E0785", "E0786", "E0789:qemu-f01", "E0791", "E0812:ilce-7rm4a", "E0813:ilce-7rm4a", "E0816", "E0817:qemu-iif1", "E0819", "E0820:ilce-7rm4a", "E0820:qemu-pc-remote", "E0821"]
+  "E0614-E0618", "E0636", "E0637", "E0638-E0642", "E0644", "E0650", "E0651", "E0652", "E0665", "E0700", "E0705", "E0706", "E0715", "E0729", "E0757:dfe", "E0785", "E0786", "E0789:qemu-f01", "E0791", "E0812:ilce-7rm4a", "E0813:ilce-7rm4a", "E0816", "E0817:qemu-iif1", "E0819", "E0820:ilce-7rm4a", "E0820:qemu-pc-remote", "E0821", "E0822"]
 records = [
   "E0791",
   "E0789:qemu-f01",
@@ -493,6 +493,7 @@ records = [
   "E0820:ilce-7rm4a",
   "E0820:qemu-pc-remote",
   "E0821",
+  "E0822",
   "E2005",
   "E2006",
   "E2007",
@@ -2947,8 +2948,8 @@ evidence = ["E1973"]
 id = "C216"
 entities = ["qemu.board", "qemu.display"]
 status = "verified-offline"
-text = "Opt-in Cxd90045RcrawIdtState DDR-B (0x80000000..0xBF800000, pure physical rcraw_pa_valid()) cRAW2 compression, synchronous idtsa ch2-ch4 completion, and CAIF 2000 us inter-message spacing with sony_a6400_sm_in_pulse deferral enable offline WBI RAW+JPEG capture+reopen (DSC00001.ARW 6048x4024 + DSC00001.JPG 6000x4000, after_shutter settle_s=20.0, MAE=6.104 <= 12; 148 tests, 0 failures, 3 skipped; rebuilt qemu-system-arm 46c4e9f2...) while preserving L0105/L0108/L0128b default-machine baselines."
-evidence = ["E0789:qemu-f01"]
+text = "Opt-in Cxd90045RcrawIdtState DDR-B (0x80000000..0xBF800000, pure physical rcraw_pa_valid()) cRAW2 compression, synchronous idtsa ch2-ch4 completion, and CAIF 2000 us inter-message spacing with sony_a6400_sm_in_pulse deferral enable offline WBI RAW+JPEG capture+reopen (DSC00001.ARW 6048x4024 + DSC00001.JPG 6000x4000, after_shutter settle_s=20.0, MAE=6.104 <= 12; 148 tests, 0 failures, 3 skipped; rebuilt qemu-system-arm 46c4e9f2...) while preserving L0105/L0108/L0128b default-machine baselines. E0822: this verified the ARW file and geometry, not its pixels; until E0822 the strip decoded to noise, because the ARW strip is the FE AIF cRAW2 buffer (not CompressRaw output) and the model filled it with 16-bit values (C8862)."
+evidence = ["E0789:qemu-f01", "E0822"]
 
 [[claim]]
 id = "C973"
@@ -5748,8 +5749,8 @@ id = "F01"
 title = "Stock playback, still capture and remaining controls in QEMU"
 state = "open"
 entities = ["qemu.board", "qemu.display"]
-evidence = ["E0591", "E0650", "E0651", "E0652", "E0715", "E0785", "E0786", "E0789:qemu-f01", "E0821"]
-next = "Stock WBI 2a playback, 2b Format, 2c JPEG and RAW+JPEG capture+reopen, and 2d XAVC S movie are verified offline, and both pre-CamPig1 CAIF/idtsa timing races are fixed; the kernel Oopses E0789 left open are reattributed by E0821 (osal_uipc/free_cb: the CAIF frame-length overrun, now padded by default; nfc_rsrc_event_/__migrate_enable: the NFC RF-detect deadline of E9278, now set by build_wbi_env); remaining F01 work covers additional modes/controls and residual multi-run capture stress flakiness."
+evidence = ["E0591", "E0650", "E0651", "E0652", "E0715", "E0785", "E0786", "E0789:qemu-f01", "E0821", "E0822"]
+next = "Stock WBI 2a playback, 2b Format, 2c JPEG and RAW+JPEG capture+reopen (ARW pixels decode to the model's bars since E0822), and 2d XAVC S movie are verified offline, and both pre-CamPig1 CAIF/idtsa timing races are fixed; the kernel Oopses E0789 left open are reattributed by E0821 (osal_uipc/free_cb: the CAIF frame-length overrun, now padded by default; nfc_rsrc_event_/__migrate_enable: the NFC RF-detect deadline of E9278, now set by build_wbi_env); remaining F01 work covers additional modes/controls and residual multi-run capture stress flakiness."
 
 [[hazard]]
 id = "H01"
@@ -6959,6 +6960,13 @@ entities = ["qemu.board", "qemu.submicro"]
 status = "verified-offline"
 text = "ILCE-6400 2.00 av-cam has the ILCE-7RM4A CAIF receive code at -0x45F8C (SIO read called at 0x63A5C7EA into 0x63A5C43C; overrunning copy stores 0x63A5B93C, 0x63A5B966, 0x63A5B96C) and an osal_uipc.ko whose allocator differs only by 4- or 8-byte function shifts, so the model's 20 B (3,0) and 14 B (3,12) capture frames overrun the fblock pool here too. F01 JPEG captures with NFC_RFDET_IDLE=1 under a passive allocator-mirroring TCG plugin: without the change 5/5 overran, 4/5 corrupted the free list, 2/5 stalled with no file and 2/5 Oopsed in osal_uipc after the press (PC 0xa5a5a5a4 / LR free_cb+0x29c, the E0789 f01-raw-jpeg-review signature; osal_lock <- vpool_alloc); with the frames sent as 24 B 0 overruns, 0 Oopses and a valid JPG in 5/5 (caif-capture-sync=on), 6/6 (lengths only, timing default) and 6/6 (this change), and 3/3 without the plugin. With CAIF_FRAME_PAD=0 on the final build the overrun returned (3/3 under the plugin) and a plugin-free run Oopsed with PC __k_is_user_cb+0x10/0x3c <- free_cb in uipc_dumper (the E0789 f01-raw-jpeg-final PC). ILCE-7RM4A E0820 recipe on the final build: 2/2 JPG, pool intact. caif-frame-pad, a startup property now default on (CAIF_FRAME_PAD=0 reproduces the overrun), carries the padding for every body. E0789's nfc_rsrc_event_/__migrate_enable Oopses are E9278's NFC deadline, not this cause. The real frame lengths are not known."
 evidence = ["E0821"]
+
+[[claim]]
+id = "C8862"
+entities = ["qemu.board", "qemu.a7rm4a-boot"]
+status = "verified-offline"
+text = "In a RAW+JPEG still capture on ILCE-6400 2.00 and ILCE-7RM4A 1.13 the ARW strip (ARW 2.3, Compression 32767) is the FE AIF cRAW2 buffer: 1 byte per pixel, row pitch = RAW width, 1 MiB-aligned base (ILCE-6400 6048 x 4024 at 0x96000000; ILCE-7RM4A 9600 x 6376 at 0x8EC00000), written through several still channels on the same buffer (whole frame or halves, vertical stripes at 32-byte offsets, every 3rd or 5th row). RCRAW CompressRaw (0xF3030000) executes no command during these captures. The model wrote 16-bit Bayer bars per channel (and skipped channels over 6000 lines), so the ARWs decoded to noise (LibRaw: 45 and 54 distinct values). The FE AIF model now records the frame of each buffer at every frame event (from the channel with the most lines, then the smallest pitch) and fills every still channel that starts inside a recorded frame by address from one cRAW2 image of eight RGGB colour bars (black 512, bar level 12116 through the 0x7010 tone curve 8000/10400/12900/14100 both bodies write). RAW+JPEG captures on both bodies then write ARWs that LibRaw 0.22.2 decodes to the bars with every pixel 512 or 12116, matching the camera JPG. The image is synthetic; the purpose of the ILCE-7RM4A's second buffer at 0x8B000000 is not known."
+evidence = ["E0822"]
 
 [[claim]]
 id = "C7950"
