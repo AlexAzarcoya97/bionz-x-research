@@ -429,7 +429,9 @@ entry in the emulator, or a read of entry 19 on a camera.
 
 [I] Superseded by the next subsection: the search above looked for raw
 HMAX/VMAX values, but SGC0 stores them minus one and packed into one word.
-The mode-18 patch left that word unchanged because it holds mode 0 timing (see below).
+In F0/F1 (no card) `0xfc0a1120` was written only at boot, with the mode-0 word
+`0x01a30b2b`, so the mode-18 patch could not change it. With a card inserted,
+live view re-programs it with mode-18 timing (`run17J1`, below).
 
 ### SGC0 timing register (2026-12-03, runs `run17I0`/`run17I1`)
 
@@ -476,13 +478,66 @@ IMX sensor's own VMAX is this register, or is sent over the sensor serial link
 from the same block, is still open. The movie modes (19 and the other
 HMAX-455 modes) were not reached, so their write was not observed.
 
+### Card, movie recording and live-view SGC0 (2026-12-03, runs `run17J0`/`run17J1`)
+
+[C] Getting MOVIE to start (`run17J0`, stock image; first-boot wizard; fresh
+4 GiB SDHC image hot-attached over QMP; probes as in `run17I*`):
+- The camera menu lists the virtual card as **Slot 2**. Format → Slot 1 is greyed
+  out and Slot 2 is selectable.
+  - Format → Slot 2 → Enter shows "Formatting memory card...".
+  - The guest logs `emmc_trim() failed` three times, then a re-mount
+    (`mmca10: p1`).
+  - The image now holds the camera's own tree: `PRIVATE/SONY/SONYCARD.IND`,
+    `PRIVATE/M4ROOT/...`, `PRIVATE/AVCHD/BDMV/...` and `AVF_INFO/...`.
+- Rec. Media Settings → Prioritize Rec. Media starts at Slot 1. That is why
+  earlier runs showed "No memory card. Cannot record movie. Slot 1". After
+  switching it to Slot 2, the shooting screen shows the slot-2 icon and 440 shots.
+- MOVIE with the default XAVC S HD 60p 50M shows "Cannot record in this recording
+  setting ... SDXC Class10 or UHS-I/UHS-II ... Slot 2".
+- After switching to File Format AVCHD, Record Setting 60i 17M (FH), MOVIE starts
+  recording. The OSD shows `REC`, `AVCHD 60i FH`, slot 2, 33 min left, and audio
+  meters.
+  - The counter stays at `0:00`, and no clip is written to `STREAM`.
+  - Stopping clears the whole OSD to the green background.
+  - So the recording pipeline does not run on this emulator. AVCHD on this area
+    setting offers 60i only.
+
+[C] SGC0 during live view and movie start:
+- With the card in, `DrvSgc0Start` → `0x63ce9128` runs about 320 times in J0
+  (109 in J1). Except for the boot calls, every call carries `H = 455`,
+  `V = 2640` (block byte `+0x0a = 03`), i.e. the mode-18 timing. The register
+  reads `0x01c60a4f`.
+  - Between calls the register reads back `0x00800080`, then the setters write
+    `0x00800a4f`, then `0x01c60a4f`.
+  - The press of MOVIE (AVCHD 60i) causes one more call with the same 455/2640.
+    In this setting, movie and live view use the same sensor timing.
+- `run17J1` (`AVCAM_MODE_VMAX=18=3300`, same steps up to card attach, no menu):
+  every live-view call carries `V = 0xce4` (3300), and the register is written
+  `0x01c60ce3` 109 times. The boot calls still write the mode-0 word
+  `0x01a30b2b`.
+
+[I] So SGC0's line/frame counts follow the per-mode record of whichever mode
+is active:
+- mode 0 at boot;
+- mode 18 in P live view and in AVCHD 60i recording.
+
+Patching record `n` changes the register for mode `n` (two modes tested, two
+results). The live-view re-programming is seen only in runs with a card.
+Card admission restarts the capture pipeline, as on the ILCE-7RM4A
+([E0816](../evidence/0816-ilce-7rm4a-sd-slot-1-and-2-admitted-with-live-view-prerequisites.md)),
+which would explain why. This was not isolated.
+
+Mode 19 (47.952 Hz) needs a 24p setting: XAVC S 24p, which asks for an SDXC
+card, or AVCHD 24p, which needs a 50/24p area setting. Neither was reached here.
+
 ## Next boundary
 
-1. Reach movie mode (format the virtual card in the camera menu, then MOVIE) and
-   check that `0xfc0a1120` takes the mode-19 timing `(455 − 1, 3300 − 1)`.
-   Then find the sensor serial-link writer that reads the same block
-   (`0x64326dc4` `+0x38`/`+0x3c`), and identify the second `DrvSgc0Start` call
-   (block byte `+0x0a = 05`).
+1. Reach a 24p movie setting to observe mode 19 on SGC0 (expected
+   `(455 − 1, 3300 − 1)` = `0x01c60ce3`). Two routes: an SDXC-sized virtual card
+   that the camera formats as exFAT, so that XAVC S 24p is accepted; or an area
+   setting that offers AVCHD 24p. Then find the sensor serial-link writer that
+   reads the same block (`0x64326dc4` `+0x38`/`+0x3c`), and map block byte
+   `+0x0a` (07/05/03) to modes.
 2. Find the function that indexes the record table (`0x63e0a318 + n * 0x540`)
    and map `n` to the movie/still modes; the `0xfc0bxxxx` writers are the first
    candidates.
