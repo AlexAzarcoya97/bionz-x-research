@@ -1155,6 +1155,56 @@ snapshot or its recorded test count.
 | [E2607](2607-avcam-binary64-vector-magnitude-kernel.md) | 2026-12-03 | Stock binary64 vector magnitude across finite and exceptional inputs |
 | [E2608](2608-avcam-binary64-square-root-rounding-and-trial-equality.md) | 2026-12-03 | Binary64 square-root rounding and the equal-trial boundary |
 | [E2609](2609-avcam-four-lane-color-correction-and-packed-score-publication.md) | 2026-12-03 | Four-lane color correction through packed score publication |
+| [E2610](2610-avcam-photometric-numeric-comparisons-and-subnormal-addition.md) | 2026-12-03 | Photometric number comparisons and a subnormal addition discrepancy |
+| [E2611](2611-avcam-yc-capture-calibration-selector.md) | 2026-12-03 | YC capture calibration selector and stored result |
+| [E2612](2612-avcam-packed-color-coordinate-limiting-and-reason-publication.md) | 2026-12-03 | Packed color-coordinate limiting, radius rounding and reason publication |
+| [E2613](2613-avcam-packed-color-strategy-record-selection.md) | 2026-12-03 | Packed color strategy record across all calibration selector bytes |
+| [E2614](2614-avcam-yc-capture-profile-layout-and-selector-field-production.md) | 2026-12-03 | Capture YC profile, layout and selector input fields |
+| [E2615](2615-avcam-binary64-addition-subtraction-and-stock-rounding.md) | 2026-12-03 | Stock binary64 addition and subtraction across normal and subnormal results |
+| [E2616](2616-avcam-signed-integer-conversion-to-binary64.md) | 2026-12-03 | Signed 64-bit integer conversion to binary64 |
+| [E2617](2617-avcam-yc-q4-gains-for-matrix-and-signed-coefficients.md) | 2026-12-03 | Q4 gain scaling of unsigned and signed YC coefficients |
+| [E2618](2618-avcam-panorama-extent-alignment-and-two-stitch-descriptors.md) | 2026-12-03 | Panorama extent alignment and publication of two stitch descriptors |
+| [E2619](2619-avcam-binary64-multiplication-in-photographic-vector-lengths.md) | 2026-12-03 | Binary64 multiplication in photographic vector lengths |
+| [E2620](2620-avcam-binary32-software-square-root-rounding-and-caller-conditions.md) | 2026-12-03 | Binary32 software square root and caller conditions |
+| [E2622](2622-avcam-panorama-block-alignment-containment-and-geometry-publication.md) | 2026-12-03 | Panorama block alignment, rectangle containment and geometry publication |
+| [E2623](2623-avcam-yc-lens-shading-curve-resampling.md) | 2026-12-03 | In-place resampling of four YC lens-shading curves |
+| [E2626](2626-avcam-reconcile-implicit-s4-function-upgrades.md) | 2026-12-03 | Reconcile 34 repeated S9R function promotions |
+| [E2628](2628-avcam-yc-shading-coefficient-rescaling.md) | 2026-12-03 | Rescaling five signed YC shading coefficients |
+| [E2629](2629-avcam-binary64-division-in-photographic-color-powers.md) | 2026-12-03 | Binary64 division inside the photographic color transform |
+| [E2630](2630-avcam-yc-shading-rescaling-and-calibration-bank-publication.md) | 2026-12-03 | YC shading coefficient rescaling and calibration-bank publication |
+| [E2633](2633-avcam-q13-photographic-color-powers-and-packed-halfwords.md) | 2026-12-03 | Q13 photographic color powers and packed halfwords |
+| [E2634](2634-avcam-binary64-exponent-scaling-and-power-kernel-returns.md) | 2026-12-03 | Binary64 exponent scaling and power-kernel returns |
+| [E2635](2635-avcam-yc-shading-coefficient-producer-to-bank-publication.md) | 2026-12-03 | Stock YC shading coefficient production through bank publication |
+| [E2636](2636-avcam-yc-shading-halfword-ratios-and-bank-publication.md) | 2026-12-03 | YC shading rescaling with halfword ratios |
+| [E2637](2637-avcam-yc-companion-shading-coefficient-writers.md) | 2026-12-03 | Companion shading parent through both coefficient writers |
+| [E2639](2639-avcam-word-quotient-and-remainder-in-photographic-coordinate-calls.md) | 2026-12-03 | Unsigned word quotient and remainder in photographic arithmetic |
+| [E2640](2640-avcam-yc-four-knot-shading-scale-through-companion-return.md) | 2026-12-03 | Four-knot shading scale through companion return |
+| [E2641](2641-avcam-yc-shading-packer-clipping-and-bank-publication.md) | 2026-12-03 | YC shading coefficient packing, clipping and bank publication |
+| [E2642](2642-avcam-yc-mode-zero-shading-coordinator.md) | 2026-12-03 | Mode-zero shading coordination from scale selection to final records |
+| [E2643](2643-avcam-yc-shading-coordinator-native-writer-and-clear-returns.md) | 2026-12-03 | YC shading coordinator writer and clear returns |
+| [E2645](2645-avcam-panorama-binary32-ceiling.md) | 2026-12-03 | Binary32 ceiling in panorama coordinate calculation |
+| [E2646](2646-avcam-panorama-endpoint-widths-and-residual-extent.md) | 2026-12-03 | Panorama endpoint widths and residual extent |
+| [E2647](2647-avcam-panorama-crop-origin-and-complete-descriptor-return.md) | 2026-12-03 | Panorama crop coordinates and descriptor publication through the original return |
+| [E2648](2648-avcam-panorama-word-coordinate-and-extent-conversion.md) | 2026-12-03 | Word-sized panorama origins and alignment of rectangle extents |
+| [E2649](2649-avcam-yc-shading-dual-width-unequal-positive-caller-returns.md) | 2026-12-03 | YC shading packer with unequal positive widths |
+| [E2650](2650-avcam-yc-shading-dual-width-override-and-bank-publication.md) | 2026-12-03 | YC dual-width shading override and bank publication |
+| [E2651](2651-avcam-yc-shading-dual-width-arithmetic-and-native-return.md) | 2026-12-03 | YC dual-width shading arithmetic and native return |
+| [E2654](2654-avcam-yc-shading-coordinator-descriptors-and-native-result.md) | 2026-12-03 | YC shading descriptor widths and coordinator return values |
+| [E2655](2655-avcam-yc-shading-synchronous-handoff-and-asynchronous-mode-selection.md) | 2026-12-03 | Synchronous and asynchronous YC shading call selection |
+| [E2656](2656-avcam-ordinary-yc-shading-mode-selector-at-both-callers.md) | 2026-12-03 | Ordinary YC shading mode selection at both callers |
+| [E2657](2657-avcam-photographic-color-coordinate-strategies-through-limiter-and-publication.md) | 2026-12-03 | Photographic color-coordinate strategies through selection, limiter return and publication |
+| [E2658](2658-avcam-color-coordinate-selectors-three-and-four-and-color-correction-handoff.md) | 2026-12-03 | Color-coordinate selectors 3 and 4 through publication and the color correction handoff |
+| [E2659](2659-avcam-panorama-stock-pitches-crop-origins-and-signed-division.md) | 2026-12-03 | Stock panorama pitches, crop origins, and signed division |
+| [E2660](2660-avcam-color-coefficient-vectors-q8-blends-and-sample-corrections.md) | 2026-12-03 | Eight-lane color coefficient blends and their two correction sources |
+| [E2661](2661-avcam-photographic-coordinate-selection-limiting-and-gain-publication.md) | 2026-12-03 | Stock photographic coordinate selection, limiting and gain publication |
+| [E2662](2662-avcam-color-coefficient-publication-and-three-valued-selector.md) | 2026-12-03 | Eight color coefficient outputs, Q16 history and the three-valued selector |
+| [E2663](2663-avcam-capture-mode-one-and-two-color-coordinate-providers.md) | 2026-12-03 | Mode 1 and 2 color coordinates through the original selector return |
+| [E2664](2664-avcam-capture-mode-coordinate-weights-and-optical-adjustment.md) | 2026-12-03 | Coordinate weights and optical adjustment in capture modes 20 and 21 |
+| [E2665](2665-avcam-photographic-color-matrix-selection-and-dual-publication.md) | 2026-12-03 | Photographic color matrix selection and publication to two records |
+| [E2666](2666-avcam-producer-selected-mode-three-color-coefficients.md) | 2026-12-03 | Calibration banks and weighted color coefficients in mode 3 |
+| [E2667](2667-avcam-photographic-matrix-row-selector.md) | 2026-12-03 | Photographic matrix row selection through three original call sites |
+| [E2668](2668-avcam-photometric-grid-vectors-through-exposure-adjustment-return.md) | 2026-12-03 | Photometric grid vectors through exposure adjustment and native return |
+| [E2669](2669-avcam-photographic-matrix-set-publication.md) | 2026-12-03 | Photographic matrix-set publication through the registered stock entry |
 | [E1790](1790-avcam-main-yc-jpeg-request.md) | 2026-11-28 | Two original JPEG selectors and an exact source-format correction for the Main YC registrar. |
 | [E1789](1789-avcam-apsc-and-frame-size-crop.md) | 2026-11-28 | Original crop computation, checker gates and three named camera-setting diagnostics. |
 | [E1788](1788-avcam-color-lut-and-gamma-inverse.md) | 2026-11-28 | Original per-node color LUT packing and local inverse gamma interpolation against independent scalar formulas. |
