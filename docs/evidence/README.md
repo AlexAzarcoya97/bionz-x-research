@@ -1133,6 +1133,8 @@ snapshot or its recorded test count.
 | [E2586](2586-avcam-makernote-halfword-rescaling-and-binary32-position-copy.md) | 2026-12-03 | MakerNote halfword rescaling and binary32 position construction |
 | [E2587](2587-avcam-color-lane-coefficient-and-signed-calibration-interpolation.md) | 2026-12-03 | Color-lane coefficient and signed calibration interpolation |
 | [E2588](2588-avcam-metering-resolver-construction-and-rectangle-override.md) | 2026-12-03 | Metering resolver construction, rectangle selection and extent override |
+| [E2589](2589-avcam-metering-five-coefficient-calibration-and-submode-selection.md) | 2026-12-03 | Metering calibration selection and the five binary32 coefficients |
+| [E2590](2590-avcam-metering-configuration-installation-and-preset-rectangles.md) | 2026-12-03 | Metering configuration installation and three preset rectangles |
 | [E1790](1790-avcam-main-yc-jpeg-request.md) | 2026-11-28 | Two original JPEG selectors and an exact source-format correction for the Main YC registrar. |
 | [E1789](1789-avcam-apsc-and-frame-size-crop.md) | 2026-11-28 | Original crop computation, checker gates and three named camera-setting diagnostics. |
 | [E1788](1788-avcam-color-lut-and-gamma-inverse.md) | 2026-11-28 | Original per-node color LUT packing and local inverse gamma interpolation against independent scalar formulas. |

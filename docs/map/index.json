@@ -1455,7 +1455,9 @@
         "C2561",
         "C2577",
         "C2578",
-        "C2588"
+        "C2588",
+        "C2589",
+        "C2590"
       ],
       "inactive_claims": []
     },
@@ -4045,7 +4047,9 @@
         "C805",
         "C806",
         "C807",
-        "C808"
+        "C808",
+        "C809",
+        "C810"
       ],
       "inactive_claims": [
         "R06",
@@ -27980,6 +27984,38 @@
         "status": "verified-offline"
       }
     ],
+    "E2589": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2589",
+        "file": "2589-avcam-metering-five-coefficient-calibration-and-submode-selection.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C809",
+        "file": "2589-avcam-metering-five-coefficient-calibration-and-submode-selection.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2590": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2590",
+        "file": "2590-avcam-metering-configuration-installation-and-preset-rectangles.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C810",
+        "file": "2590-avcam-metering-configuration-installation-and-preset-rectangles.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2701": [
       {
         "area": "qemu-a6400",
@@ -41424,6 +41460,14 @@
       "qemu-a6400"
     ],
     "2588-avcam-metering-resolver-construction-and-rectangle-override.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2589-avcam-metering-five-coefficient-calibration-and-submode-selection.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2590-avcam-metering-configuration-installation-and-preset-rectangles.md": [
       "imaging-pipeline",
       "qemu-a6400"
     ],

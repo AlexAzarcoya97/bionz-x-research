@@ -1107,6 +1107,8 @@ records = [
   "E2586",
   "E2587",
   "E2588",
+  "E2589",
+  "E2590",
 ]
 
 [[entity]]
@@ -8218,3 +8220,17 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "The original resolver constructors and virtual getter bind the metering configuration to its rectangle. Both extracts reproduce 4,050 observed and 4,050 hook-free method returns with complete local instruction coverage for the three owners."
 evidence = ["E2588"]
+
+[[claim]]
+id = "C809"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The original metering configuration object selects among thirty photographic parameter getters. The two metering methods reproduce the five coefficients, mode-specific defaults and preserved lanes through their native returns."
+evidence = ["E2589"]
+
+[[claim]]
+id = "C810"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "A constructed stock configuration installs all 184 input bytes, and the original virtual caller returns the expected preset rectangle. The installed fields reach the original metering resolver. Each stock extraction reproduces 918 cases per observation mode."
+evidence = ["E2590"]
