@@ -1063,6 +1063,96 @@ snapshot or its recorded test count.
 | [E2514](2514-avcam-yc-byte-and-halfword-calibration-interpolators.md) | 2026-12-02 | YC byte and halfword calibration interpolation |
 | [E2515](2515-avcam-yc-four-knot-calibration-record-composition.md) | 2026-12-02 | Four-knot YC calibration record composition |
 | [E2516](2516-avcam-reciprocal-color-table-reader-and-pair-normalization.md) | 2026-12-02 | Reciprocal color table reader and pair normalization |
+| [E2518](2518-avcam-yc-aperture-gain-calibration-and-adjusted-word.md) | 2026-12-02 | YC aperture gain from calibration to the adjusted word |
+| [E2519](2519-avcam-color-table-length-and-paired-endpoint-corrections.md) | 2026-12-02 | Color table length and paired endpoint corrections |
+| [E2520](2520-avcam-panorama-aspect-fit-and-native-side-selection.md) | 2026-12-02 | Panorama aspect fit and native side selection |
+| [E2521](2521-avcam-yc-sharpening-parent-through-gain-and-byte-publication.md) | 2026-12-02 | Sharpening gain and byte publication through the original parent |
+| [E2522](2522-avcam-yc-sharpening-predicate-and-rounded-final-gain.md) | 2026-12-02 | Sharpening predicate and rounded final gain |
+| [E2523](2523-avcam-yc-sharpening-profile-and-inline-calibration-modes.md) | 2026-12-02 | Sharpening profile and inline calibration modes |
+| [E2524](2524-avcam-yc-sharpening-six-mode-parent-return.md) | 2026-12-02 | Sharpening gain and byte outputs for all six ordinary modes |
+| [E2525](2525-avcam-color-pair-threshold-width-and-calibrated-slopes.md) | 2026-12-02 | Color-pair threshold widths and calibrated slopes |
+| [E2526](2526-avcam-color-dispatcher-return-through-endpoint-normalization.md) | 2026-12-02 | Color dispatcher return through endpoint normalization |
+| [E2527](2527-avcam-rounded-color-calibration-slope-and-original-paired-calls.md) | 2026-12-03 | Rounded color calibration slopes at the three original call sites |
+| [E2528](2528-avcam-attribution-limits-for-five-image-geometry-tags.md) | 2026-12-03 | Attribution limits for five fixed image-geometry tags |
+| [E2529](2529-avcam-color-scalar-packing-and-finite-powered-returns.md) | 2026-12-03 | Scalar packing through rounded and saturated color returns |
+| [E2530](2530-avcam-yc-acmp-mode-and-calibration-bucket-selection.md) | 2026-12-03 | YC CalcAcmp output fields across six ordinary modes |
+| [E2531](2531-avcam-forward-color-calibration-through-three-photographic-callers.md) | 2026-12-03 | Forward color calibration through three photographic callers |
+| [E2532](2532-avcam-inverse-color-calibration-widths-segments-and-caller-stores.md) | 2026-12-03 | Inverse color calibration widths, segment selection and caller stores |
+| [E2533](2533-avcam-inverse-color-projection-normalization-and-matrix.md) | 2026-12-03 | Inverse color lookup through piecewise, table and matrix projection |
+| [E2534](2534-avcam-autofocus-rectangle-assignment-and-history-copies.md) | 2026-12-03 | Autofocus rectangle assignment and history copies |
+| [E2535](2535-avcam-photographic-report-operands-and-tag-attribution.md) | 2026-12-03 | Recording and proxy geometry reports and six unresolved photographic tags |
+| [E2536](2536-avcam-noise-reduction-profile-and-repeated-knot-outputs.md) | 2026-12-03 | Noise-reduction profiles, repeated knots and fixed-bank outputs |
+| [E2537](2537-avcam-yc-acmp-native-entry-and-photographic-callers.md) | 2026-12-03 | Native CalcAcmp entry and both photographic caller windows |
+| [E2538](2538-avcam-yc-coring-clamp-publication-through-both-photographic-callers.md) | 2026-12-03 | YC coring publication through both photographic callers |
+| [E2539](2539-avcam-yc-scalar-sync-and-cap-coring-coefficient-returns.md) | 2026-12-03 | Scalar, SYNC and CAP-adjust YC coring coefficients |
+| [E2540](2540-avcam-af-rectangle-overlap-and-inclusive-point-membership.md) | 2026-12-03 | Autofocus rectangle overlap and inclusive point membership |
+| [E2541](2541-avcam-signed-division-and-two-call-interpolation.md) | 2026-12-03 | Signed division and two-call interpolation |
+| [E2542](2542-avcam-sharpening-enable-low-pass-and-mask-records.md) | 2026-12-03 | Sharpening enable, low-pass and mask records in both photographic callers |
+| [E2543](2543-avcam-lim28-capture-threshold-decision-and-publication.md) | 2026-12-03 | Lim28 capture threshold decision and publication |
+| [E2544](2544-avcam-af-position-copy-and-calibrated-direction.md) | 2026-12-03 | AF position copy and calibrated direction selection |
+| [E2545](2545-avcam-q12-lane-classifiers-and-signed-offsets.md) | 2026-12-03 | Q12 lane classes and signed offsets in the original record producer |
+| [E2546](2546-avcam-complemental-person-rectangle-and-face-exports.md) | 2026-12-03 | ComplementalPerson rectangle availability and face and body exports |
+| [E2547](2547-avcam-yc-capture-classifier-and-pair-publication.md) | 2026-12-03 | YC capture classification, threshold interpolation and pair publication |
+| [E2548](2548-avcam-yc-iris-brackets-and-red-blue-coefficient-seeds.md) | 2026-12-03 | YC iris brackets and red and blue coefficient seeds |
+| [E2549](2549-avcam-movie-noise-reduction-selector-and-coefficient-records.md) | 2026-12-03 | Movie noise-reduction selector, calibration pairs and coordinates |
+| [E2550](2550-avcam-signed-autofocus-frame-containment-scale-and-placement.md) | 2026-12-03 | Signed autofocus frame containment, scale, placement and square sizing |
+| [E2551](2551-avcam-optical-distance-code-and-signed-coordinate-rescaling.md) | 2026-12-03 | Optical distance code and signed coordinate rescaling |
+| [E2552](2552-avcam-yc-signed-curves-and-wide-calibration-interpolation.md) | 2026-12-03 | Signed and wide YC calibration interpolation through original numerical callers |
+| [E2553](2553-avcam-optical-focal-pair-and-range-classification.md) | 2026-12-03 | Lens focal-range classification and rounded focal-pair publication |
+| [E2554](2554-avcam-signed-division-result-words-in-yc-calibration.md) | 2026-12-03 | Signed quotient and remainder return words in two YC calibration curves |
+| [E2555](2555-avcam-yc-signed-word-calibration-interpolation-and-publication.md) | 2026-12-03 | Signed-word YC calibration interpolation from bracket selection to publication |
+| [E2556](2556-avcam-recording-geometry-tag-at-packaged-reset.md) | 2026-12-03 | Recording geometry reports and the normal return at packaged reset |
+| [E2557](2557-avcam-chroma-noise-reduction-coefficient-producers.md) | 2026-12-03 | Chroma noise-reduction coefficient production in three stock callers |
+| [E2558](2558-avcam-chroma-noise-reduction-coefficient-production-to-native-return.md) | 2026-12-03 | Chroma noise-reduction calibration through the full stock return |
+| [E2559](2559-avcam-yc-chroma-noise-reduction-seven-mode-return.md) | 2026-12-03 | Chroma noise-reduction coefficients through the return in seven modes |
+| [E2560](2560-avcam-yc-chroma-noise-reduction-two-bank-calibration.md) | 2026-12-03 | Chroma noise-reduction calibration through both banks and the original return |
+| [E2561](2561-avcam-autofocus-sample-vote-and-selected-face-rectangle.md) | 2026-12-03 | Autofocus sample voting and selected-face rectangle publication |
+| [E2562](2562-avcam-optical-shading-center-signed-product-width.md) | 2026-12-03 | Signed product width in the two optical shading-center routines |
+| [E2563](2563-avcam-four-color-optical-shading-coordinates-and-consumer.md) | 2026-12-03 | Optical shading coordinates through the original four-color writers |
+| [E2564](2564-avcam-extended-optical-centers-through-four-color-layouts.md) | 2026-12-03 | Three- and four-output shading coordinates through the original writers |
+| [E2565](2565-avcam-shading-rate-selector-and-byte-column-layouts.md) | 2026-12-03 | Shading rate byte-column selection and complete four-caller publication |
+| [E2566](2566-avcam-shading-scale-and-four-color-coefficients.md) | 2026-12-03 | Scale selection and five-field shading coefficient publication |
+| [E2567](2567-avcam-movie-noise-reduction-six-output-lanes.md) | 2026-12-03 | Movie noise-reduction lane selection at all three original callers |
+| [E2568](2568-avcam-capture-limit-mode-output-and-history-publication.md) | 2026-12-03 | Capture limiter output fields and history publication |
+| [E2569](2569-avcam-shading-gain-curves-through-both-optical-callers.md) | 2026-12-03 | Calibrated shading gain curves through both optical callers |
+| [E2570](2570-avcam-rounded-weighted-shading-bank-through-parent-return.md) | 2026-12-03 | Rounded optical weighting in the original shading bank |
+| [E2571](2571-avcam-recursive-lens-shading-bank-through-both-optical-callers.md) | 2026-12-03 | Selector-two lens-shading curves, recursive update and gain application |
+| [E2572](2572-avcam-four-color-lens-shading-from-five-steering-values.md) | 2026-12-03 | Selector-three lens-shading banks from five steering values |
+| [E2573](2573-avcam-lens-mount-shading-profile-selection-and-knot-scaling.md) | 2026-12-03 | Lens-mount shading profile selection and knot scaling |
+| [E2574](2574-avcam-lens-shading-profile-search-and-bank-publication.md) | 2026-12-03 | Lens-shading profile search and four-bank publication |
+| [E2575](2575-avcam-makernote-history-order-and-complete-parent-returns.md) | 2026-12-03 | MakerNote history ordering and both initialized parent returns |
+| [E2576](2576-avcam-yc-knot-bracket-selection-and-capture-adjustment.md) | 2026-12-03 | YC calibration knot brackets and capture coefficient adjustment |
+| [E2577](2577-avcam-autofocus-sample-vote-through-rectangle-extent-decision.md) | 2026-12-03 | Autofocus rectangle extent decision at five photographic callers |
+| [E2578](2578-avcam-autofocus-candidate-selection-and-rectangle-publication.md) | 2026-12-03 | Autofocus candidate containment, nearest center and result publication |
+| [E2579](2579-avcam-lens-shading-calibration-thresholds-and-auxiliary-records.md) | 2026-12-03 | Lens-shading calibration thresholds and auxiliary record publication |
+| [E2580](2580-avcam-oneshot-face-list-population-and-exif-metadata.md) | 2026-12-03 | Stock Oneshot face-list population and the 390-byte EXIF records |
+| [E2582](2582-avcam-oneshot-exif-face-attributes-and-score.md) | 2026-12-03 | Oneshot face attribute selection and type-two EXIF records |
+| [E2583](2583-avcam-makernote-three-slot-history-order-and-payloads.md) | 2026-12-03 | Exact payload ordering in both three-slot MakerNote histories |
+| [E2584](2584-avcam-oneshot-exif-three-record-types-and-wrapper-returns.md) | 2026-12-03 | Three Oneshot face types and complete EXIF wrapper returns |
+| [E2585](2585-avcam-datadummy-exif-through-two-original-wrapper-returns.md) | 2026-12-03 | Stock DataDummy clearing and both EXIF wrapper returns |
+| [E2586](2586-avcam-makernote-halfword-rescaling-and-binary32-position-copy.md) | 2026-12-03 | MakerNote halfword rescaling and binary32 position construction |
+| [E2587](2587-avcam-color-lane-coefficient-and-signed-calibration-interpolation.md) | 2026-12-03 | Color-lane coefficient and signed calibration interpolation |
+| [E2588](2588-avcam-metering-resolver-construction-and-rectangle-override.md) | 2026-12-03 | Metering resolver construction, rectangle selection and extent override |
+| [E2589](2589-avcam-metering-five-coefficient-calibration-and-submode-selection.md) | 2026-12-03 | Metering calibration selection and the five binary32 coefficients |
+| [E2590](2590-avcam-metering-configuration-installation-and-preset-rectangles.md) | 2026-12-03 | Metering configuration installation and three preset rectangles |
+| [E2591](2591-avcam-metering-region-preset-descriptors-and-size-pairs.md) | 2026-12-03 | Metering region preset descriptors and size pairs |
+| [E2592](2592-avcam-metering-history-update-and-calibrated-distance.md) | 2026-12-03 | Metering history updates and calibrated point distance |
+| [E2593](2593-avcam-color-vector-weights-in-the-four-pair-reducer.md) | 2026-12-03 | Q8 color weights in the four-pair reducer |
+| [E2594](2594-avcam-still-image-size-parameter-requests-and-three-consumers.md) | 2026-12-03 | Still-image size parameter requests and three consumers |
+| [E2595](2595-avcam-still-raw-reference-dimensions-in-five-callers.md) | 2026-12-03 | Still RAW reference dimensions in five original callers |
+| [E2596](2596-avcam-still-image-dimension-descriptor-in-three-callers.md) | 2026-12-03 | Still-image dimension descriptor in three original callers |
+| [E2597](2597-avcam-five-still-crop-descriptors-and-eight-margin-fields.md) | 2026-12-03 | Five still-image crop descriptors and eight margin fields |
+| [E2598](2598-avcam-still-extent-width-predicate-and-native-context-producer.md) | 2026-12-03 | Still-image width predicate from context production through extent selection |
+| [E2599](2599-avcam-photographic-color-projection-and-ordinate-normalization.md) | 2026-12-03 | Photographic color projection and ordinate normalization |
+| [E2600](2600-avcam-eight-knot-photometric-exposure-correction.md) | 2026-12-03 | Eight-knot photometric exposure correction through both original callers |
+| [E2601](2601-avcam-photometric-correction-selection-and-publication.md) | 2026-12-03 | Exposure correction selection and publication through the original caller |
+| [E2602](2602-avcam-packaged-still-image-size-pairs-and-lookup-records.md) | 2026-12-03 | Packaged still-image size pairs and lookup records |
+| [E2603](2603-avcam-still-raw-q12-dimension-scaling.md) | 2026-12-03 | Still RAW dimensions after Q12 scaling |
+| [E2604](2604-avcam-two-axis-color-calibration-and-q18-conversion.md) | 2026-12-03 | Two-axis color calibration and unsigned Q18 conversion |
+| [E2606](2606-avcam-photometric-vector-length-and-coordinate-rounding.md) | 2026-12-03 | Photometric vector length and coordinate rounding |
+| [E2607](2607-avcam-binary64-vector-magnitude-kernel.md) | 2026-12-03 | Stock binary64 vector magnitude across finite and exceptional inputs |
+| [E2608](2608-avcam-binary64-square-root-rounding-and-trial-equality.md) | 2026-12-03 | Binary64 square-root rounding and the equal-trial boundary |
+| [E2609](2609-avcam-four-lane-color-correction-and-packed-score-publication.md) | 2026-12-03 | Four-lane color correction through packed score publication |
 | [E1790](1790-avcam-main-yc-jpeg-request.md) | 2026-11-28 | Two original JPEG selectors and an exact source-format correction for the Main YC registrar. |
 | [E1789](1789-avcam-apsc-and-frame-size-crop.md) | 2026-11-28 | Original crop computation, checker gates and three named camera-setting diagnostics. |
 | [E1788](1788-avcam-color-lut-and-gamma-inverse.md) | 2026-11-28 | Original per-node color LUT packing and local inverse gamma interpolation against independent scalar formulas. |
