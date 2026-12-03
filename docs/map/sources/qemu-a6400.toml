@@ -13,7 +13,7 @@ reviewed = "2026-12-01"
 deep_reviewed = ["E0521", "E0522:qemu", "E0524:reproducible", "E0525:qemu", "E0526:qemu", "E0527:real", "E0527:task43",
   "E0528", "E0529", "E0530:qemu", "E0531", "E0532:qemu", "E0533:qemu", "E0534:qemu", "E0535-E0544",
   "E0549-E0551", "E0553", "E0557", "E0561", "E0563-E0569", "E0571-E0574", "E0591",
-  "E0614-E0618", "E0636", "E0637", "E0638-E0642", "E0644", "E0650", "E0651", "E0652", "E0665", "E0700", "E0705", "E0706", "E0715", "E0729", "E0757:dfe", "E0785", "E0786", "E0789:qemu-f01", "E0791", "E0812:ilce-7rm4a", "E0813:ilce-7rm4a", "E0816", "E0817:qemu-iif1", "E0819", "E0820:ilce-7rm4a", "E0820:qemu-pc-remote", "E0821", "E0822", "E0823"]
+  "E0614-E0618", "E0636", "E0637", "E0638-E0642", "E0644", "E0650", "E0651", "E0652", "E0665", "E0700", "E0705", "E0706", "E0715", "E0729", "E0757:dfe", "E0785", "E0786", "E0789:qemu-f01", "E0791", "E0812:ilce-7rm4a", "E0813:ilce-7rm4a", "E0816", "E0817:qemu-iif1", "E0819", "E0820:ilce-7rm4a", "E0820:qemu-pc-remote", "E0821", "E0822", "E0823", "E0824"]
 records = [
   "E0791",
   "E0789:qemu-f01",
@@ -495,6 +495,7 @@ records = [
   "E0821",
   "E0822",
   "E0823",
+  "E0824",
   "E2005",
   "E2006",
   "E2007",
@@ -6987,8 +6988,8 @@ evidence = ["E0823"]
 id = "C8865"
 entities = ["qemu.a7rm4a-boot"]
 status = "open"
-text = "In 1 of 15 double-press runs on sony-a7rm4a (build 84c59738, E0822 before the rebase), a kernel Oops hits during the second capture (estimated from the guest clock of the other runs): NULL dereference at 0x63d0ef1a in an av-cam member function (this 0x642b7878, field +0x48 null; zero in an idle live-view dump), reached from IRQ 36 via liro isr_wrapper; only DSC00001.JPG is written. The event source and why the field is null are not identified."
-evidence = ["E0823"]
+text = "In 1 of 15 double-press runs on sony-a7rm4a (build 84c59738, E0822 before the rebase), a kernel Oops hits during the second capture (estimated from the guest clock of the other runs): NULL dereference at 0x63d0ef1a in an av-cam member function (this 0x642b7878, field +0x48 null; zero in an idle live-view dump), reached from IRQ 36 via liro isr_wrapper; only DSC00001.JPG is written. E0824 (inferred, not reproduced: 0 Oops in 16 runs with a passive TCG plugin): the IRQ 36 dispatcher 0x6377b020 copies matching delegates under lock 0x13 and calls them after unlocking, while the object teardown (0x637772c0..0x6377734e) clears +0x48 under the same lock; the method 0x63d0ef0c serves objects 0x642b6bb8 and 0x642b7878, each torn down and re-initialised during captures (17 teardowns per run, every one right after an IRQ 36 dispatch ends; 0 calls between teardown and re-initialisation in 136). A teardown on the other vCPU between the dispatcher's unlock and its call fits the Oops; -icount round-robin vCPU scheduling (QEMU 11.1.3, kick period 100 ms virtual) can widen that window. No emulator change."
+evidence = ["E0823", "E0824"]
 
 [[claim]]
 id = "C7950"
