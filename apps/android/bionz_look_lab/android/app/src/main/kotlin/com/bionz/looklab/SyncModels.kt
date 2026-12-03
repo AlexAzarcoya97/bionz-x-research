@@ -57,6 +57,72 @@ data class SyncConfig(
                 .putBoolean("arwInstantPreview", cfg.arwInstantPreview)
                 .apply()
         }
+
+        /**
+         * The card state of an earlier version is not carried over. Its
+         * Pause meant something else (revision 2). And a request for full
+         * files never outlives the app that took it: at the first start of
+         * another install ([install] changed: any APK put over this one),
+         * every file still asked for is dropped once, and Pause with them;
+         * the files that came stay. Called when the app or the sync starts
+         * (both on the main thread, so one of them does it).
+         */
+        fun migrateCardState(context: Context, install: String = installStamp(context)) {
+            val prefs = preferences(context)
+            val edit = prefs.edit()
+            var changed = false
+            if (prefs.getInt(KEY_CARD_REVISION, 0) < CARD_REVISION) {
+                edit.remove(KEY_PAUSED).putInt(KEY_CARD_REVISION, CARD_REVISION)
+                changed = true
+            }
+            if (prefs.getString(KEY_INSTALL, null) != install) {
+                val dropped = CardLedger.open(context) { it.dropAllRequests() }
+                if (dropped > 0) {
+                    android.util.Log.i("BionzSync", "New install ($install): $dropped files asked for by the earlier one dropped")
+                }
+                edit.remove(KEY_PAUSED).putString(KEY_INSTALL, install)
+                changed = true
+            }
+            // On disk before the sync reads the ledger.
+            if (changed) edit.commit()
+        }
+
+        /**
+         * What changes with every APK installed, the same build again
+         * included: when Android last installed or updated the app, with its
+         * version code (1 for every build of this app, so never enough
+         * alone). "" when Android does not say (requests are then dropped
+         * at the first start only).
+         */
+        fun installStamp(context: Context): String = try {
+            val info = context.packageManager.getPackageInfo(context.packageName, 0)
+            "${info.longVersionCode}:${info.lastUpdateTime}"
+        } catch (_: Exception) {
+            ""
+        }
+
+        private const val KEY_CARD_REVISION = "cardRevision"
+        private const val CARD_REVISION = 2
+        private const val KEY_INSTALL = "cardInstall"
+
+        /** The full-file downloads are paused (Pause): kept across restarts until Resume or Cancel. */
+        fun isPaused(context: Context) = preferences(context).getBoolean(KEY_PAUSED, false)
+
+        fun setPaused(context: Context, paused: Boolean) {
+            preferences(context).edit().putBoolean(KEY_PAUSED, paused).apply()
+        }
+
+        /** The phone's measured download speed, kept between syncs (ThroughputMeter). */
+        fun throughput(context: Context): ThroughputMeter {
+            val prefs = preferences(context)
+            return ThroughputMeter(
+                load = { prefs.getFloat(KEY_RATE, 0f).toDouble() },
+                save = { prefs.edit().putFloat(KEY_RATE, it.toFloat()).apply() }
+            )
+        }
+
+        const val KEY_PAUSED = "backlogPaused"
+        private const val KEY_RATE = "measuredBytesPerSec"
     }
 }
 
@@ -105,7 +171,13 @@ data class CameraStatus(
      * mod), otherwise what it says ("unavailable for this firmware build",
      * "none"); "" when the mod does not say.
      */
-    val suspendProtection: String = ""
+    val suspendProtection: String = "",
+    /**
+     * The camera serves its card's catalog ("catalog":1): GET /catalog,
+     * /cpreview/<folder>/<name>, /cfile/<folder>/<name>. Without it the
+     * sync modes do not apply: every queued photo is downloaded, as before.
+     */
+    val catalog: Boolean = false
 ) {
     /** What the app shows of the camera besides its id, by its snapshot keys. */
     fun factsMap(): Map<String, Any> = mapOf(
