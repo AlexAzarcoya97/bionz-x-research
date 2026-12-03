@@ -4,7 +4,7 @@
 
 - **Scope:** av-cam CC 3D LUT and gamma, the Arrivederci/ARRI color work, debayer/PSF/detail stages, RAW develop, IMX284, CXD90045 DFE sensor front-end (DrvSGC0, SyncSeq, DfeTop, SLVS-EC, RdcW0), Open Gate and high-bit-depth paths, AIF DMA, the RCRAW probes, and the candidate mobile GPU 36-exposure ARW roll pipelines (SpektraFilm and fotufilm-engine).
 - **Evidence span:** see record index; last reviewed 2026-12-01.
-- **Deep review:** 0 of 682 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 0 of 684 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -168,6 +168,7 @@ Current knowledge:
 - **C2665** `OFFLINE` Both color-correction callers publish a signed 3 by 3 matrix from calibration and history. Replacing the eight preceding coefficients preserves both matrix copies and all ordered output stores in the paired controls. ([E2665](../evidence/2665-avcam-photographic-color-matrix-selection-and-dual-publication.md))
 - **C2666** `OFFLINE` Two stock photographic callers select coefficient mode 3 from prepared inputs. The consumer either copies the calculator output or adds four signed calibration terms before returning the published coefficients. ([E2666](../evidence/2666-avcam-producer-selected-mode-three-color-coefficients.md))
 - **C2667** `OFFLINE` Three original call sites reproduce signed calibration-row selection, overrides and Q8 blending. Two stock extracts each yield 2,204 selector returns and 2,463 published matrices per observation profile. ([E2667](../evidence/2667-avcam-photographic-matrix-row-selector.md))
+- **C2669** `OFFLINE` The registered photographic matrix publisher returns through its original epilogue and writes signed gain-scaled matrices in byte order. Each stock extraction reproduces 421 matrices across 44 valid configurations and 15 matrices across two diagnostics, with matching hook-free controls. ([E2669](../evidence/2669-avcam-photographic-matrix-set-publication.md))
 
 Do not rely on:
 
@@ -251,6 +252,7 @@ Current knowledge:
 - **C2619** `OFFLINE` An exact-integer model verifies the stock binary64 multiplier across all 178 native instructions. The original magnitude kernel supplies and consumes 57,556 checked products in each stock extraction. ([E2619](../evidence/2619-avcam-binary64-multiplication-in-photographic-vector-lengths.md))
 - **C2620** `OFFLINE` The binary32 square-root return matches an integer midpoint oracle for 40,922 finite nonnegative inputs and signed zeros. The stock wrapper calls the software entry, while the verified lens inputs use the hardware square root. ([E2620](../evidence/2620-avcam-binary32-software-square-root-rounding-and-caller-conditions.md))
 - **C2634** `OFFLINE` The stock exponent scaler matches an integer return-bit model across gradual underflow, overflow, signed zeros and special inputs. Five synthetic power-kernel runs reach the original call and three boundary controls bypass it. ([E2634](../evidence/2634-avcam-binary64-exponent-scaling-and-power-kernel-returns.md))
+- **C2668** `OFFLINE` Both original caller windows reproduce the stock calculation from 99 staged cells and a reference pair through publication of two lengths and return of the signed exposure adjustment. Directed controls distinguish the single-byte bypass and the averaging threshold. ([E2668](../evidence/2668-avcam-photometric-grid-vectors-through-exposure-adjustment-return.md))
 
 ### <a id="img-motion-sample-transform"></a>Motion sample coordinate transforms
 
@@ -1517,6 +1519,30 @@ Current knowledge:
 
 - **C2667** `OFFLINE` Three original call sites reproduce signed calibration-row selection, overrides and Q8 blending. Two stock extracts each yield 2,204 selector returns and 2,463 published matrices per observation profile. ([E2667](../evidence/2667-avcam-photographic-matrix-row-selector.md))
 
+### <a id="img-photometric-vector-owner"></a>Photometric vector publication and exposure adjustment
+
+`img.photometric-vector-owner` | function
+
+Publishes two lengths from staged measurements and returns a signed exposure adjustment.
+
+Aliases: `0x63b6236c`
+
+Current knowledge:
+
+- **C2668** `OFFLINE` Both original caller windows reproduce the stock calculation from 99 staged cells and a reference pair through publication of two lengths and return of the signed exposure adjustment. Directed controls distinguish the single-byte bypass and the averaging threshold. ([E2668](../evidence/2668-avcam-photometric-grid-vectors-through-exposure-adjustment-return.md))
+
+### <a id="img-photographic-matrix-set"></a>Photographic matrix set publisher
+
+`img.photographic-matrix-set` | function
+
+Scales signed coefficients and writes one primary matrix and the configured class matrices.
+
+Aliases: `0x63aeb44e`, `0x63aeb448`
+
+Current knowledge:
+
+- **C2669** `OFFLINE` The registered photographic matrix publisher returns through its original epilogue and writes signed gain-scaled matrices in byte order. Each stock extraction reproduces 421 matrices across 44 valid configurations and 15 matrices across two diagnostics, with matching hook-free controls. ([E2669](../evidence/2669-avcam-photographic-matrix-set-publication.md))
+
 ### <a id="img-opengate-user-space-gates"></a>Open Gate user-space recording gates and XAVC S muxer
 
 `img.opengate-user-space-gates` | process
@@ -1584,7 +1610,7 @@ Current knowledge:
 
 - **C0812-2** `OFFLINE` All 20 ZV-E10 2.03 .data/vtable slot pointers in ZVE10-Plugin zvp_craw_shm.h match local ZV-E10 2.03 av-cam.bin (20/20, image end 0x646430AC). The 8 corresponding class/module strings (SplitEEController, EEController, SplitCapController, Sequence_Movie.cpp, RdcW0, RdcW1, CamAif, hsMovieRec) are present in ILCE-6400 2.00 (0x63EA1C63..0x63F163AC, end 0x645ACE98) and ILCE-6400A 1.01 (0x63EBB986..0x63F30483, end 0x645D106C) at build-specific VMAs. ([E0812](../evidence/0812-zve10-plugin-cxd90045-cross-body-contract-verification.md))
 
-## Record index (682 files)
+## Record index (684 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -2186,6 +2212,8 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E2665](../evidence/2665-avcam-photographic-color-matrix-selection-and-dual-publication.md) |  | Photographic color matrix selection and publication to two records |  | Each stock extraction ran 90 cases in three profiles. The observed run records matrix reads and writes. The other two runs use no hooks, with one continuous through the child and one comparing states at original checkpoi / Save `color_coefficient_publication.py` from [E2662](../evidence/2662-avcam-color-coefficient-publication-and-three-valued-selector.md) in the same directory. Save `color_coefficient_vectors.py` from [E2660](../evidence/ |
 | [E2666](../evidence/2666-avcam-producer-selected-mode-three-color-coefficients.md) |  | Calibration banks and weighted color coefficients in mode 3 |  | Save `color_coefficient_publication.py` from [E2662](../evidence/2662-avcam-color-coefficient-publication-and-three-valued-selector.md) in the same directory. Save `color_coefficient_vectors.py` from [E2660](../evidence/ / Set `IMAGE_A` and `IMAGE_B` to two separate extractions of the stock ILCE-6400 v2.00 image. Both have 16,674,456 bytes and SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`, loaded at `0x635c6000 |
 | [E2667](../evidence/2667-avcam-photographic-matrix-row-selector.md) |  | Photographic matrix row selection through three original call sites |  | At `a971506a` and `ffed5d4a`, the corrected E2450 index gives one 328-byte S9R code/prologue row at `0x63ad5518`. The selector's executable extent is `[0x63ad5518,0x63ad5620)`. Its POP starts at `0x63ad561c` and four lit / The index and the stock Thumb text scan agree on the three incoming selector BLs. The non-text scan finds zero aligned copies of the selector's bare or Thumb-tagged entry. The stock pointer at `0x64560ff4` names the seco |
+| [E2668](../evidence/2668-avcam-photometric-grid-vectors-through-exposure-adjustment-return.md) |  | Photometric grid vectors through exposure adjustment and native return |  | \| Preparation and eight-knot curve \| The stock selector table and stock function pointer table dispatch to `0x63b603f0` for context modes 0 and 4 or `0x63b60110` for modes 1–3, with selector field `+0x2d0 = 0`. These c / \| Local correction \| The original BL at `0x63b62c64` runs the E2601 publisher in the same execution. The fixtures cover its disabled route and an enabled ascending interpolation route with staged signed coefficient cel |
+| [E2669](../evidence/2669-avcam-photographic-matrix-set-publication.md) |  | Photographic matrix-set publication through the registered stock entry |  | The corrected [E2450](../evidence/2450-avcam-makernote-parent-field-windows.md) index gives one Shard 9R code/prologue row at `0x63aeb44e`, 362 bytes through the exclusive end `0x63aeb5b8`. The genuine Thumb entry is `0x / The stock registration table starts at `0x64560f48`. Item 21 at `0x64560ff0` contains key `0x00127800` and Thumb pointer `0x63aeb449` at `0x64560ff4`. All 77 same-stride entries have Thumb pointers within the indexed tex |
 | [E5000](../evidence/5000-avcam-s2c-mif-pages-and-isp-contracts.md) | 2026-11-29 | S2C MIF0/MIF1 register pages (`0xF3122000`, `0xF3123000`) and 13 ISP/checker function contracts |  |  |
 | [E5001](../evidence/5001-avcam-s2c-aif-pqd-pages-and-trk-contracts.md) | 2026-11-29 | S2C AIF0/AIF1 (`0xF3002000`, `0xF3102000`) & PQD0/PQD1 (`0xF3015000`, `0xF3115000`) register contracts and 9 S2C functions |  |  |
 | [E5002](../evidence/5002-avcam-s2c-iif-arc-and-camcore-subblock-contracts.md) | 2026-11-29 | S2C IIF0/IIF1 (`0xF3120000`, `0xF3121000`), ARC0/ARC1 (`0xF3011000`, `0xF3111000`), & CamCore Sub-Block (`0xF300C000`, `0xF300D000`) Contracts and 8 S2C Functions |  |  |

@@ -664,6 +664,8 @@ records = [
   "E2665",
   "E2666",
   "E2667",
+  "E2668",
+  "E2669",
 ]
 
 [[entity]]
@@ -1165,6 +1167,20 @@ kind = "function"
 name = "Photographic calibration matrix selection"
 aliases = ["0x63ad5518"]
 summary = "Selects the signed matrix row, applies the enabled override and blends selector five by its byte strength."
+
+[[entity]]
+id = "img.photometric-vector-owner"
+kind = "function"
+name = "Photometric vector publication and exposure adjustment"
+aliases = ["0x63b6236c"]
+summary = "Publishes two lengths from staged measurements and returns a signed exposure adjustment."
+
+[[entity]]
+id = "img.photographic-matrix-set"
+kind = "function"
+name = "Photographic matrix set publisher"
+aliases = ["0x63aeb44e", "0x63aeb448"]
+summary = "Scales signed coefficients and writes one primary matrix and the configured class matrices."
 
 [[claim]]
 id = "C01"
@@ -5716,3 +5732,17 @@ entities = ["img.cc-lut", "img.color-calibration-matrix-selector"]
 status = "verified-offline"
 text = "Three original call sites reproduce signed calibration-row selection, overrides and Q8 blending. Two stock extracts each yield 2,204 selector returns and 2,463 published matrices per observation profile."
 evidence = ["E2667"]
+
+[[claim]]
+id = "C2668"
+entities = ["img.exposure-arithmetic", "img.photometric-vector-owner"]
+status = "verified-offline"
+text = "Both original caller windows reproduce the stock calculation from 99 staged cells and a reference pair through publication of two lengths and return of the signed exposure adjustment. Directed controls distinguish the single-byte bypass and the averaging threshold."
+evidence = ["E2668"]
+
+[[claim]]
+id = "C2669"
+entities = ["img.cc-lut", "img.photographic-matrix-set"]
+status = "verified-offline"
+text = "The registered photographic matrix publisher returns through its original epilogue and writes signed gain-scaled matrices in byte order. Each stock extraction reproduces 421 matrices across 44 valid configurations and 15 matrices across two diagnostics, with matching hook-free controls."
+evidence = ["E2669"]

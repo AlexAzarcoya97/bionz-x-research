@@ -1111,6 +1111,8 @@ snapshot or its recorded test count.
 | [E2665](2665-avcam-photographic-color-matrix-selection-and-dual-publication.md) | 2026-12-03 | Photographic color matrix selection and publication to two records |
 | [E2666](2666-avcam-producer-selected-mode-three-color-coefficients.md) | 2026-12-03 | Calibration banks and weighted color coefficients in mode 3 |
 | [E2667](2667-avcam-photographic-matrix-row-selector.md) | 2026-12-03 | Photographic matrix row selection through three original call sites |
+| [E2668](2668-avcam-photometric-grid-vectors-through-exposure-adjustment-return.md) | 2026-12-03 | Photometric grid vectors through exposure adjustment and native return |
+| [E2669](2669-avcam-photographic-matrix-set-publication.md) | 2026-12-03 | Photographic matrix-set publication through the registered stock entry |
 | [E1790](1790-avcam-main-yc-jpeg-request.md) | 2026-11-28 | Two original JPEG selectors and an exact source-format correction for the Main YC registrar. |
 | [E1789](1789-avcam-apsc-and-frame-size-crop.md) | 2026-11-28 | Original crop computation, checker gates and three named camera-setting diagnostics. |
 | [E1788](1788-avcam-color-lut-and-gamma-inverse.md) | 2026-11-28 | Original per-node color LUT packing and local inverse gamma interpolation against independent scalar formulas. |

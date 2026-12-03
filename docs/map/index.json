@@ -929,7 +929,8 @@
         "C2662",
         "C2665",
         "C2666",
-        "C2667"
+        "C2667",
+        "C2669"
       ],
       "inactive_claims": [
         "C7940"
@@ -1017,7 +1018,8 @@
         "C2616",
         "C2619",
         "C2620",
-        "C2634"
+        "C2634",
+        "C2668"
       ],
       "inactive_claims": []
     },
@@ -2465,6 +2467,35 @@
       "anchor": "imaging-pipeline.md#img-color-calibration-matrix-selector",
       "active_claims": [
         "C2667"
+      ],
+      "inactive_claims": []
+    },
+    "img.photometric-vector-owner": {
+      "area": "imaging-pipeline",
+      "name": "Photometric vector publication and exposure adjustment",
+      "kind": "function",
+      "address": null,
+      "aliases": [
+        "0x63b6236c"
+      ],
+      "anchor": "imaging-pipeline.md#img-photometric-vector-owner",
+      "active_claims": [
+        "C2668"
+      ],
+      "inactive_claims": []
+    },
+    "img.photographic-matrix-set": {
+      "area": "imaging-pipeline",
+      "name": "Photographic matrix set publisher",
+      "kind": "function",
+      "address": null,
+      "aliases": [
+        "0x63aeb44e",
+        "0x63aeb448"
+      ],
+      "anchor": "imaging-pipeline.md#img-photographic-matrix-set",
+      "active_claims": [
+        "C2669"
       ],
       "inactive_claims": []
     },
@@ -4654,7 +4685,9 @@
         "C2664",
         "C2665",
         "C2666",
-        "C2667"
+        "C2667",
+        "C2668",
+        "C2669"
       ],
       "inactive_claims": [
         "R06",
@@ -28244,6 +28277,38 @@
         "status": "verified-offline"
       }
     ],
+    "E2668": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2668",
+        "file": "2668-avcam-photometric-grid-vectors-through-exposure-adjustment-return.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C2668",
+        "file": "2668-avcam-photometric-grid-vectors-through-exposure-adjustment-return.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2669": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2669",
+        "file": "2669-avcam-photographic-matrix-set-publication.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C2669",
+        "file": "2669-avcam-photographic-matrix-set-publication.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2701": [
       {
         "area": "qemu-a6400",
@@ -41601,6 +41666,14 @@
       "qemu-a6400"
     ],
     "2667-avcam-photographic-matrix-row-selector.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2668-avcam-photometric-grid-vectors-through-exposure-adjustment-return.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2669-avcam-photographic-matrix-set-publication.md": [
       "imaging-pipeline",
       "qemu-a6400"
     ],
