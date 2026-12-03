@@ -1894,6 +1894,7 @@
         "C8136",
         "C8137",
         "C8129",
+        "C8129a",
         "C8138",
         "C8139",
         "C8131",
@@ -32607,6 +32608,13 @@
         "id": "C8108",
         "file": "8108-dfeout-header-slot-players.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C8129a",
+        "file": "8108-dfeout-header-slot-players.md",
+        "status": "verified-offline"
       }
     ],
     "E8109": [
@@ -32659,6 +32667,13 @@
         "kind": "claim",
         "id": "C8113",
         "file": "8110-dfeout-o2b-mwrap-spec-ready.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C8129a",
+        "file": "8110-dfeout-o2e-resources-and-default-start-order.md",
         "status": "verified-offline"
       }
     ],
@@ -32811,6 +32826,13 @@
         "area": "imaging-pipeline",
         "kind": "claim",
         "id": "C8129",
+        "file": "8129-dfeout-preview-setup-and-standalone-comparison.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C8129a",
         "file": "8129-dfeout-preview-setup-and-standalone-comparison.md",
         "status": "verified-offline"
       }
