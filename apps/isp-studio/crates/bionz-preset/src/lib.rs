@@ -15,8 +15,9 @@ pub const BZLK_MAGIC: &[u8; 4] = b"BZLK";
 /// compiler, WSL or Python on the user's machine.
 pub mod smod_v2;
 pub use smod_v2::{
-    compose_movie_b8, emit_live_smod_v2, emit_live_smod_v2_with_cfgs, emit_movie_live_smod_v2,
-    emit_smod_v2, emit_universal_live_smod_v2, emit_universal_live_smod_v2_with_cfgs,
+    compose_movie_b8, emit_live_smod_v2, emit_live_smod_v2_with_cfgs, emit_live_smod_v2_with_movie,
+    emit_movie_live_smod_v2, emit_smod_v2, emit_universal_live_smod_v2,
+    emit_universal_live_smod_v2_with_cfgs, emit_universal_live_smod_v2_with_movie,
     film_post_cfg_for_recipe, live_template_layout, mod_filename, remap_slog3_ec_camera_scale,
     template_layout, UniversalTargetLooks,
 };
@@ -559,7 +560,7 @@ pub struct TargetAddrs {
     pub event_push_orig_bytes: &'static str,
     /// Address the trampoline resumes at inside `EventManager::push`, 0 when unmapped.
     pub event_push_resume_va: u32,
-    /// `libObj.so` `ux::gfxeng::GraphicsEngine::checkResourceGc` VA (post-SwapBuffers), 0 when unmapped.
+    /// `libObj.so` `dmpNative::InternalCmdUpdate::set_data` VA (pre-`osd_pin` flip), 0 when unmapped.
     pub render_end_va: u32,
     /// The 12 prologue bytes at `render_end_va`, lowercase hex; empty when not captured.
     pub render_end_orig_bytes: &'static str,
@@ -577,12 +578,22 @@ pub struct TargetAddrs {
     pub record31_ec_pa: u32,
     pub color_b8_pa: u32,
     pub movie_cc_pa: u32,
-    /// Superseded: the CC output record is a runtime pointer (E9256), never a profile constant.
+    /// Superseded: the CC output record is a runtime pointer (E9256), never a constant.
     pub cc_out_pa: u32,
     /// `av-cam.bin` CC dispatcher entry; at its entry `r1 + 0x0c` is the active CC output record.
     pub movie_cc_dispatch_va: u32,
     /// The dispatcher's 12-byte prologue, lowercase hex; empty when not captured.
     pub movie_cc_dispatch_orig_bytes: &'static str,
+    /// Live Picture Profile state PAs (`PP_Mode` u32, `PP_ColorMode` u32, `PP_GammaType` u8).
+    pub pp_mode_pa: u32,
+    pub pp_color_mode_pa: u32,
+    pub pp_gamma_type_pa: u32,
+    /// Static `cc_out` double-buffer PAs for live `COLOR_B8` refresh without `MENU` exit.
+    pub cc_out0_idx_pa: u32,
+    pub cc_out0_copy2_pa: u32,
+    pub cc_out1_idx_pa: u32,
+    pub cc_out1_copy2_pa: u32,
+    pub cc_buf_idx_pa: u32,
 }
 
 impl TargetAddrs {
@@ -654,6 +665,14 @@ pub fn known_target(key: &str) -> Option<TargetAddrs> {
             cc_out_pa: 0,
             movie_cc_dispatch_va: 0,
             movie_cc_dispatch_orig_bytes: "",
+            pp_mode_pa: 0,
+            pp_color_mode_pa: 0,
+            pp_gamma_type_pa: 0,
+            cc_out0_idx_pa: 0,
+            cc_out0_copy2_pa: 0,
+            cc_out1_idx_pa: 0,
+            cc_out1_copy2_pa: 0,
+            cc_buf_idx_pa: 0,
         }),
         "a6100" => Some(TargetAddrs {
             key: "a6100",
@@ -683,6 +702,14 @@ pub fn known_target(key: &str) -> Option<TargetAddrs> {
             cc_out_pa: 0,
             movie_cc_dispatch_va: 0,
             movie_cc_dispatch_orig_bytes: "",
+            pp_mode_pa: 0,
+            pp_color_mode_pa: 0,
+            pp_gamma_type_pa: 0,
+            cc_out0_idx_pa: 0,
+            cc_out0_copy2_pa: 0,
+            cc_out1_idx_pa: 0,
+            cc_out1_copy2_pa: 0,
+            cc_buf_idx_pa: 0,
         }),
         // The packaged QEMU body: Sony's public retail updater `8.2.5.7` (`av-cam.bin` 90d515cf...).
         // Only the addresses verified against that image are populated (BM-1.1/BM-1.2); every
@@ -724,6 +751,14 @@ pub fn known_target(key: &str) -> Option<TargetAddrs> {
             // `av-cam.bin` 0x63D8FEC6 (ORIL offset 0x7C9EC6); `[r1+0xc]` is the active cc_out.
             movie_cc_dispatch_va: 0x63D8FEC6,
             movie_cc_dispatch_orig_bytes: "70b505460c4644f5a4fa2846",
+            pp_mode_pa: 0x04407DD8,
+            pp_color_mode_pa: 0x04407DDC,
+            pp_gamma_type_pa: 0x04407DFD,
+            cc_out0_idx_pa: 0x043AE994,
+            cc_out0_copy2_pa: 0x043AEF3E,
+            cc_out1_idx_pa: 0x043AFB84,
+            cc_out1_copy2_pa: 0x043B012E,
+            cc_buf_idx_pa: 0x044997D9,
         }),
         _ => None,
     }

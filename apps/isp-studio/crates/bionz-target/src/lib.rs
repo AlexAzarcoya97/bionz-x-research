@@ -92,6 +92,17 @@ pub struct TargetFile {
     pub set_movie_color_space_pa: Option<u32>,
     #[serde(default)]
     pub set_still_color_space_pa: Option<u32>,
+    /// Static `cc_out` double-buffer PAs (`av-cam.bin` `0x63ace0e8`/`0x63ae7662`/`0x63d948e6`).
+    #[serde(default)]
+    pub cc_out0_idx_pa: u32,
+    #[serde(default)]
+    pub cc_out0_copy2_pa: u32,
+    #[serde(default)]
+    pub cc_out1_idx_pa: u32,
+    #[serde(default)]
+    pub cc_out1_copy2_pa: u32,
+    #[serde(default)]
+    pub cc_buf_idx_pa: u32,
 }
 
 impl TargetFile {
@@ -193,6 +204,11 @@ mod tests {
         assert_eq!(t.osd_b_pa, 0x23B1_6000);
         // The CC output record is a runtime pointer (E9256) and stays 0, not borrowed from 8.2.6.0.
         assert_eq!(t.cc_out_pa, 0, "unknown addresses stay 0, not borrowed from 8.2.6.0");
+        assert_eq!(t.cc_out0_idx_pa, 0x043A_E994);
+        assert_eq!(t.cc_out0_copy2_pa, 0x043A_EF3E);
+        assert_eq!(t.cc_out1_idx_pa, 0x043A_FB84);
+        assert_eq!(t.cc_out1_copy2_pa, 0x043B_012E);
+        assert_eq!(t.cc_buf_idx_pa, 0x0449_97D9);
         assert_eq!(t.event_push_orig_bytes.as_deref(), Some("2de9f04184b0044602af0846"));
         assert_eq!(t.event_push_resume_va, 0x0655_A5A5);
     }

@@ -1,34 +1,34 @@
 {
   "schema": "bionz-live-picker-template/1",
   "source": "mods/film_sims/live_picker/film_sim_live_template.c",
-  "source_sha256": "9a7ef2e09a12bc57992c8ae712c34d1b29e43d27d0c62ebb79ec46c0e6255d1f",
+  "source_sha256": "993cc81c3de8985d9d57c0d53135ce6436c7e496c59fc24876f53fb3146e4e03",
   "compiler": "Homebrew clang version 22.1.8",
   "flags": "--target=thumbv7-linux-gnueabi -mthumb -mcpu=cortex-a5 -mfloat-abi=softfp -mfpu=vfpv4-d16 -mno-movt -Os -ffreestanding -fno-builtin -nostdlib -fno-stack-protector -fomit-frame-pointer -Wall -Wextra -Werror -fpie -fvisibility=hidden -Imods/film_sims/live_picker",
   "hook": "0x0655a528",
-  "mod_bytes": 49628,
-  "mod_sha256": "f588b4fbadbe3b4405810b49093c1c0cd847b20b88537822624b8edf2ebe7012",
+  "mod_bytes": 87068,
+  "mod_sha256": "0e0bc51f39a4fe340ebd764eaa7b4c17f3cb6a955260bf018b337403a33239bb",
   "name": "Film Simulations",
   "smod_flags": 20,
   "hook_count": 1,
   "bss_size": 96,
-  "on_off": "0x6d1",
+  "on_off": "0x731",
   "off_off": "0x0",
   "code_offset": 108,
-  "code_len": 49472,
-  "code_fnv1a_32": "0x6d1a4355",
+  "code_len": 86912,
+  "code_fnv1a_32": "0x4f8a9ace",
   "reloc": {
     "libs": 1,
     "words": 1,
     "bytes": 48
   },
-  "event_push_offset": "0x195",
-  "resume_event_push_offset": "0x251c",
+  "event_push_offset": "0x1b1",
+  "resume_event_push_offset": "0x3448",
   "render_hook_offset": "0x1",
-  "resume_render_end_offset": "0x2530",
+  "resume_render_end_offset": "0x345c",
   "payload": {
     "magic": "0x4c564c31",
-    "offset": 9528,
-    "size": 38920,
+    "offset": 13412,
+    "size": 72392,
     "fields": {
       "magic": 0,
       "ec_gamma_pa": 4,
@@ -65,7 +65,15 @@
       "targets": 38040,
       "bss_rel_off": 38808,
       "film_post_cfg": 38812,
-      "categories": 38896
+      "categories": 38896,
+      "movie_magic": 38920,
+      "movie_targets": 38924,
+      "slog3_ec_stock": 39628,
+      "b8_stock": 40012,
+      "slog3_ec": 40032,
+      "b8": 47712,
+      "slog3_refadr": 48072,
+      "slog3_lut_enabled": 72372
     }
   }
 }

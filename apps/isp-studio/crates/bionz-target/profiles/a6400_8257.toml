@@ -98,3 +98,13 @@ osd_b_pa = 0x23B16000
 # Still unset on 8.2.5.7: cc_out_pa only (the 8.2.6.0 lead 0x043CC384 and the -0x1C8DC candidate
 # both read zero, and cc_out is a runtime pointer that this stills-only boot does not populate —
 # E9246; the movie emission resolves it from movie_cc_dispatch_va instead).
+#
+# Static cc_out double-buffer PAs (av-cam.bin 0x63ace0e8 / 0x63ae7662 / 0x63d948e6, E9256, E0505):
+# active buffer alternates between buf 0 (0x043AE684) and buf 1 (0x043AF874, stride 0x11F0) via
+# cc_buf_idx_pa. When the color-mode index byte at cc_out{0,1}_idx_pa == 23 (S-Gamut3.Cine),
+# Copy 1 sits at idx_pa + 0x50 and Copy 2 sits at cc_out{0,1}_copy2_pa.
+cc_out0_idx_pa = 0x043AE994
+cc_out0_copy2_pa = 0x043AEF3E
+cc_out1_idx_pa = 0x043AFB84
+cc_out1_copy2_pa = 0x043B012E
+cc_buf_idx_pa = 0x044997D9

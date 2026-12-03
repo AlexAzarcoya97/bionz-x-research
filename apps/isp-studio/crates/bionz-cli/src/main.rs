@@ -557,6 +557,9 @@ fn main() -> anyhow::Result<()> {
             let mut skipped = Vec::new();
             let mut per_target: Vec<(String, Vec<(String, bionz_preset::CompiledTables)>)> = Vec::with_capacity(target_list.len());
             let mut primary_cfgs: Vec<[u8; 4]> = Vec::new();
+            let mut movie_looks: Vec<(String, bionz_preset::CompiledTables)> = Vec::new();
+            let has_8257_movie = target_list.iter().any(|t| t == "a6400_8257");
+            let mut movie_ok = has_8257_movie;
             for tgt in &target_list {
                 let is_primary = tgt == &target_list[0];
                 let mut looks = Vec::new();
@@ -596,6 +599,17 @@ fn main() -> anyhow::Result<()> {
                     }
                     if is_primary {
                         primary_cfgs.push(bionz_preset::film_post_cfg_for_recipe(&look.recipe_toml));
+                        if movie_ok {
+                            if let Ok(mut mt) = bionz_preset::movie_variant_for("a6400_8257", look) {
+                                if bionz_preset::bake_camera_b8("a6400_8257", &mut mt).is_ok() {
+                                    movie_looks.push((look.meta.name.clone(), mt));
+                                } else {
+                                    movie_ok = false;
+                                }
+                            } else {
+                                movie_ok = false;
+                            }
+                        }
                     }
                     looks.push((look.meta.name.clone(), table));
                 }
@@ -611,14 +625,19 @@ fn main() -> anyhow::Result<()> {
                 }
                 per_target.push((tgt.clone(), looks));
             }
+            let movie_slice = if movie_ok && movie_looks.len() == per_target[0].1.len() {
+                Some(movie_looks.as_slice())
+            } else {
+                None
+            };
             let blob = if targets.is_some() {
                 let u: Vec<bionz_preset::UniversalTargetLooks<'_>> = per_target
                     .iter()
                     .map(|(tgt, looks)| bionz_preset::UniversalTargetLooks { target: tgt, looks: looks.clone() })
                     .collect();
-                bionz_preset::emit_universal_live_smod_v2_with_cfgs(&u, Some(&primary_cfgs))?
+                bionz_preset::emit_universal_live_smod_v2_with_movie(&u, Some(&primary_cfgs), movie_slice)?
             } else {
-                bionz_preset::emit_live_smod_v2_with_cfgs(&target_list[0], &per_target[0].1, Some(&primary_cfgs))?
+                bionz_preset::emit_live_smod_v2_with_movie(&target_list[0], &per_target[0].1, Some(&primary_cfgs), movie_slice)?
             };
             ensure_parent_dir(&output)?;
             std::fs::write(&output, &blob)?;
@@ -628,6 +647,7 @@ fn main() -> anyhow::Result<()> {
                 "targets": target_list,
                 "output": output.display().to_string(),
                 "bytes": blob.len(),
+                "movie_pp8_embedded": movie_slice.is_some(),
                 "looks": per_target[0].1.iter().map(|(name, _)| name.clone()).collect::<Vec<_>>(),
                 "skipped": skipped,
                 "sha256": bionz_compare::file_sha256(&output).unwrap_or_default(),

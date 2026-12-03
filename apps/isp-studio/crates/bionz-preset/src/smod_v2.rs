@@ -45,6 +45,7 @@ const MOVIE_SMNU_TEMPLATE_MOD: &[u8] = include_bytes!("../assets/movie_smnu_temp
 const MOVIE_SMNU_TEMPLATE_JSON: &str = include_str!("../assets/movie_smnu_template.json");
 const TARGET_MAGIC: u32 = 0x3154_4754; // "TGT1"
 const LVT1_MAGIC: u32 = 0x4C56_5431;   // "LVT1"
+const LIVE_MOVIE_MAGIC: u32 = 0x4C56_4D32; // "LVM2"
 const REF_LIBOBJ_BASE: u32 = 0x05D1_8000;
 const LIVE_TARGET_IDX_BSS_OFF: u32 = 48;
 /// Looks the Live Picker payload can carry (slot 0 is "Stock (Off)"). Twenty looks are 40,999
@@ -1238,6 +1239,16 @@ pub fn emit_live_smod_v2_with_cfgs(
     looks: &[(String, CompiledTables)],
     cfgs: Option<&[[u8; 4]]>,
 ) -> Result<Vec<u8>> {
+    emit_live_smod_v2_with_movie(target, looks, cfgs, None)
+}
+
+/// Like [`emit_live_smod_v2_with_cfgs`], optionally embedding `LVM2` Movie `S-Log3 (PP8)` tables.
+pub fn emit_live_smod_v2_with_movie(
+    target: &str,
+    looks: &[(String, CompiledTables)],
+    cfgs: Option<&[[u8; 4]]>,
+    movie_looks: Option<&[(String, CompiledTables)]>,
+) -> Result<Vec<u8>> {
     if let Some(c) = cfgs {
         if c.len() != looks.len() {
             return Err(err(format!(
@@ -1328,6 +1339,12 @@ pub fn emit_live_smod_v2_with_cfgs(
     if let Some(cat_off) = layout.optional_code_field("categories") {
         write_live_categories(&mut out, cat_off, looks)?;
     }
+    if let Some(mlooks) = movie_looks {
+        if mlooks.len() != looks.len() {
+            return Err(err(format!("movie look count {} does not match {}", mlooks.len(), looks.len())));
+        }
+        write_live_movie_section(&mut out, layout.code_offset, layout, &[profile], mlooks)?;
+    }
 
     let checksum = fnv1a_32(&out[layout.code_offset..layout.code_offset + layout.code_len]);
     out[48..52].copy_from_slice(&checksum.to_le_bytes());
@@ -1406,10 +1423,109 @@ pub fn emit_universal_live_smod_v2(targets: &[UniversalTargetLooks<'_>]) -> Resu
     emit_universal_live_smod_v2_with_cfgs(targets, None)
 }
 
+fn write_live_movie_section(
+    buf: &mut [u8],
+    code_offset_in_buf: usize,
+    layout: &LiveTemplateLayout,
+    profiles: &[TargetAddrs],
+    movie_looks: &[(String, CompiledTables)],
+) -> Result<()> {
+    let Some(magic_at) = layout.optional_code_field("movie_magic") else {
+        return Err(err("live template skeleton predates LVM2 movie fields"));
+    };
+    let field = |name: &str| -> Result<usize> {
+        let abs = layout.code_field(name)?;
+        Ok(abs - layout.code_offset + code_offset_in_buf)
+    };
+    let magic_off = magic_at - layout.code_offset + code_offset_in_buf;
+    if movie_looks.is_empty() || movie_looks.len() > LIVE_MAX_LOOKS {
+        return Err(err(format!("LVM2 takes 1..={LIVE_MAX_LOOKS} movie looks, got {}", movie_looks.len())));
+    }
+    let sl0 = &movie_looks[0].1;
+    let sb8_ref = sl0.stock_base_matrix.as_deref().ok_or_else(|| {
+        err(format!("{}: missing stock_base_matrix for LVM2", movie_looks[0].0))
+    })?;
+    check_table("stock_base_matrix", sb8_ref.len(), 9)?;
+    check_table("slog3 stock_ec", sl0.stock_ec.len(), 96)?;
+
+    put_u32(buf, magic_off, LIVE_MOVIE_MAGIC);
+    let mt_base = field("movie_targets")?;
+    for (ti, p) in profiles.iter().enumerate().take(16) {
+        let row = mt_base + ti * 44;
+        for (j, w) in [
+            p.record31_ec_pa,
+            p.color_b8_pa,
+            p.movie_cc_pa,
+            p.pp_mode_pa,
+            p.pp_color_mode_pa,
+            p.pp_gamma_type_pa,
+            p.cc_out0_idx_pa,
+            p.cc_out0_copy2_pa,
+            p.cc_out1_idx_pa,
+            p.cc_out1_copy2_pa,
+            p.cc_buf_idx_pa,
+        ].iter().enumerate() {
+            put_u32(buf, row + j * 4, *w);
+        }
+    }
+    write_u32s(buf, field("slog3_ec_stock")?, &sl0.stock_ec);
+    write_i16s(buf, field("b8_stock")?, sb8_ref);
+
+    let ec_off = field("slog3_ec")?;
+    let b8_off = field("b8")?;
+    let ref_off = field("slog3_refadr")?;
+    let lut_off = field("slog3_lut_enabled")?;
+    buf[lut_off..lut_off + LIVE_MAX_LOOKS].fill(0);
+
+    for (i, (name, tbl)) in movie_looks.iter().enumerate() {
+        if tbl.has_synthetic_stock() {
+            return Err(err(format!("{name}: synthetic movie stock tables refused in LVM2")));
+        }
+        check_table("slog3 ec", tbl.ec.len(), 96)?;
+        check_table("slog3 stock_ec", tbl.stock_ec.len(), 96)?;
+        check_table("slog3 a0", tbl.a0.len(), 9)?;
+        check_table("slog3 refadr", tbl.refadr.len(), 1215)?;
+        let sb8 = tbl.stock_base_matrix.as_deref().ok_or_else(|| {
+            err(format!("{name}: missing stock_base_matrix for LVM2"))
+        })?;
+        check_table("stock_base_matrix", sb8.len(), 9)?;
+        if sb8 != sb8_ref {
+            return Err(err(format!("{name}: stock_base_matrix differs from {}", movie_looks[0].0)));
+        }
+        if tbl.stock_ec != sl0.stock_ec {
+            return Err(err(format!("{name}: movie stock_ec differs from {}", movie_looks[0].0)));
+        }
+        let eff_b8 = match tbl.base_matrix.as_deref() {
+            Some(bm) if bm != sb8 => {
+                check_table("base_matrix", bm.len(), 9)?;
+                let mut m = [0i16; 9];
+                m.copy_from_slice(bm);
+                m
+            }
+            _ => compose_movie_b8(&tbl.a0, sb8)?,
+        };
+        let slog3_ec = remap_slog3_ec_camera_scale(&tbl.ec, &tbl.stock_ec)?;
+        write_u32s(buf, ec_off + i * 96 * 4, &slog3_ec);
+        write_i16s(buf, b8_off + i * 9 * 2, &eff_b8);
+        put_bytes(buf, ref_off + i * 1215, 1215, &tbl.refadr)?;
+        buf[lut_off + i] = if tbl.refadr.iter().any(|&b| b != 0) { 1 } else { 0 };
+    }
+    Ok(())
+}
+
 /// Like [`emit_universal_live_smod_v2`], optionally populating per-look `FilmPost` `cfg[4]` entries.
 pub fn emit_universal_live_smod_v2_with_cfgs(
     targets: &[UniversalTargetLooks<'_>],
     cfgs: Option<&[[u8; 4]]>,
+) -> Result<Vec<u8>> {
+    emit_universal_live_smod_v2_with_movie(targets, cfgs, None)
+}
+
+/// Like [`emit_universal_live_smod_v2_with_cfgs`], optionally embedding `LVM2` Movie `S-Log3 (PP8)` tables.
+pub fn emit_universal_live_smod_v2_with_movie(
+    targets: &[UniversalTargetLooks<'_>],
+    cfgs: Option<&[[u8; 4]]>,
+    movie_looks: Option<&[(String, CompiledTables)]>,
 ) -> Result<Vec<u8>> {
     if targets.is_empty() || targets.len() > 16 {
         return Err(err(format!("universal live mod supports 1..16 targets, got {}", targets.len())));
@@ -1540,6 +1656,12 @@ pub fn emit_universal_live_smod_v2_with_cfgs(
     }
     if let Some(cat_at) = layout.optional_code_field("categories") {
         write_live_categories(&mut code, cat_at - layout.code_offset, first_looks)?;
+    }
+    if let Some(mlooks) = movie_looks {
+        if mlooks.len() != first_looks.len() {
+            return Err(err(format!("movie look count {} does not match {}", mlooks.len(), first_looks.len())));
+        }
+        write_live_movie_section(&mut code, 0, layout, &profiles, mlooks)?;
     }
 
     // Populate LVT1 tail inside live_payload.
@@ -2285,5 +2407,51 @@ mod tests {
         // Unverified movie target (a6400 has record31_ec_pa == 0) must fail closed.
         let err_msg = emit_movie_live_smod_v2("a6400", &looks).unwrap_err().to_string();
         assert!(err_msg.contains("record31_ec_pa"), "{err_msg}");
+    }
+
+    #[test]
+    fn emit_universal_live_smod_v2_with_movie_packs_lvm2_tables() {
+        let root = std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../../../mods/film_sims/presets");
+        let look = crate::load_bzlook(&root.join("acros.bzlook")).unwrap();
+        let photo_6400 = table_of("acros", "a6400");
+        let mut photo_8257 = photo_6400.clone();
+        photo_8257.target = "a6400_8257".to_string();
+        photo_8257.avcam_sha256 = known_target("a6400_8257").unwrap().avcam_sha256_bytes().unwrap();
+        let mut movie_8257 = crate::movie_variant_for("a6400_8257", &look).unwrap();
+        crate::bake_camera_b8("a6400_8257", &mut movie_8257).unwrap();
+
+        let u = [
+            UniversalTargetLooks { target: "a6400", looks: vec![("Acros".to_string(), photo_6400)] },
+            UniversalTargetLooks { target: "a6400_8257", looks: vec![("Acros".to_string(), photo_8257.clone())] },
+        ];
+        let blob = emit_universal_live_smod_v2_with_movie(
+            &u,
+            None,
+            Some(&[("Acros".to_string(), movie_8257.clone())]),
+        ).unwrap();
+        assert!(blob.len() < 1024 * 1024, "universal LVM2 mod too large: {}", blob.len());
+        let layout = live_template_layout().unwrap();
+        let code_off = HEADER_LEN;
+        let magic_off = code_off + (layout.code_field("movie_magic").unwrap() - layout.code_offset);
+        assert_eq!(u32::from_le_bytes(blob[magic_off..magic_off + 4].try_into().unwrap()), LIVE_MOVIE_MAGIC);
+        let mt_off = code_off + (layout.code_field("movie_targets").unwrap() - layout.code_offset);
+        // target 0 (a6400) has 0 movie PAs; target 1 (a6400_8257) has all 11 PAs populated.
+        assert_eq!(u32::from_le_bytes(blob[mt_off..mt_off + 4].try_into().unwrap()), 0);
+        let t1 = mt_off + 44;
+        assert_eq!(u32::from_le_bytes(blob[t1..t1 + 4].try_into().unwrap()), 0x03E3_C9D8);
+        assert_eq!(u32::from_le_bytes(blob[t1 + 4..t1 + 8].try_into().unwrap()), 0x0442_E8F8);
+        assert_eq!(u32::from_le_bytes(blob[t1 + 12..t1 + 16].try_into().unwrap()), 0x0440_7DD8);
+        assert_eq!(u32::from_le_bytes(blob[t1 + 40..t1 + 44].try_into().unwrap()), 0x0449_97D9);
+
+        let single = emit_live_smod_v2_with_movie(
+            "a6400_8257",
+            &[("Acros".to_string(), photo_8257)],
+            None,
+            Some(&[("Acros".to_string(), movie_8257)]),
+        ).unwrap();
+        let s_magic_off = layout.code_field("movie_magic").unwrap();
+        assert_eq!(u32::from_le_bytes(single[s_magic_off..s_magic_off + 4].try_into().unwrap()), LIVE_MOVIE_MAGIC);
+        let s_mt_off = layout.code_field("movie_targets").unwrap();
+        assert_eq!(u32::from_le_bytes(single[s_mt_off..s_mt_off + 4].try_into().unwrap()), 0x03E3_C9D8);
     }
 }
