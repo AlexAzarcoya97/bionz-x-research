@@ -927,7 +927,8 @@
         "C2633",
         "C2660",
         "C2662",
-        "C2665"
+        "C2665",
+        "C2666"
       ],
       "inactive_claims": [
         "C7940"
@@ -4636,7 +4637,8 @@
         "C2662",
         "C2663",
         "C2664",
-        "C2665"
+        "C2665",
+        "C2666"
       ],
       "inactive_claims": [
         "R06",
@@ -28194,6 +28196,22 @@
         "status": "verified-offline"
       }
     ],
+    "E2666": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2666",
+        "file": "2666-avcam-producer-selected-mode-three-color-coefficients.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C2666",
+        "file": "2666-avcam-producer-selected-mode-three-color-coefficients.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2701": [
       {
         "area": "qemu-a6400",
@@ -41543,6 +41561,10 @@
       "qemu-a6400"
     ],
     "2665-avcam-photographic-color-matrix-selection-and-dual-publication.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2666-avcam-producer-selected-mode-three-color-coefficients.md": [
       "imaging-pipeline",
       "qemu-a6400"
     ],

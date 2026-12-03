@@ -662,6 +662,7 @@ records = [
   "E2663",
   "E2664",
   "E2665",
+  "E2666",
 ]
 
 [[entity]]
@@ -5693,3 +5694,10 @@ entities = ["img.cc-lut"]
 status = "verified-offline"
 text = "Both color-correction callers publish a signed 3 by 3 matrix from calibration and history. Replacing the eight preceding coefficients preserves both matrix copies and all ordered output stores in the paired controls."
 evidence = ["E2665"]
+
+[[claim]]
+id = "C2666"
+entities = ["img.cc-lut"]
+status = "verified-offline"
+text = "Two stock photographic callers select coefficient mode 3 from prepared inputs. The consumer either copies the calculator output or adds four signed calibration terms before returning the published coefficients."
+evidence = ["E2666"]

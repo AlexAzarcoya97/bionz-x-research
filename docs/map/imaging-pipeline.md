@@ -4,7 +4,7 @@
 
 - **Scope:** av-cam CC 3D LUT and gamma, the Arrivederci/ARRI color work, debayer/PSF/detail stages, RAW develop, IMX284, CXD90045 DFE sensor front-end (DrvSGC0, SyncSeq, DfeTop, SLVS-EC, RdcW0), Open Gate and high-bit-depth paths, AIF DMA, the RCRAW probes, and the candidate mobile GPU 36-exposure ARW roll pipelines (SpektraFilm and fotufilm-engine).
 - **Evidence span:** see record index; last reviewed 2026-12-01.
-- **Deep review:** 0 of 680 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 0 of 681 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -166,6 +166,7 @@ Current knowledge:
 - **C2660** `OFFLINE` Both original color paths reproduce the three signed Q8 blend stages and the eight packed outputs. The correction reader selects four signed and four unsigned source bytes. The calculator and reader return through their stock callers under staged calibration. ([E2660](../evidence/2660-avcam-color-coefficient-vectors-q8-blends-and-sample-corrections.md))
 - **C2662** `OFFLINE` Both original color paths publish eight transformed coefficients and return from their consumer. The direct caller also writes eight Q16 history words. Two original calls establish the three-valued selector on populated records. ([E2662](../evidence/2662-avcam-color-coefficient-publication-and-three-valued-selector.md))
 - **C2665** `OFFLINE` Both color-correction callers publish a signed 3 by 3 matrix from calibration and history. Replacing the eight preceding coefficients preserves both matrix copies and all ordered output stores in the paired controls. ([E2665](../evidence/2665-avcam-photographic-color-matrix-selection-and-dual-publication.md))
+- **C2666** `OFFLINE` Two stock photographic callers select coefficient mode 3 from prepared inputs. The consumer either copies the calculator output or adds four signed calibration terms before returning the published coefficients. ([E2666](../evidence/2666-avcam-producer-selected-mode-three-color-coefficients.md))
 
 Do not rely on:
 
@@ -1570,7 +1571,7 @@ Current knowledge:
 
 - **C0812-2** `OFFLINE` All 20 ZV-E10 2.03 .data/vtable slot pointers in ZVE10-Plugin zvp_craw_shm.h match local ZV-E10 2.03 av-cam.bin (20/20, image end 0x646430AC). The 8 corresponding class/module strings (SplitEEController, EEController, SplitCapController, Sequence_Movie.cpp, RdcW0, RdcW1, CamAif, hsMovieRec) are present in ILCE-6400 2.00 (0x63EA1C63..0x63F163AC, end 0x645ACE98) and ILCE-6400A 1.01 (0x63EBB986..0x63F30483, end 0x645D106C) at build-specific VMAs. ([E0812](../evidence/0812-zve10-plugin-cxd90045-cross-body-contract-verification.md))
 
-## Record index (680 files)
+## Record index (681 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -2170,6 +2171,7 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E2663](../evidence/2663-avcam-capture-mode-one-and-two-color-coordinate-providers.md) |  | Mode 1 and 2 color coordinates through the original selector return |  | 2. The selector loads separate signed correction halfwords from the selected / adjustment from [E2010](../evidence/2010-avcam-signed-color-coefficient-and-paired-ratios.md). For a u16 coordinate x and an s16 correction k, |
 | [E2664](../evidence/2664-avcam-capture-mode-coordinate-weights-and-optical-adjustment.md) |  | Coordinate weights and optical adjustment in capture modes 20 and 21 |  | The calibrated slope helper narrows its rounded quotient to an unsigned halfword. Holding the second calibration value at 16383 and changing the first from 16639 to 16640 to 16641 yields rounded slopes of 65280, 65536 an / Set `IMAGE_A` and `IMAGE_B` to two separate extractions of the stock ILCE-6400 v2.00 image. Both have 16,674,456 bytes and SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`, loaded at `0x635c6000 |
 | [E2665](../evidence/2665-avcam-photographic-color-matrix-selection-and-dual-publication.md) |  | Photographic color matrix selection and publication to two records |  | Each stock extraction ran 90 cases in three profiles. The observed run records matrix reads and writes. The other two runs use no hooks, with one continuous through the child and one comparing states at original checkpoi / Save `color_coefficient_publication.py` from [E2662](../evidence/2662-avcam-color-coefficient-publication-and-three-valued-selector.md) in the same directory. Save `color_coefficient_vectors.py` from [E2660](../evidence/ |
+| [E2666](../evidence/2666-avcam-producer-selected-mode-three-color-coefficients.md) |  | Calibration banks and weighted color coefficients in mode 3 |  | Save `color_coefficient_publication.py` from [E2662](../evidence/2662-avcam-color-coefficient-publication-and-three-valued-selector.md) in the same directory. Save `color_coefficient_vectors.py` from [E2660](../evidence/ / Set `IMAGE_A` and `IMAGE_B` to two separate extractions of the stock ILCE-6400 v2.00 image. Both have 16,674,456 bytes and SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`, loaded at `0x635c6000 |
 | [E5000](../evidence/5000-avcam-s2c-mif-pages-and-isp-contracts.md) | 2026-11-29 | S2C MIF0/MIF1 register pages (`0xF3122000`, `0xF3123000`) and 13 ISP/checker function contracts |  |  |
 | [E5001](../evidence/5001-avcam-s2c-aif-pqd-pages-and-trk-contracts.md) | 2026-11-29 | S2C AIF0/AIF1 (`0xF3002000`, `0xF3102000`) & PQD0/PQD1 (`0xF3015000`, `0xF3115000`) register contracts and 9 S2C functions |  |  |
 | [E5002](../evidence/5002-avcam-s2c-iif-arc-and-camcore-subblock-contracts.md) | 2026-11-29 | S2C IIF0/IIF1 (`0xF3120000`, `0xF3121000`), ARC0/ARC1 (`0xF3011000`, `0xF3111000`), & CamCore Sub-Block (`0xF300C000`, `0xF300D000`) Contracts and 8 S2C Functions |  |  |
