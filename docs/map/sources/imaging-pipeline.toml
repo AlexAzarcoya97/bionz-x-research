@@ -630,6 +630,8 @@ records = [
   "E2620",
   "E2622",
   "E2623",
+  "E2628",
+  "E2629",
 ]
 
 [[entity]]
@@ -914,6 +916,20 @@ kind = "function"
 name = "YC lens-shading curve resampler"
 aliases = ["0x639834e4", "0x639834ea"]
 summary = "Resamples a 32-byte calibration curve in place with a shared scale."
+
+[[entity]]
+id = "img.yc-shading-coefficient-rescaler"
+kind = "function"
+name = "YC shading coefficient rescaler"
+aliases = ["0x63983784"]
+summary = "Rescales five signed words in place using axis ratios and a shared power-of-two divisor."
+
+[[entity]]
+id = "img.binary64-divider"
+kind = "function"
+name = "Binary64 division in photographic color powers"
+aliases = ["0x63ac36b8", "binary64 divider"]
+summary = "The software divider supplies two checked quotient results to each ordinary non-bypassed color power lane."
 
 [[claim]]
 id = "C01"
@@ -5227,3 +5243,17 @@ entities = ["img.yc-parameters", "img.lens-shading-resampler"]
 status = "verified-offline"
 text = "The stock YC lens-shading helper resamples four 32-byte banks in descending index order. All 256 scale bytes produce the expected outputs at direct entry and through the four original calls."
 evidence = ["E2623"]
+
+[[claim]]
+id = "C2628"
+entities = ["img.yc-parameters", "img.yc-shading-coefficient-rescaler"]
+status = "verified-offline"
+text = "The stock YC shading helper conditionally applies horizontal and vertical ratios, then divides all five signed coefficients by a shared power of two. At one original call site, 432 cases reproduce the private buffer with global publication disabled."
+evidence = ["E2628"]
+
+[[claim]]
+id = "C2629"
+entities = ["img.cc-lut", "img.binary64-divider"]
+status = "verified-offline"
+text = "The stock color power routine passes 840 checked division results to its original multiplication and subtraction across 300 two-lane windows. An exact integer oracle verifies the binary64 divider through subnormal rounding, overflow and special operands."
+evidence = ["E2629"]

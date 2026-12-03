@@ -922,7 +922,8 @@
         "C2512",
         "C2516",
         "C2612",
-        "C2613"
+        "C2613",
+        "C2629"
       ],
       "inactive_claims": [
         "C7940"
@@ -1169,7 +1170,8 @@
         "C2611",
         "C2614",
         "C2617",
-        "C2623"
+        "C2623",
+        "C2628"
       ],
       "inactive_claims": []
     },
@@ -1986,6 +1988,35 @@
       "anchor": "imaging-pipeline.md#img-lens-shading-resampler",
       "active_claims": [
         "C2623"
+      ],
+      "inactive_claims": []
+    },
+    "img.yc-shading-coefficient-rescaler": {
+      "area": "imaging-pipeline",
+      "name": "YC shading coefficient rescaler",
+      "kind": "function",
+      "address": null,
+      "aliases": [
+        "0x63983784"
+      ],
+      "anchor": "imaging-pipeline.md#img-yc-shading-coefficient-rescaler",
+      "active_claims": [
+        "C2628"
+      ],
+      "inactive_claims": []
+    },
+    "img.binary64-divider": {
+      "area": "imaging-pipeline",
+      "name": "Binary64 division in photographic color powers",
+      "kind": "function",
+      "address": null,
+      "aliases": [
+        "0x63ac36b8",
+        "binary64 divider"
+      ],
+      "anchor": "imaging-pipeline.md#img-binary64-divider",
+      "active_claims": [
+        "C2629"
       ],
       "inactive_claims": []
     },
@@ -4141,7 +4172,9 @@
         "C2620",
         "C2622",
         "C2623",
-        "C2626"
+        "C2626",
+        "C2628",
+        "C2629"
       ],
       "inactive_claims": [
         "R06",
@@ -27187,6 +27220,38 @@
         "status": "verified-offline"
       }
     ],
+    "E2628": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2628",
+        "file": "2628-avcam-yc-shading-coefficient-rescaling.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C2628",
+        "file": "2628-avcam-yc-shading-coefficient-rescaling.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2629": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2629",
+        "file": "2629-avcam-binary64-division-in-photographic-color-powers.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C2629",
+        "file": "2629-avcam-binary64-division-in-photographic-color-powers.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2701": [
       {
         "area": "qemu-a6400",
@@ -40409,6 +40474,14 @@
       "qemu-a6400"
     ],
     "2626-avcam-reconcile-implicit-s4-function-upgrades.md": [
+      "qemu-a6400"
+    ],
+    "2628-avcam-yc-shading-coefficient-rescaling.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2629-avcam-binary64-division-in-photographic-color-powers.md": [
+      "imaging-pipeline",
       "qemu-a6400"
     ],
     "2701-avcam-sysv-ccnr-cmp-fill-replays.md": [

@@ -1051,6 +1051,8 @@ records = [
   "E2622",
   "E2623",
   "E2626",
+  "E2628",
+  "E2629",
 ]
 
 [[entity]]
@@ -7770,3 +7772,17 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "All 36 E6012 transitions entered batch 23 and five later ledgers repeated 34. Historical counts and the batch-37 reconciliation support one aggregate correction of plus 34 DECOMPILED and minus 34 SPEC_READY."
 evidence = ["E2626"]
+
+[[claim]]
+id = "C2628"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The stock YC shading helper conditionally applies horizontal and vertical ratios, then divides all five signed coefficients by a shared power of two. At one original call site, 432 cases reproduce the private buffer with global publication disabled."
+evidence = ["E2628"]
+
+[[claim]]
+id = "C2629"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The stock color power routine passes 840 checked division results to its original multiplication and subtraction across 300 two-lane windows. An exact integer oracle verifies the binary64 divider through subnormal rounding, overflow and special operands."
+evidence = ["E2629"]
