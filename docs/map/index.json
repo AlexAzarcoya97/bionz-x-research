@@ -926,7 +926,8 @@
         "C2629",
         "C2633",
         "C2660",
-        "C2662"
+        "C2662",
+        "C2665"
       ],
       "inactive_claims": [
         "C7940"
@@ -4634,7 +4635,8 @@
         "C2659",
         "C2662",
         "C2663",
-        "C2664"
+        "C2664",
+        "C2665"
       ],
       "inactive_claims": [
         "R06",
@@ -28176,6 +28178,22 @@
         "status": "verified-offline"
       }
     ],
+    "E2665": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2665",
+        "file": "2665-avcam-photographic-color-matrix-selection-and-dual-publication.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C2665",
+        "file": "2665-avcam-photographic-color-matrix-selection-and-dual-publication.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2701": [
       {
         "area": "qemu-a6400",
@@ -41521,6 +41539,10 @@
       "qemu-a6400"
     ],
     "2664-avcam-capture-mode-coordinate-weights-and-optical-adjustment.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2665-avcam-photographic-color-matrix-selection-and-dual-publication.md": [
       "imaging-pipeline",
       "qemu-a6400"
     ],
