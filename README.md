@@ -18,7 +18,7 @@ Status labels ([definitions](docs/STATUS_LABELS.md)): **Verified on camera** · 
 | [Arrivederci](mods/arri_isp/arrivederci/README.md) | ARRI LogC3 Classic tone curve and fitted color matrix for PP S-Log3 / S-Gamut3.Cine | **Verified on camera:** `ILCE-6400` RAM stage ([E0556](docs/evidence/0556-arrivederci-classic-fitted-matrix.md)). **Turn it OFF before power-off** (see below) |
 | PhotonBin 6MP | 6 MP low-light 16-bit `.ARW` with high conversion gain | **Verified on camera:** `ILCE-6100` ([E9104](docs/evidence/9104-a6100-photonbin-6mp-port.md)); **Emulator only** on `ILCE-6400A` ([E0680](docs/evidence/0680-photonbin-6mp-and-mlv2-nested-submenus.md)) |
 | [Rear LCD 60 fps](docs/evidence/0740-rear-lcd-60fps-high-quality-mod.md) | 59.94 fps live view on the rear LCD with Display Quality High | **Emulator only** ([E0740](docs/evidence/0740-rear-lcd-60fps-high-quality-mod.md)) |
-| [Remote Keypad](mods/remote_keypad/README.md) | Press MENU, Fn, C1, Enter, Play and the four arrows from a computer over PC Remote (PTP) | **Emulator only** (QEMU, [E0820](docs/evidence/0820-qemu-pc-remote-0x9207-controls-and-remote-keypad.md)); never run on a camera |
+| [Remote Keypad](mods/remote_keypad/README.md) | Press MENU, Fn, C1, C2, Enter, Play, DISP and the four arrows, and turn the control wheel and dial, from a computer over PC Remote (PTP) | **Emulator only** (QEMU, v3: [E0825](docs/evidence/0825-qemu-pc-remote-keypad-v3-wheel-dial-disp-c2-and-advertised-codes.md)); never run on a camera |
 | [WiFiSync](mods/wifisync/README.md) | Background `.JPG`/`.ARW` transfer over 5 GHz Wi-Fi | **Not run on a camera yet:** camera half verified offline ([E0698](docs/evidence/0698-wifisync-camera-side-mod.md)); the 5 GHz AP gate is open |
 | Film Simulations | Picture Profile film looks built in [BIONZ Look Lab](docs/BIONZ_LOOK_LAB.md) | **Emulator only** (Unicorn + packaged QEMU Follow-mode IPC, [E9316](docs/evidence/9316-m4-filmsims-round4-hardening-and-qemu-follow-ipc.md)); looks fitted offline ([E0682](docs/evidence/0682-still-jpeg-film-look-domain-and-recipe-recalibration.md)) |
 | [Open Gate 3:2](mods/open_gate/README.md) | Full-sensor 3:2 movie recording | **Emulator only:** Unicorn + QEMU ([E0741](docs/evidence/0741-open-gate-32-mode10-smod-v2.md)). Live RAM tests on `ILCE-6400` restore cleanly but no 3:2 clip is recorded yet ([E0752](docs/evidence/0752-a6400-open-gate-a12-to-a19-dual-pipe-live.md)). Guarded [test kit](mods/opengate_a1/kit/README.md) ran once on `ILCE-6400`: OpenGateA1 applies and restores cleanly but the **output stays 16:9** and its MP4 hooks are not on the recording path ([E0757](docs/evidence/0757-opengate-a1-captured-libmpr-hooks-and-fast-loop-kit.md)) |
@@ -91,7 +91,7 @@ python -m unittest discover -s tests -q
 
 The last recorded full offline suite had 4616 tests (2026-11-30, [`docs/TOOLCHAIN.md`](docs/TOOLCHAIN.md)); skips are never counted as passes.
 
-![Research status: demonstrated results and remaining boundaries](docs/images/research-status.svg?v=9989567863d8)
+![Research status: demonstrated results and remaining boundaries](docs/images/research-status.svg?v=6359539639d6)
 
 [Test suite growth over time](docs/images/test-growth.svg) · [av-cam.bin deep-analysis progress](docs/images/avcam-status.svg) · [DFE output-path progress](docs/DFEOUT_RESEARCH_MAP.md) · [Current technical state](docs/CURRENT_STATE.md) · [Knowledge map](docs/map/README.md)
 

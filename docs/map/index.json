@@ -3571,18 +3571,22 @@
     },
     "mod.remote-keypad": {
       "area": "mods",
-      "name": "Remote Keypad (kpguard)",
+      "name": "Remote Keypad (kpguard3)",
       "kind": "module",
       "address": null,
       "aliases": [
+        "kpguard3",
         "kpguard",
         "remote_keypad",
         "CtrlCode2InputKey",
-        "0xD2F1"
+        "MakeSupportedCodeList",
+        "0xD2F1",
+        "0xD2FC"
       ],
       "anchor": "mods.md#mod-remote-keypad",
       "active_claims": [
-        "C942"
+        "C942",
+        "C943"
       ],
       "inactive_claims": []
     },
@@ -18196,6 +18200,15 @@
         "kind": "frontier",
         "id": "F01",
         "file": "0821-ilce-6400-f01-osal-uipc-oops-from-caif-frame-lengths.md"
+      }
+    ],
+    "E0825": [
+      {
+        "area": "mods",
+        "kind": "claim",
+        "id": "C943",
+        "file": "0825-qemu-pc-remote-keypad-v3-wheel-dial-disp-c2-and-advertised-codes.md",
+        "status": "verified-offline"
       }
     ],
     "E1777": [
@@ -47936,6 +47949,11 @@
     ],
     "0821-ilce-6400-f01-osal-uipc-oops-from-caif-frame-lengths.md": [
       "qemu-a6400"
+    ],
+    "0825-qemu-pc-remote-keypad-v3-wheel-dial-disp-c2-and-advertised-codes.md": [
+      "mods",
+      "qemu-a6400",
+      "usb-emulated"
     ],
     "1777-avcam-compound-imaging-and-lens-correction.md": [
       "qemu-a6400"
