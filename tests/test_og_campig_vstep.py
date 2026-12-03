@@ -131,7 +131,10 @@ class TestOgCampigVstep(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls) -> None:
-        cls.image = resolve_dd8f8d0c_path().read_bytes()
+        try:
+            cls.image = resolve_dd8f8d0c_path().read_bytes()
+        except FileNotFoundError as exc:
+            raise unittest.SkipTest(str(exc)) from exc
         verify_oril_dd8f8d0c(cls.image)
 
     def test_dd8f8d0c_stock_bytes_at_aspect_sites(self) -> None:
