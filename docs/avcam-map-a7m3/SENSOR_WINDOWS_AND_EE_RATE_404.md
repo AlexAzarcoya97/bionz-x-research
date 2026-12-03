@@ -221,6 +221,50 @@ the update's files. All five SHA-256 values match its expected values in our 4.0
 partition dump (`nflasha15`/`nflasha3`), so that check needs no service mode. Its `DmmConfig.bin` prediction (`/setting`) stays open: the dump excludes
 `/setting` by policy.
 
+## 5. QEMU V-total bench (prepared, not yet run)
+
+Inputs:
+- `tools/research/avcam_a7m3_vtotal_bias.py` writes a new file. It never
+  modifies its source.
+- It accepts only the pinned 4.04 image.
+- It checks that each of the four sites decodes as `add.w rX, rX, #0x1000`.
+- It re-encodes the immediate as `0x1000 + bias` and checks the round trip.
+
+With the default `--bias 0x140` (+320, the upstream test18 value), only the imm8
+byte of each instruction changes (`0x80` → `0x8a`). The four bytes are
+`0x63b65f4a`, `0x63b65f60`, `0x63b66128` and `0x63b6613e`. Output SHA-256:
+`377617ba91631f805ad02d03d75ab724df9d3d82187b885da4161235d2f4017b`.
+
+`emulators/qemu-a6400/run.sh` gains `AVCAM_VTOTAL_BIAS=<bias>`, a declared
+stimulus and not a fix:
+- All hash gates, `IDT_CAM` included, still check the original packaged
+  av-cam.
+- Only the run-directory copy loaded at PA `0x035c6000` is patched.
+- The receipt is written to `vtotal-bias.json`.
+
+Where the generator runs (static): `FUN_63b652d0` has one caller, `0x63b7081c`.
+That function has 11 callers, among them still-capture paths
+(`0x63bd3c68` ← `0x63b91f00`, `EC_CaptureRaw_DSLRGP.cpp`; `0x63bd3cd8` ←
+`0x6391ce2c`, `RawDevInit`). So the generator is probably not movie-only, and
+the live-view shooting screen already reached in E0796 may build `rt_t18`.
+
+Procedure:
+1. Run A: the E0796 live-view recipe (base + F01 + `IMAGER_THERMISTOR=1
+   DFE_DDR_LP=1 IDT_CAM DFE_DRAM_MR8=0x1F IDT_REG_READBACK=1`). Use the TCG
+   trace plugin with a probe at PA `0x03b652d0`, to record whether the generator
+   ran.
+2. At the shooting screen, run HMP `pmemsave 0x041fece8 0x208 rt_t18.bin` (10 ×
+   0x34-byte entries) and `pmemsave 0x041ff674 0x208 rt_t40.bin`.
+3. Run B: the same with `AVCAM_VTOTAL_BIAS=0x140`.
+
+Reading the results:
+
+| Result | Meaning |
+| --- | --- |
+| Both dumps zero | The generator did not run; the test needs movie mode |
+| A has 3734 (`0x0e96`); B has `0x0e96 + 0x140` | The generator follows the code patch; on the camera, the revert seen in test18 is what blocks it |
+| A and B equal and non-zero | V-total comes from another path; re-check the chain |
+
 ## Next boundary
 
 1. Find the function that indexes the record table (`0x63e0a318 + n * 0x540`)
