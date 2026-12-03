@@ -5609,7 +5609,8 @@
         "C8723",
         "C8724",
         "C8725",
-        "C8726"
+        "C8726",
+        "C8865"
       ],
       "inactive_claims": [
         "C49",
@@ -45075,6 +45076,15 @@
         "status": "open"
       }
     ],
+    "E9556": [
+      {
+        "area": "qemu-a6700",
+        "kind": "claim",
+        "id": "C8865",
+        "file": "9556-a6700-cp-static-census-local-model-batch-1-pipe-bit17-16-setter-functions-unicorn-verified.md",
+        "status": "verified-offline"
+      }
+    ],
     "README": [
       {
         "area": "a6000-emulator",
@@ -53158,6 +53168,9 @@
       "qemu-a6700"
     ],
     "9553-a6700-cosim-ap-ui-thread-stall-is-the-process-event-std-function-handler-scr0039-boot-controller-process-power-on-for-type-3-event-0x01000081-not-model-future-wait-last-ungated-wait-open.md": [
+      "qemu-a6700"
+    ],
+    "9556-a6700-cp-static-census-local-model-batch-1-pipe-bit17-16-setter-functions-unicorn-verified.md": [
       "qemu-a6700"
     ],
     "cross_model/a6400-scalarwebapi-2026-11-20-transcript.jsonl": [
