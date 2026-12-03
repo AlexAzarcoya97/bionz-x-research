@@ -182,29 +182,13 @@ In order, stop at first failure:
 
 - **a6400**: `mlv2_sd_boot_hook.so` via `/etc/ld.so.preload`, self-filters
   on `/proc/self/exe` + `getuid()==0`. Proven on hardware.
-- **a6000**: an `LD_PRELOAD` line in `/setting/env.txt` pointing at a
-  NAND-resident preload `.so`. The stock initrd `/sbin/init` reads `env.txt`
-  (`set_oreore_env`) and `putenv`s each line into its environment *before*
-  spawning the camera stack, so the `.so` is inherited by every dynamically
-  linked process (`bootin.elf`, `sen.elf`, `s_start_android.sh`, `im.elf`).
-  The `.so` self-filters on `/proc/self/exe == /usr/bin/im.elf` and fires once,
-  from the camera UI process -- chosen because by then the SD card is mounted
-  (FuFsys at `/android/mnt/sdcard`), so `payload.elf` can be read from, and
-  `boot_last`/`boot_log` written to, the card with full rw. Two gotchas the
-  hook/loader must handle: `im.elf` starts *before* the SD finishes mounting,
-  so the loader poll-waits for `payload.elf` (observed ~50s); and FuFsys files
-  may not be executable, so the loader stages the payload to a vfat scratch
-  path (`/tmp`) before `execve()`.
-  - `env.txt` is only read when `/setting/mode/dmode` **exists**; set it to `3`
-    (default full-boot). Not `0` (takes a fast path that skips the camera-stack
-    spawn) and not `e`/`d`/`k`/`g` (each sets a competing `/usr/tool/lib*`
-    debug `LD_PRELOAD` that would overwrite ours).
-  - Both `/setting/env.txt` and `/setting/mode/dmode` are on the writable
-    `nflasha2` settings partition, so they persist across cold boot.
-  - This **supersedes** the earlier `/usr/bin/s_start_android.sh` patch idea:
-    `/usr` is a read-only LZPT partition (`dnflasha15`) with no runtime write
-    path, so a `/usr` file cannot be changed on-device without an offline
-    repack. Proven on the emulator (cold boot -> im.elf hook -> `payload.elf`
-    loaded and run from the SD).
+- **a6000**: an `LD_PRELOAD` line in `/setting/env.txt` (read by the stock
+  initrd, inherited by the camera stack) pointing at a NAND-resident preload
+  `.so` that self-filters on `/proc/self/exe == /usr/bin/im.elf` and fires
+  once. Firing from `im.elf` means the SD is already mounted, so the payload
+  is read from (and `boot_last`/`boot_log` written to) the card. Supersedes
+  the earlier `/usr/bin/s_start_android.sh` idea -- `/usr` is a read-only LZPT
+  partition with no runtime write path. Proven on the emulator; full write-up
+  elsewhere.
 
 Future devices should re-evaluate rather than assume either transfers.
