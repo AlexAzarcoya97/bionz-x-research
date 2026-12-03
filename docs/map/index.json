@@ -928,7 +928,8 @@
         "C2660",
         "C2662",
         "C2665",
-        "C2666"
+        "C2666",
+        "C2667"
       ],
       "inactive_claims": [
         "C7940"
@@ -2450,6 +2451,20 @@
       "anchor": "imaging-pipeline.md#img-capture-coordinate-weights",
       "active_claims": [
         "C2664"
+      ],
+      "inactive_claims": []
+    },
+    "img.color-calibration-matrix-selector": {
+      "area": "imaging-pipeline",
+      "name": "Photographic calibration matrix selection",
+      "kind": "function",
+      "address": null,
+      "aliases": [
+        "0x63ad5518"
+      ],
+      "anchor": "imaging-pipeline.md#img-color-calibration-matrix-selector",
+      "active_claims": [
+        "C2667"
       ],
       "inactive_claims": []
     },
@@ -4638,7 +4653,8 @@
         "C2663",
         "C2664",
         "C2665",
-        "C2666"
+        "C2666",
+        "C2667"
       ],
       "inactive_claims": [
         "R06",
@@ -28212,6 +28228,22 @@
         "status": "verified-offline"
       }
     ],
+    "E2667": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2667",
+        "file": "2667-avcam-photographic-matrix-row-selector.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C2667",
+        "file": "2667-avcam-photographic-matrix-row-selector.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2701": [
       {
         "area": "qemu-a6400",
@@ -41565,6 +41597,10 @@
       "qemu-a6400"
     ],
     "2666-avcam-producer-selected-mode-three-color-coefficients.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2667-avcam-photographic-matrix-row-selector.md": [
       "imaging-pipeline",
       "qemu-a6400"
     ],
