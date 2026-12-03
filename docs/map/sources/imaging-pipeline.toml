@@ -656,6 +656,7 @@ records = [
   "E2657",
   "E2658",
   "E2660",
+  "E2661",
 ]
 
 [[entity]]
@@ -1101,6 +1102,27 @@ kind = "function"
 name = "Color coefficient correction reader"
 aliases = ["0x63ad3a9a", "0x63ad3a98"]
 summary = "Reads four signed bytes and four unsigned bytes from the selected adjustment record."
+
+[[entity]]
+id = "img.first-color-coordinate"
+kind = "function"
+name = "First color coordinate selection"
+aliases = ["0x63af8d6c"]
+summary = "Selects and publishes the first packed coordinate pair for the observed capture modes."
+
+[[entity]]
+id = "img.color-coordinate-step-limit"
+kind = "function"
+name = "Color coordinate step limit"
+aliases = ["0x63af8bcc"]
+summary = "Limits movement from the prior pair with a state-dependent bypass and a common bounded step."
+
+[[entity]]
+id = "img.second-color-coordinate"
+kind = "function"
+name = "Second color coordinate adjustment"
+aliases = ["0x63af9e88"]
+summary = "Applies the selected adjustment and publishes the second coordinate pair."
 
 [[claim]]
 id = "C01"
@@ -5596,3 +5618,10 @@ entities = ["img.cc-lut", "img.color-coefficient-q8-blends", "img.color-vector-c
 status = "verified-offline"
 text = "Both original color paths reproduce the three signed Q8 blend stages and the eight packed outputs. The correction reader selects four signed and four unsigned source bytes. The calculator and reader return through their stock callers under staged calibration."
 evidence = ["E2660"]
+
+[[claim]]
+id = "C2661"
+entities = ["img.color-strategy-record", "img.first-color-coordinate", "img.color-coordinate-step-limit", "img.second-color-coordinate"]
+status = "verified-offline"
+text = "Two original photographic callers reproduce coordinate selection, stateful limiting, adjustment and four gain vectors through the bridge return. Both stock extractions reproduce 380 fixtures in each of three observation profiles."
+evidence = ["E2661"]

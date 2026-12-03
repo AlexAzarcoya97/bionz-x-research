@@ -1077,6 +1077,7 @@ records = [
   "E2657",
   "E2658",
   "E2660",
+  "E2661",
 ]
 
 [[entity]]
@@ -7978,3 +7979,10 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Both original color paths reproduce the three signed Q8 blend stages and the eight packed outputs. The correction reader selects four signed and four unsigned source bytes. The calculator and reader return through their stock callers under staged calibration."
 evidence = ["E2660"]
+
+[[claim]]
+id = "C2661"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Two original photographic callers reproduce coordinate selection, stateful limiting, adjustment and four gain vectors through the bridge return. Both stock extractions reproduce 380 fixtures in each of three observation profiles."
+evidence = ["E2661"]

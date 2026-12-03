@@ -1837,7 +1837,8 @@
       "active_claims": [
         "C2613",
         "C2657",
-        "C2658"
+        "C2658",
+        "C2661"
       ],
       "inactive_claims": []
     },
@@ -2343,6 +2344,48 @@
       "anchor": "imaging-pipeline.md#img-color-vector-corrections",
       "active_claims": [
         "C2660"
+      ],
+      "inactive_claims": []
+    },
+    "img.first-color-coordinate": {
+      "area": "imaging-pipeline",
+      "name": "First color coordinate selection",
+      "kind": "function",
+      "address": null,
+      "aliases": [
+        "0x63af8d6c"
+      ],
+      "anchor": "imaging-pipeline.md#img-first-color-coordinate",
+      "active_claims": [
+        "C2661"
+      ],
+      "inactive_claims": []
+    },
+    "img.color-coordinate-step-limit": {
+      "area": "imaging-pipeline",
+      "name": "Color coordinate step limit",
+      "kind": "function",
+      "address": null,
+      "aliases": [
+        "0x63af8bcc"
+      ],
+      "anchor": "imaging-pipeline.md#img-color-coordinate-step-limit",
+      "active_claims": [
+        "C2661"
+      ],
+      "inactive_claims": []
+    },
+    "img.second-color-coordinate": {
+      "area": "imaging-pipeline",
+      "name": "Second color coordinate adjustment",
+      "kind": "function",
+      "address": null,
+      "aliases": [
+        "0x63af9e88"
+      ],
+      "anchor": "imaging-pipeline.md#img-second-color-coordinate",
+      "active_claims": [
+        "C2661"
       ],
       "inactive_claims": []
     },
@@ -4524,7 +4567,8 @@
         "C2656",
         "C2657",
         "C2658",
-        "C2660"
+        "C2660",
+        "C2661"
       ],
       "inactive_claims": [
         "R06",
@@ -27986,6 +28030,22 @@
         "status": "verified-offline"
       }
     ],
+    "E2661": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2661",
+        "file": "2661-avcam-photographic-coordinate-selection-limiting-and-gain-publication.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C2661",
+        "file": "2661-avcam-photographic-coordinate-selection-limiting-and-gain-publication.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2701": [
       {
         "area": "qemu-a6400",
@@ -41311,6 +41371,10 @@
       "qemu-a6400"
     ],
     "2660-avcam-color-coefficient-vectors-q8-blends-and-sample-corrections.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2661-avcam-photographic-coordinate-selection-limiting-and-gain-publication.md": [
       "imaging-pipeline",
       "qemu-a6400"
     ],
