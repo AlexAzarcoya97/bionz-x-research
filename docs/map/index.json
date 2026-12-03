@@ -1174,7 +1174,10 @@
         "C2617",
         "C2623",
         "C2628",
-        "C2635"
+        "C2635",
+        "C2636",
+        "C2637",
+        "C2641"
       ],
       "inactive_claims": []
     },
@@ -2035,7 +2038,8 @@
       ],
       "anchor": "imaging-pipeline.md#img-q13-color-converter",
       "active_claims": [
-        "C2633"
+        "C2633",
+        "C2639"
       ],
       "inactive_claims": []
     },
@@ -2092,6 +2096,65 @@
       "anchor": "imaging-pipeline.md#img-shading-production-parent",
       "active_claims": [
         "C2635"
+      ],
+      "inactive_claims": []
+    },
+    "img.halfword-shading-rescaler": {
+      "area": "imaging-pipeline",
+      "name": "YC halfword-ratio coefficient rescaler",
+      "kind": "function",
+      "address": null,
+      "aliases": [
+        "0x6398c2cc"
+      ],
+      "anchor": "imaging-pipeline.md#img-halfword-shading-rescaler",
+      "active_claims": [
+        "C2636"
+      ],
+      "inactive_claims": []
+    },
+    "img.companion-shading-parent": {
+      "area": "imaging-pipeline",
+      "name": "Companion YC shading coordinator",
+      "kind": "function",
+      "address": null,
+      "aliases": [
+        "0x6398c468"
+      ],
+      "anchor": "imaging-pipeline.md#img-companion-shading-parent",
+      "active_claims": [
+        "C2637",
+        "C2640",
+        "C2642"
+      ],
+      "inactive_claims": []
+    },
+    "img.word-divmod": {
+      "area": "imaging-pipeline",
+      "name": "Word quotient and remainder",
+      "kind": "function",
+      "address": null,
+      "aliases": [
+        "0x635d9d88",
+        "0x635d9d84"
+      ],
+      "anchor": "imaging-pipeline.md#img-word-divmod",
+      "active_claims": [
+        "C2639"
+      ],
+      "inactive_claims": []
+    },
+    "img.shading-packer": {
+      "area": "imaging-pipeline",
+      "name": "YC shading coefficient packer",
+      "kind": "function",
+      "address": null,
+      "aliases": [
+        "0x6398abf4"
+      ],
+      "anchor": "imaging-pipeline.md#img-shading-packer",
+      "active_claims": [
+        "C2641"
       ],
       "inactive_claims": []
     },
@@ -4253,7 +4316,13 @@
         "C2630",
         "C2633",
         "C2634",
-        "C2635"
+        "C2635",
+        "C2636",
+        "C2637",
+        "C2639",
+        "C2640",
+        "C2641",
+        "C2642"
       ],
       "inactive_claims": [
         "R06",
@@ -27395,6 +27464,102 @@
         "status": "verified-offline"
       }
     ],
+    "E2636": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2636",
+        "file": "2636-avcam-yc-shading-halfword-ratios-and-bank-publication.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C2636",
+        "file": "2636-avcam-yc-shading-halfword-ratios-and-bank-publication.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2637": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2637",
+        "file": "2637-avcam-yc-companion-shading-coefficient-writers.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C2637",
+        "file": "2637-avcam-yc-companion-shading-coefficient-writers.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2639": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2639",
+        "file": "2639-avcam-word-quotient-and-remainder-in-photographic-coordinate-calls.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C2639",
+        "file": "2639-avcam-word-quotient-and-remainder-in-photographic-coordinate-calls.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2640": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2640",
+        "file": "2640-avcam-yc-four-knot-shading-scale-through-companion-return.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C2640",
+        "file": "2640-avcam-yc-four-knot-shading-scale-through-companion-return.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2641": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2641",
+        "file": "2641-avcam-yc-shading-packer-clipping-and-bank-publication.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C2641",
+        "file": "2641-avcam-yc-shading-packer-clipping-and-bank-publication.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2642": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2642",
+        "file": "2642-avcam-yc-mode-zero-shading-coordinator.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C2642",
+        "file": "2642-avcam-yc-mode-zero-shading-coordinator.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2701": [
       {
         "area": "qemu-a6400",
@@ -40640,6 +40805,30 @@
       "qemu-a6400"
     ],
     "2635-avcam-yc-shading-coefficient-producer-to-bank-publication.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2636-avcam-yc-shading-halfword-ratios-and-bank-publication.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2637-avcam-yc-companion-shading-coefficient-writers.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2639-avcam-word-quotient-and-remainder-in-photographic-coordinate-calls.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2640-avcam-yc-four-knot-shading-scale-through-companion-return.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2641-avcam-yc-shading-packer-clipping-and-bank-publication.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2642-avcam-yc-mode-zero-shading-coordinator.md": [
       "imaging-pipeline",
       "qemu-a6400"
     ],

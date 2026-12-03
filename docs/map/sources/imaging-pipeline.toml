@@ -636,6 +636,12 @@ records = [
   "E2633",
   "E2634",
   "E2635",
+  "E2636",
+  "E2637",
+  "E2639",
+  "E2640",
+  "E2641",
+  "E2642",
 ]
 
 [[entity]]
@@ -969,6 +975,34 @@ kind = "function"
 name = "YC shading coefficient producer and rescaler caller"
 aliases = ["0x6398b5a0"]
 summary = "Produces five coefficients and passes them to the gated calibration bank writer."
+
+[[entity]]
+id = "img.halfword-shading-rescaler"
+kind = "function"
+name = "YC halfword-ratio coefficient rescaler"
+aliases = ["0x6398c2cc"]
+summary = "Scales five signed coefficient words using two halfword ratio pairs and a shift."
+
+[[entity]]
+id = "img.companion-shading-parent"
+kind = "function"
+name = "Companion YC shading coordinator"
+aliases = ["0x6398c468"]
+summary = "Builds the shading descriptor, produces two groups and clears the middle groups."
+
+[[entity]]
+id = "img.word-divmod"
+kind = "function"
+name = "Word quotient and remainder"
+aliases = ["0x635d9d88", "0x635d9d84"]
+summary = "Returns the unsigned quotient and remainder for positive word divisors in coordinate and color calls."
+
+[[entity]]
+id = "img.shading-packer"
+kind = "function"
+name = "YC shading coefficient packer"
+aliases = ["0x6398abf4"]
+summary = "Computes and clips five coefficients and publishes the resulting bank record."
 
 [[claim]]
 id = "C01"
@@ -5324,3 +5358,45 @@ entities = ["img.yc-parameters", "img.shading-production-parent"]
 status = "verified-offline"
 text = "The ordinary parent suffix checks unity ratios, produces a five-word coefficient vector and passes the same buffer to the rescaler. Each extraction records 288 fixture-enabled bank publications in 720 cases per observation profile."
 evidence = ["E2635"]
+
+[[claim]]
+id = "C2636"
+entities = ["img.yc-parameters", "img.halfword-shading-rescaler"]
+status = "verified-offline"
+text = "Halfword ratio fields, signed coefficient products and conditional bank writes reproduce through both original calls in 16,394 cases per extraction and observation profile."
+evidence = ["E2636"]
+
+[[claim]]
+id = "C2637"
+entities = ["img.yc-parameters", "img.companion-shading-parent"]
+status = "verified-offline"
+text = "The default-scale companion parent returns through both coefficient producers, rescalers and packers. Each stock extraction reproduces the complete resulting records in 144 cases per observation profile."
+evidence = ["E2637"]
+
+[[claim]]
+id = "C2639"
+entities = ["img.q13-color-converter", "img.word-divmod"]
+status = "verified-offline"
+text = "All 31 reachable starting shifts and both comparison outcomes per bit corroborate the unsigned division invariant. Coordinate and color callers reproduce the stock remainder and packed outputs."
+evidence = ["E2639"]
+
+[[claim]]
+id = "C2640"
+entities = ["img.companion-shading-parent"]
+status = "verified-offline"
+text = "An enabled four-knot scale reaches both coefficient writers in one native parent call. The replay covers all 99 parent instruction starts and both outcomes of its four conditional branches."
+evidence = ["E2640"]
+
+[[claim]]
+id = "C2641"
+entities = ["img.yc-parameters", "img.shading-packer"]
+status = "verified-offline"
+text = "The packer returns the computed clipped bias, fills all four lane positions and publishes the selected calibration bank. The oracle checks 23,552 direct returns and 5,760 production-to-packing windows per profile on each extraction."
+evidence = ["E2641"]
+
+[[claim]]
+id = "C2642"
+entities = ["img.companion-shading-parent"]
+status = "verified-offline"
+text = "Directed full-parent returns distinguish each admission field, clear-byte equality, three scale routes, override handling and four bank layouts. Both extractions reproduce 394 cases including 20 clears and 116 publications per profile."
+evidence = ["E2642"]

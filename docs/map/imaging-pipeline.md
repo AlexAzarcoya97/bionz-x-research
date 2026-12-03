@@ -4,7 +4,7 @@
 
 - **Scope:** av-cam CC 3D LUT and gamma, the Arrivederci/ARRI color work, debayer/PSF/detail stages, RAW develop, IMX284, CXD90045 DFE sensor front-end (DrvSGC0, SyncSeq, DfeTop, SLVS-EC, RdcW0), Open Gate and high-bit-depth paths, AIF DMA, the RCRAW probes, and the candidate mobile GPU 36-exposure ARW roll pipelines (SpektraFilm and fotufilm-engine).
 - **Evidence span:** see record index; last reviewed 2026-12-01.
-- **Deep review:** 0 of 654 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 0 of 660 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -397,6 +397,9 @@ Current knowledge:
 - **C2623** `OFFLINE` The stock YC lens-shading helper resamples four 32-byte banks in descending index order. All 256 scale bytes produce the expected outputs at direct entry and through the four original calls. ([E2623](../evidence/2623-avcam-yc-lens-shading-curve-resampling.md))
 - **C2628** `OFFLINE` The stock YC shading helper conditionally applies horizontal and vertical ratios, then divides all five signed coefficients by a shared power of two. At one original call site, 432 cases reproduce the private buffer with global publication disabled. ([E2628](../evidence/2628-avcam-yc-shading-coefficient-rescaling.md))
 - **C2635** `OFFLINE` The ordinary parent suffix checks unity ratios, produces a five-word coefficient vector and passes the same buffer to the rescaler. Each extraction records 288 fixture-enabled bank publications in 720 cases per observation profile. ([E2635](../evidence/2635-avcam-yc-shading-coefficient-producer-to-bank-publication.md))
+- **C2636** `OFFLINE` Halfword ratio fields, signed coefficient products and conditional bank writes reproduce through both original calls in 16,394 cases per extraction and observation profile. ([E2636](../evidence/2636-avcam-yc-shading-halfword-ratios-and-bank-publication.md))
+- **C2637** `OFFLINE` The default-scale companion parent returns through both coefficient producers, rescalers and packers. Each stock extraction reproduces the complete resulting records in 144 cases per observation profile. ([E2637](../evidence/2637-avcam-yc-companion-shading-coefficient-writers.md))
+- **C2641** `OFFLINE` The packer returns the computed clipped bias, fills all four lane positions and publishes the selected calibration bank. The oracle checks 23,552 direct returns and 5,760 production-to-packing windows per profile on each extraction. ([E2641](../evidence/2641-avcam-yc-shading-packer-clipping-and-bank-publication.md))
 
 ### <a id="img-frame-geometry"></a>Frame coordinates for distortion, subject detection, and exposure metering
 
@@ -1151,6 +1154,7 @@ Aliases: `0x635da09e`, `0x635da098`
 Current knowledge:
 
 - **C2633** `OFFLINE` Across all 131,073 Q13 exponents on the complementary-lane sweep, the stock power result differs from the nearest-even binary64 reference by at most one encoding step, and every packed photographic halfword matches. ([E2633](../evidence/2633-avcam-q13-photographic-color-powers-and-packed-halfwords.md))
+- **C2639** `OFFLINE` All 31 reachable starting shifts and both comparison outcomes per bit corroborate the unsigned division invariant. Coordinate and color callers reproduce the stock remainder and packed outputs. ([E2639](../evidence/2639-avcam-word-quotient-and-remainder-in-photographic-coordinate-calls.md))
 
 ### <a id="img-color-power-wrapper"></a>Color power wrapper
 
@@ -1199,6 +1203,56 @@ Aliases: `0x6398b5a0`
 Current knowledge:
 
 - **C2635** `OFFLINE` The ordinary parent suffix checks unity ratios, produces a five-word coefficient vector and passes the same buffer to the rescaler. Each extraction records 288 fixture-enabled bank publications in 720 cases per observation profile. ([E2635](../evidence/2635-avcam-yc-shading-coefficient-producer-to-bank-publication.md))
+
+### <a id="img-halfword-shading-rescaler"></a>YC halfword-ratio coefficient rescaler
+
+`img.halfword-shading-rescaler` | function
+
+Scales five signed coefficient words using two halfword ratio pairs and a shift.
+
+Aliases: `0x6398c2cc`
+
+Current knowledge:
+
+- **C2636** `OFFLINE` Halfword ratio fields, signed coefficient products and conditional bank writes reproduce through both original calls in 16,394 cases per extraction and observation profile. ([E2636](../evidence/2636-avcam-yc-shading-halfword-ratios-and-bank-publication.md))
+
+### <a id="img-companion-shading-parent"></a>Companion YC shading coordinator
+
+`img.companion-shading-parent` | function
+
+Builds the shading descriptor, produces two groups and clears the middle groups.
+
+Aliases: `0x6398c468`
+
+Current knowledge:
+
+- **C2637** `OFFLINE` The default-scale companion parent returns through both coefficient producers, rescalers and packers. Each stock extraction reproduces the complete resulting records in 144 cases per observation profile. ([E2637](../evidence/2637-avcam-yc-companion-shading-coefficient-writers.md))
+- **C2640** `OFFLINE` An enabled four-knot scale reaches both coefficient writers in one native parent call. The replay covers all 99 parent instruction starts and both outcomes of its four conditional branches. ([E2640](../evidence/2640-avcam-yc-four-knot-shading-scale-through-companion-return.md))
+- **C2642** `OFFLINE` Directed full-parent returns distinguish each admission field, clear-byte equality, three scale routes, override handling and four bank layouts. Both extractions reproduce 394 cases including 20 clears and 116 publications per profile. ([E2642](../evidence/2642-avcam-yc-mode-zero-shading-coordinator.md))
+
+### <a id="img-word-divmod"></a>Word quotient and remainder
+
+`img.word-divmod` | function
+
+Returns the unsigned quotient and remainder for positive word divisors in coordinate and color calls.
+
+Aliases: `0x635d9d88`, `0x635d9d84`
+
+Current knowledge:
+
+- **C2639** `OFFLINE` All 31 reachable starting shifts and both comparison outcomes per bit corroborate the unsigned division invariant. Coordinate and color callers reproduce the stock remainder and packed outputs. ([E2639](../evidence/2639-avcam-word-quotient-and-remainder-in-photographic-coordinate-calls.md))
+
+### <a id="img-shading-packer"></a>YC shading coefficient packer
+
+`img.shading-packer` | function
+
+Computes and clips five coefficients and publishes the resulting bank record.
+
+Aliases: `0x6398abf4`
+
+Current knowledge:
+
+- **C2641** `OFFLINE` The packer returns the computed clipped bias, fills all four lane positions and publishes the selected calibration bank. The oracle checks 23,552 direct returns and 5,760 production-to-packing windows per profile on each extraction. ([E2641](../evidence/2641-avcam-yc-shading-packer-clipping-and-bank-publication.md))
 
 ### <a id="img-opengate-user-space-gates"></a>Open Gate user-space recording gates and XAVC S muxer
 
@@ -1267,7 +1321,7 @@ Current knowledge:
 
 - **C0812-2** `OFFLINE` All 20 ZV-E10 2.03 .data/vtable slot pointers in ZVE10-Plugin zvp_craw_shm.h match local ZV-E10 2.03 av-cam.bin (20/20, image end 0x646430AC). The 8 corresponding class/module strings (SplitEEController, EEController, SplitCapController, Sequence_Movie.cpp, RdcW0, RdcW1, CamAif, hsMovieRec) are present in ILCE-6400 2.00 (0x63EA1C63..0x63F163AC, end 0x645ACE98) and ILCE-6400A 1.01 (0x63EBB986..0x63F30483, end 0x645D106C) at build-specific VMAs. ([E0812](../evidence/0812-zve10-plugin-cxd90045-cross-body-contract-verification.md))
 
-## Record index (654 files)
+## Record index (660 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -1841,6 +1895,12 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E2633](../evidence/2633-avcam-q13-photographic-color-powers-and-packed-halfwords.md) |  | Q13 photographic color powers and packed halfwords |  | Set `IMAGE_A` and `IMAGE_B` to two separate extractions of the stock ILCE-6400 v2.00 image. Both have 16,674,456 bytes and SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`, loaded at `0x635c6000 |
 | [E2634](../evidence/2634-avcam-binary64-exponent-scaling-and-power-kernel-returns.md) |  | Binary64 exponent scaling and power-kernel returns |  | Set `IMAGE_A` and `IMAGE_B` to two separate extractions of the stock ILCE-6400 v2.00 image. Both have 16,674,456 bytes and SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`, loaded at `0x635c6000 |
 | [E2635](../evidence/2635-avcam-yc-shading-coefficient-producer-to-bank-publication.md) |  | Stock YC shading coefficient production through bank publication |  | The corrected index has one 568-byte key for this parent. Across `3f861ca7`, `72a561c6` and `6f37988d` the prior bookings belong to its children. [E2301](../evidence/2301-avcam-yc-shading-shape-color-lanes.md) documents  / Set `IMAGE_A` and `IMAGE_B` to two separate extractions of the stock ILCE-6400 v2.00 image. Both have 16,674,456 bytes and SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`, loaded at `0x635c6000 |
+| [E2636](../evidence/2636-avcam-yc-shading-halfword-ratios-and-bank-publication.md) |  | YC shading rescaling with halfword ratios |  | Set `IMAGE_A` and `IMAGE_B` to two separate extractions of the stock ILCE-6400 v2.00 image. Both have 16,674,456 bytes and SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`, loaded at `0x635c6000 |
+| [E2637](../evidence/2637-avcam-yc-companion-shading-coefficient-writers.md) |  | Companion shading parent through both coefficient writers |  | Set `IMAGE_A` and `IMAGE_B` to two separate extractions of the stock ILCE-6400 v2.00 image. Both have 16,674,456 bytes and SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`, loaded at `0x635c6000 |
+| [E2639](../evidence/2639-avcam-word-quotient-and-remainder-in-photographic-coordinate-calls.md) |  | Unsigned word quotient and remainder in photographic arithmetic |  | The native wrapper at `0x635d9d84` returns the unsigned word quotient in r0 and remainder in r1. Its contract accepts any 32-bit unsigned numerator and a positive 32-bit unsigned divisor. The corrected index assigns it t / The corrected index gives this key 688 bytes. Its fixed extent includes the separately callable signed divider at `0x635d9da0`. The unsigned wrapper's short preamble and the nested quotient entry at `0x635d9b28` lie insi |
+| [E2640](../evidence/2640-avcam-yc-four-knot-shading-scale-through-companion-return.md) |  | Four-knot shading scale through companion return |  | Set `IMAGE_A` and `IMAGE_B` to two separate extractions of the stock ILCE-6400 v2.00 image. Both have 16,674,456 bytes and SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`, loaded at `0x635c6000 |
+| [E2641](../evidence/2641-avcam-yc-shading-packer-clipping-and-bank-publication.md) |  | YC shading coefficient packing, clipping and bank publication |  | Per stock extraction and observation profile, 21,504 direct cases cover all four lanes, sixteen selectors, both sides of the clip boundaries, and all four combinations of override bits. Another 2,048 direct cases exercis / A further 5,760 cases per extraction and profile run from five staged producer windows through the three incoming BLs in the [E2635](../evidence/2635-avcam-yc-shading-coefficient-producer-to-bank-publication.md) parent.  |
+| [E2642](../evidence/2642-avcam-yc-mode-zero-shading-coordinator.md) |  | Mode-zero shading coordination from scale selection to final records |  | Set `IMAGE_A` and `IMAGE_B` to two separate extractions of the stock ILCE-6400 v2.00 image. Both have 16,674,456 bytes and SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`, loaded at `0x635c6000 |
 | [E5000](../evidence/5000-avcam-s2c-mif-pages-and-isp-contracts.md) | 2026-11-29 | S2C MIF0/MIF1 register pages (`0xF3122000`, `0xF3123000`) and 13 ISP/checker function contracts |  |  |
 | [E5001](../evidence/5001-avcam-s2c-aif-pqd-pages-and-trk-contracts.md) | 2026-11-29 | S2C AIF0/AIF1 (`0xF3002000`, `0xF3102000`) & PQD0/PQD1 (`0xF3015000`, `0xF3115000`) register contracts and 9 S2C functions |  |  |
 | [E5002](../evidence/5002-avcam-s2c-iif-arc-and-camcore-subblock-contracts.md) | 2026-11-29 | S2C IIF0/IIF1 (`0xF3120000`, `0xF3121000`), ARC0/ARC1 (`0xF3011000`, `0xF3111000`), & CamCore Sub-Block (`0xF300C000`, `0xF300D000`) Contracts and 8 S2C Functions |  |  |

@@ -1083,6 +1083,12 @@ snapshot or its recorded test count.
 | [E2633](2633-avcam-q13-photographic-color-powers-and-packed-halfwords.md) | 2026-12-03 | Q13 photographic color powers and packed halfwords |
 | [E2634](2634-avcam-binary64-exponent-scaling-and-power-kernel-returns.md) | 2026-12-03 | Binary64 exponent scaling and power-kernel returns |
 | [E2635](2635-avcam-yc-shading-coefficient-producer-to-bank-publication.md) | 2026-12-03 | Stock YC shading coefficient production through bank publication |
+| [E2636](2636-avcam-yc-shading-halfword-ratios-and-bank-publication.md) | 2026-12-03 | YC shading rescaling with halfword ratios |
+| [E2637](2637-avcam-yc-companion-shading-coefficient-writers.md) | 2026-12-03 | Companion shading parent through both coefficient writers |
+| [E2639](2639-avcam-word-quotient-and-remainder-in-photographic-coordinate-calls.md) | 2026-12-03 | Unsigned word quotient and remainder in photographic arithmetic |
+| [E2640](2640-avcam-yc-four-knot-shading-scale-through-companion-return.md) | 2026-12-03 | Four-knot shading scale through companion return |
+| [E2641](2641-avcam-yc-shading-packer-clipping-and-bank-publication.md) | 2026-12-03 | YC shading coefficient packing, clipping and bank publication |
+| [E2642](2642-avcam-yc-mode-zero-shading-coordinator.md) | 2026-12-03 | Mode-zero shading coordination from scale selection to final records |
 | [E1790](1790-avcam-main-yc-jpeg-request.md) | 2026-11-28 | Two original JPEG selectors and an exact source-format correction for the Main YC registrar. |
 | [E1789](1789-avcam-apsc-and-frame-size-crop.md) | 2026-11-28 | Original crop computation, checker gates and three named camera-setting diagnostics. |
 | [E1788](1788-avcam-color-lut-and-gamma-inverse.md) | 2026-11-28 | Original per-node color LUT packing and local inverse gamma interpolation against independent scalar formulas. |
