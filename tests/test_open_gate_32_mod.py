@@ -859,7 +859,7 @@ class TestOpenGateModPackagingAndSyntheticUnicorn(unittest.TestCase):
                     self.assertEqual(h.r16(coords.pa_reglist_r1_al), 0x4041)   # reg 0x0001 col11: 0x41 -> 0x40!
                     self.assertEqual(h.r16(coords.pa_reglist_r10_al), 0x1E8A)  # Y_START = 30
                     self.assertEqual(h.r16(coords.pa_reglist_r12_al), 0xB4DC)  # Y_SIZE = 4020
-                    self.assertEqual(h.r16(coords.pa_sele_crash), 0xBF00)      # S-Ele crash guard armed!
+                    self.assertEqual(h.r16(coords.pa_sele_crash), 0x603F)      # S-Ele restart stays stock
                     self.assertEqual(h.r16(coords.pa_fe6_base + 0x00A), 4016)
                     self.assertEqual(h.r16(coords.pa_fe9_base + 0x20E), 6888)
                     self.assertEqual(h.r32(coords.pa_m16_vact), 4000)
@@ -872,8 +872,7 @@ class TestOpenGateModPackagingAndSyntheticUnicorn(unittest.TestCase):
                     h.call_entry(h.cfg_off, 2)
                     self.assertEqual(h.r16(coords.pa_reglist_r1_al), 0x4141)   # 6K Reg01 reverted cleanly!
                     self.assertEqual(h.r16(coords.pa_fe6_base + 0x00A), 3392)
-                    exp_sele = 0xBF00 if coords.target_id == "ilce_6100" else 0x603F
-                    self.assertEqual(h.r16(coords.pa_sele_crash), exp_sele)
+                    self.assertEqual(h.r16(coords.pa_sele_crash), 0x603F)      # stock on every body, Mode 10 too
                     self.assertEqual(h.r16(coords.pa_sel24_4k), 0x201F)        # 4K restored (HD Only)!
                     self.assertEqual(h.r16(coords.pa_sel24_hd), 0x2044)        # HD stays Open Gate 0x44!
                     self.assertEqual((h.r32(coords.pa_t10_ntsc), h.r32(coords.pa_t10_ntsc + 4)), (660, 1820))
@@ -1292,7 +1291,7 @@ class TestOpenGateRealFirmwareUnicorn(unittest.TestCase):
         )
         self.assertEqual(
             struct.unpack("<H", mu.mem_read(coords.pa_sele_crash + AVCAM_VA_TO_PA, 2))[0],
-            0xBF00,
+            0x603F,  # S-Ele recovery restart is never patched
         )
         self.assertEqual(eval_exl_crop(5, 6000, 4000), (6000, 4000))
         for dest_va, orig_b in saved_staging:
