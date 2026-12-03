@@ -1,12 +1,19 @@
-# SD ELF Loader -- SD card layout (`.sboot/`)
+# SD ELF Loader -- SD card layout (`PRIVATE/SBOOT/`)
 
 This folder is the SD ELF Loader's *data*, not its code -- the loader
 itself (hook + `sd_elf_loader_core.sh`) lives entirely on the camera's NAND;
 see `1_sd_elf_loader.md`. No mod-specific concepts live here either; mod
 files (`.smod/`) are in `2_sd_layout_mods.md`.
 
+The folder lives under `PRIVATE/` (Sony-reserved, writable, and not shown in
+the camera's photo/playback views), not at a hidden dot-path. On the a6000 the
+camera exposes the card through a custom FUSE layer (`FuFsys` at
+`/android/mnt/sdcard`) that **rejects dot-prefixed names** (`.sboot` -> ENOENT),
+so a loader running on-device cannot create or write `.sboot/`; `PRIVATE/SBOOT/`
+works there and on any Sony card format. (Earlier drafts used `SD/.sboot/`.)
+
 ```
-SD/.sboot/
+SD/PRIVATE/SBOOT/
   boot/
     boot_disable                 # SD-side escape hatch (existence + "1")
     boot_unverified_elf           # emulator-only bypass; not created by default

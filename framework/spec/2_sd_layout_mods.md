@@ -1,10 +1,15 @@
-# Mod files -- SD card layout (`.smod/`)
+# Mod files -- SD card layout (`PRIVATE/SMOD/`)
 
 Everything specific to `payload.elf` being a mod loader lives here, separate
-from the generic SD ELF Loader (`.sboot/`, `0_sd_layout.md`).
+from the generic SD ELF Loader (`PRIVATE/SBOOT/`, `0_sd_layout.md`).
+
+Like the loader folder, this lives under `PRIVATE/` rather than a hidden
+dot-path: the a6000's `FuFsys` SD layer rejects dot-prefixed names, so a
+mod loader writing `config/` on-device cannot use `.smod/` (see
+`0_sd_layout.md`). (Earlier drafts used `SD/.smod/`.)
 
 ```
-SD/.smod/
+SD/PRIVATE/SMOD/
   config/            # payload.elf's own persistent configuration storage
   boot_safemode       # "0" | "1" | "-1" -- read and enforced by payload.elf
   mods/              # .mod files
@@ -26,7 +31,7 @@ layout are its own concern.
 
 Enforced by `payload.elf` itself, not the SD ELF Loader -- intentionally;
 the loader always runs `payload.elf` regardless of this value. Same
-existence-plus-`1` flag rule as `.sboot/boot/`'s flags doesn't apply here
+existence-plus-`1` flag rule as `PRIVATE/SBOOT/boot/`'s flags doesn't apply here
 since this is a three-value field, not a plain on/off flag; an unparseable
 value defaults to `0`, never to an active value.
 

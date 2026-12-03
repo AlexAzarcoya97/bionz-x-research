@@ -25,14 +25,14 @@ Same shape as the working ILCE-6400 `mlv2` SD-boot system
 
 - **Hook** -- device-specific, NAND-resident, at whatever location is
   natural for that device: gets control at boot (`/etc/ld.so.preload` on
-  a6400, a patched `/usr/bin/s_start_android.sh` on a6000), then
-  unconditionally runs `sd_elf_loader_core.sh`, passing it the device
+  a6400, an `LD_PRELOAD` line in `/setting/env.txt` on a6000), then
+  runs `sd_elf_loader_core.sh`, passing it the device
   identity and the `sd_boot_disable` path. No other logic of its own.
   Naming/implementation is entirely the device's own call.
 - **Core** (`sd_elf_loader_core.sh`) -- a shell script (unless a compiled
   binary turns out to be worth it), meant to be shared, unmodified, across
   devices -- unproven until a second device is ported. Also NAND-resident
-  (the SD card only ever holds its *data*, `SD/.sboot/`, never its code),
+  (the SD card only ever holds its *data*, `SD/PRIVATE/SBOOT/`, never its code),
   but at a **fixed location, the same on every device** (on `$PATH`, or a
   fixed absolute path where that can't be guaranteed) -- unlike the hook,
   it must not move per device, since `payload.elf` needs to find it to use
@@ -53,7 +53,7 @@ there's no protection against a deliberate actor, by design.
 | Flag | Where | Set/cleared by |
 |---|---|---|
 | `sd_boot_disable` | camera NAND, next to the hook | out-of-band device access only |
-| `boot_disable` | `SD/.sboot/boot/boot_disable` | any card reader |
+| `boot_disable` | `SD/PRIVATE/SBOOT/boot/boot_disable` | any card reader |
 
 Both checked by the core, first, before anything else (including before the
 SD card's other contents are read for `boot_disable`'s own check). Either
@@ -182,11 +182,29 @@ In order, stop at first failure:
 
 - **a6400**: `mlv2_sd_boot_hook.so` via `/etc/ld.so.preload`, self-filters
   on `/proc/self/exe` + `getuid()==0`. Proven on hardware.
-- **a6000**: patched `/usr/bin/s_start_android.sh`. Runs after `im.elf`
-  already exists, so it can't win any race against `im.elf`'s own startup
-  (e.g. pre-registering `uxc` label strings) -- chosen anyway over earlier
-  candidates (`swap_prepare.sh`, `ld.so.preload` into `im.elf`, shadowing
-  `im.elf` itself) because a bug here only costs the Android subsystem, not
-  the camera UI.
+- **a6000**: an `LD_PRELOAD` line in `/setting/env.txt` pointing at a
+  NAND-resident preload `.so`. The stock initrd `/sbin/init` reads `env.txt`
+  (`set_oreore_env`) and `putenv`s each line into its environment *before*
+  spawning the camera stack, so the `.so` is inherited by every dynamically
+  linked process (`bootin.elf`, `sen.elf`, `s_start_android.sh`, `im.elf`).
+  The `.so` self-filters on `/proc/self/exe == /usr/bin/im.elf` and fires once,
+  from the camera UI process -- chosen because by then the SD card is mounted
+  (FuFsys at `/android/mnt/sdcard`), so `payload.elf` can be read from, and
+  `boot_last`/`boot_log` written to, the card with full rw. Two gotchas the
+  hook/loader must handle: `im.elf` starts *before* the SD finishes mounting,
+  so the loader poll-waits for `payload.elf` (observed ~50s); and FuFsys files
+  may not be executable, so the loader stages the payload to a vfat scratch
+  path (`/tmp`) before `execve()`.
+  - `env.txt` is only read when `/setting/mode/dmode` **exists**; set it to `3`
+    (default full-boot). Not `0` (takes a fast path that skips the camera-stack
+    spawn) and not `e`/`d`/`k`/`g` (each sets a competing `/usr/tool/lib*`
+    debug `LD_PRELOAD` that would overwrite ours).
+  - Both `/setting/env.txt` and `/setting/mode/dmode` are on the writable
+    `nflasha2` settings partition, so they persist across cold boot.
+  - This **supersedes** the earlier `/usr/bin/s_start_android.sh` patch idea:
+    `/usr` is a read-only LZPT partition (`dnflasha15`) with no runtime write
+    path, so a `/usr` file cannot be changed on-device without an offline
+    repack. Proven on the emulator (cold boot -> im.elf hook -> `payload.elf`
+    loaded and run from the SD).
 
 Future devices should re-evaluate rather than assume either transfers.
