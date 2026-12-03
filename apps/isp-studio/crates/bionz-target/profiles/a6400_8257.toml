@@ -58,6 +58,11 @@ render_end_va = 0x06429EC4
 render_end_orig_bytes = "2de9f04300f11405b7b08046"
 render_end_resume_va = 0x06429ED1
 
+# libObj.so ViewManager pointer (+0x01424EAC) and IdGenerator::Get (+0x00402DB5, Thumb)
+# for exact Live View vs Menu/Playback/Fn screen detection (ref base 0x05D18000).
+view_mgr_va = 0x0713CEAC
+id_gen_get_va = 0x0611ADB5
+
 # BM-5.1: live shooting-mode / Picture Profile words, as recorded in the BM blockers todo for
 # 8.2.5.7 (E0802). PP_Mode and PP_ColorMode are u32, PP_GammaType is u8, the SET_* words are u32.
 # In the read-back boot all six read 0 (no Picture Profile selected), which is consistent with an

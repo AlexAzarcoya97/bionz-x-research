@@ -369,6 +369,10 @@ struct LiveTemplateRecord {
     render_hook_offset: Option<String>,
     #[serde(default)]
     resume_render_end_offset: Option<String>,
+    #[serde(default)]
+    p_view_mgr_offset: Option<String>,
+    #[serde(default)]
+    id_gen_get_offset: Option<String>,
     payload: TemplatePayloadRecord,
 }
 
@@ -402,6 +406,8 @@ pub struct LiveTemplateLayout {
     pub resume_event_push_offset: usize,
     pub render_hook_offset: u32,
     pub resume_render_end_offset: usize,
+    pub p_view_mgr_offset: usize,
+    pub id_gen_get_offset: usize,
     fields: BTreeMap<String, usize>,
 }
 
@@ -499,6 +505,14 @@ fn load_live_layout() -> std::result::Result<LiveTemplateLayout, String> {
         Some(s) => parse_hex(s).map_err(|e| e.to_string())? as usize,
         None => 0,
     };
+    let p_view_mgr_offset = match record.p_view_mgr_offset.as_deref() {
+        Some(s) => parse_hex(s).map_err(|e| e.to_string())? as usize,
+        None => 0,
+    };
+    let id_gen_get_offset = match record.id_gen_get_offset.as_deref() {
+        Some(s) => parse_hex(s).map_err(|e| e.to_string())? as usize,
+        None => 0,
+    };
     let layout = LiveTemplateLayout {
         mod_bytes: record.mod_bytes,
         name: record.name,
@@ -519,6 +533,8 @@ fn load_live_layout() -> std::result::Result<LiveTemplateLayout, String> {
         resume_event_push_offset,
         render_hook_offset,
         resume_render_end_offset,
+        p_view_mgr_offset,
+        id_gen_get_offset,
         fields: payload.fields.clone(),
     };
     for name in [
@@ -1721,11 +1737,16 @@ pub fn emit_universal_live_smod_v2_with_movie(
             && !p.render_end_orig_bytes.is_empty()
             && layout.render_hook_offset != 0
             && layout.resume_render_end_offset != 0;
+        let has_view_mgr = p.view_mgr_va >= REF_LIBOBJ_BASE
+            && p.id_gen_get_va >= REF_LIBOBJ_BASE
+            && layout.p_view_mgr_offset != 0
+            && layout.id_gen_get_offset != 0;
         let n_hooks: u8 = if has_render { 2 } else { 1 };
+        let n_patches: u8 = n_hooks + if has_view_mgr { 2 } else { 0 };
         tgt.extend_from_slice(&p.oril_b8.to_le_bytes());
         tgt.extend_from_slice(&p.oril_bc.to_le_bytes());
         tgt.push(n_hooks); // hook_count
-        tgt.push(n_hooks); // patch_count
+        tgt.push(n_patches); // patch_count
         tgt.extend_from_slice(&0u16.to_le_bytes());
         // SmodTargetHook 0 (64 B): EventManager::push
         tgt.extend_from_slice(&lib_name);
@@ -1760,6 +1781,18 @@ pub fn emit_universal_live_smod_v2_with_movie(
             tgt.extend_from_slice(&(layout.resume_render_end_offset as u32).to_le_bytes());
             tgt.extend_from_slice(&lib_name);
             tgt.extend_from_slice(&r_resume_off.to_le_bytes());
+        }
+        if has_view_mgr {
+            let vm_off = p.view_mgr_va - REF_LIBOBJ_BASE;
+            let idg_off = p.id_gen_get_va - REF_LIBOBJ_BASE;
+            // SmodTargetWord 2 (32 B): patch live_p_view_mgr_slot
+            tgt.extend_from_slice(&(layout.p_view_mgr_offset as u32).to_le_bytes());
+            tgt.extend_from_slice(&lib_name);
+            tgt.extend_from_slice(&vm_off.to_le_bytes());
+            // SmodTargetWord 3 (32 B): patch live_id_gen_get_slot
+            tgt.extend_from_slice(&(layout.id_gen_get_offset as u32).to_le_bytes());
+            tgt.extend_from_slice(&lib_name);
+            tgt.extend_from_slice(&idg_off.to_le_bytes());
         }
     }
     tgt.extend_from_slice(&fnv1a_32(&tgt).to_le_bytes());
@@ -2003,7 +2036,7 @@ mod tests {
         let blob = live_template_mod();
         assert_eq!(layout.mod_bytes, blob.len());
         assert_eq!(layout.hook_count, 1);
-        assert_eq!(layout.bss_size, 96);
+        assert_eq!(layout.bss_size, 320);
         assert_eq!(layout.smod_flags, FLAG_ACTION | FLAG_RELOC);
         assert_eq!(layout.off_off, 0, "the picker only runs on ON");
         assert_eq!(layout.on_off & 1, 1);
@@ -2032,7 +2065,7 @@ mod tests {
             assert_eq!(flags, FLAG_ACTION | FLAG_RELOC);
             assert_eq!(&name[..16], b"Film Simulations");
             assert_eq!(code_len as usize, layout.code_len);
-            assert_eq!(bss, 96);
+            assert_eq!(bss, 320);
             assert_eq!(hooks, 1);
             assert_eq!((on_off, off_off), (layout.on_off, 0));
             assert_eq!(blob.len(), layout.mod_bytes);
@@ -2228,7 +2261,7 @@ mod tests {
         assert_eq!(magic, SMOD_MAGIC);
         assert_eq!(ver, SMOD_VERSION);
         assert_eq!(flags, FLAG_AUTO_ON | FLAG_ACTION | FLAG_TARGETS);
-        assert_eq!(bss_size, 96);
+        assert_eq!(bss_size, 320);
         assert_eq!(hook_count, 0);
 
         let layout = live_template_layout().unwrap();

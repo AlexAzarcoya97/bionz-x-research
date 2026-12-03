@@ -566,6 +566,10 @@ pub struct TargetAddrs {
     pub render_end_orig_bytes: &'static str,
     /// Address the render-end trampoline resumes at, 0 when unmapped.
     pub render_end_resume_va: u32,
+    /// `libObj.so` `pViewManager` VA under E0261 ref base `0x05D18000`, 0 when unmapped.
+    pub view_mgr_va: u32,
+    /// `libObj.so` `IdGenerator::Get(const char*)` Thumb VA under E0261 ref base `0x05D18000`, 0 when unmapped.
+    pub id_gen_get_va: u32,
     /// `ORIL` header words at PA 0x035C6000 + 0xB8/0xBC; 0 when not verified.
     pub oril_b8: u32,
     pub oril_bc: u32,
@@ -653,6 +657,8 @@ pub fn known_target(key: &str) -> Option<TargetAddrs> {
             render_end_va: 0,
             render_end_orig_bytes: "",
             render_end_resume_va: 0,
+            view_mgr_va: 0,
+            id_gen_get_va: 0,
             // Verified ORIL header words at PA 0x035C6000 + 0xB8 / 0xBC (open_gate.c:159-160).
             oril_b8: 0x644F1000,
             oril_bc: 0x000D0798,
@@ -692,6 +698,8 @@ pub fn known_target(key: &str) -> Option<TargetAddrs> {
             render_end_va: 0,
             render_end_orig_bytes: "",
             render_end_resume_va: 0,
+            view_mgr_va: 0,
+            id_gen_get_va: 0,
             oril_b8: 0,
             oril_bc: 0,
             osd_a_pa: 0x23A80000,
@@ -736,6 +744,8 @@ pub fn known_target(key: &str) -> Option<TargetAddrs> {
             render_end_va: 0x06429EC4,
             render_end_orig_bytes: "2de9f04300f11405b7b08046",
             render_end_resume_va: 0x06429ED1,
+            view_mgr_va: 0x0713CEAC,
+            id_gen_get_va: 0x0611ADB5,
             oril_b8: 0x644D3380,
             oril_bc: 0x000CEE64,
             // VPH ch53 scanout bases in the packaged 8.2.5.7 boot (E9256, E0535).

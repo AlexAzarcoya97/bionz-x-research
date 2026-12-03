@@ -233,15 +233,17 @@ BUILTIN_RUNTIME_MODS: tuple[BuiltinModSpec, ...] = (
         title="Film Post (Grain, Chrome & Clarity)",
         filename="FilmPost.mod",
         summary=(
-            "In-camera JPEG post-processing (film grain, Color Chrome, clarity, monochrome toning) "
-            "with automatic Follow mode synced to FilmSimulations.mod."
+            "In-camera JPEG post-processing (film grain, halation, Color Chrome, clarity) "
+            "that auto-starts in Follow FilmSim mode with zero-cost Stock bypass."
         ),
         details=(
-            "Hooks JPEG encode to apply configurable film grain, color chrome, clarity, and toning. "
-            "Follow-mode build automatically reads /tmp_bt/mods/fuji_recipe_state.bin published by FilmSimulations.mod."
+            "Hooks JPEG encode to apply configurable film grain, halation, color chrome, clarity, and toning. "
+            "Auto-starts (AUTO_ON) in Follow FilmSim mode reading /tmp_bt/mods/fuji_recipe_state.bin from "
+            "FilmSimulations.mod, bypassing cleanly when FilmSimulations.mod is on STOCK (OFF) or Grain/Halation "
+            "are Off. Includes an optional Mods-tab submenu (Follow FilmSim | Manual | Off)."
         ),
         status="usable",
-        target_note="ILCE-6400 (FW 2.00, 8.2.5.7) · Hardware-Verified (Follow + Burst, E0818)",
+        target_note="ILCE-6400 (FW 2.00, 8.2.5.7) · AUTO_ON Companion to FilmSimulations.mod",
         candidate_paths=(
             "bundled_mods/FilmPost.mod",
             "mods/film_sims/film_post_mod/FilmPost.mod",
@@ -249,8 +251,8 @@ BUILTIN_RUNTIME_MODS: tuple[BuiltinModSpec, ...] = (
         artifact_globs=("artifacts/tests/universal-filmpost/FilmPost.mod",),
         requires_ack=True,
         warning=(
-            "Hardware-verified on ILCE-6400 8.2.5.7 across Follow-mode single shots, RAW+JPEG bursts, "
-            "and clean fp_off detach (E0818)."
+            "Auto-starts in Follow FilmSim mode (zero-cost bypass when FilmSimulations.mod is on STOCK/Off). "
+            "Hardware-verified on ILCE-6400 8.2.5.7 across Follow-mode single shots, RAW+JPEG bursts, and fp_off detach (E0818)."
         ),
     ),
 )
