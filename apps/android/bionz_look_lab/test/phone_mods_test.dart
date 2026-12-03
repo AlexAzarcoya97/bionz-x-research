@@ -300,7 +300,7 @@ void main() {
       );
       expect(
         t.pin('wifisync', '8.2.5.7')!.source!.label,
-        'mods/wifisync/WiFiSync.mod @ 0c0248f5',
+        'mods/wifisync/WiFiSync.mod @ 801f71da',
       );
       // An unknown build: no file made for one build (controller ruling).
       expect(files('9.9.9.9'), isEmpty);
