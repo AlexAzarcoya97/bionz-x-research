@@ -387,7 +387,7 @@ class _HomeScreenState extends State<HomeScreen> {
     final card = _card;
     if (card == null) return null;
     return DownloadControls(
-      onPauseResume: () => card.setSyncPaused(!_snapshot.syncPaused),
+      onPauseResume: () => card.setSyncPaused(!_snapshot.downloadsPaused),
       onCancel: () async {
         final id = _cardCameraId;
         if (id == null) return;

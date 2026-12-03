@@ -101,7 +101,7 @@ void main() {
       catalog: true,
       queueLen: 329,
       activeFile: file,
-      syncPaused: paused,
+      downloadsPaused: paused,
       cardSync: sync,
     );
     const asked = CardSyncProgress(filesDone: 62, filesLeft: 29);

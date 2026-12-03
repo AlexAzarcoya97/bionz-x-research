@@ -265,7 +265,7 @@ class _SessionLineState extends State<_SessionLine> {
         halo: syncing,
         text: syncing
             ? l.liveSyncing
-            : connected && s.syncPaused
+            : connected && s.downloadsPaused
             ? l.liveHeld
             : l.livePaused,
         trailing: widget.trailing,
@@ -387,7 +387,7 @@ class _CardProgress extends StatelessWidget {
           const SizedBox(height: Space.sm),
           DownloadsPanel(
             progress: c,
-            paused: s.syncPaused,
+            paused: s.downloadsPaused,
             bytesPerSec: s.measuredRate,
             controls: downloads,
           ),

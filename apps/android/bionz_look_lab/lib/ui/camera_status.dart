@@ -131,7 +131,7 @@ extension CameraStatusText on AppLocalizations {
   /// length, which counts photos that only send their preview.
   String _cardState(SyncSnapshot s) {
     final c = s.cardSync;
-    final downloading = c.downloading && !s.syncPaused;
+    final downloading = c.downloading && !s.downloadsPaused;
     if (s.activeFile.isNotEmpty || downloading) {
       return cameraStateDownloading(s.photosToReceive);
     }

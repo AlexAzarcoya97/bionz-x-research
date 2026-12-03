@@ -110,7 +110,7 @@ SyncSnapshot modesSnapshot({
   syncedCount: 3,
   recentFiles: sampleOnPhone(),
   catalog: catalog,
-  syncPaused: paused,
+  downloadsPaused: paused,
   measuredRate: 2.7 * mb,
   lastError: lastError,
   cardFailed: failed,

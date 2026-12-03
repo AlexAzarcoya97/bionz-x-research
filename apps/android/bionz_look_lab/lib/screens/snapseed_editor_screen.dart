@@ -146,7 +146,7 @@ class _SnapseedEditorScreenState extends State<SnapseedEditorScreen> {
     _pushHistory(_preset);
 
     _eventSub = widget.bridge.events.listen((snap) {
-      _downloadsPaused = snap.syncPaused;
+      _downloadsPaused = snap.downloadsPaused;
       for (final f in snap.recentFiles) {
         // The same camera file: a preview opened from a camera tile is
         // named by folder and card name, its full file by its shown name.
