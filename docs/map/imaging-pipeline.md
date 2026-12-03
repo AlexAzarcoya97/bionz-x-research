@@ -4,7 +4,7 @@
 
 - **Scope:** av-cam CC 3D LUT and gamma, the Arrivederci/ARRI color work, debayer/PSF/detail stages, RAW develop, IMX284, CXD90045 DFE sensor front-end (DrvSGC0, SyncSeq, DfeTop, SLVS-EC, RdcW0), Open Gate and high-bit-depth paths, AIF DMA, the RCRAW probes, and the candidate mobile GPU 36-exposure ARW roll pipelines (SpektraFilm and fotufilm-engine).
 - **Evidence span:** see record index; last reviewed 2026-12-01.
-- **Deep review:** 0 of 705 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 0 of 709 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -168,6 +168,7 @@ Current knowledge:
 - **C2532** `OFFLINE` The stock inverse color owner returns through seven local branch decisions and all twenty curve segments in both numerical modes. Width-discriminating fixtures verify signed raw arithmetic, equal knots and the bounded caller stores. The existing LOCATED row advances to SPEC_READY for the tested ordinary contract. ([E2532](../evidence/2532-avcam-inverse-color-calibration-widths-segments-and-caller-stores.md))
 - **C2533** `OFFLINE` The inverse color lookup returns independently predicted packed levels and residues under three ordinary calibration routes. Each stock extract reproduces 492 observed and 492 hook-free returns, including all table buckets and signed matrix width boundaries. One existing S9R grade advances. ([E2533](../evidence/2533-avcam-inverse-color-projection-normalization-and-matrix.md))
 - **C2587** `OFFLINE` Original photographic coefficient paths reproduce the signed interpolation and high-bin behavior for the two local numerical routines. The enclosing parent retains its existing grade. ([E2587](../evidence/2587-avcam-color-lane-coefficient-and-signed-calibration-interpolation.md))
+- **C2593** `OFFLINE` Two original color-reducer continuations verify the three-way and pairwise Q8 weights. Both extracts reproduce all ordinary local instruction starts and conditional outcomes across 3,456 cases with hook-free controls. ([E2593](../evidence/2593-avcam-color-vector-weights-in-the-four-pair-reducer.md))
 
 Do not rely on:
 
@@ -661,6 +662,8 @@ Current knowledge:
 - **C2588** `OFFLINE` The original resolver constructors and virtual getter bind the metering configuration to its rectangle. Both extracts reproduce 4,050 observed and 4,050 hook-free method returns with complete local instruction coverage for the three owners. ([E2588](../evidence/2588-avcam-metering-resolver-construction-and-rectangle-override.md))
 - **C2589** `OFFLINE` The original metering configuration object selects among thirty photographic parameter getters. The two metering methods reproduce the five coefficients, mode-specific defaults and preserved lanes through their native returns. ([E2589](../evidence/2589-avcam-metering-five-coefficient-calibration-and-submode-selection.md))
 - **C2590** `OFFLINE` A constructed stock configuration installs all 184 input bytes, and the original virtual caller returns the expected preset rectangle. The installed fields reach the original metering resolver. Each stock extraction reproduces 918 cases per observation mode. ([E2590](../evidence/2590-avcam-metering-configuration-installation-and-preset-rectangles.md))
+- **C2592** `OFFLINE` The original metering callers verify the ten-slot history update, typed copy and calibrated distance. Both extractions reproduce 880 history windows and 420 distance windows, each repeated without hooks. ([E2592](../evidence/2592-avcam-metering-history-update-and-calibrated-distance.md))
+- **C2591** `OFFLINE` Six original RegionProvider initialization calls populate six consecutive dimension descriptors. A separate Config accessor returns a packed pair and byte. Each extraction reproduces 126 windows with matching hook-free results. ([E2591](../evidence/2591-avcam-metering-region-preset-descriptors-and-size-pairs.md))
 
 ### <a id="img-panorama-geometry"></a>Panorama geometry records
 
@@ -825,6 +828,7 @@ Current knowledge:
 - **C131** `OFFLINE` Four signed white-balance adjustments and one filter-type word have distinct picture-profile diagnostics. Tests distinguish the filter word checked by the formatter from the byte written by the setter. ([E2018](../evidence/2018-avcam-picture-profile-white-balance-shift-diagnostic-text.md))
 - **C132** `OFFLINE` The original checker and formatter produce local reports for seven knee, saturation and hue fields. The knee sense checker compares the full saved word and prints its signed decimal value. ([E2019](../evidence/2019-avcam-picture-profile-knee-saturation-and-hue-reports.md))
 - **C135** `OFFLINE` Two picture-profile color-correction banks compare unsigned phase halfwords, unsigned range and saturation bytes and signed reverse saturation and hue bytes. The original formatter reproduces each reported difference. ([E2022](../evidence/2022-avcam-picture-profile-color-correction-banks.md))
+- **C2594** `OFFLINE` The stock initializer requests 15 identified size pairs across five rows. All three original consumers copy the expected halfwords on positive populated fixtures, with 540 observed and 540 hook-free windows per extract. ([E2594](../evidence/2594-avcam-still-image-size-parameter-requests-and-three-consumers.md))
 
 ### <a id="img-recording-paths"></a>Open Gate, high-bit-depth and RAW video paths
 
@@ -1064,7 +1068,7 @@ Current knowledge:
 
 - **C0812-2** `OFFLINE` All 20 ZV-E10 2.03 .data/vtable slot pointers in ZVE10-Plugin zvp_craw_shm.h match local ZV-E10 2.03 av-cam.bin (20/20, image end 0x646430AC). The 8 corresponding class/module strings (SplitEEController, EEController, SplitCapController, Sequence_Movie.cpp, RdcW0, RdcW1, CamAif, hsMovieRec) are present in ILCE-6400 2.00 (0x63EA1C63..0x63F163AC, end 0x645ACE98) and ILCE-6400A 1.01 (0x63EBB986..0x63F30483, end 0x645D106C) at build-specific VMAs. ([E0812](../evidence/0812-zve10-plugin-cxd90045-cross-body-contract-verification.md))
 
-## Record index (705 files)
+## Record index (709 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -1689,6 +1693,10 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E2588](../evidence/2588-avcam-metering-resolver-construction-and-rectangle-override.md) |  | Metering resolver construction, rectangle selection and extent override |  | Set `IMAGE_A` and `IMAGE_B` to two separate extractions of the stock ILCE-6400 v2.00 image. Both have 16,674,456 bytes and SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`, loaded at `0x635c6000 |
 | [E2589](../evidence/2589-avcam-metering-five-coefficient-calibration-and-submode-selection.md) |  | Metering calibration selection and the five binary32 coefficients |  | The two corrected S9R rows are `0x63d9b086` (354 bytes) and `0x63d9b1e8` (486 bytes). [E7034](../evidence/7034-avcam-linked-scale-engine-v4-and-spec-ready.md) gives each a DECOMPILED grade at upstream `3f861ca7` and prio / Set `IMAGE_A` and `IMAGE_B` to two separate extractions of the stock ILCE-6400 v2.00 image. Both have 16,674,456 bytes and SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`, loaded at `0x635c6000 |
 | [E2590](../evidence/2590-avcam-metering-configuration-installation-and-preset-rectangles.md) |  | Metering configuration installation and three preset rectangles |  | Set `IMAGE_A` and `IMAGE_B` to two separate extractions of the stock ILCE-6400 v2.00 image. Both have 16,674,456 bytes and SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`, loaded at `0x635c6000 |
+| [E2591](../evidence/2591-avcam-metering-region-preset-descriptors-and-size-pairs.md) |  | Metering region preset descriptors and size pairs |  | Set `IMAGE_A` and `IMAGE_B` to two separate extractions of the stock ILCE-6400 v2.00 image. Both have 16,674,456 bytes and SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`, loaded at `0x635c6000 |
+| [E2592](../evidence/2592-avcam-metering-history-update-and-calibrated-distance.md) |  | Metering history updates and calibrated point distance |  | Set `IMAGE_A` and `IMAGE_B` to two separate extractions of the stock ILCE-6400 v2.00 image. Both have 16,674,456 bytes and SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`, loaded at `0x635c6000 |
+| [E2593](../evidence/2593-avcam-color-vector-weights-in-the-four-pair-reducer.md) |  | Q8 color weights in the four-pair reducer |  | Set `IMAGE_A` and `IMAGE_B` to two separate extractions of the stock ILCE-6400 v2.00 image. Both have 16,674,456 bytes and SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`, loaded at `0x635c6000 |
+| [E2594](../evidence/2594-avcam-still-image-size-parameter-requests-and-three-consumers.md) |  | Still-image size parameter requests and three consumers |  | Set `IMAGE_A` and `IMAGE_B` to two separate extractions of the stock ILCE-6400 v2.00 image. Both have 16,674,456 bytes and SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`, loaded at `0x635c6000 |
 | [E5000](../evidence/5000-avcam-s2c-mif-pages-and-isp-contracts.md) | 2026-11-29 | S2C MIF0/MIF1 register pages (`0xF3122000`, `0xF3123000`) and 13 ISP/checker function contracts |  |  |
 | [E5001](../evidence/5001-avcam-s2c-aif-pqd-pages-and-trk-contracts.md) | 2026-11-29 | S2C AIF0/AIF1 (`0xF3002000`, `0xF3102000`) & PQD0/PQD1 (`0xF3015000`, `0xF3115000`) register contracts and 9 S2C functions |  |  |
 | [E5002](../evidence/5002-avcam-s2c-iif-arc-and-camcore-subblock-contracts.md) | 2026-11-29 | S2C IIF0/IIF1 (`0xF3120000`, `0xF3121000`), ARC0/ARC1 (`0xF3011000`, `0xF3111000`), & CamCore Sub-Block (`0xF300C000`, `0xF300D000`) Contracts and 8 S2C Functions |  |  |

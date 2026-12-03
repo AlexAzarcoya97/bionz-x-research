@@ -1109,6 +1109,10 @@ records = [
   "E2588",
   "E2589",
   "E2590",
+  "E2592",
+  "E2593",
+  "E2594",
+  "E2591",
 ]
 
 [[entity]]
@@ -8234,3 +8238,31 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "A constructed stock configuration installs all 184 input bytes, and the original virtual caller returns the expected preset rectangle. The installed fields reach the original metering resolver. Each stock extraction reproduces 918 cases per observation mode."
 evidence = ["E2590"]
+
+[[claim]]
+id = "C2592"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The original metering callers verify the ten-slot history update, typed copy and calibrated distance. Both extractions reproduce 880 history windows and 420 distance windows, each repeated without hooks."
+evidence = ["E2592"]
+
+[[claim]]
+id = "C2593"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Two original color-reducer continuations verify the three-way and pairwise Q8 weights. Both extracts reproduce all ordinary local instruction starts and conditional outcomes across 3,456 cases with hook-free controls."
+evidence = ["E2593"]
+
+[[claim]]
+id = "C2594"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The stock initializer requests 15 identified size pairs across five rows. All three original consumers copy the expected halfwords on positive populated fixtures, with 540 observed and 540 hook-free windows per extract."
+evidence = ["E2594"]
+
+[[claim]]
+id = "C2591"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Six original RegionProvider initialization calls populate six consecutive dimension descriptors. A separate Config accessor returns a packed pair and byte. Each extraction reproduces 126 windows with matching hook-free results."
+evidence = ["E2591"]

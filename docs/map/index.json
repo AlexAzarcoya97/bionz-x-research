@@ -929,7 +929,8 @@
         "C2531",
         "C2532",
         "C2533",
-        "C2587"
+        "C2587",
+        "C2593"
       ],
       "inactive_claims": [
         "C7940"
@@ -1457,7 +1458,9 @@
         "C2578",
         "C2588",
         "C2589",
-        "C2590"
+        "C2590",
+        "C2592",
+        "C2591"
       ],
       "inactive_claims": []
     },
@@ -1637,7 +1640,8 @@
         "C130",
         "C131",
         "C132",
-        "C135"
+        "C135",
+        "C2594"
       ],
       "inactive_claims": []
     },
@@ -4049,7 +4053,11 @@
         "C807",
         "C808",
         "C809",
-        "C810"
+        "C810",
+        "C2592",
+        "C2593",
+        "C2594",
+        "C2591"
       ],
       "inactive_claims": [
         "R06",
@@ -28016,6 +28024,70 @@
         "status": "verified-offline"
       }
     ],
+    "E2591": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2591",
+        "file": "2591-avcam-metering-region-preset-descriptors-and-size-pairs.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C2591",
+        "file": "2591-avcam-metering-region-preset-descriptors-and-size-pairs.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2592": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2592",
+        "file": "2592-avcam-metering-history-update-and-calibrated-distance.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C2592",
+        "file": "2592-avcam-metering-history-update-and-calibrated-distance.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2593": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2593",
+        "file": "2593-avcam-color-vector-weights-in-the-four-pair-reducer.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C2593",
+        "file": "2593-avcam-color-vector-weights-in-the-four-pair-reducer.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2594": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2594",
+        "file": "2594-avcam-still-image-size-parameter-requests-and-three-consumers.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C2594",
+        "file": "2594-avcam-still-image-size-parameter-requests-and-three-consumers.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2701": [
       {
         "area": "qemu-a6400",
@@ -41468,6 +41540,22 @@
       "qemu-a6400"
     ],
     "2590-avcam-metering-configuration-installation-and-preset-rectangles.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2591-avcam-metering-region-preset-descriptors-and-size-pairs.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2592-avcam-metering-history-update-and-calibrated-distance.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2593-avcam-color-vector-weights-in-the-four-pair-reducer.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2594-avcam-still-image-size-parameter-requests-and-three-consumers.md": [
       "imaging-pipeline",
       "qemu-a6400"
     ],
