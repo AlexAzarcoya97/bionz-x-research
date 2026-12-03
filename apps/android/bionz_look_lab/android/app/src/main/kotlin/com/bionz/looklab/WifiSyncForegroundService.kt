@@ -17,6 +17,7 @@ import android.net.Network
 import android.net.NetworkCapabilities
 import android.net.NetworkRequest
 import android.net.Uri
+import android.net.wifi.WifiInfo
 import android.net.wifi.WifiManager
 import android.os.Build
 import android.os.Handler
@@ -142,6 +143,9 @@ class WifiSyncForegroundService : Service() {
     // Written by the worker and the main thread.
     @Volatile
     private var lastRetryLogged = ""
+    // The last "Wi-Fi link" line: when, and on which channels (worker thread only).
+    private var lastLinkLogNs = 0L
+    private var lastLinkKey = ""
 
     // "Sync now": each request gets an id; the worker answers the latest one
     // (how many files are coming) once it has read the camera's manifest.
@@ -920,6 +924,7 @@ class WifiSyncForegroundService : Service() {
                 answerSyncNow(entries, status.cameraId)
                 var outcome = LiveSyncPass.Outcome.DONE
                 if (entries.isNotEmpty()) {
+                    logCameraLink()
                     acquireTransferWakeLock()
                     try {
                         outcome = runLivePass(client, status, cfg, entries, liveGen, gen)
@@ -1045,6 +1050,7 @@ class WifiSyncForegroundService : Service() {
 
         val dl = client.downloadWithResume(entry, partFile, progressCb, shouldPause) ?: return null
         val dlMs = (System.nanoTime() - startedNs) / 1_000_000L
+        val link = cameraLinkFacts()?.let { " " + WifiLinkReport.short(it) } ?: ""
         val elapsedSec = maxOf(dlMs / 1000.0, 0.01)
         val finalMbs = (dl.sizeBytes - dl.resumedFromBytes) / (1024.0 * 1024.0) / elapsedSec
 
@@ -1075,7 +1081,7 @@ class WifiSyncForegroundService : Service() {
                 store.updateWatermark(cameraId, minOf(nextAck, watermarkCap))
             },
             record = { saved ->
-                recordReceived(cameraId, entry, shownName, dl, saved.location, verifiedFile, finalMbs, dlMs, pubMs)
+                recordReceived(cameraId, entry, shownName, dl, saved.location, verifiedFile, finalMbs, dlMs, pubMs, link)
             },
             discard = { saved -> discardSaved(saved.location, entry.name) }
         )
@@ -1096,7 +1102,8 @@ class WifiSyncForegroundService : Service() {
         verifiedFile: File,
         finalMbs: Double,
         dlMs: Long,
-        pubMs: Long
+        pubMs: Long,
+        link: String = ""
     ) {
         val receivedNs = System.nanoTime()
         stagedInUse.add(verifiedFile.path)
@@ -1142,7 +1149,7 @@ class WifiSyncForegroundService : Service() {
                                 hookName = postTransferHook.name
                             }
                             val resumedTag = if (dl.resumedFromBytes > 0L) " (resumed from ${dl.resumedFromBytes})" else ""
-                            log("Synced ${entry.name} [${String.format(Locale.US, "%.2f", finalMbs)} MB/s] dl=${dlMs}ms pub=${pubMs}ms shown=${shownMs}ms grade=${gradeMs}ms CRC=${dl.crc32Hex}$resumedTag")
+                            log("Synced ${entry.name} [${String.format(Locale.US, "%.2f", finalMbs)} MB/s] dl=${dlMs}ms pub=${pubMs}ms shown=${shownMs}ms grade=${gradeMs}ms CRC=${dl.crc32Hex}$resumedTag$link")
                         } catch (t: Throwable) {
                             log("Grade failed (${entry.name}): ${t.message}")
                         } finally {
@@ -1400,6 +1407,50 @@ class WifiSyncForegroundService : Service() {
         }
 
         override fun log(message: String) = this@WifiSyncForegroundService.log(message)
+    }
+
+    /** A Wi-Fi network's own WifiInfo (Android 12 and later), or null. */
+    private fun wifiInfoOf(network: Network): WifiInfo? {
+        val caps = connectivityManager.getNetworkCapabilities(network) ?: return null
+        if (!caps.hasTransport(NetworkCapabilities.TRANSPORT_WIFI)) return null
+        return caps.transportInfo as? WifiInfo
+    }
+
+    /**
+     * Android's view of the link to the camera (WifiLinkReport), or null
+     * without a bound camera network. From the network's own WifiInfo
+     * (Android 12 and later, where the home Wi-Fi may stay connected beside
+     * it); before Android 12 the phone has one Wi-Fi link, the camera's.
+     */
+    @Suppress("DEPRECATION")
+    private fun cameraLinkFacts(): WifiLinkFacts? {
+        val net = boundCameraNetwork ?: return null
+        return try {
+            val info = wifiInfoOf(net)
+                ?: (if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) wifiManager.connectionInfo else null)
+                ?: return null
+            WifiLinkFacts(
+                frequencyMhz = info.frequency,
+                rxMbps = info.rxLinkSpeedMbps,
+                txMbps = info.txLinkSpeedMbps,
+                rssiDbm = info.rssi,
+                standard = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) info.wifiStandard else 0,
+                otherWifiMhz = connectivityManager.allNetworks.filter { it != net }.mapNotNull { wifiInfoOf(it)?.frequency }
+            )
+        } catch (_: Throwable) {
+            null // Only a measurement: never in the way of the sync.
+        }
+    }
+
+    /** One "Wi-Fi link" line per minute at most, and whenever the channels change. */
+    private fun logCameraLink() {
+        val facts = cameraLinkFacts() ?: return
+        val key = "${facts.frequencyMhz} ${facts.otherWifiMhz}"
+        val now = System.nanoTime()
+        if (key == lastLinkKey && lastLinkLogNs != 0L && now - lastLinkLogNs < 60_000_000_000L) return
+        lastLinkKey = key
+        lastLinkLogNs = now
+        log(WifiLinkReport.describe(facts))
     }
 
     private fun releaseStaged(file: File) {
