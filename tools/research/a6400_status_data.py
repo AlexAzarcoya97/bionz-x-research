@@ -221,23 +221,21 @@ STATUS_SNAPSHOT = StatusSnapshot(
     schema_version=1,
     as_of="2026-12-03",
     latest=EvidenceRef(
-        evidence_id="E9553",
-        path="docs/evidence/9553-a6700-cosim-ap-ui-thread-stall-is-the-process-event-std-function-handler-scr0039-boot-controller-process-power-on-for-type-3-event-0x01000081-not-model-future-wait-last-ungated-wait-open.md",
+        evidence_id="E9554",
+        path="docs/evidence/9554-a6700-img-402a-w2-zero-is-display-quality-standard-opt-in-img4-dispres0.md",
         date="2026-12-03",
-        title="ILCE-6700 co-sim: the AP UI main thread stalls in scr0039_boot_controller::process_power_on for type-3 event 0x01000081; the last blocking primitive is not yet gated",
+        title="ILCE-6700: the 0x402a PID_SET_DISP_RESOLUTION body with w2 = 0 is the normal body for a stored Display Quality of Standard; opt-in row IMG-4 behind cp-img-set-dispres0",
         demonstrated=(
-            "In AP+CP co-sim with an assumed map-A overlay (the camera's own map-B value for Backup item 0x00FA006C) the real CP capsrv and "
-            "mpr::Init pass (E9513). The AP blocked in init_hdmi because the CP ADF readiness callbacks need a SYS_EVENT class-5 tick (E9516-E9519); "
-            "CP INTID 0xFB is the MTG RECV sync tick (E9550), and the opt-in cp-mtg-recv-tick model, derived from the guest-written period register, "
-            "lets the CP reply so that the AP leaves init_hdmi, reaches the first screen request, the boot presenter, the redraw and the OSD present "
-            "(E9551). Also recorded: AP-only firmware-rendered OSD, hardware-key input and MENU navigation with stand-in CP replies (E9452), the "
-            "cold-boot determinism fix (E9498) and the Windows/WSL host (E9478, E9490-E9505); the CP static census reached 40.90 % (E9520-E9526)."
+            "Static decode of the w2 byte of the 0x90030001 pid 0x402a body: encoder 0x34e29fc (set_disp_resolution_i) writes 0 for display_quality "
+            "Standard (Backup key 0x02cf047d = 1, shown as Standard on the owner's camera) and 1 for display_quality 0, the .bss value of a boot "
+            "that skips the bulk settings read (the E9270 body). A boot that loads stored settings sends w2 = 0 and stops at IMG-2. New opt-in "
+            "cp-img-set-dispres0 adds row IMG-4 for that exact body (ack only, own bound). Earlier milestones: AP+CP co-sim leaves init_hdmi and "
+            "presents the OSD (E9551); AP-only OSD, keys and MENU with stand-in CP replies (E9452)."
         ),
         boundary=(
-            "Offline QEMU contract with opt-in models and an assumed (not retail) Backup value, not firmware compatibility. The AP UI thread then "
-            "stalls inside process_power_on for event 0x01000081 on a blocking primitive that is not yet gated (E9553 open); the AP Icdt PCIe DMA "
-            "refusal is a side effect (E9552). No playback decode runs on the CP JPEG model (built, not run by firmware), no VPH/VFXMIX model "
-            "exists, and AP-only runs use stand-in CP replies. No camera, USB, SD or /dev/mem access."
+            "Static analysis and one saved AP-only receipt from a diagnostic constructed Backup; the IMG-4 change is compiled but not booted on "
+            "main. The co-sim frontier is unchanged: the AP UI thread stalls in process_power_on for event 0x01000081 (E9553 open). No camera, "
+            "USB, SD or /dev/mem access."
         ),
         tier="PACKAGED QEMU (TECHNICAL CONTRACT)",
     ),

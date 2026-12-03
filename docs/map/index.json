@@ -6272,6 +6272,8 @@
         "C87",
         "C88",
         "C89",
+        "C8862",
+        "C8863",
         "C102",
         "C125",
         "C130"
@@ -45075,6 +45077,22 @@
         "status": "open"
       }
     ],
+    "E9554": [
+      {
+        "area": "qemu-a6700",
+        "kind": "claim",
+        "id": "C8862",
+        "file": "9554-a6700-img-402a-w2-zero-is-display-quality-standard-opt-in-img4-dispres0.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "claim",
+        "id": "C8863",
+        "file": "9554-a6700-img-402a-w2-zero-is-display-quality-standard-opt-in-img4-dispres0.md",
+        "status": "inference"
+      }
+    ],
     "README": [
       {
         "area": "a6000-emulator",
@@ -53158,6 +53176,9 @@
       "qemu-a6700"
     ],
     "9553-a6700-cosim-ap-ui-thread-stall-is-the-process-event-std-function-handler-scr0039-boot-controller-process-power-on-for-type-3-event-0x01000081-not-model-future-wait-last-ungated-wait-open.md": [
+      "qemu-a6700"
+    ],
+    "9554-a6700-img-402a-w2-zero-is-display-quality-standard-opt-in-img4-dispres0.md": [
       "qemu-a6700"
     ],
     "cross_model/a6400-scalarwebapi-2026-11-20-transcript.jsonl": [
