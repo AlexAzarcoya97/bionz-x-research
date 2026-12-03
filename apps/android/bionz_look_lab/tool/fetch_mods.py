@@ -325,8 +325,7 @@ WIFISYNC_LAYOUT = "one package, a camera profile per body and build"
 WIFISYNC_NOTES = {
     ("ilce_6400", BUILD_8257): (
         f"Ran on one ILCE-6400 {BUILD_8257} on 2026-12-03 (owner's observation: phone connected, "
-        "photos arrived; no /status or camera log collected). Switching it OFF was not seen on a "
-        "camera yet."
+        "photos arrived, then switched OFF without trouble; no /status or camera log collected)."
     ),
     ("ilce_6400", BUILD_8260): (
         f"Not run on an {BUILD_8260} camera yet: its camera profile is checked offline in "

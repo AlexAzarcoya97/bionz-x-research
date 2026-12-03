@@ -286,7 +286,7 @@
                 "path": "mods/wifisync/WiFiSync.mod",
                 "url": "https://raw.githubusercontent.com/ivica00/bionz-x-research/801f71da5b35a3f5d2eb239aab1d40c0b8eddd83/mods/wifisync/WiFiSync.mod"
               },
-              "note": "Ran on one ILCE-6400 8.2.5.7 on 2026-12-03 (owner's observation: phone connected, photos arrived; no /status or camera log collected). Switching it OFF was not seen on a camera yet.",
+              "note": "Ran on one ILCE-6400 8.2.5.7 on 2026-12-03 (owner's observation: phone connected, photos arrived, then switched OFF without trouble; no /status or camera log collected).",
               "reason": null
             },
             {
