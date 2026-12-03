@@ -18,7 +18,7 @@ Related: [mod README](../mods/wifisync/README.md),
 
 ```text
 im.elf (ILCE-6400 2.00)
-├── WiFiSync.mod (SMOD v2, 72,452 B, 315,392 B bss, no hook record, 5 camera profiles)
+├── WiFiSync.mod (SMOD v2, 75,072 B, 315,392 B bss, no hook record, 9 camera profiles)
 │   ├── ConPutWriteStill hook ──► capture counter + timestamp (O(1))
 │   ├── HTTP :8765 ◄── worker thread (SYS_clone, 64 KiB mmap stack)
 │   │     ├── /status /events /manifest /file /ack /preview
