@@ -5233,7 +5233,9 @@
         "C8864",
         "C8865",
         "C8866",
-        "C8867"
+        "C8867",
+        "C8868",
+        "C8869"
       ],
       "inactive_claims": []
     },
@@ -18272,6 +18274,22 @@
         "id": "C8867",
         "file": "0825-ilce-7rm4a-movie-live-view-and-thumbnail-fill.md",
         "status": "verified-offline"
+      }
+    ],
+    "E0827": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C8868",
+        "file": "0827-ilce-7rm4a-movie-needs-pl330-audio-io-and-a-lens.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C8869",
+        "file": "0827-ilce-7rm4a-movie-needs-pl330-audio-io-and-a-lens.md",
+        "status": "open"
       }
     ],
     "E1777": [
@@ -48020,6 +48038,9 @@
       "qemu-a6400"
     ],
     "0825-ilce-7rm4a-movie-live-view-and-thumbnail-fill.md": [
+      "qemu-a6400"
+    ],
+    "0827-ilce-7rm4a-movie-needs-pl330-audio-io-and-a-lens.md": [
       "qemu-a6400"
     ],
     "1777-avcam-compound-imaging-and-lens-correction.md": [
