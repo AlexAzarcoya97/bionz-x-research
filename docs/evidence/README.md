@@ -1089,6 +1089,13 @@ snapshot or its recorded test count.
 | [E2640](2640-avcam-yc-four-knot-shading-scale-through-companion-return.md) | 2026-12-03 | Four-knot shading scale through companion return |
 | [E2641](2641-avcam-yc-shading-packer-clipping-and-bank-publication.md) | 2026-12-03 | YC shading coefficient packing, clipping and bank publication |
 | [E2642](2642-avcam-yc-mode-zero-shading-coordinator.md) | 2026-12-03 | Mode-zero shading coordination from scale selection to final records |
+| [E2643](2643-avcam-yc-shading-coordinator-native-writer-and-clear-returns.md) | 2026-12-03 | YC shading coordinator writer and clear returns |
+| [E2645](2645-avcam-panorama-binary32-ceiling.md) | 2026-12-03 | Binary32 ceiling in panorama coordinate calculation |
+| [E2646](2646-avcam-panorama-endpoint-widths-and-residual-extent.md) | 2026-12-03 | Panorama endpoint widths and residual extent |
+| [E2647](2647-avcam-panorama-crop-origin-and-complete-descriptor-return.md) | 2026-12-03 | Panorama crop coordinates and descriptor publication through the original return |
+| [E2648](2648-avcam-panorama-word-coordinate-and-extent-conversion.md) | 2026-12-03 | Word-sized panorama origins and alignment of rectangle extents |
+| [E2649](2649-avcam-yc-shading-dual-width-unequal-positive-caller-returns.md) | 2026-12-03 | YC shading packer with unequal positive widths |
+| [E2650](2650-avcam-yc-shading-dual-width-override-and-bank-publication.md) | 2026-12-03 | YC dual-width shading override and bank publication |
 | [E1790](1790-avcam-main-yc-jpeg-request.md) | 2026-11-28 | Two original JPEG selectors and an exact source-format correction for the Main YC registrar. |
 | [E1789](1789-avcam-apsc-and-frame-size-crop.md) | 2026-11-28 | Original crop computation, checker gates and three named camera-setting diagnostics. |
 | [E1788](1788-avcam-color-lut-and-gamma-inverse.md) | 2026-11-28 | Original per-node color LUT packing and local inverse gamma interpolation against independent scalar formulas. |

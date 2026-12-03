@@ -642,6 +642,13 @@ records = [
   "E2640",
   "E2641",
   "E2642",
+  "E2643",
+  "E2645",
+  "E2646",
+  "E2647",
+  "E2648",
+  "E2649",
+  "E2650",
 ]
 
 [[entity]]
@@ -1003,6 +1010,34 @@ kind = "function"
 name = "YC shading coefficient packer"
 aliases = ["0x6398abf4"]
 summary = "Computes and clips five coefficients and publishes the resulting bank record."
+
+[[entity]]
+id = "img.panorama-rectangle-adapter"
+kind = "function"
+name = "Panorama rectangle conversion"
+aliases = ["0x63d2a724", "0x63d2a720"]
+summary = "Converts both word origins and aligns the two extents for the rectangle copier."
+
+[[entity]]
+id = "img.panorama-binary32-ceiling"
+kind = "function"
+name = "Panorama binary32 ceiling"
+aliases = ["0x63ab41cc"]
+summary = "Rounds a binary32 coordinate up to its integral value."
+
+[[entity]]
+id = "img.panorama-row-margins"
+kind = "function"
+name = "Panorama row margins"
+aliases = ["0x638ba478"]
+summary = "Computes two row margins and a residual according to mode and orientation."
+
+[[entity]]
+id = "img.dual-width-shading-packer"
+kind = "function"
+name = "Dual-width YC shading packer"
+aliases = ["0x6398a4b0"]
+summary = "Calculates the two horizontal coefficient groups and clips their results."
 
 [[claim]]
 id = "C01"
@@ -5400,3 +5435,52 @@ entities = ["img.companion-shading-parent"]
 status = "verified-offline"
 text = "Directed full-parent returns distinguish each admission field, clear-byte equality, three scale routes, override handling and four bank layouts. Both extractions reproduce 394 cases including 20 clears and 116 publications per profile."
 evidence = ["E2642"]
+
+[[claim]]
+id = "C2643"
+entities = ["img.shading-production-parent"]
+status = "verified-offline"
+text = "The original coordinator returns through the subtype-zero unity and non-unity writers and the subtype-zero and subtype-one clear paths. Each stock extraction completes 8,960 cases per profile."
+evidence = ["E2643"]
+
+[[claim]]
+id = "C2645"
+entities = ["img.panorama-geometry", "img.panorama-binary32-ceiling"]
+status = "verified-offline"
+text = "The stock scalar returns binary32 ceiling with signed zero and NaN payload preservation. Each extraction verifies 4,808 direct encodings and six original panorama caller windows in each of two observation profiles."
+evidence = ["E2645"]
+
+[[claim]]
+id = "C2646"
+entities = ["img.panorama-geometry", "img.panorama-row-margins"]
+status = "verified-offline"
+text = "The stock endpoint routine returns local panorama widths and a residual halfword in modes 0, 1, 2 and 4. Each extraction verifies 884 ordinary executions and 336 supplemental executions, with directed arithmetic boundaries and native rejection returns."
+evidence = ["E2646"]
+
+[[claim]]
+id = "C2647"
+entities = ["img.panorama-padded-descriptor"]
+status = "verified-offline"
+text = "From the original caller, a model predicts the complete crop, Q15 publication, descriptor and status across 2,885 cases per stock extraction and observation profile. The native right and bottom tests use binary32 sums."
+evidence = ["E2647"]
+
+[[claim]]
+id = "C2648"
+entities = ["img.panorama-geometry", "img.panorama-rectangle-adapter"]
+status = "verified-offline"
+text = "An original panorama caller reproduces all 12 bytes of the rectangle passed to the stock copier in 288 cases per extract and profile, including binary32 halfway cases and independent extent masks."
+evidence = ["E2648"]
+
+[[claim]]
+id = "C2649"
+entities = ["img.shading-production-parent", "img.dual-width-shading-packer"]
+status = "verified-offline"
+text = "Both original subtype-one calls pass unequal positive widths to the same packer and return through the parent. Each of three profiles completes 1,920 cases per extraction, including 1,484 with clipping."
+evidence = ["E2649"]
+
+[[claim]]
+id = "C2650"
+entities = ["img.shading-production-parent", "img.dual-width-shading-packer"]
+status = "verified-offline"
+text = "Both original subtype-one packs reproduce clipping flags, optional raw replacement and routed bank copies in 6,912 parent cases per extraction and profile. A separate hook-free control verifies 48 direct cases across all four valid lanes."
+evidence = ["E2650"]

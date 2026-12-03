@@ -1471,7 +1471,10 @@
         "C2508",
         "C2513",
         "C2618",
-        "C2622"
+        "C2622",
+        "C2645",
+        "C2646",
+        "C2648"
       ],
       "inactive_claims": []
     },
@@ -1978,7 +1981,8 @@
       ],
       "anchor": "imaging-pipeline.md#img-panorama-padded-descriptor",
       "active_claims": [
-        "C2622"
+        "C2622",
+        "C2647"
       ],
       "inactive_claims": []
     },
@@ -2095,7 +2099,10 @@
       ],
       "anchor": "imaging-pipeline.md#img-shading-production-parent",
       "active_claims": [
-        "C2635"
+        "C2635",
+        "C2643",
+        "C2649",
+        "C2650"
       ],
       "inactive_claims": []
     },
@@ -2155,6 +2162,64 @@
       "anchor": "imaging-pipeline.md#img-shading-packer",
       "active_claims": [
         "C2641"
+      ],
+      "inactive_claims": []
+    },
+    "img.panorama-rectangle-adapter": {
+      "area": "imaging-pipeline",
+      "name": "Panorama rectangle conversion",
+      "kind": "function",
+      "address": null,
+      "aliases": [
+        "0x63d2a724",
+        "0x63d2a720"
+      ],
+      "anchor": "imaging-pipeline.md#img-panorama-rectangle-adapter",
+      "active_claims": [
+        "C2648"
+      ],
+      "inactive_claims": []
+    },
+    "img.panorama-binary32-ceiling": {
+      "area": "imaging-pipeline",
+      "name": "Panorama binary32 ceiling",
+      "kind": "function",
+      "address": null,
+      "aliases": [
+        "0x63ab41cc"
+      ],
+      "anchor": "imaging-pipeline.md#img-panorama-binary32-ceiling",
+      "active_claims": [
+        "C2645"
+      ],
+      "inactive_claims": []
+    },
+    "img.panorama-row-margins": {
+      "area": "imaging-pipeline",
+      "name": "Panorama row margins",
+      "kind": "function",
+      "address": null,
+      "aliases": [
+        "0x638ba478"
+      ],
+      "anchor": "imaging-pipeline.md#img-panorama-row-margins",
+      "active_claims": [
+        "C2646"
+      ],
+      "inactive_claims": []
+    },
+    "img.dual-width-shading-packer": {
+      "area": "imaging-pipeline",
+      "name": "Dual-width YC shading packer",
+      "kind": "function",
+      "address": null,
+      "aliases": [
+        "0x6398a4b0"
+      ],
+      "anchor": "imaging-pipeline.md#img-dual-width-shading-packer",
+      "active_claims": [
+        "C2649",
+        "C2650"
       ],
       "inactive_claims": []
     },
@@ -4322,7 +4387,14 @@
         "C2639",
         "C2640",
         "C2641",
-        "C2642"
+        "C2642",
+        "C2643",
+        "C2645",
+        "C2646",
+        "C2647",
+        "C2648",
+        "C2649",
+        "C2650"
       ],
       "inactive_claims": [
         "R06",
@@ -27560,6 +27632,118 @@
         "status": "verified-offline"
       }
     ],
+    "E2643": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2643",
+        "file": "2643-avcam-yc-shading-coordinator-native-writer-and-clear-returns.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C2643",
+        "file": "2643-avcam-yc-shading-coordinator-native-writer-and-clear-returns.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2645": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2645",
+        "file": "2645-avcam-panorama-binary32-ceiling.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C2645",
+        "file": "2645-avcam-panorama-binary32-ceiling.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2646": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2646",
+        "file": "2646-avcam-panorama-endpoint-widths-and-residual-extent.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C2646",
+        "file": "2646-avcam-panorama-endpoint-widths-and-residual-extent.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2647": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2647",
+        "file": "2647-avcam-panorama-crop-origin-and-complete-descriptor-return.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C2647",
+        "file": "2647-avcam-panorama-crop-origin-and-complete-descriptor-return.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2648": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2648",
+        "file": "2648-avcam-panorama-word-coordinate-and-extent-conversion.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C2648",
+        "file": "2648-avcam-panorama-word-coordinate-and-extent-conversion.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2649": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2649",
+        "file": "2649-avcam-yc-shading-dual-width-unequal-positive-caller-returns.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C2649",
+        "file": "2649-avcam-yc-shading-dual-width-unequal-positive-caller-returns.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2650": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2650",
+        "file": "2650-avcam-yc-shading-dual-width-override-and-bank-publication.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C2650",
+        "file": "2650-avcam-yc-shading-dual-width-override-and-bank-publication.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2701": [
       {
         "area": "qemu-a6400",
@@ -40829,6 +41013,34 @@
       "qemu-a6400"
     ],
     "2642-avcam-yc-mode-zero-shading-coordinator.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2643-avcam-yc-shading-coordinator-native-writer-and-clear-returns.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2645-avcam-panorama-binary32-ceiling.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2646-avcam-panorama-endpoint-widths-and-residual-extent.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2647-avcam-panorama-crop-origin-and-complete-descriptor-return.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2648-avcam-panorama-word-coordinate-and-extent-conversion.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2649-avcam-yc-shading-dual-width-unequal-positive-caller-returns.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2650-avcam-yc-shading-dual-width-override-and-bank-publication.md": [
       "imaging-pipeline",
       "qemu-a6400"
     ],

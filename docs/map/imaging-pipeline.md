@@ -4,7 +4,7 @@
 
 - **Scope:** av-cam CC 3D LUT and gamma, the Arrivederci/ARRI color work, debayer/PSF/detail stages, RAW develop, IMX284, CXD90045 DFE sensor front-end (DrvSGC0, SyncSeq, DfeTop, SLVS-EC, RdcW0), Open Gate and high-bit-depth paths, AIF DMA, the RCRAW probes, and the candidate mobile GPU 36-exposure ARW roll pipelines (SpektraFilm and fotufilm-engine).
 - **Evidence span:** see record index; last reviewed 2026-12-01.
-- **Deep review:** 0 of 660 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 0 of 667 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -673,6 +673,9 @@ Current knowledge:
 - **C2513** `OFFLINE` Panorama geometry windows verify two-pixel aspect alignment and side-dependent edge fields. Each stock extract reproduces 1,728 prepared crop-origin windows, 105 fits and 192 edge cases per observation mode. ([E2513](../evidence/2513-avcam-panorama-aspect-fit-edge-fields-and-crop-inputs.md))
 - **C2618** `OFFLINE` Stock panorama code publishes two geometry descriptors using a 64-pixel padded width. The underlying ceiling helper reproduces positive, representable image alignments for quanta 1 through 256. ([E2618](../evidence/2618-avcam-panorama-extent-alignment-and-two-stitch-descriptors.md))
 - **C2622** `OFFLINE` The stock panorama caller aligns doubled image area to 4096 bytes. The rectangle predicate checks all four widened edge sums, and a prepared geometry suffix publishes six descriptor halfwords and seven output halfwords. ([E2622](../evidence/2622-avcam-panorama-block-alignment-containment-and-geometry-publication.md))
+- **C2645** `OFFLINE` The stock scalar returns binary32 ceiling with signed zero and NaN payload preservation. Each extraction verifies 4,808 direct encodings and six original panorama caller windows in each of two observation profiles. ([E2645](../evidence/2645-avcam-panorama-binary32-ceiling.md))
+- **C2646** `OFFLINE` The stock endpoint routine returns local panorama widths and a residual halfword in modes 0, 1, 2 and 4. Each extraction verifies 884 ordinary executions and 336 supplemental executions, with directed arithmetic boundaries and native rejection returns. ([E2646](../evidence/2646-avcam-panorama-endpoint-widths-and-residual-extent.md))
+- **C2648** `OFFLINE` An original panorama caller reproduces all 12 bytes of the rectangle passed to the stock copier in 288 cases per extract and profile, including binary32 halfway cases and independent extent masks. ([E2648](../evidence/2648-avcam-panorama-word-coordinate-and-extent-conversion.md))
 
 ### <a id="img-fc-exif-trailer"></a>FC EXIF face-record trailer
 
@@ -1105,6 +1108,7 @@ Aliases: `0x63d2aca6`
 Current knowledge:
 
 - **C2622** `OFFLINE` The stock panorama caller aligns doubled image area to 4096 bytes. The rectangle predicate checks all four widened edge sums, and a prepared geometry suffix publishes six descriptor halfwords and seven output halfwords. ([E2622](../evidence/2622-avcam-panorama-block-alignment-containment-and-geometry-publication.md))
+- **C2647** `OFFLINE` From the original caller, a model predicts the complete crop, Q15 publication, descriptor and status across 2,885 cases per stock extraction and observation profile. The native right and bottom tests use binary32 sums. ([E2647](../evidence/2647-avcam-panorama-crop-origin-and-complete-descriptor-return.md))
 
 ### <a id="img-lens-shading-resampler"></a>YC lens-shading curve resampler
 
@@ -1203,6 +1207,9 @@ Aliases: `0x6398b5a0`
 Current knowledge:
 
 - **C2635** `OFFLINE` The ordinary parent suffix checks unity ratios, produces a five-word coefficient vector and passes the same buffer to the rescaler. Each extraction records 288 fixture-enabled bank publications in 720 cases per observation profile. ([E2635](../evidence/2635-avcam-yc-shading-coefficient-producer-to-bank-publication.md))
+- **C2643** `OFFLINE` The original coordinator returns through the subtype-zero unity and non-unity writers and the subtype-zero and subtype-one clear paths. Each stock extraction completes 8,960 cases per profile. ([E2643](../evidence/2643-avcam-yc-shading-coordinator-native-writer-and-clear-returns.md))
+- **C2649** `OFFLINE` Both original subtype-one calls pass unequal positive widths to the same packer and return through the parent. Each of three profiles completes 1,920 cases per extraction, including 1,484 with clipping. ([E2649](../evidence/2649-avcam-yc-shading-dual-width-unequal-positive-caller-returns.md))
+- **C2650** `OFFLINE` Both original subtype-one packs reproduce clipping flags, optional raw replacement and routed bank copies in 6,912 parent cases per extraction and profile. A separate hook-free control verifies 48 direct cases across all four valid lanes. ([E2650](../evidence/2650-avcam-yc-shading-dual-width-override-and-bank-publication.md))
 
 ### <a id="img-halfword-shading-rescaler"></a>YC halfword-ratio coefficient rescaler
 
@@ -1253,6 +1260,55 @@ Aliases: `0x6398abf4`
 Current knowledge:
 
 - **C2641** `OFFLINE` The packer returns the computed clipped bias, fills all four lane positions and publishes the selected calibration bank. The oracle checks 23,552 direct returns and 5,760 production-to-packing windows per profile on each extraction. ([E2641](../evidence/2641-avcam-yc-shading-packer-clipping-and-bank-publication.md))
+
+### <a id="img-panorama-rectangle-adapter"></a>Panorama rectangle conversion
+
+`img.panorama-rectangle-adapter` | function
+
+Converts both word origins and aligns the two extents for the rectangle copier.
+
+Aliases: `0x63d2a724`, `0x63d2a720`
+
+Current knowledge:
+
+- **C2648** `OFFLINE` An original panorama caller reproduces all 12 bytes of the rectangle passed to the stock copier in 288 cases per extract and profile, including binary32 halfway cases and independent extent masks. ([E2648](../evidence/2648-avcam-panorama-word-coordinate-and-extent-conversion.md))
+
+### <a id="img-panorama-binary32-ceiling"></a>Panorama binary32 ceiling
+
+`img.panorama-binary32-ceiling` | function
+
+Rounds a binary32 coordinate up to its integral value.
+
+Aliases: `0x63ab41cc`
+
+Current knowledge:
+
+- **C2645** `OFFLINE` The stock scalar returns binary32 ceiling with signed zero and NaN payload preservation. Each extraction verifies 4,808 direct encodings and six original panorama caller windows in each of two observation profiles. ([E2645](../evidence/2645-avcam-panorama-binary32-ceiling.md))
+
+### <a id="img-panorama-row-margins"></a>Panorama row margins
+
+`img.panorama-row-margins` | function
+
+Computes two row margins and a residual according to mode and orientation.
+
+Aliases: `0x638ba478`
+
+Current knowledge:
+
+- **C2646** `OFFLINE` The stock endpoint routine returns local panorama widths and a residual halfword in modes 0, 1, 2 and 4. Each extraction verifies 884 ordinary executions and 336 supplemental executions, with directed arithmetic boundaries and native rejection returns. ([E2646](../evidence/2646-avcam-panorama-endpoint-widths-and-residual-extent.md))
+
+### <a id="img-dual-width-shading-packer"></a>Dual-width YC shading packer
+
+`img.dual-width-shading-packer` | function
+
+Calculates the two horizontal coefficient groups and clips their results.
+
+Aliases: `0x6398a4b0`
+
+Current knowledge:
+
+- **C2649** `OFFLINE` Both original subtype-one calls pass unequal positive widths to the same packer and return through the parent. Each of three profiles completes 1,920 cases per extraction, including 1,484 with clipping. ([E2649](../evidence/2649-avcam-yc-shading-dual-width-unequal-positive-caller-returns.md))
+- **C2650** `OFFLINE` Both original subtype-one packs reproduce clipping flags, optional raw replacement and routed bank copies in 6,912 parent cases per extraction and profile. A separate hook-free control verifies 48 direct cases across all four valid lanes. ([E2650](../evidence/2650-avcam-yc-shading-dual-width-override-and-bank-publication.md))
 
 ### <a id="img-opengate-user-space-gates"></a>Open Gate user-space recording gates and XAVC S muxer
 
@@ -1321,7 +1377,7 @@ Current knowledge:
 
 - **C0812-2** `OFFLINE` All 20 ZV-E10 2.03 .data/vtable slot pointers in ZVE10-Plugin zvp_craw_shm.h match local ZV-E10 2.03 av-cam.bin (20/20, image end 0x646430AC). The 8 corresponding class/module strings (SplitEEController, EEController, SplitCapController, Sequence_Movie.cpp, RdcW0, RdcW1, CamAif, hsMovieRec) are present in ILCE-6400 2.00 (0x63EA1C63..0x63F163AC, end 0x645ACE98) and ILCE-6400A 1.01 (0x63EBB986..0x63F30483, end 0x645D106C) at build-specific VMAs. ([E0812](../evidence/0812-zve10-plugin-cxd90045-cross-body-contract-verification.md))
 
-## Record index (660 files)
+## Record index (667 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -1901,6 +1957,13 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E2640](../evidence/2640-avcam-yc-four-knot-shading-scale-through-companion-return.md) |  | Four-knot shading scale through companion return |  | Set `IMAGE_A` and `IMAGE_B` to two separate extractions of the stock ILCE-6400 v2.00 image. Both have 16,674,456 bytes and SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`, loaded at `0x635c6000 |
 | [E2641](../evidence/2641-avcam-yc-shading-packer-clipping-and-bank-publication.md) |  | YC shading coefficient packing, clipping and bank publication |  | Per stock extraction and observation profile, 21,504 direct cases cover all four lanes, sixteen selectors, both sides of the clip boundaries, and all four combinations of override bits. Another 2,048 direct cases exercis / A further 5,760 cases per extraction and profile run from five staged producer windows through the three incoming BLs in the [E2635](../evidence/2635-avcam-yc-shading-coefficient-producer-to-bank-publication.md) parent.  |
 | [E2642](../evidence/2642-avcam-yc-mode-zero-shading-coordinator.md) |  | Mode-zero shading coordination from scale selection to final records |  | Set `IMAGE_A` and `IMAGE_B` to two separate extractions of the stock ILCE-6400 v2.00 image. Both have 16,674,456 bytes and SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`, loaded at `0x635c6000 |
+| [E2643](../evidence/2643-avcam-yc-shading-coordinator-native-writer-and-clear-returns.md) |  | YC shading coordinator writer and clear returns |  | Set `IMAGE_A` and `IMAGE_B` to two separate extractions of the stock ILCE-6400 v2.00 image. Both have 16,674,456 bytes and SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`, loaded at `0x635c6000 |
+| [E2645](../evidence/2645-avcam-panorama-binary32-ceiling.md) |  | Binary32 ceiling in panorama coordinate calculation |  | The stock ILCE-6400 v2.00 ORIL at `0x635c6000` is 16,674,456 bytes, SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`. The corrected [E2450](../evidence/2450-avcam-makernote-parent-field-windows. / Set `IMAGE_A` and `IMAGE_B` to two separate extractions of the stock ILCE-6400 v2.00 image. Both have 16,674,456 bytes and SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`, loaded at `0x635c6000 |
+| [E2646](../evidence/2646-avcam-panorama-endpoint-widths-and-residual-extent.md) |  | Panorama endpoint widths and residual extent |  | The stock ILCE-6400 v2.00 ORIL at `0x635c6000` is 16,674,456 bytes, SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`. The corrected [E2450](../evidence/2450-avcam-makernote-parent-field-windows. / Set `IMAGE_A` and `IMAGE_B` to two separate extractions of the stock ILCE-6400 v2.00 image. Both have 16,674,456 bytes and SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`, loaded at `0x635c6000 |
+| [E2647](../evidence/2647-avcam-panorama-crop-origin-and-complete-descriptor-return.md) |  | Panorama crop coordinates and descriptor publication through the original return |  | Set `IMAGE_A` and `IMAGE_B` to two separate extractions of the stock ILCE-6400 v2.00 image. Both have 16,674,456 bytes and SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`, loaded at `0x635c6000 |
+| [E2648](../evidence/2648-avcam-panorama-word-coordinate-and-extent-conversion.md) |  | Word-sized panorama origins and alignment of rectangle extents |  | The stock caller at `0x638b9ba8` passes two unsigned word origins, a width word and a stacked height to the adapter at `0x63d2a720`. The corrected index row `0x63d2a724` starts four bytes after native entry. Its 70-byte  / Set `IMAGE_A` and `IMAGE_B` to two separate extractions of the stock ILCE-6400 v2.00 image. Both have 16,674,456 bytes and SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`, loaded at `0x635c6000 |
+| [E2649](../evidence/2649-avcam-yc-shading-dual-width-unequal-positive-caller-returns.md) |  | YC shading packer with unequal positive widths |  | Set `IMAGE_A` and `IMAGE_B` to two separate extractions of the stock ILCE-6400 v2.00 image. Both have 16,674,456 bytes and SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`, loaded at `0x635c6000 |
+| [E2650](../evidence/2650-avcam-yc-shading-dual-width-override-and-bank-publication.md) |  | YC dual-width shading override and bank publication |  | The packer is the 1,860-byte [E7034](../evidence/7034-avcam-linked-scale-engine-v4-and-spec-ready.md) row in `docs/avcam-map/linked-v4-decompiled-functions-2.jsonl` at topic commit `1145bc319d9894f1dd969f5602ba17eb4c67d2 / Set `IMAGE_A` and `IMAGE_B` to two separate extractions of the stock ILCE-6400 v2.00 image. Both have 16,674,456 bytes and SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`, loaded at `0x635c6000 |
 | [E5000](../evidence/5000-avcam-s2c-mif-pages-and-isp-contracts.md) | 2026-11-29 | S2C MIF0/MIF1 register pages (`0xF3122000`, `0xF3123000`) and 13 ISP/checker function contracts |  |  |
 | [E5001](../evidence/5001-avcam-s2c-aif-pqd-pages-and-trk-contracts.md) | 2026-11-29 | S2C AIF0/AIF1 (`0xF3002000`, `0xF3102000`) & PQD0/PQD1 (`0xF3015000`, `0xF3115000`) register contracts and 9 S2C functions |  |  |
 | [E5002](../evidence/5002-avcam-s2c-iif-arc-and-camcore-subblock-contracts.md) | 2026-11-29 | S2C IIF0/IIF1 (`0xF3120000`, `0xF3121000`), ARC0/ARC1 (`0xF3011000`, `0xF3111000`), & CamCore Sub-Block (`0xF300C000`, `0xF300D000`) Contracts and 8 S2C Functions |  |  |
