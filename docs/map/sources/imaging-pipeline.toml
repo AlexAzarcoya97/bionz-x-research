@@ -623,6 +623,11 @@ records = [
   "E2613",
   "E2614",
   "E2615",
+  "E2616",
+  "E2617",
+  "E2618",
+  "E2619",
+  "E2620",
 ]
 
 [[entity]]
@@ -837,6 +842,48 @@ summary = "The shared addition and subtraction body returns a binary64 result wi
 kind = "function"
 name = "Photometric binary64 addition and subtraction"
 aliases = ["0x63ac3100", "0x63ac30fc"]
+
+[[entity]]
+id = "img.integer-to-binary64"
+kind = "function"
+name = "Signed 64-bit conversion to binary64"
+aliases = ["0x63ac3408", "0x63ac3410"]
+summary = "Computes the binary64 representation with ties-to-even rounding."
+
+[[entity]]
+id = "img.yc-q4-matrix"
+kind = "function"
+name = "YC matrix coefficient gain"
+aliases = ["0x6397547c", "0x6397547e"]
+summary = "Applies one Q4 gain per column to nine unsigned coefficients."
+
+[[entity]]
+id = "img.yc-q4-signed"
+kind = "function"
+name = "YC signed coefficient gain"
+aliases = ["0x639754d4", "0x639754da"]
+summary = "Applies a common Q4 gain to two signed coefficients and clamps each lane."
+
+[[entity]]
+id = "img.panorama-ceiling-alignment"
+kind = "function"
+name = "Panorama extent alignment"
+aliases = ["0x63d2af9e", "0x63d2afa0"]
+summary = "Rounds a positive pixel extent up to a representable multiple of the supplied quantum."
+
+[[entity]]
+id = "img.binary64-multiplier"
+kind = "function"
+name = "Photometric binary64 multiplication"
+aliases = ["0x63ac3464"]
+summary = "Forms and rounds a 106-bit significand product for the magnitude kernel."
+
+[[entity]]
+id = "img.binary32-square-root"
+kind = "function"
+name = "Binary32 software square root"
+aliases = ["0x63ab4b38", "0x63ab4b40"]
+summary = "Produces the rounded single-precision square root from a finite nonnegative input."
 
 [[claim]]
 id = "C01"
@@ -5101,3 +5148,38 @@ entities = ["img.exposure-arithmetic", "img.binary64-add"]
 status = "verified-offline"
 text = "An integer model reproduces 86,933 stock returns per extraction and observation profile, including three distinct departures from IEEE round-to-nearest-even and all 39 branch or IT decisions at each entry."
 evidence = ["E2615"]
+
+[[claim]]
+id = "C2616"
+entities = ["img.exposure-arithmetic", "img.integer-to-binary64"]
+status = "verified-offline"
+text = "The signed stock converter rounds 64-bit integers to binary64 with ties to even. Direct entry and the original source-record window reproduce the independent bit result."
+evidence = ["E2616"]
+
+[[claim]]
+id = "C2617"
+entities = ["img.yc-parameters", "img.yc-q4-matrix", "img.yc-q4-signed"]
+status = "verified-offline"
+text = "The stock Q4 matrix and signed-pair helpers reproduce nine per-column gain stores and two independently clamped signed coefficients through the original YC callers."
+evidence = ["E2617"]
+
+[[claim]]
+id = "C2618"
+entities = ["img.panorama-geometry", "img.panorama-ceiling-alignment"]
+status = "verified-offline"
+text = "Stock panorama code publishes two geometry descriptors using a 64-pixel padded width. The underlying ceiling helper reproduces positive, representable image alignments for quanta 1 through 256."
+evidence = ["E2618"]
+
+[[claim]]
+id = "C2619"
+entities = ["img.exposure-arithmetic", "img.binary64-multiplier"]
+status = "verified-offline"
+text = "An exact-integer model verifies the stock binary64 multiplier across all 178 native instructions. The original magnitude kernel supplies and consumes 57,556 checked products in each stock extraction."
+evidence = ["E2619"]
+
+[[claim]]
+id = "C2620"
+entities = ["img.exposure-arithmetic", "img.binary32-square-root"]
+status = "verified-offline"
+text = "The binary32 square-root return matches an integer midpoint oracle for 40,922 finite nonnegative inputs and signed zeros. The stock wrapper calls the software entry, while the verified lens inputs use the hardware square root."
+evidence = ["E2620"]

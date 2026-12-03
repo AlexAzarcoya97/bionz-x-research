@@ -1069,6 +1069,11 @@ snapshot or its recorded test count.
 | [E2613](2613-avcam-packed-color-strategy-record-selection.md) | 2026-12-03 | Packed color strategy record across all calibration selector bytes |
 | [E2614](2614-avcam-yc-capture-profile-layout-and-selector-field-production.md) | 2026-12-03 | Capture YC profile, layout and selector input fields |
 | [E2615](2615-avcam-binary64-addition-subtraction-and-stock-rounding.md) | 2026-12-03 | Stock binary64 addition and subtraction across normal and subnormal results |
+| [E2616](2616-avcam-signed-integer-conversion-to-binary64.md) | 2026-12-03 | Signed 64-bit integer conversion to binary64 |
+| [E2617](2617-avcam-yc-q4-gains-for-matrix-and-signed-coefficients.md) | 2026-12-03 | Q4 gain scaling of unsigned and signed YC coefficients |
+| [E2618](2618-avcam-panorama-extent-alignment-and-two-stitch-descriptors.md) | 2026-12-03 | Panorama extent alignment and publication of two stitch descriptors |
+| [E2619](2619-avcam-binary64-multiplication-in-photographic-vector-lengths.md) | 2026-12-03 | Binary64 multiplication in photographic vector lengths |
+| [E2620](2620-avcam-binary32-software-square-root-rounding-and-caller-conditions.md) | 2026-12-03 | Binary32 software square root and caller conditions |
 | [E1790](1790-avcam-main-yc-jpeg-request.md) | 2026-11-28 | Two original JPEG selectors and an exact source-format correction for the Main YC registrar. |
 | [E1789](1789-avcam-apsc-and-frame-size-crop.md) | 2026-11-28 | Original crop computation, checker gates and three named camera-setting diagnostics. |
 | [E1788](1788-avcam-color-lut-and-gamma-inverse.md) | 2026-11-28 | Original per-node color LUT packing and local inverse gamma interpolation against independent scalar formulas. |

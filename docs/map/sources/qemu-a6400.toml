@@ -1043,6 +1043,11 @@ records = [
   "E2613",
   "E2614",
   "E2615",
+  "E2616",
+  "E2617",
+  "E2618",
+  "E2619",
+  "E2620",
 ]
 
 [[entity]]
@@ -7706,3 +7711,38 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "An integer model reproduces 86,933 stock returns per extraction and observation profile, including three distinct departures from IEEE round-to-nearest-even and all 39 branch or IT decisions at each entry."
 evidence = ["E2615"]
+
+[[claim]]
+id = "C2616"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The signed stock converter rounds 64-bit integers to binary64 with ties to even. Direct entry and the original source-record window reproduce the independent bit result."
+evidence = ["E2616"]
+
+[[claim]]
+id = "C2617"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The stock Q4 matrix and signed-pair helpers reproduce nine per-column gain stores and two independently clamped signed coefficients through the original YC callers."
+evidence = ["E2617"]
+
+[[claim]]
+id = "C2618"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Stock panorama code publishes two geometry descriptors using a 64-pixel padded width. The underlying ceiling helper reproduces positive, representable image alignments for quanta 1 through 256."
+evidence = ["E2618"]
+
+[[claim]]
+id = "C2619"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "An exact-integer model verifies the stock binary64 multiplier across all 178 native instructions. The original magnitude kernel supplies and consumes 57,556 checked products in each stock extraction."
+evidence = ["E2619"]
+
+[[claim]]
+id = "C2620"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The binary32 square-root return matches an integer midpoint oracle for 40,922 finite nonnegative inputs and signed zeros. The stock wrapper calls the software entry, while the verified lens inputs use the hardware square root."
+evidence = ["E2620"]

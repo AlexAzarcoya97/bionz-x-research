@@ -1006,7 +1006,10 @@
         "C2478",
         "C2479",
         "C2610",
-        "C2615"
+        "C2615",
+        "C2616",
+        "C2619",
+        "C2620"
       ],
       "inactive_claims": []
     },
@@ -1164,7 +1167,8 @@
         "C2514",
         "C2515",
         "C2611",
-        "C2614"
+        "C2614",
+        "C2617"
       ],
       "inactive_claims": []
     },
@@ -1456,7 +1460,8 @@
         "C2506",
         "C2507",
         "C2508",
-        "C2513"
+        "C2513",
+        "C2618"
       ],
       "inactive_claims": []
     },
@@ -1831,6 +1836,95 @@
       "active_claims": [
         "C2610",
         "C2615"
+      ],
+      "inactive_claims": []
+    },
+    "img.integer-to-binary64": {
+      "area": "imaging-pipeline",
+      "name": "Signed 64-bit conversion to binary64",
+      "kind": "function",
+      "address": null,
+      "aliases": [
+        "0x63ac3408",
+        "0x63ac3410"
+      ],
+      "anchor": "imaging-pipeline.md#img-integer-to-binary64",
+      "active_claims": [
+        "C2616"
+      ],
+      "inactive_claims": []
+    },
+    "img.yc-q4-matrix": {
+      "area": "imaging-pipeline",
+      "name": "YC matrix coefficient gain",
+      "kind": "function",
+      "address": null,
+      "aliases": [
+        "0x6397547c",
+        "0x6397547e"
+      ],
+      "anchor": "imaging-pipeline.md#img-yc-q4-matrix",
+      "active_claims": [
+        "C2617"
+      ],
+      "inactive_claims": []
+    },
+    "img.yc-q4-signed": {
+      "area": "imaging-pipeline",
+      "name": "YC signed coefficient gain",
+      "kind": "function",
+      "address": null,
+      "aliases": [
+        "0x639754d4",
+        "0x639754da"
+      ],
+      "anchor": "imaging-pipeline.md#img-yc-q4-signed",
+      "active_claims": [
+        "C2617"
+      ],
+      "inactive_claims": []
+    },
+    "img.panorama-ceiling-alignment": {
+      "area": "imaging-pipeline",
+      "name": "Panorama extent alignment",
+      "kind": "function",
+      "address": null,
+      "aliases": [
+        "0x63d2af9e",
+        "0x63d2afa0"
+      ],
+      "anchor": "imaging-pipeline.md#img-panorama-ceiling-alignment",
+      "active_claims": [
+        "C2618"
+      ],
+      "inactive_claims": []
+    },
+    "img.binary64-multiplier": {
+      "area": "imaging-pipeline",
+      "name": "Photometric binary64 multiplication",
+      "kind": "function",
+      "address": null,
+      "aliases": [
+        "0x63ac3464"
+      ],
+      "anchor": "imaging-pipeline.md#img-binary64-multiplier",
+      "active_claims": [
+        "C2619"
+      ],
+      "inactive_claims": []
+    },
+    "img.binary32-square-root": {
+      "area": "imaging-pipeline",
+      "name": "Binary32 software square root",
+      "kind": "function",
+      "address": null,
+      "aliases": [
+        "0x63ab4b38",
+        "0x63ab4b40"
+      ],
+      "anchor": "imaging-pipeline.md#img-binary32-square-root",
+      "active_claims": [
+        "C2620"
       ],
       "inactive_claims": []
     },
@@ -3978,7 +4072,12 @@
         "C2612",
         "C2613",
         "C2614",
-        "C2615"
+        "C2615",
+        "C2616",
+        "C2617",
+        "C2618",
+        "C2619",
+        "C2620"
       ],
       "inactive_claims": [
         "R06",
@@ -26903,6 +27002,86 @@
         "status": "verified-offline"
       }
     ],
+    "E2616": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2616",
+        "file": "2616-avcam-signed-integer-conversion-to-binary64.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C2616",
+        "file": "2616-avcam-signed-integer-conversion-to-binary64.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2617": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2617",
+        "file": "2617-avcam-yc-q4-gains-for-matrix-and-signed-coefficients.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C2617",
+        "file": "2617-avcam-yc-q4-gains-for-matrix-and-signed-coefficients.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2618": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2618",
+        "file": "2618-avcam-panorama-extent-alignment-and-two-stitch-descriptors.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C2618",
+        "file": "2618-avcam-panorama-extent-alignment-and-two-stitch-descriptors.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2619": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2619",
+        "file": "2619-avcam-binary64-multiplication-in-photographic-vector-lengths.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C2619",
+        "file": "2619-avcam-binary64-multiplication-in-photographic-vector-lengths.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2620": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2620",
+        "file": "2620-avcam-binary32-software-square-root-rounding-and-caller-conditions.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C2620",
+        "file": "2620-avcam-binary32-software-square-root-rounding-and-caller-conditions.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2701": [
       {
         "area": "qemu-a6400",
@@ -40093,6 +40272,26 @@
       "qemu-a6400"
     ],
     "2615-avcam-binary64-addition-subtraction-and-stock-rounding.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2616-avcam-signed-integer-conversion-to-binary64.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2617-avcam-yc-q4-gains-for-matrix-and-signed-coefficients.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2618-avcam-panorama-extent-alignment-and-two-stitch-descriptors.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2619-avcam-binary64-multiplication-in-photographic-vector-lengths.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2620-avcam-binary32-software-square-root-rounding-and-caller-conditions.md": [
       "imaging-pipeline",
       "qemu-a6400"
     ],
