@@ -784,6 +784,7 @@
         "C1248",
         "C1249",
         "C1251",
+        "C1252",
         "C8503",
         "C8501",
         "C8502",
@@ -928,7 +929,8 @@
         "C64",
         "C65",
         "C66",
-        "C68"
+        "C68",
+        "C1252"
       ],
       "inactive_claims": [
         "C17",
@@ -3105,7 +3107,8 @@
         "C44",
         "C45",
         "C46",
-        "C1246"
+        "C1246",
+        "C1252"
       ],
       "inactive_claims": [
         "R04"
@@ -3123,7 +3126,8 @@
         "C1246",
         "C1247",
         "C1249",
-        "C1251"
+        "C1251",
+        "C1252"
       ],
       "inactive_claims": []
     },
@@ -7446,6 +7450,13 @@
         "area": "l3-userspace",
         "kind": "claim",
         "id": "C38",
+        "file": "0002-original-process-startup.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "l3-userspace",
+        "kind": "claim",
+        "id": "C1252",
         "file": "0002-original-process-startup.md",
         "status": "verified-offline"
       }
@@ -31082,6 +31093,13 @@
         "id": "C1241",
         "file": "2741-libmpr-libobj-import-providers.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "l3-userspace",
+        "kind": "claim",
+        "id": "C1252",
+        "file": "2741-libmpr-libobj-import-providers.md",
+        "status": "verified-offline"
       }
     ],
     "E2742": [
@@ -31109,6 +31127,13 @@
         "id": "C1244",
         "file": "2744-libmpr-dead-imports-and-xavc-callers.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "l3-userspace",
+        "kind": "claim",
+        "id": "C1252",
+        "file": "2744-libmpr-dead-imports-and-xavc-callers.md",
+        "status": "verified-offline"
       }
     ],
     "E2745": [
@@ -31125,6 +31150,13 @@
         "area": "l3-userspace",
         "kind": "claim",
         "id": "C1246",
+        "file": "2746-libmpr-libobj-init-array-and-plt-abi-tables.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "l3-userspace",
+        "kind": "claim",
+        "id": "C1252",
         "file": "2746-libmpr-libobj-init-array-and-plt-abi-tables.md",
         "status": "verified-offline"
       }
@@ -31162,6 +31194,15 @@
         "kind": "claim",
         "id": "C1251",
         "file": "2751-libmpr-libobj-linked-internal-row-replay.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2752": [
+      {
+        "area": "l3-userspace",
+        "kind": "claim",
+        "id": "C1252",
+        "file": "2752-libmpr-im-elf-process-scope-import-providers.md",
         "status": "verified-offline"
       }
     ],
@@ -51165,6 +51206,9 @@
       "l3-userspace"
     ],
     "2751-libmpr-libobj-linked-internal-row-replay.md": [
+      "l3-userspace"
+    ],
+    "2752-libmpr-im-elf-process-scope-import-providers.md": [
       "l3-userspace"
     ],
     "2760-wifisync-power-save-suspend-dead-wifi-chip-and-pre-suspend-teardown.md": [

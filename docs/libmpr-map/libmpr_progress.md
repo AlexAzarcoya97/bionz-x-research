@@ -3,21 +3,21 @@
 - image `libmpr.so` (`12,740,352` B)
 - sha256 `40a86215a4a03d30be0f12a492739898c509a5eb221586e774478c545b09bb12`
 
-**Overall maturity: 30.03 %**
+**Overall maturity: 30.69 %**
 
 | Metric | Weight | Maturity | Denominator |
 | --- | ---: | ---: | ---: |
-| ELF ABI & Init | 15% | 73.33 % | 12 |
+| ELF ABI & Init | 15% | 76.67 % | 12 |
 | Exported C++ API | 20% | 42.43 % | 3,020 |
 | `[TAG]` Subsystems | 15% | 22.29 % | 998 |
 | `.ARM.exidx` Functions | 30% | 15.46 % | 37,576 |
-| External `UND` Imports | 20% | 12.82 % | 586 |
+| External `UND` Imports | 20% | 13.59 % | 586 |
 
 ## Domains
 
 | Domain | Phase | Functions | Exports | Imports | Tags | ABI | Maturity |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| M1A ELF ABI, .init_array, OSAL/UIPC & logging | 1 | 168 | 171 | 61 | 4 | 5 | 41.22 % |
+| M1A ELF ABI, .init_array, OSAL/UIPC & logging | 1 | 168 | 171 | 61 | 4 | 5 | 42.30 % |
 | M1B MprIf, MprIfMcmd, FeaIf & FeaCore API | 1 | 1,616 | 1,618 | 0 | 2 | 2 | 39.45 % |
 | M1C Storage, WFS file access & DFB/CPR buffers | 1 | 120 | 124 | 178 | 3 | 1 | 33.71 % |
 | M2A Sequence control, AviMMgr & MMgr state | 2 | 396 | 396 | 0 | 4 | 0 | 50.00 % |
