@@ -3380,7 +3380,8 @@
       "active_claims": [
         "C06",
         "C07",
-        "C09"
+        "C09",
+        "C17"
       ],
       "inactive_claims": []
     },
@@ -40385,6 +40386,15 @@
         "file": "9376-a6700-f17-cp-link-bell-ap-doorbell-wired.md"
       }
     ],
+    "E9377": [
+      {
+        "area": "menu-touch-ui",
+        "kind": "claim",
+        "id": "C17",
+        "file": "9377-viewunified2-v2b-movie-rec-and-hlg.md",
+        "status": "verified-offline"
+      }
+    ],
     "E9392": [
       {
         "area": "qemu-a6700",
@@ -52859,6 +52869,9 @@
     ],
     "9376-a6700-f17-cp-link-bell-ap-doorbell-wired.md": [
       "qemu-a6700"
+    ],
+    "9377-viewunified2-v2b-movie-rec-and-hlg.md": [
+      "menu-touch-ui"
     ],
     "9392-a6700-m0-first-content-frame-definition-and-boot-gate-list.md": [
       "qemu-a6700"
