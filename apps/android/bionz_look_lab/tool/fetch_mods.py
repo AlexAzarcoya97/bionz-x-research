@@ -324,11 +324,9 @@ WIFISYNC = ("mods/wifisync/WiFiSync.mod", 74_352, "e88c78fd9883aa9ed75e06f05ad51
 WIFISYNC_LAYOUT = "one package, a camera profile per body and build"
 WIFISYNC_NOTES = {
     ("ilce_6400", BUILD_8257): (
-        "This file has not run on a camera. The package before it (3d9e46b3, commit 0c0248f5: the "
-        f"same {BUILD_8257} profile and Wi-Fi power pin, four profiles fewer) ran on one ILCE-6400 "
-        f"{BUILD_8257} on 2026-11-30 (owner's observation): Wi-Fi up after ON, a RAW+JPG burst "
-        "arrived in full, the sync resumed after a power-save sleep. Switching it OFF was not seen "
-        "on a camera yet."
+        f"Ran on one ILCE-6400 {BUILD_8257} on 2026-12-03 (owner's observation: phone connected, "
+        "photos arrived; no /status or camera log collected). Switching it OFF was not seen on a "
+        "camera yet."
     ),
     ("ilce_6400", BUILD_8260): (
         f"Not run on an {BUILD_8260} camera yet: its camera profile is checked offline in "

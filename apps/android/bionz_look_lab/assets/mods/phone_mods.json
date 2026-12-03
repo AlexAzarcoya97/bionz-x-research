@@ -286,7 +286,7 @@
                 "path": "mods/wifisync/WiFiSync.mod",
                 "url": "https://raw.githubusercontent.com/ivica00/bionz-x-research/801f71da5b35a3f5d2eb239aab1d40c0b8eddd83/mods/wifisync/WiFiSync.mod"
               },
-              "note": "This file has not run on a camera. The package before it (3d9e46b3, commit 0c0248f5: the same 8.2.5.7 profile and Wi-Fi power pin, four profiles fewer) ran on one ILCE-6400 8.2.5.7 on 2026-11-30 (owner's observation): Wi-Fi up after ON, a RAW+JPG burst arrived in full, the sync resumed after a power-save sleep. Switching it OFF was not seen on a camera yet.",
+              "note": "Ran on one ILCE-6400 8.2.5.7 on 2026-12-03 (owner's observation: phone connected, photos arrived; no /status or camera log collected). Switching it OFF was not seen on a camera yet.",
               "reason": null
             },
             {
