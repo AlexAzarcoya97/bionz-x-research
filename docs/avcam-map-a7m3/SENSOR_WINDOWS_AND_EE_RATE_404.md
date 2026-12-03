@@ -1,0 +1,189 @@
+# ILCE-7M3 4.04 av-cam.bin: sensor window records, EE frame-rate commands, MMIO gaps
+
+Static, offline work. No camera, USB or QEMU run was involved. Nothing from the
+firmware image is stored in the repository: only offsets, addresses and
+dimensions.
+
+## Input identity
+
+| Item | Value |
+| --- | --- |
+| Image | `av-cam.bin`, 18,449,784 bytes |
+| SHA-256 | `e1b0f84e8323005a34b43de6dd0083fca712d2c654f0d9716512e0a54631bbe7` (the image `docs/avcam-map-a7m3/` maps) |
+| Source | FAT12 partition `nflasha3` (`/system`) of a read-only full dump of a retail ILCE-7M3 on 4.04, read with a host-side FAT12 reader. The same bytes come from Sony's 4.04 updater (`0700_part_image/dev/nflasha3`). |
+| Addressing | ORIL base `0x635c6000`; `VA = 0x635c6000 + file offset`; on the camera `PA = VA - 0x60000000` |
+| ISA | ARM/Thumb-2 (BIONZ X), as `tools/research/avcam_a7m3_phase3.py` assumes |
+
+Reproduce:
+
+```bash
+python -m tools.research.avcam_a7m3_fe_windows <av-cam.bin>
+python -m unittest tests.test_avcam_a7m3_fe_windows
+```
+
+`python -m tools.research.avcam_indexer index <av-cam.bin> --out <dir>` on the
+same image gives the denominators `docs/avcam-map-a7m3/` publishes (57,567
+candidate functions, 322 commands, 759 tags, 177 MMIO pages).
+
+## 1. Front-end sensor window records
+
+Observation. 30 records of `0x540` bytes start at VA `0x63e0a318` (file
+`0x844318`). Each record starts with window descriptors of ten little-endian
+`u16`:
+
+`read_w, read_h, org_x, org_y, valid_w, valid_h, off_x, off_y, out_w, out_h`
+
+with `off + out <= read` and `out <= valid <= read` in every record. The first
+descriptor of each record:
+
+| # | VA | read | valid | offset | out | out aspect |
+| ---: | --- | --- | --- | --- | --- | ---: |
+| 0 | `0x63e0a318` | 3040x340 | 3032x336 | 4,12 | 3024x320 | 9.450 |
+| 1 | `0x63e0a858` | 1248x1146 | 1244x1136 | 0,16 | 1238x1124 | 1.101 |
+| 2 | `0x63e0ad98` | 2720x2852 | 2720x2828 | 0,28 | 2714x2820 | 0.962 |
+| 3 | `0x63e0b2d8` | 1056x732 | 1048x708 | 12,36 | 1024x684 | 1.497 |
+| 4 | `0x63e0b818` | **6048x4064** | 6024x4024 | 12,44 | **6000x4000** | 1.500 |
+| 5 | `0x63e0bd58` | 1952x1112 | 1936x1096 | 8,24 | 1920x1080 | 1.778 |
+| 6 | `0x63e0c298` | 1248x1146 | 1248x1136 | 6,16 | 1242x1124 | 1.105 |
+| 7 | `0x63e0c7d8` | **6048x4064** | 6024x4024 | 12,44 | **6000x4000** | 1.500 |
+| 8 | `0x63e0cd18` | 1216x1112 | 1216x1096 | 8,24 | 1208x1080 | 1.119 |
+| 9 | `0x63e0d258` | 2016x578 | 2012x574 | 6,6 | 2000x570 | 3.509 |
+| 10 | `0x63e0d798` | 3168x3426 | 3168x3392 | 12,42 | 3156x**3376** | 0.935 |
+| 11 | `0x63e0dcd8` | 1344x942 | 1324x880 | 6,66 | 1312x872 | 1.505 |
+| 12 | `0x63e0e218` | 2016x1146 | 2012x1136 | 6,16 | 2000x1124 | 1.779 |
+| 13 | `0x63e0e758` | 1216x1112 | 1216x1096 | 0,24 | 1208x1080 | 1.119 |
+| 14 | `0x63e0ec98` | 2016x578 | 2012x574 | 6,6 | 2000x570 | 3.509 |
+| 15 | `0x63e0f1d8` | **4032x2976** | 3960x2648 | 12,186 | **3936x2624** | 1.500 |
+| 16 | `0x63e0f718` | 2176x2208 | 2176x2176 | 12,40 | 2164x2160 | 1.002 |
+| 17 | `0x63e0fc58` | 2016x808 | 2012x802 | 6,8 | 2000x798 | 2.506 |
+| 18 | `0x63e10198` | 2208x2208 | 2200x2176 | 0,40 | 2188x2160 | 1.013 |
+| 19 | `0x63e106d8` | 2016x808 | 2012x802 | 6,8 | 2000x798 | 2.506 |
+| 20 | `0x63e10c18` | 2752x2852 | 2752x2828 | 6,28 | 2746x2820 | 0.974 |
+| 21 | `0x63e11158` | 1344x406 | 1324x382 | 6,28 | 1312x374 | 3.508 |
+| 22 | `0x63e11698` | 2016x4056 | 2008x4024 | 4,44 | 2000x4000 | 0.500 |
+| 23 | `0x63e11bd8` | 1344x406 | 1324x382 | 6,28 | 1312x374 | 3.508 |
+| 24 | `0x63e12118` | 2016x4056 | 2008x4024 | 4,44 | 2000x4000 | 0.500 |
+| 25 | `0x63e12658` | 1344x564 | 1324x532 | 6,36 | 1312x524 | 2.504 |
+| 26 | `0x63e12b98` | 3200x3426 | 3176x3392 | 0,42 | 3164x**3376** | 0.937 |
+| 27 | `0x63e130d8` | 1344x2822 | 1320x2648 | 4,186 | 1312x2624 | 0.500 |
+| 28 | `0x63e13618` | 2016x1350 | 2012x1340 | 6,14 | 2000x1332 | 1.502 |
+| 29 | `0x63e13b58` | **4032x2976** | 3960x2648 | 12,186 | **3936x2624** | 1.500 |
+
+The following descriptors in each record (`+0x14`, `+0x28`, `+0x3c`) are
+crops of the same readout (for record 4: `6024x4024 -> 6000x4000`,
+`6028x4024 -> 6000x4000`, `1736x1126 -> 1728x1118`).
+
+Inference (not yet tied to a code path):
+
+- Records 4 and 7 are the full-frame 3:2 still readout: the whole active area
+  `6048x4064` (origin row 32) is read and `6000x4000` is published. This is
+  the widest window in the table, and the open-gate 3:2 reference.
+- Records 15 and 29 are the APS-C (1.5x) 3:2 still readout, `4032x2976 ->
+  3936x2624`, starting at row 174.
+- Records 10 and 26 publish 3376 lines, the 16:9 height of a 6000-pixel-wide
+  frame (`6000 * 9 / 16 = 3375`). They are the only 3376-line windows and are
+  the 16:9 movie candidates. Their horizontal values (3156/3164) are not
+  6000/2 and are probably not pixels; the unit is open.
+- Records 22/24 (`2000x4000`) and 27 (`1312x2624`) keep the full still height
+  at one third of the width: the 1/3 horizontal sub-sampled variants of the
+  full-frame and APS-C still windows.
+- Records 5, 12 and 28 (1920x1080, 2000x1124, 2000x1332) are live-view or HD
+  windows; records 9, 14, 17, 19, 21, 23, 25 (aspect 2.5 to 3.5) look like
+  short AF / high-frame-rate readouts.
+
+So the 16:9 movie windows use 3376 of the 4024 valid lines, and an open-gate
+3:2 movie mode would need a window with the record 4 geometry
+(`read_h 4064`, `valid_h 4024`) on the movie path. No movie record in this
+table has it.
+
+Open:
+
+- No literal or GOT pointer holds `0x63e0a318` or any record start; the table is
+  reached through a computed base. The indexing function is not located yet.
+- The sensor class is `Camera::Imager::IMX410::C_ImagerCtrl_IMX410` (type name
+  at `0x63f02ca4`; `ImagerDrvParam_IMX410` at `0x63f02cd1`). Note: the `2B`
+  domain title in `avcam_progress.md` says IMX284, the ILCE-6400 sensor; the
+  ILCE-7M3 image carries IMX410 classes.
+- The pages `0xfc0b0000`-`0xfc0be000` are written by `0x637a7e1c`,
+  `0x637a8060` and `0x637a8b8c` (the imager/DFE window, see section 3); whether
+  these functions copy the records above into the front end is not checked.
+
+## 2. EE (live-view) frame-rate mode commands
+
+Observation. Four `av_command_table` entries carry a one-byte request at
+`msg + 8` into words of the LiroSeq parameter block at `0x645ff774`:
+
+| Command | Handler | Checker (`LiroSeq ParamCheckErr@%s[...]`) | Field | Word |
+| --- | --- | --- | --- | --- |
+| `0x40E1` | `0x63be1590` | `0x63be97a0` `ee_frate_mode_req` | `+0xb4` | `0x645ff828` |
+| `0x410D` | `0x63be1558` | `0x63be97d4` `ee_frate_mode_req_hi_speed` | `+0xb8` | `0x645ff82c` |
+| `0x40EB` | `0x63be1520` | `0x63be9808` `ee_frate_mode_by_hdmi` | `+0xbc` | `0x645ff830` |
+| `0x40EC` | `0x63be14e8` | `0x63be983c` `ee_frate_mode_by_evf` | `+0xc0` | `0x645ff834` |
+
+- Each handler logs `SET_EE_FRAME_RATE_MODE_BY_EVF[%d]` (and the HDMI,
+  still and still-hi-speed variants) through the `FW:` logger `0x6396abc0`
+  when the byte at `+0x32` of the object behind GOT slot `0x647582ac` is set,
+  and returns 1.
+- Each checker calls `0x63be5844` (returns the block at `0x645ff774`) and
+  compares the stored word with the new request byte.
+- The four words are 0 in the image (`.data`).
+- No other reader of these four words was found with base-register scans
+  (direct `ldr [rX,#off]` after a PC-relative base or after `0x63be5844`);
+  the consumer probably copies the block or indexes it. Open.
+
+Relation to the rear-panel 60 fps work: the panel/EVF live-view rate request
+reaches av-cam as command `0x40EC` (by EVF) and `0x40E1` / `0x410D` (still
+live view). A QEMU write watchpoint on guest PA `0x045ff828`-`0x045ff837`,
+with Display Quality toggled from the menu, will show which value each panel
+setting sends and lead to the consumer.
+
+## 3. `sony-a7m3` MMIO gaps against the 177 av-cam pages
+
+Static heuristic over `emulators/qemu-a6400/qemu-overlay` at
+`origin/main` `36653406`: a page counts as modelled when the overlay names an
+address in it or maps a range over it. This is a lower bound on coverage
+(device bases computed at run time are missed); confirm with a `-d unimp`
+run before modelling anything.
+
+- 99 of 177 pages are named or mapped by a device.
+- 42 pages sit only inside a plain read-back register file
+  (`cxd90014-regfile`): `cxd90045.imager` `0xfc000000`+`0x200000` (34 pages,
+  among them `0xfc0b0000`-`0xfc0be000`), `clkgen-f28` (`0xf2801000`,
+  `0xf2806000`), `f35-cfg` (`0xf3502000`, `0xf3503000`, `0xf3506000`) and
+  `f388-cfg` (`0xf388c000`-`0xf388e000`). Writes read back; status bits,
+  busy flags and interrupts do not exist there.
+- 36 pages reach only `cxd90045.unmodelled` / `unassigned`:
+
+  `0xf07c2000 0xf2007000 0xf2913000 0xf292b000 0xf3002000 0xf3003000
+  0xf300c000 0xf300d000 0xf3011000 0xf3014000 0xf3015000 0xf30ad000
+  0xf3102000 0xf3103000 0xf3111000 0xf3114000 0xf3115000 0xf3405000
+  0xf3408000 0xf3442000 0xf3443000 0xf3480000 0xf3580000 0xf3851000
+  0xf3951000 0xf3a50000 0xf3a51000 0xf4001000 0xf4004000 0xf4005000
+  0xf500e000 0xf50a0000 0xf50b0000 0xf50c0000 0xf8cd9000 0xfb89d000`
+
+  Busiest referencing functions: `0x63773824` (`0xf3851000`, `0xf3951000`,
+  `0xf3a50000`, `0xf3a51000`, register strides of `0x100`), `0x6397c3ce` /
+  `0x6397c86a` / `0x6397cd42` (`0xf3003000`, `0xf3011000`, `0xf3014000`,
+  `0xf3103000`, `0xf3111000`, `0xf3114000`, offsets `+0x18c`/`+0x198`/`+0xa00`),
+  `0x63a19b4c` / `0x63a194a8` / `0x63a19870` (`0xf2806000`, `0xf3405000`,
+  `0xf3408000`, `0xf3442000`, `0xf388c000`-`0xf388e000`) and `0x63aa1c82`
+  (`0xf50a0000`/`0xf50b0000`/`0xf50c0000`, `+0x80`-`+0x8c`).
+
+How this relates to the 64.40 % in `avcam_progress.md`: that figure is a
+static mapping score. 168 of the 177 MMIO pages stay `DECOMPILED` because
+`avcam_a7m3_phase3.verify_mmio` needs a referencing function that returns from
+a zero-stub Unicorn replay with at least one access to the page. Callee stubs
+for the functions listed above (and register models with read values that let
+the polling loops exit) are what moves pages to `SPEC_READY`; the other weights
+are commands (96.02 %, 290/322 already `SPEC_READY`), tags (224 `UNMAPPED`) and
+candidate functions (7,703 `UNMAPPED`).
+
+## Next boundary
+
+1. Find the function that indexes the record table (`0x63e0a318 + n * 0x540`)
+   and map `n` to the movie/still modes; the `0xfc0bxxxx` writers are the first
+   candidates.
+2. QEMU watchpoint on `0x045ff828`-`0x045ff837` while changing Display Quality,
+   to find the EE frame-rate consumer.
+3. `-d unimp` run of `sony-a7m3` to confirm the 36 unmodelled pages, then
+   behaviour models for the ones on the boot path.
