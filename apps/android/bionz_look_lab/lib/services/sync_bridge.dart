@@ -1,5 +1,6 @@
 import 'package:flutter/services.dart';
 
+import '../models/card_models.dart';
 import '../models/look_models.dart';
 import '../models/sync_models.dart';
 import 'camera_wifi.dart';
@@ -52,8 +53,41 @@ abstract class SyncBridge {
   Future<List<CameraHistory>> clearSyncHistory();
 }
 
+/// The camera's card through its catalog: the phone's record of its files,
+/// full files asked for, Pause and Cancel of "Download all files", and the
+/// kept previews. A bridge without it (tests, older hosts) shows the sync
+/// before catalogs.
+abstract class CardSyncing {
+  /// Every file the phone knows of [cameraId]'s card; null when the
+  /// platform cannot answer.
+  Future<List<CardFile>?> getCardFiles(String cameraId);
+
+  /// Asks for the full files of these card files ([CardFile.key]); the sync
+  /// starts if it is off. [urgent]: one photo (first, never paused);
+  /// otherwise "Download all files". Returns how many are now asked for.
+  Future<int> requestCardFiles(
+    String cameraId,
+    List<String> keys, {
+    bool urgent = true,
+  });
+
+  /// Cancel: drops every file still asked for; what came stays.
+  Future<int> cancelCardRequests(String cameraId);
+
+  /// Pause (true) or Resume (false) "Download all files"; returns the state.
+  Future<bool> setSyncPaused(bool paused);
+
+  /// A card file's kept preview, at most [maxDim] on its long side; null
+  /// when the phone does not keep one.
+  Future<Uint8List?> loadCardPreview(
+    String cameraId,
+    CardFile file, {
+    int maxDim = 360,
+  });
+}
+
 class PlatformSyncBridge
-    implements SyncBridge, CameraWifiJoining, ConnectionTesting {
+    implements SyncBridge, CameraWifiJoining, ConnectionTesting, CardSyncing {
   static const MethodChannel _method = MethodChannel('com.bionz.looklab/sync');
   static const EventChannel _event = EventChannel('com.bionz.looklab/events');
 
@@ -103,7 +137,10 @@ class PlatformSyncBridge
   @override
   Future<SyncConfig> saveConfig(SyncConfig config) async {
     try {
-      final raw = await _method.invokeMethod<dynamic>('saveConfig', config.toMap());
+      final raw = await _method.invokeMethod<dynamic>(
+        'saveConfig',
+        config.toMap(),
+      );
       if (raw is Map) return SyncConfig.fromMap(raw);
     } on MissingPluginException {
       // No-op in headless widget tests.
@@ -363,6 +400,79 @@ class PlatformSyncBridge
       );
     } on MissingPluginException {
       return const [];
+    }
+  }
+
+  @override
+  Future<List<CardFile>?> getCardFiles(String cameraId) async {
+    try {
+      return CardFile.listFrom(
+        await _method.invokeMethod<dynamic>('getCardFiles', {
+          'cameraId': cameraId,
+        }),
+      );
+    } on MissingPluginException {
+      return null;
+    }
+  }
+
+  @override
+  Future<int> requestCardFiles(
+    String cameraId,
+    List<String> keys, {
+    bool urgent = true,
+  }) async {
+    try {
+      return await _method.invokeMethod<int>('requestCardFiles', {
+            'cameraId': cameraId,
+            'keys': keys,
+            'urgent': urgent,
+          }) ??
+          0;
+    } on MissingPluginException {
+      return 0;
+    }
+  }
+
+  @override
+  Future<int> cancelCardRequests(String cameraId) async {
+    try {
+      return await _method.invokeMethod<int>('cancelCardRequests', {
+            'cameraId': cameraId,
+          }) ??
+          0;
+    } on MissingPluginException {
+      return 0;
+    }
+  }
+
+  @override
+  Future<bool> setSyncPaused(bool paused) async {
+    try {
+      return await _method.invokeMethod<bool>('setSyncPaused', {
+            'paused': paused,
+          }) ??
+          paused;
+    } on MissingPluginException {
+      return paused;
+    }
+  }
+
+  @override
+  Future<Uint8List?> loadCardPreview(
+    String cameraId,
+    CardFile file, {
+    int maxDim = 360,
+  }) async {
+    try {
+      return await _method.invokeMethod<Uint8List>('loadCardPreview', {
+        'cameraId': cameraId,
+        'folder': file.folder,
+        'name': file.name,
+        'maxDim': maxDim,
+      });
+    } on MissingPluginException {
+      return null;
     }
   }
 

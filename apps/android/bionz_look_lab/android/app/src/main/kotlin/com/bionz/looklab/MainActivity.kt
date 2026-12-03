@@ -52,6 +52,10 @@ class MainActivity : FlutterActivity() {
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
+        // Requests and Pause of an earlier version are not carried over.
+        SyncConfig.migrateCardState(this)
+        // A photo deleted in the phone's gallery is "on the camera" again.
+        PhoneCopies.watch(this)
 
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, METHOD_CHANNEL)
             .setMethodCallHandler { call, result ->
@@ -136,6 +140,74 @@ class MainActivity : FlutterActivity() {
                     )
                 }
                 result.success(true)
+            }
+            "getCardFiles" -> {
+                // The connected (or last) camera's card, as the ledger knows it.
+                val args = call.arguments as? Map<*, *> ?: emptyMap<String, Any>()
+                val cameraId = (args["cameraId"] as? String).orEmpty()
+                val appContext = applicationContext
+                thumbExecutor.execute {
+                    val files = try {
+                        val previews = LookLabImageIO.cardPreviews(appContext)
+                        CardLedger.open(appContext) { it.rows(cameraId) }.map {
+                            it.toMap(previewCached = previews.has(cameraId, it.folder, it.name))
+                        }
+                    } catch (_: Throwable) {
+                        emptyList()
+                    }
+                    mainHandler.post { result.success(files) }
+                }
+            }
+            "requestCardFiles" -> {
+                // A photo's full file ("urgent": first, never paused), or
+                // "Download all files" (Pause holds it, Cancel drops it).
+                val args = call.arguments as? Map<*, *> ?: emptyMap<String, Any>()
+                val cameraId = (args["cameraId"] as? String).orEmpty()
+                val keys = (args["keys"] as? List<*>)?.filterIsInstance<String>().orEmpty()
+                val urgent = (args["urgent"] as? Boolean) ?: true
+                val asked = if (cameraId.isEmpty() || keys.isEmpty()) {
+                    0
+                } else {
+                    CardLedger.open(this) { it.request(cameraId, keys, System.currentTimeMillis(), urgent) }
+                }
+                if (asked > 0) {
+                    WifiSyncForegroundService.refreshCard(this)
+                    startForegroundService(cardChanged(start = true))
+                }
+                result.success(asked)
+            }
+            "cancelCardRequests" -> {
+                val args = call.arguments as? Map<*, *> ?: emptyMap<String, Any>()
+                val cameraId = (args["cameraId"] as? String).orEmpty()
+                val n = if (cameraId.isEmpty()) 0 else CardLedger.open(this) { it.cancelRequests(cameraId) }
+                // Cancel ends the downloads: the next "Download all files" is not paused.
+                SyncConfig.setPaused(this, false)
+                WifiSyncForegroundService.refreshCard(this)
+                startService(cardChanged(start = false))
+                result.success(n)
+            }
+            "setSyncPaused" -> {
+                // Pause: "Download all files" stops after the file in flight; previews still come.
+                val args = call.arguments as? Map<*, *> ?: emptyMap<String, Any>()
+                SyncConfig.setPaused(this, (args["paused"] as? Boolean) ?: false)
+                WifiSyncForegroundService.refreshCard(this)
+                startService(cardChanged(start = false))
+                result.success(SyncConfig.isPaused(this))
+            }
+            "loadCardPreview" -> {
+                val args = call.arguments as? Map<*, *> ?: emptyMap<String, Any>()
+                val cameraId = (args["cameraId"] as? String).orEmpty()
+                val folder = (args["folder"] as? String).orEmpty()
+                val name = (args["name"] as? String).orEmpty()
+                val maxDim = (args["maxDim"] as? Number)?.toInt() ?: 360
+                thumbExecutor.execute {
+                    val bytes = try {
+                        LookLabImageIO.loadCardPreviewJpeg(this@MainActivity, cameraId, folder, name, maxDim)
+                    } catch (_: Throwable) {
+                        null
+                    }
+                    mainHandler.post { result.success(bytes) }
+                }
             }
             "getCameraLog" -> {
                 val lines = call.argument<Int>("lines") ?: 50
@@ -433,6 +505,13 @@ class MainActivity : FlutterActivity() {
         }
     }
 
+    /** Tells the sync the card's work changed (see WifiSyncForegroundService.ACTION_CARD_CHANGED). */
+    private fun cardChanged(start: Boolean) =
+        Intent(this, WifiSyncForegroundService::class.java).apply {
+            action = WifiSyncForegroundService.ACTION_CARD_CHANGED
+            putExtra(WifiSyncForegroundService.EXTRA_START, start)
+        }
+
     /** The sync's notification needs this from Android 13; asked on start. */
     private fun requestNotificationPermissionIfNeeded() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
@@ -467,6 +546,12 @@ class MainActivity : FlutterActivity() {
     ) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
         setup.onRequestPermissionsResult(requestCode)
+    }
+
+    override fun onResume() {
+        super.onResume()
+        // Back from the gallery, where photos may have been deleted.
+        PhoneCopies.checkSoon(this)
     }
 
     override fun onDestroy() {

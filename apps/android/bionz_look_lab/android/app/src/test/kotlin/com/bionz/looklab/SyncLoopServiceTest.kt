@@ -1,0 +1,180 @@
+package com.bionz.looklab
+
+import android.content.Context
+import android.content.Intent
+import android.os.Looper
+import android.provider.MediaStore
+import org.junit.After
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
+import org.junit.Before
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.Robolectric
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
+import org.robolectric.Shadows.shadowOf
+import org.robolectric.android.controller.ServiceController
+import org.robolectric.annotation.Config
+
+/**
+ * The real sync service against a WiFiSync camera on loopback (its queue and
+ * its card): the loop the owner's second test caught (01/12), where a tap on
+ * Download with the card routes refused made the phone read /status and the
+ * whole manifest about 5 times a second and never ask for the file.
+ */
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [36])
+class SyncLoopServiceTest {
+    private lateinit var context: Context
+    private var controller: ServiceController<WifiSyncForegroundService>? = null
+    private val cameraId = "a6400test"
+
+    @Before
+    fun setUp() {
+        context = RuntimeEnvironment.getApplication()
+        wipe()
+        Robolectric.setupContentProvider(MediaStoreSavedNameTest.FakeMedia::class.java, MediaStore.AUTHORITY)
+        WifiSyncForegroundService.cameraNetworkRequired = false
+    }
+
+    @After
+    fun tearDown() {
+        controller?.let { c ->
+            c.get().onStartCommand(intent(WifiSyncForegroundService.ACTION_STOP), 0, 99)
+            waitFor(5_000L) { !(WifiSyncForegroundService.getSnapshot(context)["serviceRunning"] as Boolean) }
+            c.destroy()
+        }
+        WifiSyncForegroundService.cameraNetworkRequired = true
+        wipe()
+    }
+
+    private fun wipe() {
+        context.deleteDatabase("bionz_wifisync.db")
+        context.deleteDatabase("bionz_card_ledger.db")
+        SyncConfig.preferences(context).edit().clear().commit()
+    }
+
+    private fun intent(action: String) = Intent(context, WifiSyncForegroundService::class.java).setAction(action)
+
+    /** Six RAWs in folder 102MSDCF, all of them in the camera's queue (seq 1 to 6). */
+    private fun camera(): FakeCatalogCamera {
+        val files = LinkedHashMap<String, ByteArray>()
+        for (n in 1..6) files["102MSDCF/DSC%05d.ARW".format(n)] = ByteArray(2_000 + n) { (it * n).toByte() }
+        val cam = FakeCatalogCamera(files)
+        files.keys.forEachIndexed { i, key -> cam.queue[i + 1] = key }
+        cam.eventsHoldMs = 1_500L
+        return cam
+    }
+
+    private fun start(cam: FakeCatalogCamera) {
+        SyncConfig.save(context, SyncConfig(host = "127.0.0.1", port = cam.port, autoSuggestWifi = false))
+        val c = Robolectric.buildService(WifiSyncForegroundService::class.java).create()
+        controller = c
+        c.get().onStartCommand(intent(WifiSyncForegroundService.ACTION_START), 0, 1)
+    }
+
+    /** As the app does for a photo's Download (MainActivity.requestCardFiles). */
+    private fun ask(key: String) {
+        val n = CardLedger.open(context) { it.request(cameraId, listOf(key), System.currentTimeMillis(), urgent = true) }
+        assertEquals("$key is on the phone's card list", 1, n)
+        cardChanged()
+    }
+
+    private fun cancel() {
+        CardLedger.open(context) { it.cancelRequests(cameraId) }
+        cardChanged()
+    }
+
+    private fun cardChanged() {
+        controller!!.get().onStartCommand(intent(WifiSyncForegroundService.ACTION_CARD_CHANGED), 0, 2)
+    }
+
+    private fun waitFor(timeoutMs: Long, what: () -> Boolean): Boolean {
+        val deadline = System.nanoTime() + timeoutMs * 1_000_000L
+        while (System.nanoTime() < deadline) {
+            shadowOf(Looper.getMainLooper()).idle()
+            if (what()) return true
+            Thread.sleep(25)
+        }
+        return what()
+    }
+
+    private fun FakeCatalogCamera.count(prefix: String) = synchronized(requests) { requests.count { it.startsWith(prefix) } }
+
+    private fun FakeCatalogCamera.idle() = waitFor(15_000L) { count("GET /events") > 0 }
+
+    /** Requests over [ms] once the loop has nothing to do. */
+    private fun FakeCatalogCamera.requestsDuring(ms: Long): List<String> {
+        val before = synchronized(requests) { requests.size }
+        waitFor(ms) { false }
+        return synchronized(requests) { requests.drop(before) }
+    }
+
+    @Test
+    fun withTheCardRefusedAFileAskedForComesThroughTheQueueAndTheLoopRests() {
+        camera().use { cam ->
+            cam.refuseCard = true
+            start(cam)
+            assertTrue("the loop reaches its long poll", cam.idle())
+            // Nothing left the queue: the card never answered.
+            assertEquals(0, cam.count("POST /ack/"))
+            assertEquals(6, cam.queue.size)
+
+            ask("102MSDCF/DSC00003.ARW")
+            assertTrue(
+                "the file asked for comes by its seq, and is acked",
+                waitFor(15_000L) { cam.count("POST /ack/3") == 1 }
+            )
+            assertEquals(1, cam.count("GET /file/3"))
+            assertEquals("only that one", 5, cam.queue.size)
+
+            val idle = cam.requestsDuring(4_000L)
+            assertTrue("no manifest read again and again: $idle", idle.count { it.startsWith("GET /manifest") } <= 2)
+            assertTrue("a resting loop: ${idle.size} requests in 4 s: $idle", idle.size <= 16)
+
+            // Cancel only wakes the loop: it rests again.
+            cancel()
+            val afterCancel = cam.requestsDuring(4_000L)
+            assertTrue("after Cancel: $afterCancel", afterCancel.count { it.startsWith("GET /manifest") } <= 2)
+            assertTrue("after Cancel: ${afterCancel.size} requests in 4 s", afterCancel.size <= 16)
+            assertEquals("nothing else downloaded", 1, cam.count("GET /file/"))
+        }
+    }
+
+    @Test
+    fun theQueueIsAckedWithoutDownloadOnlyOnceTheCardHasAnswered() {
+        camera().use { cam ->
+            start(cam)
+            assertTrue(
+                "every queued photo leaves the queue (the card serves it)",
+                waitFor(20_000L) { cam.queue.isEmpty() }
+            )
+            val firstCatalog = cam.requests.indexOfFirst { it.startsWith("GET /catalog") }
+            val firstAck = cam.requests.indexOfFirst { it.startsWith("POST /ack/") }
+            assertTrue("a catalog page answered first: ${cam.requests}", firstCatalog in 0 until firstAck)
+            assertEquals("no full file nobody asked for", 0, cam.count("GET /file/") + cam.count("GET /cfile/"))
+
+            // A photo asked for later: the card serves it by name.
+            ask("102MSDCF/DSC00002.ARW")
+            assertTrue(waitFor(15_000L) { cam.count("GET /cfile/102MSDCF/DSC00002.ARW") >= 1 })
+            assertTrue(cam.idle())
+            val idle = cam.requestsDuring(4_000L)
+            assertTrue("a resting loop: ${idle.size} requests in 4 s: $idle", idle.size <= 16)
+        }
+    }
+
+    @Test
+    fun theSnapshotSaysWhenSomethingLastMoved() {
+        camera().use { cam ->
+            cam.refuseCard = true
+            start(cam)
+            assertTrue(cam.idle())
+            val asked = System.currentTimeMillis()
+            ask("102MSDCF/DSC00004.ARW")
+            assertTrue(waitFor(15_000L) { cam.count("POST /ack/4") == 1 })
+            val moved = (WifiSyncForegroundService.getSnapshot(context)["movedAtMs"] as Number).toLong()
+            assertTrue("the download moved at $moved, asked at $asked", moved >= asked)
+        }
+    }
+}

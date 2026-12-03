@@ -57,6 +57,38 @@ data class SyncConfig(
                 .putBoolean("arwInstantPreview", cfg.arwInstantPreview)
                 .apply()
         }
+
+        /**
+         * The card state of an earlier version is not carried over: its
+         * Pause meant something else. Called once the app or the sync starts.
+         */
+        fun migrateCardState(context: Context) {
+            val prefs = preferences(context)
+            if (prefs.getInt(KEY_CARD_REVISION, 0) >= CARD_REVISION) return
+            prefs.edit().remove(KEY_PAUSED).putInt(KEY_CARD_REVISION, CARD_REVISION).apply()
+        }
+
+        private const val KEY_CARD_REVISION = "cardRevision"
+        private const val CARD_REVISION = 2
+
+        /** The full-file downloads are paused (Pause): kept across restarts until Resume or Cancel. */
+        fun isPaused(context: Context) = preferences(context).getBoolean(KEY_PAUSED, false)
+
+        fun setPaused(context: Context, paused: Boolean) {
+            preferences(context).edit().putBoolean(KEY_PAUSED, paused).apply()
+        }
+
+        /** The phone's measured download speed, kept between syncs (ThroughputMeter). */
+        fun throughput(context: Context): ThroughputMeter {
+            val prefs = preferences(context)
+            return ThroughputMeter(
+                load = { prefs.getFloat(KEY_RATE, 0f).toDouble() },
+                save = { prefs.edit().putFloat(KEY_RATE, it.toFloat()).apply() }
+            )
+        }
+
+        const val KEY_PAUSED = "backlogPaused"
+        private const val KEY_RATE = "measuredBytesPerSec"
     }
 }
 
@@ -105,7 +137,13 @@ data class CameraStatus(
      * mod), otherwise what it says ("unavailable for this firmware build",
      * "none"); "" when the mod does not say.
      */
-    val suspendProtection: String = ""
+    val suspendProtection: String = "",
+    /**
+     * The camera serves its card's catalog ("catalog":1): GET /catalog,
+     * /cpreview/<folder>/<name>, /cfile/<folder>/<name>. Without it the
+     * sync modes do not apply: every queued photo is downloaded, as before.
+     */
+    val catalog: Boolean = false
 ) {
     /** What the app shows of the camera besides its id, by its snapshot keys. */
     fun factsMap(): Map<String, Any> = mapOf(
