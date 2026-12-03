@@ -2359,7 +2359,8 @@
       ],
       "anchor": "imaging-pipeline.md#img-first-color-coordinate",
       "active_claims": [
-        "C2661"
+        "C2661",
+        "C2663"
       ],
       "inactive_claims": []
     },
@@ -4616,7 +4617,8 @@
         "C2660",
         "C2661",
         "C2659",
-        "C2662"
+        "C2662",
+        "C2663"
       ],
       "inactive_claims": [
         "R06",
@@ -28126,6 +28128,22 @@
         "status": "verified-offline"
       }
     ],
+    "E2663": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2663",
+        "file": "2663-avcam-capture-mode-one-and-two-color-coordinate-providers.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C2663",
+        "file": "2663-avcam-capture-mode-one-and-two-color-coordinate-providers.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2701": [
       {
         "area": "qemu-a6400",
@@ -41463,6 +41481,10 @@
       "qemu-a6400"
     ],
     "2662-avcam-color-coefficient-publication-and-three-valued-selector.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2663-avcam-capture-mode-one-and-two-color-coordinate-providers.md": [
       "imaging-pipeline",
       "qemu-a6400"
     ],

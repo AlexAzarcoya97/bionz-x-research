@@ -4,7 +4,7 @@
 
 - **Scope:** av-cam CC 3D LUT and gamma, the Arrivederci/ARRI color work, debayer/PSF/detail stages, RAW develop, IMX284, CXD90045 DFE sensor front-end (DrvSGC0, SyncSeq, DfeTop, SLVS-EC, RdcW0), Open Gate and high-bit-depth paths, AIF DMA, the RCRAW probes, and the candidate mobile GPU 36-exposure ARW roll pipelines (SpektraFilm and fotufilm-engine).
 - **Evidence span:** see record index; last reviewed 2026-12-01.
-- **Deep review:** 0 of 677 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 0 of 678 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -1427,6 +1427,7 @@ Aliases: `0x63af8d6c`
 Current knowledge:
 
 - **C2661** `OFFLINE` Two original photographic callers reproduce coordinate selection, stateful limiting, adjustment and four gain vectors through the bridge return. Both stock extractions reproduce 380 fixtures in each of three observation profiles. ([E2661](../evidence/2661-avcam-photographic-coordinate-selection-limiting-and-gain-publication.md))
+- **C2663** `OFFLINE` Two stock caller windows reproduce both mode-specific coordinate providers through the selector return. The staged calibration distinguishes direct and adaptive inputs, reciprocal corrections, both linear transform banks, and the final packed pair. ([E2663](../evidence/2663-avcam-capture-mode-one-and-two-color-coordinate-providers.md))
 
 ### <a id="img-color-coordinate-step-limit"></a>Color coordinate step limit
 
@@ -1555,7 +1556,7 @@ Current knowledge:
 
 - **C0812-2** `OFFLINE` All 20 ZV-E10 2.03 .data/vtable slot pointers in ZVE10-Plugin zvp_craw_shm.h match local ZV-E10 2.03 av-cam.bin (20/20, image end 0x646430AC). The 8 corresponding class/module strings (SplitEEController, EEController, SplitCapController, Sequence_Movie.cpp, RdcW0, RdcW1, CamAif, hsMovieRec) are present in ILCE-6400 2.00 (0x63EA1C63..0x63F163AC, end 0x645ACE98) and ILCE-6400A 1.01 (0x63EBB986..0x63F30483, end 0x645D106C) at build-specific VMAs. ([E0812](../evidence/0812-zve10-plugin-cxd90045-cross-body-contract-verification.md))
 
-## Record index (677 files)
+## Record index (678 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -2152,6 +2153,7 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E2660](../evidence/2660-avcam-color-coefficient-vectors-q8-blends-and-sample-corrections.md) |  | Eight-lane color coefficient blends and their two correction sources |  | [E2658](../evidence/2658-avcam-color-coordinate-selectors-three-and-four-and-color-correction-handoff.md) traced two photographic color callers through their coordinate publication and into the color correction dispatche / Correction sources |
 | [E2661](../evidence/2661-avcam-photographic-coordinate-selection-limiting-and-gain-publication.md) |  | Stock photographic coordinate selection, limiting and gain publication |  | Both replay windows start at the instructions setting up the bridge call, after [E2658](../evidence/2658-avcam-color-coordinate-selectors-three-and-four-and-color-correction-handoff.md)'s separate selector return. The BL / The checked `0x63af9cf8` profile takes its linear-plus-reciprocal route. With the neutral thresholds in the fixtures it projects the packed pair onto the selected line, converts the projected upper coordinate to a positi |
 | [E2662](../evidence/2662-avcam-color-coefficient-publication-and-three-valued-selector.md) |  | Eight color coefficient outputs, Q16 history and the three-valued selector |  | The corrected index gives one 9R row to the selector. E2120 credited its enclosing builder. The selector's fixed key, native entry, both Thumb aliases and historical shard notes were checked at `a2927441`, `7af4ee35`, `3 / Save `color_coefficient_vectors.py` from [E2660](../evidence/2660-avcam-color-coefficient-vectors-q8-blends-and-sample-corrections.md) in the same directory. Save `coordinate_dispatch.py` from [E2658](../evidence/2658-av |
+| [E2663](../evidence/2663-avcam-capture-mode-one-and-two-color-coordinate-providers.md) |  | Mode 1 and 2 color coordinates through the original selector return |  | 2. The selector loads separate signed correction halfwords from the selected / adjustment from [E2010](../evidence/2010-avcam-signed-color-coefficient-and-paired-ratios.md). For a u16 coordinate x and an s16 correction k, |
 | [E5000](../evidence/5000-avcam-s2c-mif-pages-and-isp-contracts.md) | 2026-11-29 | S2C MIF0/MIF1 register pages (`0xF3122000`, `0xF3123000`) and 13 ISP/checker function contracts |  |  |
 | [E5001](../evidence/5001-avcam-s2c-aif-pqd-pages-and-trk-contracts.md) | 2026-11-29 | S2C AIF0/AIF1 (`0xF3002000`, `0xF3102000`) & PQD0/PQD1 (`0xF3015000`, `0xF3115000`) register contracts and 9 S2C functions |  |  |
 | [E5002](../evidence/5002-avcam-s2c-iif-arc-and-camcore-subblock-contracts.md) | 2026-11-29 | S2C IIF0/IIF1 (`0xF3120000`, `0xF3121000`), ARC0/ARC1 (`0xF3011000`, `0xF3111000`), & CamCore Sub-Block (`0xF300C000`, `0xF300D000`) Contracts and 8 S2C Functions |  |  |

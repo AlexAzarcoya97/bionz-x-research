@@ -659,6 +659,7 @@ records = [
   "E2661",
   "E2659",
   "E2662",
+  "E2663",
 ]
 
 [[entity]]
@@ -5662,3 +5663,10 @@ entities = ["img.cc-lut", "img.color-coefficient-selector"]
 status = "verified-offline"
 text = "Both original color paths publish eight transformed coefficients and return from their consumer. The direct caller also writes eight Q16 history words. Two original calls establish the three-valued selector on populated records."
 evidence = ["E2662"]
+
+[[claim]]
+id = "C2663"
+entities = ["img.first-color-coordinate"]
+status = "verified-offline"
+text = "Two stock caller windows reproduce both mode-specific coordinate providers through the selector return. The staged calibration distinguishes direct and adaptive inputs, reciprocal corrections, both linear transform banks, and the final packed pair."
+evidence = ["E2663"]
