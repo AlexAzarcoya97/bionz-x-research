@@ -44,7 +44,7 @@ above are byte copies. **No co-sim frame exists yet:** E9551 observed an OSD pre
 | --- | --- | --- |
 | 2026-12-02 | **CP Adam boot gates G2..G7 pass and the CP waits at G8** (LoadFile of `/system/adam_app.bin`, `0x62BE40`) with `cp-dma330`, `adam-stub` and the rebuilt Backup (map A, [A]); also under `-icount` with `--rr-slice-ns 1000000` (E9432). Note: G8 is reached, not passed; the AP file service that answers LoadFile does not exist in co-sim yet | [E9428](../evidence/9428-a6700-adam-stub-dma330-backup-overlay-cp-reaches-g8-loadfile-wait.md), E9432 |
 | 2026-12-02 | `cp-gpe=fifo` / `cp-gpe=sync` end the CP GPE hot loop and complete GPE init on both units; the CP idles with no GPE waiter | E9502, E9503 |
-| 2026-12-03 | CP static census (E9520-E9526): 40.90 % overall after round 5 (partial); verified register/function-level contracts and 19 declared P0 items for the simulator; the ADF readiness chain and the INTID `0xFB` correction came out of it | E9520, E9525, E9526 |
+| 2026-12-03 | CP static census (E9520-E9526): 40.90 % overall after round 5 (partial); verified register/function-level contracts and 19 declared P0 items for the simulator; the ADF readiness chain and the INTID `0xFB` correction came out of it | [E9520](../evidence/9520-a6700-cp-static-census-tooling-ghidra-extents-sweep-table-indirect-pages-and-fixed-denominators.md), [E9525](../evidence/9525-a6700-cp-static-census-round-4-haiku-page-families-adf-p0-overrides-and-verified-failure-patterns.md), [E9526](../evidence/9526-a6700-cp-static-census-round-5-partial-haiku-register-function-level-icdt-cp-side-gate-list-and-resume-list.md) |
 
 ### AP-only (CP replaced by labelled stand-ins: PROBE, not fidelity claims)
 

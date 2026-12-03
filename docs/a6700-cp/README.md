@@ -6,7 +6,7 @@ machine and the AP-CP link are numbered evidence records **E9230–E9304** under
 lines cited inside E9245–E9297. This page is only the navigation index.
 
 Static census of the CP firmware (`cpapp-b.bin`, 13 domain shards, `cpmap_query`):
-A6700_CP_RESEARCH_MAP.md and cp-map/README.md.
+[A6700_CP_RESEARCH_MAP.md](../A6700_CP_RESEARCH_MAP.md) and [cp-map/README.md](cp-map/README.md).
 
 | Report | Subject |
 | --- | --- |
