@@ -31,6 +31,9 @@ pub mod stock_a6400;
 pub mod stock_a6400_8257;
 const FLAG_PERM_VERIFIED: u32 = 1;
 const FLAG_SYNTHETIC_STOCK: u32 = 1;
+/// In-memory flag indicating `CompiledTables` has already been fitted directly in hardware `PP8`
+/// (`Linear -> B8 -> Record-31 EC -> RefAdr`) order, bypassing `compose_movie_b8` / `remap_slog3_ec_camera_scale`.
+pub const FLAG_PP8_HW_DIRECT: u32 = 0x0010;
 
 #[derive(Debug, Error)]
 pub enum PresetError {

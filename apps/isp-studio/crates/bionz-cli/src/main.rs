@@ -600,12 +600,8 @@ fn main() -> anyhow::Result<()> {
                     if is_primary {
                         primary_cfgs.push(bionz_preset::film_post_cfg_for_recipe(&look.recipe_toml));
                         if movie_ok {
-                            if let Ok(mut mt) = bionz_preset::movie_variant_for("a6400_8257", look) {
-                                if bionz_preset::bake_camera_b8("a6400_8257", &mut mt).is_ok() {
-                                    movie_looks.push((look.meta.name.clone(), mt));
-                                } else {
-                                    movie_ok = false;
-                                }
+                            if let Ok(mt) = bionz_fit::prepare_pp8_movie_table(look, "a6400_8257") {
+                                movie_looks.push((look.meta.name.clone(), mt));
                             } else {
                                 movie_ok = false;
                             }
@@ -678,17 +674,13 @@ fn main() -> anyhow::Result<()> {
                         continue;
                     }
                 };
-                let mut slog3_table = match bionz_preset::movie_variant_for(&target, &look) {
+                let slog3_table = match bionz_fit::prepare_pp8_movie_table(&look, &target) {
                     Ok(t) => t,
                     Err(e) => {
                         skipped.push(format!("{} ({e})", look.meta.name));
                         continue;
                     }
                 };
-                if let Err(e) = bionz_preset::bake_camera_b8(&target, &mut slog3_table) {
-                    skipped.push(format!("{} ({e})", look.meta.name));
-                    continue;
-                }
                 if looks.len() >= 16 {
                     skipped.push(format!("{} (the movie submenu carries at most 16 looks)", look.meta.name));
                     continue;

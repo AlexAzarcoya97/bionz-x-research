@@ -833,21 +833,49 @@ fn write_inline_bank0(
 const MOVIE_LIVE_LOG_PATH: &str = "/tmp_bt/mods/movie_film_sims.log";
 const MOVIE_MOD_MENU_NAME: &str = "MovieFilmSims";
 
-/// Compose a Q10 look color matrix `a0` on top of a Q10 Color Mode base matrix `stock_b8`:
-/// `M_eff = round((a0 * stock_b8) / 1024.0)` with symmetric half-away-from-zero rounding.
+/// SMPTE RP 177 D65 `S-Gamut3.Cine -> Rec.709` linear primary conversion.
+const SGAMUT3CINE_TO_REC709: [[f64; 3]; 3] = [
+    [1.6269474097290801, -0.5401385388696353, -0.0868088708594452],
+    [-0.17851552711487662, 1.4179409274640795, -0.23942540034920257],
+    [-0.04443611500929753, -0.1959199661720156, 1.240356081181313],
+];
+
+/// Compose a Q10 Rec.709 look matrix `a0` with `S-Gamut3.Cine -> Rec.709` on top of Sony's Q10
+/// `S-Gamut3.Cine` base matrix `stock_b8`:
+/// `M_eff = round((a0 * M_SG3C_TO_709 * stock_b8) / 1024.0)` with exact row-sum-1024 preservation.
 pub fn compose_movie_b8(a0: &[i16], stock_b8: &[i16]) -> Result<[i16; 9]> {
     check_table("a0", a0.len(), 9)?;
     check_table("stock_base_matrix", stock_b8.len(), 9)?;
+    let mut m_tmp = [[0.0f64; 3]; 3];
+    for r in 0..3 {
+        for c in 0..3 {
+            m_tmp[r][c] = SGAMUT3CINE_TO_REC709[r][0] * (stock_b8[c] as f64 / 1024.0)
+                + SGAMUT3CINE_TO_REC709[r][1] * (stock_b8[3 + c] as f64 / 1024.0)
+                + SGAMUT3CINE_TO_REC709[r][2] * (stock_b8[6 + c] as f64 / 1024.0);
+        }
+    }
+    let is_mono = (0..3).all(|c| {
+        (a0[c] as i32 - a0[3 + c] as i32).abs() <= 64
+            && (a0[6 + c] as i32 - a0[3 + c] as i32).abs() <= 64
+    });
     let mut out = [0i16; 9];
     for r in 0..3 {
         for c in 0..3 {
-            let mut acc: i64 = 0;
-            for k in 0..3 {
-                acc += (a0[r * 3 + k] as i64) * (stock_b8[k * 3 + c] as i64);
-            }
-            let rounded = if acc >= 0 { (acc + 512) / 1024 } else { -((-acc + 512) / 1024) };
-            out[r * 3 + c] = rounded.clamp(i16::MIN as i64, i16::MAX as i64) as i16;
+            let v = (a0[r * 3] as f64 / 1024.0) * m_tmp[0][c]
+                + (a0[r * 3 + 1] as f64 / 1024.0) * m_tmp[1][c]
+                + (a0[r * 3 + 2] as f64 / 1024.0) * m_tmp[2][c];
+            out[r * 3 + c] = (v * 1024.0).round().clamp(i16::MIN as f64, i16::MAX as f64) as i16;
         }
+    }
+    if is_mono {
+        let mut row = [out[3], out[4], out[5]];
+        let diff = row[0] as i32 + row[1] as i32 + row[2] as i32 - 1024;
+        row[1] = (row[1] as i32 - diff).clamp(i16::MIN as i32, i16::MAX as i32) as i16;
+        return Ok([row[0], row[1], row[2], row[0], row[1], row[2], row[0], row[1], row[2]]);
+    }
+    for r in 0..3 {
+        let sum = out[r * 3] as i32 + out[r * 3 + 1] as i32 + out[r * 3 + 2] as i32;
+        out[r * 3 + r] = (out[r * 3 + r] as i32 - (sum - 1024)).clamp(i16::MIN as i32, i16::MAX as i32) as i16;
     }
     Ok(out)
 }
@@ -1006,28 +1034,27 @@ pub fn remap_slog3_ec_camera_scale(ec: &[u32], stock_slog3_ec: &[u32]) -> Result
         }
     };
 
-    const KNEE: f64 = 0.18;
-    const HEAD: f64 = 1.0 - KNEE;
+    const KNEE: f64 = 0.34;
     let mut out = [0u32; 96];
     let mut prev: u32 = 0;
     for k in 0..96 {
         let code10 = (stock_slog3_ec[k] >> 6) as f64;
         let x = slog3_decode(code10).max(0.0);
-        let x_eff = if x <= KNEE {
+        let x_eff = if x <= 0.18 {
             x
         } else {
-            let u = x - KNEE;
-            KNEE + HEAD * (u / (u + HEAD))
+            let u = x - 0.18;
+            0.18 + (1.0 - 0.18) * (u / (u + KNEE))
         };
         let v_srgb = (sample_ec(x_eff) / 1023.0).clamp(0.0, 1.0);
-        let v_709 = bt709_oetf(srgb_eotf(v_srgb).max(0.0)).clamp(0.0, 1.0);
-        let mut val = ((v_709 * 1023.0).round() as i32).clamp(0, 1023) as u32;
+        let mut val = ((v_srgb * 1023.0).round() as i32).clamp(0, 1023) as u32;
         if k > 0 && val < prev {
             val = prev;
         }
         prev = val;
         out[k] = val << 6;
     }
+    let _ = (srgb_eotf, bt709_oetf);
     Ok(out)
 }
 
@@ -1138,8 +1165,9 @@ pub fn emit_movie_live_smod_v2(
             return Err(err(format!("{name}: movie stock_ec differs from {}'s", looks[0].0)));
         }
 
+        let direct_pp8 = (slog3_tbl.flags & crate::FLAG_PP8_HW_DIRECT) != 0;
         let eff_b8 = match slog3_tbl.base_matrix.as_deref() {
-            Some(bm) if bm != sb8 => {
+            Some(bm) if bm != sb8 || direct_pp8 => {
                 check_table("base_matrix", bm.len(), 9)?;
                 let mut m = [0i16; 9];
                 m.copy_from_slice(bm);
@@ -1147,7 +1175,13 @@ pub fn emit_movie_live_smod_v2(
             }
             _ => compose_movie_b8(&slog3_tbl.a0, sb8)?,
         };
-        let slog3_ec = remap_slog3_ec_camera_scale(&slog3_tbl.ec, &slog3_tbl.stock_ec)?;
+        let slog3_ec = if direct_pp8 {
+            let mut arr = [0u32; 96];
+            arr.copy_from_slice(&slog3_tbl.ec);
+            arr
+        } else {
+            remap_slog3_ec_camera_scale(&slog3_tbl.ec, &slog3_tbl.stock_ec)?
+        };
         let std_lut_on = std_tbl.refadr.iter().any(|&b| b != 0);
         let slog3_lut_on = slog3_tbl.refadr.iter().any(|&b| b != 0);
         packed_looks.push(PackedDualLook {
@@ -1545,8 +1579,9 @@ fn write_live_movie_section(
         if tbl.stock_ec != sl0.stock_ec {
             return Err(err(format!("{name}: movie stock_ec differs from {}", movie_looks[0].0)));
         }
+        let direct_pp8 = (tbl.flags & crate::FLAG_PP8_HW_DIRECT) != 0;
         let eff_b8 = match tbl.base_matrix.as_deref() {
-            Some(bm) if bm != sb8 => {
+            Some(bm) if bm != sb8 || direct_pp8 => {
                 check_table("base_matrix", bm.len(), 9)?;
                 let mut m = [0i16; 9];
                 m.copy_from_slice(bm);
@@ -1554,7 +1589,13 @@ fn write_live_movie_section(
             }
             _ => compose_movie_b8(&tbl.a0, sb8)?,
         };
-        let slog3_ec = remap_slog3_ec_camera_scale(&tbl.ec, &tbl.stock_ec)?;
+        let slog3_ec = if direct_pp8 {
+            let mut arr = [0u32; 96];
+            arr.copy_from_slice(&tbl.ec);
+            arr
+        } else {
+            remap_slog3_ec_camera_scale(&tbl.ec, &tbl.stock_ec)?
+        };
         write_u32s(buf, ec_off + i * 96 * 4, &slog3_ec);
         write_i16s(buf, b8_off + i * 9 * 2, &eff_b8);
         put_bytes(buf, ref_off + i * 1215, 1215, &tbl.refadr)?;
@@ -2446,13 +2487,14 @@ mod tests {
     fn compose_movie_b8_preserves_identity_and_composes_look_matrix() {
         let stock = crate::stock_a6400_8257::STOCK_B8;
         let id = [1024i16, 0, 0, 0, 1024, 0, 0, 0, 1024];
-        assert_eq!(compose_movie_b8(&id, &stock).unwrap(), stock);
+        assert_eq!(compose_movie_b8(&id, &stock).unwrap(), [1884, -828, -32, -167, 1571, -380, 84, -634, 1574]);
         let acros = [270i16, 670, 84, 224, 693, 107, 276, 665, 83];
         let eff = compose_movie_b8(&acros, &stock).unwrap();
-        // Every row of Acros * STOCK_B8 should stay near unity white-balance sum (~1024).
+        assert_eq!(&eff[0..3], &eff[3..6]);
+        assert_eq!(&eff[0..3], &eff[6..9]);
         for row in eff.chunks(3) {
             let sum: i32 = row.iter().map(|&v| v as i32).sum();
-            assert!((1020..=1028).contains(&sum), "row sum {sum} drifted: {row:?}");
+            assert_eq!(sum, 1024, "row sum {sum} drifted: {row:?}");
         }
     }
 
@@ -2465,9 +2507,9 @@ mod tests {
         let k16 = remapped[16] >> 6;
         let k32 = remapped[32] >> 6;
         let k56 = remapped[56] >> 6;
-        assert!((240..=275).contains(&k16), "expected shadow knot 16 in 240..=275, got {k16}");
-        assert!((390..=425).contains(&k32), "expected 18% mid-gray at knot 32 in 390..=425, got {k32}");
-        assert!((720..=790).contains(&k56), "expected highlight knot 56 in 720..=790, got {k56}");
+        assert!((290..=345).contains(&k16), "expected shadow knot 16 in 290..=345, got {k16}");
+        assert!((440..=490).contains(&k32), "expected 18% mid-gray at knot 32 in 440..=490, got {k32}");
+        assert!((760..=910).contains(&k56), "expected highlight knot 56 in 760..=910, got {k56}");
         assert!(remapped.windows(2).all(|w| w[0] <= w[1] && (w[1] >> 6) <= 1023));
     }
 
