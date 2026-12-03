@@ -204,16 +204,16 @@ BUILTIN_RUNTIME_MODS: tuple[BuiltinModSpec, ...] = (
         title="Fujifilm Film Simulations (Photo & Movie)",
         filename="FilmSimulations.mod",
         summary=(
-            "Unified Live View ribbon for 13 Fujifilm & film looks in Stills (PP Off), "
-            "Movie Standard (PP Off), and Movie S-Log3 (PP8); auto-starts as a lower-left corner pill."
+            "Unified 16:9 HUD-safe Live View ribbon & persistent simulation badge for 13 Fujifilm & film looks "
+            "across Stills (PP Off), Movie Standard (PP Off), and Movie S-Log3 (PP8); simple ON/OFF switch in Mods."
         ),
         details=(
             "Universal SMOD v2 Live View ribbon (ILCE-6400 FW 2.00 builds 8.2.5.7 & 8.2.6.0): "
-            "auto-starts silently on boot as a lower-left corner pill (AUTO_ON) with zero ISP writes "
-            "until you pick a look. Automatically detects PP Off (Stills & Movie Standard), PP8 "
+            "auto-starts silently on boot as a HUD-safe simulation badge (AUTO_ON, clean ON/OFF switch in MENU -> Mods) "
+            "with zero ISP writes until you pick a look. Automatically detects PP Off (Stills & Movie Standard), PP8 "
             "(Movie S-Log3 / S-Gamut3.Cine with live COLOR_B8 + cc_out double-buffer updates), or "
             "Other PP (clean PP BYPASS), keeps independent Stills vs PP8 look memory, gates "
-            "Still-only [Grain]/[Hal] chips in PP8, and restores both pipelines on KEY_POWER_OFF (H01). "
+            "Still-only [Grain]/[Hal] chips in PP8, and restores both pipelines on OFF or KEY_POWER_OFF (H01). "
             "Publishes /tmp_bt/mods/fuji_recipe_state.bin for FilmPost.mod Follow mode."
         ),
         status="verified",
@@ -224,8 +224,8 @@ BUILTIN_RUNTIME_MODS: tuple[BuiltinModSpec, ...] = (
         ),
         requires_ack=True,
         warning=(
-            "Auto-starts collapsed as a lower-left corner pill (> FILM / > P8) and restores stock "
-            "Photo + Movie tables on KEY_POWER_OFF (H01). Pairs with FilmPost.mod Follow mode."
+            "Auto-starts collapsed as a HUD-safe simulation badge (FS / P8) and restores stock "
+            "Photo + Movie tables when turned OFF or on KEY_POWER_OFF (H01). Pairs with FilmPost.mod Follow mode."
         ),
     ),
     BuiltinModSpec(

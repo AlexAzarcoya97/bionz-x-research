@@ -370,9 +370,15 @@ struct LiveTemplateRecord {
     #[serde(default)]
     resume_render_end_offset: Option<String>,
     #[serde(default)]
+    video_gc_hook_offset: Option<String>,
+    #[serde(default)]
+    resume_video_gc_offset: Option<String>,
+    #[serde(default)]
     p_view_mgr_offset: Option<String>,
     #[serde(default)]
     id_gen_get_offset: Option<String>,
+    #[serde(default)]
+    mod_toggle_offset: Option<String>,
     payload: TemplatePayloadRecord,
 }
 
@@ -406,8 +412,11 @@ pub struct LiveTemplateLayout {
     pub resume_event_push_offset: usize,
     pub render_hook_offset: u32,
     pub resume_render_end_offset: usize,
+    pub video_gc_hook_offset: u32,
+    pub resume_video_gc_offset: usize,
     pub p_view_mgr_offset: usize,
     pub id_gen_get_offset: usize,
+    pub mod_toggle_offset: u32,
     fields: BTreeMap<String, usize>,
 }
 
@@ -505,12 +514,24 @@ fn load_live_layout() -> std::result::Result<LiveTemplateLayout, String> {
         Some(s) => parse_hex(s).map_err(|e| e.to_string())? as usize,
         None => 0,
     };
+    let video_gc_hook_offset = match record.video_gc_hook_offset.as_deref() {
+        Some(s) => parse_hex(s).map_err(|e| e.to_string())?,
+        None => 0,
+    };
+    let resume_video_gc_offset = match record.resume_video_gc_offset.as_deref() {
+        Some(s) => parse_hex(s).map_err(|e| e.to_string())? as usize,
+        None => 0,
+    };
     let p_view_mgr_offset = match record.p_view_mgr_offset.as_deref() {
         Some(s) => parse_hex(s).map_err(|e| e.to_string())? as usize,
         None => 0,
     };
     let id_gen_get_offset = match record.id_gen_get_offset.as_deref() {
         Some(s) => parse_hex(s).map_err(|e| e.to_string())? as usize,
+        None => 0,
+    };
+    let mod_toggle_offset = match record.mod_toggle_offset.as_deref() {
+        Some(s) => parse_hex(s).map_err(|e| e.to_string())?,
         None => 0,
     };
     let layout = LiveTemplateLayout {
@@ -533,8 +554,11 @@ fn load_live_layout() -> std::result::Result<LiveTemplateLayout, String> {
         resume_event_push_offset,
         render_hook_offset,
         resume_render_end_offset,
+        video_gc_hook_offset,
+        resume_video_gc_offset,
         p_view_mgr_offset,
         id_gen_get_offset,
+        mod_toggle_offset,
         fields: payload.fields.clone(),
     };
     for name in [
@@ -1702,11 +1726,16 @@ pub fn emit_universal_live_smod_v2_with_movie(
         }
     }
 
-    // Build 68-byte SMOD v2 header (hook_count = 0, FLAG_AUTO_ON | FLAG_ACTION | FLAG_TARGETS).
+    // Build 68-byte SMOD v2 header (hook_count = 0, FLAG_AUTO_ON | FLAG_TARGETS: clean ON/OFF switch).
+    let toggle_off = if layout.mod_toggle_offset != 0 {
+        layout.mod_toggle_offset
+    } else {
+        layout.on_off
+    };
     let mut out = Vec::with_capacity(HEADER_LEN + code.len() + 512);
     out.extend_from_slice(&SMOD_MAGIC.to_le_bytes());
     out.extend_from_slice(&SMOD_VERSION.to_le_bytes());
-    out.extend_from_slice(&(FLAG_AUTO_ON | FLAG_ACTION | FLAG_TARGETS).to_le_bytes());
+    out.extend_from_slice(&(FLAG_AUTO_ON | FLAG_TARGETS).to_le_bytes());
     let mut menu_name = [0u8; 32];
     let ascii = &layout.name.as_bytes()[..layout.name.len().min(MAX_NAME)];
     menu_name[..ascii.len()].copy_from_slice(ascii);
@@ -1714,8 +1743,8 @@ pub fn emit_universal_live_smod_v2_with_movie(
     out.extend_from_slice(&(code.len() as u32).to_le_bytes());
     out.extend_from_slice(&fnv1a_32(&code).to_le_bytes());
     out.extend_from_slice(&layout.bss_size.to_le_bytes());
-    out.extend_from_slice(&layout.on_off.to_le_bytes());
-    out.extend_from_slice(&layout.off_off.to_le_bytes());
+    out.extend_from_slice(&toggle_off.to_le_bytes());
+    out.extend_from_slice(&toggle_off.to_le_bytes());
     out.extend_from_slice(&0u32.to_le_bytes()); // hook_count = 0
     out.extend_from_slice(&code);
 
@@ -1737,11 +1766,14 @@ pub fn emit_universal_live_smod_v2_with_movie(
             && !p.render_end_orig_bytes.is_empty()
             && layout.render_hook_offset != 0
             && layout.resume_render_end_offset != 0;
+        let has_video_gc = p.key == "a6400_8257"
+            && layout.video_gc_hook_offset != 0
+            && layout.resume_video_gc_offset != 0;
         let has_view_mgr = p.view_mgr_va >= REF_LIBOBJ_BASE
             && p.id_gen_get_va >= REF_LIBOBJ_BASE
             && layout.p_view_mgr_offset != 0
             && layout.id_gen_get_offset != 0;
-        let n_hooks: u8 = if has_render { 2 } else { 1 };
+        let n_hooks: u8 = 1 + if has_render { 1 } else { 0 } + if has_video_gc { 1 } else { 0 };
         let n_patches: u8 = n_hooks + if has_view_mgr { 2 } else { 0 };
         tgt.extend_from_slice(&p.oril_b8.to_le_bytes());
         tgt.extend_from_slice(&p.oril_bc.to_le_bytes());
@@ -1761,7 +1793,7 @@ pub fn emit_universal_live_smod_v2_with_movie(
             let r_off = p.render_end_va - REF_LIBOBJ_BASE;
             let r_orig = decode_hex_bytes(p.render_end_orig_bytes, 12)?;
             let (r_tmpl, r_fix) = thumb_abs_template(r_off, layout.render_hook_offset, 12)?;
-            // SmodTargetHook 1 (64 B): GraphicsEngine::checkResourceGc (post-SwapBuffers)
+            // SmodTargetHook 1 (64 B): InternalCmdUpdate::set_data
             tgt.extend_from_slice(&lib_name);
             tgt.extend_from_slice(&r_off.to_le_bytes());
             tgt.push(12);
@@ -1770,6 +1802,21 @@ pub fn emit_universal_live_smod_v2_with_movie(
             tgt.extend_from_slice(&r_orig);
             tgt.extend_from_slice(&[0u8; 4]);
             tgt.extend_from_slice(&r_tmpl);
+        }
+        if has_video_gc {
+            // a6400_8257 libObj.so ux::gfxeng::GraphicsEngine::checkResourceGc (+0x5EC1C4 -> VA 0x063041C4)
+            let v_off = 0x0630_41C4u32 - REF_LIBOBJ_BASE;
+            let v_orig = decode_hex_bytes("b0b594b0044602af90f83830", 12)?;
+            let (v_tmpl, v_fix) = thumb_abs_template(v_off, layout.video_gc_hook_offset, 12)?;
+            // SmodTargetHook 2 (64 B): GraphicsEngine::checkResourceGc (single-buffered Video OSD)
+            tgt.extend_from_slice(&lib_name);
+            tgt.extend_from_slice(&v_off.to_le_bytes());
+            tgt.push(12);
+            tgt.push(v_fix);
+            tgt.extend_from_slice(&0u16.to_le_bytes());
+            tgt.extend_from_slice(&v_orig);
+            tgt.extend_from_slice(&[0u8; 4]);
+            tgt.extend_from_slice(&v_tmpl);
         }
         // SmodTargetWord 0 (32 B): patch live_resume_event_push
         tgt.extend_from_slice(&(layout.resume_event_push_offset as u32).to_le_bytes());
@@ -1781,6 +1828,13 @@ pub fn emit_universal_live_smod_v2_with_movie(
             tgt.extend_from_slice(&(layout.resume_render_end_offset as u32).to_le_bytes());
             tgt.extend_from_slice(&lib_name);
             tgt.extend_from_slice(&r_resume_off.to_le_bytes());
+        }
+        if has_video_gc {
+            let v_resume_off = 0x0630_41D1u32 - REF_LIBOBJ_BASE;
+            // SmodTargetWord (32 B): patch live_resume_video_gc
+            tgt.extend_from_slice(&(layout.resume_video_gc_offset as u32).to_le_bytes());
+            tgt.extend_from_slice(&lib_name);
+            tgt.extend_from_slice(&v_resume_off.to_le_bytes());
         }
         if has_view_mgr {
             let vm_off = p.view_mgr_va - REF_LIBOBJ_BASE;
@@ -2257,12 +2311,14 @@ mod tests {
             UniversalTargetLooks { target: "a6400_8257", looks: looks.clone() },
         ];
         let blob = emit_universal_live_smod_v2(&u).unwrap();
-        let (magic, ver, flags, _, code_size, checksum, bss_size, _, _, hook_count) = header(&blob);
+        let (magic, ver, flags, _, code_size, checksum, bss_size, on_off_hdr, off_off_hdr, hook_count) = header(&blob);
         assert_eq!(magic, SMOD_MAGIC);
         assert_eq!(ver, SMOD_VERSION);
-        assert_eq!(flags, FLAG_AUTO_ON | FLAG_ACTION | FLAG_TARGETS);
+        assert_eq!(flags, FLAG_AUTO_ON | FLAG_TARGETS);
         assert_eq!(bss_size, 320);
         assert_eq!(hook_count, 0);
+        assert_eq!(on_off_hdr, off_off_hdr);
+        assert_ne!(on_off_hdr & 1, 0);
 
         let layout = live_template_layout().unwrap();
         assert_eq!(code_size as usize, layout.code_len);
