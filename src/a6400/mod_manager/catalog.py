@@ -17,6 +17,11 @@ from .tools_bundle import (
 
 MAX_ACTIVE_RUNTIME_MODS = 12
 
+# Filenames of previously bundled built-in mods that were retired or merged into another mod.
+# Keeping them in managed_filenames ensures USB and SD sync remove obsolete staged copies
+# while leaving unrelated user-placed .mod files untouched.
+RETIRED_MANAGED_MOD_FILENAMES: tuple[str, ...] = ("MovieFilmSims.mod",)
+
 # WiFiSync is one package for every body it has a camera profile for
 # (mods/wifisync/README.md, "Camera profiles"): the same file and texts on each target.
 _WIFISYNC_SUMMARY = (

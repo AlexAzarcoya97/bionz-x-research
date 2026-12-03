@@ -2408,6 +2408,42 @@ class TestFujiModsAndCrossPlatformFixes(unittest.TestCase):
             self.assertTrue(tools_bundle.install_pyusb_libusb_backend())
             self.assertEqual(fake_libusb1.get_backend(), "pkg-backend")
 
+    def test_retired_movie_film_sims_removed_on_usb_and_sd_sync(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+            mlv2_dir = tmp_path / "mlv2"
+            meta = _create_fake_mlv2_dir(mlv2_dir)
+            mlv2_status = validate_mlv2_build(mlv2_dir)
+
+            dbg = _FakeDebugger(hook_state="v2", mlv2_entries=meta["entries"])
+            dbg.files["/tmp_bt/mods/MovieFilmSims.mod"] = b"OLD_RETIRED"
+            dbg.files["/tmp_bt/mods/UserCustom.mod"] = b"KEEP_USER_MOD"
+            transport = _FakeTransport(
+                debugger=dbg,
+                msc_identity={"model_name": "ILCE-6400", "model_code": "1", "firmware_version": "2.00"},
+            )
+            svc = CameraService(root=PROJECT_ROOT, data_dir=tmp_path / "data", transport=transport)
+            cat = build_catalog(root=PROJECT_ROOT, data_dir=tmp_path / "data")
+            cam = svc.detect_camera(mlv2_status=mlv2_status)
+            self.assertEqual(cam["state"], "debugger_ready")
+
+            usb_plan = svc.plan_install(
+                {"runtime_mods": {"menu_touch_full": True}, "pmca_tweaks": {}},
+                cat,
+                cam,
+                mlv2_status,
+            )
+            self.assertEqual([m["filename"] for m in usb_plan["mods_to_remove"]], ["MovieFilmSims.mod"])
+
+            sd_root = tmp_path / "sd"
+            (sd_root / "DCIM").mkdir(parents=True)
+            (sd_root / "mods").mkdir(parents=True)
+            (sd_root / "mods" / "MovieFilmSims.mod").write_bytes(b"OLD_RETIRED")
+            (sd_root / "mods" / "UserCustom.mod").write_bytes(b"KEEP_USER_MOD")
+            mtf = next(m for m in cat["runtime_mods"] if m["id"] == "menu_touch_full")
+            sd_plan = plan_sd_sync(sd_root, [mtf], {m["filename"] for m in cat["runtime_mods"]})
+            self.assertEqual([m["filename"] for m in sd_plan["to_remove"]], ["MovieFilmSims.mod"])
+
 
 if __name__ == "__main__":
     unittest.main()
