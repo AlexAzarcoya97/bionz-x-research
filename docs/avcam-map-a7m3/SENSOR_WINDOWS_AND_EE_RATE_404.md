@@ -427,17 +427,62 @@ entry in the emulator, or a read of entry 19 on a camera.
   `0xfc0a5158` and `0xfc0a6158`.
 - No write in that window carries HMAX/VMAX values (455, 910, 2640, 1320).
 
-[I] On this emulator, mode timing reaches the per-frame capture parameters but
-no FE/imager register in the `0xfc0xxxxx` window. The sensor's own VMAX is then
-programmed elsewhere, most likely through the DFE side (the separate
-`dfe_app`/`dfe_dat` firmware and its mailbox) or the sensor serial link. That
-path is the next boundary for the open-gate question.
+[I] Superseded by the next subsection: the search above looked for raw
+HMAX/VMAX values, but SGC0 stores them minus one and packed into one word.
+The mode-18 patch left that word unchanged because it holds mode 0 timing (see below).
+
+### SGC0 timing register (2026-12-03, runs `run17I0`/`run17I1`)
+
+[S] Static chain (Thumb, 4.04 image):
+- `0x638e4d60` (string "Sync DrvSgc0Start Error %d") calls `DrvSgc0Start`
+  `0x63d25e78` with `r1 = 0x64326dc4`, the global capture-parameter block that
+  `0x63ced432` fills.
+- `DrvSgc0Start` calls `0x637a4738(block, …)`. That function reads
+  `H = u16 [block+0x38]` and `V = u16 [block+0x3c]`. If `u16 [block+0x18]` is
+  non-zero, `V` is multiplied by it. It then calls `0x63ce9128(sgc, H, V, …)`.
+- `0x63ce9128` passes `V − 1` to `0x63ce8e62` and `H − 1` to `0x63ce8e74`.
+  Both setters do a read-modify-write of the DrvSGC0 register `0xfc0a1120`:
+  - `0x63ce8e62` inserts `V − 1` into bits 0–13 (`bfi #0, #14`; store at pc
+    `0x63ce8e70`);
+  - `0x63ce8e74` inserts `H − 1` into bits 16–29 (`bfi #16, #14`; store at pc
+    `0x63ce8e82`).
+- So `0xfc0a1120 = ((HMAX − 1) << 16) | (VMAX − 1)`, with 14 bits per field.
+- These are the only two branch-and-link callers of the setters. The only
+  callers of `0x63ce9128` are `0x637a4778` (this path) and `0x63ce630a`.
+
+[C] Probe runs: first-boot wizard; probes at `0x637a4738` (block dump) and
+`0x63ce9128`; physical watch on `0xfc0a1100..0xfc0a1200`:
+- The write happens only after the first-boot wizard. A boot without the wizard
+  waits at the language screen and never starts SGC0.
+- Stock (`run17I0`): `DrvSgc0Start` runs twice with block `0x64326dc4`. In both
+  calls `+0x18 = 1`, `+0x38 = 420` and `+0x3c = 2860`. `0x63ce9128` gets
+  `H = 0x1a4` and `V = 0xb2c`, and the register ends at `0x01a30b2b`.
+  The two calls differ only in byte `+0x0a` of the block (`07`, then `05`).
+- `run17I1` (`AVCAM_MODE_VMAX=0=3000`, receipt `mode-vmax.json`):
+  - the first call carries `+0x3c = 3000`;
+  - `0x63ce9128` gets `V = 0xbb8`;
+  - the register is written `0x01a30bb7`, exactly the patched mode 0
+    `(420 − 1, 3000 − 1)`;
+  - the second call (byte `+0x0a = 05`) still carries 2860 and writes
+    `0x01a30b2b` back.
+  Modes 5, 6 and 16 share mode 0's H420/V2860, so the second call is one of
+  those modes. Which one is not identified.
+
+[I] This is a causal link from the per-mode timing record
+(`0x63e20f58 + n * 0x18`) through the capture-parameter block to an imager
+register. On this emulator SGC0 runs on a timing sequence built from HMAX/VMAX
+(the emulator's `cxd90045.imager` device accepts the write). Whether the real
+IMX sensor's own VMAX is this register, or is sent over the sensor serial link
+from the same block, is still open. The movie modes (19 and the other
+HMAX-455 modes) were not reached, so their write was not observed.
 
 ## Next boundary
 
-1. Follow the capture-parameter block from `0x63ced432` (`this` vtable `+0xec`)
-   to the DFE mailbox or the sensor link, and find where VMAX leaves av-cam.
-   Then format the virtual card in the camera menu and retry MOVIE to reach mode 19.
+1. Reach movie mode (format the virtual card in the camera menu, then MOVIE) and
+   check that `0xfc0a1120` takes the mode-19 timing `(455 − 1, 3300 − 1)`.
+   Then find the sensor serial-link writer that reads the same block
+   (`0x64326dc4` `+0x38`/`+0x3c`), and identify the second `DrvSgc0Start` call
+   (block byte `+0x0a = 05`).
 2. Find the function that indexes the record table (`0x63e0a318 + n * 0x540`)
    and map `n` to the movie/still modes; the `0xfc0bxxxx` writers are the first
    candidates.
