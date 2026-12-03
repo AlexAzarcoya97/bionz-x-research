@@ -740,10 +740,11 @@ pub fn known_target(key: &str) -> Option<TargetAddrs> {
             // prologue `2de9f04184b0044602af0846`, resume at 0x8425A4 (Thumb 0x0655A5A5).
             event_push_orig_bytes: "2de9f04184b0044602af0846",
             event_push_resume_va: 0x0655A5A5,
-            // `libObj.so` 60ffd2b0... file offset 0x711EC4 (dmpNative::InternalCmdUpdate::set_data).
-            render_end_va: 0x06429EC4,
-            render_end_orig_bytes: "2de9f04300f11405b7b08046",
-            render_end_resume_va: 0x06429ED1,
+            // `libObj.so` 60ffd2b0... file offset 0x70AB9A (dmpNative post-GPU OSD update entry,
+            // calls UpdateStatusMonitor::draw_rects then InternalCmdUpdate::set_data).
+            render_end_va: 0x06422B9A,
+            render_end_orig_bytes: "2de9f04700f1080800af0446",
+            render_end_resume_va: 0x06422BA7,
             view_mgr_va: 0x0713CEAC,
             id_gen_get_va: 0x0611ADB5,
             oril_b8: 0x644D3380,

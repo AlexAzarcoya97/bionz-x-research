@@ -1766,9 +1766,10 @@ pub fn emit_universal_live_smod_v2_with_movie(
             && !p.render_end_orig_bytes.is_empty()
             && layout.render_hook_offset != 0
             && layout.resume_render_end_offset != 0;
-        let has_video_gc = p.key == "a6400_8257"
-            && layout.video_gc_hook_offset != 0
-            && layout.resume_video_gc_offset != 0;
+        // Disabled: render_end_va (0x06422B9A) runs strictly after Sugilite GPU PPF detile
+        // completion for both Stills and single-buffered Video REC, avoiding checkResourceGc's
+        // async-GPU flicker race.
+        let has_video_gc = false;
         let has_view_mgr = p.view_mgr_va >= REF_LIBOBJ_BASE
             && p.id_gen_get_va >= REF_LIBOBJ_BASE
             && layout.p_view_mgr_offset != 0
