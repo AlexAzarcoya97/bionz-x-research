@@ -4,7 +4,7 @@
 
 - **Scope:** av-cam CC 3D LUT and gamma, the Arrivederci/ARRI color work, debayer/PSF/detail stages, RAW develop, IMX284, CXD90045 DFE sensor front-end (DrvSGC0, SyncSeq, DfeTop, SLVS-EC, RdcW0), Open Gate and high-bit-depth paths, AIF DMA, the RCRAW probes, and the candidate mobile GPU 36-exposure ARW roll pipelines (SpektraFilm and fotufilm-engine).
 - **Evidence span:** see record index; last reviewed 2026-12-01.
-- **Deep review:** 0 of 675 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 0 of 676 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -679,6 +679,7 @@ Current knowledge:
 - **C2645** `OFFLINE` The stock scalar returns binary32 ceiling with signed zero and NaN payload preservation. Each extraction verifies 4,808 direct encodings and six original panorama caller windows in each of two observation profiles. ([E2645](../evidence/2645-avcam-panorama-binary32-ceiling.md))
 - **C2646** `OFFLINE` The stock endpoint routine returns local panorama widths and a residual halfword in modes 0, 1, 2 and 4. Each extraction verifies 884 ordinary executions and 336 supplemental executions, with directed arithmetic boundaries and native rejection returns. ([E2646](../evidence/2646-avcam-panorama-endpoint-widths-and-residual-extent.md))
 - **C2648** `OFFLINE` An original panorama caller reproduces all 12 bytes of the rectangle passed to the stock copier in 288 cases per extract and profile, including binary32 halfway cases and independent extent masks. ([E2648](../evidence/2648-avcam-panorama-word-coordinate-and-extent-conversion.md))
+- **C2659** `OFFLINE` The stock pitch producer and two staged windows publish four pitch words and both Q12 crop origins. The signed word division wrapper returns the quotient and remainder for every nonzero divisor with a representable quotient. The full crop parent return remains open. ([E2659](../evidence/2659-avcam-panorama-stock-pitches-crop-origins-and-signed-division.md))
 
 ### <a id="img-fc-exif-trailer"></a>FC EXIF face-record trailer
 
@@ -1450,6 +1451,30 @@ Current knowledge:
 
 - **C2661** `OFFLINE` Two original photographic callers reproduce coordinate selection, stateful limiting, adjustment and four gain vectors through the bridge return. Both stock extractions reproduce 380 fixtures in each of three observation profiles. ([E2661](../evidence/2661-avcam-photographic-coordinate-selection-limiting-and-gain-publication.md))
 
+### <a id="img-panorama-pitch-crop"></a>Panorama pitches and crop origins
+
+`img.panorama-pitch-crop` | function
+
+Computes descriptor pitches and two Q12 origins in separately staged numerical windows.
+
+Aliases: `0x636c36dc`
+
+Current knowledge:
+
+- **C2659** `OFFLINE` The stock pitch producer and two staged windows publish four pitch words and both Q12 crop origins. The signed word division wrapper returns the quotient and remainder for every nonzero divisor with a representable quotient. The full crop parent return remains open. ([E2659](../evidence/2659-avcam-panorama-stock-pitches-crop-origins-and-signed-division.md))
+
+### <a id="img-panorama-word-signed-division"></a>Signed panorama quotient and remainder
+
+`img.panorama-word-signed-division` | function
+
+Returns signed word quotient and remainder to the original span aligner.
+
+Aliases: `0x635da038`, `0x635da034`
+
+Current knowledge:
+
+- **C2659** `OFFLINE` The stock pitch producer and two staged windows publish four pitch words and both Q12 crop origins. The signed word division wrapper returns the quotient and remainder for every nonzero divisor with a representable quotient. The full crop parent return remains open. ([E2659](../evidence/2659-avcam-panorama-stock-pitches-crop-origins-and-signed-division.md))
+
 ### <a id="img-opengate-user-space-gates"></a>Open Gate user-space recording gates and XAVC S muxer
 
 `img.opengate-user-space-gates` | process
@@ -1517,7 +1542,7 @@ Current knowledge:
 
 - **C0812-2** `OFFLINE` All 20 ZV-E10 2.03 .data/vtable slot pointers in ZVE10-Plugin zvp_craw_shm.h match local ZV-E10 2.03 av-cam.bin (20/20, image end 0x646430AC). The 8 corresponding class/module strings (SplitEEController, EEController, SplitCapController, Sequence_Movie.cpp, RdcW0, RdcW1, CamAif, hsMovieRec) are present in ILCE-6400 2.00 (0x63EA1C63..0x63F163AC, end 0x645ACE98) and ILCE-6400A 1.01 (0x63EBB986..0x63F30483, end 0x645D106C) at build-specific VMAs. ([E0812](../evidence/0812-zve10-plugin-cxd90045-cross-body-contract-verification.md))
 
-## Record index (675 files)
+## Record index (676 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -2110,6 +2135,7 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E2656](../evidence/2656-avcam-ordinary-yc-shading-mode-selector-at-both-callers.md) |  | Ordinary YC shading mode selection at both callers |  | Set `IMAGE_A` and `IMAGE_B` to two separate extractions of the stock ILCE-6400 v2.00 image. Both have 16,674,456 bytes and SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`, loaded at `0x635c6000 |
 | [E2657](../evidence/2657-avcam-photographic-color-coordinate-strategies-through-limiter-and-publication.md) |  | Photographic color-coordinate strategies through selection, limiter return and publication |  | Set `IMAGE_A` and `IMAGE_B` to two separate extractions of the stock ILCE-6400 v2.00 image. Both have 16,674,456 bytes and SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`, loaded at `0x635c6000 |
 | [E2658](../evidence/2658-avcam-color-coordinate-selectors-three-and-four-and-color-correction-handoff.md) |  | Color-coordinate selectors 3 and 4 through publication and the color correction handoff |  | Selectors 3 and 4 install the same odd pointer `0x63d9640d` in the [E2613](../evidence/2613-avcam-packed-color-strategy-record-selection.md) strategy record. The original `BLX r3` at `0x63d96328` enters at `0x63d9640c`.  / Two prepared caller windows begin at `0x63d8ed84` and `0x63d8edd6`. They run continuously through strategy selection, return and publication, then through the native bridge at `0x63d972b4`. Its staged mode reads a separa |
+| [E2659](../evidence/2659-avcam-panorama-stock-pitches-crop-origins-and-signed-division.md) |  | Stock panorama pitches, crop origins, and signed division |  | The original code stores Y at `0x636c37d6` into context `+0x394`, then stores X into `+0x390` at `0x636c37f6` or `0x636c3822`. The signed correction call at `0x636c3814` targets `0x635d9da0`. For `W=1921`, `H=240`, `R=16 / The separate verifier reproduced 8,485 direct signed pairs and eight staged panorama calls per extraction in each of two profiles. The scalar runs visited the 203 reachable instruction starts in the wrapper and quotient  |
 | [E2660](../evidence/2660-avcam-color-coefficient-vectors-q8-blends-and-sample-corrections.md) |  | Eight-lane color coefficient blends and their two correction sources |  | [E2658](../evidence/2658-avcam-color-coordinate-selectors-three-and-four-and-color-correction-handoff.md) traced two photographic color callers through their coordinate publication and into the color correction dispatche / Correction sources |
 | [E2661](../evidence/2661-avcam-photographic-coordinate-selection-limiting-and-gain-publication.md) |  | Stock photographic coordinate selection, limiting and gain publication |  | Both replay windows start at the instructions setting up the bridge call, after [E2658](../evidence/2658-avcam-color-coordinate-selectors-three-and-four-and-color-correction-handoff.md)'s separate selector return. The BL / The checked `0x63af9cf8` profile takes its linear-plus-reciprocal route. With the neutral thresholds in the fixtures it projects the packed pair onto the selected line, converts the projected upper coordinate to a positi |
 | [E5000](../evidence/5000-avcam-s2c-mif-pages-and-isp-contracts.md) | 2026-11-29 | S2C MIF0/MIF1 register pages (`0xF3122000`, `0xF3123000`) and 13 ISP/checker function contracts |  |  |

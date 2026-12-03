@@ -1078,6 +1078,7 @@ records = [
   "E2658",
   "E2660",
   "E2661",
+  "E2659",
 ]
 
 [[entity]]
@@ -7986,3 +7987,10 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Two original photographic callers reproduce coordinate selection, stateful limiting, adjustment and four gain vectors through the bridge return. Both stock extractions reproduce 380 fixtures in each of three observation profiles."
 evidence = ["E2661"]
+
+[[claim]]
+id = "C2659"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The stock pitch producer and two staged windows publish four pitch words and both Q12 crop origins. The signed word division wrapper returns the quotient and remainder for every nonzero divisor with a representable quotient. The full crop parent return remains open."
+evidence = ["E2659"]

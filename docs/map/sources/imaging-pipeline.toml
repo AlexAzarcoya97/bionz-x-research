@@ -657,6 +657,7 @@ records = [
   "E2658",
   "E2660",
   "E2661",
+  "E2659",
 ]
 
 [[entity]]
@@ -1123,6 +1124,20 @@ kind = "function"
 name = "Second color coordinate adjustment"
 aliases = ["0x63af9e88"]
 summary = "Applies the selected adjustment and publishes the second coordinate pair."
+
+[[entity]]
+id = "img.panorama-pitch-crop"
+kind = "function"
+name = "Panorama pitches and crop origins"
+aliases = ["0x636c36dc"]
+summary = "Computes descriptor pitches and two Q12 origins in separately staged numerical windows."
+
+[[entity]]
+id = "img.panorama-word-signed-division"
+kind = "function"
+name = "Signed panorama quotient and remainder"
+aliases = ["0x635da038", "0x635da034"]
+summary = "Returns signed word quotient and remainder to the original span aligner."
 
 [[claim]]
 id = "C01"
@@ -5625,3 +5640,10 @@ entities = ["img.color-strategy-record", "img.first-color-coordinate", "img.colo
 status = "verified-offline"
 text = "Two original photographic callers reproduce coordinate selection, stateful limiting, adjustment and four gain vectors through the bridge return. Both stock extractions reproduce 380 fixtures in each of three observation profiles."
 evidence = ["E2661"]
+
+[[claim]]
+id = "C2659"
+entities = ["img.panorama-geometry", "img.panorama-pitch-crop", "img.panorama-word-signed-division"]
+status = "verified-offline"
+text = "The stock pitch producer and two staged windows publish four pitch words and both Q12 crop origins. The signed word division wrapper returns the quotient and remainder for every nonzero divisor with a representable quotient. The full crop parent return remains open."
+evidence = ["E2659"]

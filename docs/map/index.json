@@ -1477,7 +1477,8 @@
         "C2622",
         "C2645",
         "C2646",
-        "C2648"
+        "C2648",
+        "C2659"
       ],
       "inactive_claims": []
     },
@@ -2386,6 +2387,35 @@
       "anchor": "imaging-pipeline.md#img-second-color-coordinate",
       "active_claims": [
         "C2661"
+      ],
+      "inactive_claims": []
+    },
+    "img.panorama-pitch-crop": {
+      "area": "imaging-pipeline",
+      "name": "Panorama pitches and crop origins",
+      "kind": "function",
+      "address": null,
+      "aliases": [
+        "0x636c36dc"
+      ],
+      "anchor": "imaging-pipeline.md#img-panorama-pitch-crop",
+      "active_claims": [
+        "C2659"
+      ],
+      "inactive_claims": []
+    },
+    "img.panorama-word-signed-division": {
+      "area": "imaging-pipeline",
+      "name": "Signed panorama quotient and remainder",
+      "kind": "function",
+      "address": null,
+      "aliases": [
+        "0x635da038",
+        "0x635da034"
+      ],
+      "anchor": "imaging-pipeline.md#img-panorama-word-signed-division",
+      "active_claims": [
+        "C2659"
       ],
       "inactive_claims": []
     },
@@ -4568,7 +4598,8 @@
         "C2657",
         "C2658",
         "C2660",
-        "C2661"
+        "C2661",
+        "C2659"
       ],
       "inactive_claims": [
         "R06",
@@ -28014,6 +28045,22 @@
         "status": "verified-offline"
       }
     ],
+    "E2659": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2659",
+        "file": "2659-avcam-panorama-stock-pitches-crop-origins-and-signed-division.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C2659",
+        "file": "2659-avcam-panorama-stock-pitches-crop-origins-and-signed-division.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2660": [
       {
         "area": "imaging-pipeline",
@@ -41367,6 +41414,10 @@
       "qemu-a6400"
     ],
     "2658-avcam-color-coordinate-selectors-three-and-four-and-color-correction-handoff.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2659-avcam-panorama-stock-pitches-crop-origins-and-signed-division.md": [
       "imaging-pipeline",
       "qemu-a6400"
     ],
