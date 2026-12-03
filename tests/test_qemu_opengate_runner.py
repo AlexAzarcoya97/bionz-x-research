@@ -120,9 +120,12 @@ def _build_synthetic_mp4(
 class TestSpecTranslation(unittest.TestCase):
     @classmethod
     def setUpClass(cls) -> None:
-        cls.dd_img = runner.resolve_repo_artifact(runner.ORIL_IDENTITIES["dd8f8d0c"]["rel_image"]).read_bytes()
-        cls.tr_rev = runner.load_xbuild_translator(reverse=True)
-        cls.tr_fwd = runner.load_xbuild_translator(reverse=False)
+        try:
+            cls.dd_img = runner.resolve_repo_artifact(runner.ORIL_IDENTITIES["dd8f8d0c"]["rel_image"]).read_bytes()
+            cls.tr_rev = runner.load_xbuild_translator(reverse=True)
+            cls.tr_fwd = runner.load_xbuild_translator(reverse=False)
+        except FileNotFoundError as exc:
+            raise unittest.SkipTest(str(exc)) from exc
 
     def test_patch_a_and_b_v2_roundtrip_dd8f8d0c_90d515cf(self) -> None:
         for name, spec in (

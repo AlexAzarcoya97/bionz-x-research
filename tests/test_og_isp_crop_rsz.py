@@ -5,8 +5,13 @@ import hashlib
 import os
 import struct
 import subprocess
+import sys
 import unittest
 from pathlib import Path
+
+_SRC = str(Path(__file__).resolve().parents[1] / "src")
+if _SRC not in sys.path:
+    sys.path.insert(0, _SRC)
 
 from a6400.avcam.og_isp_crop_rsz import (
     CAMCORE_MAX_HSIZ_NR,
