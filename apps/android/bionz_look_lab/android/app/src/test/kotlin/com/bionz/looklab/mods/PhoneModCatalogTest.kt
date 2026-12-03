@@ -98,12 +98,12 @@ class PhoneModCatalogTest {
 
     @Test
     fun wifiSyncIsOneFileForEveryTargetAndBuild() {
-        val sha = "3d9e46b30c22ce664116b8aed41f9d51c38523173784fd2b1e06237a6175075d"
+        val sha = "e88c78fd9883aa9ed75e06f05ad510b25c2d081fc87d11ca030088f73609ddfe"
         assertEquals(
             listOf(
-                Artifact("ilce_6400-8.2.5.7/WiFiSync.mod", 72452, sha),
-                Artifact("ilce_6400-8.2.6.0/WiFiSync.mod", 72452, sha),
-                Artifact("ilce_6400a/WiFiSync.mod", 72452, sha),
+                Artifact("ilce_6400-8.2.5.7/WiFiSync.mod", 74352, sha),
+                Artifact("ilce_6400-8.2.6.0/WiFiSync.mod", 74352, sha),
+                Artifact("ilce_6400a/WiFiSync.mod", 74352, sha),
             ),
             listOf(catalog, a6400.catalog("8.2.6.0"), library.target("ilce_6400a")!!.catalog())
                 .map { it.byId("wifisync")!!.artifact },

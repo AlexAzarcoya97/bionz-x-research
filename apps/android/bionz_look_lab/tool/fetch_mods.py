@@ -319,20 +319,25 @@ PINS: dict[tuple[str, str], dict[str, dict[str, object]]] = {
 # WiFiSync: one package for every body and build it has a camera profile for, pinned at
 # the commit that added it. Upstream merges pull requests with merge commits (#1034 and
 # #1035 kept their commits), so this one is on the upstream branch once merged.
-WIFISYNC_COMMIT = "0c0248f5ccbd932125f7893d59aef81aa76cf439"
-WIFISYNC = ("mods/wifisync/WiFiSync.mod", 72_452, "3d9e46b30c22ce664116b8aed41f9d51c38523173784fd2b1e06237a6175075d")
+WIFISYNC_COMMIT = "801f71da5b35a3f5d2eb239aab1d40c0b8eddd83"
+WIFISYNC = ("mods/wifisync/WiFiSync.mod", 74_352, "e88c78fd9883aa9ed75e06f05ad510b25c2d081fc87d11ca030088f73609ddfe")
 WIFISYNC_LAYOUT = "one package, a camera profile per body and build"
 WIFISYNC_NOTES = {
     ("ilce_6400", BUILD_8257): (
-        f"Ran on one ILCE-6400 {BUILD_8257} on 2026-11-30 (owner's observation): Wi-Fi up after ON, "
-        "a RAW+JPG burst arrived in full, the sync resumed after a power-save sleep. "
-        "Switching it OFF was not seen on a camera yet."
+        "This file has not run on a camera. The package before it (3d9e46b3, commit 0c0248f5: the "
+        f"same {BUILD_8257} profile and Wi-Fi power pin, four profiles fewer) ran on one ILCE-6400 "
+        f"{BUILD_8257} on 2026-11-30 (owner's observation): Wi-Fi up after ON, a RAW+JPG burst "
+        "arrived in full, the sync resumed after a power-save sleep. Switching it OFF was not seen "
+        "on a camera yet."
     ),
     ("ilce_6400", BUILD_8260): (
         f"Not run on an {BUILD_8260} camera yet: its camera profile is checked offline in "
         "Unicorn against that build's files."
     ),
-    ("ilce_6400a", ""): "Not run on a physical ILCE-6400A yet: ran in the ILCE-6400A 1.01 emulator.",
+    ("ilce_6400a", ""): (
+        "Not run on a physical ILCE-6400A yet. The package before it (3d9e46b3), with the same "
+        "ILCE-6400A profile, ran in the ILCE-6400A 1.01 emulator; this file has not."
+    ),
 }
 for _key, _note in WIFISYNC_NOTES.items():
     PINS[_key]["wifisync"] = _bundled(*WIFISYNC, 2, WIFISYNC_LAYOUT, note=_note, commit=WIFISYNC_COMMIT)
