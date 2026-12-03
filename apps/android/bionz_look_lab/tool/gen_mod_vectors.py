@@ -353,7 +353,8 @@ def _plan_cases() -> list[tuple[str, dict, str, dict, dict]]:
         ("not_connected", sel("menu_touch_full"), cat, camera(connected=False, state="offline", debugger_active=False), MLV2),
         ("other_model", sel("menu_touch_full"), cat, camera(model_name="ILCE-6400A", firmware_version="1.01"), MLV2),
         ("unqualified_model", sel("menu_touch_full"), cat, camera(model_name="ZV-E10", firmware_version="2.00"), MLV2),
-        ("unknown_model", sel("menu_touch_full"), cat, camera(model_name="ILCE-6100", firmware_version="1.00"), MLV2),
+        # A body no debugger target lists (the ILCE-6100 has one on the Mac since #1108).
+        ("unknown_model", sel("menu_touch_full"), cat, camera(model_name="DSC-RX100M7", firmware_version="1.00"), MLV2),
         ("blocked_state", sel("menu_touch_full"), cat, camera(state="msc_blocked", detail="Blocked for test."), MLV2),
         ("unsupported_state", sel("menu_touch_full"), cat, camera(state="msc_unsupported", model_name="ILCE-6100"), MLV2),
         ("no_loader_files", sel("menu_touch_full"), cat, camera(), {"available": False, "target_id": None, "error": None}),

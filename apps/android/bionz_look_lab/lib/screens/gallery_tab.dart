@@ -1,17 +1,25 @@
+import 'dart:typed_data';
+
 import 'package:flutter/material.dart';
 
 import '../l10n/l10n.dart';
+import '../models/card_models.dart';
 import '../models/sync_models.dart';
 import '../ui/camera_status.dart';
+import '../ui/lab_icons.dart';
 import '../ui/lab_widgets.dart';
 import '../ui/photo_widgets.dart';
+import '../ui/sync_mode_widgets.dart';
 import '../ui/sync_widgets.dart';
 import '../ui/tokens.dart';
 
 /// Gallery: every synced photo as a contact sheet, square frames with their
 /// frame numbers. The number of columns follows the width (about 120 dp a
 /// frame, at least three). Files still on the camera get their own group on
-/// top while they arrive (live gallery).
+/// top while they arrive (live gallery). With a camera that has a catalog,
+/// the card's photos come first as previews, each marked on the camera or
+/// on the phone: a tap opens the editor, a long press the download sheet,
+/// and one button downloads all the files.
 class GalleryTab extends StatelessWidget {
   const GalleryTab({
     super.key,
@@ -31,7 +39,37 @@ class GalleryTab extends StatelessWidget {
     this.cameraItems = const [],
     this.onCameraItemTap,
     this.onCameraItemLongPress,
+    this.cardCameraId,
+    this.cardPhotos = const [],
+    this.cardFilter = const CardFilter(),
+    this.onCardFilter,
+    this.cardThumbFor,
+    this.onCardPhotoTap,
+    this.onCardPhotoLongPress,
+    this.onDownloadCardPhotos,
+    this.downloads,
   });
+
+  /// The camera whose card [cardPhotos] are.
+  final String? cardCameraId;
+
+  /// The card's photos, newest first (empty: no catalog, the gallery as before).
+  final List<CardPhoto> cardPhotos;
+  final CardFilter cardFilter;
+  final ValueChanged<CardFilter>? onCardFilter;
+  final Uint8List? Function(CardPhoto)? cardThumbFor;
+
+  /// Opens the editor on the photo.
+  final ValueChanged<CardPhoto>? onCardPhotoTap;
+
+  /// The photo's sheet: edit, or download its JPEG, RAW or both.
+  final ValueChanged<CardPhoto>? onCardPhotoLongPress;
+
+  /// "Download all files": the photos shown that are not on the phone.
+  final ValueChanged<List<CardPhoto>>? onDownloadCardPhotos;
+
+  /// Pause / Resume and Cancel of those downloads.
+  final DownloadControls? downloads;
 
   final SyncSnapshot snapshot;
   final List<SyncedFile> files;
@@ -76,8 +114,16 @@ class GalleryTab extends StatelessWidget {
         // A photo that landed before older ones takes its tile's place.
         final inPlace = photosInPlace(cameraItems, files);
         final placed = inPlace.values.toSet();
+        // The card's photos already show, marked "on the phone".
+        // The phone's photos stay in their own grid, downloaded ones too.
         final listed = files
             .where((f) => !placed.contains(f))
+            .toList(growable: false);
+        final shownCard = cardFilter.apply(cardPhotos);
+        // "Download all files": every photo of the card not on the phone,
+        // whatever the filters show.
+        final toDownload = cardPhotos
+            .where((p) => p.filesFor(CardPick.both).isNotEmpty && !p.requested)
             .toList(growable: false);
         Widget photo(SyncedFile f) => PhotoTile(
           key: ValueKey(f.dcfName),
@@ -131,10 +177,9 @@ class GalleryTab extends StatelessWidget {
                               const SizedBox(width: 6),
                             ],
                             LabChip(
-                              label:
-                                  l.chipAllCameras(
-                                    history.fold<int>(0, (n, h) => n + h.count),
-                                  ),
+                              label: l.chipAllCameras(
+                                history.fold<int>(0, (n, h) => n + h.count),
+                              ),
                               selected: cameraFilter == '*',
                               onTap: () => onSelectCamera('*'),
                             ),
@@ -146,7 +191,27 @@ class GalleryTab extends StatelessWidget {
                     SyncActivity(
                       snapshot: snapshot,
                       onStartService: onStartService,
+                      downloads: downloads,
                     ),
+                    if (snapshot.serviceRunning &&
+                        snapshot.catalog == false &&
+                        snapshot.connectionState == 'Connected') ...[
+                      const SizedBox(height: Space.xs),
+                      Text(
+                        l.cardOldWifiSync,
+                        key: const ValueKey('cardOldWifiSync'),
+                        style: LabType.caption,
+                      ),
+                    ],
+                    if (cardPhotos.isNotEmpty && onCardFilter != null) ...[
+                      const SizedBox(height: Space.sm),
+                      CardFilterBar(
+                        filter: cardFilter,
+                        days: CardFilter.daysOf(cardPhotos),
+                        protectionKnown: CardFilter.protectionKnown(cardPhotos),
+                        onChanged: onCardFilter!,
+                      ),
+                    ],
                   ],
                 ),
               ),
@@ -175,9 +240,84 @@ class GalleryTab extends StatelessWidget {
                   ),
                 ),
               ),
-              if (files.isNotEmpty) label(l.liveOnPhone(totalCount)),
+              if (files.isNotEmpty && cardPhotos.isEmpty)
+                label(l.liveOnPhone(totalCount)),
             ],
-            if (files.isEmpty && cameraItems.isEmpty)
+            if (cardPhotos.isNotEmpty) ...[
+              label(l.cardOnCamera(shownCard.length)),
+              SliverPadding(
+                padding: EdgeInsets.fromLTRB(side, 0, side, Space.sm),
+                sliver: SliverToBoxAdapter(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      // Editing is one tap away: say so where the photos are.
+                      Row(
+                        children: [
+                          const LabIcon(
+                            LabGlyph.sliders,
+                            size: 16,
+                            color: LabColors.inkSoft,
+                          ),
+                          const SizedBox(width: Space.xs),
+                          Expanded(
+                            child: Text(
+                              l.cardHint,
+                              key: const ValueKey('cardHint'),
+                              style: LabType.caption,
+                            ),
+                          ),
+                        ],
+                      ),
+                      // One action, confirmed in a sheet first (never on
+                      // its own); hidden while files are on their way.
+                      if (toDownload.isNotEmpty &&
+                          onDownloadCardPhotos != null &&
+                          !snapshot.cardSync.downloading)
+                        Align(
+                          alignment: Alignment.centerLeft,
+                          child: TextButton.icon(
+                            key: const ValueKey('cardDownloadAll'),
+                            onPressed: () => onDownloadCardPhotos!(toDownload),
+                            icon: const LabIcon(LabGlyph.download, size: 16),
+                            label: Text(l.downloadAll),
+                          ),
+                        ),
+                    ],
+                  ),
+                ),
+              ),
+              if (shownCard.isEmpty)
+                SliverPadding(
+                  padding: EdgeInsets.fromLTRB(side, 0, side, Space.md),
+                  sliver: SliverToBoxAdapter(
+                    child: Text(l.cardNoMatch, style: LabType.caption),
+                  ),
+                )
+              else
+                SliverPadding(
+                  padding: EdgeInsets.fromLTRB(side, 0, side, Space.md),
+                  sliver: SliverGrid(
+                    gridDelegate: grid,
+                    delegate: SliverChildBuilderDelegate(
+                      childCount: shownCard.length,
+                      (ctx, idx) {
+                        final p = shownCard[idx];
+                        return CardTile(
+                          key: ValueKey('card:${p.key}'),
+                          photo: p,
+                          bytes: cardThumbFor?.call(p),
+                          caption: p.stem,
+                          onTap: () => onCardPhotoTap?.call(p),
+                          onLongPress: () => onCardPhotoLongPress?.call(p),
+                        );
+                      },
+                    ),
+                  ),
+                ),
+              if (listed.isNotEmpty) label(l.liveOnPhone(totalCount)),
+            ],
+            if (files.isEmpty && cameraItems.isEmpty && cardPhotos.isEmpty)
               SliverPadding(
                 padding: EdgeInsets.symmetric(horizontal: side),
                 sliver: SliverToBoxAdapter(
