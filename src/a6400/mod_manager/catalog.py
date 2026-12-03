@@ -196,27 +196,31 @@ BUILTIN_RUNTIME_MODS: tuple[BuiltinModSpec, ...] = (
     ),
     BuiltinModSpec(
         id="film_simulations",
-        title="Fujifilm Film Simulations (Live Picker)",
+        title="Fujifilm Film Simulations (Photo & Movie)",
         filename="FilmSimulations.mod",
         summary=(
-            "13 Fujifilm & film looks (Classic Chrome, Classic Neg, ETERNA, Velvia, Acros, etc.) "
-            "with Live View picker and FilmPost Follow-mode IPC."
+            "Unified Live View ribbon for 13 Fujifilm & film looks in Stills (PP Off), "
+            "Movie Standard (PP Off), and Movie S-Log3 (PP8); auto-starts as a lower-left corner pill."
         ),
         details=(
-            "Universal SMOD v2 Live Picker (ILCE-6400 FW 2.00 builds 8.2.5.7 & 8.2.6.0): cycles "
-            "13 calibrated ISP looks live in Live View with Left/Right (ENTER locks, MENU leaves "
-            "armed) and publishes /tmp_bt/mods/fuji_recipe_state.bin for FilmPost.mod Follow mode."
+            "Universal SMOD v2 Live View ribbon (ILCE-6400 FW 2.00 builds 8.2.5.7 & 8.2.6.0): "
+            "auto-starts silently on boot as a lower-left corner pill (AUTO_ON) with zero ISP writes "
+            "until you pick a look. Automatically detects PP Off (Stills & Movie Standard), PP8 "
+            "(Movie S-Log3 / S-Gamut3.Cine with live COLOR_B8 + cc_out double-buffer updates), or "
+            "Other PP (clean PP BYPASS), keeps independent Stills vs PP8 look memory, gates "
+            "Still-only [Grain]/[Hal] chips in PP8, and restores both pipelines on KEY_POWER_OFF (H01). "
+            "Publishes /tmp_bt/mods/fuji_recipe_state.bin for FilmPost.mod Follow mode."
         ),
         status="verified",
-        target_note="ILCE-6400 (FW 2.00, 8.2.5.7) · Hardware-Verified (13 looks, E0818)",
+        target_note="ILCE-6400 (FW 2.00, 8.2.5.7) · Photo & Movie (PP Off + S-Log3 PP8)",
         candidate_paths=(
             "bundled_mods/FilmSimulations.mod",
             "mods/film_sims/FilmSimulations.mod",
         ),
         requires_ack=True,
         warning=(
-            "Hardware-verified on ILCE-6400 8.2.5.7 (all 13 looks, cycling soak, LCD/EVF, Playback, "
-            "Mode Dial, and KEY_POWER_OFF H01 auto-restore, E0818). Uses Live View picker and pairs with FilmPost.mod."
+            "Auto-starts collapsed as a lower-left corner pill (> FILM / > P8) and restores stock "
+            "Photo + Movie tables on KEY_POWER_OFF (H01). Pairs with FilmPost.mod Follow mode."
         ),
     ),
     BuiltinModSpec(
@@ -242,35 +246,6 @@ BUILTIN_RUNTIME_MODS: tuple[BuiltinModSpec, ...] = (
         warning=(
             "Hardware-verified on ILCE-6400 8.2.5.7 across Follow-mode single shots, RAW+JPEG bursts, "
             "and clean fp_off detach (E0818)."
-        ),
-    ),
-    BuiltinModSpec(
-        id="movie_film_sims",
-        title="Fujifilm Movie Film Simulations (S-Log3 & Standard)",
-        filename="MovieFilmSims.mod",
-        summary=(
-            "13 Fujifilm & film looks for Movie mode: 1-tap flat radio list inside "
-            "MENU -> Mods -> MovieFilmSims > defaulting to S-Log3 (PP8)."
-        ),
-        details=(
-            "Hookless SMOD v2 + flat radio-list SMNU mod for ILCE-6400 FW 2.00 (8.2.5.7). Shows "
-            "the active look on the top Mods row, lists all 13 looks in one category-ordered "
-            "vertical list with 1-tap selection + auto-return to Live View, and defaults to S-Log3 "
-            "(PP8) with BT.709-remapped Record-31 EC, composed B8 matrix, RefAdr[0], and MOV/MON "
-            "LutMode (plus optional Standard PP Off mode). Zero hook conflict with FilmSimulations.mod."
-        ),
-        status="usable",
-        target_note="ILCE-6400 (FW 2.00, 8.2.5.7) · Movie S-Log3 (PP8) & Standard (PP Off)",
-        candidate_paths=(
-            "bundled_mods/MovieFilmSims.mod",
-            "mods/film_sims/MovieFilmSims.mod",
-        ),
-        exclusive_group="movie_slog3",
-        requires_ack=True,
-        warning=(
-            "Live View PP8 cycling across all 13 looks + BT.709 exposure fix hardware-verified on "
-            "ILCE-6400 8.2.5.7 (E0819); recorded MP4 parity & Standard (PP Off) Movie check open. "
-            "Use Picture Profile PP8 (S-Log3) in Movie mode. Turn Enable: OFF before power-off (Hazard H01)."
         ),
     ),
 )

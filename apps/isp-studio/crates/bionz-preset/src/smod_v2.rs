@@ -22,6 +22,8 @@ use crate::{err, known_target, CompiledTables, Result, TargetAddrs};
 
 pub const SMOD_MAGIC: u32 = 0x444F_4D53; // "SMOD"
 pub const SMOD_VERSION: u32 = 2;
+/// Auto-on: first appearance in Mod Loader v2 enables the mod automatically.
+pub const FLAG_AUTO_ON: u32 = 8;
 /// Command item: pressing the menu entry runs the mod and closes the menu (no ON/OFF switch value).
 pub const FLAG_ACTION: u32 = 16;
 /// The file carries an RLC1 relocation table after the code (Mod Loader v2 fixes the literals).
@@ -1684,11 +1686,11 @@ pub fn emit_universal_live_smod_v2_with_movie(
         }
     }
 
-    // Build 68-byte SMOD v2 header (hook_count = 0, FLAG_ACTION | FLAG_TARGETS).
+    // Build 68-byte SMOD v2 header (hook_count = 0, FLAG_AUTO_ON | FLAG_ACTION | FLAG_TARGETS).
     let mut out = Vec::with_capacity(HEADER_LEN + code.len() + 512);
     out.extend_from_slice(&SMOD_MAGIC.to_le_bytes());
     out.extend_from_slice(&SMOD_VERSION.to_le_bytes());
-    out.extend_from_slice(&(FLAG_ACTION | FLAG_TARGETS).to_le_bytes());
+    out.extend_from_slice(&(FLAG_AUTO_ON | FLAG_ACTION | FLAG_TARGETS).to_le_bytes());
     let mut menu_name = [0u8; 32];
     let ascii = &layout.name.as_bytes()[..layout.name.len().min(MAX_NAME)];
     menu_name[..ascii.len()].copy_from_slice(ascii);
@@ -2225,7 +2227,7 @@ mod tests {
         let (magic, ver, flags, _, code_size, checksum, bss_size, _, _, hook_count) = header(&blob);
         assert_eq!(magic, SMOD_MAGIC);
         assert_eq!(ver, SMOD_VERSION);
-        assert_eq!(flags, FLAG_ACTION | FLAG_TARGETS);
+        assert_eq!(flags, FLAG_AUTO_ON | FLAG_ACTION | FLAG_TARGETS);
         assert_eq!(bss_size, 96);
         assert_eq!(hook_count, 0);
 
