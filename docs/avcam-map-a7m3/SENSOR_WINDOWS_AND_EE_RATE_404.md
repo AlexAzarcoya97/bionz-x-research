@@ -127,9 +127,12 @@ Observation. Four `av_command_table` entries carry a one-byte request at
 - Each checker calls `0x63be5844` (returns the block at `0x645ff774`) and
   compares the stored word with the new request byte.
 - The four words are 0 in the image (`.data`).
-- No other reader of these four words was found with base-register scans
-  (direct `ldr [rX,#off]` after a PC-relative base or after `0x63be5844`);
-  the consumer probably copies the block or indexes it. Open.
+- No other reader of these four words was found. The scans covered direct
+  `ldr [rX,#off]` after every PC-relative base in `0x645ff4a0..0x645ff834`, and
+  after all 275 `bl` call sites of the two getter thunks that return
+  `0x645ff774` (`0x63be5764`, `0x63be5844`; shape `ldr r0,[pc]; add r0,pc; bx lr`).
+  Only the four checkers read the words. The consumer probably copies the block
+  (`ldm`/memcpy) or indexes it with a register. Open.
 
 Relation to the rear-panel 60 fps work: the panel/EVF live-view rate request
 reaches av-cam as command `0x40EC` (by EVF) and `0x40E1` / `0x410D` (still
@@ -177,6 +180,46 @@ for the functions listed above (and register models with read values that let
 the polling loops exit) are what moves pages to `SPEC_READY`; the other weights
 are commands (96.02 %, 290/322 already `SPEC_READY`), tags (224 `UNMAPPED`) and
 candidate functions (7,703 `UNMAPPED`).
+
+## 4. Cross-check with slicey64/a7iii
+
+[slicey64/a7iii](https://github.com/slicey64/a7iii) at commit `4a2910769f`
+(`GPL-3.0`; see [RELATED_REPOSITORIES.md](../RELATED_REPOSITORIES.md)) maps the
+same image independently. Its repository was read only, none of its tools were
+run, and nothing of its text or code is copied here. Each point below was
+re-derived from the local bytes.
+
+| Upstream claim | Local check |
+| --- | --- |
+| `av_command_table` at `0x64739ca0`, 322 entries; names from the firmware's strings | Same table (file `0x1173ca0`, first entry `0x4000`). Its names for `0x40E1`/`0x40EB`/`0x40EC`/`0x410D` match section 2 (`SET_STILL_EE_FRAME_RATE_MODE`, `SET_EE_FRAME_RATE_MODE_BY_HDMI`, `SET_EE_FRAME_RATE_MODE_BY_EVF`, `SET_STILL_HI_SPEED_EE_FRAME_RATE_MODE`) |
+| One LiroSeq parameter block at `0x645ff774`, reached through getter `0x63be5844` | Same; a second getter `0x63be5764` returns it too |
+| Receiver V-total base `0x1296` (4758) | `movw r1/r1/ip, #0x1296` at `0x63b7536c`, `0x63b7539c`, `0x63b75414` |
+| V-total baseline `+0x1000` in `FUN_63b652d0` | `add.w r1,r1,#0x1000` at `0x63b65f48`/`0x63b66126` and `add.w r2,r2,#0x1000` at `0x63b65f5e`/`0x63b6613c`; the upstream byte list (`0x63b65f4a`/`0x63b65f60`/`0x63b66128`/`0x63b6613e`) addresses each instruction's immediate byte. `FUN_63b652d0` (4,982 bytes) has one caller, `0x63b7081c`; it calls `0x63b74f28` twice and `0x63b74e18` six times |
+| Runtime V-total tables `rt_t18` `0x641fece8`, `rt_t40` `0x641ff674` are built at mode init | Zero in the image (consistent). The upstream value 3734 is a camera observation and is not reproduced here |
+| 4K output 3840x2160 at `0x63de8ed8`; output raster H455 x V3300 at `0x63e21120` | Same values |
+| 3376-line capture height in the `size_rows` block `0x63e22044` | 3376 sits at `+0x3c` (`0x63e22080`) and `+0x88` (`0x63e220cc`) of that block, not at its first word |
+
+How it fits section 1 (inference): the 16:9 movie windows (records 10/26) read
+3426 lines, inside a receiver V-total of 3734. The full-frame 3:2 window
+(record 4) reads 4064 lines, more than 3734. So a movie mode using that window
+cannot complete a frame under the stock V-total. This matches the upstream
+account of the open-gate freeze: frame 1 never completes and the next start
+misfires.
+
+Upstream reports that on the camera its RAM patch of the `+0x1000`
+immediates reverted while a data byte patched in the same pass persisted (its
+test18). The QEMU `sony-a7m3` machine offers a test bench without that limit.
+Patch the immediates in a copy of the emulator's `av-cam.bin` input, enter movie
+mode, then read `rt_t18`/`rt_t40` with `pmemsave` at guest PA `0x041fece8` /
+`0x041ff674` (`VA - 0x60000000`). That shows
+whether the generator follows the patch, before anyone writes camera RAM.
+
+The same upstream kit predicts that `/usr/lib/libJiritsu.so`,
+`/usr/lib/libsencore.so`, `/usr/codec/vcd_firmware.bin`,
+`/usr/share/pmbp/DeviceInfo.xml` and `/system/av-cam.bin` on a 4.04 body equal
+the update's files. All five SHA-256 values match its expected values in our 4.04
+partition dump (`nflasha15`/`nflasha3`), so that check needs no service mode. Its `DmmConfig.bin` prediction (`/setting`) stays open: the dump excludes
+`/setting` by policy.
 
 ## Next boundary
 
