@@ -2,9 +2,9 @@
 
 - **Date:** 2026-12-03
 - **Scope:** Offline static disassembly and byte comparison of captured firmware images, plus
-  owner observations from one physical ILCE-6100. Nothing in this record was executed on a
-  camera by the tools; the code changes it supports (Open Gate HD opt-in, S-Ele restart left
-  stock, ILCE-6100 body check, ILCE-6100 profile) are untested on hardware.
+  owner observations from one physical ILCE-6100. Section 8 is one supervised RAM-only run of
+  the fixed ILCE-6100 build on that camera (5.1K tier only); the 6K and Full-FOV tiers, HD
+  routing and the ILCE-6100 profile are untested on hardware.
 
 ## 1. Inputs and tools
 
@@ -147,8 +147,7 @@ for f in $D/nflasha*.img; do grep -a -c normalUsbDescriptors "$f"; done
 
 ## 7. Assumptions, failures, boundaries
 
-- Open Gate's Movie Scope gates only the Mode 10 sensor routing: the ExlHelper 3:2 crop patch applies to every movie mode while the mod is ON, HD included. Whether HD recording goes through ExlHelper, and what the crop does
-  to an HD file, was not checked.
+- Open Gate's Movie Scope gates only the Mode 10 sensor routing: the ExlHelper 3:2 crop patch applies to every movie mode while the mod is ON, HD included. On the ILCE-6100 a 1080p 59.94 clip with the mod ON matched the OFF clip (section 8); other HD frame rates were not checked.
 - **Static only** for sections 2, 4 and 5. Section 3 is owner observation with an earlier
   build; no log of those runs is in the repository.
 - The ILCE-6400A image (`3029a174…`) was not available here; its ORIL data words already differ
@@ -158,6 +157,30 @@ for f in $D/nflasha*.img; do grep -a -c normalUsbDescriptors "$f"; done
 - **Superseded:** the ILCE-6100 profile values sourced from E0482 (they describe the
   ILCE-6100A 1.01). E0482 itself is correct for the ILCE-6100A and is unchanged.
 - **Next boundary:** trace which frame rates reach each fallback (`r5`/`r6`/`r7` at the
-  callers) before any frame-rate-aware HD routing; one supervised 4K-only run of the fixed
-  ILCE-6100 build; a read-only `/proc/kallsyms` or USB descriptor capture from the ILCE-6100
-  to restore the PID set.
+  callers) before any frame-rate-aware HD routing; why the ILCE-6100 stops a 3240x2160 4K
+  recording (section 8); a read-only `/proc/kallsyms` or USB descriptor capture from the
+  ILCE-6100 to restore the PID set.
+
+## 8. Hardware check of the fixed build (ILCE-6100 1.00, 2026-12-03)
+
+Supervised by the owner, RAM-only. `OpenGate32.mod` `11291adfd76d33cf31a7ee740d929e4e6e956e981258cd307ef27b3f24e7dba7`
+(12,028 B, built from this branch with `--target ilce_6100`) and `PhotonBin6MP.mod` `f759afcf…`
+were loaded with the Mod Manager's one-click install (Mod Loader v2 `core.bin` `2678042e…`; the
+guard found the three menu hooks stock, the install read each file back). Nothing was written to
+flash. Log lines are from `/tmp_bt/mods/open_gate_32.log`, read with `tools/camera_debugger.py`.
+
+| Step | Submenu (`cfg` = gate, canvas, M10 timing, scope) | Log | Result |
+| --- | --- | --- | --- |
+| ON, 4K 24p, twice | `0001` 5.1K, Native 3:2 4K, 24p, 4K Only | `OG32_ON rsn=1 cfg=0001 st=ok w=029 u=13b nhv=294x71c mpr=06eee000` | Recording stopped in under 1 s, no file, no error message, no restart |
+| ON, 4K 24p | `0301` Canvas Anamorphic (stock 3840x2160 encoder) | `OG32_ON rsn=2 cfg=0301 st=ok w=054 …` | Recorded: 3840x2160 23.976p, 108 frames (`73d9fdb9…`), picture narrower and stretched sideways; squeeze not measured |
+| OFF, 4K 24p | — | `OG32_OFF rsn=0 cfg=0301 st=ok w=004 …` | Recorded normally: 3840x2160 23.976p, 84 frames (`e2d5e7b2…`) |
+| ON, 1080p 59.94 | `0001` | `OG32_ON rsn=1 cfg=0001 st=ok …` | Recorded: 1920x1080 59.94p, 210 frames (`0be1caf9…`) |
+| OFF, 1080p 59.94 | — | `OG32_OFF rsn=0 cfg=0001 st=ok …` | Recorded: 1920x1080 59.94p, 300 frames (`3ef334ba…`); same framing as the ON clip |
+
+- The ILCE-6100 body check passed on the real camera, and every write applied (`st=ok`).
+- The only difference between the failing and the working 4K step is the encoder canvas
+  (3240x2160 vs stock 3840x2160), so the canvas is the likely cause; not traced in firmware.
+  The kernel log showed nothing at the stop; Sony's binary `kikilog` was not decoded.
+- Changing Movie Scope to options with HD (`cfg` `0002`, `0000`) applied without error, but
+  nothing was recorded with them.
+- Clips stay with the owner; only hashes are recorded here.

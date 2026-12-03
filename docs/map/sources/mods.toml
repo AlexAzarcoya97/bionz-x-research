@@ -495,5 +495,12 @@ evidence = ["E9106", "E0813:a6400-camera-lab"]
 id = "C9108"
 entities = ["mod.open-gate-32", "mod.loader-v2"]
 status = "verified-offline"
-text = "OpenGate32.mod / OpenGateSensor.mod after E9106: Movie Scope defaults to 4K Only on every body (Movie Scope gates only the Mode 10 sensor routing: the ExlHelper 3:2 crop patch applies to every movie mode while the mod is ON, HD included; HD options remain, labelled experimental; Mod Loader v2 does not persist submenu values, so no saved index changes meaning); Sony's S-Ele restart (0x603F) is never patched, so a sensor setting that fails reboots the camera; the ILCE-6100 1.00 target is restored and refuses to patch unless /version.txt starts with 38115_ and av-cam.bin header words +0x48/+0xC0/+0xC4 match (the +0xB8/+0xBC words are shared with ILCE-6400 2.00 captured). Synthetic and real-firmware Unicorn only; the ILCE-6100 target is untested on hardware and no ILCE-6100 binary is committed. Supersedes C18 (S-Ele NOP and HD-by-default)."
+text = "OpenGate32.mod / OpenGateSensor.mod after E9106: Movie Scope defaults to 4K Only on every body (Movie Scope gates only the Mode 10 sensor routing: the ExlHelper 3:2 crop patch applies to every movie mode while the mod is ON, HD included; HD options remain, labelled experimental; Mod Loader v2 does not persist submenu values, so no saved index changes meaning); Sony's S-Ele restart (0x603F) is never patched, so a sensor setting that fails reboots the camera; the ILCE-6100 1.00 target is restored and refuses to patch unless /version.txt starts with 38115_ and av-cam.bin header words +0x48/+0xC0/+0xC4 match (the +0xB8/+0xBC words are shared with ILCE-6400 2.00 captured). Synthetic and real-firmware Unicorn; the ILCE-6100 hardware run is C9109; no ILCE-6100 binary is committed. Supersedes C18 (S-Ele NOP and HD-by-default)."
+evidence = ["E9106"]
+
+[[claim]]
+id = "C9109"
+entities = ["mod.open-gate-32"]
+status = "verified-physical"
+text = "On one ILCE-6100 1.00, RAM-only via the Mod Manager, OpenGate32.mod 11291adf (ILCE-6100 build) passed its body check and applied every write. With the default 5.1K + Native 3:2 4K canvas (3240x2160), the camera stopped a 4K 24p recording within a second and saved no file, without restarting; the Anamorphic canvas (stock 3840x2160 encoder) and OFF recorded 4K 24p, and 1080p 59.94 with the mod ON matched OFF. The 3240x2160 canvas is the likely cause (not traced). 6K, Full-FOV and HD routing were not recorded."
 evidence = ["E9106"]

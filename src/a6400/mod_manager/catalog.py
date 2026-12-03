@@ -462,7 +462,7 @@ BUILTIN_RUNTIME_MODS_ILCE6100: tuple[BuiltinModSpec, ...] = (
             "and Full-FOV 2K (Mode 10 1996x1332), synchronized across DMM/VPI/DVENC/libmpr."
         ),
         status="experimental",
-        target_note="ILCE-6100 (FW 1.00) · Unicorn only, untested on hardware",
+        target_note="ILCE-6100 (FW 1.00) · default 4K canvas fails on hardware (E9106)",
         candidate_paths=(
             "bundled_mods/ilce_6100/OpenGate32.mod",
             "mods/ilce_6100/OpenGate32.mod",
@@ -470,8 +470,9 @@ BUILTIN_RUNTIME_MODS_ILCE6100: tuple[BuiltinModSpec, ...] = (
         exclusive_group="open_gate",
         requires_ack=True,
         warning=(
-            "Emulator-verified. Defaults to 5.1K True 4K (5064x3376 -> 3240x2160 3:2) and restores stock on OFF. "
-            "Not yet tested on physical ILCE-6100 hardware."
+            "Defaults to 5.1K True 4K (5064x3376 -> 3240x2160 3:2) and restores stock on OFF. "
+            "On a physical ILCE-6100 this default stops 4K recording within a second and saves no file; "
+            "the Anamorphic canvas records."
             " HD routing is experimental and off by default; a failing setting reboots the camera."
         ),
     ),

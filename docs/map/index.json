@@ -3551,7 +3551,8 @@
         "C23",
         "C9106",
         "C9107",
-        "C9108"
+        "C9108",
+        "C9109"
       ],
       "inactive_claims": [
         "C18"
@@ -36280,6 +36281,13 @@
         "id": "C9108",
         "file": "9106-a6100-open-gate-hd-catch-all-identity-and-profile.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "mods",
+        "kind": "claim",
+        "id": "C9109",
+        "file": "9106-a6100-open-gate-hd-catch-all-identity-and-profile.md",
+        "status": "verified-physical"
       },
       {
         "area": "platform-multidevice",
