@@ -4,7 +4,7 @@
 
 - **Scope:** av-cam CC 3D LUT and gamma, the Arrivederci/ARRI color work, debayer/PSF/detail stages, RAW develop, IMX284, CXD90045 DFE sensor front-end (DrvSGC0, SyncSeq, DfeTop, SLVS-EC, RdcW0), Open Gate and high-bit-depth paths, AIF DMA, the RCRAW probes, and the candidate mobile GPU 36-exposure ARW roll pipelines (SpektraFilm and fotufilm-engine).
 - **Evidence span:** see record index; last reviewed 2026-12-01.
-- **Deep review:** 0 of 695 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 0 of 699 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -565,6 +565,7 @@ Current knowledge:
 - **C2450** `OFFLINE` Two separated MakerNote paths establish their destination references and scalar byte order. Each numerical window produces 135 ordered byte stores across 18 packaged lookups. ([E2450](../evidence/2450-avcam-makernote-parent-field-windows.md))
 - **C2454** `OFFLINE` Two original MakerNote caller suffixes reach their respective parent entries and assemble all 552 bytes under the packaged reset state. The results match for 32 observed runs and 32 hook-free controls per extraction at the feature query boundary. ([E2454](../evidence/2454-avcam-contiguous-makernote-record-assembly.md))
 - **C2575** `OFFLINE` Both MakerNote parents return the independently calculated 552-byte record. Empty and full banks, all thirteen three-key orderings and duplicate payload keys are covered across 832 observed and 832 hook-free returns per extraction. ([E2575](../evidence/2575-avcam-makernote-history-order-and-complete-parent-returns.md))
+- **C2583** `OFFLINE` The original short and long history sorters return the expected typed payload order for every ordering of up to three unsigned keys. Both extracts reproduce 832 observed and 832 hook-free parent returns, including publication of the sorted fields. ([E2583](../evidence/2583-avcam-makernote-three-slot-history-order-and-payloads.md))
 
 ### <a id="img-yc-coring"></a>YC coring output parameters
 
@@ -727,6 +728,9 @@ Current knowledge:
 - **C2449** `OFFLINE` Two EXIF trailer writers return with all 390 destination bytes checked for one or two records with the virtual geometry flag clear. Each extraction produces 32 original returns. ([E2449](../evidence/2449-avcam-populated-exif-trailer-records.md))
 - **C2451** `OFFLINE` All four EXIF wrappers construct their 94-byte prefixes and enable virtual geometry dispatch for a populated list. Each extraction reproduces 64 populated handoffs and 16 complete zero-face returns. ([E2451](../evidence/2451-avcam-populated-exif-wrapper-geometry-handoff.md))
 - **C2469** `OFFLINE` Both EXIF writers scale three of four copied frame halfwords and store the second, first, third and third results. Per extract, 252 prepared groups reproduced 2,016 ordered byte writes, including independent zero-dimension defaults. Stock list payload provenance remains open. ([E2469](../evidence/2469-avcam-enabled-exif-face-rectangle-encoding.md))
+- **C2580** `OFFLINE` The stock pool initializer, frame copy and linked-list insertion supply concrete face objects to the Oneshot trailer and both wrappers. All 390 output bytes are checked through native return for the tested type-zero metadata. ([E2580](../evidence/2580-avcam-oneshot-face-list-population-and-exif-metadata.md))
+- **C2582** `OFFLINE` The stock metadata updater selects a linked face by its sequence ID, copies its 40-byte attribute record and produces type two. For both geometry-flag settings the writer or its wrappers return all 390 expected bytes across 72 cases per extract and observation profile. ([E2582](../evidence/2582-avcam-oneshot-exif-face-attributes-and-score.md))
+- **C2584** `OFFLINE` The native Oneshot updater, marker classifier, trailer writer and two original wrapper calls return the expected full 390-byte records for mixed face types 0, 1 and 2. The tested corpus covers full population and independent width and height defaults. ([E2584](../evidence/2584-avcam-oneshot-exif-three-record-types-and-wrapper-returns.md))
 
 ### <a id="img-proxy-geometry-report"></a>Proxy image geometry report
 
@@ -1054,7 +1058,7 @@ Current knowledge:
 
 - **C0812-2** `OFFLINE` All 20 ZV-E10 2.03 .data/vtable slot pointers in ZVE10-Plugin zvp_craw_shm.h match local ZV-E10 2.03 av-cam.bin (20/20, image end 0x646430AC). The 8 corresponding class/module strings (SplitEEController, EEController, SplitCapController, Sequence_Movie.cpp, RdcW0, RdcW1, CamAif, hsMovieRec) are present in ILCE-6400 2.00 (0x63EA1C63..0x63F163AC, end 0x645ACE98) and ILCE-6400A 1.01 (0x63EBB986..0x63F30483, end 0x645D106C) at build-specific VMAs. ([E0812](../evidence/0812-zve10-plugin-cxd90045-cross-body-contract-verification.md))
 
-## Record index (695 files)
+## Record index (699 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -1669,6 +1673,10 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E2577](../evidence/2577-avcam-autofocus-sample-vote-through-rectangle-extent-decision.md) |  | Autofocus rectangle extent decision at five photographic callers |  | Set `IMAGE_A` and `IMAGE_B` to two separate extractions of the stock ILCE-6400 v2.00 image. Both have 16,674,456 bytes and SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`, loaded at `0x635c6000 |
 | [E2578](../evidence/2578-avcam-autofocus-candidate-selection-and-rectangle-publication.md) |  | Autofocus candidate containment, nearest center and result publication |  | Set `IMAGE_A` and `IMAGE_B` to two separate extractions of the stock ILCE-6400 v2.00 image. Both have 16,674,456 bytes and SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`, loaded at `0x635c6000 |
 | [E2579](../evidence/2579-avcam-lens-shading-calibration-thresholds-and-auxiliary-records.md) |  | Lens-shading calibration thresholds and auxiliary record publication |  | Set `IMAGE_A` and `IMAGE_B` to two separate extractions of the stock ILCE-6400 v2.00 image. Both have 16,674,456 bytes and SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`, loaded at `0x635c6000 |
+| [E2580](../evidence/2580-avcam-oneshot-face-list-population-and-exif-metadata.md) |  | Stock Oneshot face-list population and the 390-byte EXIF records |  | Set `IMAGE_A` and `IMAGE_B` to two separate extractions of the stock ILCE-6400 v2.00 image. Both have 16,674,456 bytes and SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`, loaded at `0x635c6000 |
+| [E2582](../evidence/2582-avcam-oneshot-exif-face-attributes-and-score.md) |  | Oneshot face attribute selection and type-two EXIF records |  | Set `IMAGE_A` and `IMAGE_B` to two separate extractions of the stock ILCE-6400 v2.00 image. Both have 16,674,456 bytes and SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`, loaded at `0x635c6000 |
+| [E2583](../evidence/2583-avcam-makernote-three-slot-history-order-and-payloads.md) |  | Exact payload ordering in both three-slot MakerNote histories |  | The short native body executes 77 instruction starts and the long body 75. Unvisited starts are associated with the larger-partition branches following the byte-span comparisons against `0x53` for 28-byte records and `0x / Set `IMAGE_A` and `IMAGE_B` to two separate extractions of the stock ILCE-6400 v2.00 image. Both have 16,674,456 bytes and SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`, loaded at `0x635c6000 |
+| [E2584](../evidence/2584-avcam-oneshot-exif-three-record-types-and-wrapper-returns.md) |  | Three Oneshot face types and complete EXIF wrapper returns |  | Set `IMAGE_A` and `IMAGE_B` to two separate extractions of the stock ILCE-6400 v2.00 image. Both have 16,674,456 bytes and SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`, loaded at `0x635c6000 |
 | [E5000](../evidence/5000-avcam-s2c-mif-pages-and-isp-contracts.md) | 2026-11-29 | S2C MIF0/MIF1 register pages (`0xF3122000`, `0xF3123000`) and 13 ISP/checker function contracts |  |  |
 | [E5001](../evidence/5001-avcam-s2c-aif-pqd-pages-and-trk-contracts.md) | 2026-11-29 | S2C AIF0/AIF1 (`0xF3002000`, `0xF3102000`) & PQD0/PQD1 (`0xF3015000`, `0xF3115000`) register contracts and 9 S2C functions |  |  |
 | [E5002](../evidence/5002-avcam-s2c-iif-arc-and-camcore-subblock-contracts.md) | 2026-11-29 | S2C IIF0/IIF1 (`0xF3120000`, `0xF3121000`), ARC0/ARC1 (`0xF3011000`, `0xF3111000`), & CamCore Sub-Block (`0xF300C000`, `0xF300D000`) Contracts and 8 S2C Functions |  |  |

@@ -1125,6 +1125,10 @@ snapshot or its recorded test count.
 | [E2577](2577-avcam-autofocus-sample-vote-through-rectangle-extent-decision.md) | 2026-12-03 | Autofocus rectangle extent decision at five photographic callers |
 | [E2578](2578-avcam-autofocus-candidate-selection-and-rectangle-publication.md) | 2026-12-03 | Autofocus candidate containment, nearest center and result publication |
 | [E2579](2579-avcam-lens-shading-calibration-thresholds-and-auxiliary-records.md) | 2026-12-03 | Lens-shading calibration thresholds and auxiliary record publication |
+| [E2580](2580-avcam-oneshot-face-list-population-and-exif-metadata.md) | 2026-12-03 | Stock Oneshot face-list population and the 390-byte EXIF records |
+| [E2582](2582-avcam-oneshot-exif-face-attributes-and-score.md) | 2026-12-03 | Oneshot face attribute selection and type-two EXIF records |
+| [E2583](2583-avcam-makernote-three-slot-history-order-and-payloads.md) | 2026-12-03 | Exact payload ordering in both three-slot MakerNote histories |
+| [E2584](2584-avcam-oneshot-exif-three-record-types-and-wrapper-returns.md) | 2026-12-03 | Three Oneshot face types and complete EXIF wrapper returns |
 | [E1790](1790-avcam-main-yc-jpeg-request.md) | 2026-11-28 | Two original JPEG selectors and an exact source-format correction for the Main YC registrar. |
 | [E1789](1789-avcam-apsc-and-frame-size-crop.md) | 2026-11-28 | Original crop computation, checker gates and three named camera-setting diagnostics. |
 | [E1788](1788-avcam-color-lut-and-gamma-inverse.md) | 2026-11-28 | Original per-node color LUT packing and local inverse gamma interpolation against independent scalar formulas. |

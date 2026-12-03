@@ -1346,7 +1346,8 @@
         "C2409",
         "C2450",
         "C2454",
-        "C2575"
+        "C2575",
+        "C2583"
       ],
       "inactive_claims": []
     },
@@ -1527,7 +1528,10 @@
         "C386",
         "C2449",
         "C2451",
-        "C2469"
+        "C2469",
+        "C2580",
+        "C2582",
+        "C2584"
       ],
       "inactive_claims": []
     },
@@ -4029,7 +4033,11 @@
         "C796",
         "C797",
         "C798",
-        "C799"
+        "C799",
+        "C800",
+        "C802",
+        "C803",
+        "C804"
       ],
       "inactive_claims": [
         "R06",
@@ -27836,6 +27844,70 @@
         "status": "verified-offline"
       }
     ],
+    "E2580": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2580",
+        "file": "2580-avcam-oneshot-face-list-population-and-exif-metadata.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C800",
+        "file": "2580-avcam-oneshot-face-list-population-and-exif-metadata.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2582": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2582",
+        "file": "2582-avcam-oneshot-exif-face-attributes-and-score.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C802",
+        "file": "2582-avcam-oneshot-exif-face-attributes-and-score.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2583": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2583",
+        "file": "2583-avcam-makernote-three-slot-history-order-and-payloads.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C803",
+        "file": "2583-avcam-makernote-three-slot-history-order-and-payloads.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2584": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2584",
+        "file": "2584-avcam-oneshot-exif-three-record-types-and-wrapper-returns.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C804",
+        "file": "2584-avcam-oneshot-exif-three-record-types-and-wrapper-returns.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2701": [
       {
         "area": "qemu-a6400",
@@ -41248,6 +41320,22 @@
       "qemu-a6400"
     ],
     "2579-avcam-lens-shading-calibration-thresholds-and-auxiliary-records.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2580-avcam-oneshot-face-list-population-and-exif-metadata.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2582-avcam-oneshot-exif-face-attributes-and-score.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2583-avcam-makernote-three-slot-history-order-and-payloads.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2584-avcam-oneshot-exif-three-record-types-and-wrapper-returns.md": [
       "imaging-pipeline",
       "qemu-a6400"
     ],

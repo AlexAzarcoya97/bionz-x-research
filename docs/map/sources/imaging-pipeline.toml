@@ -677,6 +677,10 @@ records = [
   "E2577",
   "E2578",
   "E2579",
+  "E2580",
+  "E2582",
+  "E2583",
+  "E2584",
 ]
 
 [[entity]]
@@ -5505,3 +5509,31 @@ entities = ["img.yc-parameters"]
 status = "verified-offline"
 text = "Two original shading calls verify classifier thresholds, 32-cell coefficient rows, four output banks and four auxiliary record layouts. Each stock extraction produced 1,494 observed and 1,494 hook-free returns across two independent fixture sets."
 evidence = ["E2579"]
+
+[[claim]]
+id = "C2580"
+entities = ["img.fc-exif-trailer"]
+status = "verified-offline"
+text = "The stock pool initializer, frame copy and linked-list insertion supply concrete face objects to the Oneshot trailer and both wrappers. All 390 output bytes are checked through native return for the tested type-zero metadata."
+evidence = ["E2580"]
+
+[[claim]]
+id = "C2582"
+entities = ["img.fc-exif-trailer"]
+status = "verified-offline"
+text = "The stock metadata updater selects a linked face by its sequence ID, copies its 40-byte attribute record and produces type two. For both geometry-flag settings the writer or its wrappers return all 390 expected bytes across 72 cases per extract and observation profile."
+evidence = ["E2582"]
+
+[[claim]]
+id = "C2583"
+entities = ["img.fc-makernote"]
+status = "verified-offline"
+text = "The original short and long history sorters return the expected typed payload order for every ordering of up to three unsigned keys. Both extracts reproduce 832 observed and 832 hook-free parent returns, including publication of the sorted fields."
+evidence = ["E2583"]
+
+[[claim]]
+id = "C2584"
+entities = ["img.fc-exif-trailer"]
+status = "verified-offline"
+text = "The native Oneshot updater, marker classifier, trailer writer and two original wrapper calls return the expected full 390-byte records for mixed face types 0, 1 and 2. The tested corpus covers full population and independent width and height defaults."
+evidence = ["E2584"]
