@@ -18,6 +18,7 @@ records = [
   "E0575-E0577",
   "E0592",
   "E9101-E9104",
+  "E9106",
   "E9203",
   "E0807",
   "E0811",
@@ -300,7 +301,8 @@ evidence = ["E0740"]
 [[claim]]
 id = "C18"
 entities = ["mod.open-gate-32", "mod.loader-v2"]
-status = "verified-offline"
+status = "retracted"
+superseded_by = "C9108"
 text = "OpenGate32.mod (9,788 B) and OpenGateSensor.mod (6,672 B) SMOD v2 + SMNU nested-submenu builds for ILCE-6400 (2.00 captured) and ILCE-6400A (1.01) expose three Sensor Gate tiers -- (0) 5.1K True 4K default keeping unbinned IMX284 Mode 16/17 (5064x3376 17.1 MP @ 24p/25p, stock FE <= 3445) & Mode 15 (4140x2760 11.4 MP @ 30p) supersampled into 3240x2160, (1) 6K Reg01 Full flipping col 11 reg 0x0001 0x41 -> 0x40 + dy=+624 (6000x4000) + S-Ele 0x603F -> 0xBF00 crash guard, and (2) Full-FOV 2K Mode 10 (0x44, 1996x1332 1.00x FOV) -- synchronized across ExlHelper, DMM, VPI, ZIMA DVENC, and libmpr.so (MprLibCore::EncOpen .text immediates + .rodata) with live SMNU reconfiguration and byte-exact OFF restoration, verified in real-firmware Unicorn and full-system sony-a6400 QEMU."
 evidence = ["E0741"]
 
@@ -474,3 +476,24 @@ state = "open"
 entities = ["mod.wifisync"]
 evidence = ["E2760"]
 next = "The pre-suspend teardown through im.elf's /sys/power/state writer is proposed with the WiFiSync code; a test build synced about 400 photos and resumed after a real sleep on an ILCE-6400 8.2.5.7 (owner observation, no /log captured). Capture /log (presuspends, wakes, last_presuspend_rc) across one supervised sleep, and measure the delay the teardown adds before the suspend write."
+
+[[claim]]
+id = "C9106"
+entities = ["mod.open-gate-32"]
+status = "verified-offline"
+text = "The HD instruction Open Gate rewrites to Mode 10 (0x44) is each movie selector's catch-all fallback: the last instruction after a compare chain, reached by every non-4K call that matches no special case. ILCE-6100 1.00: 24p 0x03909ED0 (movs r0,#7), 25p 0x0390A002 and 30p 0x03D4DB2E (movs r0,#5); ILCE-6400 2.00 captured 30p 0x03D4DAC8, instruction-for-instruction the a6100 tail. A byte patch there cannot be limited to 24p/25p/30p. Which frame rates reach each fallback was not traced; C495 places stock 59.94p on Mode 11, which an earlier session matched to key 0x05 (not re-derived)."
+evidence = ["E9106"]
+
+[[claim]]
+id = "C9107"
+entities = ["mod.open-gate-32"]
+status = "verified-physical"
+text = "HD routed to Mode 10 failed on both bodies tried: on an ILCE-6100 1.00 with an earlier test build, 1080p 59.94 with the mod ON gave wrong colours in live view and in the file (owner observation, no log in the repository); on an ILCE-6400 it tore the live view and the camera became unreachable at record start (E0813)."
+evidence = ["E9106", "E0813:a6400-camera-lab"]
+
+[[claim]]
+id = "C9108"
+entities = ["mod.open-gate-32", "mod.loader-v2"]
+status = "verified-offline"
+text = "OpenGate32.mod / OpenGateSensor.mod after E9106: Movie Scope defaults to 4K Only on every body (HD options remain, labelled experimental; Mod Loader v2 does not persist submenu values, so no saved index changes meaning); Sony's S-Ele restart (0x603F) is never patched, so a sensor setting that fails reboots the camera; the ILCE-6100 1.00 target is restored and refuses to patch unless /version.txt starts with 38115_ and av-cam.bin header words +0x48/+0xC0/+0xC4 match (the +0xB8/+0xBC words are shared with ILCE-6400 2.00 captured). Synthetic and real-firmware Unicorn only; the ILCE-6100 target is untested on hardware and no ILCE-6100 binary is committed. Supersedes C18 (S-Ele NOP and HD-by-default)."
+evidence = ["E9106"]
