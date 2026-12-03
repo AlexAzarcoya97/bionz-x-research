@@ -58,6 +58,16 @@ def _a6100_mod_dir() -> Path | None:
     return out
 
 
+def _smnu_defaults(mod: bytes) -> Dict[str, int]:
+    """Default option index per SMNU item (layout: tools/research/pack_mod_v2.pack_submenu_table)."""
+    off = mod.rfind(b"SMNU")
+    out = {}
+    for i in range(mod[off + 4]):
+        item = off + 12 + i * 136
+        out[mod[item + 4 : item + 28].rstrip(b"\0").decode("ascii")] = mod[item + 1]
+    return out
+
+
 AVCAM_ORIL_BASE = 0x635C6000
 AVCAM_PHYS_BASE = 0x035C6000
 AVCAM_VA_TO_PA = 0x60000000
@@ -784,6 +794,8 @@ class TestOpenGateModPackagingAndSyntheticUnicorn(unittest.TestCase):
                 info32 = parse_smod(og32, filename="OpenGate32.mod")
                 self.assertEqual((info32.version, info32.name, info32.hook_count), (2, "Open Gate 3:2", 0))
                 self.assertTrue(info32.flags & 0x20)
+                # HD Mode-10 routing is opt-in: Movie Scope defaults to 1 = 4K Only.
+                self.assertEqual(_smnu_defaults(og32)["Movie Scope"], 1)
 
                 corrupt = bytearray(og32)
                 corrupt[-1] ^= 0x5A
@@ -794,6 +806,7 @@ class TestOpenGateModPackagingAndSyntheticUnicorn(unittest.TestCase):
                 infos = parse_smod(ogs, filename="OpenGateSensor.mod")
                 self.assertEqual((infos.version, infos.name, infos.hook_count), (2, "Open Gate Sensor", 0))
                 self.assertTrue(infos.flags & 0x20)
+                self.assertEqual(_smnu_defaults(ogs)["Movie Scope"], 1)
 
     def test_full_smnu_matrix_and_relocatability_at_two_bases(self) -> None:
         for target_id, coords, mod_dir in self._mod_dirs():
@@ -802,9 +815,20 @@ class TestOpenGateModPackagingAndSyntheticUnicorn(unittest.TestCase):
                 with self.subTest(target=target_id, mod_base=hex(mod_base)):
                     h = SyntheticModHarness(mod_bytes, coords, mod_base=mod_base, mpr_base=mpr_base)
 
-                    # 1. Default cfg = (0: 5.1K True 4K, 0: Native 3:2 4K, 0: 24p, 0: 4K+HD)
-                    h.set_cfg(0, 0, 0, 0)
+                    # 0. Default cfg = (0: 5.1K True 4K, 0: Native 3:2 4K, 0: 24p, 1: 4K Only)
+                    hd_sites = (coords.pa_sel24_hd, coords.pa_sel25_hd, coords.pa_sel30_hd)
+                    hd_stock = [h.r16(pa) for pa in hd_sites]
+                    h.set_cfg(0, 0, 0, 1)
                     h.call_entry(h.on_off, 1)
+                    self.assertEqual(h.read_bss_state()["error_code"], 0)
+                    self.assertEqual(h.r16(coords.pa_sel24_4k), 0x201F)
+                    self.assertEqual(h.r32(coords.pa_dmm_0 + 4 * 24 + 0x00), 3240)
+                    # HD catch-all selectors stay stock by default (they also carry 50p/60p/120p).
+                    self.assertEqual([h.r16(pa) for pa in hd_sites], hd_stock)
+
+                    # 1. Opt-in cfg = (0: 5.1K True 4K, 0: Native 3:2 4K, 0: 24p, 0: 4K+HD)
+                    h.set_cfg(0, 0, 0, 0)
+                    h.call_entry(h.cfg_off, 2)
                     st = h.read_bss_state()
                     self.assertEqual((st["error_code"], st["active"], st["last_mpr_base"]), (0, 1, mpr_base))
                     # 4K stays on unbinned Mode 16/17/15 (5064x3376 / 4140x2760), FE[6]/FE[9] stay stock <= 3445!
