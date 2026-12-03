@@ -29,6 +29,10 @@ const everyCameraId = [
   ('a6fb59f6', 'ILCE-6400A', '1.01', '8.2.7.6', 'ilce_6400a', 'ilce_6400a'),
   ('a6442ad5', 'ILCE-6100', '', '8.2.6.0', 'ilce_6100', 'ilce_6100'),
   ('a6e7a869', 'ILCE-7RM3A', '', '8.2.6.0', 'ilce_7rm3a', null),
+  ('a6442d46', 'ILCE-6600', '1.10', '8.2.6.0', 'ilce_6600', 'ilce_6600'),
+  ('a6e50571', 'ILCE-7M3', '4.04', '8.2.7.6', 'ilce_7m3', 'ilce_7m3'),
+  ('a6c9765c', 'ILCE-7C', '2.00', '8.2.6.0', 'ilce_7c', 'ilce_7c'),
+  ('a6ead6ce', 'ZV-E10', '2.02', '8.2.7.6', 'zv_e10', 'zv_e10'),
 ];
 
 void main() {
@@ -44,6 +48,10 @@ void main() {
           'ilce_6400a',
           'ilce_6100',
           'ilce_7rm3a',
+          'ilce_6600',
+          'ilce_7m3',
+          'ilce_7c',
+          'zv_e10',
         ]),
       );
       expect(byTarget, hasLength(CameraIdentities.packages.length));
@@ -55,6 +63,10 @@ void main() {
       expect(byTarget['ilce_6400a']!.formerCameraIds, ['a6fb59f6']);
       expect(byTarget['ilce_6100']!.cameraId, 'a6442ad5');
       expect(byTarget['ilce_7rm3a']!.cameraId, 'a6e7a869');
+      expect(byTarget['ilce_6600']!.cameraId, 'a6442d46');
+      expect(byTarget['ilce_7m3']!.cameraId, 'a6e50571');
+      expect(byTarget['ilce_7c']!.cameraId, 'a6c9765c');
+      expect(byTarget['zv_e10']!.cameraId, 'a6ead6ce');
       String legacyId(String fnv) =>
           (0xA6400000 | (int.parse(fnv, radix: 16) & 0x00FFFFFF))
               .toRadixString(16)
@@ -458,14 +470,15 @@ void main() {
     test('each listed body it names becomes the chosen camera', () async {
       for (final (id, _, _, _, _, body) in everyCameraId) {
         final store = MemorySetupStore(
-          const SetupState(completed: true, cameraModel: 'zv_e10'),
+          // A listed body no WiFiSync package names.
+          const SetupState(completed: true, cameraModel: 'ilce_6000'),
         );
         final setup = SetupController(
           store: store,
           initial: await store.load(),
         );
         expect(setup.noteDetected(wifi(id, at: 1)), body != null, reason: id);
-        expect(setup.camera.id, body ?? 'zv_e10', reason: id);
+        expect(setup.camera.id, body ?? 'ilce_6000', reason: id);
         expect(setup.detected!.cameraId, id);
       }
     });
