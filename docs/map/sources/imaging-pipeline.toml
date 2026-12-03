@@ -653,6 +653,7 @@ records = [
   "E2654",
   "E2655",
   "E2656",
+  "E2657",
 ]
 
 [[entity]]
@@ -1063,6 +1064,20 @@ kind = "function"
 name = "YC shading mode predicate"
 aliases = ["0x63957f88"]
 summary = "Tests the enable and mode bytes used by the two ordinary photographic callers."
+
+[[entity]]
+id = "img.grid-weighted-color-coordinate-strategy"
+kind = "function"
+name = "Grid-weighted color-coordinate strategy"
+aliases = ["0x63d9639a", "0x63d96398"]
+summary = "Blends a score from 99 sample cells with a source weight and returns the limited coordinate pair."
+
+[[entity]]
+id = "img.direct-weight-color-coordinate-strategy"
+kind = "function"
+name = "Direct-weight color-coordinate strategy"
+aliases = ["0x63d96420", "0x63d9641e"]
+summary = "Uses the input weight byte to blend coordinates before the radius limiter."
 
 [[claim]]
 id = "C01"
@@ -5537,3 +5552,10 @@ entities = ["img.yc-parameters", "img.yc-mode-predicate"]
 status = "verified-offline"
 text = "All 256 enable bytes and five ordinary modes reproduce both original caller branches. With enable one, modes 1, 2, 4 and 5 return one. Mode 3 and every disabled case return zero."
 evidence = ["E2656"]
+
+[[claim]]
+id = "C2657"
+entities = ["img.color-strategy-record", "img.grid-weighted-color-coordinate-strategy", "img.direct-weight-color-coordinate-strategy"]
+status = "verified-offline"
+text = "The stock selector invokes two color-coordinate strategies from three caller windows. Selector 7 blends a score from 99 sample cells with a source weight. Selector 2 uses the source byte directly. Both reproduce the limited coordinate and all three original dispatcher stores."
+evidence = ["E2657"]

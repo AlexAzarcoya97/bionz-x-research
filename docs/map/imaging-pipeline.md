@@ -4,7 +4,7 @@
 
 - **Scope:** av-cam CC 3D LUT and gamma, the Arrivederci/ARRI color work, debayer/PSF/detail stages, RAW develop, IMX284, CXD90045 DFE sensor front-end (DrvSGC0, SyncSeq, DfeTop, SLVS-EC, RdcW0), Open Gate and high-bit-depth paths, AIF DMA, the RCRAW probes, and the candidate mobile GPU 36-exposure ARW roll pipelines (SpektraFilm and fotufilm-engine).
 - **Evidence span:** see record index; last reviewed 2026-12-01.
-- **Deep review:** 0 of 671 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 0 of 672 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -989,6 +989,7 @@ Aliases: `0x63af6408`
 Current knowledge:
 
 - **C2613** `OFFLINE` All 256 selector bytes are checked at four stock color callers. The 24 supported layouts return the exact packed strategy record, and rejected values stop before the original diagnostic calls. ([E2613](../evidence/2613-avcam-packed-color-strategy-record-selection.md))
+- **C2657** `OFFLINE` The stock selector invokes two color-coordinate strategies from three caller windows. Selector 7 blends a score from 99 sample cells with a source weight. Selector 2 uses the source byte directly. Both reproduce the limited coordinate and all three original dispatcher stores. ([E2657](../evidence/2657-avcam-photographic-color-coordinate-strategies-through-limiter-and-publication.md))
 
 ### <a id="img-binary64-add"></a>Photometric binary64 addition and subtraction
 
@@ -1350,6 +1351,30 @@ Current knowledge:
 
 - **C2656** `OFFLINE` All 256 enable bytes and five ordinary modes reproduce both original caller branches. With enable one, modes 1, 2, 4 and 5 return one. Mode 3 and every disabled case return zero. ([E2656](../evidence/2656-avcam-ordinary-yc-shading-mode-selector-at-both-callers.md))
 
+### <a id="img-grid-weighted-color-coordinate-strategy"></a>Grid-weighted color-coordinate strategy
+
+`img.grid-weighted-color-coordinate-strategy` | function
+
+Blends a score from 99 sample cells with a source weight and returns the limited coordinate pair.
+
+Aliases: `0x63d9639a`, `0x63d96398`
+
+Current knowledge:
+
+- **C2657** `OFFLINE` The stock selector invokes two color-coordinate strategies from three caller windows. Selector 7 blends a score from 99 sample cells with a source weight. Selector 2 uses the source byte directly. Both reproduce the limited coordinate and all three original dispatcher stores. ([E2657](../evidence/2657-avcam-photographic-color-coordinate-strategies-through-limiter-and-publication.md))
+
+### <a id="img-direct-weight-color-coordinate-strategy"></a>Direct-weight color-coordinate strategy
+
+`img.direct-weight-color-coordinate-strategy` | function
+
+Uses the input weight byte to blend coordinates before the radius limiter.
+
+Aliases: `0x63d96420`, `0x63d9641e`
+
+Current knowledge:
+
+- **C2657** `OFFLINE` The stock selector invokes two color-coordinate strategies from three caller windows. Selector 7 blends a score from 99 sample cells with a source weight. Selector 2 uses the source byte directly. Both reproduce the limited coordinate and all three original dispatcher stores. ([E2657](../evidence/2657-avcam-photographic-color-coordinate-strategies-through-limiter-and-publication.md))
+
 ### <a id="img-opengate-user-space-gates"></a>Open Gate user-space recording gates and XAVC S muxer
 
 `img.opengate-user-space-gates` | process
@@ -1417,7 +1442,7 @@ Current knowledge:
 
 - **C0812-2** `OFFLINE` All 20 ZV-E10 2.03 .data/vtable slot pointers in ZVE10-Plugin zvp_craw_shm.h match local ZV-E10 2.03 av-cam.bin (20/20, image end 0x646430AC). The 8 corresponding class/module strings (SplitEEController, EEController, SplitCapController, Sequence_Movie.cpp, RdcW0, RdcW1, CamAif, hsMovieRec) are present in ILCE-6400 2.00 (0x63EA1C63..0x63F163AC, end 0x645ACE98) and ILCE-6400A 1.01 (0x63EBB986..0x63F30483, end 0x645D106C) at build-specific VMAs. ([E0812](../evidence/0812-zve10-plugin-cxd90045-cross-body-contract-verification.md))
 
-## Record index (671 files)
+## Record index (672 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -2008,6 +2033,7 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E2654](../evidence/2654-avcam-yc-shading-coordinator-descriptors-and-native-result.md) |  | YC shading descriptor widths and coordinator return values |  | Set `IMAGE_A` and `IMAGE_B` to two separate extractions of the stock ILCE-6400 v2.00 image. Both have 16,674,456 bytes and SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`, loaded at `0x635c6000 |
 | [E2655](../evidence/2655-avcam-yc-shading-synchronous-handoff-and-asynchronous-mode-selection.md) |  | Synchronous and asynchronous YC shading call selection |  | Set `IMAGE_A` and `IMAGE_B` to two separate extractions of the stock ILCE-6400 v2.00 image. Both have 16,674,456 bytes and SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`, loaded at `0x635c6000 |
 | [E2656](../evidence/2656-avcam-ordinary-yc-shading-mode-selector-at-both-callers.md) |  | Ordinary YC shading mode selection at both callers |  | Set `IMAGE_A` and `IMAGE_B` to two separate extractions of the stock ILCE-6400 v2.00 image. Both have 16,674,456 bytes and SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`, loaded at `0x635c6000 |
+| [E2657](../evidence/2657-avcam-photographic-color-coordinate-strategies-through-limiter-and-publication.md) |  | Photographic color-coordinate strategies through selection, limiter return and publication |  | Set `IMAGE_A` and `IMAGE_B` to two separate extractions of the stock ILCE-6400 v2.00 image. Both have 16,674,456 bytes and SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`, loaded at `0x635c6000 |
 | [E5000](../evidence/5000-avcam-s2c-mif-pages-and-isp-contracts.md) | 2026-11-29 | S2C MIF0/MIF1 register pages (`0xF3122000`, `0xF3123000`) and 13 ISP/checker function contracts |  |  |
 | [E5001](../evidence/5001-avcam-s2c-aif-pqd-pages-and-trk-contracts.md) | 2026-11-29 | S2C AIF0/AIF1 (`0xF3002000`, `0xF3102000`) & PQD0/PQD1 (`0xF3015000`, `0xF3115000`) register contracts and 9 S2C functions |  |  |
 | [E5002](../evidence/5002-avcam-s2c-iif-arc-and-camcore-subblock-contracts.md) | 2026-11-29 | S2C IIF0/IIF1 (`0xF3120000`, `0xF3121000`), ARC0/ARC1 (`0xF3011000`, `0xF3111000`), & CamCore Sub-Block (`0xF300C000`, `0xF300D000`) Contracts and 8 S2C Functions |  |  |

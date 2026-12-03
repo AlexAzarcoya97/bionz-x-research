@@ -1074,6 +1074,7 @@ records = [
   "E2654",
   "E2655",
   "E2656",
+  "E2657",
 ]
 
 [[entity]]
@@ -7954,3 +7955,10 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "All 256 enable bytes and five ordinary modes reproduce both original caller branches. With enable one, modes 1, 2, 4 and 5 return one. Mode 3 and every disabled case return zero."
 evidence = ["E2656"]
+
+[[claim]]
+id = "C2657"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The stock selector invokes two color-coordinate strategies from three caller windows. Selector 7 blends a score from 99 sample cells with a source weight. Selector 2 uses the source byte directly. Both reproduce the limited coordinate and all three original dispatcher stores."
+evidence = ["E2657"]

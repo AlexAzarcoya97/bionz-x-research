@@ -1834,7 +1834,8 @@
       ],
       "anchor": "imaging-pipeline.md#img-color-strategy-record",
       "active_claims": [
-        "C2613"
+        "C2613",
+        "C2657"
       ],
       "inactive_claims": []
     },
@@ -2266,6 +2267,36 @@
       "anchor": "imaging-pipeline.md#img-yc-mode-predicate",
       "active_claims": [
         "C2656"
+      ],
+      "inactive_claims": []
+    },
+    "img.grid-weighted-color-coordinate-strategy": {
+      "area": "imaging-pipeline",
+      "name": "Grid-weighted color-coordinate strategy",
+      "kind": "function",
+      "address": null,
+      "aliases": [
+        "0x63d9639a",
+        "0x63d96398"
+      ],
+      "anchor": "imaging-pipeline.md#img-grid-weighted-color-coordinate-strategy",
+      "active_claims": [
+        "C2657"
+      ],
+      "inactive_claims": []
+    },
+    "img.direct-weight-color-coordinate-strategy": {
+      "area": "imaging-pipeline",
+      "name": "Direct-weight color-coordinate strategy",
+      "kind": "function",
+      "address": null,
+      "aliases": [
+        "0x63d96420",
+        "0x63d9641e"
+      ],
+      "anchor": "imaging-pipeline.md#img-direct-weight-color-coordinate-strategy",
+      "active_claims": [
+        "C2657"
       ],
       "inactive_claims": []
     },
@@ -4444,7 +4475,8 @@
         "C2651",
         "C2654",
         "C2655",
-        "C2656"
+        "C2656",
+        "C2657"
       ],
       "inactive_claims": [
         "R06",
@@ -27858,6 +27890,22 @@
         "status": "verified-offline"
       }
     ],
+    "E2657": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2657",
+        "file": "2657-avcam-photographic-color-coordinate-strategies-through-limiter-and-publication.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C2657",
+        "file": "2657-avcam-photographic-color-coordinate-strategies-through-limiter-and-publication.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2701": [
       {
         "area": "qemu-a6400",
@@ -41171,6 +41219,10 @@
       "qemu-a6400"
     ],
     "2656-avcam-ordinary-yc-shading-mode-selector-at-both-callers.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2657-avcam-photographic-color-coordinate-strategies-through-limiter-and-publication.md": [
       "imaging-pipeline",
       "qemu-a6400"
     ],
