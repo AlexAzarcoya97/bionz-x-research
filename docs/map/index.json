@@ -5227,7 +5227,10 @@
         "C981",
         "C982",
         "C983",
-        "C8862"
+        "C8862",
+        "C8863",
+        "C8864",
+        "C8865"
       ],
       "inactive_claims": []
     },
@@ -18220,6 +18223,36 @@
         "kind": "frontier",
         "id": "F01",
         "file": "0822-ilce-7rm4a-ilce-6400-arw-strip-is-fe-aif-craw2-buffer.md"
+      }
+    ],
+    "E0823": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C818",
+        "file": "0823-ilce-7rm4a-second-press-cold-card-playback-and-movie.md",
+        "status": "open"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C8863",
+        "file": "0823-ilce-7rm4a-second-press-cold-card-playback-and-movie.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C8864",
+        "file": "0823-ilce-7rm4a-second-press-cold-card-playback-and-movie.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C8865",
+        "file": "0823-ilce-7rm4a-second-press-cold-card-playback-and-movie.md",
+        "status": "open"
       }
     ],
     "E1777": [
@@ -47962,6 +47995,9 @@
       "qemu-a6400"
     ],
     "0822-ilce-7rm4a-ilce-6400-arw-strip-is-fe-aif-craw2-buffer.md": [
+      "qemu-a6400"
+    ],
+    "0823-ilce-7rm4a-second-press-cold-card-playback-and-movie.md": [
       "qemu-a6400"
     ],
     "1777-avcam-compound-imaging-and-lens-correction.md": [
