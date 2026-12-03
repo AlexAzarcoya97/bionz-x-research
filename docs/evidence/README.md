@@ -1433,6 +1433,7 @@ snapshot or its recorded test count.
 | [E0348](0348-uvc-monitor-architecture-probe-and-reference-client.md) | 2026-11-11 | UVC-monitor architecture, read-only MSC snapshot, safe DMA probe and reference client |
 | [E0332](0332-sync-callback-delivery-first-invocation.md) | 2026-11-11 | Opt-in kernel-to-user sync callback delivery runs the original h4109 callback to completion |
 | [E8568](8568-libobj-o2b-mp4-tags.md) | 2026-12-02 | Shard O2B: five tags read in full, LOCATED -> DECOMPILED: CallbackPointForMprAcsr, MP4 (9 strings, 4 loader functions), MP4AVC, PARAMID_HAS_XAVC_ERROR, SetMp4CompositeConfig (8 functions, no count moves) |
+| [E8570](8570-libobj-o2a-model-factories-a.md) | 2026-12-02 | libObj.so shard O2A: the sixteen `Model*ToInstance` export factories (Caution, Cec, Cleaning, Clock, CompassCalibrate, Copy, CopyDiffExtDvd, CopyDiffExtStorage, CopySelect, CopySelectExtDvd, CreateAppStructure, CreateFolder, DaNeutral, Delete, DeleteFolder, Divide) and their constructor helpers read in full from the updater 2.00 image (`60ffd2b0...`), `LOCATED -> DECOMPILED`; nothing replayed. |
 
 ## Record format
 
