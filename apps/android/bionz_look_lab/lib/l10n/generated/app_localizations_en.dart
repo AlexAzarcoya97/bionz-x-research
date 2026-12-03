@@ -1197,7 +1197,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String obCameraFirmware(String firmware, String first, String second) {
-    return 'Firmware $firmware, both builds ($first and $second). Each build has its own WiFiSync package.';
+    return 'Firmware $firmware, both builds ($first and $second).';
   }
 
   @override
@@ -1222,8 +1222,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get obInstallTitle => 'Put WiFiSync on the camera';
 
   @override
-  String get obInstallBody =>
-      'From the phone: in the Mods tab, add WiFiSync under “Your own .mod files”. It goes away when you turn the camera off (a restart removes it), so add it again next time. Or install it from a computer.';
+  String obInstallBody(String mod) {
+    return 'From the phone: in the Mods tab, tick “$mod”, then tap Install. It goes away when you turn the camera off (a restart removes it), so install it again next time. Or install it from a computer.';
+  }
+
+  @override
+  String obInstallBodyComputer(String model) {
+    return 'From a computer, with the Mod Manager: the phone can\'t install mods on your $model yet.';
+  }
 
   @override
   String get obInstall1Title => 'Install the Mod Loader';
@@ -1457,27 +1463,18 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String obBuildMismatch(
-    String cameraBuild,
-    String packageBuild,
-    String target,
-  ) {
-    return 'Over USB the camera reads build $cameraBuild, but the WiFiSync it last ran was made for build $packageBuild: it will not switch on. Install the package for build $cameraBuild (target $target).';
+  String obBuildMismatch(String cameraBuild, String packageBuild) {
+    return 'Over USB the camera now reads build $cameraBuild; WiFiSync last ran on build $packageBuild. WiFiSync is not made for build $cameraBuild yet: it will not switch on.';
   }
 
   @override
-  String obBuildMismatchNoPackage(String cameraBuild, String packageBuild) {
-    return 'Over USB the camera reads build $cameraBuild, but the WiFiSync it last ran was made for build $packageBuild: it will not switch on. No WiFiSync package is made for build $cameraBuild yet.';
-  }
-
-  @override
-  String obInstallPackage(String build, String target) {
-    return 'Your camera runs build $build: use the WiFiSync package made for it (build target $target).';
+  String obInstallPackage(String build) {
+    return 'Your camera runs build $build: WiFiSync is made for it.';
   }
 
   @override
   String obInstallPackageAny(String firmware, String first, String second) {
-    return 'Firmware $firmware comes in two builds: $first, and $second, the one Sony\'s public updater installs. Each has its own WiFiSync package: take the one for your camera\'s build.';
+    return 'On this camera, WiFiSync is made for firmware $firmware, in both of its builds ($first and $second). Check the firmware version in the camera\'s menu.';
   }
 
   @override

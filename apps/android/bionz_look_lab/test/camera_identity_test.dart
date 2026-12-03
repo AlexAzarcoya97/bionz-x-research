@@ -356,19 +356,11 @@ void main() {
       expect(r.mismatch, isNull);
     });
 
-    test('a newer USB build than the package that ran is a mismatch', () {
+    test('a newer USB build WiFiSync has a profile for is no mismatch', () {
+      // One WiFiSync.mod serves 8.2.6.0 and 8.2.5.7.
       final r = CameraReadings(wifi: wifi('a6c5b626', at: 10), usb: usb8257);
-      final m = r.mismatch!;
-      expect(m.cameraBuild, '8.2.5.7');
-      expect(m.packageBuild, '8.2.6.0');
-      expect(m.neededTarget, 'ilce_6400_8257');
-      expect(
-        mismatchWarning(en, m),
-        'Over USB the camera reads build 8.2.5.7, but the WiFiSync it last ran '
-        'was made for build 8.2.6.0: it will not switch on. Install the '
-        'package for build 8.2.5.7 (target ilce_6400_8257).',
-      );
-      // The latest reading is the USB one, not mixed with the old package.
+      expect(r.mismatch, isNull);
+      // The latest reading is the USB one, not mixed with the old one.
       expect(r.latest!.build, '8.2.5.7');
     });
 
@@ -404,7 +396,7 @@ void main() {
       expect(r.latest!.build, '8.2.7.6');
     });
 
-    test('a camera build with no package says so', () {
+    test('a camera build with no WiFiSync profile is a mismatch', () {
       final r = CameraReadings(
         wifi: wifi('a6e41f02', at: 10),
         usb: CameraIdentities.fromUsb(
@@ -413,8 +405,15 @@ void main() {
           seenAtMs: 20,
         ),
       );
-      expect(r.mismatch!.neededTarget, isNull);
-      expect(mismatchWarning(en, r.mismatch), contains('No WiFiSync package'));
+      final m = r.mismatch!;
+      expect(m.cameraBuild, '8.2.9.9');
+      expect(m.packageBuild, '8.2.5.7');
+      expect(
+        mismatchWarning(en, m),
+        'Over USB the camera now reads build 8.2.9.9; WiFiSync last ran on '
+        'build 8.2.5.7. WiFiSync is not made for build 8.2.9.9 yet: it will '
+        'not switch on.',
+      );
     });
 
     test('are saved and read back; anything else reads as none', () {
