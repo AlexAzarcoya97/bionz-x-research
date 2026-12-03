@@ -1050,6 +1050,7 @@ records = [
   "E2620",
   "E2622",
   "E2623",
+  "E2626",
 ]
 
 [[entity]]
@@ -7762,3 +7763,10 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "The stock YC lens-shading helper resamples four 32-byte banks in descending index order. All 256 scale bytes produce the expected outputs at direct entry and through the four original calls."
 evidence = ["E2623"]
+
+[[claim]]
+id = "C2626"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "All 36 E6012 transitions entered batch 23 and five later ledgers repeated 34. Historical counts and the batch-37 reconciliation support one aggregate correction of plus 34 DECOMPILED and minus 34 SPEC_READY."
+evidence = ["E2626"]

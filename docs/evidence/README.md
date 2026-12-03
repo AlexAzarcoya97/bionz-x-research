@@ -1076,6 +1076,7 @@ snapshot or its recorded test count.
 | [E2620](2620-avcam-binary32-software-square-root-rounding-and-caller-conditions.md) | 2026-12-03 | Binary32 software square root and caller conditions |
 | [E2622](2622-avcam-panorama-block-alignment-containment-and-geometry-publication.md) | 2026-12-03 | Panorama block alignment, rectangle containment and geometry publication |
 | [E2623](2623-avcam-yc-lens-shading-curve-resampling.md) | 2026-12-03 | In-place resampling of four YC lens-shading curves |
+| [E2626](2626-avcam-reconcile-implicit-s4-function-upgrades.md) | 2026-12-03 | Reconcile 34 repeated S9R function promotions |
 | [E1790](1790-avcam-main-yc-jpeg-request.md) | 2026-11-28 | Two original JPEG selectors and an exact source-format correction for the Main YC registrar. |
 | [E1789](1789-avcam-apsc-and-frame-size-crop.md) | 2026-11-28 | Original crop computation, checker gates and three named camera-setting diagnostics. |
 | [E1788](1788-avcam-color-lut-and-gamma-inverse.md) | 2026-11-28 | Original per-node color LUT packing and local inverse gamma interpolation against independent scalar formulas. |

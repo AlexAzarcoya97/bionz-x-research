@@ -4140,7 +4140,8 @@
         "C2619",
         "C2620",
         "C2622",
-        "C2623"
+        "C2623",
+        "C2626"
       ],
       "inactive_claims": [
         "R06",
@@ -27177,6 +27178,15 @@
         "status": "verified-offline"
       }
     ],
+    "E2626": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C2626",
+        "file": "2626-avcam-reconcile-implicit-s4-function-upgrades.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2701": [
       {
         "area": "qemu-a6400",
@@ -40396,6 +40406,9 @@
     ],
     "2623-avcam-yc-lens-shading-curve-resampling.md": [
       "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2626-avcam-reconcile-implicit-s4-function-upgrades.md": [
       "qemu-a6400"
     ],
     "2701-avcam-sysv-ccnr-cmp-fill-replays.md": [
