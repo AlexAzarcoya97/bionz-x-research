@@ -1,4 +1,4 @@
-# E0817 — ILCE-7RM4A 1.13 in QEMU `sony-a7rm4a`: a shutter press runs the whole still-capture chain (both exposures, every flag-`0x16` wait met) with `STILL_CAPTURE`, `FE_DMAC_POLL` and the IIF1 model, and the camera returns to live view with one image in its buffer; no file is written to the card
+# E0819 — ILCE-7RM4A 1.13 in QEMU `sony-a7rm4a`: a shutter press runs the whole still-capture chain (both exposures, every flag-`0x16` wait met) with `STILL_CAPTURE`, `FE_DMAC_POLL` and the IIF1 model, and the camera returns to live view with one image in its buffer; no file is written to the card
 
 Date: 2026-12-02. Offline only: QEMU on a Linux host, boot inputs built from the public 1.13
 updater (E0812). The updater was read as data and never executed. No camera, physical SD card or

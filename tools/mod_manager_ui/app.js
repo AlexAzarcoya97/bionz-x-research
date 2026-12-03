@@ -183,6 +183,8 @@
       subEl.textContent = `USB Debugger Ready · MLv2: ${cam.mlv2_hook_state || "unknown"} · ${stagedCount} staged`;
     } else if (cam.state === "msc_verified") {
       subEl.textContent = "Mass Storage Ready · 1-Click will bootstrap debugger";
+    } else if (cam.state === "msc_sd_boot") {
+      subEl.textContent = "Mass Storage Ready · SD-Boot (MLV2.TAR)";
     } else if (cam.state === "msc_blocked") {
       subEl.textContent = `Blocked (${cam.bootstrap_mode})`;
     } else {
@@ -1387,7 +1389,7 @@
 
   function describeCamera(cam, switched) {
     const st = cam?.state || "offline";
-    if (st === "msc_verified" || st === "debugger_ready") {
+    if (st === "msc_verified" || st === "msc_sd_boot" || st === "debugger_ready") {
       const who = cam.practice ? "the practice camera" : (cam.model_name || "your Sony camera");
       return { ready: true, text: `\u2714 Found ${who}${cam.firmware_version && !cam.practice ? ` (firmware ${cam.firmware_version})` : ""}. Go to step 2.` };
     }

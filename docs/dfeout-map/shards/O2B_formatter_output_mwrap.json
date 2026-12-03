@@ -28,9 +28,11 @@
     {
       "id": "outsgc-routing",
       "description": "Ofmt_OutSgc output routing selector: Mwrap vs RdcW0 vs AIF destinations",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E8100"
+        "E8100",
+        "E8126",
+        "E8146"
       ]
     }
   ],
@@ -42,9 +44,10 @@
         "E4003",
         "E4006"
       ],
-      "state": "DECOMPILED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8102"
+        "E8102",
+        "E8126"
       ]
     },
     {
@@ -54,11 +57,12 @@
         "E4003",
         "E4006"
       ],
-      "state": "DECOMPILED",
+      "state": "SPEC_READY",
       "evidence": [
         "E4003",
         "E4006",
-        "E8100"
+        "E8100",
+        "E8126"
       ]
     }
   ],
@@ -73,9 +77,10 @@
         "0x00000000",
         "0x00000001"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8102"
+        "E8102",
+        "E8126"
       ]
     },
     {
@@ -85,9 +90,10 @@
       "writes": 0,
       "functions": 1,
       "constant_values": [],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8102"
+        "E8102",
+        "E8126"
       ]
     },
     {
@@ -97,9 +103,10 @@
       "writes": 2,
       "functions": 6,
       "constant_values": [],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8102"
+        "E8102",
+        "E8126"
       ]
     },
     {
@@ -111,9 +118,10 @@
       "constant_values": [
         "0x00000001"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8102"
+        "E8102",
+        "E8126"
       ]
     },
     {
@@ -123,9 +131,10 @@
       "writes": 0,
       "functions": 1,
       "constant_values": [],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8102"
+        "E8102",
+        "E8126"
       ]
     },
     {
@@ -135,9 +144,10 @@
       "writes": 1,
       "functions": 1,
       "constant_values": [],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8102"
+        "E8102",
+        "E8126"
       ]
     },
     {
@@ -147,9 +157,10 @@
       "writes": 3,
       "functions": 3,
       "constant_values": [],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8102"
+        "E8102",
+        "E8126"
       ]
     },
     {
@@ -159,9 +170,10 @@
       "writes": 2,
       "functions": 2,
       "constant_values": [],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8102"
+        "E8102",
+        "E8126"
       ]
     },
     {
@@ -171,9 +183,10 @@
       "writes": 0,
       "functions": 1,
       "constant_values": [],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8102"
+        "E8102",
+        "E8126"
       ]
     },
     {
@@ -185,9 +198,10 @@
       "constant_values": [
         "0x00000000"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8102"
+        "E8102",
+        "E8126"
       ]
     },
     {
@@ -200,9 +214,10 @@
         "0x00000000",
         "0x00000001"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8102"
+        "E8102",
+        "E8126"
       ]
     },
     {
@@ -212,9 +227,10 @@
       "writes": 0,
       "functions": 1,
       "constant_values": [],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8102"
+        "E8102",
+        "E8126"
       ]
     },
     {
@@ -224,9 +240,10 @@
       "writes": 2,
       "functions": 6,
       "constant_values": [],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8102"
+        "E8102",
+        "E8126"
       ]
     },
     {
@@ -238,9 +255,10 @@
       "constant_values": [
         "0x00000001"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8102"
+        "E8102",
+        "E8126"
       ]
     },
     {
@@ -250,9 +268,10 @@
       "writes": 0,
       "functions": 1,
       "constant_values": [],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8102"
+        "E8102",
+        "E8126"
       ]
     },
     {
@@ -262,9 +281,10 @@
       "writes": 1,
       "functions": 1,
       "constant_values": [],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8102"
+        "E8102",
+        "E8126"
       ]
     },
     {
@@ -274,9 +294,10 @@
       "writes": 3,
       "functions": 3,
       "constant_values": [],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8102"
+        "E8102",
+        "E8126"
       ]
     },
     {
@@ -286,9 +307,10 @@
       "writes": 2,
       "functions": 2,
       "constant_values": [],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8102"
+        "E8102",
+        "E8126"
       ]
     },
     {
@@ -298,9 +320,10 @@
       "writes": 0,
       "functions": 1,
       "constant_values": [],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8102"
+        "E8102",
+        "E8126"
       ]
     },
     {
@@ -312,9 +335,10 @@
       "constant_values": [
         "0x00000000"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8102"
+        "E8102",
+        "E8126"
       ]
     },
     {
@@ -897,9 +921,10 @@
         "0x00000000",
         "0x00000001"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8100"
+        "E8100",
+        "E8126"
       ]
     },
     {
@@ -909,9 +934,10 @@
       "writes": 2,
       "functions": 5,
       "constant_values": [],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8100"
+        "E8100",
+        "E8126"
       ]
     },
     {
@@ -923,9 +949,10 @@
       "constant_values": [
         "0x00000001"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8100"
+        "E8100",
+        "E8126"
       ]
     },
     {
@@ -935,9 +962,10 @@
       "writes": 0,
       "functions": 1,
       "constant_values": [],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8100"
+        "E8100",
+        "E8126"
       ]
     },
     {
@@ -950,9 +978,10 @@
         "0x00000000",
         "0x00000001"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8100"
+        "E8100",
+        "E8126"
       ]
     },
     {
@@ -962,9 +991,10 @@
       "writes": 0,
       "functions": 1,
       "constant_values": [],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8100"
+        "E8100",
+        "E8126"
       ]
     },
     {
@@ -977,9 +1007,10 @@
         "0x00000000",
         "0x00000001"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8100"
+        "E8100",
+        "E8126"
       ]
     },
     {
@@ -989,9 +1020,10 @@
       "writes": 2,
       "functions": 5,
       "constant_values": [],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8100"
+        "E8100",
+        "E8126"
       ]
     },
     {
@@ -1003,9 +1035,10 @@
       "constant_values": [
         "0x00000001"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8100"
+        "E8100",
+        "E8126"
       ]
     },
     {
@@ -1015,9 +1048,10 @@
       "writes": 0,
       "functions": 1,
       "constant_values": [],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8100"
+        "E8100",
+        "E8126"
       ]
     },
     {
@@ -1030,9 +1064,10 @@
         "0x00000000",
         "0x00000001"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8100"
+        "E8100",
+        "E8126"
       ]
     },
     {
@@ -1042,9 +1077,10 @@
       "writes": 0,
       "functions": 1,
       "constant_values": [],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8100"
+        "E8100",
+        "E8126"
       ]
     },
     {
@@ -1057,9 +1093,10 @@
         "0x00000000",
         "0x00000001"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8102"
+        "E8102",
+        "E8126"
       ]
     },
     {
@@ -1069,9 +1106,10 @@
       "writes": 0,
       "functions": 1,
       "constant_values": [],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8102"
+        "E8102",
+        "E8126"
       ]
     },
     {
@@ -1081,9 +1119,10 @@
       "writes": 2,
       "functions": 6,
       "constant_values": [],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8102"
+        "E8102",
+        "E8126"
       ]
     },
     {
@@ -1095,9 +1134,10 @@
       "constant_values": [
         "0x00000001"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8102"
+        "E8102",
+        "E8126"
       ]
     },
     {
@@ -1107,9 +1147,10 @@
       "writes": 0,
       "functions": 1,
       "constant_values": [],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8102"
+        "E8102",
+        "E8126"
       ]
     },
     {
@@ -1119,9 +1160,10 @@
       "writes": 1,
       "functions": 1,
       "constant_values": [],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8102"
+        "E8102",
+        "E8126"
       ]
     },
     {
@@ -1131,9 +1173,10 @@
       "writes": 3,
       "functions": 3,
       "constant_values": [],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8102"
+        "E8102",
+        "E8126"
       ]
     },
     {
@@ -1143,9 +1186,10 @@
       "writes": 2,
       "functions": 2,
       "constant_values": [],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8102"
+        "E8102",
+        "E8126"
       ]
     },
     {
@@ -1155,9 +1199,10 @@
       "writes": 0,
       "functions": 1,
       "constant_values": [],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8102"
+        "E8102",
+        "E8126"
       ]
     },
     {
@@ -1169,9 +1214,10 @@
       "constant_values": [
         "0x00000000"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8102"
+        "E8102",
+        "E8126"
       ]
     }
   ],
@@ -1190,9 +1236,10 @@
       "bases": 0,
       "direct_callers": 0,
       "chain_roots": 0,
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8100"
+        "E8100",
+        "E8126"
       ]
     },
     {
@@ -1210,10 +1257,11 @@
       "bases": 2,
       "direct_callers": 1,
       "chain_roots": 0,
-      "state": "DECOMPILED",
+      "state": "SPEC_READY",
       "evidence": [
         "E4003",
-        "E8100"
+        "E8100",
+        "E8126"
       ]
     },
     {
@@ -1230,9 +1278,10 @@
       "bases": 0,
       "direct_callers": 0,
       "chain_roots": 0,
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8100"
+        "E8100",
+        "E8126"
       ]
     },
     {
@@ -1356,9 +1405,10 @@
       "bases": 0,
       "direct_callers": 1,
       "chain_roots": 0,
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8102"
+        "E8102",
+        "E8126"
       ]
     },
     {
@@ -1397,9 +1447,10 @@
       "bases": 0,
       "direct_callers": 1,
       "chain_roots": 0,
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8102"
+        "E8102",
+        "E8126"
       ]
     },
     {
@@ -1418,9 +1469,10 @@
       "bases": 0,
       "direct_callers": 0,
       "chain_roots": 0,
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8102"
+        "E8102",
+        "E8126"
       ]
     },
     {
@@ -1437,9 +1489,10 @@
       "bases": 0,
       "direct_callers": 0,
       "chain_roots": 0,
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8100"
+        "E8100",
+        "E8126"
       ]
     },
     {
@@ -1456,9 +1509,10 @@
       "bases": 0,
       "direct_callers": 1,
       "chain_roots": 0,
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8100"
+        "E8100",
+        "E8126"
       ]
     },
     {
@@ -1475,9 +1529,10 @@
       "bases": 0,
       "direct_callers": 1,
       "chain_roots": 0,
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8100"
+        "E8100",
+        "E8126"
       ]
     },
     {
@@ -1494,9 +1549,10 @@
       "bases": 0,
       "direct_callers": 0,
       "chain_roots": 0,
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8100"
+        "E8100",
+        "E8126"
       ]
     },
     {
@@ -1513,9 +1569,10 @@
       "bases": 0,
       "direct_callers": 0,
       "chain_roots": 0,
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8100"
+        "E8100",
+        "E8126"
       ]
     },
     {
@@ -1555,9 +1612,10 @@
       "bases": 0,
       "direct_callers": 0,
       "chain_roots": 0,
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8102"
+        "E8102",
+        "E8126"
       ]
     },
     {
@@ -1576,9 +1634,10 @@
       "bases": 0,
       "direct_callers": 1,
       "chain_roots": 0,
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8102"
+        "E8102",
+        "E8126"
       ]
     },
     {
@@ -1597,9 +1656,10 @@
       "bases": 0,
       "direct_callers": 1,
       "chain_roots": 0,
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8102"
+        "E8102",
+        "E8126"
       ]
     },
     {
@@ -1618,9 +1678,10 @@
       "bases": 0,
       "direct_callers": 0,
       "chain_roots": 0,
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8102"
+        "E8102",
+        "E8126"
       ]
     },
     {
@@ -1640,9 +1701,10 @@
       "bases": 0,
       "direct_callers": 0,
       "chain_roots": 0,
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8102"
+        "E8102",
+        "E8126"
       ]
     },
     {
@@ -1661,9 +1723,10 @@
       "bases": 0,
       "direct_callers": 1,
       "chain_roots": 0,
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8102"
+        "E8102",
+        "E8126"
       ]
     },
     {
@@ -1682,9 +1745,10 @@
       "bases": 0,
       "direct_callers": 1,
       "chain_roots": 0,
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8102"
+        "E8102",
+        "E8126"
       ]
     }
   ],
@@ -1694,21 +1758,29 @@
       "keyword": "trssgc",
       "referencing_functions": [],
       "state": "UNMAPPED",
-      "evidence": []
+      "evidence": [
+        "E8140"
+      ]
     },
     {
       "va": "0x63ef2ad1",
       "keyword": "trssgc",
       "referencing_functions": [],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8114",
+        "E8126"
+      ]
     },
     {
       "va": "0x63ef2d55",
       "keyword": "outsgc",
       "referencing_functions": [],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8114",
+        "E8126"
+      ]
     },
     {
       "va": "0x63ef4061",
@@ -1750,9 +1822,10 @@
       "referencing_functions": [
         "0x637871da"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8102"
+        "E8102",
+        "E8126"
       ]
     },
     {
@@ -1761,9 +1834,10 @@
       "referencing_functions": [
         "0x637872b6"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8102"
+        "E8102",
+        "E8126"
       ]
     },
     {
@@ -1772,41 +1846,50 @@
       "referencing_functions": [
         "0x637872b6"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8102"
+        "E8102",
+        "E8126"
       ]
     },
     {
       "va": "0x63ef4325",
       "keyword": "trssgc",
       "referencing_functions": [],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8102"
+        "E8102",
+        "E8126"
       ]
     },
     {
       "va": "0x63ef44bc",
       "keyword": "outsgc",
       "referencing_functions": [],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8114",
+        "E8126"
+      ]
     },
     {
       "va": "0x63ef4be3",
       "keyword": "mwrap",
       "referencing_functions": [],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8114",
+        "E8126"
+      ]
     },
     {
       "va": "0x63ef4cca",
       "keyword": "trssgc",
       "referencing_functions": [],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8102"
+        "E8102",
+        "E8126"
       ]
     }
   ]
