@@ -566,6 +566,11 @@ pub struct TargetAddrs {
     pub render_end_orig_bytes: &'static str,
     /// Address the render-end trampoline resumes at, 0 when unmapped.
     pub render_end_resume_va: u32,
+    /// `libObj.so` Sugilite PPF display-transfer submit VA and PA->VA helper (Thumb), 0 when unmapped.
+    pub ppf_submit_va: u32,
+    pub ppf_submit_orig_bytes: &'static str,
+    pub ppf_submit_resume_va: u32,
+    pub pa_to_va_va: u32,
     /// `libObj.so` `pViewManager` VA under E0261 ref base `0x05D18000`, 0 when unmapped.
     pub view_mgr_va: u32,
     /// `libObj.so` `IdGenerator::Get(const char*)` Thumb VA under E0261 ref base `0x05D18000`, 0 when unmapped.
@@ -657,6 +662,10 @@ pub fn known_target(key: &str) -> Option<TargetAddrs> {
             render_end_va: 0,
             render_end_orig_bytes: "",
             render_end_resume_va: 0,
+            ppf_submit_va: 0,
+            ppf_submit_orig_bytes: "",
+            ppf_submit_resume_va: 0,
+            pa_to_va_va: 0,
             view_mgr_va: 0,
             id_gen_get_va: 0,
             // Verified ORIL header words at PA 0x035C6000 + 0xB8 / 0xBC (open_gate.c:159-160).
@@ -698,6 +707,10 @@ pub fn known_target(key: &str) -> Option<TargetAddrs> {
             render_end_va: 0,
             render_end_orig_bytes: "",
             render_end_resume_va: 0,
+            ppf_submit_va: 0,
+            ppf_submit_orig_bytes: "",
+            ppf_submit_resume_va: 0,
+            pa_to_va_va: 0,
             view_mgr_va: 0,
             id_gen_get_va: 0,
             oril_b8: 0,
@@ -745,6 +758,10 @@ pub fn known_target(key: &str) -> Option<TargetAddrs> {
             render_end_va: 0x06422B9A,
             render_end_orig_bytes: "2de9f04700f1080800af0446",
             render_end_resume_va: 0x06422BA7,
+            ppf_submit_va: 0x06443430,
+            ppf_submit_orig_bytes: "2de9f04184b0054604af036b",
+            ppf_submit_resume_va: 0x0644343D,
+            pa_to_va_va: 0x06448151,
             view_mgr_va: 0x0713CEAC,
             id_gen_get_va: 0x0611ADB5,
             oril_b8: 0x644D3380,

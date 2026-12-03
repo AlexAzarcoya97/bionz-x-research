@@ -47,6 +47,15 @@ pub struct TargetFile {
     pub render_end_orig_bytes: Option<String>,
     #[serde(default)]
     pub render_end_resume_va: u32,
+    /// `libObj.so` Sugilite PPF display-transfer submit VA and PA->VA helper (Thumb).
+    #[serde(default)]
+    pub ppf_submit_va: u32,
+    #[serde(default)]
+    pub ppf_submit_orig_bytes: Option<String>,
+    #[serde(default)]
+    pub ppf_submit_resume_va: u32,
+    #[serde(default)]
+    pub pa_to_va_va: u32,
     /// `libObj.so` `pViewManager` and `IdGenerator::Get(const char*)` VAs for Live View vs Menu/Playback detection.
     #[serde(default)]
     pub view_mgr_va: u32,
