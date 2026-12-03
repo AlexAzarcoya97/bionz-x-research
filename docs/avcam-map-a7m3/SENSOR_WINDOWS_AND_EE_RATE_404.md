@@ -193,10 +193,10 @@ re-derived from the local bytes.
 | --- | --- |
 | `av_command_table` at `0x64739ca0`, 322 entries; names from the firmware's strings | Same table (file `0x1173ca0`, first entry `0x4000`). Its names for `0x40E1`/`0x40EB`/`0x40EC`/`0x410D` match section 2 (`SET_STILL_EE_FRAME_RATE_MODE`, `SET_EE_FRAME_RATE_MODE_BY_HDMI`, `SET_EE_FRAME_RATE_MODE_BY_EVF`, `SET_STILL_HI_SPEED_EE_FRAME_RATE_MODE`) |
 | One LiroSeq parameter block at `0x645ff774`, reached through getter `0x63be5844` | Same; a second getter `0x63be5764` returns it too |
-| Receiver V-total base `0x1296` (4758) | `movw r1/r1/ip, #0x1296` at `0x63b7536c`, `0x63b7539c`, `0x63b75414` |
+| Receiver V-total base `0x1296` (4758) — but see section 6: in `rt_t18` 0x1296/0x0e96 are line periods (µs × 256), not line counts | `movw r1/r1/ip, #0x1296` at `0x63b7536c`, `0x63b7539c`, `0x63b75414` |
 | V-total baseline `+0x1000` in `FUN_63b652d0` | `add.w r1,r1,#0x1000` at `0x63b65f48`/`0x63b66126` and `add.w r2,r2,#0x1000` at `0x63b65f5e`/`0x63b6613c`; the upstream byte list (`0x63b65f4a`/`0x63b65f60`/`0x63b66128`/`0x63b6613e`) addresses each instruction's immediate byte. `FUN_63b652d0` (4,982 bytes) has one caller, `0x63b7081c`; it calls `0x63b74f28` twice and `0x63b74e18` six times |
 | Runtime V-total tables `rt_t18` `0x641fece8`, `rt_t40` `0x641ff674` are built at mode init | Zero in the image (consistent). In QEMU they are built at boot by `0x635ca230`, not by `FUN_63b652d0`; entries 8/9 hold 4758/3734/3478 (section 5) |
-| 4K output 3840x2160 at `0x63de8ed8`; output raster H455 x V3300 at `0x63e21120` | Same values |
+| 4K output 3840x2160 at `0x63de8ed8`; output raster H455 x V3300 at `0x63e21120` | Same values; `0x63e21120` is the sensor HMAX/VMAX record of mode 19 (47.952 Hz), not an output raster (section 6) |
 | 3376-line capture height in the `size_rows` block `0x63e22044` | 3376 sits at `+0x3c` (`0x63e22080`) and `+0x88` (`0x63e220cc`) of that block, not at its first word |
 
 How it fits section 1 (inference): the 16:9 movie windows (records 10/26) read
@@ -299,10 +299,75 @@ registers rather than `rt_t18`?), stays open: QEMU has not reached movie mode
 on this body. The lever to study next is the input of `0x635ca230`: the byte
 table reached through `r5`, and the double constants in its VFP chain.
 
+## 6. What the `rt_t18` words are: line period and VMAX
+
+Run `run17C` was a short boot with probes on the `0x635ca230` call site
+(`0x637b5bc6`), after its first helper call (`0x635ca250`), and on
+`0x63ced8da`. It read the builder's inputs for all 47 modes. Every input
+pointer lands in the image, and the bytes read at runtime equal the file's
+bytes. Tool: `tools/research/avcam_a7m3_sensor_timing.py`.
+
+| Input | Address | Content |
+| --- | --- | --- |
+| Context | `0x641fec38` | `+0x18` = `0x641fece8` (output), `+0x24` = C, `+0x28` = D, `+0x30`/`+0x34` = per-mode tables |
+| Mode timing A | `0x63e20f58 + n * 0x18` | `u32 hmax` (sensor clocks per line), `u32 vmax` (lines per frame), `u32`, `u32 hmax2` |
+| Descriptor D | `0x63e22724 + n * 0x24` | `u8` at +1 = 2 for every mode (lines per stored unit) |
+| Clock C | `0x63e4e79c` | `u16 72, 72, 2173, 2350`; 72 = sensor clock in MHz |
+
+`0x63ced8da` returns `hmax / 72` µs. `0x635ca230` then stores, at entry
+`0x641fece8 + n * 0x34`:
+- `+0x04`: `ceil(256 * 2 * hmax / 72)`, the period of two sensor lines in
+  1/256 µs;
+- `+0x00`: `+0x04` plus `256 * D.h4 / C.h0`. With `D.h4` = 288 and `C.h0` = 72,
+  that adds 4 µs = 0x400 (the descriptor's `+0x08` half-word is a multiplier, 1 here);
+- `+0x08`: `256 * D.h2 / C.h0` = 256 × 36 / 72 = 0x80 (0.5 µs);
+- `+0x18`/`+0x1a`: `vmax / 2`.
+
+[C] For all ten dumped entries, `+0x04` and `+0x18` equal these formulas exactly.
+`+0x04 / 256 * +0x18` is the frame period: 59.94, 119.88, 239.76 and 252.10 Hz.
+
+So **3734 (`0x0e96`) is not a line count**. It is 14.586 µs, the period of two
+lines at HMAX 525 (mode 8, 59.94 Hz, VMAX 2288). The sibling `0x1296` (4758)
+is that period plus 4 µs (1024/256). The match with `0x1296` literals in
+`FUN_63b74f28` is a numeric coincidence of value, not a data path.
+
+Selected modes (all 47 in the tool output):
+
+| n | A record | HMAX | VMAX | Frame rate |
+| --- | --- | --- | --- | --- |
+| 0, 5, 6, 16 | `0x63e20f58`… | 420 | 2860 | 59.94 |
+| 8, 13, 14, 17 | `0x63e21018`… | 525 | 2288 | 59.94 |
+| 18, 21, 24 | `0x63e21108`… | 455 | 2640 | 59.94 |
+| **19**, 22, 25 | **`0x63e21120`**, `0x63e21168`, `0x63e211b0` | **455** | **3300** | 47.952 (2 × 23.976) |
+| 26 | `0x63e211c8` | 440 | 2730 | 59.94 |
+| 28 | `0x63e211f8` | 525 | 2860 | 47.952 |
+| 30–32 | `0x63e21228`… | 1120 | 4500 | 14.286 |
+| 33, 34 | `0x63e21270` | 637 | 4500 | 25.118 |
+| 35–37 | `0x63e212a0`… | 1120 | 3260 | 19.720 |
+
+Mode 19 is the camlog line upstream quotes for the open-gate freeze
+(`DrvSgc0Start … H455,V3300`). Its record `0x63e21120` is the one upstream
+called the "output raster". It is the sensor HMAX/VMAX pair of that movie mode,
+and its `rt_t18` entry is at `0x641ff0c4` (`+0x04` = `0x0ca4`, 12.64 µs).
+
+[I] For the open-gate question this moves the lever:
+- The frame length in lines for the H455/V3300 mode is the constant VMAX
+  word at `0x63e21124` (with the same pair at `0x63e2116c` and `0x63e211b4`).
+  This is data in the image, not code.
+- `rt_t18` is built from it at boot. A change to the record after boot does not
+  reach `rt_t18` unless the builder runs again.
+- Readout of a taller window at the same HMAX needs a larger VMAX, which
+  lowers the frame rate (3300 → 4064 lines would give ~38.9 Hz).
+- Whether the sensor registers and the receiver take VMAX from this record or
+  from `rt_t18` is not established. The next QEMU bench is to patch
+  `0x63e21124` in a copy, as `AVCAM_VTOTAL_BIAS` does for code, and watch
+  `rt_t18` entry 19 and the DFE/SGC register writes.
+
 ## Next boundary
 
-1. Map the inputs of `0x635ca230` (the `rt_t18` builder): its `r5` table,
-   its caller `0x637b5b14`, and which entry the movie modes select.
+1. QEMU bench on the mode-19 VMAX word `0x63e21124`: patch a copy, then watch
+   `rt_t18` entry 19 and the DFE/SGC writes; find who reads `0x63e20f58` records
+   besides `0x635ca230`.
 2. Find the function that indexes the record table (`0x63e0a318 + n * 0x540`)
    and map `n` to the movie/still modes; the `0xfc0bxxxx` writers are the first
    candidates.
