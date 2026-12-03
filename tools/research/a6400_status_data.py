@@ -233,8 +233,8 @@ STATUS_SNAPSHOT = StatusSnapshot(
             "presents the OSD (E9551); AP-only OSD, keys and MENU with stand-in CP replies (E9452)."
         ),
         boundary=(
-            "Static analysis and one saved AP-only receipt from a diagnostic constructed Backup; the IMG-4 change is compiled but not booted on "
-            "main. The co-sim frontier is unchanged: the AP UI thread stalls in process_power_on for event 0x01000081 (E9553 open). No camera, "
+            "Static analysis plus two AP-only boots from a diagnostic constructed Backup: with IMG-4 on, the head advances 7 -> 19 and stops "
+            "on 0x0429 (ST5) with raw[8] = 0x0a, not yet decoded. The co-sim frontier is unchanged: the AP UI thread stalls in process_power_on for event 0x01000081 (E9553 open). No camera, "
             "USB, SD or /dev/mem access."
         ),
         tier="PACKAGED QEMU (TECHNICAL CONTRACT)",
