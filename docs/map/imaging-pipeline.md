@@ -4,7 +4,7 @@
 
 - **Scope:** av-cam CC 3D LUT and gamma, the Arrivederci/ARRI color work, debayer/PSF/detail stages, RAW develop, IMX284, CXD90045 DFE sensor front-end (DrvSGC0, SyncSeq, DfeTop, SLVS-EC, RdcW0), Open Gate and high-bit-depth paths, AIF DMA, the RCRAW probes, and the candidate mobile GPU 36-exposure ARW roll pipelines (SpektraFilm and fotufilm-engine).
 - **Evidence span:** see record index; last reviewed 2026-12-01.
-- **Deep review:** 0 of 635 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 0 of 641 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -159,6 +159,8 @@ Current knowledge:
 - **C2505** `OFFLINE` The signed 892-byte quotient returns division toward zero for nonzero divisors with representable quotient. Five double-correction constructions, one exact carry and 238 original color-dot cases account for every observed outcome or domain exclusion. ([E2505](../evidence/2505-avcam-signed-64-bit-quotient-in-photographic-color-arithmetic.md))
 - **C2512** `OFFLINE` The original packed-color wrapper returns two rounded and capped powers or a selector-clear coefficient pair. The two stock extracts reproduce 600 enabled and 736 fallback cases per observation mode. A separate table alternative remains open. ([E2512](../evidence/2512-avcam-color-scalar-powered-lanes-and-selector-clear-return.md))
 - **C2516** `OFFLINE` The original color dispatcher obtains a packed two-lane result from a four-row reciprocal table. The native reader returns through 126 of 186 local instructions, earning a partial grade for the reader. A separate set of controls verifies threshold ties and saturation. ([E2516](../evidence/2516-avcam-reciprocal-color-table-reader-and-pair-normalization.md))
+- **C2612** `OFFLINE` Three original color call sites reproduce the coordinate limiter, all five reason codes and both accepted routes. A separate integer oracle checks signed product and bias wrap before the native return. ([E2612](../evidence/2612-avcam-packed-color-coordinate-limiting-and-reason-publication.md))
+- **C2613** `OFFLINE` All 256 selector bytes are checked at four stock color callers. The 24 supported layouts return the exact packed strategy record, and rejected values stop before the original diagnostic calls. ([E2613](../evidence/2613-avcam-packed-color-strategy-record-selection.md))
 
 Do not rely on:
 
@@ -236,6 +238,8 @@ Current knowledge:
 - **C2476** `OFFLINE` The exposure dispatcher checks the stock selector and override, advances bounded capture state and prepares both child calls. The gate fixtures and E2475 ordinary return cover all 123 dispatcher instructions and support one function upgrade. ([E2476](../evidence/2476-avcam-exposure-dispatcher-gates-state-and-return.md))
 - **C2478** `OFFLINE` Across 640 original writer returns per extract, class 3 refreshes duplicate matches or allocates the highest free record. Three gated classes update existing matches. The checked lifetime updates saturate, decay or clear the record. ([E2478](../evidence/2478-avcam-exposure-record-matching-flags-and-expiry.md))
 - **C2479** `OFFLINE` Both stock capture callers now reach the exposure writer and return with independently matched record fields and lifetimes. Threshold, force-word and selector-26 controls support one SPEC_READY upgrade for the 1,228-byte writer. ([E2479](../evidence/2479-avcam-second-exposure-caller-and-writer-contract.md))
+- **C2610** `OFFLINE` Two stock extracts reproduce the magnitude path’s numeric predicates and a subnormal addition that differs from a correctly rounded IEEE reference. ([E2610](../evidence/2610-avcam-photometric-numeric-comparisons-and-subnormal-addition.md))
+- **C2615** `OFFLINE` An integer model reproduces 86,933 stock returns per extraction and observation profile, including three distinct departures from IEEE round-to-nearest-even and all 39 branch or IT decisions at each entry. ([E2615](../evidence/2615-avcam-binary64-addition-subtraction-and-stock-rounding.md))
 
 ### <a id="img-motion-sample-transform"></a>Motion sample coordinate transforms
 
@@ -381,6 +385,8 @@ Current knowledge:
 - **C2468** `OFFLINE` Both ordinary CalcSk callers can supply zero from the documented input halfword. Fixed profiles select the fixed bank and curve profiles select the minimum-knot endpoint, including different results on constant zero and constant positive axes. Each extract reproduced 206 direct and 206 call-window returns. ([E2468](../evidence/2468-avcam-zero-key-noise-reduction-curve-selection.md))
 - **C2514** `OFFLINE` Two YC interpolation functions use a signed 32-bit multiply-add and halfword or byte narrowing. Stock GNR and CalcSk publish the modeled coefficients, including the 37,644 and 27,891 outputs of a wide calibration fixture. Both exact rows receive numerical credit. ([E2514](../evidence/2514-avcam-yc-byte-and-halfword-calibration-interpolators.md))
 - **C2515** `OFFLINE` The original YC caller publishes six selected and nine interpolated words and returns the final coefficient. Both stock extracts cover the complete eight-instruction composer and 10,560 ordered stores across 704 observed cases apiece. ([E2515](../evidence/2515-avcam-yc-four-knot-calibration-record-composition.md))
+- **C2611** `OFFLINE` The YC capture caller reproduces the profile-7 calibration gate, full-word mode comparison and publication of the selected word in 525 observed and 525 hook-free cases per stock extract. ([E2611](../evidence/2611-avcam-yc-capture-calibration-selector.md))
+- **C2614** `OFFLINE` Starting at the capture owner entry connects its input fields to the original selector and output store. Signed profile and layout controls distinguish normal results from pre-diagnostic stops. ([E2614](../evidence/2614-avcam-yc-capture-profile-layout-and-selector-field-production.md))
 
 ### <a id="img-frame-geometry"></a>Frame coordinates for distortion, subject detection, and exposure metering
 
@@ -927,6 +933,56 @@ Current knowledge:
 
 Related: [Open Gate, high-bit-depth and RAW video paths](#img-recording-paths), [RCRAW block (0xF3031xxx) and its probes](#img-rcraw)
 
+### <a id="img-yc-capture-profile-selector"></a>YC capture calibration selector
+
+`img.yc-capture-profile-selector` | function
+
+Selects and publishes a calibration word from the capture profile and the layout fields in its input record.
+
+Aliases: `0x6397573c`
+
+Current knowledge:
+
+- **C2611** `OFFLINE` The YC capture caller reproduces the profile-7 calibration gate, full-word mode comparison and publication of the selected word in 525 observed and 525 hook-free cases per stock extract. ([E2611](../evidence/2611-avcam-yc-capture-calibration-selector.md))
+- **C2614** `OFFLINE` Starting at the capture owner entry connects its input fields to the original selector and output store. Signed profile and layout controls distinguish normal results from pre-diagnostic stops. ([E2614](../evidence/2614-avcam-yc-capture-profile-layout-and-selector-field-production.md))
+
+### <a id="img-color-coordinate-limiter"></a>Packed color-coordinate limiter
+
+`img.color-coordinate-limiter` | function
+
+Selects a packed coordinate pair, limits its distance from the current pair and publishes the reason for the decision.
+
+Aliases: `0x63af6ce8`
+
+Current knowledge:
+
+- **C2612** `OFFLINE` Three original color call sites reproduce the coordinate limiter, all five reason codes and both accepted routes. A separate integer oracle checks signed product and bias wrap before the native return. ([E2612](../evidence/2612-avcam-packed-color-coordinate-limiting-and-reason-publication.md))
+
+### <a id="img-color-strategy-record"></a>Packed color strategy record selection
+
+`img.color-strategy-record` | function
+
+Builds the 13-byte strategy record that selects packed-color processing for 24 calibration layouts.
+
+Aliases: `0x63af6408`
+
+Current knowledge:
+
+- **C2613** `OFFLINE` All 256 selector bytes are checked at four stock color callers. The 24 supported layouts return the exact packed strategy record, and rejected values stop before the original diagnostic calls. ([E2613](../evidence/2613-avcam-packed-color-strategy-record-selection.md))
+
+### <a id="img-binary64-add"></a>Photometric binary64 addition and subtraction
+
+`img.binary64-add` | function
+
+The shared addition and subtraction body returns a binary64 result with measurable stock-specific rounding at three boundaries.
+
+Aliases: `0x63ac3100`, `0x63ac30fc`
+
+Current knowledge:
+
+- **C2610** `OFFLINE` Two stock extracts reproduce the magnitude path’s numeric predicates and a subnormal addition that differs from a correctly rounded IEEE reference. ([E2610](../evidence/2610-avcam-photometric-numeric-comparisons-and-subnormal-addition.md))
+- **C2615** `OFFLINE` An integer model reproduces 86,933 stock returns per extraction and observation profile, including three distinct departures from IEEE round-to-nearest-even and all 39 branch or IT decisions at each entry. ([E2615](../evidence/2615-avcam-binary64-addition-subtraction-and-stock-rounding.md))
+
 ### <a id="img-opengate-user-space-gates"></a>Open Gate user-space recording gates and XAVC S muxer
 
 `img.opengate-user-space-gates` | process
@@ -994,7 +1050,7 @@ Current knowledge:
 
 - **C0812-2** `OFFLINE` All 20 ZV-E10 2.03 .data/vtable slot pointers in ZVE10-Plugin zvp_craw_shm.h match local ZV-E10 2.03 av-cam.bin (20/20, image end 0x646430AC). The 8 corresponding class/module strings (SplitEEController, EEController, SplitCapController, Sequence_Movie.cpp, RdcW0, RdcW1, CamAif, hsMovieRec) are present in ILCE-6400 2.00 (0x63EA1C63..0x63F163AC, end 0x645ACE98) and ILCE-6400A 1.01 (0x63EBB986..0x63F30483, end 0x645D106C) at build-specific VMAs. ([E0812](../evidence/0812-zve10-plugin-cxd90045-cross-body-contract-verification.md))
 
-## Record index (635 files)
+## Record index (641 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -1549,6 +1605,12 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E2514](../evidence/2514-avcam-yc-byte-and-halfword-calibration-interpolators.md) |  | YC byte and halfword calibration interpolation |  | Each indexed prologue omits the native two-byte selector load. The byte row includes eight literal bytes past its native body and the next routine's selector load. The halfword row ends after its eight literal bytes. The / An initial byte-row coverage assertion included the branch into the diagnostic block. The ordinary selectors already branch around it. The corrected verifier checks the 56 reachable starts, whole caller records and width |
 | [E2515](../evidence/2515-avcam-yc-four-knot-calibration-record-composition.md) |  | Four-knot YC calibration record composition |  | The corrected index has one 32-byte S9R composer key at `0x63d40daa`. Its native body is 22 bytes and ends before `0x63d40dc0`. The next eight bytes are another routine, followed by the two-byte leading subtraction of a  / Set `IMAGE_A` and `IMAGE_B` to two separate extractions of the stock ILCE-6400 v2.00 image. Both have 16,674,456 bytes and SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`, loaded at `0x635c6000 |
 | [E2516](../evidence/2516-avcam-reciprocal-color-table-reader-and-pair-normalization.md) |  | Reciprocal color table reader and pair normalization |  | Set `IMAGE_A` and `IMAGE_B` to two separate extractions of the stock ILCE-6400 v2.00 image. Both have 16,674,456 bytes and SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`, loaded at `0x635c6000 |
+| [E2610](../evidence/2610-avcam-photometric-numeric-comparisons-and-subnormal-addition.md) |  | Photometric number comparisons and a subnormal addition discrepancy |  | Set `IMAGE_A` and `IMAGE_B` to two separate extractions of the stock ILCE-6400 v2.00 image. Both have 16,674,456 bytes and SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`, loaded at `0x635c6000 |
+| [E2611](../evidence/2611-avcam-yc-capture-calibration-selector.md) |  | YC capture calibration selector and stored result |  | Set `IMAGE_A` and `IMAGE_B` to two separate extractions of the stock ILCE-6400 v2.00 image. Both have 16,674,456 bytes and SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`, loaded at `0x635c6000 |
+| [E2612](../evidence/2612-avcam-packed-color-coordinate-limiting-and-reason-publication.md) |  | Packed color-coordinate limiting, radius rounding and reason publication |  | Each extract and observation profile completed 2,160 returns. The trace reached all 16 explicit branch successors and 131 of 132 local instruction starts. The unexecuted instruction at 0x63af6dca subtracts 0.5 under a ne / Set `IMAGE_A` and `IMAGE_B` to two separate extractions of the stock ILCE-6400 v2.00 image. Both have 16,674,456 bytes and SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`, loaded at `0x635c6000 |
+| [E2613](../evidence/2613-avcam-packed-color-strategy-record-selection.md) |  | Packed color strategy record across all calibration selector bytes |  | Set `IMAGE_A` and `IMAGE_B` to two separate extractions of the stock ILCE-6400 v2.00 image. Both have 16,674,456 bytes and SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`, loaded at `0x635c6000 |
+| [E2614](../evidence/2614-avcam-yc-capture-profile-layout-and-selector-field-production.md) |  | Capture YC profile, layout and selector input fields |  | The corrected [E2450](../evidence/2450-avcam-makernote-parent-field-windows.md) index identifies capture owner `0x63975e44` as the caller at BL `0x63975f2c`. [E2576](https://github.com/YoungTeurus/bionz-x-research/blob/7 / Set `IMAGE_A` and `IMAGE_B` to two separate extractions of the stock ILCE-6400 v2.00 image. Both have 16,674,456 bytes and SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`, loaded at `0x635c6000 |
+| [E2615](../evidence/2615-avcam-binary64-addition-subtraction-and-stock-rounding.md) |  | Stock binary64 addition and subtraction across normal and subnormal results |  | The ledger's measured extent also contains the alignment NOP at 0x63ac3376 and the front of a separate integer conversion at 0x63ac3378. The corrected index records four BLs into that entry. Both add/sub entries terminat / Set `IMAGE_A` and `IMAGE_B` to two separate extractions of the stock ILCE-6400 v2.00 image. Both have 16,674,456 bytes and SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`, loaded at `0x635c6000 |
 | [E5000](../evidence/5000-avcam-s2c-mif-pages-and-isp-contracts.md) | 2026-11-29 | S2C MIF0/MIF1 register pages (`0xF3122000`, `0xF3123000`) and 13 ISP/checker function contracts |  |  |
 | [E5001](../evidence/5001-avcam-s2c-aif-pqd-pages-and-trk-contracts.md) | 2026-11-29 | S2C AIF0/AIF1 (`0xF3002000`, `0xF3102000`) & PQD0/PQD1 (`0xF3015000`, `0xF3115000`) register contracts and 9 S2C functions |  |  |
 | [E5002](../evidence/5002-avcam-s2c-iif-arc-and-camcore-subblock-contracts.md) | 2026-11-29 | S2C IIF0/IIF1 (`0xF3120000`, `0xF3121000`), ARC0/ARC1 (`0xF3011000`, `0xF3111000`), & CamCore Sub-Block (`0xF300C000`, `0xF300D000`) Contracts and 8 S2C Functions |  |  |

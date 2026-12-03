@@ -617,6 +617,12 @@ records = [
   "E2514",
   "E2515",
   "E2516",
+  "E2610",
+  "E2611",
+  "E2612",
+  "E2613",
+  "E2614",
+  "E2615",
 ]
 
 [[entity]]
@@ -803,6 +809,34 @@ name = "CXD90045 DFE sensor front-end: DrvSGC0, SyncSeq, DfeTop, SLVS-EC and Rdc
 aliases = ["DrvSGC0", "SyncSeq", "DfeTop", "RdcW0", "SLVS-EC", "0xFC0A1100", "0xFC080000", "0xFC0E1100", "0xFC0F00B0", "dfe_dat.bin"]
 related = ["img.recording-paths", "img.rcraw"]
 summary = "72 MHz CXD90045/CXD90057 DFE sensor timing generator (DrvSGC0 at 0xFC0A1100..0xFC0A1BE0), SYSV-qualified frame sequencer (SyncSeq at 0xFC080000..0xFC080114), DfeTop W1S/W1C core/IRQ router (0xFC0A0000..0xFC0A0208, GIC IRQs 135/136), 64 KiB DFE ARM mailbox (0xFC0300F4..FC), SLVS-EC receiver (a6400 diagnostic: OCMA_LOCK at 0xFC0F0080/0xFC0F0180, OERR_VAL at 0xFC0F00B0/0xFC0F01B0), and the stock RdcW0 AIF arm at 0xFC0A9200. The proposed 0xFC0E1100 writer is a modeled address with unresolved stock identity (E8136)."
+
+[[entity]]
+id = "img.yc-capture-profile-selector"
+summary = "Selects and publishes a calibration word from the capture profile and the layout fields in its input record."
+kind = "function"
+name = "YC capture calibration selector"
+aliases = ["0x6397573c"]
+
+[[entity]]
+id = "img.color-coordinate-limiter"
+summary = "Selects a packed coordinate pair, limits its distance from the current pair and publishes the reason for the decision."
+kind = "function"
+name = "Packed color-coordinate limiter"
+aliases = ["0x63af6ce8"]
+
+[[entity]]
+id = "img.color-strategy-record"
+summary = "Builds the 13-byte strategy record that selects packed-color processing for 24 calibration layouts."
+kind = "function"
+name = "Packed color strategy record selection"
+aliases = ["0x63af6408"]
+
+[[entity]]
+id = "img.binary64-add"
+summary = "The shared addition and subtraction body returns a binary64 result with measurable stock-specific rounding at three boundaries."
+kind = "function"
+name = "Photometric binary64 addition and subtraction"
+aliases = ["0x63ac3100", "0x63ac30fc"]
 
 [[claim]]
 id = "C01"
@@ -5025,3 +5059,45 @@ entities = ["img.cc-lut"]
 status = "verified-offline"
 text = "The original color dispatcher obtains a packed two-lane result from a four-row reciprocal table. The native reader returns through 126 of 186 local instructions, earning a partial grade for the reader. A separate set of controls verifies threshold ties and saturation."
 evidence = ["E2516"]
+
+[[claim]]
+id = "C2610"
+entities = ["img.exposure-arithmetic", "img.binary64-add"]
+status = "verified-offline"
+text = "Two stock extracts reproduce the magnitude path’s numeric predicates and a subnormal addition that differs from a correctly rounded IEEE reference."
+evidence = ["E2610"]
+
+[[claim]]
+id = "C2611"
+entities = ["img.yc-parameters", "img.yc-capture-profile-selector"]
+status = "verified-offline"
+text = "The YC capture caller reproduces the profile-7 calibration gate, full-word mode comparison and publication of the selected word in 525 observed and 525 hook-free cases per stock extract."
+evidence = ["E2611"]
+
+[[claim]]
+id = "C2612"
+entities = ["img.cc-lut", "img.color-coordinate-limiter"]
+status = "verified-offline"
+text = "Three original color call sites reproduce the coordinate limiter, all five reason codes and both accepted routes. A separate integer oracle checks signed product and bias wrap before the native return."
+evidence = ["E2612"]
+
+[[claim]]
+id = "C2613"
+entities = ["img.cc-lut", "img.color-strategy-record"]
+status = "verified-offline"
+text = "All 256 selector bytes are checked at four stock color callers. The 24 supported layouts return the exact packed strategy record, and rejected values stop before the original diagnostic calls."
+evidence = ["E2613"]
+
+[[claim]]
+id = "C2614"
+entities = ["img.yc-parameters", "img.yc-capture-profile-selector"]
+status = "verified-offline"
+text = "Starting at the capture owner entry connects its input fields to the original selector and output store. Signed profile and layout controls distinguish normal results from pre-diagnostic stops."
+evidence = ["E2614"]
+
+[[claim]]
+id = "C2615"
+entities = ["img.exposure-arithmetic", "img.binary64-add"]
+status = "verified-offline"
+text = "An integer model reproduces 86,933 stock returns per extraction and observation profile, including three distinct departures from IEEE round-to-nearest-even and all 39 branch or IT decisions at each entry."
+evidence = ["E2615"]

@@ -1063,6 +1063,12 @@ snapshot or its recorded test count.
 | [E2514](2514-avcam-yc-byte-and-halfword-calibration-interpolators.md) | 2026-12-02 | YC byte and halfword calibration interpolation |
 | [E2515](2515-avcam-yc-four-knot-calibration-record-composition.md) | 2026-12-02 | Four-knot YC calibration record composition |
 | [E2516](2516-avcam-reciprocal-color-table-reader-and-pair-normalization.md) | 2026-12-02 | Reciprocal color table reader and pair normalization |
+| [E2610](2610-avcam-photometric-numeric-comparisons-and-subnormal-addition.md) | 2026-12-03 | Photometric number comparisons and a subnormal addition discrepancy |
+| [E2611](2611-avcam-yc-capture-calibration-selector.md) | 2026-12-03 | YC capture calibration selector and stored result |
+| [E2612](2612-avcam-packed-color-coordinate-limiting-and-reason-publication.md) | 2026-12-03 | Packed color-coordinate limiting, radius rounding and reason publication |
+| [E2613](2613-avcam-packed-color-strategy-record-selection.md) | 2026-12-03 | Packed color strategy record across all calibration selector bytes |
+| [E2614](2614-avcam-yc-capture-profile-layout-and-selector-field-production.md) | 2026-12-03 | Capture YC profile, layout and selector input fields |
+| [E2615](2615-avcam-binary64-addition-subtraction-and-stock-rounding.md) | 2026-12-03 | Stock binary64 addition and subtraction across normal and subnormal results |
 | [E1790](1790-avcam-main-yc-jpeg-request.md) | 2026-11-28 | Two original JPEG selectors and an exact source-format correction for the Main YC registrar. |
 | [E1789](1789-avcam-apsc-and-frame-size-crop.md) | 2026-11-28 | Original crop computation, checker gates and three named camera-setting diagnostics. |
 | [E1788](1788-avcam-color-lut-and-gamma-inverse.md) | 2026-11-28 | Original per-node color LUT packing and local inverse gamma interpolation against independent scalar formulas. |

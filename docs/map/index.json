@@ -920,7 +920,9 @@
         "C2504",
         "C2505",
         "C2512",
-        "C2516"
+        "C2516",
+        "C2612",
+        "C2613"
       ],
       "inactive_claims": [
         "C7940"
@@ -1002,7 +1004,9 @@
         "C2475",
         "C2476",
         "C2478",
-        "C2479"
+        "C2479",
+        "C2610",
+        "C2615"
       ],
       "inactive_claims": []
     },
@@ -1158,7 +1162,9 @@
         "C2467",
         "C2468",
         "C2514",
-        "C2515"
+        "C2515",
+        "C2611",
+        "C2614"
       ],
       "inactive_claims": []
     },
@@ -1766,6 +1772,65 @@
         "C8155",
         "C8156",
         "C8157"
+      ],
+      "inactive_claims": []
+    },
+    "img.yc-capture-profile-selector": {
+      "area": "imaging-pipeline",
+      "name": "YC capture calibration selector",
+      "kind": "function",
+      "address": null,
+      "aliases": [
+        "0x6397573c"
+      ],
+      "anchor": "imaging-pipeline.md#img-yc-capture-profile-selector",
+      "active_claims": [
+        "C2611",
+        "C2614"
+      ],
+      "inactive_claims": []
+    },
+    "img.color-coordinate-limiter": {
+      "area": "imaging-pipeline",
+      "name": "Packed color-coordinate limiter",
+      "kind": "function",
+      "address": null,
+      "aliases": [
+        "0x63af6ce8"
+      ],
+      "anchor": "imaging-pipeline.md#img-color-coordinate-limiter",
+      "active_claims": [
+        "C2612"
+      ],
+      "inactive_claims": []
+    },
+    "img.color-strategy-record": {
+      "area": "imaging-pipeline",
+      "name": "Packed color strategy record selection",
+      "kind": "function",
+      "address": null,
+      "aliases": [
+        "0x63af6408"
+      ],
+      "anchor": "imaging-pipeline.md#img-color-strategy-record",
+      "active_claims": [
+        "C2613"
+      ],
+      "inactive_claims": []
+    },
+    "img.binary64-add": {
+      "area": "imaging-pipeline",
+      "name": "Photometric binary64 addition and subtraction",
+      "kind": "function",
+      "address": null,
+      "aliases": [
+        "0x63ac3100",
+        "0x63ac30fc"
+      ],
+      "anchor": "imaging-pipeline.md#img-binary64-add",
+      "active_claims": [
+        "C2610",
+        "C2615"
       ],
       "inactive_claims": []
     },
@@ -3907,7 +3972,13 @@
         "C733",
         "C734",
         "C735",
-        "C736"
+        "C736",
+        "C2610",
+        "C2611",
+        "C2612",
+        "C2613",
+        "C2614",
+        "C2615"
       ],
       "inactive_claims": [
         "R06",
@@ -26736,6 +26807,102 @@
         "status": "verified-offline"
       }
     ],
+    "E2610": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2610",
+        "file": "2610-avcam-photometric-numeric-comparisons-and-subnormal-addition.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C2610",
+        "file": "2610-avcam-photometric-numeric-comparisons-and-subnormal-addition.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2611": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2611",
+        "file": "2611-avcam-yc-capture-calibration-selector.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C2611",
+        "file": "2611-avcam-yc-capture-calibration-selector.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2612": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2612",
+        "file": "2612-avcam-packed-color-coordinate-limiting-and-reason-publication.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C2612",
+        "file": "2612-avcam-packed-color-coordinate-limiting-and-reason-publication.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2613": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2613",
+        "file": "2613-avcam-packed-color-strategy-record-selection.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C2613",
+        "file": "2613-avcam-packed-color-strategy-record-selection.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2614": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2614",
+        "file": "2614-avcam-yc-capture-profile-layout-and-selector-field-production.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C2614",
+        "file": "2614-avcam-yc-capture-profile-layout-and-selector-field-production.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2615": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2615",
+        "file": "2615-avcam-binary64-addition-subtraction-and-stock-rounding.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C2615",
+        "file": "2615-avcam-binary64-addition-subtraction-and-stock-rounding.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2701": [
       {
         "area": "qemu-a6400",
@@ -39902,6 +40069,30 @@
       "qemu-a6400"
     ],
     "2516-avcam-reciprocal-color-table-reader-and-pair-normalization.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2610-avcam-photometric-numeric-comparisons-and-subnormal-addition.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2611-avcam-yc-capture-calibration-selector.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2612-avcam-packed-color-coordinate-limiting-and-reason-publication.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2613-avcam-packed-color-strategy-record-selection.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2614-avcam-yc-capture-profile-layout-and-selector-field-production.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2615-avcam-binary64-addition-subtraction-and-stock-rounding.md": [
       "imaging-pipeline",
       "qemu-a6400"
     ],

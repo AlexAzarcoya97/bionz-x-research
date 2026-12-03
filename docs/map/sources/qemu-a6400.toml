@@ -1037,6 +1037,12 @@ records = [
   "E2514",
   "E2515",
   "E2516",
+  "E2610",
+  "E2611",
+  "E2612",
+  "E2613",
+  "E2614",
+  "E2615",
 ]
 
 [[entity]]
@@ -7658,3 +7664,45 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "The original color dispatcher obtains a packed two-lane result from a four-row reciprocal table. The native reader returns through 126 of 186 local instructions, earning a partial grade for the reader. A separate set of controls verifies threshold ties and saturation."
 evidence = ["E2516"]
+
+[[claim]]
+id = "C2610"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Two stock extracts reproduce the magnitude path’s numeric predicates and a subnormal addition that differs from a correctly rounded IEEE reference."
+evidence = ["E2610"]
+
+[[claim]]
+id = "C2611"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The YC capture caller reproduces the profile-7 calibration gate, full-word mode comparison and publication of the selected word in 525 observed and 525 hook-free cases per stock extract."
+evidence = ["E2611"]
+
+[[claim]]
+id = "C2612"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Three original color call sites reproduce the coordinate limiter, all five reason codes and both accepted routes. A separate integer oracle checks signed product and bias wrap before the native return."
+evidence = ["E2612"]
+
+[[claim]]
+id = "C2613"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "All 256 selector bytes are checked at four stock color callers. The 24 supported layouts return the exact packed strategy record, and rejected values stop before the original diagnostic calls."
+evidence = ["E2613"]
+
+[[claim]]
+id = "C2614"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Starting at the capture owner entry connects its input fields to the original selector and output store. Signed profile and layout controls distinguish normal results from pre-diagnostic stops."
+evidence = ["E2614"]
+
+[[claim]]
+id = "C2615"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "An integer model reproduces 86,933 stock returns per extraction and observation profile, including three distinct departures from IEEE round-to-nearest-even and all 39 branch or IT decisions at each entry."
+evidence = ["E2615"]
