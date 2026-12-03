@@ -250,6 +250,18 @@ records = [
   "E9553",
   # E9510 (static, CP census): swarm census of cpapp-b.bin: INTNO table 0x00E8B658 (194 INTIDs, 34 modelled), task table 0x00E9049C (280 tasks), MMIO page leads with verifier precision; ranked next-stop prediction (claims C8690-C8694).
   "E9510",
+  # E9520/E9521 (static, CP census): cpmap tooling (claim C8710) and round 1 verified findings (C8711-C8713).
+  "E9520",
+  "E9521",
+  # E9522 (static, CP census round 2): fieldscan/reach tools, VPH +0x38 refutation, set_flg(0x47) wake family (claims C8714-C8716).
+  "E9522",
+  # E9523/E9524 (static, CP census round 3): P0 page contracts; recall audit and audit-source items (claims C8717-C8719).
+  "E9523",
+  "E9524",
+  # E9525 (static, CP census round 4): Haiku page families, ADF P0 overrides, failure patterns (claims C8720-C8723).
+  "E9525",
+  # E9526 (static, CP census round 5, partial): Haiku register/function work, Icdt CP side, bundled gate list, resume list (claims C8724-C8726).
+  "E9526",
   # E9498 (tooling): cold-boot bimodality root cause: the call_rcu thread's force-quiescent kick cuts the first rr slice at a host-timed instruction count; patch_rr_rcu_det.py (default on) removes it (claims C8635-C8637).
   "E9498",
   # E9461-E9462 (M0 memory card, LOOKAHEAD): SD slot decode and opt-in model, front-media and udate clock stand-ins, SDHCI v4; card mounted, database recreated, 85 shots; playback indexes 2 images then blank (claims C1998-C2002).
@@ -3961,6 +3973,55 @@ text = "E9510 [I, prior not measured]: ranked next-stop prediction for the co-si
 evidence = ["E9510", "E9481", "E9503"]
 
 [[claim]]
+id = "C8710"
+entities = ["qemu.a6700-cp-machine"]
+status = "verified-offline"
+text = "E9520 [O]: the CP static census tooling (tools/research/cpmap_*) rebuilds deterministically from cpapp-b.bin (SHA-256 61b7fe5c...3559, VA = offset + 0x108000) using the ghidra-cp function extents (48,721 functions), an off-function prologue/pointer sweep and a declared table-indirect page list; fixed denominators are 22 contracts, 163 pages, 2,765 registers, 3,746 accessor functions, 194 INTIDs, 280 tasks. The task record base is 0x00E8E0D4 + id*0x28 (0x00E9049C is the record of task 0xE5)."
+evidence = ["E9520", "E9510"]
+
+[[claim]]
+id = "C8711"
+entities = ["qemu.a6700-cp-machine"]
+status = "verified-offline"
+text = "E9521 [O, verifier PASS]: CP wait loops that spin without timeout until a hardware bit appears and that a plain-storage model never ends: SCU +0x100..+0x110 bit 24 (five loops 0x00B58944, 0x00B58A40, 0x00B58AA4, 0x00B58B88, 0x00B58BE8; these pass in the co-sim because cp_is_scu_pll reports bit 24 once bit 27 is set, corrected in round 3), 0xF48081E0 (fn 0x00A46F5A, store 1 then spin while 1) and 0xF35A1000 +0x284 bit 31 (fn 0x0079A0C8, only if bit 31 is set on entry)."
+evidence = ["E9521", "E9510"]
+
+[[claim]]
+id = "C8712"
+entities = ["qemu.a6700-cp-machine"]
+status = "verified-offline"
+text = "E9521 [O, verifier PASS]: the CP PCIDMA init at 0x00561320 writes eight DMAC registers (+0x0C,+0x2C,+0x54,+0x58,+0x90,+0xA8,+0xAC,+0xC4) and RMWs PHY 0xF11E0274 unless [0x011A742C] is 0, contradicting the statement in E9239 section 2.4 that these are never accessed; the cp-pipe +0x400/+0x404/+0x408 'count polls' of E9510 are bounded table write/read-back loops, not hardware waits; ISP pages 0xF40BB000/0xF40BD000/0xF41BB000 are reached through the base table 0x010E7A80."
+evidence = ["E9521", "E9239", "E9510"]
+
+[[claim]]
+id = "C8713"
+entities = ["qemu.a6700-cp-machine"]
+status = "verified-offline"
+text = "E9521 [O, verifier PASS]: CP ADC block page = 0xF1040000 + ch*0x1000 (ch 0/1, INTIDs 452/453, ISRs 0x00BD8EA0/0x00BD8ED2, dispatch table 0x019CC650): +0x04 bit 0 start, +0x0C bit 0 status, bit 8 enable, bit 4 set by the ISR (write-1-to-clear is not proven), 16-bit helper accesses. 0xF1030000 is the CP gpioint block (INV,TTS,HE,LE,OEMASK), not GPIO RDATA; 0xF101D010 is GPIO port 0 RDATA."
+evidence = ["E9521", "E9212"]
+
+[[claim]]
+id = "C8714"
+entities = ["qemu.a6700-cp-machine"]
+status = "verified-offline"
+text = "E9522 [O, verifier PASS]: the CP VPH sync ISRs 0x00BC72AA (INTID 0xC6) and 0x00BC7370 (0xC5) do not read or clear VPH +0x38 as E9510 item 5 claimed; they RMW a RAM halfword (0x02267730) through 0x00BA9380 and 0x00B9FDFE, which is the only code that writes 0xF42A0038. The VPH status core is +0xA0 (read by 0x00B9FFE0), +0xA4 and +0xA8 (written by 0x00B9FFEA/0x00B9FFF4); ISR 0x00BC7524 (INTID 0xA0) maps status bits 4..7 to event flag 0x48 via 0x00BCC5D8 and writes the status back."
+evidence = ["E9522", "E9481", "E9510"]
+
+[[claim]]
+id = "C8715"
+entities = ["qemu.a6700-cp-machine"]
+status = "verified-offline"
+text = "E9522 [O, verifier PASS]: CP interrupt handlers in 0x0052E2xx..0x0052F0xx end in set_flg(0x47, bit) gated by 0xB89146(obj)==1 and wake the flag-0x47 dispatcher task 0xAF (clr_flg(0x47,0xFFF00000), wai_flg(0x47,0xFFFFF,1)); there are 20 set_flg(0x47) sites in 0x52E336..0x52F018. 43 RTOS tasks share the trampoline entry 0x00B277DC (object via 0x005FA064, blx r1 at 0x00B27810) so their bodies are registered at runtime. The TCB 0x01A6CD2C is task 0x10 (phase task entry 0x00670172); 0x0066DDF2 is reached only from tsk_init 0x00153354."
+evidence = ["E9522", "E9507", "E9465"]
+
+[[claim]]
+id = "C8716"
+entities = ["qemu.a6700-cp-machine"]
+status = "inference"
+text = "E9522 [I]: static call-graph reach from boot lists 1/2 and the phase task covers only 6 of 163 census pages (99.4 % of 20,738 indirect transfers are unresolved C++ virtual calls), so 'not reached statically' must not be read as unreachable. Simulator classes (docs/a6700-cp/cp-map/sim-priority.json): P0 10 pages (0xF1247000, 0xF1250000, 0xF1388000, 0xF13A8000, 0xF3490000, 0xF3590000, 0xF35A0000, 0xF35A1000, 0xF42A0000, 0xF5412000), P1 98, P2 3, P3 52. About 2,400 functions and 900 registers are DECODED by a deterministic classifier that states mechanics only."
+evidence = ["E9522"]
+
+[[claim]]
 id = "C8810"
 entities = ["qemu.a6700-cp-machine"]
 status = "verified-offline"
@@ -4190,6 +4251,27 @@ text = "E9550 [U + next boundary]: no run data can show MTG programming (cp-pipe
 evidence = ["E9550", "E9518"]
 
 [[claim]]
+id = "C8717"
+entities = ["qemu.a6700-cp-machine"]
+status = "verified-offline"
+text = "E9523 [O, verifier PASS]: the co-sim already serves the five CP SCU bit-24 waits (cp_is_scu_pll, sony-a6700-cp.c:1825-1850: bit 24 reads 1 once bit 27 is set in 0xF1388100..0xF138811F); the real SCU hazard is the command block +0xF48..+0xF58 (fn 0x00BEF642): +0xF48 := 0x101 followed by an unbounded poll for (v & 0x101) == 1 at 0x00BEF680 when arg1 == 1, while +0xF48 sits in a CLR-alias group and reads 0. 0xF13A8000 is bounded (nibble wait up to 10000 reads); the 'GIC-400' label of E9510 is an unverified range guess."
+evidence = ["E9523", "E9521"]
+
+[[claim]]
+id = "C8718"
+entities = ["qemu.a6700-cp-machine"]
+status = "verified-offline"
+text = "E9523 [O, verifier PASS]: sony-a6700-cp.c has no VPH region or tick model (0xF42A.... falls to cp.unmapped). The CP VPH sync ISRs (INTIDs 0xC6/0xC5) have no ack register: they call 0x00BA9380 (writes +0x38 on every pulse), set event flag 0x48 bit 0/1 and arm a timer chain 0x00BC7500 -> 0x007957C4 with callback 0x0054F368 that fires seven events (0x400,0x200,0x400,0x800,0x400,0x100,0x400); the frame apply 0x100 is the sixth, and a sync pulse alone applies a frame only in VPH modes 6/7/8. The status core is +0xA0 (read), +0xA4 (write-back clear), +0xA8 (0xF0 enable). 0xF5412000 lies outside the cp-pipe storage region and its ISR 0x00712E1A acks bits 8, 9, 10, 0, 17 and 1 by write-back."
+evidence = ["E9523", "E9522", "E9481"]
+
+[[claim]]
+id = "C8719"
+entities = ["qemu.a6700-cp-machine"]
+status = "verified-offline"
+text = "E9523 [O, verifier PASS]: 0xF35A0000 (PRC0 control): the stop loop 0x00799F12 spins forever unless +0x110 bit 0 clears after +0x100 is written 0, INTID 0x75 status is +0x004; 0xF35A1000: the +0x284 wait runs only if bit 31 is set on entry and nothing in the CP sets it; 0xF3590000: seven identical read-and-write-back IDT SA stubs for INTIDs 0x6C..0x72 jump through RAM slots 0x0170B2CC..E4 installed by 0x008552E8; 0xF3490000 is the CetusSlvsec SLVS-EC link/M-PHY block (identified from the image strings) with a bounded poll (<= 201 reads) at 0x0038E208."
+evidence = ["E9523", "E9228"]
+
+[[claim]]
 id = "C8846"
 entities = ["qemu.a6700-cp-machine"]
 status = "verified-offline"
@@ -4300,4 +4382,53 @@ entities = ["qemu.a6700-cp-machine"]
 status = "open"
 text = "E9553 [O tooling, A rung placement]: pc_gate_trace accepts at most 8 tokens per gate line (name, rel, va, sig plus four suffixes); r1 failed before any guest instruction for that reason (preserved). Rolling pair rungs e9553-e29000..30500 (every 250 epochs, about 8.4 GB each, saved with bins/mtg-e9552-25e5b486) were written; e9553-e29500 is about 70M plugin instructions before the third process_event entry by icount arithmetic [A, 0.5 G per guest second], to be confirmed by the loading run; kept: e9553-e29500, e9553-e29250, e9518-e28500; e9551-e37000 deleted."
 evidence = ["E9553", "E9552"]
+
+[[claim]]
+id = "C8720"
+entities = ["qemu.a6700-cp-machine"]
+status = "verified-offline"
+text = "E9525 [O, verifier PASS]: 0x0038E6CE polls bit 25 of +0x008 of the F1248000 channel blocks at most 0x2711 times and continues on timeout, so a plain-storage model cannot hang the CP there; F1280420 is a byte (expects 2, writes 3); F138A000 has 27 movw/movt base sites in about 26 accessor entries."
+evidence = ["E9525", "E9521"]
+
+[[claim]]
+id = "C8721"
+entities = ["qemu.a6700-cp-machine"]
+status = "verified-offline"
+text = "E9525 [O, worker disassembly, not verifier-checked]: 84 tasks (41 LOCATED task:0x4b..0x73, 43 DECODED 0x7d..0xaa) share the trampoline 0xB277DC; the 41 register through wrappers 0xB27816/0xBFE4C2 with RAM structs outside the image (needs-runtime: dump the struct at 0x016EF8A4); task:0xb9/0xba register code address 0x008F013A."
+evidence = ["E9525", "E9522"]
+
+[[claim]]
+id = "C8722"
+entities = ["qemu.a6700-cp-machine"]
+status = "verified-offline"
+text = "E9525 [O, verifier PASS]: AIF pages F3015000, F3115000, F3415000, F3515000 and F3C15000 have no polls or IRQs in the code read; F300C000/F300D000, F3610000, F3820000, F3410000, F3510000 are straight-line accessors with read-then-immediate-store (not RMW); F4808000 +0x1E0 (0xA46F66..6A) is the one unbounded poll of the VPH/P2 pages."
+evidence = ["E9525"]
+
+[[claim]]
+id = "C8723"
+entities = ["qemu.a6700-cp-machine"]
+status = "open"
+text = "E9525 [U, escalation list]: AIF dumper pages F3822000/F3832000/F3922000/F3932000, F3830000, F3850000 and register F3411304 failed verification twice (per-block gates F3822204, F3832204, F3922204, F3932204; accessor 0x7948C8 reads F3850700); census denominator misses 31 registers (list workers/r4/retry-aif-gaps.txt)."
+evidence = ["E9525"]
+
+[[claim]]
+id = "C8724"
+entities = ["qemu.a6700-cp-machine"]
+status = "open"
+text = "E9526 [O, verifier PASS]: the CP has no register-level step for an AP bank-A q=5 Icdt transfer: the AP writes CP DRAM and rings INTID 290 (IN0, handler 0xBD2330) or 289 (IN1, handler 0xBD2348), binding table 0xE8C244/0xE8C260; the E9551 refusal is an AP-side link-model decision; CP init 0x561320 writes F6780000 +0x0C/+0x2C/+0x54/+0xA8/+0x90/+0xC4."
+evidence = ["E9526", "E9551"]
+
+[[claim]]
+id = "C8725"
+entities = ["qemu.a6700-cp-machine"]
+status = "open"
+text = "E9526 [O, verifier PASS for tasks 0xb9/0xba]: trampoline 0xB277DC dispatches [obj+0] pmf with obj = [0x1A73B20+4*id]; the 43 tasks 0x7d..0xaa have RAM objects (wrappers 0xB27816/0xBFE4C2) and are not statically resolvable (back at LOCATED); task:0xb9/0xba are two receivers on mailbox id 0x008F013A (body 0x55BBA4, endless receive, timeout -1); ISP 0x00b5f4dc is not a poll; VPH state word 0x017059b0 gates the block writers 0x7942a8/0x794334/0x2708c0."
+evidence = ["E9526"]
+
+[[claim]]
+id = "C8726"
+entities = ["qemu.a6700-cp-machine"]
+status = "open"
+text = "E9526 [U, partial round]: page-level CONTRACT synthesis for F3830000/F3850000 (Sonnet escalation) was cancelled unstarted; F3822000/F3832000/F3922000/F3932000, register F3411304, 0xF3932204 (gate overwritten by mov.w at 0x25E1B2) and the census gap page F3A50000 remain open; bundled probe gate list artifacts/a6700-boot/gates/cpmap_r5_probe_gates.txt not run."
+evidence = ["E9526"]
 

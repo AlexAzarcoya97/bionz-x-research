@@ -4526,6 +4526,13 @@
         "C8692",
         "C8693",
         "C8694",
+        "C8710",
+        "C8711",
+        "C8712",
+        "C8713",
+        "C8714",
+        "C8715",
+        "C8716",
         "C8810",
         "C8811",
         "C8813",
@@ -4553,6 +4560,9 @@
         "C8843",
         "C8844",
         "C8845",
+        "C8717",
+        "C8718",
+        "C8719",
         "C8846",
         "C8847",
         "C8848",
@@ -4568,7 +4578,14 @@
         "C8858",
         "C8859",
         "C8860",
-        "C8861"
+        "C8861",
+        "C8720",
+        "C8721",
+        "C8722",
+        "C8723",
+        "C8724",
+        "C8725",
+        "C8726"
       ],
       "inactive_claims": [
         "C49",
@@ -33513,6 +33530,13 @@
       },
       {
         "area": "qemu-a6700",
+        "kind": "claim",
+        "id": "C8713",
+        "file": "9212-a6700-gpe-sysv-gpio-and-uipc-boundaries.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6700",
         "kind": "frontier",
         "id": "F05",
         "file": "9212-a6700-gpe-sysv-gpio-and-uipc-boundaries.md"
@@ -34121,6 +34145,13 @@
       },
       {
         "area": "qemu-a6700",
+        "kind": "claim",
+        "id": "C8719",
+        "file": "9228-a6700-cp-f3411008-family.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6700",
         "kind": "frontier",
         "id": "F18",
         "file": "9228-a6700-cp-f3411008-family.md"
@@ -34193,6 +34224,13 @@
         "area": "qemu-a6700",
         "kind": "claim",
         "id": "C1184",
+        "file": "9239-a6700-cp-dmac.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "claim",
+        "id": "C8712",
         "file": "9239-a6700-cp-dmac.md",
         "status": "verified-offline"
       }
@@ -40031,6 +40069,13 @@
         "id": "C8692",
         "file": "9465-a6700-cosim-capidtbl-op1-4kib-pull-split-cp-capidtbl-server-task-never-started-tsk-final-gate.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "claim",
+        "id": "C8715",
+        "file": "9465-a6700-cosim-capidtbl-op1-4kib-pull-split-cp-capidtbl-server-task-never-started-tsk-final-gate.md",
+        "status": "verified-offline"
       }
     ],
     "E9470": [
@@ -40200,6 +40245,20 @@
         "id": "C8694",
         "file": "9481-a6700-cp-vph-task-register-contract-frame-apply-irqs-slot-map.md",
         "status": "inference"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "claim",
+        "id": "C8714",
+        "file": "9481-a6700-cp-vph-task-register-contract-frame-apply-irqs-slot-map.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "claim",
+        "id": "C8718",
+        "file": "9481-a6700-cp-vph-task-register-contract-frame-apply-irqs-slot-map.md",
+        "status": "verified-offline"
       }
     ],
     "E9485": [
@@ -40884,6 +40943,13 @@
         "id": "C8701",
         "file": "9507-a6700-cosim-tsk-final-is-the-cp-shutdown-finalizer-capidtbl-server-null-store-on-backup-item-0xfa006c.md",
         "status": "open"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "claim",
+        "id": "C8715",
+        "file": "9507-a6700-cosim-tsk-final-is-the-cp-shutdown-finalizer-capidtbl-server-null-store-on-backup-item-0xfa006c.md",
+        "status": "verified-offline"
       }
     ],
     "E9510": [
@@ -40928,6 +40994,34 @@
         "id": "C8694",
         "file": "9510-a6700-cp-static-mmio-intno-task-census.md",
         "status": "inference"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "claim",
+        "id": "C8710",
+        "file": "9510-a6700-cp-static-mmio-intno-task-census.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "claim",
+        "id": "C8711",
+        "file": "9510-a6700-cp-static-mmio-intno-task-census.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "claim",
+        "id": "C8712",
+        "file": "9510-a6700-cp-static-mmio-intno-task-census.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "claim",
+        "id": "C8714",
+        "file": "9510-a6700-cp-static-mmio-intno-task-census.md",
+        "status": "verified-offline"
       },
       {
         "area": "qemu-a6700",
@@ -41283,6 +41377,165 @@
         "status": "verified-offline"
       }
     ],
+    "E9520": [
+      {
+        "area": "qemu-a6700",
+        "kind": "claim",
+        "id": "C8710",
+        "file": "9520-a6700-cp-static-census-tooling-ghidra-extents-sweep-table-indirect-pages-and-fixed-denominators.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E9521": [
+      {
+        "area": "qemu-a6700",
+        "kind": "claim",
+        "id": "C8711",
+        "file": "9521-a6700-cp-static-census-round-1-scu-bit24-spins-f48081e0-spin-e9239-contradiction-isp-base-table.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "claim",
+        "id": "C8712",
+        "file": "9521-a6700-cp-static-census-round-1-scu-bit24-spins-f48081e0-spin-e9239-contradiction-isp-base-table.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "claim",
+        "id": "C8713",
+        "file": "9521-a6700-cp-static-census-round-1-scu-bit24-spins-f48081e0-spin-e9239-contradiction-isp-base-table.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "claim",
+        "id": "C8717",
+        "file": "9521-a6700-cp-static-census-round-1-scu-bit24-spins-f48081e0-spin-e9239-contradiction-isp-base-table.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "claim",
+        "id": "C8720",
+        "file": "9521-a6700-cp-static-census-round-1-scu-bit24-spins-f48081e0-spin-e9239-contradiction-isp-base-table.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E9522": [
+      {
+        "area": "qemu-a6700",
+        "kind": "claim",
+        "id": "C8714",
+        "file": "9522-a6700-cp-static-census-round-2-fieldscan-reach-and-verified-vph-sync-isr-correction.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "claim",
+        "id": "C8715",
+        "file": "9522-a6700-cp-static-census-round-2-fieldscan-reach-and-verified-vph-sync-isr-correction.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "claim",
+        "id": "C8716",
+        "file": "9522-a6700-cp-static-census-round-2-fieldscan-reach-and-verified-vph-sync-isr-correction.md",
+        "status": "inference"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "claim",
+        "id": "C8718",
+        "file": "9522-a6700-cp-static-census-round-2-fieldscan-reach-and-verified-vph-sync-isr-correction.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "claim",
+        "id": "C8721",
+        "file": "9522-a6700-cp-static-census-round-2-fieldscan-reach-and-verified-vph-sync-isr-correction.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E9523": [
+      {
+        "area": "qemu-a6700",
+        "kind": "claim",
+        "id": "C8717",
+        "file": "9523-a6700-cp-static-census-round-3-p0-page-contracts-scu-command-block-hazard-vph-no-model-timer-chain.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "claim",
+        "id": "C8718",
+        "file": "9523-a6700-cp-static-census-round-3-p0-page-contracts-scu-command-block-hazard-vph-no-model-timer-chain.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "claim",
+        "id": "C8719",
+        "file": "9523-a6700-cp-static-census-round-3-p0-page-contracts-scu-command-block-hazard-vph-no-model-timer-chain.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E9525": [
+      {
+        "area": "qemu-a6700",
+        "kind": "claim",
+        "id": "C8720",
+        "file": "9525-a6700-cp-static-census-round-4-haiku-page-families-adf-p0-overrides-and-verified-failure-patterns.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "claim",
+        "id": "C8721",
+        "file": "9525-a6700-cp-static-census-round-4-haiku-page-families-adf-p0-overrides-and-verified-failure-patterns.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "claim",
+        "id": "C8722",
+        "file": "9525-a6700-cp-static-census-round-4-haiku-page-families-adf-p0-overrides-and-verified-failure-patterns.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "claim",
+        "id": "C8723",
+        "file": "9525-a6700-cp-static-census-round-4-haiku-page-families-adf-p0-overrides-and-verified-failure-patterns.md",
+        "status": "open"
+      }
+    ],
+    "E9526": [
+      {
+        "area": "qemu-a6700",
+        "kind": "claim",
+        "id": "C8724",
+        "file": "9526-a6700-cp-static-census-round-5-partial-haiku-register-function-level-icdt-cp-side-gate-list-and-resume-list.md",
+        "status": "open"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "claim",
+        "id": "C8725",
+        "file": "9526-a6700-cp-static-census-round-5-partial-haiku-register-function-level-icdt-cp-side-gate-list-and-resume-list.md",
+        "status": "open"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "claim",
+        "id": "C8726",
+        "file": "9526-a6700-cp-static-census-round-5-partial-haiku-register-function-level-icdt-cp-side-gate-list-and-resume-list.md",
+        "status": "open"
+      }
+    ],
     "E9550": [
       {
         "area": "qemu-a6700",
@@ -41432,6 +41685,13 @@
         "id": "C8856",
         "file": "9551-a6700-cosim-mtg-recv-tick-model-unblocks-adf-mode-2-hdmi-parked-frame-drains-and-ap-leaves-init-hdmi-next-boundary-icdt-pcidma-q5-refused.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "claim",
+        "id": "C8724",
+        "file": "9551-a6700-cosim-mtg-recv-tick-model-unblocks-adf-mode-2-hdmi-parked-frame-drains-and-ap-leaves-init-hdmi-next-boundary-icdt-pcidma-q5-refused.md",
+        "status": "open"
       }
     ],
     "E9552": [
@@ -48996,6 +49256,27 @@
       "qemu-a6700"
     ],
     "9519-a6700-cosim-adf-readiness-callbacks-wait-for-sys-event-class-5-tick-from-unmodelled-intid-0xfb-audioip-and-avio-chains-decoded.md": [
+      "qemu-a6700"
+    ],
+    "9520-a6700-cp-static-census-tooling-ghidra-extents-sweep-table-indirect-pages-and-fixed-denominators.md": [
+      "qemu-a6700"
+    ],
+    "9521-a6700-cp-static-census-round-1-scu-bit24-spins-f48081e0-spin-e9239-contradiction-isp-base-table.md": [
+      "qemu-a6700"
+    ],
+    "9522-a6700-cp-static-census-round-2-fieldscan-reach-and-verified-vph-sync-isr-correction.md": [
+      "qemu-a6700"
+    ],
+    "9523-a6700-cp-static-census-round-3-p0-page-contracts-scu-command-block-hazard-vph-no-model-timer-chain.md": [
+      "qemu-a6700"
+    ],
+    "9524-a6700-cp-static-census-round-3-recall-audit-scanner-sweep-fixes-and-audit-source-items.md": [
+      "qemu-a6700"
+    ],
+    "9525-a6700-cp-static-census-round-4-haiku-page-families-adf-p0-overrides-and-verified-failure-patterns.md": [
+      "qemu-a6700"
+    ],
+    "9526-a6700-cp-static-census-round-5-partial-haiku-register-function-level-icdt-cp-side-gate-list-and-resume-list.md": [
       "qemu-a6700"
     ],
     "9550-a6700-cp-intid-0xfb-is-mtg-recv-sync-not-zpd-general-class-5-tick-contract-proposal.md": [

@@ -394,13 +394,13 @@ Recipes in force (option files live under `artifacts/a6700-boot/`, git-ignored):
 - [E9517](../evidence/9517-a6700-cosim-hdmi-adf-out-message-received-by-agent-0x9058003f-and-dropped-by-source-router-0x1943f0-aa32-register-view-and-rolling-pair-rungs.md) the CP agent loop receives the `0x0304` message (router-drop hypothesis, refuted by E9518); AArch32 register view and rolling pair rungs.
 - [E9518](../evidence/9518-a6700-cosim-hdmi-adf-request-framed-kind-1-queued-by-adf-not-ready-mode-0-no-source-router-drop-readiness-callbacks-never-fire.md) the `0x0304` frame is framed kind 1, parked by ADF mode 0; readiness callbacks never fire (supersedes the E9517 router hypothesis).
 - [E9519](../evidence/9519-a6700-cosim-adf-readiness-callbacks-wait-for-sys-event-class-5-tick-from-unmodelled-intid-0xfb-audioip-and-avio-chains-decoded.md) readiness callbacks need a SYS_EVENT class-5 tick from CP INTID `0xFB` (name corrected by E9550); AUDIOIP and AVIO chains decoded.
-- E9520 CP static census tooling (`cpmap_*`): Ghidra extents, sweep, table-indirect pages, fixed denominators.
-- E9521 census round 1: SCU bit-24 spins, `0xF48081E0` spin, E9239 contradiction, ISP base table.
-- E9522 census round 2: fieldscan, reach, verified VPH sync-ISR correction (E9510 item 5 refuted).
-- E9523 census round 3: P0 page contracts, SCU command-block hazard, VPH no-model timer chain.
-- E9524 census round 3: recall audit, scanner/sweep fixes, audit source items.
-- E9525 census round 4 (Haiku): page families, ADF P0 overrides, verified failure patterns; Haiku page-level CONTRACT claims fell.
-- E9526 census round 5 (partial, Haiku): register/function level, Icdt CP side, gate list, resume list.
+- [E9520](../evidence/9520-a6700-cp-static-census-tooling-ghidra-extents-sweep-table-indirect-pages-and-fixed-denominators.md) CP static census tooling (`cpmap_*`): Ghidra extents, sweep, table-indirect pages, fixed denominators.
+- [E9521](../evidence/9521-a6700-cp-static-census-round-1-scu-bit24-spins-f48081e0-spin-e9239-contradiction-isp-base-table.md) census round 1: SCU bit-24 spins, `0xF48081E0` spin, E9239 contradiction, ISP base table.
+- [E9522](../evidence/9522-a6700-cp-static-census-round-2-fieldscan-reach-and-verified-vph-sync-isr-correction.md) census round 2: fieldscan, reach, verified VPH sync-ISR correction (E9510 item 5 refuted).
+- [E9523](../evidence/9523-a6700-cp-static-census-round-3-p0-page-contracts-scu-command-block-hazard-vph-no-model-timer-chain.md) census round 3: P0 page contracts, SCU command-block hazard, VPH no-model timer chain.
+- [E9524](../evidence/9524-a6700-cp-static-census-round-3-recall-audit-scanner-sweep-fixes-and-audit-source-items.md) census round 3: recall audit, scanner/sweep fixes, audit source items.
+- [E9525](../evidence/9525-a6700-cp-static-census-round-4-haiku-page-families-adf-p0-overrides-and-verified-failure-patterns.md) census round 4 (Haiku): page families, ADF P0 overrides, verified failure patterns; Haiku page-level CONTRACT claims fell.
+- [E9526](../evidence/9526-a6700-cp-static-census-round-5-partial-haiku-register-function-level-icdt-cp-side-gate-list-and-resume-list.md) census round 5 (partial, Haiku): register/function level, Icdt CP side, gate list, resume list.
 - [E9550](../evidence/9550-a6700-cp-intid-0xfb-is-mtg-recv-sync-not-zpd-general-class-5-tick-contract-proposal.md) INTID `0xFB` is the MTG RECV sync tick; class-5 tick contract proposal (static).
 - [E9551](../evidence/9551-a6700-cosim-mtg-recv-tick-model-unblocks-adf-mode-2-hdmi-parked-frame-drains-and-ap-leaves-init-hdmi-next-boundary-icdt-pcidma-q5-refused.md) opt-in `cp-mtg-recv-tick`: ADF mode 2, parked HDMI frame drains, the AP leaves `init_hdmi`, first screen request and OSD present; rung rebind.
 - [E9552](../evidence/9552-a6700-cosim-icdt-q5-refusal-is-a-side-effect-ap-ui-main-thread-stalls-inside-presenter-process-event-on-type-3-event-0x01000081-not-on-the-present-semaphore.md) the Icdt q=5 refusal is a side effect; the AP UI thread stalls in `process_event` for event `0x01000081`.
