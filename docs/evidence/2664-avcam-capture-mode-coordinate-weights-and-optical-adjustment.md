@@ -19,13 +19,15 @@ The trace distinguishes the pair passed to the third caller from the pair it loa
 3. For each axis independently, the unbounded blend formula is `seed + trunc((target-seed)*weight/256)`, where truncation is toward zero. It stays between the two unsigned halfword inputs because the weight is a byte. The worker stores the two sums, applied weights and raw coordinates before final publication.
 4. The verified curve child receives raw Y. Final X is `clamp(min(raw_x,max(6144,curve(raw_y))),3584,12288)`. Final Y is raw Y clamped to [12288,51200]. The worker packs final X in the low halfword of r0. It also writes the final pair to the side record at +0x48/+0x4a when flags +3 is nonzero and flags +1 is zero. For example, raw (41728, 52480) with curve value 4818 returns (6144, 51200). The tested curve configurations include the packaged piecewise rule and a staged three-knot table with descending knots and positive Q11 slopes.
 
+The calibrated slope helper narrows its rounded quotient to an unsigned halfword. Holding the second calibration value at 16383 and changing the first from 16639 to 16640 to 16641 yields rounded slopes of 65280, 65536 and 65792, stored as 65280, 0 and 256. At raw (16000, 16191) the curve returns 63, 16384 and 16577 respectively. The worker therefore returns (6144, 16191), (12288, 16191) and (12288, 16191). All 2,120 case records per extraction from the earlier verifier reproduce exactly with the corrected slope formula.
+
 The extended fixtures place signed target differences immediately above, at and below multiples of 256 with weights 1, 128 and 255. They also take the scene ramp across 32768 and distinguish nonzero publication bytes 2, 128 and 255 from a disabled gate. The original cases retain the exact predicted and observed coordinate, record, stack and register results from the initial 178 configurations. A halfword span is at most 65,535 and a ramp maximum is at most 255, so its biased numerator is at most 16,744,192. The largest absolute signed Q8 blend product is 16,711,425. Both fit in a signed word.
 
 ## Coverage and grade
 
 The fixed index row runs from `0x63af6e9c` to `0x63af71cc` exclusive. Its first 808 bytes form the executable worker through the POP at `0x63af71c0`. The remaining eight bytes are literals. Both extracts cover all 279 instruction starts. Twelve of the 16 explicit conditional branches take both outcomes. The other four test for a zero divisor after the preceding comparisons have admitted an interior point or the positive-span endpoint. With ordered byte-scaled or halfword thresholds the resulting span is in [1,65535]. Equal endpoints are handled by the earlier comparisons. The instruction traces also record both executed successors for each of the six Thumb IT or ITE conditions controlling the minimum caps, signed blends and final X clamp.
 
-Each extraction runs 212 configurations on five caller paths with two initial data fills, or 2,120 cases per profile. The profiles are continuous with instruction and write observers, continuous hook-free, and hook-free with checkpoints at original calls and returns. They agree on the private data arena, stack digest and final registers. The verifier checks the original arguments and results of all 17 indexed calls from the worker over the corpus. The longest observed window takes 2,743 instructions against a 9,000-instruction cap per segment.
+Each extraction runs 215 configurations on five caller paths with two initial data fills, or 2,150 cases per profile. The profiles are continuous with instruction and write observers, continuous hook-free, and hook-free with checkpoints at original calls and returns. They agree on the private data arena, stack digest, general-purpose registers, SP, LR and PC at return. The verifier checks the original arguments and results of all 17 indexed calls from the worker over the corpus. The longest observed window takes 2,743 instructions against a 9,000-instruction cap per segment.
 
 The single [E7036](7036-avcam-linked-scale-engine-v5-and-s9r-sync.md) DECOMPILED row at `0x63af6e9c` advances to SPEC_READY for the tested numerical contract with populated, disjoint records, ordered thresholds and bounds, and the specified curve configurations. The ownership audit at `a5a3a21a`, `e0e9f14e`, `3f861ca7` and `72a561c6` found one fixed worker row. E2663 cites the worker as a dependency at both original BLs. The three providers, selector, gain bridge, curve reader and other arithmetic children keep their existing grades. Runtime calibration production and physical image response remain open.
 
@@ -48,7 +50,7 @@ done
 
 | Verifier | Matching receipt SHA-256 |
 | --- | --- |
-| `color_coordinate_worker.py` | `7f7d56f28891711e87fbe61b1cb75f20357650b4274f5836e27007a756075388` |
+| `color_coordinate_worker.py` | `398d071277c6a3465a967c2e1ab719a1537624cdc07f951158a452e70ef3ed53` |
 
 ## color_coordinate_worker.py
 
@@ -170,6 +172,12 @@ def base_fixtures():
         yield replace(base,label=f"side-publication-{enable}",publish=enable)
 
 
+    for xcap in (16639, 16640, 16641):
+        yield replace(base, label=f"calibrated-slope-u16-{xcap}",
+                      history_pair=(16000, 16191), seeds=((60, 63), (61, 64)),
+                      bounds=(0, 0, 0, 0), slope_pair=(xcap, 16383))
+
+
 def curve(f, y):
     if all(f.gates):
         count = len(f.knots)
@@ -190,7 +198,11 @@ def curve(f, y):
     if y > 0x4000:
         return 0x4000-(174*(y-0x4000)+128)//256
     xcap, ycap = f.slope_pair
-    slope = (256*(xcap-0x4000)+(0x4000-ycap)//2)//(0x4000-ycap) if xcap>0x4000>ycap else 0x125
+    slope = 0x125
+    if xcap > 0x4000 > ycap:
+        span = 0x4000 - ycap
+        rounded = (256 * (xcap - 0x4000) + span // 2) // span
+        slope = rounded & 0xFFFF
     return (0x4000 + (slope*(0x4000-y)+128)//256) & 65535
 
 
