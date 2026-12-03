@@ -53,7 +53,7 @@ def _a6100_mod_dir() -> Path | None:
     atexit.register(shutil.rmtree, out, True)
     subprocess.run(
         ["bash", str(PROJECT_ROOT / "mods/open_gate/build_wsl.sh"), str(out), "--target", "ilce_6100"],
-        cwd=PROJECT_ROOT, check=True, capture_output=True,
+        cwd=PROJECT_ROOT, check=True,
     )
     return out
 
@@ -844,7 +844,7 @@ class TestOpenGateModPackagingAndSyntheticUnicorn(unittest.TestCase):
                     self.assertEqual(h.read_bss_state()["error_code"], 0)
                     self.assertEqual(h.r16(coords.pa_sel24_4k), 0x201F)
                     self.assertEqual(h.r32(coords.pa_dmm_0 + 4 * 24 + 0x00), 3240)
-                    # HD catch-all selectors stay stock by default (they also carry 50p/60p/120p).
+                    # HD catch-all selector sites stay stock by default (ExlHelper crop is not scoped; see README).
                     self.assertEqual([h.r16(pa) for pa in hd_sites], hd_stock)
 
                     # 1. Opt-in cfg = (0: 5.1K True 4K, 0: Native 3:2 4K, 0: 24p, 0: 4K+HD)

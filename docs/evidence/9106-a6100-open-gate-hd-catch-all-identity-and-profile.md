@@ -147,6 +147,8 @@ for f in $D/nflasha*.img; do grep -a -c normalUsbDescriptors "$f"; done
 
 ## 7. Assumptions, failures, boundaries
 
+- Open Gate's Movie Scope gates only the Mode 10 sensor routing: the ExlHelper 3:2 crop patch applies to every movie mode while the mod is ON, HD included. Whether HD recording goes through ExlHelper, and what the crop does
+  to an HD file, was not checked.
 - **Static only** for sections 2, 4 and 5. Section 3 is owner observation with an earlier
   build; no log of those runs is in the repository.
 - The ILCE-6400A image (`3029a174…`) was not available here; its ORIL data words already differ
