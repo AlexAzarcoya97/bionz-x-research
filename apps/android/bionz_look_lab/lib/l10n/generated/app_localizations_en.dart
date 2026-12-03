@@ -320,6 +320,26 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String cameraStateDownloading(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Connected · downloading $count files',
+      one: 'Connected · downloading 1 file',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cameraStatePreviews => 'Connected · getting previews';
+
+  @override
+  String get cameraStateDownloadsPaused => 'Connected · downloads paused';
+
+  @override
+  String get cameraStateReadingCard => 'Connected · reading the card';
+
+  @override
   String get searchingHint =>
       'Check that the camera is on and WiFiSync is running.';
 
@@ -891,7 +911,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get liveSyncing => 'Syncing from the camera';
 
   @override
-  String get livePaused => 'Paused: waiting for the camera Wi-Fi';
+  String get livePaused => 'Waiting for the camera';
+
+  @override
+  String get liveHeld => 'Paused';
 
   @override
   String liveCount(int done, int total) {
@@ -1197,7 +1220,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String obCameraFirmware(String firmware, String first, String second) {
-    return 'Firmware $firmware, both builds ($first and $second). Each build has its own WiFiSync package.';
+    return 'Firmware $firmware, both builds ($first and $second).';
   }
 
   @override
@@ -1222,8 +1245,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get obInstallTitle => 'Put WiFiSync on the camera';
 
   @override
-  String get obInstallBody =>
-      'From the phone: in the Mods tab, add WiFiSync under “Your own .mod files”. It goes away when you turn the camera off (a restart removes it), so add it again next time. Or install it from a computer.';
+  String obInstallBody(String mod) {
+    return 'From the phone: in the Mods tab, tick “$mod”, then tap Install. It goes away when you turn the camera off (a restart removes it), so install it again next time. Or install it from a computer.';
+  }
+
+  @override
+  String obInstallBodyComputer(String model) {
+    return 'From a computer, with the Mod Manager: the phone can\'t install mods on your $model yet.';
+  }
 
   @override
   String get obInstall1Title => 'Install the Mod Loader';
@@ -1457,27 +1486,18 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String obBuildMismatch(
-    String cameraBuild,
-    String packageBuild,
-    String target,
-  ) {
-    return 'Over USB the camera reads build $cameraBuild, but the WiFiSync it last ran was made for build $packageBuild: it will not switch on. Install the package for build $cameraBuild (target $target).';
+  String obBuildMismatch(String cameraBuild, String packageBuild) {
+    return 'Over USB the camera now reads build $cameraBuild; WiFiSync last ran on build $packageBuild. WiFiSync is not made for build $cameraBuild yet: it will not switch on.';
   }
 
   @override
-  String obBuildMismatchNoPackage(String cameraBuild, String packageBuild) {
-    return 'Over USB the camera reads build $cameraBuild, but the WiFiSync it last ran was made for build $packageBuild: it will not switch on. No WiFiSync package is made for build $cameraBuild yet.';
-  }
-
-  @override
-  String obInstallPackage(String build, String target) {
-    return 'Your camera runs build $build: use the WiFiSync package made for it (build target $target).';
+  String obInstallPackage(String build) {
+    return 'Your camera runs build $build: WiFiSync is made for it.';
   }
 
   @override
   String obInstallPackageAny(String firmware, String first, String second) {
-    return 'Firmware $firmware comes in two builds: $first, and $second, the one Sony\'s public updater installs. Each has its own WiFiSync package: take the one for your camera\'s build.';
+    return 'On this camera, WiFiSync is made for firmware $firmware, in both of its builds ($first and $second). Check the firmware version in the camera\'s menu.';
   }
 
   @override
@@ -2773,4 +2793,204 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get modKnowUsbStreamingTest => 'Diagnostic only.';
+
+  @override
+  String cardOnCamera(int count) {
+    return 'On your camera · $count';
+  }
+
+  @override
+  String get cardHint => 'Tap a photo to edit it. Hold it to download it.';
+
+  @override
+  String get badgeOnCamera => 'ON CAMERA';
+
+  @override
+  String get badgeOnPhone => 'ON PHONE';
+
+  @override
+  String cardTileOnPhone(String name) {
+    return '$name, on the phone';
+  }
+
+  @override
+  String get filterAll => 'All';
+
+  @override
+  String get filterNotOnPhone => 'Not on phone yet';
+
+  @override
+  String get filterRaw => 'RAW';
+
+  @override
+  String get filterJpeg => 'JPEG';
+
+  @override
+  String get filterProtected => 'Protected';
+
+  @override
+  String get filterAllDays => 'Every day';
+
+  @override
+  String get cardNoMatch => 'No photo here.';
+
+  @override
+  String get downloadAll => 'Download all files';
+
+  @override
+  String get cardEdit => 'Edit';
+
+  @override
+  String get cardDownloadJpeg => 'Download the JPEG';
+
+  @override
+  String get cardDownloadRaw => 'Download the RAW';
+
+  @override
+  String get cardDownloadBoth => 'Download both';
+
+  @override
+  String get cardDownloadPhoto => 'Download the photo';
+
+  @override
+  String cardSizeEta(String size, String eta) {
+    return '$size · $eta';
+  }
+
+  @override
+  String get cardOnPhone => 'This photo is on your phone.';
+
+  @override
+  String get cardAsked => 'Download asked. It comes as soon as it can.';
+
+  @override
+  String get cardCameraOff =>
+      'Turn your camera back on to see it full size or download it.';
+
+  @override
+  String cardQueued(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Downloading $count files.',
+      one: 'Downloading 1 file.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cardQueuedCameraOff =>
+      'It will download when your camera is back on.';
+
+  @override
+  String get badgeSmallPreview => 'SMALL PREVIEW';
+
+  @override
+  String get cardSmallPreview =>
+      'The camera only has a small preview of this JPEG. Download it to see it full size.';
+
+  @override
+  String batchTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Download $count photos?',
+      one: 'Download 1 photo?',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String batchBody(String size, String eta) {
+    return '$size in all, $eta.';
+  }
+
+  @override
+  String batchBodyNoSpeed(String size) {
+    return '$size in all.';
+  }
+
+  @override
+  String get batchNote =>
+      'Each preview is replaced by the real file. You can pause or cancel at any time.';
+
+  @override
+  String get batchPairs => 'For photos shot in RAW+JPEG';
+
+  @override
+  String get pickBoth => 'Both';
+
+  @override
+  String get batchAction => 'Download';
+
+  @override
+  String dlTitle(int done, int total) {
+    return 'Downloading files: $done of $total';
+  }
+
+  @override
+  String dlPausedTitle(int done, int total) {
+    return 'Paused: $done of $total files';
+  }
+
+  @override
+  String get dlPause => 'Pause';
+
+  @override
+  String get dlResume => 'Resume';
+
+  @override
+  String get dlCancel => 'Cancel';
+
+  @override
+  String get dlCancelled =>
+      'Stopped. The files already downloaded stay on your phone.';
+
+  @override
+  String previewsComing(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Getting previews from the camera: $count left',
+      one: 'Getting previews from the camera: 1 left',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String cardReading(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Reading the card in your camera: $count photos found',
+      one: 'Reading the card in your camera: 1 photo found',
+      zero: 'Reading the card in your camera…',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cardOldWifiSync =>
+      'Your camera has an older WiFiSync: photos come in full, as before.';
+
+  @override
+  String get editorFetchingFull =>
+      'Getting the full photo from the camera. The export starts as soon as it arrives.';
+
+  @override
+  String get dlPausedNote => 'Full files wait. Previews still arrive.';
+
+  @override
+  String syncStepFailed(String error) {
+    return 'Something failed: $error. The app tries again.';
+  }
+
+  @override
+  String cardFailedLine(String names) {
+    return 'Could not download: $names. Hold the photo to try again.';
+  }
+
+  @override
+  String get editorPausedFull =>
+      'Downloads are paused. Resume them to get the full photo for the export.';
 }

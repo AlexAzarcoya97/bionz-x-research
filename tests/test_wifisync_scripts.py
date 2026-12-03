@@ -286,15 +286,19 @@ down""", modules="bcmdhd 1 0 - Live 0x0\nmmcioWrapper 1 0 - Live 0x0\n")
         "ipv4/tcp_rmem": "4096 131072 1048576",
     }
 
+    FAKE_WL = 'wl() { case "$*" in *bands*) echo "b a" ;; *chanspec) echo "36/80" ;; esac; }'
+
     def run_up(self, wpa_starts: bool, wpa_cli: str | None = None, wpa_log: str = "",
                operstate: str | None = None, wpa_pid: int = 400,
-               net_dirs: tuple[str, ...] = ("core", "ipv4")) -> tuple[int, list[str]]:
+               net_dirs: tuple[str, ...] = ("core", "ipv4"), width: int = 80,
+               wl: str | None = None) -> tuple[int, list[str]]:
         """`up`, its PATH holding only the host tools it needs: no `tee` (as
         on both cameras) and no `wpa_cli` unless `wpa_cli` names the state a
         fake one reports. The fake wpa_supplicant writes `wpa_log` to wpa.log;
-        `operstate` is wlan0's; `net_dirs` are the /proc/sys/net folders."""
+        `operstate` is wlan0's; `net_dirs` are the /proc/sys/net folders;
+        `width` goes to the config and `wl` replaces the fake `wl` function."""
         cfg = self.root / "dir" / "wifisync.cfg"
-        cfg.write_text("ssid=T\npsk=testtest1\nchannel=36\nwidth=80\n", encoding="utf-8", newline="\n")
+        cfg.write_text(f"ssid=T\npsk=testtest1\nchannel=36\nwidth={width}\n", encoding="utf-8", newline="\n")
         self.proc(400, "wpa_supplicant")
         bindir = self.root / "bin"
         bindir.mkdir()
@@ -325,8 +329,8 @@ PATH="$(cd "$T/bin" && pwd)"
 CFG="$DIR/wifisync.cfg"
 insmod() {{ echo "insmod $1" >> "$T/calls"; }}
 wlan_present() {{ true; }}
-wl() {{ case "$*" in *bands*) echo "b a" ;; *chanspec) echo "36/80" ;; esac; }}
-wpa_supplicant() {{ {start}; }}
+{wl or self.FAKE_WL}
+wpa_supplicant() {{ echo "wpa_supplicant" >> "$T/calls"; {start}; }}
 up; echo "rc=$?" >> "$T/calls"
 """)
         return int([c for c in calls if c.startswith("rc=")][-1][3:]), calls
@@ -442,6 +446,105 @@ up; echo "rc=$?" >> "$T/calls"
     def test_up_succeeds_with_wpa_supplicant(self) -> None:
         rc, _ = self.run_up(wpa_starts=True)
         self.assertEqual(rc, 0)
+
+    def bw_wl(self, cap: str = "0x7", set_while_up: bool = True, set_while_down: bool = True) -> str:
+        """A `wl` like the chip's: every call recorded; `bw_cap 5g` answers
+        the current cap (`cap` at first); a set is accepted while up only if
+        `set_while_up`, after `down` only if `set_while_down`; `chanspec`
+        reads back the width the driver would pick from that cap."""
+        up_ok = "true" if set_while_up else "return 1"
+        down_ok = "true" if set_while_down else "return 1"
+        (self.root / "cap").write_text(cap + "\n", encoding="utf-8", newline="\n")
+        return f"""wl() {{
+  echo "wl $*" >> "$T/calls"
+  case "$*" in
+    *bands*) echo "b a" ;;
+    *" bw_cap 5g") cat "$T/cap" ;;
+    *" bw_cap 5g "*)
+      if [ -f "$T/down" ]; then {down_ok}; else {up_ok}; fi
+      echo "$5" > "$T/cap" ;;
+    *" down") : > "$T/down" ;;
+    *" up") rm -f "$T/down" ;;
+    *" chanspec")
+      case "$(cat "$T/cap")" in 0x1|0x01) echo "36" ;; 0x3|0x03) echo "36/40" ;; *) echo "36/80" ;; esac ;;
+  esac
+}}"""
+
+    def wl_calls(self, calls: list[str]) -> list[str]:
+        return [c for c in calls if c.startswith("wl ") and ("bw_cap" in c or c.endswith((" down", " up")))]
+
+    def test_width_80_leaves_the_chips_bw_cap_alone(self) -> None:
+        for cap in ("0x7", "0x07", "0xff"):
+            with self.subTest(cap=cap):
+                self.tearDown()
+                self.setUp()
+                rc, calls = self.run_up(wpa_starts=True, operstate="up", wl=self.bw_wl(cap))
+                self.assertEqual(rc, 0)
+                self.assertEqual(self.wl_calls(calls), ["wl -i wlan0 bw_cap 5g"])
+                self.assertIn("bw_cap 5g " + ("0x7" if cap != "0xff" else "0xff"), self.ap_log())
+                self.assertIn("chanspec now 36/80", self.ap_log())
+
+    def test_width_80_without_a_bw_cap_answer_changes_nothing(self) -> None:
+        rc, _ = self.run_up(wpa_starts=True, operstate="up")
+        self.assertEqual(rc, 0)
+        self.assertIn("bw_cap 5g unknown", self.ap_log())
+        self.assertIn("chanspec now 36/80", self.ap_log())
+        self.assertIn("up ok 36/80", self.ap_log())
+
+    def test_width_40_narrows_bw_cap_before_the_ap_starts(self) -> None:
+        # The driver picks the AP's width from bw_cap when wpa_supplicant
+        # starts the AP: bw_cap must be narrowed before that, and before the
+        # chanspec of the requested width.
+        rc, calls = self.run_up(wpa_starts=True, operstate="up", width=40, wl=self.bw_wl())
+        self.assertEqual(rc, 0)
+        self.assertEqual(self.wl_calls(calls), ["wl -i wlan0 bw_cap 5g", "wl -i wlan0 bw_cap 5g 0x3"])
+        i = calls.index("wl -i wlan0 bw_cap 5g 0x3")
+        self.assertLess(i, calls.index("wl -i wlan0 chanspec 36/40"))
+        self.assertLess(i, calls.index("wpa_supplicant"))
+        # The read back is the last `chanspec`, after the AP started.
+        last = len(calls) - 1 - calls[::-1].index("wl -i wlan0 chanspec")
+        self.assertGreater(last, calls.index("wpa_supplicant"))
+        log = self.ap_log()
+        self.assertIn("bw_cap 5g 0x7 to 0x3", log)
+        self.assertIn("chanspec now 36/40", log)
+        self.assertIn("up ok 36/40", log)
+
+    def test_width_20_narrows_bw_cap_to_20(self) -> None:
+        rc, calls = self.run_up(wpa_starts=True, operstate="up", width=20, wl=self.bw_wl())
+        self.assertEqual(rc, 0)
+        self.assertIn("wl -i wlan0 bw_cap 5g 0x1", calls)
+        self.assertIn("bw_cap 5g 0x7 to 0x1", self.ap_log())
+        self.assertIn("chanspec now 36\n", self.ap_log())
+
+    def test_bw_cap_refused_while_up_is_set_down_then_up(self) -> None:
+        rc, calls = self.run_up(wpa_starts=True, operstate="up", width=40,
+                                wl=self.bw_wl(set_while_up=False))
+        self.assertEqual(rc, 0)
+        self.assertEqual(self.wl_calls(calls), [
+            "wl -i wlan0 bw_cap 5g", "wl -i wlan0 bw_cap 5g 0x3", "wl -i wlan0 down",
+            "wl -i wlan0 bw_cap 5g 0x3", "wl -i wlan0 up"])
+        self.assertLess(calls.index("wl -i wlan0 up"), calls.index("wpa_supplicant"))
+        self.assertIn("bw_cap 5g 0x7 to 0x3", self.ap_log())
+        self.assertIn("chanspec now 36/40", self.ap_log())
+
+    def test_bw_cap_refused_even_down_brings_the_chip_back_up(self) -> None:
+        # The AP still starts, at the width the driver picks, and says so.
+        rc, calls = self.run_up(wpa_starts=True, operstate="up", width=40,
+                                wl=self.bw_wl(set_while_up=False, set_while_down=False))
+        self.assertEqual(rc, 0)
+        self.assertEqual(self.wl_calls(calls)[-2:], ["wl -i wlan0 bw_cap 5g 0x3", "wl -i wlan0 up"])
+        log = self.ap_log()
+        self.assertIn("bw_cap_failed 0x7 0x3", log)
+        self.assertIn("chanspec now 36/80", log)
+
+    def test_width_80_undoes_a_narrowing_left_by_an_earlier_up(self) -> None:
+        # The modules stayed loaded (an rmmod that failed): the chip still
+        # holds our 40 MHz cap.
+        rc, calls = self.run_up(wpa_starts=True, operstate="up", wl=self.bw_wl("0x3"))
+        self.assertEqual(rc, 0)
+        self.assertIn("wl -i wlan0 bw_cap 5g 0x7", calls)
+        self.assertIn("bw_cap 5g 0x3 to 0x7", self.ap_log())
+        self.assertIn("chanspec now 36/80", self.ap_log())
 
     def test_standby_and_active_report_wl_failure(self) -> None:
         text = SCRIPT.read_text(encoding="utf-8")

@@ -47,7 +47,7 @@ SHARED = (
     ('core.c', 'uint32_t mgr = *(volatile uint32_t *)(REF_EVMGR_DIRECT + b);',
      {'a6100', 'a7c', 'ilce_7m3', 'ilce_7rm3a', 'zv_e10'}),
     ('core.c', 'uint32_t slot = *(volatile uint32_t *)(REF_EVMGR_SLOT + b);', {'ilce_6400', 'ilce_6400a'}),
-    ('mlv2.h', '#define MLV2_NO_MENU_REFRESH  1', {'a6100', 'a7c'}),
+    ('mlv2.h', '#define MLV2_NO_MENU_REFRESH  1', {'a6100'}),
     ('mlv2_guard.c', '#define SET_ROOT_PAD 2u', {'ilce_7m3', 'ilce_7rm3a'}),        # the 4.04 original bytes
     ('mlv2_trampoline.S', 'add.w r3, r3, #0x1ac', {'ilce_7m3', 'ilce_7rm3a'}),      # the 4.04 replays
     ('mlv2_trampoline.S', 'sub sp, #92', {'ilce_7m3', 'ilce_7rm3a'}),

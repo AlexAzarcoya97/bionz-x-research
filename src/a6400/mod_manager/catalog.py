@@ -255,7 +255,7 @@ BUILTIN_RUNTIME_MODS: tuple[BuiltinModSpec, ...] = (
         warning=(
             "User-toggled ON / OFF in MENU -> Mods; defaults to Follow FilmSim mode (zero-cost bypass "
             "when FilmSimulations.mod is on STOCK/Off). Hardware-verified on ILCE-6400 8.2.5.7 across "
-            "Follow-mode single shots, RAW+JPEG bursts, and fp_off detach (E0818)."
+            "Follow-mode single shots, RAW+JPEG bursts, and fp_off detach (E0822)."
         ),
     ),
 )

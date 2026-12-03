@@ -20,15 +20,10 @@ String describeIdentity(AppLocalizations l, CameraIdentity id) {
   return id.build.isEmpty ? name : '$name ${l.cameraBuildFact(id.build)}';
 }
 
-/// The camera's WiFiSync was made for another build than the one it reads
-/// now, in words; null when there is no such mismatch.
-String? mismatchWarning(AppLocalizations l, BuildMismatch? m) {
-  if (m == null) return null;
-  final target = m.neededTarget;
-  return target == null
-      ? l.obBuildMismatchNoPackage(m.cameraBuild, m.packageBuild)
-      : l.obBuildMismatch(m.cameraBuild, m.packageBuild, target);
-}
+/// The camera now runs a build WiFiSync is not made for, in words; null
+/// when there is no such mismatch.
+String? mismatchWarning(AppLocalizations l, BuildMismatch? m) =>
+    m == null ? null : l.obBuildMismatch(m.cameraBuild, m.packageBuild);
 
 /// "Detected over Wi-Fi", "Detected over USB".
 String detectionSourceLabel(AppLocalizations l, DetectionSource source) =>

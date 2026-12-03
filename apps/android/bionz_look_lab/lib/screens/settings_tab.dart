@@ -590,7 +590,7 @@ class _SettingsTabState extends State<SettingsTab> {
             CameraWifiJoinPanel(
               state: CameraLinkState.parse(widget.snapshot.cameraLink),
               detail: widget.snapshot.cameraLinkDetail,
-              pendingFiles: widget.snapshot.queueLen,
+              pendingFiles: widget.snapshot.filesWaiting,
               ssid: _cfg.ssid,
               onJoin: () => _joinCameraWifi(joiner),
               onTurnOnWifi: joiner.openWifiPanel,

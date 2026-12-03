@@ -53,8 +53,9 @@ source, size and SHA-256, or the reason there is none:
 
 Repository files come from ivica00/bionz-x-research at commit ``f958fd4e`` (MIT licensed,
 LICENSE at its root), WiFiSync's at the commit that added it (``WIFISYNC_COMMIT``).
-The binaries are never committed: ``--from DIR``, the local checkout
-or ``--download`` put them under ``android/app/src/main/assets/mods/<target>[-<build>]/``
+The binaries are never committed: ``--from DIR`` (release files), the pinned commit in
+this clone (``git show``, repository files, never the working tree) or ``--download`` put
+them under ``android/app/src/main/assets/mods/<target>[-<build>]/``
 (git-ignored), and every file must match its size and SHA-256 and parse with the Mac's
 own ``smod.py`` at the pinned SMOD version. The phone checks size and SHA-256 again before
 anything is sent to the camera. Mod Loader v2 itself comes from
@@ -64,7 +65,7 @@ anything is sent to the camera. Mod Loader v2 itself comes from
 catalog.py; the app reads it to show what is available for each camera.
 
 Usage:
-    python3 tool/fetch_mods.py --from DIR         # copy DIR/<file>, checkout for repo files
+    python3 tool/fetch_mods.py --from DIR         # copy DIR/<file>, pinned commit for repo files
     python3 tool/fetch_mods.py --download         # release assets and raw files at the pinned commit
     python3 tool/fetch_mods.py --clean            # remove the copied files
     python3 tool/fetch_mods.py --write-manifest   # write assets/mods/phone_mods.json
@@ -318,20 +319,22 @@ PINS: dict[tuple[str, str], dict[str, dict[str, object]]] = {
 # WiFiSync: one package for every body and build it has a camera profile for, pinned at
 # the commit that added it. Upstream merges pull requests with merge commits (#1034 and
 # #1035 kept their commits), so this one is on the upstream branch once merged.
-WIFISYNC_COMMIT = "0c0248f5ccbd932125f7893d59aef81aa76cf439"
-WIFISYNC = ("mods/wifisync/WiFiSync.mod", 72_452, "3d9e46b30c22ce664116b8aed41f9d51c38523173784fd2b1e06237a6175075d")
+WIFISYNC_COMMIT = "801f71da5b35a3f5d2eb239aab1d40c0b8eddd83"
+WIFISYNC = ("mods/wifisync/WiFiSync.mod", 74_352, "e88c78fd9883aa9ed75e06f05ad510b25c2d081fc87d11ca030088f73609ddfe")
 WIFISYNC_LAYOUT = "one package, a camera profile per body and build"
 WIFISYNC_NOTES = {
     ("ilce_6400", BUILD_8257): (
-        f"Ran on one ILCE-6400 {BUILD_8257} on 2026-11-30 (owner's observation): Wi-Fi up after ON, "
-        "a RAW+JPG burst arrived in full, the sync resumed after a power-save sleep. "
-        "Switching it OFF was not seen on a camera yet."
+        f"Ran on one ILCE-6400 {BUILD_8257} on 2026-12-03 (owner's observation: phone connected, "
+        "photos arrived, then switched OFF without trouble; no /status or camera log collected)."
     ),
     ("ilce_6400", BUILD_8260): (
         f"Not run on an {BUILD_8260} camera yet: its camera profile is checked offline in "
         "Unicorn against that build's files."
     ),
-    ("ilce_6400a", ""): "Not run on a physical ILCE-6400A yet: ran in the ILCE-6400A 1.01 emulator.",
+    ("ilce_6400a", ""): (
+        "Not run on a physical ILCE-6400A yet. The package before it (3d9e46b3), with the same "
+        "ILCE-6400A profile, ran in the ILCE-6400A 1.01 emulator; this file has not."
+    ),
 }
 for _key, _note in WIFISYNC_NOTES.items():
     PINS[_key]["wifisync"] = _bundled(*WIFISYNC, 2, WIFISYNC_LAYOUT, note=_note, commit=WIFISYNC_COMMIT)
@@ -540,17 +543,31 @@ def check(target_id: str, build: str, mod_id: str, data: bytes) -> None:
         raise SystemExit(f"{pin['filename']} ({target_id} {build}): SMOD v{info.version}, pinned v{pin['smod_version']}")
 
 
+def _at_commit(commit: str, path: str) -> bytes | None:
+    """The file at the pinned commit from this clone, or None when the clone lacks it (shallow)."""
+    try:
+        return subprocess.run(
+            ["git", "show", f"{commit}:{path}"], cwd=REPO_ROOT, check=True, capture_output=True,
+        ).stdout
+    except (OSError, subprocess.CalledProcessError):
+        return None
+
+
 def _read(pin: dict[str, object], source_dir: Path | None, download: bool) -> bytes:
     name = str(pin["filename"])
     src = pin["source"]
     if source_dir is not None and (source_dir / name).is_file() and src["kind"] == "release":
         return (source_dir / name).read_bytes()
-    if src["kind"] == "repository" and (REPO_ROOT / src["path"]).is_file():
-        return (REPO_ROOT / src["path"]).read_bytes()
+    # A repository file is read at its pinned commit, never from the working tree: the
+    # tree can hold a newer build at the same path (mods/wifisync/WiFiSync.mod).
+    if src["kind"] == "repository":
+        data = _at_commit(str(src["commit"]), str(src["path"]))
+        if data is not None:
+            return data
     if download:
         with urllib.request.urlopen(src["url"], timeout=60) as response:
             return response.read()
-    raise SystemExit(f"{name}: not found in {source_dir or 'the checkout'}; use --download or --from DIR")
+    raise SystemExit(f"{name}: not found in {source_dir or 'this clone at its pinned commit'}; use --download or --from DIR")
 
 
 def print_table() -> None:

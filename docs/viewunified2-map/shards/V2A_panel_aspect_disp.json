@@ -9,9 +9,11 @@
   "abi_items": [
     {
       "id": "panel-aspect-tables-abi",
-      "state": "UNMAPPED",
+      "state": "LOCATED",
       "description": "CmnPanelCommonPattern, 0x77D090 f64 & 0x7C35B4 int aspect tables, isPanelAspect16_9",
-      "evidence": []
+      "evidence": [
+        "E9319"
+      ]
     }
   ],
   "exports": [
@@ -20,24 +22,30 @@
       "vaddr": "0x00163310",
       "size": 36,
       "cpp_class": "<C/other>",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+      "E9319"
+      ]
     },
     {
       "symbol": "_ZN21CmnPanelCommonPattern11getInstanceEv",
       "vaddr": "0x002bf758",
       "size": 112,
       "cpp_class": "CmnPanelCommonPattern",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+      "E9319"
+      ]
     },
     {
       "symbol": "_ZN21CmnPanelCommonPattern22getPanelDisplayPatternEv",
       "vaddr": "0x002bf8ec",
       "size": 384,
       "cpp_class": "CmnPanelCommonPattern",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+      "E9319"
+      ]
     },
     {
       "symbol": "_ZN17CmnViewIsoDataMgr32convertModelToDisplayIsoRangeMinEi",
@@ -476,8 +484,10 @@
       "vaddr": "0x002fb768",
       "size": 30,
       "cpp_class": "CmnViewFeatureManager",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+      "E9319"
+      ]
     },
     {
       "symbol": "_ZN21CmnViewFeatureManager24isTouchPanelPadSupportedEv",
@@ -1467,13 +1477,17 @@
   "imports": [
     {
       "symbol": "_ZN11DefRootView18ActionEventMapBase13DispatchEventEm",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E9319"
+      ]
     },
     {
       "symbol": "_ZN4View20GetEventDispatchModeEv",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E9319"
+      ]
     }
   ],
   "tags": [
@@ -1481,22 +1495,26 @@
       "tag": "ACT_HISTRO",
       "occurrences": 1,
       "sample_vaddr": "0x007d1acc",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+      "E9319"
+      ]
     },
     {
       "tag": "ViewShootingInfoDisp",
       "occurrences": 1,
       "sample_vaddr": "0x00667325",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+      "E9319"
+      ]
     }
   ],
   "functions": {
     "total": 181,
-    "unmapped": 181,
+    "unmapped": 177,
     "located": 0,
-    "decompiled": 0,
+    "decompiled": 4,
     "spec_ready": 0,
     "sample_entries": [
       {
