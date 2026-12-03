@@ -16,7 +16,11 @@ export const meta = {
         required: ["MovieRecView", "ACT_HLG"],
         properties: {
           MovieRecView: { type: "object" },
-          ACT_HLG: { type: "object" },
+          ACT_HLG: {
+            type: "object",
+            required: ["verifiedReferences"],
+            properties: { verifiedReferences: { type: "array", items: { type: "object" } } },
+          },
         },
       },
     },
@@ -49,7 +53,13 @@ const workerRules = [
   "Work read-only on stock camera display behavior. Use the local library on this host.",
   "Keep the binary local. Report concise evidence, virtual addresses and commands.",
   "Leave tracked files, Git refs and GitHub untouched. Report any missing input as a blocker.",
+  "Submit only the final result. Do not test the result tool with placeholder data.",
 ].join("\n");
+
+const address = { type: "string", minLength: 10, maxLength: 10 };
+const virtualAddress = /^0x[0-9a-f]{8}$/i;
+const validWitness = ({ entry, site, target }) =>
+  [entry, site, target].every((value) => virtualAddress.test(value));
 
 const results = await pipeline(
   slices,
@@ -57,6 +67,7 @@ const results = await pipeline(
     workerRules,
     "Triage this question using the deterministic receipt. Pick at most four candidate entry points.",
     "For each, explain what the receipt establishes and what the tracer needs to check.",
+    "Result slice: " + slice.id,
     slice.question,
     "Source: " + source,
     "Receipt: " + JSON.stringify(slice.candidates),
@@ -68,21 +79,27 @@ const results = await pipeline(
     label: slice.id,
     schema: {
       type: "object",
-      required: ["candidates", "limitations"],
+      required: ["slice", "candidates", "limitations"],
       properties: {
+        slice: { const: slice.id },
         candidates: { type: "array", maxItems: 4, items: { type: "string" } },
         limitations: { type: "array", items: { type: "string" } },
       },
     },
   }),
-  (triage, slice) => {
+  async (triage, slice) => {
     if (!triage) return null;
-    return agent([
+    if (triage.slice !== slice.id) return { invalid: "Triage returned another slice" };
+
+    const trace = await agent([
       workerRules,
       "Verify the image SHA-256 and source commit before tracing. Use existing ELF and disassembly tools.",
       "Trace from a known function entry. For a direct call, record the call site, target and any veneer.",
       "For a tag or layout binding, record the instructions or relocation that establish the reference.",
       "Return an unresolved verdict if the evidence does not establish the answer. A bounded search cannot prove that a reference never occurs.",
+      "Result slice: " + slice.id,
+      "Use only zero-padded ELF virtual addresses in entry, site and target. Put names and explanation in claim.",
+      "For a supported ACT_HLG result, include at least one exact function, site and target triple from verifiedReferences.",
       slice.question,
       "Source: " + source,
       "Receipt: " + JSON.stringify(slice.candidates),
@@ -95,8 +112,9 @@ const results = await pipeline(
       label: slice.id,
       schema: {
         type: "object",
-        required: ["verdict", "observations", "limitations"],
+        required: ["slice", "verdict", "observations", "limitations"],
         properties: {
+          slice: { const: slice.id },
           verdict: { enum: ["supported", "unresolved", "blocked"] },
           observations: {
             type: "array",
@@ -106,9 +124,9 @@ const results = await pipeline(
               required: ["claim", "entry", "site", "target", "verificationCommand"],
               properties: {
                 claim: { type: "string", minLength: 1 },
-                entry: { type: "string", minLength: 1 },
-                site: { type: "string", minLength: 1 },
-                target: { type: "string", minLength: 1 },
+                entry: address,
+                site: address,
+                target: address,
                 verificationCommand: { type: "string", minLength: 1 },
               },
             },
@@ -117,12 +135,26 @@ const results = await pipeline(
         },
       },
     });
+    if (!trace) return null;
+    if (trace.slice !== slice.id || !trace.observations.every(validWitness)) {
+      return { invalid: "Trace has a mismatched slice or malformed address" };
+    }
+    if (slice.id === "act-hlg" && trace.verdict === "supported" && trace.observations.length) {
+      const hasTagWitness = trace.observations.some(({ entry, site, target }) =>
+        slice.candidates.verifiedReferences.some((ref) =>
+          parseInt(entry, 16) === parseInt(ref.function, 16) &&
+          parseInt(site, 16) === parseInt(ref.site, 16) &&
+          parseInt(target, 16) === parseInt(ref.target, 16)));
+      if (!hasTagWitness) return { invalid: "ACT_HLG trace lacks a receipt witness" };
+    }
+    return trace;
   },
 );
 
 return slices.map((slice, i) => {
   const trace = results[i];
   if (!trace) return { slice: slice.id, status: "worker-failed", trace: null };
+  if (trace.invalid) return { slice: slice.id, status: "invalid-result", reason: trace.invalid, trace: null };
   if (trace.verdict === "supported" && !trace.observations.length) {
     return { slice: slice.id, status: "missing-evidence", trace };
   }
