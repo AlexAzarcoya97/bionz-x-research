@@ -195,7 +195,7 @@ re-derived from the local bytes.
 | One LiroSeq parameter block at `0x645ff774`, reached through getter `0x63be5844` | Same; a second getter `0x63be5764` returns it too |
 | Receiver V-total base `0x1296` (4758) | `movw r1/r1/ip, #0x1296` at `0x63b7536c`, `0x63b7539c`, `0x63b75414` |
 | V-total baseline `+0x1000` in `FUN_63b652d0` | `add.w r1,r1,#0x1000` at `0x63b65f48`/`0x63b66126` and `add.w r2,r2,#0x1000` at `0x63b65f5e`/`0x63b6613c`; the upstream byte list (`0x63b65f4a`/`0x63b65f60`/`0x63b66128`/`0x63b6613e`) addresses each instruction's immediate byte. `FUN_63b652d0` (4,982 bytes) has one caller, `0x63b7081c`; it calls `0x63b74f28` twice and `0x63b74e18` six times |
-| Runtime V-total tables `rt_t18` `0x641fece8`, `rt_t40` `0x641ff674` are built at mode init | Zero in the image (consistent). The upstream value 3734 is a camera observation and is not reproduced here |
+| Runtime V-total tables `rt_t18` `0x641fece8`, `rt_t40` `0x641ff674` are built at mode init | Zero in the image (consistent). In QEMU they are built at boot by `0x635ca230`, not by `FUN_63b652d0`; entries 8/9 hold 4758/3734/3478 (section 5) |
 | 4K output 3840x2160 at `0x63de8ed8`; output raster H455 x V3300 at `0x63e21120` | Same values |
 | 3376-line capture height in the `size_rows` block `0x63e22044` | 3376 sits at `+0x3c` (`0x63e22080`) and `+0x88` (`0x63e220cc`) of that block, not at its first word |
 
@@ -221,7 +221,7 @@ the update's files. All five SHA-256 values match its expected values in our 4.0
 partition dump (`nflasha15`/`nflasha3`), so that check needs no service mode. Its `DmmConfig.bin` prediction (`/setting`) stays open: the dump excludes
 `/setting` by policy.
 
-## 5. QEMU V-total bench (prepared, not yet run)
+## 5. QEMU V-total bench
 
 Inputs:
 - `tools/research/avcam_a7m3_vtotal_bias.py` writes a new file. It never
@@ -265,12 +265,48 @@ Reading the results:
 | A has 3734 (`0x0e96`); B has `0x0e96 + 0x140` | The generator follows the code patch; on the camera, the revert seen in test18 is what blocks it |
 | A and B equal and non-zero | V-total comes from another path; re-check the chain |
 
+### Result (2026-12-03, runs `run17A`/`run17B`, QEMU 11.1.3 + overlay)
+
+Both runs used the E0796 live-view recipe plus `DFE_DRAM_MR8=0x1F`, with a
+cold boot and the first-boot wizard replayed over HMP. Both reached the P
+shooting screen with live-view bars and no kernel fault. The TCG plugin
+(`tools/tcg_trace.c`) had exact-PC probes at `0x63b652d0` (`gen`) and
+`0x63b7081c` (`caller`), plus a write watch on VA `0x641fece8..0x641ff87c`.
+Run B added `AVCAM_VTOTAL_BIAS=0x140`; HMP `xp` at the shooting screen read
+`f501 518a` at PA `0x03b65f48` and `0x03b66126`, so the patch was in RAM.
+
+[C] Observed:
+- `rt_t18` and `rt_t40` are built during boot, before any movie mode.
+  All 1308 watched writes come from one function, `0x635ca230`. It computes
+  each field in VFP double precision and stores it with `vstr`, the first at
+  `0x635ca29e`. Its caller chain is `0x637b5b14` ← `0x637b4a90` (string
+  `calcDrvParamWithArg ZAF Skip`).
+- `rt_t18` holds ten 0x34-byte entries. Entries 8 and 9 start with `0x1296`
+  (4758) and `0x0e96` (3734) and carry `0x0d96` (3478) at `+0x2a`: the same
+  values upstream read on the camera. Entries 0..7 start with `0x0fab`/`0x0bab`
+  (4011/2987), the same 0x400 apart.
+- `0x63b7081c` ran 619 times (607 from return address `0x63bb7229`).
+  `FUN_63b652d0` (`0x63b652d0`) ran **0** times in both runs.
+- With the bias in RAM, `rt_t18` and `rt_t40` are byte-identical between A and B
+  (`cmp` clean, 0x208 bytes each).
+
+[I] Reading: at least in still live view, the 3734 V-total in `rt_t18` is
+computed by `0x635ca230` from driver parameters. It does not pass through the
+`add.w #0x1000` sites. That alone explains why upstream's test18 saw `rt_t18`
+unchanged, whether or not its code bytes reverted on the camera. Whether
+`FUN_63b652d0` runs in movie mode, and what it writes there (receiver
+registers rather than `rt_t18`?), stays open: QEMU has not reached movie mode
+on this body. The lever to study next is the input of `0x635ca230`: the byte
+table reached through `r5`, and the double constants in its VFP chain.
+
 ## Next boundary
 
-1. Find the function that indexes the record table (`0x63e0a318 + n * 0x540`)
+1. Map the inputs of `0x635ca230` (the `rt_t18` builder): its `r5` table,
+   its caller `0x637b5b14`, and which entry the movie modes select.
+2. Find the function that indexes the record table (`0x63e0a318 + n * 0x540`)
    and map `n` to the movie/still modes; the `0xfc0bxxxx` writers are the first
    candidates.
-2. QEMU watchpoint on `0x045ff828`-`0x045ff837` while changing Display Quality,
+3. QEMU watchpoint on `0x045ff828`-`0x045ff837` while changing Display Quality,
    to find the EE frame-rate consumer.
-3. `-d unimp` run of `sony-a7m3` to confirm the 36 unmodelled pages, then
+4. `-d unimp` run of `sony-a7m3` to confirm the 36 unmodelled pages, then
    behaviour models for the ones on the boot path.
