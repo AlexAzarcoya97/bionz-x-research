@@ -4,7 +4,7 @@
 
 - **Scope:** av-cam CC 3D LUT and gamma, the Arrivederci/ARRI color work, debayer/PSF/detail stages, RAW develop, IMX284, CXD90045 DFE sensor front-end (DrvSGC0, SyncSeq, DfeTop, SLVS-EC, RdcW0), Open Gate and high-bit-depth paths, AIF DMA, the RCRAW probes, and the candidate mobile GPU 36-exposure ARW roll pipelines (SpektraFilm and fotufilm-engine).
 - **Evidence span:** see record index; last reviewed 2026-12-01.
-- **Deep review:** 0 of 676 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 0 of 677 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -164,6 +164,7 @@ Current knowledge:
 - **C2629** `OFFLINE` The stock color power routine passes 840 checked division results to its original multiplication and subtraction across 300 two-lane windows. An exact integer oracle verifies the binary64 divider through subnormal rounding, overflow and special operands. ([E2629](../evidence/2629-avcam-binary64-division-in-photographic-color-powers.md))
 - **C2633** `OFFLINE` Across all 131,073 Q13 exponents on the complementary-lane sweep, the stock power result differs from the nearest-even binary64 reference by at most one encoding step, and every packed photographic halfword matches. ([E2633](../evidence/2633-avcam-q13-photographic-color-powers-and-packed-halfwords.md))
 - **C2660** `OFFLINE` Both original color paths reproduce the three signed Q8 blend stages and the eight packed outputs. The correction reader selects four signed and four unsigned source bytes. The calculator and reader return through their stock callers under staged calibration. ([E2660](../evidence/2660-avcam-color-coefficient-vectors-q8-blends-and-sample-corrections.md))
+- **C2662** `OFFLINE` Both original color paths publish eight transformed coefficients and return from their consumer. The direct caller also writes eight Q16 history words. Two original calls establish the three-valued selector on populated records. ([E2662](../evidence/2662-avcam-color-coefficient-publication-and-three-valued-selector.md))
 
 Do not rely on:
 
@@ -1475,6 +1476,18 @@ Current knowledge:
 
 - **C2659** `OFFLINE` The stock pitch producer and two staged windows publish four pitch words and both Q12 crop origins. The signed word division wrapper returns the quotient and remainder for every nonzero divisor with a representable quotient. The full crop parent return remains open. ([E2659](../evidence/2659-avcam-panorama-stock-pitches-crop-origins-and-signed-division.md))
 
+### <a id="img-color-coefficient-selector"></a>Three-valued color coefficient selector
+
+`img.color-coefficient-selector` | function
+
+Selects a coefficient route using scene, history, parameter and flag bytes.
+
+Aliases: `0x63ad43b8`, `0x63ad43b4`
+
+Current knowledge:
+
+- **C2662** `OFFLINE` Both original color paths publish eight transformed coefficients and return from their consumer. The direct caller also writes eight Q16 history words. Two original calls establish the three-valued selector on populated records. ([E2662](../evidence/2662-avcam-color-coefficient-publication-and-three-valued-selector.md))
+
 ### <a id="img-opengate-user-space-gates"></a>Open Gate user-space recording gates and XAVC S muxer
 
 `img.opengate-user-space-gates` | process
@@ -1542,7 +1555,7 @@ Current knowledge:
 
 - **C0812-2** `OFFLINE` All 20 ZV-E10 2.03 .data/vtable slot pointers in ZVE10-Plugin zvp_craw_shm.h match local ZV-E10 2.03 av-cam.bin (20/20, image end 0x646430AC). The 8 corresponding class/module strings (SplitEEController, EEController, SplitCapController, Sequence_Movie.cpp, RdcW0, RdcW1, CamAif, hsMovieRec) are present in ILCE-6400 2.00 (0x63EA1C63..0x63F163AC, end 0x645ACE98) and ILCE-6400A 1.01 (0x63EBB986..0x63F30483, end 0x645D106C) at build-specific VMAs. ([E0812](../evidence/0812-zve10-plugin-cxd90045-cross-body-contract-verification.md))
 
-## Record index (676 files)
+## Record index (677 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -2138,6 +2151,7 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E2659](../evidence/2659-avcam-panorama-stock-pitches-crop-origins-and-signed-division.md) |  | Stock panorama pitches, crop origins, and signed division |  | The original code stores Y at `0x636c37d6` into context `+0x394`, then stores X into `+0x390` at `0x636c37f6` or `0x636c3822`. The signed correction call at `0x636c3814` targets `0x635d9da0`. For `W=1921`, `H=240`, `R=16 / The separate verifier reproduced 8,485 direct signed pairs and eight staged panorama calls per extraction in each of two profiles. The scalar runs visited the 203 reachable instruction starts in the wrapper and quotient  |
 | [E2660](../evidence/2660-avcam-color-coefficient-vectors-q8-blends-and-sample-corrections.md) |  | Eight-lane color coefficient blends and their two correction sources |  | [E2658](../evidence/2658-avcam-color-coordinate-selectors-three-and-four-and-color-correction-handoff.md) traced two photographic color callers through their coordinate publication and into the color correction dispatche / Correction sources |
 | [E2661](../evidence/2661-avcam-photographic-coordinate-selection-limiting-and-gain-publication.md) |  | Stock photographic coordinate selection, limiting and gain publication |  | Both replay windows start at the instructions setting up the bridge call, after [E2658](../evidence/2658-avcam-color-coordinate-selectors-three-and-four-and-color-correction-handoff.md)'s separate selector return. The BL / The checked `0x63af9cf8` profile takes its linear-plus-reciprocal route. With the neutral thresholds in the fixtures it projects the packed pair onto the selected line, converts the projected upper coordinate to a positi |
+| [E2662](../evidence/2662-avcam-color-coefficient-publication-and-three-valued-selector.md) |  | Eight color coefficient outputs, Q16 history and the three-valued selector |  | The corrected index gives one 9R row to the selector. E2120 credited its enclosing builder. The selector's fixed key, native entry, both Thumb aliases and historical shard notes were checked at `a2927441`, `7af4ee35`, `3 / Save `color_coefficient_vectors.py` from [E2660](../evidence/2660-avcam-color-coefficient-vectors-q8-blends-and-sample-corrections.md) in the same directory. Save `coordinate_dispatch.py` from [E2658](../evidence/2658-av |
 | [E5000](../evidence/5000-avcam-s2c-mif-pages-and-isp-contracts.md) | 2026-11-29 | S2C MIF0/MIF1 register pages (`0xF3122000`, `0xF3123000`) and 13 ISP/checker function contracts |  |  |
 | [E5001](../evidence/5001-avcam-s2c-aif-pqd-pages-and-trk-contracts.md) | 2026-11-29 | S2C AIF0/AIF1 (`0xF3002000`, `0xF3102000`) & PQD0/PQD1 (`0xF3015000`, `0xF3115000`) register contracts and 9 S2C functions |  |  |
 | [E5002](../evidence/5002-avcam-s2c-iif-arc-and-camcore-subblock-contracts.md) | 2026-11-29 | S2C IIF0/IIF1 (`0xF3120000`, `0xF3121000`), ARC0/ARC1 (`0xF3011000`, `0xF3111000`), & CamCore Sub-Block (`0xF300C000`, `0xF300D000`) Contracts and 8 S2C Functions |  |  |

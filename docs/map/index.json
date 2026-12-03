@@ -925,7 +925,8 @@
         "C2613",
         "C2629",
         "C2633",
-        "C2660"
+        "C2660",
+        "C2662"
       ],
       "inactive_claims": [
         "C7940"
@@ -2416,6 +2417,21 @@
       "anchor": "imaging-pipeline.md#img-panorama-word-signed-division",
       "active_claims": [
         "C2659"
+      ],
+      "inactive_claims": []
+    },
+    "img.color-coefficient-selector": {
+      "area": "imaging-pipeline",
+      "name": "Three-valued color coefficient selector",
+      "kind": "function",
+      "address": null,
+      "aliases": [
+        "0x63ad43b8",
+        "0x63ad43b4"
+      ],
+      "anchor": "imaging-pipeline.md#img-color-coefficient-selector",
+      "active_claims": [
+        "C2662"
       ],
       "inactive_claims": []
     },
@@ -4599,7 +4615,8 @@
         "C2658",
         "C2660",
         "C2661",
-        "C2659"
+        "C2659",
+        "C2662"
       ],
       "inactive_claims": [
         "R06",
@@ -28093,6 +28110,22 @@
         "status": "verified-offline"
       }
     ],
+    "E2662": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2662",
+        "file": "2662-avcam-color-coefficient-publication-and-three-valued-selector.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C2662",
+        "file": "2662-avcam-color-coefficient-publication-and-three-valued-selector.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2701": [
       {
         "area": "qemu-a6400",
@@ -41426,6 +41459,10 @@
       "qemu-a6400"
     ],
     "2661-avcam-photographic-coordinate-selection-limiting-and-gain-publication.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2662-avcam-color-coefficient-publication-and-three-valued-selector.md": [
       "imaging-pipeline",
       "qemu-a6400"
     ],

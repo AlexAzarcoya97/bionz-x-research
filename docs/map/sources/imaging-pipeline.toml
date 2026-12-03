@@ -658,6 +658,7 @@ records = [
   "E2660",
   "E2661",
   "E2659",
+  "E2662",
 ]
 
 [[entity]]
@@ -1138,6 +1139,13 @@ kind = "function"
 name = "Signed panorama quotient and remainder"
 aliases = ["0x635da038", "0x635da034"]
 summary = "Returns signed word quotient and remainder to the original span aligner."
+
+[[entity]]
+id = "img.color-coefficient-selector"
+kind = "function"
+name = "Three-valued color coefficient selector"
+aliases = ["0x63ad43b8", "0x63ad43b4"]
+summary = "Selects a coefficient route using scene, history, parameter and flag bytes."
 
 [[claim]]
 id = "C01"
@@ -5647,3 +5655,10 @@ entities = ["img.panorama-geometry", "img.panorama-pitch-crop", "img.panorama-wo
 status = "verified-offline"
 text = "The stock pitch producer and two staged windows publish four pitch words and both Q12 crop origins. The signed word division wrapper returns the quotient and remainder for every nonzero divisor with a representable quotient. The full crop parent return remains open."
 evidence = ["E2659"]
+
+[[claim]]
+id = "C2662"
+entities = ["img.cc-lut", "img.color-coefficient-selector"]
+status = "verified-offline"
+text = "Both original color paths publish eight transformed coefficients and return from their consumer. The direct caller also writes eight Q16 history words. Two original calls establish the three-valued selector on populated records."
+evidence = ["E2662"]

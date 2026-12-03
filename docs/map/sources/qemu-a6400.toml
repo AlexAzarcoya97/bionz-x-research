@@ -1079,6 +1079,7 @@ records = [
   "E2660",
   "E2661",
   "E2659",
+  "E2662",
 ]
 
 [[entity]]
@@ -7994,3 +7995,10 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "The stock pitch producer and two staged windows publish four pitch words and both Q12 crop origins. The signed word division wrapper returns the quotient and remainder for every nonzero divisor with a representable quotient. The full crop parent return remains open."
 evidence = ["E2659"]
+
+[[claim]]
+id = "C2662"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Both original color paths publish eight transformed coefficients and return from their consumer. The direct caller also writes eight Q16 history words. Two original calls establish the three-valued selector on populated records."
+evidence = ["E2662"]
