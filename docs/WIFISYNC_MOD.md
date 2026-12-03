@@ -178,12 +178,12 @@ hook".
 
 | Suite | Result | Artifact |
 | --- | --- | --- |
-| Core assertions (x86-64) | 384/384 (376 portable + 8 host-only) | `mods/wifisync/test_checks_host.c` output |
-| Unicorn Cortex-A5 Thumb + packaging + every camera profile against its firmware files | 600/600 (the files of the five profiles) | `artifacts/tests/wifisync-unicorn/receipt.json` |
+| Core assertions (x86-64) | 386/386 (378 portable + 8 host-only) | `mods/wifisync/test_checks_host.c` output |
+| Unicorn Cortex-A5 Thumb + packaging + every camera profile against its firmware files | 774/774 (the files of the nine profiles) | `artifacts/tests/wifisync-unicorn/receipt.json` |
 | Host protocol matrix (TCP, Range, CRC, SHA-256, ack, events, burst, OFF/ON, `/preview`, progress fields, cfg parsing) | 168/168 | `artifacts/tests/wifisync-host-matrix/receipt.json` |
-| Adapter host shim (`wifisync_mod.c` itself, Linux) | 150/150 | `tests/test_wifisync_adapter_shim.py` |
+| Adapter host shim (`wifisync_mod.c` itself, Linux) | 161/161 | `tests/test_wifisync_adapter_shim.py` |
 | Phase 0 contracts (not re-run for this revision: needs the extracted firmware) | 22/22 | `artifacts/analysis/wifisync-contracts/manifest.json` |
-| Script/config guard and `ap.sh` behaviour tests | 52/52 | `tests/test_wifisync_scripts.py` |
+| Script/config guard and `ap.sh` behaviour tests | 66/66 | `tests/test_wifisync_scripts.py` |
 | Contract unittest (needs the extracted firmware; not re-run for this revision) | 6/6 | `tests/test_wifisync_contracts.py` |
 ## 9. Open gates (physical session)
 
