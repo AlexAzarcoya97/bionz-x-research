@@ -68,6 +68,13 @@ def _smnu_defaults(mod: bytes) -> Dict[str, int]:
     return out
 
 
+# av-cam.bin header-page words (file offsets 0x48, 0xC0, 0xC4) that tell ILCE-6100 1.00
+# apart from ILCE-6400 2.00 captured, whose ORIL data VA/size words are identical.
+A6100_HDR_ID_WORDS = ((0x48, 0xFA005A0E), (0xC0, 0x63FA17B4), (0xC4, 0x0049D635))
+A6400_CAPTURED_HDR_ID_WORDS = ((0x48, 0xFA005A12), (0xC0, 0x63FA1734), (0xC4, 0x0049D625))
+A6100_VERSION_TXT = b"38115_03.2021040601\n"
+A6400_VERSION_TXT = b"38111_03.2019052701\n"  # E0521 / E0665
+
 AVCAM_ORIL_BASE = 0x635C6000
 AVCAM_PHYS_BASE = 0x035C6000
 AVCAM_VA_TO_PA = 0x60000000
@@ -479,8 +486,11 @@ class SyntheticModHarness:
         mpr_base: int = 0x075CE000,
         include_mpr_in_maps: bool = True,
         rt_init_hv: Tuple[int, int] = (660, 1820),
+        version_txt: bytes = A6100_VERSION_TXT,
     ) -> None:
         self.coords = coords
+        self.version_txt = version_txt
+        self.version_opens = 0
         self.mod_base = mod_base
         self.mpr_base = mpr_base
         self.include_mpr_in_maps = include_mpr_in_maps
@@ -528,6 +538,8 @@ class SyntheticModHarness:
         self._w16(c.pa_exl_sub, 0x6F19)
         self._w16(c.pa_buf_bne, 0xD112)
         if c.target_id == "ilce_6100":
+            for off, v in A6100_HDR_ID_WORDS:
+                self._w32(AVCAM_PHYS_BASE + off, v)
             for pa, v in (
                 (0x03909E78, 0x2007), (0x03909E8C, 0x2007),
                 (0x03909F6C, 0x2005), (0x03909F80, 0x2005),
@@ -730,8 +742,17 @@ class SyntheticModHarness:
                 ret = 11
             elif path in ("/tmp_bt/mods/open_gate_32.log", "/tmp_bt/mods/open_gate_sensor.log"):
                 ret = 12
+            elif path == "/version.txt":
+                self.version_opens += 1
+                self._version_pos = 0
+                ret = 13
             else:
                 raise AssertionError(f"Unexpected open({path!r})")
+        elif nr == 3 and a[0] == 13:  # read(/version.txt)
+            chunk = self.version_txt[self._version_pos : self._version_pos + a[2]]
+            mu.mem_write(a[1], chunk)
+            self._version_pos += len(chunk)
+            ret = len(chunk)
         elif nr == 3 and a[0] == 11:  # read(/proc/self/maps)
             chunk = self._maps_bytes[self._maps_pos : self._maps_pos + a[2]]
             if chunk:
@@ -954,6 +975,49 @@ class TestOpenGateModPackagingAndSyntheticUnicorn(unittest.TestCase):
         h_nomap.call_entry(h_nomap.on_off, 1)
         self.assertEqual(h_nomap.read_bss_state()["error_code"], 4)
         h_nomap.assert_all_stock(self)
+        self.assertEqual(h_nomap.version_opens, 0)  # only the ILCE-6100 build reads /version.txt
+
+    def test_ilce_6100_build_refuses_other_bodies(self) -> None:
+        mod_dir = _a6100_mod_dir()
+        if mod_dir is None:
+            self.skipTest("arm-linux-gnueabi-gcc not available to build the ILCE-6100 mod")
+        for name in ("OpenGate32.mod", "OpenGateSensor.mod"):
+            mod = (mod_dir / name).read_bytes()
+            with self.subTest(mod=name, case="a6400 header words"):
+                # ILCE-6400 2.00 captured shares the ORIL data VA/size words; only these differ.
+                h = SyntheticModHarness(mod, COORDS_6100)
+                for off, v in A6400_CAPTURED_HDR_ID_WORDS:
+                    h._w32(AVCAM_PHYS_BASE + off, v)
+                before = {va: bytes(h.mu.mem_read(va, 0x1000)) for va in h.pgoff_to_va.values()}
+                h.call_entry(h.on_off, 1)
+                self.assertEqual((h.read_bss_state()["error_code"], h.read_bss_state()["active"]), (2, 0))
+                self.assertIn("err=oril_hdr", "".join(h.logs))
+                for va, exp in before.items():
+                    self.assertEqual(bytes(h.mu.mem_read(va, 0x1000)), exp, "refused mod wrote memory")
+            for label, txt in (("a6400 version", A6400_VERSION_TXT), ("empty version", b"")):
+                with self.subTest(mod=name, case=label):
+                    h = SyntheticModHarness(mod, COORDS_6100, version_txt=txt)
+                    h.call_entry(h.on_off, 1)
+                    st = h.read_bss_state()
+                    self.assertEqual((st["error_code"], st["error_idx"], st["active"]), (2, 1, 0))
+                    self.assertIn("err=version", "".join(h.logs))
+                    h.assert_all_stock(self)
+
+    def test_hdr_id_words_match_local_firmware(self) -> None:
+        """Keeps the header-word constants honest against whichever images are staged."""
+        images = (
+            (os.environ.get("A6100_V100_AVCAM"), A6100_HDR_ID_WORDS),
+            (os.environ.get("A6400_CAPTURED_AVCAM"), A6400_CAPTURED_HDR_ID_WORDS),
+        )
+        checked = 0
+        for path, words in images:
+            if path and Path(path).is_file():
+                hdr = Path(path).read_bytes()[:0x100]
+                for off, v in words:
+                    self.assertEqual(struct.unpack_from("<I", hdr, off)[0], v, f"{path} +{off:#x}")
+                checked += 1
+        if not checked:
+            self.skipTest("no ILCE-6100 / ILCE-6400 captured av-cam.bin staged locally")
 
 
 class TestOpenGateRealFirmwareUnicorn(unittest.TestCase):
@@ -1052,8 +1116,14 @@ class TestOpenGateRealFirmwareUnicorn(unittest.TestCase):
                     ret = 11
                 elif path.endswith(".log"):
                     ret = 12
+                elif path == "/version.txt":
+                    ret = 13
                 else:
                     raise AssertionError(path)
+            elif nr == 3 and a[0] == 13:
+                ch = A6100_VERSION_TXT[: a[2]]
+                u.mem_write(a[1], ch)
+                ret = len(ch)
             elif nr == 3 and a[0] == 11:
                 ch = maps_data[maps_pos : maps_pos + a[2]]
                 if ch:
