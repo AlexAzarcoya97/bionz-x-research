@@ -68,7 +68,8 @@ BUILTIN_RUNTIME_MODS: tuple[BuiltinModSpec, ...] = (
         summary="Full touch navigation across Sony's menu tabs, page dots, popups, and swipe paging.",
         details=(
             "Adds tab taps, page-dot taps, horizontal swipe paging, 1st-tap row select / "
-            "2nd-tap popup open, popup option taps, vertical swipe scrolling, and outside-tap close."
+            "2nd-tap popup open, popup option taps, vertical swipe scrolling, and outside-tap close. "
+            "User-toggled ON / OFF in MENU -> Mods."
         ),
         status="verified",
         target_note="ILCE-6400 (FW 2.00)",
@@ -77,7 +78,7 @@ BUILTIN_RUNTIME_MODS: tuple[BuiltinModSpec, ...] = (
             "mods/menu_touch_full/MenuTouchFull.mod",
         ),
         artifact_globs=("artifacts/tests/mtf-v2-build-*/MenuTouchFull.mod",),
-        default_enabled=True,
+        default_enabled=False,
     ),
     BuiltinModSpec(
         id="arrivederci",
@@ -209,8 +210,8 @@ BUILTIN_RUNTIME_MODS: tuple[BuiltinModSpec, ...] = (
         ),
         details=(
             "Universal SMOD v2 Live View ribbon (ILCE-6400 FW 2.00 builds 8.2.5.7 & 8.2.6.0): "
-            "auto-starts silently on boot as a HUD-safe simulation badge (AUTO_ON, clean ON/OFF switch in MENU -> Mods) "
-            "with zero ISP writes until you pick a look. Automatically detects PP Off (Stills & Movie Standard), PP8 "
+            "user-toggled ON / OFF in MENU -> Mods (starts collapsed as a HUD-safe simulation badge "
+            "with zero ISP writes until you pick a look). Automatically detects PP Off (Stills & Movie Standard), PP8 "
             "(Movie S-Log3 / S-Gamut3.Cine with live COLOR_B8 + cc_out double-buffer updates), or "
             "Other PP (clean PP BYPASS), keeps independent Stills vs PP8 look memory, gates "
             "Still-only [Grain]/[Hal] chips in PP8, and restores both pipelines on OFF or KEY_POWER_OFF (H01). "
@@ -224,8 +225,9 @@ BUILTIN_RUNTIME_MODS: tuple[BuiltinModSpec, ...] = (
         ),
         requires_ack=True,
         warning=(
-            "Auto-starts collapsed as a HUD-safe simulation badge (FS / P8) and restores stock "
-            "Photo + Movie tables when turned OFF or on KEY_POWER_OFF (H01). Pairs with FilmPost.mod Follow mode."
+            "Starts collapsed as a HUD-safe simulation badge (FS / P8) when toggled ON in MENU -> Mods, "
+            "and restores stock Photo + Movie tables when turned OFF or on KEY_POWER_OFF (H01). "
+            "Pairs with FilmPost.mod Follow mode."
         ),
     ),
     BuiltinModSpec(
@@ -234,16 +236,17 @@ BUILTIN_RUNTIME_MODS: tuple[BuiltinModSpec, ...] = (
         filename="FilmPost.mod",
         summary=(
             "In-camera JPEG post-processing (film grain, halation, Color Chrome, clarity) "
-            "that auto-starts in Follow FilmSim mode with zero-cost Stock bypass."
+            "with user-toggled ON / OFF in MENU -> Mods, defaulting to Follow FilmSim mode with zero-cost Stock bypass."
         ),
         details=(
             "Hooks JPEG encode to apply configurable film grain, halation, color chrome, clarity, and toning. "
-            "Auto-starts (AUTO_ON) in Follow FilmSim mode reading /tmp_bt/mods/fuji_recipe_state.bin from "
-            "FilmSimulations.mod, bypassing cleanly when FilmSimulations.mod is on STOCK (OFF) or Grain/Halation "
-            "are Off. Includes an optional Mods-tab submenu (Follow FilmSim | Manual | Off)."
+            "User-toggled ON / OFF in MENU -> Mods; defaults to Follow FilmSim mode reading "
+            "/tmp_bt/mods/fuji_recipe_state.bin from FilmSimulations.mod, bypassing cleanly when "
+            "FilmSimulations.mod is on STOCK (OFF) or Grain/Halation are Off. Includes an optional "
+            "Mods-tab submenu (Follow FilmSim | Manual | Off)."
         ),
         status="usable",
-        target_note="ILCE-6400 (FW 2.00, 8.2.5.7) · AUTO_ON Companion to FilmSimulations.mod",
+        target_note="ILCE-6400 (FW 2.00, 8.2.5.7) · Companion to FilmSimulations.mod",
         candidate_paths=(
             "bundled_mods/FilmPost.mod",
             "mods/film_sims/film_post_mod/FilmPost.mod",
@@ -251,8 +254,9 @@ BUILTIN_RUNTIME_MODS: tuple[BuiltinModSpec, ...] = (
         artifact_globs=("artifacts/tests/universal-filmpost/FilmPost.mod",),
         requires_ack=True,
         warning=(
-            "Auto-starts in Follow FilmSim mode (zero-cost bypass when FilmSimulations.mod is on STOCK/Off). "
-            "Hardware-verified on ILCE-6400 8.2.5.7 across Follow-mode single shots, RAW+JPEG bursts, and fp_off detach (E0818)."
+            "User-toggled ON / OFF in MENU -> Mods; defaults to Follow FilmSim mode (zero-cost bypass "
+            "when FilmSimulations.mod is on STOCK/Off). Hardware-verified on ILCE-6400 8.2.5.7 across "
+            "Follow-mode single shots, RAW+JPEG bursts, and fp_off detach (E0818)."
         ),
     ),
 )
@@ -268,7 +272,7 @@ BUILTIN_RUNTIME_MODS_ILCE6400A: tuple[BuiltinModSpec, ...] = (
         details=(
             "Relocatable SMOD v2 port for ILCE-6400A (FW 1.01): tab taps, page-dot taps, horizontal swipe "
             "paging, 1st-tap row select / 2nd-tap popup open, popup option taps, vertical swipe scrolling, "
-            "and outside-tap close."
+            "and outside-tap close. User-toggled ON / OFF in MENU -> Mods."
         ),
         status="usable",
         target_note="ILCE-6400A (FW 1.01) · QEMU/Unicorn Verified",
@@ -277,7 +281,7 @@ BUILTIN_RUNTIME_MODS_ILCE6400A: tuple[BuiltinModSpec, ...] = (
             "mods/ilce_6400a/MenuTouchFull.mod",
         ),
         artifact_globs=("artifacts/tests/mods-ilce6400a-*/mtf/MenuTouchFull.mod",),
-        default_enabled=True,
+        default_enabled=False,
     ),
     BuiltinModSpec(
         id="arrivederci",

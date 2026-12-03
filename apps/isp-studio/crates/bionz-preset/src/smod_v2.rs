@@ -1726,7 +1726,7 @@ pub fn emit_universal_live_smod_v2_with_movie(
         }
     }
 
-    // Build 68-byte SMOD v2 header (hook_count = 0, FLAG_AUTO_ON | FLAG_TARGETS: clean ON/OFF switch).
+    // Build 68-byte SMOD v2 header (hook_count = 0, FLAG_TARGETS: clean ON/OFF switch).
     let toggle_off = if layout.mod_toggle_offset != 0 {
         layout.mod_toggle_offset
     } else {
@@ -1735,7 +1735,7 @@ pub fn emit_universal_live_smod_v2_with_movie(
     let mut out = Vec::with_capacity(HEADER_LEN + code.len() + 512);
     out.extend_from_slice(&SMOD_MAGIC.to_le_bytes());
     out.extend_from_slice(&SMOD_VERSION.to_le_bytes());
-    out.extend_from_slice(&(FLAG_AUTO_ON | FLAG_TARGETS).to_le_bytes());
+    out.extend_from_slice(&FLAG_TARGETS.to_le_bytes());
     let mut menu_name = [0u8; 32];
     let ascii = &layout.name.as_bytes()[..layout.name.len().min(MAX_NAME)];
     menu_name[..ascii.len()].copy_from_slice(ascii);
@@ -2315,7 +2315,7 @@ mod tests {
         let (magic, ver, flags, _, code_size, checksum, bss_size, on_off_hdr, off_off_hdr, hook_count) = header(&blob);
         assert_eq!(magic, SMOD_MAGIC);
         assert_eq!(ver, SMOD_VERSION);
-        assert_eq!(flags, FLAG_AUTO_ON | FLAG_TARGETS);
+        assert_eq!(flags, FLAG_TARGETS);
         assert_eq!(bss_size, 320);
         assert_eq!(hook_count, 0);
         assert_eq!(on_off_hdr, off_off_hdr);

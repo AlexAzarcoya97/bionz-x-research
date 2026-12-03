@@ -462,6 +462,16 @@ class TestLookLabLiveSmodV2Unicorn(unittest.TestCase):
         self.assertEqual(machine.press(KEY_RIGHT_PRESS), 0)
         self.assertEqual(machine.bss_u32(BSS_IDX), 1)
 
+    def test_universal_film_simulations_mod_has_no_auto_on(self):
+        mod_path = ROOT / "mods" / "film_sims" / "FilmSimulations.mod"
+        if not mod_path.is_file():
+            self.skipTest("mods/film_sims/FilmSimulations.mod not present")
+        blob = mod_path.read_bytes()
+        magic, version, flags = struct.unpack_from("<III", blob, 0)
+        self.assertEqual(magic, SMOD_MAGIC)
+        self.assertEqual(version, 2)
+        self.assertEqual(flags, 0x40, "FilmSimulations.mod must have FLAG_TARGETS (0x40) without FLAG_AUTO_ON")
+
 
 if __name__ == "__main__":
     unittest.main()
