@@ -5609,7 +5609,7 @@ title = "Stock playback, still capture and remaining controls in QEMU"
 state = "open"
 entities = ["qemu.board", "qemu.display"]
 evidence = ["E0591", "E0650", "E0651", "E0652", "E0715", "E0785", "E0786", "E0789:qemu-f01", "E0821"]
-next = "Stock WBI 2a playback, 2b Format, 2c JPEG and RAW+JPEG capture+reopen, and 2d XAVC S movie are verified offline, and both pre-CamPig1 CAIF/idtsa timing races are fixed; the kernel Oopses E0789 left open are reattributed by E0821 (osal_uipc/free_cb: the CAIF frame-length overrun, now padded by default; nfc_rsrc_event_/__migrate_enable: the NFC RF-detect deadline of E9278, still not in build_wbi_env); remaining F01 work covers additional modes/controls and residual multi-run capture stress flakiness."
+next = "Stock WBI 2a playback, 2b Format, 2c JPEG and RAW+JPEG capture+reopen, and 2d XAVC S movie are verified offline, and both pre-CamPig1 CAIF/idtsa timing races are fixed; the kernel Oopses E0789 left open are reattributed by E0821 (osal_uipc/free_cb: the CAIF frame-length overrun, now padded by default; nfc_rsrc_event_/__migrate_enable: the NFC RF-detect deadline of E9278, now set by build_wbi_env); remaining F01 work covers additional modes/controls and residual multi-run capture stress flakiness."
 
 [[hazard]]
 id = "H01"

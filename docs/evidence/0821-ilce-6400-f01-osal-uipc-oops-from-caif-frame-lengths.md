@@ -70,8 +70,8 @@ Labels: [C] confirmed by a run receipt, disassembly or test, [I] inference, [A] 
 | plugin | [`emulators/qemu-a6400/tools/osal_uipc_fbwatch.c`](../../emulators/qemu-a6400/tools/osal_uipc_fbwatch.c), `body=a6400`; the runs used a build of the same code |
 
 Run driver (scratch, not in the repository): `tools.research.qemu_wbi_media_flows` session and
-`build_wbi_env` (the F01 environment of E0785/E0789), plus `NFC_RFDET_IDLE=1` and the arm's
-option. Per run: fresh 4 GiB FAT32 card image; boot to live view (av-cam step 42); insert the
+`build_wbi_env` (the F01 environment of E0785/E0789; `NFC_RFDET_IDLE=1` was added by hand then
+and is now part of it), plus the arm's option. Per run: fresh 4 GiB FAT32 card image; boot to live view (av-cam step 42); insert the
 card; wait for the card repair and 60 s more; two-stage press (S1 1.5 s, S2 1.5 s); screendump
 every 10 s for 240 s; eject; export; `verify_photo` (new decodable `DCIM` JPEG). Format JPEG:
 the RAW+JPEG menu walk of E0789 did not reach the File Format item in the first run (v1),
@@ -207,8 +207,10 @@ unmodelled NFC reader input.
 ## 5. Limits
 
 - The real sub-micro frame lengths are not known; the fix chooses lengths outside the overrun.
-- `NFC_RFDET_IDLE=1` is still not part of `build_wbi_env`; F01 runs without it keep hitting the
-  NFC deadline. Not changed here.
+- `build_wbi_env` now sets `NFC_RFDET_IDLE=1` as well, so F01 runs no longer hit the NFC
+  deadline. `qemu_packaged_runner --no-nfc-rfdet-idle` still turns it off. On ILCE-7RM4A the
+  E0820 runs logged no `nfc` line at all and ran past 200 s of guest time without the flag; this
+  record does not say why.
 - Pool state is seen only through the plugin; the plugin-free runs (fx1–fx3, fy1–fy3) show the
   outcome, not the pool. The samples are small (3–6 runs per arm); the claim rests on the
   mechanism seen in every overrunning run, not on the rates.
