@@ -1075,6 +1075,7 @@ records = [
   "E2655",
   "E2656",
   "E2657",
+  "E2658",
 ]
 
 [[entity]]
@@ -7962,3 +7963,10 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "The stock selector invokes two color-coordinate strategies from three caller windows. Selector 7 blends a score from 99 sample cells with a source weight. Selector 2 uses the source byte directly. Both reproduce the limited coordinate and all three original dispatcher stores."
 evidence = ["E2657"]
+
+[[claim]]
+id = "C2658"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Selectors 3 and 4 share one grid-score strategy. All three original dispatcher calls return the predicted coordinates. Two caller windows also reproduce the separate color correction handoff and a bounded coefficient calculation."
+evidence = ["E2658"]

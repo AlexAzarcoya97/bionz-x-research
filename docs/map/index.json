@@ -1835,7 +1835,8 @@
       "anchor": "imaging-pipeline.md#img-color-strategy-record",
       "active_claims": [
         "C2613",
-        "C2657"
+        "C2657",
+        "C2658"
       ],
       "inactive_claims": []
     },
@@ -2297,6 +2298,21 @@
       "anchor": "imaging-pipeline.md#img-direct-weight-color-coordinate-strategy",
       "active_claims": [
         "C2657"
+      ],
+      "inactive_claims": []
+    },
+    "img.grid-score-coordinate-strategy": {
+      "area": "imaging-pipeline",
+      "name": "Color coordinates from the grid score",
+      "kind": "function",
+      "address": null,
+      "aliases": [
+        "0x63d9640e",
+        "0x63d9640c"
+      ],
+      "anchor": "imaging-pipeline.md#img-grid-score-coordinate-strategy",
+      "active_claims": [
+        "C2658"
       ],
       "inactive_claims": []
     },
@@ -4476,7 +4492,8 @@
         "C2654",
         "C2655",
         "C2656",
-        "C2657"
+        "C2657",
+        "C2658"
       ],
       "inactive_claims": [
         "R06",
@@ -27906,6 +27923,22 @@
         "status": "verified-offline"
       }
     ],
+    "E2658": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2658",
+        "file": "2658-avcam-color-coordinate-selectors-three-and-four-and-color-correction-handoff.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C2658",
+        "file": "2658-avcam-color-coordinate-selectors-three-and-four-and-color-correction-handoff.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2701": [
       {
         "area": "qemu-a6400",
@@ -41223,6 +41256,10 @@
       "qemu-a6400"
     ],
     "2657-avcam-photographic-color-coordinate-strategies-through-limiter-and-publication.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2658-avcam-color-coordinate-selectors-three-and-four-and-color-correction-handoff.md": [
       "imaging-pipeline",
       "qemu-a6400"
     ],
