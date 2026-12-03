@@ -68,6 +68,9 @@ fun withQueueFolder(entries: List<ManifestEntry>, folder: String?): List<Manifes
 class CatalogScan(val cameraId: String) {
     var cursor: String? = null
     val listed = HashSet<String>()
+
+    /** The photos listed so far ("folder/stem": a RAW+JPG pair is one), as the app counts them. */
+    val photos = HashSet<String>()
     var suspicious = false
 }
 
@@ -90,7 +93,9 @@ fun readCatalogPages(
     onPage: (List<CardEntry>) -> Unit,
     between: () -> Boolean,
     log: (String) -> Unit = {},
-    maxPages: Int = 1000
+    maxPages: Int = 1000,
+    /** After each page's files are in [scan] (its photos counted). */
+    onListed: () -> Unit = {}
 ): Boolean {
     repeat(maxPages) {
         val page = fetch(scan.cursor)
@@ -102,7 +107,11 @@ fun readCatalogPages(
             throw CameraHttpException("/catalog page empty with seen=${page.seen}", 503, "suspicious_page")
         }
         if (page.entries.isNotEmpty()) onPage(page.entries)
-        for (e in page.entries) scan.listed.add(CardLedger.rowKey(e.folder, e.name, e.sizeBytes))
+        for (e in page.entries) {
+            scan.listed.add(CardLedger.rowKey(e.folder, e.name, e.sizeBytes))
+            scan.photos.add(cameraFileKey(e.folder, e.name.substringBeforeLast('.')))
+        }
+        onListed()
         if (page.done) return true
         val next = page.next ?: throw CameraHttpException("/catalog gave no next page after ${scan.cursor}")
         if (next == scan.cursor && page.entries.isEmpty()) {
@@ -326,7 +335,9 @@ class ThroughputMeter(private val load: () -> Double, private val save: (Double)
 
 /**
  * What the catalog pass shows: the card's previews still to come, and the
- * full files asked for (done, left, their bytes), paused or not.
+ * full files asked for (done, left, their bytes), paused or not. The app
+ * gets the counts of files from [RequestTally], which the queue's
+ * downloads move too.
  */
 data class CardSyncView(
     val previewsDone: Int = 0,
@@ -339,11 +350,20 @@ data class CardSyncView(
     /** The full-file downloads are paused (photos asked for one by one still come). */
     val paused: Boolean = false,
     /** Card name of the file arriving now; "" when none. */
-    val current: String = ""
+    val current: String = "",
+    /** The card's photos (a RAW+JPG pair is one): "previews: total - left of total". */
+    val previewsTotal: Int = 0,
+    /** The card's catalog is being read (set by the service, not the pass). */
+    val reading: Boolean = false,
+    /** Photos the read in progress has found so far. */
+    val found: Int = 0
 ) {
     fun toMap(): Map<String, Any> = mapOf(
         "previewsDone" to previewsDone,
         "previewsLeft" to previewsLeft,
+        "previewsTotal" to previewsTotal,
+        "reading" to reading,
+        "found" to found,
         "filesDone" to filesDone,
         "filesLeft" to filesLeft,
         "bytesDone" to bytesDone,
@@ -355,6 +375,75 @@ data class CardSyncView(
 
     companion object {
         val EMPTY = CardSyncView()
+    }
+}
+
+/**
+ * The full files asked for, counted the same whichever way they come (the
+ * camera's queue by seq, or its card by name), so the bar with Pause and
+ * Cancel shows while any of them is on its way. What is left is the
+ * ledger's files still asked for (CardLedger.requestedTotals); what is
+ * done, the files asked for that came since the batch began. A batch ends
+ * when nothing is left (everything came, or Cancel), and the next one
+ * counts from 0; so does another camera's.
+ */
+class RequestTally {
+    private var cameraId = ""
+    private var filesDone = 0
+    private var bytesDone = 0L
+    private var filesLeft = 0
+    private var bytesLeft = 0L
+
+    /** Bytes received of the file in flight (still counted as left). */
+    private var inflight = 0L
+
+    /**
+     * [cameraId]'s card has [files] files ([bytes]) still asked for;
+     * [landedBytes]: a file asked for has just come, of that size.
+     */
+    fun update(cameraId: String, files: Int, bytes: Long, landedBytes: Long? = null) {
+        if (cameraId != this.cameraId) {
+            this.cameraId = cameraId
+            clearBatch()
+        }
+        if (landedBytes != null) {
+            filesDone++
+            bytesDone += landedBytes
+            inflight = 0L
+        }
+        filesLeft = files
+        bytesLeft = bytes
+        if (files == 0) clearBatch()
+    }
+
+    /** Bytes received of the file in flight; 0 once it ended. */
+    fun inflight(bytes: Long) {
+        inflight = maxOf(0L, bytes)
+    }
+
+    /** A new sync run: nothing known until the ledger is read. */
+    fun reset() {
+        cameraId = ""
+        filesLeft = 0
+        bytesLeft = 0L
+        clearBatch()
+    }
+
+    private fun clearBatch() {
+        filesDone = 0
+        bytesDone = 0L
+        inflight = 0L
+    }
+
+    /** [view] with these counts of files: the ones the app shows, whichever pass published it. */
+    fun applyTo(view: CardSyncView): CardSyncView {
+        val moving = minOf(inflight, bytesLeft)
+        return view.copy(
+            filesDone = filesDone,
+            filesLeft = filesLeft,
+            bytesDone = bytesDone + moving,
+            bytesLeft = bytesLeft - moving
+        )
     }
 }
 
@@ -668,6 +757,7 @@ class CatalogPass(
     private var filesLeft = 0
     private var bytesLeft = 0L
     private var previewsLeft = 0
+    private var previewsTotal = 0
 
     /** What is left, paused or not: Pause holds it, the counts still say it. */
     private fun recount() {
@@ -676,6 +766,7 @@ class CatalogPass(
         filesLeft = asked.size
         bytesLeft = asked.sumOf { it.sizeBytes }
         previewsLeft = planner.previewsDue(all).size
+        previewsTotal = all.filter { it.onCard && it.servable }.mapTo(HashSet()) { it.photoKey }.size
     }
 
     fun view(): CardSyncView {
@@ -685,6 +776,7 @@ class CatalogPass(
         return CardSyncView(
             previewsDone = previewsDone,
             previewsLeft = previewsLeft,
+            previewsTotal = previewsTotal,
             filesDone = session.filesDone,
             filesLeft = filesLeft,
             bytesDone = session.bytesDone + inflight,

@@ -286,6 +286,21 @@ class CardLedger(context: Context) :
         return n
     }
 
+    /**
+     * The files of [cameraId]'s card still asked for and not on the phone
+     * yet, and their bytes: what the bar with Pause and Cancel counts,
+     * whichever way they come (the camera's queue or its card). The rows
+     * the catalog pass asks for (CatalogPlanner.asked): every stored row is
+     * one the camera can serve by name.
+     */
+    @Synchronized
+    fun requestedTotals(cameraId: String): Pair<Int, Long> =
+        readableDatabase.rawQuery(
+            "SELECT COUNT(*), COALESCE(SUM(size_bytes), 0) FROM card_files " +
+                "WHERE camera_id = ? AND requested_ms > 0 AND downloaded = 0 AND on_card = 1",
+            arrayOf(cameraId)
+        ).use { if (it.moveToFirst()) it.getInt(0) to it.getLong(1) else 0 to 0L }
+
     /** A file that cannot be downloaded: no longer asked for (the app says so). */
     @Synchronized
     fun dropRequest(cameraId: String, row: CardRow) {
@@ -305,6 +320,22 @@ class CardLedger(context: Context) :
             put("urgent", 0)
         }
         val n = writableDatabase.update("card_files", cv, "camera_id = ? AND requested_ms > 0", arrayOf(cameraId))
+        bump()
+        return n
+    }
+
+    /**
+     * A new install of the app: every file still asked for, on every
+     * camera's card, is dropped (see SyncConfig.migrateCardState); the files
+     * that came stay. Returns how many were asked for.
+     */
+    @Synchronized
+    fun dropAllRequests(): Int {
+        val cv = ContentValues().apply {
+            put("requested_ms", 0)
+            put("urgent", 0)
+        }
+        val n = writableDatabase.update("card_files", cv, "requested_ms > 0 OR urgent != 0", null)
         bump()
         return n
     }
