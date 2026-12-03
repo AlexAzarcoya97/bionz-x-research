@@ -691,6 +691,8 @@ records = [
   "E2593",
   "E2594",
   "E2591",
+  "E2595",
+  "E2596",
 ]
 
 [[entity]]
@@ -5617,3 +5619,17 @@ entities = ["img.fc-region-geometry"]
 status = "verified-offline"
 text = "Six original RegionProvider initialization calls populate six consecutive dimension descriptors. A separate Config accessor returns a packed pair and byte. Each extraction reproduces 126 windows with matching hook-free results."
 evidence = ["E2591"]
+
+[[claim]]
+id = "C2595"
+entities = ["img.detail-psf"]
+status = "verified-offline"
+text = "The original size selector returns four packaged reference pairs through all five indexed Still RAW call sites. In 200 windows per profile on each extraction, the callers consume the predicted dimensions and the selector covers all 39 ordinary instruction starts."
+evidence = ["E2595"]
+
+[[claim]]
+id = "C2596"
+entities = ["img.detail-psf"]
+status = "verified-offline"
+text = "All three original call sites produce the same twelve-byte dimension descriptor. The native body duplicates the two unsigned halfwords, clears two trailing halfwords and returns the destination pointer. Both stock extractions reproduce 180 observed and 180 hook-free returns."
+evidence = ["E2596"]

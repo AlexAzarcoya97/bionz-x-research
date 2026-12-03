@@ -1641,7 +1641,9 @@
         "C131",
         "C132",
         "C135",
-        "C2594"
+        "C2594",
+        "C2595",
+        "C2596"
       ],
       "inactive_claims": []
     },
@@ -4057,7 +4059,9 @@
         "C2592",
         "C2593",
         "C2594",
-        "C2591"
+        "C2591",
+        "C2595",
+        "C2596"
       ],
       "inactive_claims": [
         "R06",
@@ -28088,6 +28092,38 @@
         "status": "verified-offline"
       }
     ],
+    "E2595": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2595",
+        "file": "2595-avcam-still-raw-reference-dimensions-in-five-callers.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C2595",
+        "file": "2595-avcam-still-raw-reference-dimensions-in-five-callers.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2596": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2596",
+        "file": "2596-avcam-still-image-dimension-descriptor-in-three-callers.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C2596",
+        "file": "2596-avcam-still-image-dimension-descriptor-in-three-callers.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2701": [
       {
         "area": "qemu-a6400",
@@ -41556,6 +41592,14 @@
       "qemu-a6400"
     ],
     "2594-avcam-still-image-size-parameter-requests-and-three-consumers.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2595-avcam-still-raw-reference-dimensions-in-five-callers.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2596-avcam-still-image-dimension-descriptor-in-three-callers.md": [
       "imaging-pipeline",
       "qemu-a6400"
     ],

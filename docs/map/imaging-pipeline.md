@@ -4,7 +4,7 @@
 
 - **Scope:** av-cam CC 3D LUT and gamma, the Arrivederci/ARRI color work, debayer/PSF/detail stages, RAW develop, IMX284, CXD90045 DFE sensor front-end (DrvSGC0, SyncSeq, DfeTop, SLVS-EC, RdcW0), Open Gate and high-bit-depth paths, AIF DMA, the RCRAW probes, and the candidate mobile GPU 36-exposure ARW roll pipelines (SpektraFilm and fotufilm-engine).
 - **Evidence span:** see record index; last reviewed 2026-12-01.
-- **Deep review:** 0 of 709 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 0 of 711 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -829,6 +829,8 @@ Current knowledge:
 - **C132** `OFFLINE` The original checker and formatter produce local reports for seven knee, saturation and hue fields. The knee sense checker compares the full saved word and prints its signed decimal value. ([E2019](../evidence/2019-avcam-picture-profile-knee-saturation-and-hue-reports.md))
 - **C135** `OFFLINE` Two picture-profile color-correction banks compare unsigned phase halfwords, unsigned range and saturation bytes and signed reverse saturation and hue bytes. The original formatter reproduces each reported difference. ([E2022](../evidence/2022-avcam-picture-profile-color-correction-banks.md))
 - **C2594** `OFFLINE` The stock initializer requests 15 identified size pairs across five rows. All three original consumers copy the expected halfwords on positive populated fixtures, with 540 observed and 540 hook-free windows per extract. ([E2594](../evidence/2594-avcam-still-image-size-parameter-requests-and-three-consumers.md))
+- **C2595** `OFFLINE` The original size selector returns four packaged reference pairs through all five indexed Still RAW call sites. In 200 windows per profile on each extraction, the callers consume the predicted dimensions and the selector covers all 39 ordinary instruction starts. ([E2595](../evidence/2595-avcam-still-raw-reference-dimensions-in-five-callers.md))
+- **C2596** `OFFLINE` All three original call sites produce the same twelve-byte dimension descriptor. The native body duplicates the two unsigned halfwords, clears two trailing halfwords and returns the destination pointer. Both stock extractions reproduce 180 observed and 180 hook-free returns. ([E2596](../evidence/2596-avcam-still-image-dimension-descriptor-in-three-callers.md))
 
 ### <a id="img-recording-paths"></a>Open Gate, high-bit-depth and RAW video paths
 
@@ -1068,7 +1070,7 @@ Current knowledge:
 
 - **C0812-2** `OFFLINE` All 20 ZV-E10 2.03 .data/vtable slot pointers in ZVE10-Plugin zvp_craw_shm.h match local ZV-E10 2.03 av-cam.bin (20/20, image end 0x646430AC). The 8 corresponding class/module strings (SplitEEController, EEController, SplitCapController, Sequence_Movie.cpp, RdcW0, RdcW1, CamAif, hsMovieRec) are present in ILCE-6400 2.00 (0x63EA1C63..0x63F163AC, end 0x645ACE98) and ILCE-6400A 1.01 (0x63EBB986..0x63F30483, end 0x645D106C) at build-specific VMAs. ([E0812](../evidence/0812-zve10-plugin-cxd90045-cross-body-contract-verification.md))
 
-## Record index (709 files)
+## Record index (711 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -1697,6 +1699,8 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E2592](../evidence/2592-avcam-metering-history-update-and-calibrated-distance.md) |  | Metering history updates and calibrated point distance |  | Set `IMAGE_A` and `IMAGE_B` to two separate extractions of the stock ILCE-6400 v2.00 image. Both have 16,674,456 bytes and SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`, loaded at `0x635c6000 |
 | [E2593](../evidence/2593-avcam-color-vector-weights-in-the-four-pair-reducer.md) |  | Q8 color weights in the four-pair reducer |  | Set `IMAGE_A` and `IMAGE_B` to two separate extractions of the stock ILCE-6400 v2.00 image. Both have 16,674,456 bytes and SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`, loaded at `0x635c6000 |
 | [E2594](../evidence/2594-avcam-still-image-size-parameter-requests-and-three-consumers.md) |  | Still-image size parameter requests and three consumers |  | Set `IMAGE_A` and `IMAGE_B` to two separate extractions of the stock ILCE-6400 v2.00 image. Both have 16,674,456 bytes and SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`, loaded at `0x635c6000 |
+| [E2595](../evidence/2595-avcam-still-raw-reference-dimensions-in-five-callers.md) |  | Still RAW reference dimensions in five original callers |  | \| Corrected index caller owner \| Call instruction \| Original caller publication \| / Set `IMAGE_A` and `IMAGE_B` to two separate extractions of the stock ILCE-6400 v2.00 image. Both have 16,674,456 bytes and SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`, loaded at `0x635c6000 |
+| [E2596](../evidence/2596-avcam-still-image-dimension-descriptor-in-three-callers.md) |  | Still-image dimension descriptor in three original callers |  | Set `IMAGE_A` and `IMAGE_B` to two separate extractions of the stock ILCE-6400 v2.00 image. Both have 16,674,456 bytes and SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`, loaded at `0x635c6000 |
 | [E5000](../evidence/5000-avcam-s2c-mif-pages-and-isp-contracts.md) | 2026-11-29 | S2C MIF0/MIF1 register pages (`0xF3122000`, `0xF3123000`) and 13 ISP/checker function contracts |  |  |
 | [E5001](../evidence/5001-avcam-s2c-aif-pqd-pages-and-trk-contracts.md) | 2026-11-29 | S2C AIF0/AIF1 (`0xF3002000`, `0xF3102000`) & PQD0/PQD1 (`0xF3015000`, `0xF3115000`) register contracts and 9 S2C functions |  |  |
 | [E5002](../evidence/5002-avcam-s2c-iif-arc-and-camcore-subblock-contracts.md) | 2026-11-29 | S2C IIF0/IIF1 (`0xF3120000`, `0xF3121000`), ARC0/ARC1 (`0xF3011000`, `0xF3111000`), & CamCore Sub-Block (`0xF300C000`, `0xF300D000`) Contracts and 8 S2C Functions |  |  |
