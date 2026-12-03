@@ -395,11 +395,49 @@ QEMU has not reached the movie mode, so this bench cannot say whether the DFE/SG
 receiver and the sensor registers then follow entry 19. That needs movie-mode
 entry in the emulator, or a read of entry 19 on a camera.
 
+### Live-view consumer and movie entry (2026-12-03, runs `run17E0`, `run17F0`/`run17F1`)
+
+[C] Movie button and card (run17E0):
+- The a6400 MOVIE input (host key `r`, GPIO P0.10) also works on the ILCE-7M3.
+  Without a card, the stock dialog reads "No memory card. Cannot record movie.
+  Slot 1".
+- The card is a fresh SDHC FAT32 image made with `qemu_media create-sdhc`,
+  inserted over QMP with `sd-attach`. It mounts (`[MMCD_IOCTL_MOUNT] END`,
+  `mmca10: p1`) and the slot-1 icon turns orange. 90 s later, MOVIE still shows
+  the same no-card dialog, so recording, and hence movie-mode entry, was not
+  reached. Formatting the card in the camera menu is the untried next step.
+
+[C] Readers of `rt_t18` in live view (run17E0, read watch on the whole array):
+- Entry 18 (HMAX 455, VMAX 2640, 59.94 Hz) is read 58,267 times, entry 5
+  5,903 times and entry 0 342 times. Every other entry is read 14 times.
+- The bulk reader is `0x63ced4f2..0x63ced50c` inside `0x63ced432`. That function
+  maps a mode id to an index (`0x63cecfe6`) and fills a capture-parameter block
+  from six per-mode tables reached through `[this+0x270]` vtable `+0x14..+0x2c`.
+  The `rt_t18` entry lands at `+0xa8`. It then calls `this` vtable `+0xec`.
+- So the P live view on this emulator runs mode 18, the HMAX-455 family that
+  mode 19 also belongs to.
+
+[C] Mode-18 VMAX bench (run17F0 stock, run17F1 `AVCAM_MODE_VMAX=18=3300`):
+- Both runs reached live view without faults. A probe after the copy
+  (`0x63ced50a`, deref `r5+0xa8`) shows the patched values in every copy: VMAX/2
+  1320 → 1650 and frame period `0x00412b56` → `0x0051762b` (16683 → 20854 µs).
+- A physical watch on `0xfc000000..0xfc200000` (72,038 writes in F0) found the
+  same 3773 registers written in both runs. Only four differed: frame or
+  sequence counters `0xfc088380` and `0xfc088398`, and buffer pointers
+  `0xfc0a5158` and `0xfc0a6158`.
+- No write in that window carries HMAX/VMAX values (455, 910, 2640, 1320).
+
+[I] On this emulator, mode timing reaches the per-frame capture parameters but
+no FE/imager register in the `0xfc0xxxxx` window. The sensor's own VMAX is then
+programmed elsewhere, most likely through the DFE side (the separate
+`dfe_app`/`dfe_dat` firmware and its mailbox) or the sensor serial link. That
+path is the next boundary for the open-gate question.
+
 ## Next boundary
 
-1. Reach movie mode in QEMU `sony-a7m3` (mode dial / REC path), then repeat
-   the `AVCAM_MODE_VMAX=19=...` bench and watch who reads `rt_t18` entry 19
-   (`0x641ff0c4`) and the DFE/SGC register writes.
+1. Follow the capture-parameter block from `0x63ced432` (`this` vtable `+0xec`)
+   to the DFE mailbox or the sensor link, and find where VMAX leaves av-cam.
+   Then format the virtual card in the camera menu and retry MOVIE to reach mode 19.
 2. Find the function that indexes the record table (`0x63e0a318 + n * 0x540`)
    and map `n` to the movie/still modes; the `0xfc0bxxxx` writers are the first
    candidates.
