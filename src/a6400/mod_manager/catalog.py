@@ -142,7 +142,7 @@ BUILTIN_RUNTIME_MODS: tuple[BuiltinModSpec, ...] = (
         details=(
             "SMOD v2 + SMNU submenu sensor stage: defaults to 5.1K True 4K (unbinned Mode 16/17 5064x3376 @ 24p/25p "
             "& Mode 15 4140x2760 @ 30p with FE <= 3445), plus experimental 6K Reg01 Full (reg 0x0001=0x40 + 6000x4000) "
-            " and Full-FOV 2K (Mode 10 1996x1332), leaving DMM/VPI/DVENC/libmpr stock."
+            "and Full-FOV 2K (Mode 10 1996x1332), leaving DMM/VPI/DVENC/libmpr stock."
         ),
         status="experimental",
         target_note="ILCE-6400 (FW 2.00) · QEMU/Unicorn Verified",
@@ -155,6 +155,7 @@ BUILTIN_RUNTIME_MODS: tuple[BuiltinModSpec, ...] = (
         warning=(
             "Emulator-verified (Unicorn + live sony-a6400 QEMU). Defaults to 5.1K True 4K (5064x3376 "
             "unbinned 3:2 in stock 16:9 container). Test this stage before Full."
+            " HD routing is experimental and off by default; a failing setting reboots the camera."
         ),
     ),
     BuiltinModSpec(
@@ -178,6 +179,7 @@ BUILTIN_RUNTIME_MODS: tuple[BuiltinModSpec, ...] = (
         warning=(
             "Emulator-verified (Unicorn + live sony-a6400 QEMU). Defaults to 5.1K True 4K (5064x3376 -> "
             "3240x2160 3:2). Verify Sensor Stage first."
+            " HD routing is experimental and off by default; a failing setting reboots the camera."
         ),
     ),
     BuiltinModSpec(
@@ -296,6 +298,7 @@ BUILTIN_RUNTIME_MODS_ILCE6400A: tuple[BuiltinModSpec, ...] = (
         warning=(
             "Emulator-verified. Defaults to 5.1K True 4K (5064x3376 unbinned 3:2 in stock 16:9 container, "
             "avoiding E0728 Lost CAMOUT_V). Test first."
+            " HD routing is experimental and off by default; a failing setting reboots the camera."
         ),
     ),
     BuiltinModSpec(
@@ -306,7 +309,7 @@ BUILTIN_RUNTIME_MODS_ILCE6400A: tuple[BuiltinModSpec, ...] = (
         details=(
             "Full SMOD v2 + 4-row SMNU submenu port for ILCE-6400A 1.01: defaults to 5.1K True 4K (5064x3376 "
             "@ 24p/25p & 4140x2760 @ 30p -> 3240x2160), plus 6K Reg01 Full (reg 0x0001=0x40 + 6000x4000) "
-            " and Full-FOV 2K (Mode 10 1996x1332), synchronized across DMM/VPI/DVENC/libmpr."
+            "and Full-FOV 2K (Mode 10 1996x1332), synchronized across DMM/VPI/DVENC/libmpr."
         ),
         status="experimental",
         target_note="ILCE-6400A (FW 1.01) · Unicorn Verified",
@@ -319,6 +322,7 @@ BUILTIN_RUNTIME_MODS_ILCE6400A: tuple[BuiltinModSpec, ...] = (
         warning=(
             "Emulator-verified. Defaults to 5.1K True 4K (5064x3376 -> 3240x2160 3:2) and restores stock on OFF. "
             "Verify Sensor Stage first."
+            " HD routing is experimental and off by default; a failing setting reboots the camera."
         ),
     ),
     BuiltinModSpec(
@@ -455,10 +459,10 @@ BUILTIN_RUNTIME_MODS_ILCE6100: tuple[BuiltinModSpec, ...] = (
         details=(
             "Full SMOD v2 + 4-row SMNU submenu port for ILCE-6100 1.00: defaults to 5.1K True 4K (5064x3376 "
             "@ 24p/25p & 4140x2760 @ 30p -> 3240x2160), plus 6K Reg01 Full (reg 0x0001=0x40 + 6000x4000) "
-            " and Full-FOV 2K (Mode 10 1996x1332), synchronized across DMM/VPI/DVENC/libmpr."
+            "and Full-FOV 2K (Mode 10 1996x1332), synchronized across DMM/VPI/DVENC/libmpr."
         ),
         status="experimental",
-        target_note="ILCE-6100 (FW 1.00) · QEMU/Unicorn Verified",
+        target_note="ILCE-6100 (FW 1.00) · Unicorn only, untested on hardware",
         candidate_paths=(
             "bundled_mods/ilce_6100/OpenGate32.mod",
             "mods/ilce_6100/OpenGate32.mod",
@@ -468,6 +472,7 @@ BUILTIN_RUNTIME_MODS_ILCE6100: tuple[BuiltinModSpec, ...] = (
         warning=(
             "Emulator-verified. Defaults to 5.1K True 4K (5064x3376 -> 3240x2160 3:2) and restores stock on OFF. "
             "Not yet tested on physical ILCE-6100 hardware."
+            " HD routing is experimental and off by default; a failing setting reboots the camera."
         ),
     ),
     BuiltinModSpec(
@@ -480,7 +485,7 @@ BUILTIN_RUNTIME_MODS_ILCE6100: tuple[BuiltinModSpec, ...] = (
             "while applying 5.1K True 4K, 6K Reg01 Full, or Full-FOV 2K sensor routing."
         ),
         status="experimental",
-        target_note="ILCE-6100 (FW 1.00) · Unicorn Verified",
+        target_note="ILCE-6100 (FW 1.00) · Unicorn only, untested on hardware",
         candidate_paths=(
             "bundled_mods/ilce_6100/OpenGateSensor.mod",
             "mods/ilce_6100/OpenGateSensor.mod",
@@ -490,6 +495,7 @@ BUILTIN_RUNTIME_MODS_ILCE6100: tuple[BuiltinModSpec, ...] = (
         warning=(
             "Emulator-verified sensor-only variant (anamorphic 1.33x squeeze in 3840x2160 / 1920x1080). "
             "Not yet tested on physical ILCE-6100 hardware."
+            " HD routing is experimental and off by default; a failing setting reboots the camera."
         ),
     ),
     BuiltinModSpec(
