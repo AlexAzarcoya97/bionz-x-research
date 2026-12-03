@@ -6526,6 +6526,7 @@
         "C85",
         "C86",
         "C87",
+        "C8864",
         "C102",
         "C108",
         "C109",
@@ -45093,6 +45094,15 @@
         "status": "inference"
       }
     ],
+    "E9555": [
+      {
+        "area": "qemu-a6700",
+        "kind": "claim",
+        "id": "C8864",
+        "file": "9555-a6700-st5-0x0429-raw8-is-stored-last-recformat-freq-opt-in-st5b-settings-boot-reaches-e9418-head.md",
+        "status": "verified-offline"
+      }
+    ],
     "README": [
       {
         "area": "a6000-emulator",
@@ -53179,6 +53189,9 @@
       "qemu-a6700"
     ],
     "9554-a6700-img-402a-w2-zero-is-display-quality-standard-opt-in-img4-dispres0.md": [
+      "qemu-a6700"
+    ],
+    "9555-a6700-st5-0x0429-raw8-is-stored-last-recformat-freq-opt-in-st5b-settings-boot-reaches-e9418-head.md": [
       "qemu-a6700"
     ],
     "cross_model/a6400-scalarwebapi-2026-11-20-transcript.jsonl": [

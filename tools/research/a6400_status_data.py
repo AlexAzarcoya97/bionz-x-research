@@ -221,21 +221,21 @@ STATUS_SNAPSHOT = StatusSnapshot(
     schema_version=1,
     as_of="2026-12-03",
     latest=EvidenceRef(
-        evidence_id="E9554",
-        path="docs/evidence/9554-a6700-img-402a-w2-zero-is-display-quality-standard-opt-in-img4-dispres0.md",
+        evidence_id="E9555",
+        path="docs/evidence/9555-a6700-st5-0x0429-raw8-is-stored-last-recformat-freq-opt-in-st5b-settings-boot-reaches-e9418-head.md",
         date="2026-12-03",
-        title="ILCE-6700: the 0x402a PID_SET_DISP_RESOLUTION body with w2 = 0 is the normal body for a stored Display Quality of Standard; opt-in row IMG-4 behind cp-img-set-dispres0",
+        title="ILCE-6700: ST5 (0x0429) carries the stored last_recformat_freq; opt-in row ST5b; a boot that loads stored settings reaches the E9418 0x020b head without PROBE options",
         demonstrated=(
-            "Static decode of the w2 byte of the 0x90030001 pid 0x402a body: encoder 0x34e29fc (set_disp_resolution_i) writes 0 for display_quality "
-            "Standard (Backup key 0x02cf047d = 1, shown as Standard on the owner's camera) and 1 for display_quality 0, the .bss value of a boot "
-            "that skips the bulk settings read (the E9270 body). A boot that loads stored settings sends w2 = 0 and stops at IMG-2. New opt-in "
-            "cp-img-set-dispres0 adds row IMG-4 for that exact body (ack only, own bound). Earlier milestones: AP+CP co-sim leaves init_hdmi and "
+            "A boot that loads the camera's stored settings needs two settings-derived rows beyond the decoded upstream chain: IMG-4 "
+            "(0x402a w2 = 0, Display Quality Standard, E9554) and ST5b (0x0429 raw[8] = 0x0a, the stored last_recformat_freq of a PAL 100p "
+            "camera, key 0x02cf1118, E9555). With both and the decoded upstream rows it runs without a tripwire to head 32 on 0x9059000e "
+            "len 40 (VDF cmd 0x020b), the stop E9418 reached with PROBE options. Earlier milestones: AP+CP co-sim leaves init_hdmi and "
             "presents the OSD (E9551); AP-only OSD, keys and MENU with stand-in CP replies (E9452)."
         ),
         boundary=(
-            "Static analysis plus two AP-only boots from a diagnostic constructed Backup: with IMG-4 on, the head advances 7 -> 19 and stops "
-            "on 0x0429 (ST5) with raw[8] = 0x0a, not yet decoded. The co-sim frontier is unchanged: the AP UI thread stalls in process_power_on for event 0x01000081 (E9553 open). No camera, "
-            "USB, SD or /dev/mem access."
+            "AP-only boots from a diagnostic constructed Backup, not a recovered cold-boot state; the CP-side effect of the acked rows is not "
+            "modelled. The co-sim frontier is unchanged: the AP UI thread stalls in process_power_on for event 0x01000081 (E9553 open). No "
+            "camera, USB, SD or /dev/mem access."
         ),
         tier="PACKAGED QEMU (TECHNICAL CONTRACT)",
     ),
