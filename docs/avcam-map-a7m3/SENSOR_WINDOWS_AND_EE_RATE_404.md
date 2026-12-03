@@ -363,11 +363,43 @@ and its `rt_t18` entry is at `0x641ff0c4` (`+0x04` = `0x0ca4`, 12.64 µs).
   `0x63e21124` in a copy, as `AVCAM_VTOTAL_BIAS` does for code, and watch
   `rt_t18` entry 19 and the DFE/SGC register writes.
 
+### VMAX data bench (2026-12-03, runs `run17D0`/`run17D1`)
+
+Setup:
+- `tools/research/avcam_a7m3_vmax_patch.py` writes a copy with per-mode VMAX
+  words changed (pinned image only; each target must hold VMAX > 1).
+- `run.sh` gains `AVCAM_MODE_VMAX=19=4064`. Like `AVCAM_VTOTAL_BIAS`, it
+  patches only the run-directory copy and writes a receipt; the two options
+  cannot be combined.
+- Both runs were short cold boots without the wizard. They used the
+  live-view recipe and a read watch on the whole table A
+  (`0x63e20f58..0x63e213c0`). At about 170 s, `pmemsave` dumped the full
+  47-entry array (`0x041fece8`, 0x98c bytes).
+- HMP `xp` in `run17D1` read `0x00000fe0` (4064) at `0x63e21124`.
+
+[C] Observed:
+- Readers of table A: in both runs, 1313 reads from 24 PCs, all inside the
+  boot-time builders `0x63ced75a`, `0x63ced824`, `0x63ced8da`, `0x635ca230` and
+  `0x635ca440`. Each mode is read once. Nothing else read the table up to the
+  language screen.
+- With mode 19 at VMAX 4064, only entry 19 (`0x641ff0c4`) changed, in 9 bytes:
+  `+0x18`/`+0x1a` 1650 → 2032 (VMAX/2), `+0x10` 1649 → 2031, and `+0x24`
+  `0x0051762b` → `0x00645239`. The other 46 entries and every other byte of
+  entry 19 are identical, including the `+0x04` line period `0x0ca4`.
+- `+0x24` is the frame period in 1/256 µs: 20854.2 µs (47.952 Hz) → 25681.2 µs
+  (38.94 Hz).
+
+[I] The record → `rt_t18` data path is confirmed. A data patch of `0x63e21124`
+made before the builder runs changes the mode-19 frame length and nothing else.
+QEMU has not reached the movie mode, so this bench cannot say whether the DFE/SGC
+receiver and the sensor registers then follow entry 19. That needs movie-mode
+entry in the emulator, or a read of entry 19 on a camera.
+
 ## Next boundary
 
-1. QEMU bench on the mode-19 VMAX word `0x63e21124`: patch a copy, then watch
-   `rt_t18` entry 19 and the DFE/SGC writes; find who reads `0x63e20f58` records
-   besides `0x635ca230`.
+1. Reach movie mode in QEMU `sony-a7m3` (mode dial / REC path), then repeat
+   the `AVCAM_MODE_VMAX=19=...` bench and watch who reads `rt_t18` entry 19
+   (`0x641ff0c4`) and the DFE/SGC register writes.
 2. Find the function that indexes the record table (`0x63e0a318 + n * 0x540`)
    and map `n` to the movie/still modes; the `0xfc0bxxxx` writers are the first
    candidates.
