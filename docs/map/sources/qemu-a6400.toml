@@ -1121,6 +1121,12 @@ records = [
   "E2600",
   "E2601",
   "E2602",
+  "E2603",
+  "E2604",
+  "E2606",
+  "E2607",
+  "E2608",
+  "E2609",
 ]
 
 [[entity]]
@@ -8330,3 +8336,45 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "The stock UC2 and CEC presets contain the same 15 typed still-image size pairs. Three of eight separate lookup records begin with the same dimensions. The native provider return remains open."
 evidence = ["E2602"]
+
+[[claim]]
+id = "C2603"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Two original calls scale RAW width and height independently. Both stock extracts reproduce 160 observed and 160 hook-free cases, including fractional truncation and 16-bit wrap."
+evidence = ["E2603"]
+
+[[claim]]
+id = "C2604"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Four original color dispatch sites verify two numerical functions. Original-code replay checks both Q18 outputs, nine two-axis classes and the six ordered calibration stores per classification."
+evidence = ["E2604"]
+
+[[claim]]
+id = "C2606"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "All three indexed callers of the magnitude wrapper reproduce their own rounding behavior. Each stock extraction and observation profile verifies 4,672 photometric and coordinate windows."
+evidence = ["E2606"]
+
+[[claim]]
+id = "C2607"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Across 20,520 input pairs, the stock binary64 magnitude kernel matches a model of its actual operation order. All 237 native instructions and both outcomes of its nine conditional branches execute."
+evidence = ["E2607"]
+
+[[claim]]
+id = "C2608"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The stock square root matches an independent integer rounding oracle on 42,657 finite inputs. A constructed exact square reaches the missing equal-trial branch, and the one excluded conditional successor has a sign-bit proof."
+evidence = ["E2608"]
+
+[[claim]]
+id = "C2609"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The original color dispatcher prepares four corrected halfwords and publishes a packed classification. Per stock extract and profile, 55,170 nonzero cases return to the original caller and 8,010 zero-score cases stop at the diagnostic boundary."
+evidence = ["E2609"]

@@ -699,7 +699,48 @@ records = [
   "E2600",
   "E2601",
   "E2602",
+  "E2603",
+  "E2604",
+  "E2606",
+  "E2607",
+  "E2608",
+  "E2609",
 ]
+
+[[entity]]
+id = "img.color-q18"
+kind = "function"
+name = "Unsigned Q18 color conversion"
+address = "0x63d8e63a"
+summary = "Converts a wrapped 32-bit Q18 numerator and a positive unsigned divisor to a saturated halfword."
+
+[[entity]]
+id = "img.color-axis-classifier"
+kind = "function"
+name = "Two-axis color classifier"
+address = "0x63acac20"
+summary = "Normalizes two color measurements, publishes six halfwords and returns the two threshold classes."
+
+[[entity]]
+id = "img.photometric-magnitude"
+kind = "function"
+name = "Binary64 photometric vector magnitude"
+address = "0x63c01ad4"
+summary = "Computes the stock binary64 magnitude using scaled operands and a compensated sum of squares."
+
+[[entity]]
+id = "img.photometric-square-root"
+kind = "function"
+name = "Binary64 square root used by the magnitude kernel"
+address = "0x63ab48e8"
+summary = "Computes the numerical square root using two word-sized stages and guard and residual bits."
+
+[[entity]]
+id = "img.color-score-dispatch"
+kind = "function"
+name = "Four-lane color score dispatcher"
+address = "0x63acad40"
+summary = "Corrects the four color lanes, selects the calibration bank and publishes a nonzero packed score."
 
 [[entity]]
 id = "img.cc-lut"
@@ -5681,3 +5722,45 @@ entities = ["img.detail-psf"]
 status = "verified-offline"
 text = "The stock UC2 and CEC presets contain the same 15 typed still-image size pairs. Three of eight separate lookup records begin with the same dimensions. The native provider return remains open."
 evidence = ["E2602"]
+
+[[claim]]
+id = "C2603"
+entities = ["img.detail-psf"]
+status = "verified-offline"
+text = "Two original calls scale RAW width and height independently. Both stock extracts reproduce 160 observed and 160 hook-free cases, including fractional truncation and 16-bit wrap."
+evidence = ["E2603"]
+
+[[claim]]
+id = "C2604"
+entities = ["img.cc-lut", "img.color-q18", "img.color-axis-classifier"]
+status = "verified-offline"
+text = "Four original color dispatch sites verify two numerical functions. Original-code replay checks both Q18 outputs, nine two-axis classes and the six ordered calibration stores per classification."
+evidence = ["E2604"]
+
+[[claim]]
+id = "C2606"
+entities = ["img.exposure-arithmetic", "img.photometric-magnitude", "img.photometric-square-root"]
+status = "verified-offline"
+text = "All three indexed callers of the magnitude wrapper reproduce their own rounding behavior. Each stock extraction and observation profile verifies 4,672 photometric and coordinate windows."
+evidence = ["E2606"]
+
+[[claim]]
+id = "C2607"
+entities = ["img.exposure-arithmetic", "img.photometric-magnitude"]
+status = "verified-offline"
+text = "Across 20,520 input pairs, the stock binary64 magnitude kernel matches a model of its actual operation order. All 237 native instructions and both outcomes of its nine conditional branches execute."
+evidence = ["E2607"]
+
+[[claim]]
+id = "C2608"
+entities = ["img.exposure-arithmetic", "img.photometric-square-root"]
+status = "verified-offline"
+text = "The stock square root matches an independent integer rounding oracle on 42,657 finite inputs. A constructed exact square reaches the missing equal-trial branch, and the one excluded conditional successor has a sign-bit proof."
+evidence = ["E2608"]
+
+[[claim]]
+id = "C2609"
+entities = ["img.cc-lut", "img.color-score-dispatch"]
+status = "verified-offline"
+text = "The original color dispatcher prepares four corrected halfwords and publishes a packed classification. Per stock extract and profile, 55,170 nonzero cases return to the original caller and 8,010 zero-score cases stop at the diagnostic boundary."
+evidence = ["E2609"]

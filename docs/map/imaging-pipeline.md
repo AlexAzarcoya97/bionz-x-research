@@ -4,7 +4,7 @@
 
 - **Scope:** av-cam CC 3D LUT and gamma, the Arrivederci/ARRI color work, debayer/PSF/detail stages, RAW develop, IMX284, CXD90045 DFE sensor front-end (DrvSGC0, SyncSeq, DfeTop, SLVS-EC, RdcW0), Open Gate and high-bit-depth paths, AIF DMA, the RCRAW probes, and the candidate mobile GPU 36-exposure ARW roll pipelines (SpektraFilm and fotufilm-engine).
 - **Evidence span:** see record index; last reviewed 2026-12-01.
-- **Deep review:** 0 of 717 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 0 of 723 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -42,7 +42,69 @@ The evidence records are authoritative; follow the links before acting on a clai
 | <a id="h01"></a>H01 | Color matrix RAM patches persist | The a6400 color matrix table at 0x6444a044 is saved to /setting/Backup.* on power-off, so RAM patches become persistent. | Restore original matrix values before power-off unless a persistent change is intended and authorized. | [E0555](../evidence/0555-arrivederci-menu-exit-recompute-and-cc8-refill.md) |
 | <a id="h02"></a>H02 | Shared prologue across RecStartXavcContent and RecStartAvcHdContent | In libmpr.so the XAVC S and AVCHD record-start routines begin with the identical 12 bytes f0b597b00e4605460aaf0620 (updater +0x2BCDD0 and +0x2B4F6C, captured +0x2BB9A4 and +0x2B3B24), so any 12-byte unique-pattern hook would install into both routines. | Anchor AviSeqRec hooks on at least 16 bytes including the first bl displacement, or verify the resolved call site by the literal-pool operand before installing. | [E0795](../evidence/0795-a6400-libmpr-libobj-opengate-swarm.md) |
 
+## Address lookup
+
+| Address | Entity |
+| --- | --- |
+| `0x63ab48e8` | [Binary64 square root used by the magnitude kernel](#img-photometric-square-root) |
+| `0x63acac20` | [Two-axis color classifier](#img-color-axis-classifier) |
+| `0x63acad40` | [Four-lane color score dispatcher](#img-color-score-dispatch) |
+| `0x63c01ad4` | [Binary64 photometric vector magnitude](#img-photometric-magnitude) |
+| `0x63d8e63a` | [Unsigned Q18 color conversion](#img-color-q18) |
+
 ## Entities
+
+### <a id="img-color-q18"></a>Unsigned Q18 color conversion
+
+`img.color-q18` | function | address `0x63d8e63a`
+
+Converts a wrapped 32-bit Q18 numerator and a positive unsigned divisor to a saturated halfword.
+
+Current knowledge:
+
+- **C2604** `OFFLINE` Four original color dispatch sites verify two numerical functions. Original-code replay checks both Q18 outputs, nine two-axis classes and the six ordered calibration stores per classification. ([E2604](../evidence/2604-avcam-two-axis-color-calibration-and-q18-conversion.md))
+
+### <a id="img-color-axis-classifier"></a>Two-axis color classifier
+
+`img.color-axis-classifier` | function | address `0x63acac20`
+
+Normalizes two color measurements, publishes six halfwords and returns the two threshold classes.
+
+Current knowledge:
+
+- **C2604** `OFFLINE` Four original color dispatch sites verify two numerical functions. Original-code replay checks both Q18 outputs, nine two-axis classes and the six ordered calibration stores per classification. ([E2604](../evidence/2604-avcam-two-axis-color-calibration-and-q18-conversion.md))
+
+### <a id="img-photometric-magnitude"></a>Binary64 photometric vector magnitude
+
+`img.photometric-magnitude` | function | address `0x63c01ad4`
+
+Computes the stock binary64 magnitude using scaled operands and a compensated sum of squares.
+
+Current knowledge:
+
+- **C2606** `OFFLINE` All three indexed callers of the magnitude wrapper reproduce their own rounding behavior. Each stock extraction and observation profile verifies 4,672 photometric and coordinate windows. ([E2606](../evidence/2606-avcam-photometric-vector-length-and-coordinate-rounding.md))
+- **C2607** `OFFLINE` Across 20,520 input pairs, the stock binary64 magnitude kernel matches a model of its actual operation order. All 237 native instructions and both outcomes of its nine conditional branches execute. ([E2607](../evidence/2607-avcam-binary64-vector-magnitude-kernel.md))
+
+### <a id="img-photometric-square-root"></a>Binary64 square root used by the magnitude kernel
+
+`img.photometric-square-root` | function | address `0x63ab48e8`
+
+Computes the numerical square root using two word-sized stages and guard and residual bits.
+
+Current knowledge:
+
+- **C2606** `OFFLINE` All three indexed callers of the magnitude wrapper reproduce their own rounding behavior. Each stock extraction and observation profile verifies 4,672 photometric and coordinate windows. ([E2606](../evidence/2606-avcam-photometric-vector-length-and-coordinate-rounding.md))
+- **C2608** `OFFLINE` The stock square root matches an independent integer rounding oracle on 42,657 finite inputs. A constructed exact square reaches the missing equal-trial branch, and the one excluded conditional successor has a sign-bit proof. ([E2608](../evidence/2608-avcam-binary64-square-root-rounding-and-trial-equality.md))
+
+### <a id="img-color-score-dispatch"></a>Four-lane color score dispatcher
+
+`img.color-score-dispatch` | function | address `0x63acad40`
+
+Corrects the four color lanes, selects the calibration bank and publishes a nonzero packed score.
+
+Current knowledge:
+
+- **C2609** `OFFLINE` The original color dispatcher prepares four corrected halfwords and publishes a packed classification. Per stock extract and profile, 55,170 nonzero cases return to the original caller and 8,010 zero-score cases stop at the diagnostic boundary. ([E2609](../evidence/2609-avcam-four-lane-color-correction-and-packed-score-publication.md))
 
 ### <a id="img-cc-lut"></a>av-cam CC 3D LUT, color matrix and EC gamma
 
@@ -170,6 +232,8 @@ Current knowledge:
 - **C2587** `OFFLINE` Original photographic coefficient paths reproduce the signed interpolation and high-bin behavior for the two local numerical routines. The enclosing parent retains its existing grade. ([E2587](../evidence/2587-avcam-color-lane-coefficient-and-signed-calibration-interpolation.md))
 - **C2593** `OFFLINE` Two original color-reducer continuations verify the three-way and pairwise Q8 weights. Both extracts reproduce all ordinary local instruction starts and conditional outcomes across 3,456 cases with hook-free controls. ([E2593](../evidence/2593-avcam-color-vector-weights-in-the-four-pair-reducer.md))
 - **C2599** `OFFLINE` Two existing color-calibration functions reproduce 840 projected color pairs and 2,933 normalized ordinates per stock extraction and observation profile. The original callers expose both return values and verify the packed output. ([E2599](../evidence/2599-avcam-photographic-color-projection-and-ordinate-normalization.md))
+- **C2604** `OFFLINE` Four original color dispatch sites verify two numerical functions. Original-code replay checks both Q18 outputs, nine two-axis classes and the six ordered calibration stores per classification. ([E2604](../evidence/2604-avcam-two-axis-color-calibration-and-q18-conversion.md))
+- **C2609** `OFFLINE` The original color dispatcher prepares four corrected halfwords and publishes a packed classification. Per stock extract and profile, 55,170 nonzero cases return to the original caller and 8,010 zero-score cases stop at the diagnostic boundary. ([E2609](../evidence/2609-avcam-four-lane-color-correction-and-packed-score-publication.md))
 
 Do not rely on:
 
@@ -249,6 +313,9 @@ Current knowledge:
 - **C2479** `OFFLINE` Both stock capture callers now reach the exposure writer and return with independently matched record fields and lifetimes. Threshold, force-word and selector-26 controls support one SPEC_READY upgrade for the 1,228-byte writer. ([E2479](../evidence/2479-avcam-second-exposure-caller-and-writer-contract.md))
 - **C2600** `OFFLINE` The original photometric caller selects one of two measurements and executes a signed eight-knot exposure correction. Both stock extracts reproduce 9,716 observed and 9,716 hook-free returns, including all nine numerical regions and the final override. ([E2600](../evidence/2600-avcam-eight-knot-photometric-exposure-correction.md))
 - **C2601** `OFFLINE` The original photometric caller executes the correction calculation and publishes both the raw and selected halfwords. Each extraction verifies the order of the stores in 3,178 returns, with independent hook-free controls. ([E2601](../evidence/2601-avcam-photometric-correction-selection-and-publication.md))
+- **C2606** `OFFLINE` All three indexed callers of the magnitude wrapper reproduce their own rounding behavior. Each stock extraction and observation profile verifies 4,672 photometric and coordinate windows. ([E2606](../evidence/2606-avcam-photometric-vector-length-and-coordinate-rounding.md))
+- **C2607** `OFFLINE` Across 20,520 input pairs, the stock binary64 magnitude kernel matches a model of its actual operation order. All 237 native instructions and both outcomes of its nine conditional branches execute. ([E2607](../evidence/2607-avcam-binary64-vector-magnitude-kernel.md))
+- **C2608** `OFFLINE` The stock square root matches an independent integer rounding oracle on 42,657 finite inputs. A constructed exact square reaches the missing equal-trial branch, and the one excluded conditional successor has a sign-bit proof. ([E2608](../evidence/2608-avcam-binary64-square-root-rounding-and-trial-equality.md))
 
 ### <a id="img-motion-sample-transform"></a>Motion sample coordinate transforms
 
@@ -837,6 +904,7 @@ Current knowledge:
 - **C2598** `OFFLINE` An original caller stores the mode predicate into the still-image context. Extent selector zero subsequently consumes that value on the same machine. Both stock extracts reproduce 450 observed and 450 hook-free fixture pairs. ([E2598](../evidence/2598-avcam-still-extent-width-predicate-and-native-context-producer.md))
 - **C2597** `OFFLINE` Eight original caller windows reproduce five complete still-image descriptors and an eight-field crop margin record. Each extraction covers 138 observed returns and 138 hook-free controls. ([E2597](../evidence/2597-avcam-five-still-crop-descriptors-and-eight-margin-fields.md))
 - **C2602** `OFFLINE` The stock UC2 and CEC presets contain the same 15 typed still-image size pairs. Three of eight separate lookup records begin with the same dimensions. The native provider return remains open. ([E2602](../evidence/2602-avcam-packaged-still-image-size-pairs-and-lookup-records.md))
+- **C2603** `OFFLINE` Two original calls scale RAW width and height independently. Both stock extracts reproduce 160 observed and 160 hook-free cases, including fractional truncation and 16-bit wrap. ([E2603](../evidence/2603-avcam-still-raw-q12-dimension-scaling.md))
 
 ### <a id="img-recording-paths"></a>Open Gate, high-bit-depth and RAW video paths
 
@@ -1076,7 +1144,7 @@ Current knowledge:
 
 - **C0812-2** `OFFLINE` All 20 ZV-E10 2.03 .data/vtable slot pointers in ZVE10-Plugin zvp_craw_shm.h match local ZV-E10 2.03 av-cam.bin (20/20, image end 0x646430AC). The 8 corresponding class/module strings (SplitEEController, EEController, SplitCapController, Sequence_Movie.cpp, RdcW0, RdcW1, CamAif, hsMovieRec) are present in ILCE-6400 2.00 (0x63EA1C63..0x63F163AC, end 0x645ACE98) and ILCE-6400A 1.01 (0x63EBB986..0x63F30483, end 0x645D106C) at build-specific VMAs. ([E0812](../evidence/0812-zve10-plugin-cxd90045-cross-body-contract-verification.md))
 
-## Record index (717 files)
+## Record index (723 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -1713,6 +1781,12 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E2600](../evidence/2600-avcam-eight-knot-photometric-exposure-correction.md) |  | Eight-knot photometric exposure correction through both original callers |  | [E2471](../evidence/2471-avcam-rounded-interpolation-in-three-photographic-callers.md) identified the surrounding photometric routine. Two distinct calls inside that routine enter the same exposure correction at `0x63b62 / The corrected index has one 616-byte row at `0x63b62104`. Its native code ends at `0x63b62364`, before two literal words. The [E7025](../evidence/7025-avcam-linked-decompiled-contracts-batch-3.md) batch-3 ledger books th |
 | [E2601](../evidence/2601-avcam-photometric-correction-selection-and-publication.md) |  | Exposure correction selection and publication through the original caller |  | The exact 546-byte S9R row `0x63baaf3c` consumes photographic record fields and stages the selected exposure correction in the caller's record and the stock-resolved publication record. The replay starts at the original  / The native code projects six typed input fields into stock-resolved work cells. It uses record +0x5e as the unsigned interpolation axis. The low two bits of calibration byte +0x9f enable interpolation and correction calc |
 | [E2602](../evidence/2602-avcam-packaged-still-image-size-pairs-and-lookup-records.md) |  | Packaged still-image size pairs and lookup records |  |  |
+| [E2603](../evidence/2603-avcam-still-raw-q12-dimension-scaling.md) |  | Still RAW dimensions after Q12 scaling |  | An initial store observer compared the full register value carried by a halfword-write hook. Masking the reported value to the access width corrected the observer. The independent byte model and readback checks were unch / Set `IMAGE_A` and `IMAGE_B` to two separate extractions of the stock ILCE-6400 v2.00 image. Both have 16,674,456 bytes and SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`, loaded at `0x635c6000 |
+| [E2604](../evidence/2604-avcam-two-axis-color-calibration-and-q18-conversion.md) |  | Two-axis color calibration and unsigned Q18 conversion |  | Each extraction passed 14,978 stock dispatcher windows per profile. Four additional direct-entry controls exercise modes 2 and 0xffffffff, which the callee normalizes to mode 0. These modes were injected at the callee en / Calibration acquisition, zero computed divisors and live thresholds are outside these contracts. [E2609](../evidence/2609-avcam-four-lane-color-correction-and-packed-score-publication.md) covers the enclosing dispatcher' |
+| [E2606](../evidence/2606-avcam-photometric-vector-length-and-coordinate-rounding.md) |  | Photometric vector length and coordinate rounding |  | Set `IMAGE_A` and `IMAGE_B` to two separate extractions of the stock ILCE-6400 v2.00 image. Both have 16,674,456 bytes and SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`, loaded at `0x635c6000 |
+| [E2607](../evidence/2607-avcam-binary64-vector-magnitude-kernel.md) |  | Stock binary64 vector magnitude across finite and exceptional inputs |  | compare-and-return path and the admitted helper ranges were corrected. / Set `IMAGE_A` and `IMAGE_B` to two separate extractions of the stock ILCE-6400 v2.00 image. Both have 16,674,456 bytes and SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`, loaded at `0x635c6000 |
+| [E2608](../evidence/2608-avcam-binary64-square-root-rounding-and-trial-equality.md) |  | Binary64 square-root rounding and the equal-trial boundary |  | The corrected [E2450](../evidence/2450-avcam-makernote-parent-field-windows.md) index identifies 600 bytes, `[0x63ab48e8, 0x63ab4b40)`, with 215 linear Thumb instructions. The final eight bytes at `0x63ab4b38` and `0x63a / Set `IMAGE_A` and `IMAGE_B` to two separate extractions of the stock ILCE-6400 v2.00 image. Both have 16,674,456 bytes and SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`, loaded at `0x635c6000 |
+| [E2609](../evidence/2609-avcam-four-lane-color-correction-and-packed-score-publication.md) |  | Four-lane color correction through packed score publication |  | 16 bytes of the fixed span are literals. The corrected SQLite index yields / Set `IMAGE_A` and `IMAGE_B` to two separate extractions of the stock ILCE-6400 v2.00 image. Both have 16,674,456 bytes and SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`, loaded at `0x635c6000 |
 | [E5000](../evidence/5000-avcam-s2c-mif-pages-and-isp-contracts.md) | 2026-11-29 | S2C MIF0/MIF1 register pages (`0xF3122000`, `0xF3123000`) and 13 ISP/checker function contracts |  |  |
 | [E5001](../evidence/5001-avcam-s2c-aif-pqd-pages-and-trk-contracts.md) | 2026-11-29 | S2C AIF0/AIF1 (`0xF3002000`, `0xF3102000`) & PQD0/PQD1 (`0xF3015000`, `0xF3115000`) register contracts and 9 S2C functions |  |  |
 | [E5002](../evidence/5002-avcam-s2c-iif-arc-and-camcore-subblock-contracts.md) | 2026-11-29 | S2C IIF0/IIF1 (`0xF3120000`, `0xF3121000`), ARC0/ARC1 (`0xF3011000`, `0xF3111000`), & CamCore Sub-Block (`0xF300C000`, `0xF300D000`) Contracts and 8 S2C Functions |  |  |

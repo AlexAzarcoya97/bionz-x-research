@@ -1147,6 +1147,12 @@ snapshot or its recorded test count.
 | [E2600](2600-avcam-eight-knot-photometric-exposure-correction.md) | 2026-12-03 | Eight-knot photometric exposure correction through both original callers |
 | [E2601](2601-avcam-photometric-correction-selection-and-publication.md) | 2026-12-03 | Exposure correction selection and publication through the original caller |
 | [E2602](2602-avcam-packaged-still-image-size-pairs-and-lookup-records.md) | 2026-12-03 | Packaged still-image size pairs and lookup records |
+| [E2603](2603-avcam-still-raw-q12-dimension-scaling.md) | 2026-12-03 | Still RAW dimensions after Q12 scaling |
+| [E2604](2604-avcam-two-axis-color-calibration-and-q18-conversion.md) | 2026-12-03 | Two-axis color calibration and unsigned Q18 conversion |
+| [E2606](2606-avcam-photometric-vector-length-and-coordinate-rounding.md) | 2026-12-03 | Photometric vector length and coordinate rounding |
+| [E2607](2607-avcam-binary64-vector-magnitude-kernel.md) | 2026-12-03 | Stock binary64 vector magnitude across finite and exceptional inputs |
+| [E2608](2608-avcam-binary64-square-root-rounding-and-trial-equality.md) | 2026-12-03 | Binary64 square-root rounding and the equal-trial boundary |
+| [E2609](2609-avcam-four-lane-color-correction-and-packed-score-publication.md) | 2026-12-03 | Four-lane color correction through packed score publication |
 | [E1790](1790-avcam-main-yc-jpeg-request.md) | 2026-11-28 | Two original JPEG selectors and an exact source-format correction for the Main YC registrar. |
 | [E1789](1789-avcam-apsc-and-frame-size-crop.md) | 2026-11-28 | Original crop computation, checker gates and three named camera-setting diagnostics. |
 | [E1788](1788-avcam-color-lut-and-gamma-inverse.md) | 2026-11-28 | Original per-node color LUT packing and local inverse gamma interpolation against independent scalar formulas. |

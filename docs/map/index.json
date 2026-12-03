@@ -803,6 +803,68 @@
       ],
       "inactive_claims": []
     },
+    "img.color-q18": {
+      "area": "imaging-pipeline",
+      "name": "Unsigned Q18 color conversion",
+      "kind": "function",
+      "address": "0x63d8e63a",
+      "aliases": [],
+      "anchor": "imaging-pipeline.md#img-color-q18",
+      "active_claims": [
+        "C2604"
+      ],
+      "inactive_claims": []
+    },
+    "img.color-axis-classifier": {
+      "area": "imaging-pipeline",
+      "name": "Two-axis color classifier",
+      "kind": "function",
+      "address": "0x63acac20",
+      "aliases": [],
+      "anchor": "imaging-pipeline.md#img-color-axis-classifier",
+      "active_claims": [
+        "C2604"
+      ],
+      "inactive_claims": []
+    },
+    "img.photometric-magnitude": {
+      "area": "imaging-pipeline",
+      "name": "Binary64 photometric vector magnitude",
+      "kind": "function",
+      "address": "0x63c01ad4",
+      "aliases": [],
+      "anchor": "imaging-pipeline.md#img-photometric-magnitude",
+      "active_claims": [
+        "C2606",
+        "C2607"
+      ],
+      "inactive_claims": []
+    },
+    "img.photometric-square-root": {
+      "area": "imaging-pipeline",
+      "name": "Binary64 square root used by the magnitude kernel",
+      "kind": "function",
+      "address": "0x63ab48e8",
+      "aliases": [],
+      "anchor": "imaging-pipeline.md#img-photometric-square-root",
+      "active_claims": [
+        "C2606",
+        "C2608"
+      ],
+      "inactive_claims": []
+    },
+    "img.color-score-dispatch": {
+      "area": "imaging-pipeline",
+      "name": "Four-lane color score dispatcher",
+      "kind": "function",
+      "address": "0x63acad40",
+      "aliases": [],
+      "anchor": "imaging-pipeline.md#img-color-score-dispatch",
+      "active_claims": [
+        "C2609"
+      ],
+      "inactive_claims": []
+    },
     "img.cc-lut": {
       "area": "imaging-pipeline",
       "name": "av-cam CC 3D LUT, color matrix and EC gamma",
@@ -931,7 +993,9 @@
         "C2533",
         "C2587",
         "C2593",
-        "C2599"
+        "C2599",
+        "C2604",
+        "C2609"
       ],
       "inactive_claims": [
         "C7940"
@@ -1015,7 +1079,10 @@
         "C2478",
         "C2479",
         "C2600",
-        "C2601"
+        "C2601",
+        "C2606",
+        "C2607",
+        "C2608"
       ],
       "inactive_claims": []
     },
@@ -1649,7 +1716,8 @@
         "C2596",
         "C2598",
         "C2597",
-        "C2602"
+        "C2602",
+        "C2603"
       ],
       "inactive_claims": []
     },
@@ -4073,7 +4141,13 @@
         "C2599",
         "C2600",
         "C2601",
-        "C2602"
+        "C2602",
+        "C2603",
+        "C2604",
+        "C2606",
+        "C2607",
+        "C2608",
+        "C2609"
       ],
       "inactive_claims": [
         "R06",
@@ -5780,6 +5854,11 @@
     "0x602b253c": "fn.do-control-status",
     "0x602b2c68": "fn.dwc3-ep0-interrupt",
     "0x602b94a4": "fn.setup-req",
+    "0x63ab48e8": "img.photometric-square-root",
+    "0x63acac20": "img.color-axis-classifier",
+    "0x63acad40": "img.color-score-dispatch",
+    "0x63c01ad4": "img.photometric-magnitude",
+    "0x63d8e63a": "img.color-q18",
     "0xF1000000": "dev.gpes-bar",
     "0xF2915000": "soc.miscreg-efuse",
     "dwc+0x2d8": "field.dwc-2d8"
@@ -28232,6 +28311,102 @@
         "status": "verified-offline"
       }
     ],
+    "E2603": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2603",
+        "file": "2603-avcam-still-raw-q12-dimension-scaling.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C2603",
+        "file": "2603-avcam-still-raw-q12-dimension-scaling.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2604": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2604",
+        "file": "2604-avcam-two-axis-color-calibration-and-q18-conversion.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C2604",
+        "file": "2604-avcam-two-axis-color-calibration-and-q18-conversion.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2606": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2606",
+        "file": "2606-avcam-photometric-vector-length-and-coordinate-rounding.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C2606",
+        "file": "2606-avcam-photometric-vector-length-and-coordinate-rounding.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2607": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2607",
+        "file": "2607-avcam-binary64-vector-magnitude-kernel.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C2607",
+        "file": "2607-avcam-binary64-vector-magnitude-kernel.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2608": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2608",
+        "file": "2608-avcam-binary64-square-root-rounding-and-trial-equality.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C2608",
+        "file": "2608-avcam-binary64-square-root-rounding-and-trial-equality.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2609": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2609",
+        "file": "2609-avcam-four-lane-color-correction-and-packed-score-publication.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C2609",
+        "file": "2609-avcam-four-lane-color-correction-and-packed-score-publication.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2701": [
       {
         "area": "qemu-a6400",
@@ -41732,6 +41907,30 @@
       "qemu-a6400"
     ],
     "2602-avcam-packaged-still-image-size-pairs-and-lookup-records.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2603-avcam-still-raw-q12-dimension-scaling.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2604-avcam-two-axis-color-calibration-and-q18-conversion.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2606-avcam-photometric-vector-length-and-coordinate-rounding.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2607-avcam-binary64-vector-magnitude-kernel.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2608-avcam-binary64-square-root-rounding-and-trial-equality.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2609-avcam-four-lane-color-correction-and-packed-score-publication.md": [
       "imaging-pipeline",
       "qemu-a6400"
     ],
