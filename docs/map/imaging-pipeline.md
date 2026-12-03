@@ -4,7 +4,7 @@
 
 - **Scope:** av-cam CC 3D LUT and gamma, the Arrivederci/ARRI color work, debayer/PSF/detail stages, RAW develop, IMX284, CXD90045 DFE sensor front-end (DrvSGC0, SyncSeq, DfeTop, SLVS-EC, RdcW0), Open Gate and high-bit-depth paths, AIF DMA, the RCRAW probes, and the candidate mobile GPU 36-exposure ARW roll pipelines (SpektraFilm and fotufilm-engine).
 - **Evidence span:** see record index; last reviewed 2026-12-01.
-- **Deep review:** 0 of 646 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 0 of 648 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -391,6 +391,7 @@ Current knowledge:
 - **C2611** `OFFLINE` The YC capture caller reproduces the profile-7 calibration gate, full-word mode comparison and publication of the selected word in 525 observed and 525 hook-free cases per stock extract. ([E2611](../evidence/2611-avcam-yc-capture-calibration-selector.md))
 - **C2614** `OFFLINE` Starting at the capture owner entry connects its input fields to the original selector and output store. Signed profile and layout controls distinguish normal results from pre-diagnostic stops. ([E2614](../evidence/2614-avcam-yc-capture-profile-layout-and-selector-field-production.md))
 - **C2617** `OFFLINE` The stock Q4 matrix and signed-pair helpers reproduce nine per-column gain stores and two independently clamped signed coefficients through the original YC callers. ([E2617](../evidence/2617-avcam-yc-q4-gains-for-matrix-and-signed-coefficients.md))
+- **C2623** `OFFLINE` The stock YC lens-shading helper resamples four 32-byte banks in descending index order. All 256 scale bytes produce the expected outputs at direct entry and through the four original calls. ([E2623](../evidence/2623-avcam-yc-lens-shading-curve-resampling.md))
 
 ### <a id="img-frame-geometry"></a>Frame coordinates for distortion, subject detection, and exposure metering
 
@@ -663,6 +664,7 @@ Current knowledge:
 - **C2508** `OFFLINE` At 7,644 direct and 7,644 original caller cases per extraction, the four-halfword panorama cell classifier publishes strength and class across all 97 instructions and all 14 conditional branches. A distinct crop-origin suffix reproduces two Q12 stores across 8,028 fixtures. ([E2508](../evidence/2508-avcam-panorama-cell-strength-sector-and-crop-origins.md))
 - **C2513** `OFFLINE` Panorama geometry windows verify two-pixel aspect alignment and side-dependent edge fields. Each stock extract reproduces 1,728 prepared crop-origin windows, 105 fits and 192 edge cases per observation mode. ([E2513](../evidence/2513-avcam-panorama-aspect-fit-edge-fields-and-crop-inputs.md))
 - **C2618** `OFFLINE` Stock panorama code publishes two geometry descriptors using a 64-pixel padded width. The underlying ceiling helper reproduces positive, representable image alignments for quanta 1 through 256. ([E2618](../evidence/2618-avcam-panorama-extent-alignment-and-two-stitch-descriptors.md))
+- **C2622** `OFFLINE` The stock panorama caller aligns doubled image area to 4096 bytes. The rectangle predicate checks all four widened edge sums, and a prepared geometry suffix publishes six descriptor halfwords and seven output halfwords. ([E2622](../evidence/2622-avcam-panorama-block-alignment-containment-and-geometry-publication.md))
 
 ### <a id="img-fc-exif-trailer"></a>FC EXIF face-record trailer
 
@@ -1060,6 +1062,54 @@ Current knowledge:
 
 - **C2620** `OFFLINE` The binary32 square-root return matches an integer midpoint oracle for 40,922 finite nonnegative inputs and signed zeros. The stock wrapper calls the software entry, while the verified lens inputs use the hardware square root. ([E2620](../evidence/2620-avcam-binary32-software-square-root-rounding-and-caller-conditions.md))
 
+### <a id="img-panorama-block-alignment"></a>Panorama block alignment
+
+`img.panorama-block-alignment` | function
+
+Rounds a positive byte size upward to a full-width block boundary.
+
+Aliases: `0x63d2afb0`, `0x63d2afb2`
+
+Current knowledge:
+
+- **C2622** `OFFLINE` The stock panorama caller aligns doubled image area to 4096 bytes. The rectangle predicate checks all four widened edge sums, and a prepared geometry suffix publishes six descriptor halfwords and seven output halfwords. ([E2622](../evidence/2622-avcam-panorama-block-alignment-containment-and-geometry-publication.md))
+
+### <a id="img-nested-rectangle-predicate"></a>Nested image rectangle predicate
+
+`img.nested-rectangle-predicate` | function
+
+Checks four widened edge sums in a ten-halfword geometry record.
+
+Aliases: `0x63d2aeec`, `0x63d2aef6`
+
+Current knowledge:
+
+- **C2622** `OFFLINE` The stock panorama caller aligns doubled image area to 4096 bytes. The rectangle predicate checks all four widened edge sums, and a prepared geometry suffix publishes six descriptor halfwords and seven output halfwords. ([E2622](../evidence/2622-avcam-panorama-block-alignment-containment-and-geometry-publication.md))
+
+### <a id="img-panorama-padded-descriptor"></a>Panorama padded geometry descriptor
+
+`img.panorama-padded-descriptor` | function
+
+Publishes an aligned outer extent and original unpadded dimensions.
+
+Aliases: `0x63d2aca6`
+
+Current knowledge:
+
+- **C2622** `OFFLINE` The stock panorama caller aligns doubled image area to 4096 bytes. The rectangle predicate checks all four widened edge sums, and a prepared geometry suffix publishes six descriptor halfwords and seven output halfwords. ([E2622](../evidence/2622-avcam-panorama-block-alignment-containment-and-geometry-publication.md))
+
+### <a id="img-lens-shading-resampler"></a>YC lens-shading curve resampler
+
+`img.lens-shading-resampler` | function
+
+Resamples a 32-byte calibration curve in place with a shared scale.
+
+Aliases: `0x639834e4`, `0x639834ea`
+
+Current knowledge:
+
+- **C2623** `OFFLINE` The stock YC lens-shading helper resamples four 32-byte banks in descending index order. All 256 scale bytes produce the expected outputs at direct entry and through the four original calls. ([E2623](../evidence/2623-avcam-yc-lens-shading-curve-resampling.md))
+
 ### <a id="img-opengate-user-space-gates"></a>Open Gate user-space recording gates and XAVC S muxer
 
 `img.opengate-user-space-gates` | process
@@ -1127,7 +1177,7 @@ Current knowledge:
 
 - **C0812-2** `OFFLINE` All 20 ZV-E10 2.03 .data/vtable slot pointers in ZVE10-Plugin zvp_craw_shm.h match local ZV-E10 2.03 av-cam.bin (20/20, image end 0x646430AC). The 8 corresponding class/module strings (SplitEEController, EEController, SplitCapController, Sequence_Movie.cpp, RdcW0, RdcW1, CamAif, hsMovieRec) are present in ILCE-6400 2.00 (0x63EA1C63..0x63F163AC, end 0x645ACE98) and ILCE-6400A 1.01 (0x63EBB986..0x63F30483, end 0x645D106C) at build-specific VMAs. ([E0812](../evidence/0812-zve10-plugin-cxd90045-cross-body-contract-verification.md))
 
-## Record index (646 files)
+## Record index (648 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -1693,6 +1743,8 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E2618](../evidence/2618-avcam-panorama-extent-alignment-and-two-stitch-descriptors.md) |  | Panorama extent alignment and publication of two stitch descriptors |  | Set `IMAGE_A` and `IMAGE_B` to two separate extractions of the stock ILCE-6400 v2.00 image. Both have 16,674,456 bytes and SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`, loaded at `0x635c6000 |
 | [E2619](../evidence/2619-avcam-binary64-multiplication-in-photographic-vector-lengths.md) |  | Binary64 multiplication in photographic vector lengths |  | Set `IMAGE_A` and `IMAGE_B` to two separate extractions of the stock ILCE-6400 v2.00 image. Both have 16,674,456 bytes and SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`, loaded at `0x635c6000 |
 | [E2620](../evidence/2620-avcam-binary32-software-square-root-rounding-and-caller-conditions.md) |  | Binary32 software square root and caller conditions |  | Set `IMAGE_A` and `IMAGE_B` to two separate extractions of the stock ILCE-6400 v2.00 image. Both have 16,674,456 bytes and SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`, loaded at `0x635c6000 |
+| [E2622](../evidence/2622-avcam-panorama-block-alignment-containment-and-geometry-publication.md) |  | Panorama block alignment, rectangle containment and geometry publication |  | The stock BL at `0x638bd7ee` identifies the entry `0x63d2aca6`. Twelve prepared windows start at `0x63d2ae70`, reach the original containment call at `0x63d2ae92` and stop at `0x63d2aeba` after publication. The verifier  / Set `IMAGE_A` and `IMAGE_B` to two separate extractions of the stock ILCE-6400 v2.00 image. Both have 16,674,456 bytes and SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`, loaded at `0x635c6000 |
+| [E2623](../evidence/2623-avcam-yc-lens-shading-curve-resampling.md) |  | In-place resampling of four YC lens-shading curves |  | Set `IMAGE_A` and `IMAGE_B` to two separate extractions of the stock ILCE-6400 v2.00 image. Both have 16,674,456 bytes and SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`, loaded at `0x635c6000 |
 | [E5000](../evidence/5000-avcam-s2c-mif-pages-and-isp-contracts.md) | 2026-11-29 | S2C MIF0/MIF1 register pages (`0xF3122000`, `0xF3123000`) and 13 ISP/checker function contracts |  |  |
 | [E5001](../evidence/5001-avcam-s2c-aif-pqd-pages-and-trk-contracts.md) | 2026-11-29 | S2C AIF0/AIF1 (`0xF3002000`, `0xF3102000`) & PQD0/PQD1 (`0xF3015000`, `0xF3115000`) register contracts and 9 S2C functions |  |  |
 | [E5002](../evidence/5002-avcam-s2c-iif-arc-and-camcore-subblock-contracts.md) | 2026-11-29 | S2C IIF0/IIF1 (`0xF3120000`, `0xF3121000`), ARC0/ARC1 (`0xF3011000`, `0xF3111000`), & CamCore Sub-Block (`0xF300C000`, `0xF300D000`) Contracts and 8 S2C Functions |  |  |

@@ -1168,7 +1168,8 @@
         "C2515",
         "C2611",
         "C2614",
-        "C2617"
+        "C2617",
+        "C2623"
       ],
       "inactive_claims": []
     },
@@ -1461,7 +1462,8 @@
         "C2507",
         "C2508",
         "C2513",
-        "C2618"
+        "C2618",
+        "C2622"
       ],
       "inactive_claims": []
     },
@@ -1925,6 +1927,65 @@
       "anchor": "imaging-pipeline.md#img-binary32-square-root",
       "active_claims": [
         "C2620"
+      ],
+      "inactive_claims": []
+    },
+    "img.panorama-block-alignment": {
+      "area": "imaging-pipeline",
+      "name": "Panorama block alignment",
+      "kind": "function",
+      "address": null,
+      "aliases": [
+        "0x63d2afb0",
+        "0x63d2afb2"
+      ],
+      "anchor": "imaging-pipeline.md#img-panorama-block-alignment",
+      "active_claims": [
+        "C2622"
+      ],
+      "inactive_claims": []
+    },
+    "img.nested-rectangle-predicate": {
+      "area": "imaging-pipeline",
+      "name": "Nested image rectangle predicate",
+      "kind": "function",
+      "address": null,
+      "aliases": [
+        "0x63d2aeec",
+        "0x63d2aef6"
+      ],
+      "anchor": "imaging-pipeline.md#img-nested-rectangle-predicate",
+      "active_claims": [
+        "C2622"
+      ],
+      "inactive_claims": []
+    },
+    "img.panorama-padded-descriptor": {
+      "area": "imaging-pipeline",
+      "name": "Panorama padded geometry descriptor",
+      "kind": "function",
+      "address": null,
+      "aliases": [
+        "0x63d2aca6"
+      ],
+      "anchor": "imaging-pipeline.md#img-panorama-padded-descriptor",
+      "active_claims": [
+        "C2622"
+      ],
+      "inactive_claims": []
+    },
+    "img.lens-shading-resampler": {
+      "area": "imaging-pipeline",
+      "name": "YC lens-shading curve resampler",
+      "kind": "function",
+      "address": null,
+      "aliases": [
+        "0x639834e4",
+        "0x639834ea"
+      ],
+      "anchor": "imaging-pipeline.md#img-lens-shading-resampler",
+      "active_claims": [
+        "C2623"
       ],
       "inactive_claims": []
     },
@@ -4077,7 +4138,9 @@
         "C2617",
         "C2618",
         "C2619",
-        "C2620"
+        "C2620",
+        "C2622",
+        "C2623"
       ],
       "inactive_claims": [
         "R06",
@@ -27082,6 +27145,38 @@
         "status": "verified-offline"
       }
     ],
+    "E2622": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2622",
+        "file": "2622-avcam-panorama-block-alignment-containment-and-geometry-publication.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C2622",
+        "file": "2622-avcam-panorama-block-alignment-containment-and-geometry-publication.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2623": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2623",
+        "file": "2623-avcam-yc-lens-shading-curve-resampling.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C2623",
+        "file": "2623-avcam-yc-lens-shading-curve-resampling.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2701": [
       {
         "area": "qemu-a6400",
@@ -40292,6 +40387,14 @@
       "qemu-a6400"
     ],
     "2620-avcam-binary32-software-square-root-rounding-and-caller-conditions.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2622-avcam-panorama-block-alignment-containment-and-geometry-publication.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2623-avcam-yc-lens-shading-curve-resampling.md": [
       "imaging-pipeline",
       "qemu-a6400"
     ],

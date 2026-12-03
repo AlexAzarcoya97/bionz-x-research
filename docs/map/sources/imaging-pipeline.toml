@@ -628,6 +628,8 @@ records = [
   "E2618",
   "E2619",
   "E2620",
+  "E2622",
+  "E2623",
 ]
 
 [[entity]]
@@ -884,6 +886,34 @@ kind = "function"
 name = "Binary32 software square root"
 aliases = ["0x63ab4b38", "0x63ab4b40"]
 summary = "Produces the rounded single-precision square root from a finite nonnegative input."
+
+[[entity]]
+id = "img.panorama-block-alignment"
+kind = "function"
+name = "Panorama block alignment"
+aliases = ["0x63d2afb0", "0x63d2afb2"]
+summary = "Rounds a positive byte size upward to a full-width block boundary."
+
+[[entity]]
+id = "img.nested-rectangle-predicate"
+kind = "function"
+name = "Nested image rectangle predicate"
+aliases = ["0x63d2aeec", "0x63d2aef6"]
+summary = "Checks four widened edge sums in a ten-halfword geometry record."
+
+[[entity]]
+id = "img.panorama-padded-descriptor"
+kind = "function"
+name = "Panorama padded geometry descriptor"
+aliases = ["0x63d2aca6"]
+summary = "Publishes an aligned outer extent and original unpadded dimensions."
+
+[[entity]]
+id = "img.lens-shading-resampler"
+kind = "function"
+name = "YC lens-shading curve resampler"
+aliases = ["0x639834e4", "0x639834ea"]
+summary = "Resamples a 32-byte calibration curve in place with a shared scale."
 
 [[claim]]
 id = "C01"
@@ -5183,3 +5213,17 @@ entities = ["img.exposure-arithmetic", "img.binary32-square-root"]
 status = "verified-offline"
 text = "The binary32 square-root return matches an integer midpoint oracle for 40,922 finite nonnegative inputs and signed zeros. The stock wrapper calls the software entry, while the verified lens inputs use the hardware square root."
 evidence = ["E2620"]
+
+[[claim]]
+id = "C2622"
+entities = ["img.panorama-geometry", "img.panorama-block-alignment", "img.nested-rectangle-predicate", "img.panorama-padded-descriptor"]
+status = "verified-offline"
+text = "The stock panorama caller aligns doubled image area to 4096 bytes. The rectangle predicate checks all four widened edge sums, and a prepared geometry suffix publishes six descriptor halfwords and seven output halfwords."
+evidence = ["E2622"]
+
+[[claim]]
+id = "C2623"
+entities = ["img.yc-parameters", "img.lens-shading-resampler"]
+status = "verified-offline"
+text = "The stock YC lens-shading helper resamples four 32-byte banks in descending index order. All 256 scale bytes produce the expected outputs at direct entry and through the four original calls."
+evidence = ["E2623"]

@@ -1048,6 +1048,8 @@ records = [
   "E2618",
   "E2619",
   "E2620",
+  "E2622",
+  "E2623",
 ]
 
 [[entity]]
@@ -7746,3 +7748,17 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "The binary32 square-root return matches an integer midpoint oracle for 40,922 finite nonnegative inputs and signed zeros. The stock wrapper calls the software entry, while the verified lens inputs use the hardware square root."
 evidence = ["E2620"]
+
+[[claim]]
+id = "C2622"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The stock panorama caller aligns doubled image area to 4096 bytes. The rectangle predicate checks all four widened edge sums, and a prepared geometry suffix publishes six descriptor halfwords and seven output halfwords."
+evidence = ["E2622"]
+
+[[claim]]
+id = "C2623"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The stock YC lens-shading helper resamples four 32-byte banks in descending index order. All 256 scale bytes produce the expected outputs at direct entry and through the four original calls."
+evidence = ["E2623"]
