@@ -1909,7 +1909,7 @@
    "camera": {
     "connected": true,
     "state": "debugger_ready",
-    "model_name": "ILCE-6100",
+    "model_name": "DSC-RX100M7",
     "firmware_version": "1.00",
     "debugger_active": true,
     "mlv2_hook_state": "unknown",
@@ -1940,7 +1940,7 @@
     "mods_to_update": [],
     "mods_to_keep": [],
     "mods_to_remove": [],
-    "camera_model": "ILCE-6100",
+    "camera_model": "DSC-RX100M7",
     "camera_state": "debugger_ready"
    }
   },
