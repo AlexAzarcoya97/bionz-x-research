@@ -4,7 +4,7 @@
 
 - **Scope:** av-cam CC 3D LUT and gamma, the Arrivederci/ARRI color work, debayer/PSF/detail stages, RAW develop, IMX284, CXD90045 DFE sensor front-end (DrvSGC0, SyncSeq, DfeTop, SLVS-EC, RdcW0), Open Gate and high-bit-depth paths, AIF DMA, the RCRAW probes, and the candidate mobile GPU 36-exposure ARW roll pipelines (SpektraFilm and fotufilm-engine).
 - **Evidence span:** see record index; last reviewed 2026-12-01.
-- **Deep review:** 0 of 667 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 0 of 671 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -400,6 +400,8 @@ Current knowledge:
 - **C2636** `OFFLINE` Halfword ratio fields, signed coefficient products and conditional bank writes reproduce through both original calls in 16,394 cases per extraction and observation profile. ([E2636](../evidence/2636-avcam-yc-shading-halfword-ratios-and-bank-publication.md))
 - **C2637** `OFFLINE` The default-scale companion parent returns through both coefficient producers, rescalers and packers. Each stock extraction reproduces the complete resulting records in 144 cases per observation profile. ([E2637](../evidence/2637-avcam-yc-companion-shading-coefficient-writers.md))
 - **C2641** `OFFLINE` The packer returns the computed clipped bias, fills all four lane positions and publishes the selected calibration bank. The oracle checks 23,552 direct returns and 5,760 production-to-packing windows per profile on each extraction. ([E2641](../evidence/2641-avcam-yc-shading-packer-clipping-and-bank-publication.md))
+- **C2655** `OFFLINE` A synchronous stock caller runs both shading coordinators against one shared object. An asynchronous caller reads the original mode selector and chooses the primary coordinator, the companion coordinator, or a skip destination. ([E2655](../evidence/2655-avcam-yc-shading-synchronous-handoff-and-asynchronous-mode-selection.md))
+- **C2656** `OFFLINE` All 256 enable bytes and five ordinary modes reproduce both original caller branches. With enable one, modes 1, 2, 4 and 5 return one. Mode 3 and every disabled case return zero. ([E2656](../evidence/2656-avcam-ordinary-yc-shading-mode-selector-at-both-callers.md))
 
 ### <a id="img-frame-geometry"></a>Frame coordinates for distortion, subject detection, and exposure metering
 
@@ -1210,6 +1212,7 @@ Current knowledge:
 - **C2643** `OFFLINE` The original coordinator returns through the subtype-zero unity and non-unity writers and the subtype-zero and subtype-one clear paths. Each stock extraction completes 8,960 cases per profile. ([E2643](../evidence/2643-avcam-yc-shading-coordinator-native-writer-and-clear-returns.md))
 - **C2649** `OFFLINE` Both original subtype-one calls pass unequal positive widths to the same packer and return through the parent. Each of three profiles completes 1,920 cases per extraction, including 1,484 with clipping. ([E2649](../evidence/2649-avcam-yc-shading-dual-width-unequal-positive-caller-returns.md))
 - **C2650** `OFFLINE` Both original subtype-one packs reproduce clipping flags, optional raw replacement and routed bank copies in 6,912 parent cases per extraction and profile. A separate hook-free control verifies 48 direct cases across all four valid lanes. ([E2650](../evidence/2650-avcam-yc-shading-dual-width-override-and-bank-publication.md))
+- **C2654** `OFFLINE` All three stock call sites run the primary shading coordinator through return. The original code builds one or two quarter-width descriptors, computes or clears the two outer lanes, clears the middle lanes and preserves the return word from its final packer. ([E2654](../evidence/2654-avcam-yc-shading-coordinator-descriptors-and-native-result.md))
 
 ### <a id="img-halfword-shading-rescaler"></a>YC halfword-ratio coefficient rescaler
 
@@ -1309,6 +1312,43 @@ Current knowledge:
 
 - **C2649** `OFFLINE` Both original subtype-one calls pass unequal positive widths to the same packer and return through the parent. Each of three profiles completes 1,920 cases per extraction, including 1,484 with clipping. ([E2649](../evidence/2649-avcam-yc-shading-dual-width-unequal-positive-caller-returns.md))
 - **C2650** `OFFLINE` Both original subtype-one packs reproduce clipping flags, optional raw replacement and routed bank copies in 6,912 parent cases per extraction and profile. A separate hook-free control verifies 48 direct cases across all four valid lanes. ([E2650](../evidence/2650-avcam-yc-shading-dual-width-override-and-bank-publication.md))
+- **C2651** `OFFLINE` The original dual-width packer reproduces eight signed coefficients and the native return for all four ordinary lanes. Both stock subtype-one calls also return when equal endpoints give descriptor B a zero width. ([E2651](../evidence/2651-avcam-yc-shading-dual-width-arithmetic-and-native-return.md))
+
+### <a id="img-synchronous-shading-handoff"></a>Synchronous YC shading handoff
+
+`img.synchronous-shading-handoff` | function
+
+Calls two shading coordinators with a shared record and copies two metadata words.
+
+Aliases: `0x6398cbe4`
+
+Current knowledge:
+
+- **C2655** `OFFLINE` A synchronous stock caller runs both shading coordinators against one shared object. An asynchronous caller reads the original mode selector and chooses the primary coordinator, the companion coordinator, or a skip destination. ([E2655](../evidence/2655-avcam-yc-shading-synchronous-handoff-and-asynchronous-mode-selection.md))
+
+### <a id="img-asynchronous-shading-selection"></a>Asynchronous YC shading selection
+
+`img.asynchronous-shading-selection` | function
+
+Selects the primary or companion coordinator using the shading mode and caller state.
+
+Aliases: `0x6398d2bc`
+
+Current knowledge:
+
+- **C2655** `OFFLINE` A synchronous stock caller runs both shading coordinators against one shared object. An asynchronous caller reads the original mode selector and chooses the primary coordinator, the companion coordinator, or a skip destination. ([E2655](../evidence/2655-avcam-yc-shading-synchronous-handoff-and-asynchronous-mode-selection.md))
+
+### <a id="img-yc-mode-predicate"></a>YC shading mode predicate
+
+`img.yc-mode-predicate` | function
+
+Tests the enable and mode bytes used by the two ordinary photographic callers.
+
+Aliases: `0x63957f88`
+
+Current knowledge:
+
+- **C2656** `OFFLINE` All 256 enable bytes and five ordinary modes reproduce both original caller branches. With enable one, modes 1, 2, 4 and 5 return one. Mode 3 and every disabled case return zero. ([E2656](../evidence/2656-avcam-ordinary-yc-shading-mode-selector-at-both-callers.md))
 
 ### <a id="img-opengate-user-space-gates"></a>Open Gate user-space recording gates and XAVC S muxer
 
@@ -1377,7 +1417,7 @@ Current knowledge:
 
 - **C0812-2** `OFFLINE` All 20 ZV-E10 2.03 .data/vtable slot pointers in ZVE10-Plugin zvp_craw_shm.h match local ZV-E10 2.03 av-cam.bin (20/20, image end 0x646430AC). The 8 corresponding class/module strings (SplitEEController, EEController, SplitCapController, Sequence_Movie.cpp, RdcW0, RdcW1, CamAif, hsMovieRec) are present in ILCE-6400 2.00 (0x63EA1C63..0x63F163AC, end 0x645ACE98) and ILCE-6400A 1.01 (0x63EBB986..0x63F30483, end 0x645D106C) at build-specific VMAs. ([E0812](../evidence/0812-zve10-plugin-cxd90045-cross-body-contract-verification.md))
 
-## Record index (667 files)
+## Record index (671 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -1964,6 +2004,10 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E2648](../evidence/2648-avcam-panorama-word-coordinate-and-extent-conversion.md) |  | Word-sized panorama origins and alignment of rectangle extents |  | The stock caller at `0x638b9ba8` passes two unsigned word origins, a width word and a stacked height to the adapter at `0x63d2a720`. The corrected index row `0x63d2a724` starts four bytes after native entry. Its 70-byte  / Set `IMAGE_A` and `IMAGE_B` to two separate extractions of the stock ILCE-6400 v2.00 image. Both have 16,674,456 bytes and SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`, loaded at `0x635c6000 |
 | [E2649](../evidence/2649-avcam-yc-shading-dual-width-unequal-positive-caller-returns.md) |  | YC shading packer with unequal positive widths |  | Set `IMAGE_A` and `IMAGE_B` to two separate extractions of the stock ILCE-6400 v2.00 image. Both have 16,674,456 bytes and SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`, loaded at `0x635c6000 |
 | [E2650](../evidence/2650-avcam-yc-shading-dual-width-override-and-bank-publication.md) |  | YC dual-width shading override and bank publication |  | The packer is the 1,860-byte [E7034](../evidence/7034-avcam-linked-scale-engine-v4-and-spec-ready.md) row in `docs/avcam-map/linked-v4-decompiled-functions-2.jsonl` at topic commit `1145bc319d9894f1dd969f5602ba17eb4c67d2 / Set `IMAGE_A` and `IMAGE_B` to two separate extractions of the stock ILCE-6400 v2.00 image. Both have 16,674,456 bytes and SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`, loaded at `0x635c6000 |
+| [E2651](../evidence/2651-avcam-yc-shading-dual-width-arithmetic-and-native-return.md) |  | YC dual-width shading arithmetic and native return |  | Set `IMAGE_A` and `IMAGE_B` to two separate extractions of the stock ILCE-6400 v2.00 image. Both have 16,674,456 bytes and SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`, loaded at `0x635c6000 |
+| [E2654](../evidence/2654-avcam-yc-shading-coordinator-descriptors-and-native-result.md) |  | YC shading descriptor widths and coordinator return values |  | Set `IMAGE_A` and `IMAGE_B` to two separate extractions of the stock ILCE-6400 v2.00 image. Both have 16,674,456 bytes and SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`, loaded at `0x635c6000 |
+| [E2655](../evidence/2655-avcam-yc-shading-synchronous-handoff-and-asynchronous-mode-selection.md) |  | Synchronous and asynchronous YC shading call selection |  | Set `IMAGE_A` and `IMAGE_B` to two separate extractions of the stock ILCE-6400 v2.00 image. Both have 16,674,456 bytes and SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`, loaded at `0x635c6000 |
+| [E2656](../evidence/2656-avcam-ordinary-yc-shading-mode-selector-at-both-callers.md) |  | Ordinary YC shading mode selection at both callers |  | Set `IMAGE_A` and `IMAGE_B` to two separate extractions of the stock ILCE-6400 v2.00 image. Both have 16,674,456 bytes and SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`, loaded at `0x635c6000 |
 | [E5000](../evidence/5000-avcam-s2c-mif-pages-and-isp-contracts.md) | 2026-11-29 | S2C MIF0/MIF1 register pages (`0xF3122000`, `0xF3123000`) and 13 ISP/checker function contracts |  |  |
 | [E5001](../evidence/5001-avcam-s2c-aif-pqd-pages-and-trk-contracts.md) | 2026-11-29 | S2C AIF0/AIF1 (`0xF3002000`, `0xF3102000`) & PQD0/PQD1 (`0xF3015000`, `0xF3115000`) register contracts and 9 S2C functions |  |  |
 | [E5002](../evidence/5002-avcam-s2c-iif-arc-and-camcore-subblock-contracts.md) | 2026-11-29 | S2C IIF0/IIF1 (`0xF3120000`, `0xF3121000`), ARC0/ARC1 (`0xF3011000`, `0xF3111000`), & CamCore Sub-Block (`0xF300C000`, `0xF300D000`) Contracts and 8 S2C Functions |  |  |

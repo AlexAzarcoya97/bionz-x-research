@@ -649,6 +649,10 @@ records = [
   "E2648",
   "E2649",
   "E2650",
+  "E2651",
+  "E2654",
+  "E2655",
+  "E2656",
 ]
 
 [[entity]]
@@ -1038,6 +1042,27 @@ kind = "function"
 name = "Dual-width YC shading packer"
 aliases = ["0x6398a4b0"]
 summary = "Calculates the two horizontal coefficient groups and clips their results."
+
+[[entity]]
+id = "img.synchronous-shading-handoff"
+kind = "function"
+name = "Synchronous YC shading handoff"
+aliases = ["0x6398cbe4"]
+summary = "Calls two shading coordinators with a shared record and copies two metadata words."
+
+[[entity]]
+id = "img.asynchronous-shading-selection"
+kind = "function"
+name = "Asynchronous YC shading selection"
+aliases = ["0x6398d2bc"]
+summary = "Selects the primary or companion coordinator using the shading mode and caller state."
+
+[[entity]]
+id = "img.yc-mode-predicate"
+kind = "function"
+name = "YC shading mode predicate"
+aliases = ["0x63957f88"]
+summary = "Tests the enable and mode bytes used by the two ordinary photographic callers."
 
 [[claim]]
 id = "C01"
@@ -5484,3 +5509,31 @@ entities = ["img.shading-production-parent", "img.dual-width-shading-packer"]
 status = "verified-offline"
 text = "Both original subtype-one packs reproduce clipping flags, optional raw replacement and routed bank copies in 6,912 parent cases per extraction and profile. A separate hook-free control verifies 48 direct cases across all four valid lanes."
 evidence = ["E2650"]
+
+[[claim]]
+id = "C2651"
+entities = ["img.dual-width-shading-packer"]
+status = "verified-offline"
+text = "The original dual-width packer reproduces eight signed coefficients and the native return for all four ordinary lanes. Both stock subtype-one calls also return when equal endpoints give descriptor B a zero width."
+evidence = ["E2651"]
+
+[[claim]]
+id = "C2654"
+entities = ["img.shading-production-parent"]
+status = "verified-offline"
+text = "All three stock call sites run the primary shading coordinator through return. The original code builds one or two quarter-width descriptors, computes or clears the two outer lanes, clears the middle lanes and preserves the return word from its final packer."
+evidence = ["E2654"]
+
+[[claim]]
+id = "C2655"
+entities = ["img.yc-parameters", "img.synchronous-shading-handoff", "img.asynchronous-shading-selection"]
+status = "verified-offline"
+text = "A synchronous stock caller runs both shading coordinators against one shared object. An asynchronous caller reads the original mode selector and chooses the primary coordinator, the companion coordinator, or a skip destination."
+evidence = ["E2655"]
+
+[[claim]]
+id = "C2656"
+entities = ["img.yc-parameters", "img.yc-mode-predicate"]
+status = "verified-offline"
+text = "All 256 enable bytes and five ordinary modes reproduce both original caller branches. With enable one, modes 1, 2, 4 and 5 return one. Mode 3 and every disabled case return zero."
+evidence = ["E2656"]

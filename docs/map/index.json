@@ -1177,7 +1177,9 @@
         "C2635",
         "C2636",
         "C2637",
-        "C2641"
+        "C2641",
+        "C2655",
+        "C2656"
       ],
       "inactive_claims": []
     },
@@ -2102,7 +2104,8 @@
         "C2635",
         "C2643",
         "C2649",
-        "C2650"
+        "C2650",
+        "C2654"
       ],
       "inactive_claims": []
     },
@@ -2219,7 +2222,50 @@
       "anchor": "imaging-pipeline.md#img-dual-width-shading-packer",
       "active_claims": [
         "C2649",
-        "C2650"
+        "C2650",
+        "C2651"
+      ],
+      "inactive_claims": []
+    },
+    "img.synchronous-shading-handoff": {
+      "area": "imaging-pipeline",
+      "name": "Synchronous YC shading handoff",
+      "kind": "function",
+      "address": null,
+      "aliases": [
+        "0x6398cbe4"
+      ],
+      "anchor": "imaging-pipeline.md#img-synchronous-shading-handoff",
+      "active_claims": [
+        "C2655"
+      ],
+      "inactive_claims": []
+    },
+    "img.asynchronous-shading-selection": {
+      "area": "imaging-pipeline",
+      "name": "Asynchronous YC shading selection",
+      "kind": "function",
+      "address": null,
+      "aliases": [
+        "0x6398d2bc"
+      ],
+      "anchor": "imaging-pipeline.md#img-asynchronous-shading-selection",
+      "active_claims": [
+        "C2655"
+      ],
+      "inactive_claims": []
+    },
+    "img.yc-mode-predicate": {
+      "area": "imaging-pipeline",
+      "name": "YC shading mode predicate",
+      "kind": "function",
+      "address": null,
+      "aliases": [
+        "0x63957f88"
+      ],
+      "anchor": "imaging-pipeline.md#img-yc-mode-predicate",
+      "active_claims": [
+        "C2656"
       ],
       "inactive_claims": []
     },
@@ -4394,7 +4440,11 @@
         "C2647",
         "C2648",
         "C2649",
-        "C2650"
+        "C2650",
+        "C2651",
+        "C2654",
+        "C2655",
+        "C2656"
       ],
       "inactive_claims": [
         "R06",
@@ -27744,6 +27794,70 @@
         "status": "verified-offline"
       }
     ],
+    "E2651": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2651",
+        "file": "2651-avcam-yc-shading-dual-width-arithmetic-and-native-return.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C2651",
+        "file": "2651-avcam-yc-shading-dual-width-arithmetic-and-native-return.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2654": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2654",
+        "file": "2654-avcam-yc-shading-coordinator-descriptors-and-native-result.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C2654",
+        "file": "2654-avcam-yc-shading-coordinator-descriptors-and-native-result.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2655": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2655",
+        "file": "2655-avcam-yc-shading-synchronous-handoff-and-asynchronous-mode-selection.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C2655",
+        "file": "2655-avcam-yc-shading-synchronous-handoff-and-asynchronous-mode-selection.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2656": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2656",
+        "file": "2656-avcam-ordinary-yc-shading-mode-selector-at-both-callers.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C2656",
+        "file": "2656-avcam-ordinary-yc-shading-mode-selector-at-both-callers.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2701": [
       {
         "area": "qemu-a6400",
@@ -41041,6 +41155,22 @@
       "qemu-a6400"
     ],
     "2650-avcam-yc-shading-dual-width-override-and-bank-publication.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2651-avcam-yc-shading-dual-width-arithmetic-and-native-return.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2654-avcam-yc-shading-coordinator-descriptors-and-native-result.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2655-avcam-yc-shading-synchronous-handoff-and-asynchronous-mode-selection.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2656-avcam-ordinary-yc-shading-mode-selector-at-both-callers.md": [
       "imaging-pipeline",
       "qemu-a6400"
     ],

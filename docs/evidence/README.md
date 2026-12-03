@@ -1096,6 +1096,10 @@ snapshot or its recorded test count.
 | [E2648](2648-avcam-panorama-word-coordinate-and-extent-conversion.md) | 2026-12-03 | Word-sized panorama origins and alignment of rectangle extents |
 | [E2649](2649-avcam-yc-shading-dual-width-unequal-positive-caller-returns.md) | 2026-12-03 | YC shading packer with unequal positive widths |
 | [E2650](2650-avcam-yc-shading-dual-width-override-and-bank-publication.md) | 2026-12-03 | YC dual-width shading override and bank publication |
+| [E2651](2651-avcam-yc-shading-dual-width-arithmetic-and-native-return.md) | 2026-12-03 | YC dual-width shading arithmetic and native return |
+| [E2654](2654-avcam-yc-shading-coordinator-descriptors-and-native-result.md) | 2026-12-03 | YC shading descriptor widths and coordinator return values |
+| [E2655](2655-avcam-yc-shading-synchronous-handoff-and-asynchronous-mode-selection.md) | 2026-12-03 | Synchronous and asynchronous YC shading call selection |
+| [E2656](2656-avcam-ordinary-yc-shading-mode-selector-at-both-callers.md) | 2026-12-03 | Ordinary YC shading mode selection at both callers |
 | [E1790](1790-avcam-main-yc-jpeg-request.md) | 2026-11-28 | Two original JPEG selectors and an exact source-format correction for the Main YC registrar. |
 | [E1789](1789-avcam-apsc-and-frame-size-crop.md) | 2026-11-28 | Original crop computation, checker gates and three named camera-setting diagnostics. |
 | [E1788](1788-avcam-color-lut-and-gamma-inverse.md) | 2026-11-28 | Original per-node color LUT packing and local inverse gamma interpolation against independent scalar formulas. |
