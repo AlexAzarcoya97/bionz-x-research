@@ -13,8 +13,8 @@ import '../ui/local_assets.dart';
 ///   for the camera Wi-Fi and the sync's permissions) when both hold:
 ///   the merged WiFiSync package has a camera profile for it
 ///   (`mods/wifisync/camera_profiles/`, the "Camera profiles" table of
-///   `mods/wifisync/README.md`), and the computer Mod Manager can load mods
-///   on it (SUPPORTED_CATALOG_TARGETS in
+///   `mods/wifisync/README.md`), and the computer Mod Manager's catalog
+///   offers WiFiSync for it (a `wifisync` runtime mod of its target in
 ///   `src/a6400/mod_manager/catalog.py`), since that is how WiFiSync gets
 ///   on the camera. Today that is the ILCE-6400 (firmware 2.00, builds
 ///   8.2.6.0 and 8.2.5.7, the latter from Sony's public updater) and the
@@ -22,17 +22,17 @@ import '../ui/local_assets.dart';
 ///   are those of the profiles, as `wifisync_packages.g.dart` lists them.
 ///   One WiFiSync.mod serves every body and build: at ON it picks the
 ///   profile that matches the camera.
-/// - Every other body is "not supported yet". The ILCE-6100 and ILCE-7RM3A
-///   have a WiFiSync profile, but: the Mod Manager has no mod catalog for
-///   them (they are not SUPPORTED_CATALOG_TARGETS; the ILCE-7RM3A has no
-///   Mod Loader target at all); WiFiSync has never run on them, not even in
-///   an emulator; and each profile comes from a camera dump whose menu
-///   firmware is unknown, so the setup could not name the version to
-///   check. The ILCE-7C and ZV-E10 have no profile: WiFiSync refuses ON.
-/// - Mods: the computer Mod Manager has a mod catalog for two targets only,
-///   SUPPORTED_CATALOG_TARGETS = ("ilce_6400", "ilce_6400a") in
-///   `src/a6400/mod_manager/catalog.py`, at firmware 2.00 and 1.01
-///   (build_catalog(): "firmware_version"). Every other body has none.
+/// - Every other body is "not supported yet". The ILCE-6100, ILCE-6600,
+///   ILCE-7C, ILCE-7M3 and ZV-E10 have a WiFiSync profile, but the Mod
+///   Manager's catalog does not offer WiFiSync for them (it has no target
+///   for most of them; the ILCE-6100 target has other mods only), and the
+///   README's table backs each of them with offline checks only: WiFiSync
+///   has not run on them, not even in an emulator. The other bodies have
+///   no profile.
+/// - Mods: the app's mod catalog (`assets/mods/catalog.json`, made from
+///   `src/a6400/mod_manager/catalog.py` by `tool/gen_mods_catalog.py`) has
+///   two targets, ilce_6400 and ilce_6400a, at firmware 2.00 and 1.01
+///   (build_catalog(): "firmware_version"). Every other body has none here.
 @immutable
 class CameraModel {
   const CameraModel({

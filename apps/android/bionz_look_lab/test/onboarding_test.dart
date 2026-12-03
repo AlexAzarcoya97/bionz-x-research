@@ -794,8 +794,8 @@ void main() {
 
   test('the compatibility list follows the repository', () {
     final supported = CameraCatalog.models.where((m) => m.supported).toList();
-    // WiFiSync has a camera profile for them and the Mod Manager loads mods
-    // on them (SUPPORTED_CATALOG_TARGETS).
+    // WiFiSync has a camera profile for them and the Mod Manager's catalog
+    // offers WiFiSync for them.
     expect(supported.map((m) => m.code), ['ILCE-6400', 'ILCE-6400A']);
     expect(CameraCatalog.defaultModel.wifiSyncFirmware, '2.00');
     expect(CameraCatalog.defaultModel.wifiSyncBuilds, ['8.2.6.0', '8.2.5.7']);
@@ -826,8 +826,8 @@ void main() {
     }
     expect(CameraCatalog.defaultModel.wifiSyncOnPhone, isTrue);
     expect(a.wifiSyncOnPhone, isFalse);
-    // A profile alone is not enough: no Mod Manager catalog, unknown menu
-    // firmware.
+    // A profile alone is not enough: the Mod Manager's catalog does not
+    // offer WiFiSync for it.
     expect(CameraCatalog.byId('ilce_6100')!.supported, isFalse);
     for (final m in CameraCatalog.models.where((m) => !m.supported)) {
       expect(m.wifiSyncBuilds, isEmpty, reason: m.code);
