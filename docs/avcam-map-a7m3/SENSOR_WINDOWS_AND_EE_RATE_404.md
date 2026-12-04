@@ -751,7 +751,7 @@ Setup:
   on the fact that the emulated sensor never answers. The register names are
   not established.
 
-### Where the shutter words come from (2026-12-04, runs `run18F`-`run18N`)
+### Where the shutter words come from (2026-12-04, runs `run18F`-`run18Q`)
 
 [S] Static disassembly of the 4.04 `av-cam.bin` gives the packet path for the
 sensor register writes:
@@ -845,6 +845,30 @@ step further up:
 - A scan for conditional stores to `+0x114` finds nothing related. The code
   that computes the value is still not located.
 
+[C] `run18P` and `run18Q` (patched mode 19) went two copies further:
+- `0x63ba9a84` receives `r1 = 0x645feb94`, a static object in BSS reached
+  through the pointer table at `0x6475a710`, in every call. Its `+0x114` block
+  carries the same values (4 in live view; 0x334, then 771 in recording).
+- That block is written only by `0x63dbd39c`/`0x63dbd3a0`. `run18Q` hit the
+  trace's event limit before MOVIE, so its writers were seen in live view
+  only.
+- A first attempt (`run18O`) was stopped during boot once the object address
+  had been found statically.
+
+[S] Both writers copy:
+- `0x63dbd38a(obj)` copies the 20-byte entry `obj + 4 + 20 * obj[0]` to
+  `obj + 0x114`. The object holds a ring of 20-byte entries indexed by its
+  first byte.
+- `run18Q` shows the ring written by `0x63b98594`
+  (`0x63b9869e`/`0x63b98716`/`0x63b9872a`/`0x63b98732`). That function copies
+  four 20-byte entries from its second argument at `+0x2c` to `obj + 0x8c`,
+  and from there to `obj + 4`, together with 12-byte companions. It reads like
+  a four-frame queue handed over from further upstream.
+- So the value passes through at least five copies:
+  `arg + 0x2c` → `obj + 0x8c` → `obj + 4` (ring) → `obj + 0x114` →
+  `0x640e45a8` → stack → driver.
+- The computation is still not located.
+
 [I] Reading of the numbers, without the code:
 - The stock frame gives `3300 − 7 = 3293` and the patched frame
   `4064 − 771 = 3293`. The line time is the same in both. This fits a
@@ -885,10 +909,10 @@ answers, the window cannot be read from the register values.
    the sensor link (`run18D`/`run18E`) VMAX itself is never sent; the shutter
    words `0x0005`/`0x000b` move with it. Next:
    - `0x0005`/`0x000b` follow the mode-table VMAX one for one (frame lines −
-     3293 exposure lines). The value is copied three times on its way to the
-     driver: `obj + 0x114` → `0x640e45a8` → stack → driver. Next: probe the
-     entry of `0x63ba9a84` for `r1`, then watch `r1 + 0x114` to find the code
-     that subtracts the exposure from VMAX;
+     3293 exposure lines). Following the copies upstream did not converge: at
+     least five 20-byte copies, the last seen in `0x63b98594`. Next, look for
+     the read side instead: a read watch on the patched VMAX field of the
+     mode-19 entry (`0x63e21124`), to list the code that reads VMAX;
    - the readout window is not readable from the 132 changed registers (see
      above); the `0x003d`-`0x004a` group (3836 → 3924) is the first candidate;
    - repeat with a taller-window candidate (VMAX 4064 plus window registers)
