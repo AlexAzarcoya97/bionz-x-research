@@ -1,15 +1,15 @@
 {
   "image_sha256": "1e2867b6bff2d4fd4d3b93bacf8c7da0b9a86f266b4ba1763230e33badb6e7f2",
   "image_bytes": 11530552,
-  "overall_pct": 0.5865934224075238,
+  "overall_pct": 6.487709085268153,
   "metrics": {
     "abi": {
       "weight": 0.15,
       "denominator": 10,
-      "maturity_pct": 2.5,
+      "maturity_pct": 7.5,
       "states": {
-        "UNMAPPED": 9,
-        "LOCATED": 1
+        "UNMAPPED": 7,
+        "LOCATED": 3
       }
     },
     "exports": {
@@ -24,10 +24,10 @@
     "tags": {
       "weight": 0.15,
       "denominator": 42,
-      "maturity_pct": 1.1904761904761905,
+      "maturity_pct": 2.380952380952381,
       "states": {
-        "UNMAPPED": 40,
-        "LOCATED": 2
+        "UNMAPPED": 38,
+        "LOCATED": 4
       }
     },
     "functions": {
@@ -44,10 +44,10 @@
     "imports": {
       "weight": 0.2,
       "denominator": 1639,
-      "maturity_pct": 0.03050640634533252,
+      "maturity_pct": 24.893227577791336,
       "states": {
-        "UNMAPPED": 1637,
-        "LOCATED": 2
+        "LOCATED": 1632,
+        "UNMAPPED": 7
       }
     }
   },
@@ -62,7 +62,7 @@
       "imports": 22,
       "tags": 4,
       "functions": 177,
-      "maturity_pct": 0.0
+      "maturity_pct": 1.4935064935064934
     },
     {
       "id": "V1B",
@@ -74,7 +74,7 @@
       "imports": 947,
       "tags": 1,
       "functions": 223,
-      "maturity_pct": 0.0
+      "maturity_pct": 16.983500717360116
     },
     {
       "id": "V1C",
@@ -86,7 +86,7 @@
       "imports": 423,
       "tags": 0,
       "functions": 247,
-      "maturity_pct": 0.0
+      "maturity_pct": 11.494565217391305
     },
     {
       "id": "V2A",
@@ -110,7 +110,7 @@
       "imports": 1,
       "tags": 4,
       "functions": 60,
-      "maturity_pct": 0.0
+      "maturity_pct": 0.5952380952380952
     },
     {
       "id": "V2C",
@@ -158,7 +158,7 @@
       "imports": 3,
       "tags": 1,
       "functions": 72,
-      "maturity_pct": 0.0
+      "maturity_pct": 0.5067567567567568
     },
     {
       "id": "V9R",
@@ -170,7 +170,7 @@
       "imports": 241,
       "tags": 19,
       "functions": 29712,
-      "maturity_pct": 0.0
+      "maturity_pct": 0.19217559124660627
     }
   ]
 }

@@ -112,6 +112,14 @@ records = [
   "E0813:a6400",
   "E0814",
   "E0815:10bit",
+  "E0822:ilce-7m3",
+  "E0823:ilce-7m3",
+  "E0824:ilce-7m3",
+  "E0825:ilce-7m3",
+  "E0826:ilce-7m3",
+  "notes/zve10-color-pipeline/zve10-four-stage-color-pipeline.md",
+  "notes/zve10-color-pipeline/zve10-native-color-porting-reference.md",
+  "notes/zve10-color-pipeline/zve10-offline-look-model-and-fitting.md",
   "E5004",
   "E5000",
   "E5001",
@@ -509,6 +517,7 @@ records = [
   "E8155",
   "E8156",
   "E8157",
+  "E8158",
   "E8111",
   "E2378",
   "E2380",
@@ -4652,6 +4661,13 @@ entities = ["img.dfe-sgc0-syncseq"]
 status = "verified-offline"
 text = "The original link formatter reports bit zero of 0xfc0a13dc or 0xfc0a23dc and its acquire path clears that word. The retained ILCE-6400 capture lacks a latch transition. The final TrsSgc string has no demonstrated original consumer."
 evidence = ["E8140"]
+
+[[claim]]
+id = "C8158"
+entities = ["img.dfe-sgc0-syncseq"]
+status = "verified-physical"
+text = "On a physical ILCE-6400 2.00, a read-only /dev/mem sampler (bofwatch_readonly, PROT_READ mappings, zero device stores in emulation) logged 16 DFE words at about 97 samples/s for 89 s through stock P/M live view. It captured the preview acquire (0xfc0a0000 0x160 -> 0x172, 0xfc0a0200 0 -> 0x11) and per-frame link/receive formatter and Mwrap activity, while 0xfc0a13dc stayed 0 in all 4,426 logged records and the RdcW0 AIF arm word stayed 0."
+evidence = ["E8158", "E8140"]
 
 [[claim]]
 id = "C8135"

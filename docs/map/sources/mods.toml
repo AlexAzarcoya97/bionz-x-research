@@ -8,16 +8,19 @@ title = "Mod Loader and firmware mods"
 scope = """
 Mod Loader v2 in QEMU and on cameras, command items, nested SMNU submenus, standalone SD auto-boot, the ILCE-6100 Picture Profile unlock and Mod Loader port, mod qualification, candidate 36-exposure film-roll tracking, the external ZV-E10 adapted menu, and the external ILCE-6000 (CXD90014) Mods menu rows (Look, PhotonBin 6MP)."""
 evidence_span = "see record index"
-reviewed = "2026-12-01"
+reviewed = "2026-12-02"
 records = [
   "E9245:bm74",
   "E9257:bm74",
   "E0802:bm-blockers",
   "E9283:m4",
   "E9316:m4",
+  "E0822:filmsims",
+  "E0823:film-sims",
   "E0575-E0577",
   "E0592",
   "E9101-E9104",
+  "E9106",
   "E9203",
   "E0807",
   "E0811",
@@ -42,6 +45,8 @@ records = [
   "E2768",
   "E2770",
   "E0820:qemu-pc-remote",
+  "E0825:keypad",
+  "E0826:lvq",
 ]
 
 [[entity]]
@@ -50,6 +55,14 @@ kind = "module"
 name = "Mod Loader v2"
 aliases = ["mlv2", "Mods tab"]
 summary = "RAM-only loader with a Mods tab, command items and hot reload, run in QEMU and on physical bodies."
+
+[[entity]]
+id = "mod.movie-film-sims"
+kind = "module"
+name = "MovieFilmSims"
+aliases = ["MovieFilmSims.mod", "movie_film_sims"]
+related = ["mod.loader-v2", "mod.film-sims-live-picker"]
+summary = "Hookless SMOD v2 + SMNU submenu mod delivering 13 Fujifilm & film looks for ILCE-6400 (8.2.5.7) Movie PP8 (S-Log3) and Standard (PP Off)."
 
 [[entity]]
 id = "mod.a6100-picture-profile"
@@ -119,9 +132,9 @@ evidence = ["E9257:bm74", "E9256:cp13", "E9276:bm74", "E9245:bm74"]
 [[entity]]
 id = "mod.remote-keypad"
 kind = "module"
-name = "Remote Keypad (kpguard)"
-aliases = ["kpguard", "remote_keypad", "CtrlCode2InputKey", "0xD2F1"]
-summary = "RAM-only ptrace-guard patch of libInfraRemote.so (ILCE-6400 2.00, 8.2.5.7) adding PC Remote 0x9207 codes 0xD2F1-0xD2FA for MENU, Fn, C1, Enter, Play and the body arrows; emulator only."
+name = "Remote Keypad (kpguard3)"
+aliases = ["kpguard3", "kpguard", "remote_keypad", "CtrlCode2InputKey", "MakeSupportedCodeList", "0xD2F1", "0xD2FC"]
+summary = "RAM-only ptrace-guard text patch of libInfraRemote.so (ILCE-6400 2.00, 8.2.5.7) adding PC Remote 0x9207 codes 0xD2F1-0xD2FD for MENU, Fn, C1, C2, Enter, Play, the body arrows, DISP, the control wheel and the control dial, advertised in 0x9202; v3 (E0825) replaced v2 (E0820); emulator only."
 
 [[claim]]
 id = "C942"
@@ -129,6 +142,27 @@ entities = ["mod.remote-keypad"]
 status = "verified-offline"
 text = "The Remote Keypad guard (mods/remote_keypad, kpguard 7ec47540..., 8,664 B) adds 0x9207 codes 0xD2F1 MENU, 0xD2F2 Fn, 0xD2F3 C1, 0xD2F5 Enter, 0xD2F6 Play and 0xD2F7-0xD2FA body Up/Down/Left/Right to libInfraRemote.so (sha256 5e4685fb...) in RAM: 158 of the 274 bytes of CtrlCode2InputKey (0xb522) rewritten as a table lookup (Unicorn, 65,536 codes x 6 values: only the nine new codes differ, stock returns 0 for them), 9 tbh halfwords (0xb8f6) from the no-op 0xbc76 to the value-1 click handler 0xbbfc, and 9 entries of the heap copy of PhyKeyConfig(0x1A) (slots of indices 0x2F-0x34, never sent, and of 0x13/0x15/0x26). In QEMU sony-a6400 every key acted (menus, Fn panel, C1 dialog, Play refused by the firmware in PC Remote), stock codes behaved as without it, remove and a fresh boot gave stock, and after a VBUS cycle the text stayed patched, the heap copy came back stock and the new keys were inert until install ran again. Nothing is written to Backup, NAND, files or /tmp; power and format are excluded. Never run on a camera."
 evidence = ["E0820:qemu-pc-remote"]
+
+[[claim]]
+id = "C943"
+entities = ["mod.remote-keypad"]
+status = "verified-offline"
+text = "Remote Keypad v3 (mods/remote_keypad, kpguard3 10a63eb0..., 8,660 B) replaces v2 (C942) with a text-only patch of libInfraRemote.so (sha256 5e4685fb...): the 274-byte CtrlCode2InputKey body (0xb522) keeps the stock lookup and, for 0xD2F1-0xD2FD, posts the body-input message {phys, 0, state, 0} (id 0x016A8471) straight to InfraInput queue 0x7A0020, so no remote index, heap table or tbh entry is touched; MakeSupportedCodeList gets 13 more slots (0xd23e) and bl adv_hook instead of blx memcpy (0xd28c), so 0x9202 lists 31 controls instead of 18 from the next connection. Unicorn: the 65,523 other codes x 6 values return what stock returns with no calls, the 13 new codes x 256 values post only the expected messages and keep r4-r11 and sp. In QEMU sony-a6400 one control-wheel notch posts {0x10000016, 0, +-24, 0} then {..., 0, ...}, and 0xD2FC posts byte-identical messages; the wheel and dial moved the menu cursor and page, Fn + wheel set Drive Mode (0x5013 1 -> 2 -> 1), DISP cycled the display, C2 opened White Balance; the keys kept working after a VBUS cycle with no reinstall; stock codes behaved as without it; after remove the text mapping's MD5 equals the library file's. The stock property 0xD232 posts {0x1A000019, value, 1/0, 0} (AF frame not seen, no lens). Keys act only on value 1; power and format are not mapped; nothing is written to the heap, Backup, NAND, files or /tmp. Never run on a camera."
+evidence = ["E0825:keypad"]
+
+[[entity]]
+id = "mod.liveview-quality"
+kind = "module"
+name = "LVQ+ live-view quality (lvqguard)"
+aliases = ["lvqguard", "LVQ+", "liveview_quality", "SET_PATH", "0xFFFFC002"]
+summary = "RAM-only, data-only /dev/mem patch of av-cam's PC Remote live-view JPEG object (ILCE-6400 2.00, 8.2.5.7): ratio 5 -> 6 and quality-index cap 40 -> 80 at 1024x680; emulator only."
+
+[[claim]]
+id = "C944"
+entities = ["mod.liveview-quality"]
+status = "verified-offline"
+text = "In QEMU sony-a6400 (E0818 PC Remote session, packaged ILCE-6400 2.00 inputs, LIVEVIEW_SOURCE=pgm luma charts) the live-view JPEG (GetObject 0xFFFFC002) comes from a SET_PATH (0x2009) request Linux sends through IPC shared memory at PA 0x0883480c; JPEG open (av-cam 0x63A8293C) copies it into a static JPEG object at PA 0x043A6C8C, the selector 0x63A83080 derives the height from the width and the source aspect, and the rate controller 0x63A834A8 steps the quality index (+0x1D4) toward T = w*h*2/ratio, clamped to [5, 40] (max at +0x244). The source is the 1024x684 monitor plane: with width 1280 or 1920 the AIF copy is never issued and no frame comes out. The data-only LVQ+ guard (mods/liveview_quality, lvqguard c69613ec..., 2,656 B) writes two words through /dev/mem after a read-only preflight (ORIL build header, object fields, both words all stock or all LVQ+): ratio 5 -> 6 (+0x2B) and cap 40 -> 80 (+0x244). On the med1.5 chart frames grew from 164,986 B to 192,628-200,500 B with the index settling at 58 and the luma quant sum 825 -> 556 (IJG fit about 90 -> 93); 26/26 frames decoded, and after remove the frames were stock again (19/19). A JPEG open at USB reconnect reloads stock. Stock frames of the detail chart (339,790 B) exceed the 256,000 B encoder extent and wedge the QEMU live view (emulator behaviour). No code is loaded into im.elf and no ptrace is used; nothing is written to NAND, Backup or files. Cache coherence of the /dev/mem write on a real body is untested. Never run on a camera."
+evidence = ["E0826:lvq"]
 
 [[entity]]
 id = "mod.bitrate-boost"
@@ -300,7 +334,8 @@ evidence = ["E0740"]
 [[claim]]
 id = "C18"
 entities = ["mod.open-gate-32", "mod.loader-v2"]
-status = "verified-offline"
+status = "retracted"
+superseded_by = "C9108"
 text = "OpenGate32.mod (9,788 B) and OpenGateSensor.mod (6,672 B) SMOD v2 + SMNU nested-submenu builds for ILCE-6400 (2.00 captured) and ILCE-6400A (1.01) expose three Sensor Gate tiers -- (0) 5.1K True 4K default keeping unbinned IMX284 Mode 16/17 (5064x3376 17.1 MP @ 24p/25p, stock FE <= 3445) & Mode 15 (4140x2760 11.4 MP @ 30p) supersampled into 3240x2160, (1) 6K Reg01 Full flipping col 11 reg 0x0001 0x41 -> 0x40 + dy=+624 (6000x4000) + S-Ele 0x603F -> 0xBF00 crash guard, and (2) Full-FOV 2K Mode 10 (0x44, 1996x1332 1.00x FOV) -- synchronized across ExlHelper, DMM, VPI, ZIMA DVENC, and libmpr.so (MprLibCore::EncOpen .text immediates + .rodata) with live SMNU reconfiguration and byte-exact OFF restoration, verified in real-firmware Unicorn and full-system sony-a6400 QEMU."
 evidence = ["E0741"]
 
@@ -464,8 +499,22 @@ evidence = ["E9316:m4", "E9283:m4"]
 id = "C39"
 entities = ["mod.loader-v2"]
 status = "verified-offline"
-text = "Mod Loader v2 has a target zv_e10 for the ZV-E10 2.02 (build 8.2.7.6). tools.fw_profiles resolves 11 of the loader's 13 sites; the two it flags were resolved by hand: the refresh hook is the PAS_MenuListTab row draw at viewUnified2.so +0x862320, whose only caller is the menu refresh +0x8629f8 (8th call, as on the ILCE-7C and 6400A), rebuilt with a 0x74/0x18 frame and the menu in r5, so the guard checks and the trampoline replays the 2.02 bytes; slot 6 of the second tab-rectangle table is +0xa8b2f8, read by the tab layout loop like table 1, with no other reference. Menu and row members are the ILCE-6400 ones. In Unicorn the gcc guard passes 26 checks against the 2.02 libraries (the guards of the six other targets refuse them) and the shim and core pass 51 on the real hook sites, including a WiFiSync package relocated against libmpr.so; the five other targets build byte-identical. Not run on a ZV-E10; no emulator boots 2.02."
+text = "Mod Loader v2 has a target zv_e10 for the ZV-E10 2.02 (build 8.2.7.6). tools.fw_profiles resolves 11 of the loader's 13 sites; the two it flags were resolved by hand: the refresh hook is the PAS_MenuListTab row draw at viewUnified2.so +0x862320, whose only caller is the menu refresh +0x8629f8 (8th call, as on the ILCE-7C and 6400A), rebuilt with a 0x74/0x18 frame and the menu in r5, so the guard checks and the trampoline replays the 2.02 bytes; slot 6 of the second tab-rectangle table is +0xa8b2f8, read by the tab layout loop like table 1, with no other reference. Menu and row members are the ILCE-6400 ones. In Unicorn on the owner's dump the gcc guard passes 26 checks against the 2.02 libraries (the guards of the six other targets refuse them) and the shim and core pass 51 on the real hook sites, including a WiFiSync package relocated against libmpr.so; the five other targets build byte-identical. Not run on a ZV-E10; no emulator boots 2.02."
 evidence = ["E2770"]
+
+[[claim]]
+id = "C40"
+entities = ["mod.film-sims-live-picker", "mod.loader-v2"]
+status = "verified-physical"
+text = "Universal FilmSimulations.mod (TGT1+LVT1, 13 looks, is_picker_event + SYS_sched_yield lock hardening, 45,556 B), universal Follow-mode FilmPost.mod (42,636 B), and mlv2 core.bin with 8.2.5.7 post_menu_key dispatch (g_pEvtMgr +0x1424d70, _Znwj +0x00fd974, Event::Event +0x0840fed, EventManager::push +0x0842599 on oril_b8=0x644d3380) passed physical ILCE-6400 2.00 (8.2.5.7) verification: MENU auto-close, all 13 looks cleanly rendered through the live BIONZ X ISP (DSC04062 Stock vs DSC04063..DSC04075; Acros chroma 3.51->0.35; Fujifilm looks 4.91-7.58 dE00 vs offline bionz-cli simulation against Stock 6.19 dE00, zero artifacts), rapid cycling soak, LCD/EVF banner switching, Playback disarm/re-arm, Mode Dial transitions, KEY_POWER_OFF H01 stock restore, and FilmPost Follow-mode single-shot/RAW+JPEG burst/fp_off detach."
+evidence = ["E0822:filmsims"]
+
+[[claim]]
+id = "C41"
+entities = ["mod.movie-film-sims", "mod.loader-v2"]
+status = "verified-physical"
+text = "Hookless SMOD v2 + 4-row SMNU MovieFilmSims.mod (MVS2, 0 hooks, 0 relocs, 59,476 B, 9dd25059...) ran cleanly on physical ILCE-6400 2.00 (8.2.5.7, oril_id 644d3380) alongside FilmSimulations.mod and MenuTouchFull.mod without Movie-mode unavailable popups; remap_slog3_ec_camera_scale() (srgb_eotf -> bt709_oetf, KNEE=0.18, anchored to hardware-verified Arrivederci GAMMA_ARRI: Acros k16=259, k32=408, k56=761) resolved the PP8 washout, and /tmp_bt/mods/movie_film_sims.log verified live PP8 cycling across all 13 looks (0x00..0x0c) plus clean movie_off restore and movie_on resume (MP4 capture parity and Movie PP Off slot verification remain open)."
+evidence = ["E0823:film-sims"]
 
 [[frontier]]
 id = "F02"
@@ -474,3 +523,31 @@ state = "open"
 entities = ["mod.wifisync"]
 evidence = ["E2760"]
 next = "The pre-suspend teardown through im.elf's /sys/power/state writer is proposed with the WiFiSync code; a test build synced about 400 photos and resumed after a real sleep on an ILCE-6400 8.2.5.7 (owner observation, no /log captured). Capture /log (presuspends, wakes, last_presuspend_rc) across one supervised sleep, and measure the delay the teardown adds before the suspend write."
+
+[[claim]]
+id = "C9106"
+entities = ["mod.open-gate-32"]
+status = "verified-offline"
+text = "The HD instruction Open Gate rewrites to Mode 10 (0x44) is each movie selector's catch-all fallback: the last instruction after a compare chain, reached by every non-4K call that matches no special case. ILCE-6100 1.00: 24p 0x03909ED0 (movs r0,#7), 25p 0x0390A002 and 30p 0x03D4DB2E (movs r0,#5); ILCE-6400 2.00 captured 30p 0x03D4DAC8, instruction-for-instruction the a6100 tail. A byte patch there cannot be limited to 24p/25p/30p. Which frame rates reach each fallback was not traced; C495 places stock 59.94p on Mode 11, which an earlier session matched to key 0x05 (not re-derived)."
+evidence = ["E9106"]
+
+[[claim]]
+id = "C9107"
+entities = ["mod.open-gate-32"]
+status = "verified-physical"
+text = "HD routed to Mode 10 failed on both bodies tried: on an ILCE-6100 1.00 with an earlier test build, 1080p 59.94 with the mod ON gave wrong colours in live view and in the file (owner observation, no log in the repository); on an ILCE-6400 it tore the live view and the camera became unreachable at record start (E0813)."
+evidence = ["E9106", "E0813:a6400-camera-lab"]
+
+[[claim]]
+id = "C9108"
+entities = ["mod.open-gate-32", "mod.loader-v2"]
+status = "verified-offline"
+text = "OpenGate32.mod / OpenGateSensor.mod after E9106: Movie Scope defaults to 4K Only on every body (Movie Scope gates only the Mode 10 sensor routing: the ExlHelper 3:2 crop patch applies to every movie mode while the mod is ON, HD included; HD options remain, labelled experimental; Mod Loader v2 does not persist submenu values, so no saved index changes meaning); Sony's S-Ele restart (0x603F) is never patched, so a sensor setting that fails reboots the camera; the ILCE-6100 1.00 target is restored and refuses to patch unless /version.txt starts with 38115_ and av-cam.bin header words +0x48/+0xC0/+0xC4 match (the +0xB8/+0xBC words are shared with ILCE-6400 2.00 captured). Synthetic and real-firmware Unicorn; the ILCE-6100 hardware run is C9109; no ILCE-6100 binary is committed. Supersedes C18 (S-Ele NOP and HD-by-default)."
+evidence = ["E9106"]
+
+[[claim]]
+id = "C9109"
+entities = ["mod.open-gate-32"]
+status = "verified-physical"
+text = "On one ILCE-6100 1.00, RAM-only via the Mod Manager, OpenGate32.mod 11291adf (ILCE-6100 build) passed its body check and applied every write. With the default 5.1K + Native 3:2 4K canvas (3240x2160), the camera stopped a 4K 24p recording within a second and saved no file, without restarting; the Anamorphic canvas (stock 3840x2160 encoder) and OFF recorded 4K 24p, and 1080p 59.94 with the mod ON matched OFF. The 3240x2160 canvas is the likely cause (not traced). 6K, Full-FOV and HD routing were not recorded."
+evidence = ["E9106"]

@@ -719,7 +719,7 @@ mod tests {
             let flags = u32::from_le_bytes(blob[8..12].try_into().unwrap());
             assert_eq!(flags, 20, "FLAG_ACTION | FLAG_RELOC");
             assert_eq!(&blob[12..28], b"Film Simulations");
-            assert_eq!(u32::from_le_bytes(blob[52..56].try_into().unwrap()), 56, "bss");
+            assert_eq!(u32::from_le_bytes(blob[52..56].try_into().unwrap()), 320, "bss");
             assert_eq!(u32::from_le_bytes(blob[64..68].try_into().unwrap()), 1, "one hook");
         }
         assert_ne!(std::fs::read(&a6400).unwrap(), std::fs::read(&a6100).unwrap(), "each body has its own addresses");

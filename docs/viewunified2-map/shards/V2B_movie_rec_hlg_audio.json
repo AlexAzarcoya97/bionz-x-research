@@ -9,9 +9,11 @@
   "abi_items": [
     {
       "id": "movie-rec-169-layout-abi",
-      "state": "UNMAPPED",
+      "state": "LOCATED",
       "description": "MovieRecView and _169-only movie REC layout hierarchy",
-      "evidence": []
+      "evidence": [
+        "E9377"
+      ]
     }
   ],
   "exports": [
@@ -515,8 +517,10 @@
       "tag": "ACT_HLG",
       "occurrences": 4,
       "sample_vaddr": "0x007d135d",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E9377"
+      ]
     },
     {
       "tag": "ACT_ICONMOVIERECQUALITY",
@@ -529,8 +533,10 @@
       "tag": "MovieRecView",
       "occurrences": 2,
       "sample_vaddr": "0x007d1650",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E9377"
+      ]
     }
   ],
   "functions": {
