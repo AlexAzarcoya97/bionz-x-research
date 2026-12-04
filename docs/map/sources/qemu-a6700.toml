@@ -331,6 +331,10 @@ records = [
   "E9408",
   # E9415 (M0): second FUN_027cde0c target = FUN_029d79cc (scr0039 process_power_on wrapper); likely wait = model_lock condvar (claims C1110-C1112).
   "E9415",
+  # E9554 (contract change, compiled not booted): 0x402a w2=0 is display_quality Standard (key 0x02cf047d); opt-in cp-img-set-dispres0 row IMG-4 (claims C8862-C8863).
+  "E9554",
+  # E9555 (contract change + boots): 0x0429 raw[8] is the stored last_recformat_freq (key 0x02cf1118); opt-in cp-adf-st5-freq10 row ST5b; settings boot reaches the E9418 0x020b head without probes (claim C8864).
+  "E9555",
 ]
 
 [[entity]]
@@ -1214,6 +1218,27 @@ entities = ["qemu.a6700-imaging"]
 status = "verified-offline"
 text = "E9274 implements opt-in cp-img-set-ack (default off, cp-peer and stage 3 required), which acks the send-only 0x90030001 TYPE_PARAM_SET rows IMG-0 (0x40b8), IMG-2 (0x402a) and IMG-3 (0x40af) with the shared LOW send-ack and publishes nothing else; IMG-1 was not present in the boot. In run-cp-img1 the head advances 4 -> 5 (0x0118), 5 -> 6 (IMG-0), 6 -> 7 (IMG-2) and 7 -> 8 (IMG-3); the boot stops on the cp-seq tripwire at the 0x0159 row. The CP-side store that these sets would make is not modelled. [O] for the receipt."
 evidence = ["E9274:a6700"]
+
+[[claim]]
+id = "C8862"
+entities = ["qemu.a6700-imaging"]
+status = "verified-offline"
+text = "E9554 decodes the w2 byte of the 0x90030001 pid 0x402a PID_SET_DISP_RESOLUTION body: encoder 0x34e29fc is set_disp_resolution_i(display_quality, usb_power_state, battery_inserted, power_supply_type, display_output). With display_output != 2, power_supply_type != 1 and not (battery 0 and USB power 1), it writes 1 for display_quality 0 and 0 for display_quality 1 or 2. display_quality is the .bss global 0x8d3d990, Backup key 0x02cf047d (BKID_APP_setting_display_quality 0x47d), stored as 1 (Standard) in the owner's Backup and shown as Standard on the camera. A boot that loads the stored settings sends 0x402a/0x80000001/0, which IMG-2 refuses. E9554 adds opt-in cp-img-set-dispres0 (default off, needs cp-img-set-ack) with row IMG-4 for that exact body (ack only, own bound of 8). Booted on Windows+WSL (QEMU 11.1.4, sha256 7b581d...): the flag-off control stops at 0x402a w2 = 0; with the flag on IMG-4 acks it and the head advances 7 -> 19 to 0x0429 (ST5) with raw[8] = 0x0a, where ST5 pins 0. [O] for the decode and the receipts."
+evidence = ["E9554:a6700"]
+
+[[claim]]
+id = "C8863"
+entities = ["qemu.a6700-imaging"]
+status = "inference"
+text = "E9554 infers that the E9270/E9274 IMG-2 body (w2 = 1) comes from a boot that skipped the bulk settings read, leaving display_quality at its .bss value 0 (High). Whether boots on main load the stored settings is open."
+evidence = ["E9554:a6700"]
+
+[[claim]]
+id = "C8864"
+entities = ["qemu.a6700-adf"]
+status = "verified-offline"
+text = "E9555 decodes ST5 (0x92840747 cmd 0x0429) raw[8] as to_vdf_frame_rate(last_recformat_freq): FUN_031dc520 returns 0..5 and 10..13 unchanged and asserts on 6..9 and above 13. last_recformat_freq is Backup key 0x02cf1118 (BKID_APP_last_recformat_freq 0x1118), stored as 0x0a by a PAL 100p camera. E9555 adds opt-in cp-adf-st5-freq10 (row ST5b, raw[8] = 0x0a exactly, ack only, own bound). In two boots with the settings-loading Backup, IMG-4 plus ST5b plus the decoded upstream rows (img4022/4023/4084/40fb, svc909a-0127, svc0330, svc033f, so10, vdf-timecode) run without a tripwire to head 32 on 0x9059000e len 40, VDF cmd 0x020b: the E9418 stop, reached without PROBE options. [O] for the decode and the receipts."
+evidence = ["E9555:a6700"]
 
 [[claim]]
 id = "C90"
