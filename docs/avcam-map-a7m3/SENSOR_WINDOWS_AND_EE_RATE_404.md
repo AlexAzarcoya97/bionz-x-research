@@ -1000,12 +1000,11 @@ mode table VMAX
   → registers 0x0005/0x000b
 ```
 
-Not yet traced: who fills `d` from the per-mode descriptor, and who supplies
-`T`.
+Who fills `d` and who supplies `T`: see "Shutter inputs" below.
 
-### Shutter inputs (2026-12-04, runs `run19B`/`run19C`, stock)
+### Shutter inputs (2026-12-04, runs `run19B`-`run19E`, stock)
 
-`run19B` and `run19C` are stock runs (no `AVCAM_MODE_VMAX`), on APFS clones of
+`run19B`-`run19E` are stock runs (no `AVCAM_MODE_VMAX`), on APFS clones of
 the `run18A` card, recording XAVC S HD 24p for 20 s with the `run18J` steps.
 
 #### Rounding and the tick
@@ -1060,6 +1059,65 @@ This is the stock word of `run18D`, and the prediction made above from the
 patched run. The camera showed `1/25` in P mode during recording; the exposure
 code was `0x1496` (`2^(−1174/256)` s = 1/24.02 s).
 
+#### Who fills the descriptor `d`
+
+[C] Write watches on `d` (`run19B`), on its source in `S` (`run19C`), and on
+that source's source (`run19E`), recording stock 24p. Every hop is a plain
+copy of the 0x34-byte block; the values do not change on the way:
+
+```text
+rt_t18[19] 0x641ff0c4          built at boot by 0x635ca230 (0x635ca29e..0x635ca420, +0x0c/+0x30/+0x32 fixed by 0x635ca0b0..0x635ca0e2)
+  → 0x640e15cc                 0x63ced4f2/0x63ced4f6 (ldm/stm), in the SGC0 block filler 0x63ced432;
+                               pointer from the virtual call [[r4 + 0x270]] + 0x1c
+  → S + 0x678 (0x645fa4f4)     0x63b9e39e/0x63b9e3a2, source [[0x64356128 + 8]] + 0x208 = 0x640e15cc;
+                               S is also refreshed whole by memcpy(S, 0x645fd28c, 0xc85) at 0x63b9de64
+  → d = G + 0x3c (0x645f80c0)  0x63b8bb06/0x63b8bb0a in 0x63b8ba68 (called from 0x63bd5e6c and 0x63bd4074)
+```
+
+- [S] In `0x63bd5e38`, `S` (`0x645f9e7c`) comes from the GOT slot
+  `0x6475437c` and `G` (`0x645f8084`) from `0x64758d9c`.
+- The second descriptor `G + 0x23c` (`0x645f82c0`) takes the same path:
+  `0x63ced55c` writes `0x640e1620` from the virtual call `+ 0x28`,
+  `0x63b9e3f8` copies `+ 0x25c` to `S + 0x8b0`, and `0x63b8bcea` copies that
+  to `G + 0x23c` (only when the byte at `+ 0xca` of a global is 1). It differs
+  from the first only in `+ 0x0c` (`0x4bd6` against `0x30f9d` in recording)
+  and in the last word. Which table the `+ 0x28` call reads is not traced.
+- In recording, only `0x63ced4f2`..`0x63ced50c` read the `rt_t18[19]`
+  entry (four times per mode switch). So `u16[d + 0x10]` = 1649 =
+  VMAX / 2 − 1 is the mode-table VMAX as `0x635ca230` converts it at boot.
+  [I] The `run18Y2` patch most likely reached the shutter word along this
+  path (the patched run was not watched hop by hop).
+
+#### Where `T` comes from
+
+[S] The three callers of `0x63b8c060` read a u16 exposure code and convert
+it with `0x63b63bdc` (above). `0x63b8d556` reads it from `G + 0x3dc`
+(`0x645f8460`, one code per field, four fields). If `u16[G]` = `0x319` and
+the code equals `u16[G + 0xdc]`, `[G + 0xd8]` replaces `T`.
+
+[C] Writers of `G + 0x3d8..0x3eb` and of the records behind them
+(`run19B`-`run19E`):
+- `G + 0x3d8` (20 bytes, codes at `+ 4`) is written by `memcpy` from
+  `0x63b8b794` (returns `0x63b8b7f5`/`0x63b8b7ff`, called from `0x63b8d3c6`).
+  `0x63b8b794` picks one 20-byte record by a selector byte: `r1`, `r1 + 0x14`,
+  `r1 + 0x28` or `r2`. In all calls `r1 = G + 0x380` (`0x645f8404`) and
+  `r2 = G + 0x3bc` (`0x645f8440`). The selector was 3 in most calls.
+- The records at `G + 0x380..0x3cf` are written by `0x63dbd520` (four u16
+  exposure codes at `+ 4`) and `0x63dbd52a` (four u16 at `+ 0xc`: `0x1000`,
+  `0x0f00`, `0x0fff`, `0x0800`, ... ; meaning not checked). The values come
+  from locals filled by the call at `0x63dbd50c`. `0x63b8c21a` writes other
+  fields of the same records; `0x63bb246a..0x63bb24dc` set them up at boot
+  (code `0x15e8`).
+
+[C] The code moves on its own in live view, with no key pressed:
+`0x15e8` (1/60 s) at boot, then `0x1a00`, `0x16a5` (1/100), `0x150f` (1/33),
+`0x14e8` (1/30), `0x14c2`, `0x13ed`, and it settles at `0x13e8` (1/15 s). In
+recording it is `0x1496` (1/24 s). The emulated sensor gives a dark frame and
+the camera is in P mode. [I] So `T` is the auto-exposure output, not a menu
+shutter speed. With a dark scene the AE settles at the slowest time the mode
+allows: 1/15 s in live view, and about one 24p frame (two sensor frames) in
+recording. The AE stage that fills the locals at `0x63dbd50c` is not traced.
+
 ## Next boundary
 
 1. Mode 19 is observed on SGC0, stock (`run18A`) and patched (`run18C`). On
@@ -1067,9 +1125,11 @@ code was `0x1496` (`2^(−1174/256)` s = 1/24.02 s).
    words `0x0005`/`0x000b` move with it. Next:
    - `0x0005`/`0x000b` are computed by `0x63b8c060` as
      `VMAX/2 − 1 − exposure lines`, from a descriptor holding VMAX/2 (see
-     "The shutter computation"). Still open: who copies the per-mode
-     descriptor into `0x645f80c0`/`0x645f82c0`, where the exposure time `T`
-     comes from, and how `0x63b8c0b8` rounds;
+     "The shutter computation"). The descriptor is `rt_t18[mode]` copied
+     four times, and `T` is the AE exposure code converted at 1/256 MHz (see
+     "Shutter inputs"). Still open: the AE stage behind `0x63dbd50c`, the
+     table behind the second descriptor (`+ 0x28` call), and the
+     `[global + 0x2c]` ≠ 0 branch;
    - the readout window is not readable from the 132 changed registers (see
      above); the `0x003d`-`0x004a` group (3836 → 3924) is the first candidate;
    - repeat with a taller-window candidate (VMAX 4064 plus window registers)
