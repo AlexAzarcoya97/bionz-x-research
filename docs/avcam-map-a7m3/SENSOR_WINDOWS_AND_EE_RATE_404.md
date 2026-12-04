@@ -1169,6 +1169,16 @@ and the `0x0716`-`0x079f` block. The most likely reading is that the sensor
 takes its readout window from an internal mode table selected by `0x0001`.
 The emulated sensor never answers, so this cannot be checked here.
 
+[S] Only 130 sensor registers have their own GOT-reached entry; the
+`0x0429`-`0x05d8` and `0x0716`-`0x079f` blocks have almost none: only scattered registers
+(`0x041f`, `0x0424`, `0x04d1`-`0x04f0`, `0x05a2`-`0x05f8`, `0x0771`,
+`0x078c`, `0x07a1`, `0x07ba`-`0x07dc`), loaded by code in
+`0x637b3000`-`0x637b4500`. The live-view burst for `0x0505`
+(`36 00 20 00 03 36 00 03 36 03 ...`) is not in `av-cam.bin` as bytes, as
+`{u16 register, value}` records of 3 to 8 bytes, or as a column with a stride
+of 2 to 129 bytes. These blocks are built at run time or loaded from
+elsewhere; their writer is the next thing to trace.
+
 ## Next boundary
 
 1. Mode 19 is observed on SGC0, stock (`run18A`) and patched (`run18C`). On
