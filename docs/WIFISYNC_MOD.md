@@ -111,6 +111,9 @@ The same package also resolves its addresses at ON from the running camera
   or libpthread; any other word, another mod's hook for one, is a refusal).
 * **Shadow mode**: the camera profile decides as before; any difference refuses
   ON with nothing written.
+* **Wi-Fi power pin** (`wifisync_pin.c`): read the way Sony reads it, two
+  `Backup_read_4Byte` calls on the menu thread, once per ON, last of the reads,
+  and compared with the profile's.
 
 ## 4. Transfer thread and I/O
 
@@ -249,10 +252,11 @@ hook".
 ## 7. Safety boundaries
 
 * No `/dev/mem`, no bulk physical reads, no flash reads/writes, no SD mount.
-* WL_REG_ON uses `/dev/gpio` ioctl `0xC0104702` on the camera profile's pin (group 9,
-  bit 18 on the ILCE-6400, group 7, bit 5 on the ILCE-7C; mode 9 = high, 17 = low), the
-  same contract as the physically verified
-  `custom_os/launcher/wlan_gpio.c`; the mod does not use the helper binary.
+* WL_REG_ON uses `/dev/gpio` ioctl `0xC0104702` on the pin decided at ON (the camera
+  profile's, compared with the one Sony's backup service gives; group 9, bit 18 on the
+  ILCE-6400; mode 9 = high, 17 = low), the same contract as the physically verified
+  `custom_os/launcher/wlan_gpio.c`; the mod does not use the helper binary. With no
+  pin decided, nothing is driven.
 * Only `/tmp_bt/wifisync/` is written (script, config mirror, log, state,
   leases, pid files, wpa config). The card is read-only via Fsys
   (`A:/mods/wifisync.cfg`, optional `A:/mods/wifisync_ap.sh`).
