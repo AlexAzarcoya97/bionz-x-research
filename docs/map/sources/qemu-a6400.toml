@@ -14,6 +14,7 @@ deep_reviewed = ["E0521", "E0522:qemu", "E0524:reproducible", "E0525:qemu", "E05
   "E0528", "E0529", "E0530:qemu", "E0531", "E0532:qemu", "E0533:qemu", "E0534:qemu", "E0535-E0544",
   "E0549-E0551", "E0553", "E0557", "E0561", "E0563-E0569", "E0571-E0574", "E0591",
   "E0614-E0618", "E0636", "E0637", "E0638-E0642", "E0644", "E0650", "E0651", "E0652", "E0665", "E0700", "E0705", "E0706", "E0715", "E0729", "E0757:dfe", "E0785", "E0786", "E0789:qemu-f01", "E0791", "E0812:ilce-7rm4a", "E0813:ilce-7rm4a", "E0816", "E0817:qemu-iif1", "E0819", "E0820:ilce-7rm4a", "E0820:qemu-pc-remote", "E0821", "E0822", "E0823", "E0824"]
+  "E0614-E0618", "E0636", "E0637", "E0638-E0642", "E0644", "E0650", "E0651", "E0652", "E0665", "E0700", "E0705", "E0706", "E0715", "E0729", "E0757:dfe", "E0785", "E0786", "E0789:qemu-f01", "E0791", "E0812:ilce-7rm4a", "E0813:ilce-7rm4a", "E0816", "E0817:qemu-iif1", "E0819", "E0820:ilce-7rm4a", "E0820:qemu-pc-remote", "E0821", "E0822", "E0823", "E0825:ilce-7rm4a"]
 records = [
   "E0791",
   "E0789:qemu-f01",
@@ -498,6 +499,7 @@ records = [
   "E0824",
   "E0825",
   "E0826",
+  "E0825:ilce-7rm4a",
   "E2005",
   "E2006",
   "E2007",
@@ -6992,6 +6994,20 @@ entities = ["qemu.a7rm4a-boot"]
 status = "open"
 text = "In 1 of 15 double-press runs on sony-a7rm4a (build 84c59738, E0822 before the rebase), a kernel Oops hits during the second capture (estimated from the guest clock of the other runs): NULL dereference at 0x63d0ef1a in an av-cam member function (this 0x642b7878, field +0x48 null; zero in an idle live-view dump), reached from IRQ 36 via liro isr_wrapper; only DSC00001.JPG is written. E0824 (inferred, not reproduced: 0 Oops in 16 runs with a passive TCG plugin): the IRQ 36 dispatcher 0x6377b020 copies matching delegates under lock 0x13 and calls them after unlocking, while the object teardown (0x637772c0..0x6377734e) clears +0x48 under the same lock; the method 0x63d0ef0c serves objects 0x642b6bb8 and 0x642b7878, each torn down and re-initialised during captures (17 teardowns per run, every one right after an IRQ 36 dispatch ends; 0 calls between teardown and re-initialisation in 136). A teardown on the other vCPU between the dispatcher's unlock and its call fits the Oops; -icount round-robin vCPU scheduling (QEMU 11.1.3, kick period 100 ms virtual) can widen that window. No emulator change."
 evidence = ["E0823", "E0824"]
+
+[[claim]]
+id = "C8866"
+entities = ["qemu.a7rm4a-boot", "qemu.display"]
+status = "verified-offline"
+text = "On sony-a7rm4a (ILCE-7RM4A 1.13) with the E0823 movie recipe, while a movie records VPH ch51 scans six 1920 x 1080 luma planes at pitch 1920 (four from 0x1ddc2000 and two from 0x1edc2000, stride 0x1fa400) whose addresses reach only CCNR register 0xF38504A4 (engine 0xF3850000, IRQ 74), written once per frame; +0x24/+0x28/+0x2C hold 0x780/0x438/0x780. The CCNR model completed kicks without writing, so the panel was black. With a liveview-source the model now writes the source's luma into that plane (width and height 16..4096, pitch >= width, DRAM only); the still-capture kicks (pitch 0, output 0xFF020020 in SRAM) are left alone. The panel then shows the bars and the movie OSD while recording. Luma only; the clip's video samples are still the codec model's stream. ILCE-6400 2.00 programs the same layout (planes from 0x27000000), but its VPH ch51 line (lb 0x780) is read as UYVY by the VPH model, so its panel shows the bars in magenta/green while recording (uniform green before)."
+evidence = ["E0825:ilce-7rm4a"]
+
+[[claim]]
+id = "C8867"
+entities = ["qemu.a7rm4a-boot"]
+status = "verified-offline"
+text = "On sony-a7rm4a (ILCE-7RM4A 1.13) after a movie stops, MSG_ID_SDF_RESIZE_ROTATE starts the thumbnail with a SA1 DGI fill (op 0x1300, descriptor 0x17f00180): 1280 x 720 at pitch 1920 to 0x1b200000, colour +0x68 = 0x10801080 (UYVY video-range black). The SA model accepted only 0x00800080 (E0650), so av-cam logged jpegErr 0x24 and SDF_INTRA_ERR_TIMEOUT and the screen stayed black (still black 900 s wall after stop). With the fill writing the descriptor colour the camera is back in still live view at the first check, 20 s wall after stop (OSD complete from the 60 s check), and stays there for 900 s; C0001.MP4, C0001M01.XML and THMBNL/C0001T01.JPG (1280 x 720) are written. The thumbnail decodes as magenta/green bars: its UYVY source is a VFX AIF (0xF30A1000) copy of a luma plane, which the model copies byte for byte."
+evidence = ["E0825:ilce-7rm4a"]
 
 [[claim]]
 id = "C7950"
