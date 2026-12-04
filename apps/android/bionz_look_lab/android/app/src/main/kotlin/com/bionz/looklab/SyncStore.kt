@@ -120,6 +120,12 @@ class SyncStore(context: Context) :
      * the CRC alone would download the whole card again); the row then takes
      * that folder ([adoptLegacyRow]), so it never counts for a second folder.
      *
+     * An entry of unknown folder whose CRC-32 the camera does not know yet
+     * (it lists its queue again without CRC-32 after a restart) counts with
+     * a row of the same name and size and the same date, both known: the
+     * size alone does not tell two photos apart (Sony's compressed RAWs of
+     * one body all have the same size).
+     *
      * [includeGone]: a photo deleted from the phone since (PhoneCopies) still
      * counts, so the camera's queue never sends it again on its own; false
      * where the card decides and a tap may fetch it again.
@@ -133,6 +139,11 @@ class SyncStore(context: Context) :
         if (entry.folder.isNotEmpty()) {
             if (sameFolderRowMatches(cameraId, entry, if (crcKnown) crc else null, onPhone)) return true
             if (adoptLegacyRow(cameraId, entry, if (crcKnown) crc else null, onPhone)) return true
+        } else if (!crcKnown && entry.mtime != 0L) {
+            return hasRow(
+                "camera_id = ? AND dcf_name = ? AND size_bytes = ? AND mtime = ? $onPhone",
+                arrayOf(cameraId, entry.name, entry.sizeBytes.toString(), entry.mtime.toString())
+            )
         }
         if (!crcKnown) return false
         // A camera that sends no folder (back to such a build included) cannot
