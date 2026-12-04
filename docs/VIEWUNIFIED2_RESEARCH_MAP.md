@@ -56,6 +56,13 @@ target aspect enum is 2 or 4. The movie REC layout family is `_169`-only.
 - The widget-geometry functions read integer rectangles at `0x7C35B4`.
   The runtime binding to `.uxc` resources remains open.
 
+The V2B factory binds eight Movie REC `_169` layout IDs. Two of those
+IDs appear in `viewmovierecpatch.uxc` for the left and right Fn layouts.
+The `MovieRecView` widget-update path uses `isPanelAspect16_9()` for
+widget positioning. Which layout the camera selects under each panel
+setting remains open. The `ACT_HLG` tag has four static logging consumers.
+[E9377](evidence/9377-viewunified2-v2b-movie-rec-and-hlg.md)
+
 ## 3. Domain Shards (`V1A`–`V9R`)
 
 | Domain | Phase | Functions | Exports | Imports | Tags | ABI |
