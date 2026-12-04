@@ -41,6 +41,7 @@ records = [
   "E2752",
   "E2753",
   "E2754",
+  "E2755",
   "E8501",
   "E8502",
   "E8503",
@@ -145,6 +146,12 @@ kind = "module"
 name = "libObj.so (application object library)"
 inventory = ["firmware.elf:nflasha15_unpacked/lib/libObj.so"]
 summary = "20,860,436-byte application library holding the stella allocator, Appframework, GLES client and most application logic."
+
+[[entity]]
+id = "lib.viewunified2"
+kind = "module"
+name = "viewUnified2.so (unified view / UI library)"
+summary = "11,530,552-byte ELF32 Thumb-2 shared library in nflasha15 /lib (updater 2.00 build, SHA-256 1e2867b6...), mapped in docs/viewunified2-map/. Opened by libObj.so with dlopen(\"viewUnified2.so\", RTLD_LAZY | RTLD_GLOBAL); its only DT_NEEDED Sony library is CautionConfig.so."
 
 [[entity]]
 id = "lib.libmpr"
@@ -841,6 +848,13 @@ entities = ["lib.libobj"]
 status = "verified-offline"
 text = "E2753's tail-branch witness closure, run on libObj.so (libmpr_tail_witnesses --library libobj), admits 4,725 of the 20,518 internal rows E2751 left without an entry witness: 2,432 by a Thumb B/B.W from E2749's decode of a Thumb-known row to the exact row start, 2,293 by a bl from a row so admitted, over 16 levels (level 1 needs no bl witness). Every site is re-decoded and must be b or bl to the row. E2751's tiers, unchanged, grade them with the witness in the pointer slot (DECOMPILED or unmapped, never SPEC_READY): 1,544 DECOMPILED (714 tail, 830 call; 335 flagged startup_state), 1,464 already cited, 1,658 with fewer than two clean runs, 59 decode refused. Besides E2751's cited set, the .text addresses of the 56 hand-written ledgers in docs/libobj-map (O1A-*, O1B-*, O1C-*, O2*-*, ...) count as cited, read at main 36653406; generated tool outputs stay out as in E2751, libmpr.so's map has no such ledger, and in this run the rule excluded no row the existing set did not. O9R functions move unmapped 42,937 -> 41,393 and decompiled 12,971 -> 14,515; libObj.so goes from 37.46 % to 37.92 % (functions 18.69 % -> 20.22 %). The ledger docs/libobj-map/linked-internal-tail.jsonl (1,544 lines, SHA-256 1cc0ad94...) is pinned; two scans with 9 and 7 workers were byte-identical and verify reproduces every line."
 evidence = ["E2754", "E2753", "E2751", "E2749", "E2745"]
+
+[[claim]]
+id = "C1255"
+entities = ["lib.viewunified2", "lib.libobj", "process.im-elf"]
+status = "verified-offline"
+text = "In the updater 2.00 image, libObj.so (60ffd2b0...) loads viewUnified2.so (1e2867b6...) with dlopen(\"viewUnified2.so\", 0x101) = RTLD_LAZY | RTLD_GLOBAL: the only file of nflasha15/nflasha7/nflasha3 besides viewUnified2.so that contains the name is libObj.so, which holds it once at 0xf24d04, referenced by no absolute word and, of 497 raw ldr/add-pc candidates, only by the straight-line pair 0x3fd7d4 ldr r0 / 0x3fd7da add r0, pc; 0x3fd7e4 bl 0x3fd6a0 passes r0 untouched, and the helper sets r1 with movw r1, #0x101 and calls the dlopen PLT entry 0x102930 at 0x3fd6b0. With E2752's im.elf scope (libObj.so opened with 0x101), viewUnified2.so's lookup order is im.elf's list, libObj.so's list, then its own (CautionConfig.so). tools/research/viewunified2_process_scope.py looks up all 1,639 undefined GLOBAL/WEAK imports there with E2752's glibc 2.11 match rules: 1,632 resolve (libObj.so 1,146, CautionConfig.so 388, libstdc++ 49, libc 24, libosal_uipc 7, libMWF 6, libm 5, libdl 3, libgcc_s 2, libbackup 1, libpthread 1); 471 equal E2741's rule on the library's own list, raise moves from libc.so.6 to libpthread.so.0 (im.elf's order), and the 1,160 others each have exactly one ET_DYN definer in the trees. Seven (__gmon_start__, _Jv_RegisterClasses and five Sony methods) have no definition anywhere. 1,630 imports and the V1A ABI item plt-rel-plt-abi move UNMAPPED -> LOCATED (ledger docs/viewunified2-map/process-scope-providers.jsonl, 2ce70f5d...); viewUnified2.so overall maturity 0.59 % -> 5.93 %."
+evidence = ["E2755", "E2752", "E2741", "E0413"]
 
 [[claim]]
 id = "C8503"

@@ -785,6 +785,7 @@
         "C1249",
         "C1251",
         "C1252",
+        "C1255",
         "C8503",
         "C8501",
         "C8502",
@@ -930,7 +931,8 @@
         "C65",
         "C66",
         "C68",
-        "C1252"
+        "C1252",
+        "C1255"
       ],
       "inactive_claims": [
         "C17",
@@ -3114,6 +3116,18 @@
       "inactive_claims": [
         "R04"
       ]
+    },
+    "lib.viewunified2": {
+      "area": "l3-userspace",
+      "name": "viewUnified2.so (unified view / UI library)",
+      "kind": "module",
+      "address": null,
+      "aliases": [],
+      "anchor": "l3-userspace.md#lib-viewunified2",
+      "active_claims": [
+        "C1255"
+      ],
+      "inactive_claims": []
     },
     "lib.libmpr": {
       "area": "l3-userspace",
@@ -12571,6 +12585,13 @@
         "kind": "hazard",
         "id": "H01",
         "file": "0413-cxd90045-updater-mode-offline-analysis.md"
+      },
+      {
+        "area": "l3-userspace",
+        "kind": "claim",
+        "id": "C1255",
+        "file": "0413-cxd90045-updater-mode-offline-analysis.md",
+        "status": "verified-offline"
       }
     ],
     "E0414": [
@@ -31193,6 +31214,13 @@
         "id": "C1252",
         "file": "2741-libmpr-libobj-import-providers.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "l3-userspace",
+        "kind": "claim",
+        "id": "C1255",
+        "file": "2741-libmpr-libobj-import-providers.md",
+        "status": "verified-offline"
       }
     ],
     "E2742": [
@@ -31296,6 +31324,22 @@
         "kind": "claim",
         "id": "C1252",
         "file": "2752-libmpr-im-elf-process-scope-import-providers.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "l3-userspace",
+        "kind": "claim",
+        "id": "C1255",
+        "file": "2752-libmpr-im-elf-process-scope-import-providers.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2755": [
+      {
+        "area": "l3-userspace",
+        "kind": "claim",
+        "id": "C1255",
+        "file": "2755-viewunified2-im-elf-process-scope-import-providers.md",
         "status": "verified-offline"
       }
     ],
@@ -51405,6 +51449,9 @@
       "l3-userspace"
     ],
     "2752-libmpr-im-elf-process-scope-import-providers.md": [
+      "l3-userspace"
+    ],
+    "2755-viewunified2-im-elf-process-scope-import-providers.md": [
       "l3-userspace"
     ],
     "2760-wifisync-power-save-suspend-dead-wifi-chip-and-pre-suspend-teardown.md": [
