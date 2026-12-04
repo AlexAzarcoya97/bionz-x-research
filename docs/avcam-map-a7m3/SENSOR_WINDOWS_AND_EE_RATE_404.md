@@ -875,6 +875,8 @@ step further up:
   start-of-exposure line counted back from the end of the frame: frame lines
   minus an unchanged exposure of 3293 lines. In the dark bars scene the
   exposure sits near the slowest 24p speed.
+  The next section replaces this reading: the units are line pairs, and the
+  exposure in lines is not unchanged.
 - `AVCAM_MODE_VMAX=19=4064` patches only the VMAX field of the mode-19 entry in
   the mode table (`0x63e20f58 + n * 0x18`). The word follows it one for one, so
   whatever computes it takes the frame length from that table entry, directly
@@ -903,16 +905,107 @@ obvious size (6000, 4000, 3840, 2160, 1920 or 1080 as a u16), apart from one
 meaning is not established. On this emulator, with a sensor that never
 answers, the window cannot be read from the register values.
 
+### The shutter computation (2026-12-04, runs `run18R`-`run18Y2`)
+
+All runs below are patched (`AVCAM_MODE_VMAX=19=4064`, `SD_UHS_U3=1`) and
+record 24p with the same steps as `run18J`. Each uses an APFS clone of the
+`run18A` card, hash-checked before it is attached. `run18Y` hung at boot with
+an empty trace (the host most likely slept) and gave no data. `run18Y2` repeats
+it under `caffeinate`.
+
+[C] Going upstream from the queue to the computation:
+- `run18U`/`run18V`: the queue entry is written by `0x63b8b248` (r0 = the static
+  object `0x645fbd88`). In recording its multiply branch is not taken
+  (`obj + 0x28` = 0). The function only copies `obj + 0x134`, which already
+  holds 771 (4 in live view), into the entry at `0x63b8b312`. `obj + 0x18` holds
+  2032 in recording and 1430 in live view.
+- `run18W`, a write watch on `obj + 0x134` (`0x645fbebc`): the only
+  non-boot writer is `0x63b8a286`, with the values 4, 771, 820, 574, 1347 and
+  others. That line is in `0x63b89ff4`, called once from `0x63bd5eae`. It copies
+  `[r8 + 0x360]`, where r8 is the fourth argument.
+- [S] At `0x63bd5eae` the fourth argument is `G + 0x2e0`. `G` is loaded
+  through the GOT at `0x64758d9c` and holds `0x645f8084`, so the source word is
+  `0x645f86c4`. The same block of GOT loads gives `r10 = 0x645fbd88`, the
+  object above.
+- `run18X`, a write watch on `0x645f86c4`: the writer is `0x63b8c0e4`
+  (`0x63b8c0dc` on the clamped path), inside `0x63b8c060`.
+
+[S] `0x63b8c060(r0 = T, r1 = d, r2 = frames out, r3 = shutter out)`, recording
+path (`[global + 0x2c]` = 0 selects it):
+
+```text
+p      = [d + 4] * u16[d + 0x18]            ; frame period
+frames = T / p                              ; stored to *r2 (minus 1 if T is an exact multiple)
+r      = T - frames * p                     ; time left inside the frame
+lines  = (r - g([d] - [d + 8])) / [d + 4]   ; g = 0x63b8c0b8 helper, 0 if r is smaller
+*r3    = (u16[d + 0x10] - u16[d + 0x14] < lines) ? u16[d + 0x14]
+                                             : u16[d + 0x10] - lines
+```
+
+[C] `run18Y2`, probes at the entry (`0x63b8c060`) and after the line count
+(`0x63b8c0ce`). The descriptor `d` is `0x645f80c0` or `0x645f82c0` (`[d + 0xc]`
+differs between them):
+
+| State | `T` | `[d]` | `[d + 4]` | `[d + 8]` | `u16 +0x10` | `u16 +0x14` | `u16 +0x18` | `[d + 0x24]` | lines | Result |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Live view | 17,074,218 | 9,984 | 2,987 | 128 | 1,427 | 3 | 1,430 | 4,270,934 | 1,423 | 1427 − 1423 = **4** |
+| 24p REC, patched | 10,659,423 | 4,502 | 3,236 | 128 | 2,031 | 2 | 2,032 | 6,574,649 | 1,260 | 2031 − 1260 = **771** |
+
+- Both results match the words sent on the sensor link (`run18E`).
+- `u16[d + 0x18]` is VMAX / 2 (2032 = 4064 / 2) and `u16[d + 0x10]` is
+  VMAX / 2 − 1, the same fields as the per-mode descriptor `0x635ca230` builds
+  (`0x641ff0c4` for mode 19). So the frame length that reaches the computation
+  is the mode-table VMAX, halved. The firmware counts in line pairs.
+- `[d + 0x24]` is the frame period. `[d + 4]` is the line-pair time
+  (`6,574,649 / 2032 = 3235.6`), rounded.
+
+[I] Units and the stock value:
+- The tick appears to be 1/128 MHz:
+  - live view: `128e6 / 4,270,934` = 29.97 fps;
+  - patched 24p: `128e6 / 6,574,649` = 19.47 fps, which is
+    `23.976 × 3300 / 4064`.
+- So the patched mode really does lengthen the frame. Under that unit, `T` in
+  recording is 83.3 ms, longer than one frame: one whole frame goes to `frames`
+  and the rest to `lines`.
+- Stock VMAX 3300, assuming the same `T` and line time:
+  - frame period `3236 × 1650 = 5,339,400`;
+  - `lines = (10,659,423 − 5,339,400 − 4,374) / 3236 = 1642`;
+  - shutter `1649 − 1642 = 7`, the stock word of `run18D`.
+- This is why the word follows VMAX one for one: when VMAX grows, `+0x10` grows
+  by ΔVMAX / 2, and the time left in the frame shrinks by the same number of
+  line pairs. The "3293 lines" reading above is a coincidence of these two
+  halves.
+- How `g` and the division round is not settled. The live-view row needs
+  rounding up (1422.9 → 1423), the recording row needs truncation
+  (1260.6 → 1260).
+
+[C] So the path from the mode table to the sensor word is:
+
+```text
+mode table VMAX
+  → per-mode descriptor (VMAX/2, VMAX/2 − 1, frame period)
+  → d (0x645f80c0)
+  → 0x63b8c060 (shutter = VMAX/2 − 1 − lines)
+  → 0x645f86c4
+  → obj + 0x134 (0x63b8a286)
+  → queue (0x63b8b248)
+  → five copies
+  → registers 0x0005/0x000b
+```
+
+Not yet traced: who fills `d` from the per-mode descriptor, and who supplies
+`T`.
+
 ## Next boundary
 
 1. Mode 19 is observed on SGC0, stock (`run18A`) and patched (`run18C`). On
    the sensor link (`run18D`/`run18E`) VMAX itself is never sent; the shutter
    words `0x0005`/`0x000b` move with it. Next:
-   - `0x0005`/`0x000b` follow the mode-table VMAX one for one (frame lines −
-     3293 exposure lines). Following the copies upstream did not converge: at
-     least five 20-byte copies, the last seen in `0x63b98594`. Next, look for
-     the read side instead: a read watch on the patched VMAX field of the
-     mode-19 entry (`0x63e21124`), to list the code that reads VMAX;
+   - `0x0005`/`0x000b` are computed by `0x63b8c060` as
+     `VMAX/2 − 1 − exposure lines`, from a descriptor holding VMAX/2 (see
+     "The shutter computation"). Still open: who copies the per-mode
+     descriptor into `0x645f80c0`/`0x645f82c0`, where the exposure time `T`
+     comes from, and how `0x63b8c0b8` rounds;
    - the readout window is not readable from the 132 changed registers (see
      above); the `0x003d`-`0x004a` group (3836 → 3924) is the first candidate;
    - repeat with a taller-window candidate (VMAX 4064 plus window registers)
