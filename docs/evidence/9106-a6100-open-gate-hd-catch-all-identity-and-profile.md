@@ -32,22 +32,14 @@ selector checked, that instruction is the last one of a compare chain: the selec
 whenever the call is not the 4K case and none of the special cases before it match.
 
 ILCE-6100 1.00, 24p selector (entry `0x63909E08`; `r3 == 4` takes the 4K path, key `0x1F`).
-Any other call ends in this tail:
+Any other call walks a compare chain (`0x63909ebc`–`0x63909ece`) before falling through to the default return:
 
-```text
-63909ebc: 2d01   cmp r5, #1      ; -> key 0x3B
-63909ebe: d0bb   beq.n 0x63909e38
-63909ec0: 2d03   cmp r5, #3      ; -> key 0x3C
-63909ec2: d0c1   beq.n 0x63909e48
-63909ec4: 2e00   cmp r6, #0      ; -> key 0x19
-63909ec6: d0c7   beq.n 0x63909e58
-63909ec8: 2f01   cmp r7, #1      ; -> key 0x6D, or 0x07 at 0x63909e78
-63909eca: d0cd   beq.n 0x63909e68
-63909ecc: 2f02   cmp r7, #2      ; -> key 0x6E, or 0x07 at 0x63909e8c
-63909ece: d0d5   beq.n 0x63909e7c
-63909ed0: 2007   movs r0, #7     ; <- Open Gate HD site (PA 0x03909ED0)
-63909ed2: bdf8   pop {r3, r4, r5, r6, r7, pc}
-```
+- `r5 == 1` (`0x63909ebc`) -> `0x63909e38` (key `0x3B`)
+- `r5 == 3` (`0x63909ec0`) -> `0x63909e48` (key `0x3C`)
+- `r6 == 0` (`0x63909ec4`) -> `0x63909e58` (key `0x19`)
+- `r7 == 1` (`0x63909ec8`) -> `0x63909e68` (key `0x6D`, or `0x07` at `0x63909e78`)
+- `r7 == 2` (`0x63909ecc`) -> `0x63909e7c` (key `0x6E`, or `0x07` at `0x63909e8c`)
+- Fallback (`0x63909ed0`, PA `0x03909ED0`, Open Gate HD site): `movs r0, #7` (`0x2007`), `pop {r3, r4, r5, r6, r7, pc}` (`0xBDF8`)
 
 The same shape holds at the other sites (last instruction after the compare chain):
 
