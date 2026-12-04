@@ -33,7 +33,7 @@ def build_and_run(out: Path) -> subprocess.CompletedProcess:
         str(MOD / "test_adapter_shim.c"), str(MOD / "test_adapter_shim_sys.c"),
         str(MOD / "wifisync_core.c"),
         # the universal mod's units (the shim stands in for the resolver's camera reads)
-        *(str(MOD / f"{u}.c") for u in ("wifisync_resolver",)),
+        *(str(MOD / f"{u}.c") for u in ("wifisync_resolver", "wifisync_pin", "wifisync_pin_rs")),
         "-lpthread", "-o", str(exe),
     ], check=True, capture_output=True, text=True, timeout=120)
     return subprocess.run([str(exe)], capture_output=True, text=True, timeout=120)
