@@ -275,36 +275,36 @@
               "build": "8.2.5.7",
               "available": true,
               "asset": "ilce_6400-8.2.5.7/WiFiSync.mod",
-              "size": 74352,
-              "sha256": "e88c78fd9883aa9ed75e06f05ad510b25c2d081fc87d11ca030088f73609ddfe",
+              "size": 122448,
+              "sha256": "7802fe52c354b8e84a989a9075ca1dd6eae2ae0f7c88ba5de232fea5e0410258",
               "smod_version": 2,
-              "version": "one package, a camera profile per body and build, repository 801f71da (the file the Mod Manager bundles)",
+              "version": "one package, a camera profile per body and build, repository 05179687 (the file the Mod Manager bundles)",
               "source": {
                 "kind": "repository",
                 "repository": "ivica00/bionz-x-research",
-                "commit": "801f71da5b35a3f5d2eb239aab1d40c0b8eddd83",
+                "commit": "05179687bee5995234b6821acd371b8d57fefa9c",
                 "path": "mods/wifisync/WiFiSync.mod",
-                "url": "https://raw.githubusercontent.com/ivica00/bionz-x-research/801f71da5b35a3f5d2eb239aab1d40c0b8eddd83/mods/wifisync/WiFiSync.mod"
+                "url": "https://raw.githubusercontent.com/ivica00/bionz-x-research/05179687bee5995234b6821acd371b8d57fefa9c/mods/wifisync/WiFiSync.mod"
               },
-              "note": "Ran on one ILCE-6400 8.2.5.7 on 2026-12-03 (owner's observation: phone connected, photos arrived, then switched OFF without trouble; no /status or camera log collected).",
+              "note": "TO FILL AFTER THE OWNER'S CAMERA TEST: this exact file (7802fe52) has not been reported on an ILCE-6400 8.2.5.7 yet. The package before it (e88c78fd) ran on one such camera.",
               "reason": null
             },
             {
               "build": "8.2.6.0",
               "available": true,
               "asset": "ilce_6400-8.2.6.0/WiFiSync.mod",
-              "size": 74352,
-              "sha256": "e88c78fd9883aa9ed75e06f05ad510b25c2d081fc87d11ca030088f73609ddfe",
+              "size": 122448,
+              "sha256": "7802fe52c354b8e84a989a9075ca1dd6eae2ae0f7c88ba5de232fea5e0410258",
               "smod_version": 2,
-              "version": "one package, a camera profile per body and build, repository 801f71da (the file the Mod Manager bundles)",
+              "version": "one package, a camera profile per body and build, repository 05179687 (the file the Mod Manager bundles)",
               "source": {
                 "kind": "repository",
                 "repository": "ivica00/bionz-x-research",
-                "commit": "801f71da5b35a3f5d2eb239aab1d40c0b8eddd83",
+                "commit": "05179687bee5995234b6821acd371b8d57fefa9c",
                 "path": "mods/wifisync/WiFiSync.mod",
-                "url": "https://raw.githubusercontent.com/ivica00/bionz-x-research/801f71da5b35a3f5d2eb239aab1d40c0b8eddd83/mods/wifisync/WiFiSync.mod"
+                "url": "https://raw.githubusercontent.com/ivica00/bionz-x-research/05179687bee5995234b6821acd371b8d57fefa9c/mods/wifisync/WiFiSync.mod"
               },
-              "note": "Not run on an 8.2.6.0 camera yet: its camera profile is checked offline in Unicorn against that build's files.",
+              "note": "Not run on an 8.2.6.0 camera: its camera profile is checked offline in Unicorn against that build's files.",
               "reason": null
             }
           ]
@@ -541,18 +541,18 @@
               "build": "",
               "available": true,
               "asset": "ilce_6400a/WiFiSync.mod",
-              "size": 74352,
-              "sha256": "e88c78fd9883aa9ed75e06f05ad510b25c2d081fc87d11ca030088f73609ddfe",
+              "size": 122448,
+              "sha256": "7802fe52c354b8e84a989a9075ca1dd6eae2ae0f7c88ba5de232fea5e0410258",
               "smod_version": 2,
-              "version": "one package, a camera profile per body and build, repository 801f71da (the file the Mod Manager bundles)",
+              "version": "one package, a camera profile per body and build, repository 05179687 (the file the Mod Manager bundles)",
               "source": {
                 "kind": "repository",
                 "repository": "ivica00/bionz-x-research",
-                "commit": "801f71da5b35a3f5d2eb239aab1d40c0b8eddd83",
+                "commit": "05179687bee5995234b6821acd371b8d57fefa9c",
                 "path": "mods/wifisync/WiFiSync.mod",
-                "url": "https://raw.githubusercontent.com/ivica00/bionz-x-research/801f71da5b35a3f5d2eb239aab1d40c0b8eddd83/mods/wifisync/WiFiSync.mod"
+                "url": "https://raw.githubusercontent.com/ivica00/bionz-x-research/05179687bee5995234b6821acd371b8d57fefa9c/mods/wifisync/WiFiSync.mod"
               },
-              "note": "Not run on a physical ILCE-6400A yet. The package before it (3d9e46b3), with the same ILCE-6400A profile, ran in the ILCE-6400A 1.01 emulator; this file has not.",
+              "note": "Not run on a physical ILCE-6400A. Not run in the ILCE-6400A emulator either with this file.",
               "reason": null
             }
           ]

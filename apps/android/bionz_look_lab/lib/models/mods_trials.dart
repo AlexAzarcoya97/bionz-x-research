@@ -38,8 +38,9 @@ const Map<(String, String, String), ModTrial> modTrials = {
   ('ilce_6400', '8.2.6.0', 'open_gate_sensor'): ModTrial.simulation,
   ('ilce_6400', '8.2.6.0', 'open_gate_32'): ModTrial.simulation,
   // WiFiSync, one file for every body. 8.2.5.7: catalog target_note "Tried
-  // on a real ILCE-6400 (8.2.5.7)", phone note "Ran on one ILCE-6400
-  // 8.2.5.7". 8.2.6.0: phone note "checked offline in Unicorn".
+  // on a real ILCE-6400 (8.2.5.7)", phone note: this file's
+  // camera test is still to be filled in (the package before it ran on one
+  // ILCE-6400 8.2.5.7). 8.2.6.0: phone note "checked offline in Unicorn".
   ('ilce_6400', '8.2.5.7', 'wifisync'): ModTrial.camera,
   ('ilce_6400', '8.2.6.0', 'wifisync'): ModTrial.simulation,
   // ILCE-6400A: catalog target_note "QEMU/Unicorn Verified",

@@ -322,21 +322,21 @@ PINS: dict[tuple[str, str], dict[str, dict[str, object]]] = {
 # WiFiSync: one package for every body and build it has a camera profile for, pinned at
 # the commit that added it. Upstream merges pull requests with merge commits (#1034 and
 # #1035 kept their commits), so this one is on the upstream branch once merged.
-WIFISYNC_COMMIT = "801f71da5b35a3f5d2eb239aab1d40c0b8eddd83"
-WIFISYNC = ("mods/wifisync/WiFiSync.mod", 74_352, "e88c78fd9883aa9ed75e06f05ad510b25c2d081fc87d11ca030088f73609ddfe")
+# This is the universal package (#1224): it has the card catalog (/status catalog 1).
+WIFISYNC_COMMIT = "05179687bee5995234b6821acd371b8d57fefa9c"
+WIFISYNC = ("mods/wifisync/WiFiSync.mod", 122_448, "7802fe52c354b8e84a989a9075ca1dd6eae2ae0f7c88ba5de232fea5e0410258")
 WIFISYNC_LAYOUT = "one package, a camera profile per body and build"
 WIFISYNC_NOTES = {
     ("ilce_6400", BUILD_8257): (
-        f"Ran on one ILCE-6400 {BUILD_8257} on 2026-12-03 (owner's observation: phone connected, "
-        "photos arrived, then switched OFF without trouble; no /status or camera log collected)."
+        "TO FILL AFTER THE OWNER'S CAMERA TEST: this exact file (7802fe52) has not been reported "
+        f"on an ILCE-6400 {BUILD_8257} yet. The package before it (e88c78fd) ran on one such camera."
     ),
     ("ilce_6400", BUILD_8260): (
-        f"Not run on an {BUILD_8260} camera yet: its camera profile is checked offline in "
+        f"Not run on an {BUILD_8260} camera: its camera profile is checked offline in "
         "Unicorn against that build's files."
     ),
     ("ilce_6400a", ""): (
-        "Not run on a physical ILCE-6400A yet. The package before it (3d9e46b3), with the same "
-        "ILCE-6400A profile, ran in the ILCE-6400A 1.01 emulator; this file has not."
+        "Not run on a physical ILCE-6400A. Not run in the ILCE-6400A emulator either with this file."
     ),
 }
 for _key, _note in WIFISYNC_NOTES.items():
