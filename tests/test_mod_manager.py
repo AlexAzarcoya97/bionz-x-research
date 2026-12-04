@@ -1970,6 +1970,9 @@ class TestIlce6100Support(unittest.TestCase):
             for pending_id in ("menu_touch_full", "arrivederci"):
                 self.assertFalse(mods_by_id[pending_id]["available"])
                 self.assertIn("not ported", str(mods_by_id[pending_id]["unavailable_reason"]))
+            # No a6100 Open Gate binary ships until one is tested on hardware.
+            for og_id in ("open_gate_32", "open_gate_sensor"):
+                self.assertFalse(mods_by_id[og_id]["available"])
 
     def test_mlv2_target_isolation_for_ilce_6100(self):
         with tempfile.TemporaryDirectory() as tmp:

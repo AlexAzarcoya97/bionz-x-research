@@ -3448,7 +3448,6 @@
         "C09",
         "C10",
         "C17",
-        "C18",
         "C19",
         "C20",
         "C22",
@@ -3457,9 +3456,12 @@
         "C35",
         "C36",
         "C37",
-        "C39"
+        "C39",
+        "C9108"
       ],
-      "inactive_claims": []
+      "inactive_claims": [
+        "C18"
+      ]
     },
     "mod.a6100-picture-profile": {
       "area": "mods",
@@ -3552,10 +3554,15 @@
       ],
       "anchor": "mods.md#mod-open-gate-32",
       "active_claims": [
-        "C18",
-        "C23"
+        "C23",
+        "C9106",
+        "C9107",
+        "C9108",
+        "C9109"
       ],
-      "inactive_claims": []
+      "inactive_claims": [
+        "C18"
+      ]
     },
     "mod.film-sims-live-picker": {
       "area": "mods",
@@ -3799,7 +3806,8 @@
         "C08",
         "C11",
         "C13",
-        "C14"
+        "C14",
+        "C9106"
       ],
       "inactive_claims": []
     },
@@ -16737,6 +16745,13 @@
         "id": "C14",
         "file": "0707-firmware-dump-sets-a6100-a6400.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "platform-multidevice",
+        "kind": "claim",
+        "id": "C9106",
+        "file": "0707-firmware-dump-sets-a6100-a6400.md",
+        "status": "verified-offline"
       }
     ],
     "E0715": [
@@ -16874,7 +16889,7 @@
         "kind": "claim",
         "id": "C18",
         "file": "0741-open-gate-32-mode10-smod-v2.md",
-        "status": "verified-offline"
+        "status": "retracted"
       }
     ],
     "E0742": [
@@ -18000,6 +18015,13 @@
         "id": "C0813-2",
         "file": "0813-a6400-camera-lab-opengate-hd-m10-and-tkhd-writers.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "mods",
+        "kind": "claim",
+        "id": "C9107",
+        "file": "0813-a6400-camera-lab-opengate-hd-m10-and-tkhd-writers.md",
+        "status": "verified-physical"
       },
       {
         "area": "platform-multidevice",
@@ -36310,6 +36332,13 @@
         "id": "C16",
         "file": "9102-a6100-picture-profile-camera-apply.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "platform-multidevice",
+        "kind": "claim",
+        "id": "C9106",
+        "file": "9102-a6100-picture-profile-camera-apply.md",
+        "status": "verified-offline"
       }
     ],
     "E9103": [
@@ -36357,6 +36386,43 @@
         "kind": "frontier",
         "id": "F01",
         "file": "9105-a6100-rcraw-aif-w2-and-fopd-gates.md"
+      }
+    ],
+    "E9106": [
+      {
+        "area": "mods",
+        "kind": "claim",
+        "id": "C9106",
+        "file": "9106-a6100-open-gate-hd-catch-all-identity-and-profile.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "mods",
+        "kind": "claim",
+        "id": "C9107",
+        "file": "9106-a6100-open-gate-hd-catch-all-identity-and-profile.md",
+        "status": "verified-physical"
+      },
+      {
+        "area": "mods",
+        "kind": "claim",
+        "id": "C9108",
+        "file": "9106-a6100-open-gate-hd-catch-all-identity-and-profile.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "mods",
+        "kind": "claim",
+        "id": "C9109",
+        "file": "9106-a6100-open-gate-hd-catch-all-identity-and-profile.md",
+        "status": "verified-physical"
+      },
+      {
+        "area": "platform-multidevice",
+        "kind": "claim",
+        "id": "C9106",
+        "file": "9106-a6100-open-gate-hd-catch-all-identity-and-profile.md",
+        "status": "verified-offline"
       }
     ],
     "E9200": [
@@ -52368,6 +52434,10 @@
     ],
     "9105-a6100-rcraw-aif-w2-and-fopd-gates.md": [
       "imaging-pipeline"
+    ],
+    "9106-a6100-open-gate-hd-catch-all-identity-and-profile.md": [
+      "mods",
+      "platform-multidevice"
     ],
     "9200-a6700-bionz-xr-offline-firmware-decrypt.md": [
       "bionz-xr"
