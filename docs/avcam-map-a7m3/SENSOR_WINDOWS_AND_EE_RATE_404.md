@@ -751,14 +751,112 @@ Setup:
   on the fact that the emulated sensor never answers. The register names are
   not established.
 
+### Where the shutter words come from (2026-12-04, runs `run18F`-`run18J`)
+
+[S] Static disassembly of the 4.04 `av-cam.bin` gives the packet path for the
+sensor register writes:
+- `0x637b40b0` writes one register `(drv, reg, val, chip = 0x81)`. It goes
+  through `0x63ceceb4`, which builds the packet: `0x63cece4c` starts it,
+  `0x63cece3a` adds a byte and `0x63cecd0a` closes it with the length. The
+  packet is staged at `0x641feb0c` (0x100 bytes).
+- `0x637b02d0` sends the staged bytes. `0x637b0408` copies them into the P2S
+  payload and `0x637b043c`/`0x637b0456` start the transfer.
+- Register lists are sent through `0x63cecf00` (a list of entry pointers) and
+  `0x63cecf46` (an array of entries plus a count). An entry is 4 bytes:
+  `{u16 reg, u8 value, pad}`. The entries are scattered across `0x6474xxxx`.
+
+[C] Runs `run18F`-`run18I` (24p steps as before; `run18I` with
+`AVCAM_MODE_VMAX=19=4064`) probed `0x637b0408`, `0x637b02d0`, `0x63cecf00` and
+`0x63cecf46`, and watched the staging buffer and four list entries:
+- The entry value bytes for registers `0x0005`, `0x0006`, `0x000b` and `0x000c`
+  are at `0x6474594e`, `0x64745cce`, `0x64745bd2` and `0x647459ea`.
+- `0x637b3dee` writes the low byte of `0x0005` and `0x637b3dfe` the low six bits
+  of `0x0006`. `0x637b2a8e` and `0x637b2a9e` do the same for `0x000b`/`0x000c`.
+- In the patched recording both bytes become `0x03`, so the value is
+  `0x0303` = 771, as on the link.
+
+[S] The two writers and their callers:
+- `0x637b3dee` is in the method `0x637b3d30`, and `0x637b2a8e` in `0x637b29b4`.
+  Both are reached only through the sensor-driver method table at
+  `0x646bb138`: `0x637b3d30` is slot `+0x2c`, `0x637b29b4` is the next slot,
+  and the timing-block filler `0x63ced433` sits two slots before.
+- `0x637b3d30(drv, p)` takes the 14-bit value from the low half of `u32 p[0]`,
+  unless a global override byte (`+0x31` of a driver object) is not `0xff`.
+  The low byte goes to `0x0005`, bits 8-13 to `0x0006`. `u16 p[4]` and
+  `u16 p[6]` feed two more register pairs the same way.
+- Thin wrappers dispatch to those methods: `0x637b2554` through slot `+0x2c`,
+  and `0x637b257c` through slot `+0x30`. The `run18J` probes return into them
+  (`lr` `0x637b2571` and `0x637b2599`).
+- `0x6391127e` calls `0x637b2554` with `p = obj + 0x6c4`. A direct-branch scan
+  finds no caller of `0x637b257c`.
+
+[C] `run18J` (patched mode 19, VMAX 4064) probed the entries of `0x637b3d30`
+and `0x637b29b4` and dumped `p[0..0x20]`:
+
+| Phase | `0x637b3d30` `p` (u32, u16) | `0x637b29b4` `p` (u16, u16) |
+| --- | --- | --- |
+| Live view, steady | 4, 3 | 3, 4 |
+| 24p recording, steady (about 90 calls) | 771, 1 | 1, 771 |
+
+- The first recording frames pass 0x334 (820) and 0x2ca (714) before 771.
+- So the value arrives already computed in the caller's struct.
+
+[S] The struct at `obj + 0x6c4` is filled by `0x63bcf8fc`, called at
+`0x63911238` with the output block at `sp + 0x19c` and the struct pointer in it
+at `+0x08`:
+- `u16 out[0]` is the result of `0x63bbecdc`, fed by `0x63bbec64`. `0x63bbec64`
+  returns a 16-bit count: a constant divided by `[r5 + 0x134]`, times
+  `[r5 + 0x15d]`.
+- `0x63b63bdc` turns the exposure word `[obj + 0x9d2]` into a duration. It
+  works from `0x1000 − x` and is called with `0x1000` and 256,000,000
+  (`0x0f424000`). `0x635dff40` then divides the result by `[r5 + 0x134]`.
+- At `0x63bcf9ea`: `shutter = uxth(out[0] − exposure)`. The result is clamped to
+  at least `u16 [r5 + 0x144]`, stored at `[r5 + 0x16c]`, and 20 bytes from there
+  are copied to `obj + 0x6c4`.
+
+[I] Reading of this chain:
+- `out[0]` is the frame length in lines (VMAX) and the subtracted term is the
+  exposure in lines. That makes `0x0005`/`0x000b` a start-of-exposure line
+  counted back from the end of the frame.
+- This fits the numbers. In the dark bars scene the auto exposure sits near
+  the slowest 24p speed. The stock frame gives `3300 − 3293 = 7`. The patched
+  frame keeps the same line time and exposure: `4064 − 3293 = 771`.
+- The meaning of `[r5 + 0x134]` (a clock-per-line or line-period term) and of
+  the constant in `0x63bbec64` has not been checked against the mode table.
+
+[C] Live view to 24p, the 132 changed registers (`run18D` stock against
+`run18E` patched, same interval):
+- Only `0x0005`/`0x0006` and `0x000b`/`0x000c` take different recording values
+  in the two runs. All other changes are the same with VMAX 3300 and 4064, so
+  they follow the mode, not the frame length.
+- By address band:
+
+| Band | Changed | Pattern |
+| --- | --- | --- |
+| `0x0001`-`0x000d` | 6 | Mode bytes (`0x0001` 0x10 → 0x29, `0x0003` 0x19 → 0x18), shutter words and `0x0007`/`0x000d` (3 → 1) |
+| `0x0012`-`0x0094` | 29 | Four equal u16 at `0x003d`/`0x003f`/`0x0047`/`0x0049` (0x0efc → 0x0f54, 3836 → 3924); a timing group at `0x0081`-`0x008a` that repeats at `0x0571`-`0x0578`; 8 registers cleared to 0 |
+| `0x0240`, `0x0244` | 2 | Cleared to 0 |
+| `0x0429`-`0x05d8` | 63 | Mostly small increases (+2 to +28) in repeated pairs, a few decreases, and the repeat of the `0x0081` group; reads as timing-pulse positions |
+| `0x0716`-`0x079f` | 32 | 0 in live view, non-zero in recording; a block that only recording turns on |
+
+[I] Readout window: none of the changed or unchanged registers holds an
+obvious size (6000, 4000, 3840, 2160, 1920 or 1080 as a u16), apart from one
+3840 at `0x0046` under a 13-bit mask, which is taken to be a coincidence. The
+3836 → 3924 group is the best candidate for a row-related setting, but its
+meaning is not established. On this emulator, with a sensor that never
+answers, the window cannot be read from the register values.
+
 ## Next boundary
 
 1. Mode 19 is observed on SGC0, stock (`run18A`) and patched (`run18C`). On
    the sensor link (`run18D`/`run18E`) VMAX itself is never sent; the shutter
    words `0x0005`/`0x000b` move with it. Next:
-   - find where `0x637b0456`'s callers compute `0x0005`/`0x000b` from VMAX and
-     the exposure, and which of the 132 changed registers set the readout
-     window (rows/columns) of the 24p mode;
+   - `0x0005`/`0x000b` = frame lines − exposure lines, computed at
+     `0x63bcf9ea` (`run18J`). Next, confirm that `0x63bbec64` takes VMAX from
+     the record or mode table; a probe there with `AVCAM_MODE_VMAX` would
+     settle it;
+   - the readout window is not readable from the 132 changed registers (see
+     above); the `0x003d`-`0x004a` group (3836 → 3924) is the first candidate;
    - repeat with a taller-window candidate (VMAX 4064 plus window registers)
      only as an emulator experiment; the emulated sensor does not check them.
    - Block `+0x30` (01/03/05/07) changes with the mode; `+0x0a` (07/05/03)
