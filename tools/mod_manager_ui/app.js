@@ -168,7 +168,7 @@
     pill.className = `camera-pill state-${cam.state || "offline"}`;
     if (!cam.connected) {
       titleEl.textContent = state.practice ? "Practice camera" : "No camera";
-      subEl.textContent = state.practice ? "Plugging in..." : "Plug in your camera";
+      subEl.textContent = state.practice ? "Plugging in..." : (cam.detail || "Plug in your camera");
       return;
     }
     if (state.practice) {
@@ -183,6 +183,8 @@
       subEl.textContent = `USB Debugger Ready · MLv2: ${cam.mlv2_hook_state || "unknown"} · ${stagedCount} staged`;
     } else if (cam.state === "msc_verified") {
       subEl.textContent = "Mass Storage Ready · 1-Click will bootstrap debugger";
+    } else if (cam.state === "msc_sd_boot") {
+      subEl.textContent = "Mass Storage Ready · SD-Boot (MLV2.TAR)";
     } else if (cam.state === "msc_blocked") {
       subEl.textContent = `Blocked (${cam.bootstrap_mode})`;
     } else {
@@ -787,7 +789,12 @@
       state.camera = res.camera;
       state.toolchain = res.toolchain;
       renderAll();
-      toast(res.camera.connected ? `Detected ${res.camera.model_name}` : "No camera detected", res.camera.connected ? "ok" : "warn");
+      toast(
+        res.camera.connected
+          ? `Detected ${res.camera.model_name}`
+          : (res.camera.detail || "No camera detected"),
+        res.camera.connected ? "ok" : "warn"
+      );
     } catch (err) {
       toast(err.message, "err");
     } finally {
@@ -1387,7 +1394,7 @@
 
   function describeCamera(cam, switched) {
     const st = cam?.state || "offline";
-    if (st === "msc_verified" || st === "debugger_ready") {
+    if (st === "msc_verified" || st === "msc_sd_boot" || st === "debugger_ready") {
       const who = cam.practice ? "the practice camera" : (cam.model_name || "your Sony camera");
       return { ready: true, text: `\u2714 Found ${who}${cam.firmware_version && !cam.practice ? ` (firmware ${cam.firmware_version})` : ""}. Go to step 2.` };
     }
@@ -1401,7 +1408,16 @@
       return { ready: false, text: cam.detail || "This camera/firmware combination is blocked for automatic install." };
     }
     if (switched && switched.length) {
-      return { ready: false, searching: true, text: "Found the camera in a different USB mode and asked it to switch. If nothing happens in a few seconds, set USB Connection to Auto and replug." };
+      if (switched.some((s) => s.sent)) {
+        return { ready: false, searching: true, text: "Found the camera in a different USB mode and asked it to switch. If nothing happens in a few seconds, set USB Connection to Auto and replug." };
+      }
+      const errEntry = switched.find((s) => s.error);
+      if (errEntry) {
+        return { ready: false, searching: true, text: `Found the camera in a different USB mode, but switching failed (${errEntry.error}). Set USB Connection to Mass Storage or Auto and replug.` };
+      }
+    }
+    if (cam?.detail && !/^No Sony camera detected\./i.test(cam.detail) && !/^Click 'Scan Camera'/i.test(cam.detail)) {
+      return { ready: false, searching: true, text: `Looking for your camera... (${cam.detail})` };
     }
     return { ready: false, searching: true, text: "Looking for your camera... (this keeps checking by itself)" };
   }

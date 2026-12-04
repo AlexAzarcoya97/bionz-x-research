@@ -97,7 +97,7 @@
      "unavailable_reason": null,
      "path": "mods/ilce_6400-8.2.5.7/WiFiSync.mod",
      "smod": {
-      "sha256": "3d9e46b30c22ce664116b8aed41f9d51c38523173784fd2b1e06237a6175075d"
+      "sha256": "e88c78fd9883aa9ed75e06f05ad510b25c2d081fc87d11ca030088f73609ddfe"
      }
     }
    ],
@@ -198,7 +198,7 @@
      "unavailable_reason": null,
      "path": "mods/ilce_6400-8.2.5.7/WiFiSync.mod",
      "smod": {
-      "sha256": "3d9e46b30c22ce664116b8aed41f9d51c38523173784fd2b1e06237a6175075d"
+      "sha256": "e88c78fd9883aa9ed75e06f05ad510b25c2d081fc87d11ca030088f73609ddfe"
      }
     },
     {
@@ -327,7 +327,7 @@
      "unavailable_reason": null,
      "path": "mods/ilce_6400-8.2.5.7/WiFiSync.mod",
      "smod": {
-      "sha256": "3d9e46b30c22ce664116b8aed41f9d51c38523173784fd2b1e06237a6175075d"
+      "sha256": "e88c78fd9883aa9ed75e06f05ad510b25c2d081fc87d11ca030088f73609ddfe"
      }
     }
    ],
@@ -430,7 +430,7 @@
      "unavailable_reason": null,
      "path": "mods/ilce_6400-8.2.6.0/WiFiSync.mod",
      "smod": {
-      "sha256": "3d9e46b30c22ce664116b8aed41f9d51c38523173784fd2b1e06237a6175075d"
+      "sha256": "e88c78fd9883aa9ed75e06f05ad510b25c2d081fc87d11ca030088f73609ddfe"
      }
     }
    ],
@@ -624,7 +624,7 @@
      "unavailable_reason": null,
      "path": "mods/ilce_6400a/WiFiSync.mod",
      "smod": {
-      "sha256": "3d9e46b30c22ce664116b8aed41f9d51c38523173784fd2b1e06237a6175075d"
+      "sha256": "e88c78fd9883aa9ed75e06f05ad510b25c2d081fc87d11ca030088f73609ddfe"
      }
     },
     {
@@ -1909,7 +1909,7 @@
    "camera": {
     "connected": true,
     "state": "debugger_ready",
-    "model_name": "ILCE-6100",
+    "model_name": "DSC-RX100M7",
     "firmware_version": "1.00",
     "debugger_active": true,
     "mlv2_hook_state": "unknown",
@@ -1940,7 +1940,7 @@
     "mods_to_update": [],
     "mods_to_keep": [],
     "mods_to_remove": [],
-    "camera_model": "ILCE-6100",
+    "camera_model": "DSC-RX100M7",
     "camera_state": "debugger_ready"
    }
   },

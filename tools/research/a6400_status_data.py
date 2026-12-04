@@ -219,30 +219,48 @@ class StatusSnapshot:
 
 STATUS_SNAPSHOT = StatusSnapshot(
     schema_version=1,
-    as_of="2026-12-01",
+    as_of="2026-12-03",
     latest=EvidenceRef(
-        evidence_id="E9316",
-        path="docs/evidence/9316-m4-filmsims-round4-hardening-and-qemu-follow-ipc.md",
-        date="2026-12-01",
-        title="M4 FilmSims Round-4 hardening, per-recipe film_post_cfg wiring, and packaged QEMU Follow-mode IPC",
+        evidence_id="E9557",
+        path="docs/evidence/9557-a6700-cp-static-census-local-model-batch-2-pipe-bit17-16-setters-remainder-tightened-verifier.md",
+        date="2026-12-03",
+        title="ILCE-6700 CP static census: local-model batch 2 decodes 22 more PIPE bits[17:16] setter functions; the Unicorn verifier now checks operations, call arguments and copy direction",
         demonstrated=(
-            "Twenty-one Round-4 safety/memory/SMP fixes across mlv2, live_picker, template, FilmPost, "
-            "fuji_recipe_state.h, and smod_v2.rs; Layer 1-4 color evaluation with unscaled lut_level=8; "
-            "M4 per-recipe [film_post] -> film_post_cfg[21][4] producer/host wiring; Ubuntu Linux "
-            "test_mlv2_guard_host.py ptrace CI; and packaged sony-a6400 QEMU Follow-mode IPC "
-            "(FilmSimulations_auto.mod -> fuji_recipe_state.bin FRC1 32 B -> FilmPost fp_mode follow "
-            "frs_follow 00000001 cfg=00000002 -> fp_jpg #0001, DSC00002.JPG 6000x4000 decoded, 0 faults) (E9316)."
+            "In AP+CP co-sim with an assumed map-A overlay (the camera's own map-B value for Backup item 0x00FA006C) the real CP capsrv and "
+            "mpr::Init pass (E9513). The AP blocked in init_hdmi because the CP ADF readiness callbacks need a SYS_EVENT class-5 tick (E9516-E9519); "
+            "CP INTID 0xFB is the MTG RECV sync tick (E9550), and the opt-in cp-mtg-recv-tick model, derived from the guest-written period register, "
+            "lets the CP reply so that the AP leaves init_hdmi, reaches the first screen request, the boot presenter, the redraw and the OSD present "
+            "(E9551). Also recorded: AP-only firmware-rendered OSD, hardware-key input and MENU navigation with stand-in CP replies (E9452), the "
+            "cold-boot determinism fix (E9498) and the Windows/WSL host (E9478, E9490-E9505); the CP static census reached 40.95 % (E9520-E9526, E9556-E9557)."
         ),
         boundary=(
-            "Offline host, Unicorn, Ubuntu CI ptrace, and packaged sony-a6400 QEMU verification; "
-            "QEMU emits synthetic frames rather than running hardware 3-stage ISP pixel math. Physical "
-            "camera A/B qualification (M6), Backup Unit 0x30001 power-off flush ordering (QM-2), and "
-            "kernel movie hook SMP/rmmod remain open."
+            "Offline QEMU contract with opt-in models and an assumed (not retail) Backup value, not firmware compatibility. The AP UI thread then "
+            "stalls inside process_power_on for event 0x01000081 on a blocking primitive that is not yet gated (E9553 open); the AP Icdt PCIe DMA "
+            "refusal is a side effect (E9552). No playback decode runs on the CP JPEG model (built, not run by firmware), no VPH/VFXMIX model "
+            "exists, and AP-only runs use stand-in CP replies. No camera, USB, SD or /dev/mem access."
         ),
-        tier="OFFLINE + UNICORN + PACKAGED QEMU (TECHNICAL CONTRACT)",
+        tier="PACKAGED QEMU (TECHNICAL CONTRACT)",
     ),
     headline="ILCE-6700 kernel boot & partitions | ILCE-6400A SD boot & 10 mods | ILCE-6100 MLCR & Film Sims",
     cards=(
+        EvidenceRef(
+            evidence_id="E9352",
+            path="docs/evidence/9352-a6700-f12-vdf-set-timecode-sender-trace-and-opt-in.md",
+            date="2026-12-01",
+            title="ILCE-6700 AP/CP: a log-only send trace names the 0x9059000E row's sender (VDF set_timecode, a blocking wait); an opt-in constant reply moves the CP ring head 27 -> 28",
+            demonstrated=(
+                "A default-off, log-only trace of the AP ring sends and its user threads identifies the head-28 sender as "
+                "the boot sequence's vdf_srvc_set_timecode, which blocks for a reply. The CP handler replies with a "
+                "constant status 0; with the default-off cp-vdf-timecode reply the flag-on arm moves the head 27 -> 28, "
+                "and the flag-off control stays at head 27 (E9352)."
+            ),
+            boundary=(
+                "Offline QEMU contract, not firmware compatibility. The CP reply writer is not located, so the reply's "
+                "header fields are inferred. The new head-28 row (0x92840747 cmd 0x033F) is refused, the ring stays full "
+                "and the UART end line is unchanged. No visible UI, no pixels and no camera, USB, SD or /dev/mem access."
+            ),
+            tier="OFFLINE QEMU + STATIC ANALYSIS (TECHNICAL CONTRACT)",
+        ),
         EvidenceRef(
             evidence_id="E9201",
             path="docs/evidence/9201-a6700-camera-partition-capture-via-jiritsu.md",

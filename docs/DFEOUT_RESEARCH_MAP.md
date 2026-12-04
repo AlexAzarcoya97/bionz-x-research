@@ -22,6 +22,36 @@ bits**. With those, the standalone path can be compared with stock without new
 | Generated data | `artifacts/analysis/dfeout-map/` (`dfeout_map.sqlite`, `access-sites.jsonl`, `call-chains.jsonl`, `dfeout_index_report.json`) |
 | Tracked shards | [`docs/dfeout-map/`](dfeout-map/README.md) |
 
+## Verified offline coverage on ILCE-6400 v2.00
+
+The dashboard reaches **96.07%** (96.0729621712055 before rounding). It credits 592 of 592 register sites, 66 of 66 accessor functions, 28 of 29 pages, 460 of 477 strings and 13 of 21 research contracts as `SPEC_READY`. The remaining eight contracts have `DECOMPILED` evidence. The denominator and maturity weights are the original ones. The last accessor, `0x6378a3e0`, now completes the ready and timeout paths through the original kernel scheduler and timer interrupt using the packaged warm-boot state. [E8142](evidence/8142-dfeout-formatter-warm-boot-timer-irq.md)
+
+| Outstanding entries | Weighted points to 100 | Evidence needed |
+| --- | ---: | --- |
+| 8 contracts | 3.04762 | Each requires a separate observation described below. |
+| 1 page | 0.34483 | A stock writer attributed to 0xfc0e1000. The stock kernel maps this page and the retained camera sample contains 256 zero bytes. Identifying the writer still requires a stock store. [E8136](evidence/8136-dfeout-rdcw-aif-reporting.md) · [E8144](evidence/8144-dfeout-standalone-kernel-address-map.md) |
+| 17 strings | 0.53459 | An original consumer for each byte address. Direct, table, suffix and PC-relative searches have positive controls. Neither the 535 retained warm-boot ranges nor two 24 MiB samples of live firmware contain a pointer to these addresses. Two further stock P/shutter and 60p recording runs read none of the 811 bytes occupied by the 17 strings. Both runs exercised known DFE diagnostic strings in the original formatter. [E8154](evidence/8154-dfeout-stock-string-read-observation.md) Computed or externally supplied references remain possible. [E8140](evidence/8140-dfeout-formatter-link-flag-and-residual-format.md) · [E8141](evidence/8141-dfeout-string-consumer-boundary.md) · [E8145](evidence/8145-dfeout-warm-boot-string-addresses.md) |
+
+| Contract group | Established on the pinned image | Missing discriminator |
+| --- | --- | --- |
+| `formatter-bof-semantics` | Native link status reads bit zero and acquisition clears it. | An ILCE-6400 sequence capturing the event that latches the flag. The saved M-mode observation already has it clear, and a timed 89 s read-only trace through stock P/M live-view start keeps it 0 in every sample, so a latch needs a non-stock condition. [E8140](evidence/8140-dfeout-formatter-link-flag-and-residual-format.md) · [E8158](evidence/8158-dfeout-physical-bof-trace.md) |
+| `p2s-sensor-mode-commands` | All 19 original mode-controller calls return after two supplied P2S interrupts. The serializer sends 124 + 48 register writes per mode. Two packaged boots upload 12 and 15 payloads before the first observed OfSgc0 start. [E8157](evidence/8157-dfeout-p2s-events-and-first-arm.md) · [E8148](evidence/8148-dfeout-stock-p2s-and-receiver.md) | The time the sensor applies a mode change, correlated with the first accepted frame. [E8135](evidence/8135-dfeout-sensor-mode-wire-payloads.md) |
+| `slvsec-link-window`, `ifmt-rcv-framing` | All 19 native modes enable eight lanes across the two four-pair groups shown in the ILCE-6400 schematic. A separate lookup gives three format classes, one spanning multiple sensor precisions. [E8156](evidence/8156-dfeout-receiver-lane-count-and-mode-class.md) Key `0x03` uniquely fits the physical M-mode sample, with 85/85 receiver and link words matching its alternate program under the same byte-selection rule. [E8150](evidence/8150-dfeout-physical-preview-receiver-profile.md) · [E8151](evidence/8151-dfeout-preview-link-window-selector.md) | Mode-labeled packet data, window boundaries and a complete accepted frame. [E8125](evidence/8125-dfeout-receiver-and-zpd-script-words.md) · [E8131](evidence/8131-dfeout-receiver-mode-descriptors-and-formatter-banks.md) |
+| `ofmt-ofsgc-timing` | Real still, 60p and HFR scripts program bank zero. The third bank receives no observed writes. | The actual timing state in bank two or the producer that sets it. [E8146](evidence/8146-dfeout-resource-mask-lifetime.md) · [E8130](evidence/8130-dfeout-crossbar-clocks-and-native-graph.md) · [E8131](evidence/8131-dfeout-receiver-mode-descriptors-and-formatter-banks.md) |
+| `outsgc-routing` | The selector propagates to either or both OutSgc units. All 26 populated stock resource masks omit these selector bits. | A stock selector value linked to a separately identified destination. [E8126](evidence/8126-dfeout-output-unit-linked-accessors.md) |
+| `mif-handoff` | The original still-mode sensor worker selects the secondary descriptor (1, 0, 0x2d, 0, 0). Its 15-store replay programs both MIF banks and the formatter. [E8155](evidence/8155-dfeout-stock-writer-roots.md) | A frame correlated across the MIF producer and the receiver. [E8128](evidence/8128-dfeout-iif-controller-and-mif-selection.md) · [E8135](evidence/8135-dfeout-sensor-mode-wire-payloads.md) |
+| `standalone-diff-checklist` | The stock and standalone source comparison locates and ranks candidate differences. | A matched working and stalled standalone sequence on the same body to isolate the writes that are necessary. [E8129](evidence/8129-dfeout-preview-setup-and-standalone-comparison.md) |
+
+The `preview-call-chain` contract reached `SPEC_READY`. The stock 60p transition accounts for all 355 writer instructions and 1,205 writer/address pairs. Still and high-rate capture bring the three action windows to 436 distinct writers. The manifests give their firmware callers and observed order. The startup census separately identifies 172 instructions outside the 60p action window. Native replays check the driver, worker and interrupt branches against the original image. [Writer manifests and replay evidence](evidence/8155-dfeout-stock-writer-roots.md)
+
+Stock still, 59.94p and 119.88p first-arm sequences independently match original-code replays. The stock setup contains 791 writes for still and 345 for each movie setting. [E8143](evidence/8143-dfeout-mode-timing-and-preview-callers.md) · [Reproduction procedure](evidence/8149-dfeout-stock-mode-trace-recipe.md)
+
+During acquisition, all 35 preview writes and all 46 recording writes match the original formatter input and enable order. IIF0 input selection and raster programming also match original-code replays during stock preview and 60p recording. [E8146](evidence/8146-dfeout-resource-mask-lifetime.md) · [E8147](evidence/8147-dfeout-stock-preview-iif.md)
+
+The retained ILCE-6400 hardware evidence includes a 1024 × 680 live-view JPEG and independent post-RAW-still geometry at 0xf3102200. They come from different observations. Neither associates the receiver timing or BOF flag with the specific output frame. A physical ZV-E10 still trace identifies an ISP0 write and ISP1 read across the same Bayer frame while RdcW0 remains idle. That comparison supplies downstream addresses to check in a future identity-matched ILCE-6400 trace. [ILCE-6400 JPEG](evidence/0256-control-ptp-liveview-captured.md) · [ILCE-6400 post-shot registers](evidence/0755-a6400-live-tcp-10bit-hevc-raw-and-craw2-ddr-check.md) · [ZV-E10 physical handoff](https://github.com/qn06142/zv-e10-re/blob/dd362bbd514527d1148d330ee7ee811d00dfc469/research/device/zve10_ram_boot/BAYER_HANDOFF.md#stock-still-capture-through-isp-aif)
+
+The listed gaps account for all 3.92704 outstanding percentage points. This is the coverage supported by the audited inputs and replays. A new caller, identity-matched capture or restored guest execution context can change it.
+
 ## 1. Reproduce
 
 ```powershell
@@ -137,10 +167,14 @@ separate from this register-accessor census and is not changed here.
   E4003 Aif type 3/4 constructor) and `0x63780bd8..0x63780dc8`. Every register write
   happens in vtable methods that load the base from `this`. Phase 0 cannot see those
   writes.
-- **No literal reference reaches `0xFC0E1000` (standalone RdcW0 `0xFC0E1100`),
-  `0xFC0A1000` (DrvSGC0), `0xFC0AF000` or the P2S pages `0xFC088000/0xFC089000`.** Their
-  bases are computed or table-held. This matches E4003, where `0xFC002000` reaches
-  `0xFC0AF004..` through `Ofmt_OfSgc`.
+- The Phase 0 literal scan found no reference to `0xFC0E1000`. The
+  [local QEMU test](../tests/test_qemu_dfe_sensor.py) writes to `0xFC0E1100`.
+  The ZV-E10 standalone runner and the original ILCE-6400 AIF arm use
+  `0xFC0A9200`. The stock writer for `0xFC0E1000` remains unidentified.
+  [Register evidence and upstream sources](evidence/8136-dfeout-rdcw-aif-reporting.md#standalone-writer-page)
+- The same literal scan found no reference to `0xFC0A1000` (DrvSGC0),
+  `0xFC0AF000` or the P2S pages `0xFC088000/0xFC089000`. In E4003
+  `Ofmt_OfSgc` computes `0xFC0AF004` from `0xFC002000`.
 - The literal-resolved bulk sits in the DFE register dumpers (`0x63951742`,
   `0x63951bf6`: 276 reads over `0xFC0A3000..0xFC0A6000`) and in the SLVS-EC
   setter/dumper (`0x6378a462`: 48 writes, `0x6377ddfa`: 40 reads). The DfeTop/VIC setup

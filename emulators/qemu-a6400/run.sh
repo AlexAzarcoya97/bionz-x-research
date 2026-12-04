@@ -28,6 +28,12 @@
 #   until guest writes SYSV control).
 # GATE_FORCE_PROBE=1 (declared stimulus cond. PROBE gate-force: one-shot patch
 # of the av-cam step-26 producer cbz at PA 0x03874fd0 to a NOP; not a fix).
+# AVCAM_VTOTAL_BIAS=0x140 (declared stimulus, ILCE-7M3 4.04 only: the run-dir copy of
+#   the verified av-cam gets its four FUN_63b652d0 add.w #0x1000 immediates raised by this
+#   bias (tools.research.avcam_a7m3_vtotal_bias); the source file is never changed; not a fix).
+# AVCAM_MODE_VMAX=19=4064[,22=4064] (declared stimulus, ILCE-7M3 4.04 only: the run-dir copy of
+#   the verified av-cam gets these per-mode sensor VMAX words (0x63e20f58 + n*0x18 + 4) changed
+#   (tools.research.avcam_a7m3_vmax_patch); not with AVCAM_VTOTAL_BIAS; not a fix).
 # ENTRY_FORCE_PROBE=1 (declared stimulus cond. PROBE entry-force: while the
 # camera-control state is 240, force the first av-cam entry to r0 = 1; not a fix).
 # LIVEVIEW_SOURCE (opt-in bars, ramp, none, or pgm:PATH, E0591).
@@ -58,6 +64,12 @@
 # GIC 240, empty slot; qemu-a7c contract).
 # PCIE_CARD_READER_DEVICE=0x8750|0x8751|0x8750+0x8751 (with PCIE_CARD_READER=1: the reader's PCI device id;
 # ILCE-7RM4A mmc_drv maps only 1217:8750 / 8751 to its PCI-bus slots, E0813; default 0x8520).
+# CAIF_CAPTURE_SYNC=1 (opt-in, ILCE-7RM4A still capture, E0820: recovers lost sub-micro CAIF capture frames --
+#   body re-strobe every 1 ms, SM_REQ re-edge while a header waits, (3,12) EBC 500 us after CAP_DATA, and no
+#   50 ms heartbeat edge while CAIF is busy).
+# CAIF_FRAME_PAD=0 (opt-out; default on, E0821: the (3,0) and (3,12) capture frames go out as 24 B, since the
+#   model's 20 B / 14 B overrun av-cam's osal_uipc receive message and corrupt the pool on ILCE-6400 2.00 and
+#   ILCE-7RM4A 1.13; 0 reproduces the overrun).
 # FE_DMAC_POLL=1 (opt-in polled Front-End DMAC at 0xFC01D000, channels 0..5: FE-local copies
 # without IRQ mode complete at once with +0x14 status 5; ILCE-7M3 av-cam 0x637AB50C contract;
 # with STILL_CAPTURE / MOVIE_CODEC_HLE it covers channel 5 only, above the Front-End DMAC model).
@@ -325,6 +337,30 @@ else
     tar xOf "$D/setting.tar" ./Backup.bin > "$R/Backup.bin"
 fi
 cp "$AVCAM" "$R/av-cam.bin"
+if [ -n "${AVCAM_VTOTAL_BIAS:-}" ]; then
+    mv -- "$R/av-cam.bin" "$R/av-cam.orig.bin"
+    if ! (cd "$E/../.." && python3 -m tools.research.avcam_a7m3_vtotal_bias \
+        "$R/av-cam.orig.bin" "$R/av-cam.bin" --bias "$AVCAM_VTOTAL_BIAS") > "$R/vtotal-bias.json"; then
+        echo 'AVCAM_VTOTAL_BIAS needs the verified ILCE-7M3 4.04 av-cam.' >&2
+        exit 1
+    fi
+    rm -f -- "$R/av-cam.orig.bin"
+    echo "AVCAM_VTOTAL_BIAS=$AVCAM_VTOTAL_BIAS applied (receipt $R/vtotal-bias.json)" >&2
+fi
+if [ -n "${AVCAM_MODE_VMAX:-}" ]; then
+    if [ -n "${AVCAM_VTOTAL_BIAS:-}" ]; then
+        echo 'AVCAM_MODE_VMAX and AVCAM_VTOTAL_BIAS cannot be combined.' >&2
+        exit 1
+    fi
+    mv -- "$R/av-cam.bin" "$R/av-cam.orig.bin"
+    if ! (cd "$E/../.." && python3 -m tools.research.avcam_a7m3_vmax_patch \
+        "$R/av-cam.orig.bin" "$R/av-cam.bin" --set "$AVCAM_MODE_VMAX") > "$R/mode-vmax.json"; then
+        echo 'AVCAM_MODE_VMAX needs the verified ILCE-7M3 4.04 av-cam.' >&2
+        exit 1
+    fi
+    rm -f -- "$R/av-cam.orig.bin"
+    echo "AVCAM_MODE_VMAX=$AVCAM_MODE_VMAX applied (receipt $R/mode-vmax.json)" >&2
+fi
 BACKUP_PA=$(printf '0x%08X' "$(od -An -tu4 -N4 "$R/Backup.bin" | tr -d ' ')")
 if [ -n "${IDT_CAM:-}" ]; then
     cp -- "$IDT_CAM" "$R/idt_cam.bin"
@@ -591,6 +627,12 @@ if [ "${F30A_FILL:-0}" = 1 ]; then
 fi
 if [ "${CLKRST_MODEL:-0}" = 1 ]; then
     MACHINE="$MACHINE,clkrst-model=on"
+fi
+if [ "${CAIF_CAPTURE_SYNC:-0}" = 1 ]; then
+    MACHINE="$MACHINE,caif-capture-sync=on"
+fi
+if [ "${CAIF_FRAME_PAD:-1}" = 0 ]; then
+    MACHINE="$MACHINE,caif-frame-pad=off"
 fi
 if [ "${PMIC_RESET:-0}" = 1 ]; then
     MACHINE="$MACHINE,pmic-reset=on"

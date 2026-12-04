@@ -3109,9 +3109,40 @@ static bool sony_a6400_sm_in_pulse;
 static bool sony_a6400_caif_rx_active;
 static bool sony_a6400_caif_tx_active;
 static bool sony_a6400_caif_is_busy(void);
+/*
+ * Opt-in (caif-capture-sync=on, E0820).  With the default timing about half
+ * of the ILCE-7RM4A 1.13 still captures lose one sub-micro capture frame and
+ * stall before CamCore start, at a different frame each time: either av-cam
+ * takes the 8-byte header and never reads the body (no further SIO ch3
+ * transfer), or it answers every CAIF strobe with a slot-A exchange and never
+ * takes the header.  This option:
+ *  - re-strobes every 1 ms after a header until the body read starts (the
+ *    body is normally read when the 50 us strobe IRQ re-enters [I]);
+ *  - drops SM_REQ for one strobe in eight while a header waits;
+ *  - sends the frame after (3, 5) CAP_DATA, i.e. (3, 12) EBC, after 500 us
+ *    instead of 2 ms;
+ *  - keeps the 50 ms heartbeat off the shared strobe and SM_REQ while the
+ *    CAIF link is busy, also when one of its 1 ms pulses was in flight.
+ * The last two alone did not remove the stalls; with all four no frame was
+ * lost in 8 runs.
+ */
+static bool sony_a6400_caif_capture_sync;
+/*
+ * Default on (caif-frame-pad, E0821): send the (3, 0) and (3, 12) capture
+ * frames as 24 B instead of 20 B and 14 B, see caif_capture_frame_len().
+ * Off reproduces the osal_uipc pool overrun of E0789/E0820.
+ */
+static bool sony_a6400_caif_frame_pad = true;
 
 static void sony_a6400_submicro_tick(void *opaque)
 {
+    if (sony_a6400_caif_capture_sync && sony_a6400_caif_is_busy()) {
+        /* CAIF owns the strobe and SM_REQ; drop any in-flight pulse. */
+        sony_a6400_sm_in_pulse = false;
+        timer_mod(sony_a6400_sm_timer,
+                  qemu_clock_get_ns(QEMU_CLOCK_VIRTUAL) + 50 * SCALE_MS);
+        return;
+    }
     if (!sony_a6400_sm_in_pulse && sony_a6400_caif_is_busy()) {
         timer_mod(sony_a6400_sm_timer,
                   qemu_clock_get_ns(QEMU_CLOCK_VIRTUAL) + 50 * SCALE_MS);
@@ -5617,27 +5648,17 @@ static void cxd90045_rcraw_idt_exec(Cxd90045RcrawIdtState *s)
             s->regs[0x13F0 >> 2] = 0;
             return;
         }
-        static const uint16_t bars[8][3] = {
-            { 14800, 14800, 14800 }, { 14800, 14800,  1024 },
-            {  1024, 14800, 14800 }, {  1024, 14800,  1024 },
-            { 14800,  1024, 14800 }, { 14800,  1024,  1024 },
-            {  1024,  1024, 14800 }, {  1024,  1024,  1024 },
-        };
-        g_autofree uint8_t *crow = g_malloc(w_px);
+        /*
+         * Neither the ILCE-6400 2.00 nor the ILCE-7RM4A 1.13 RAW+JPEG capture
+         * issues this command (E0822: their ARW strip is the FE AIF cRAW2
+         * buffer); kept for its qtest contract.  Rows are 6000 bytes; the
+         * last 16 bytes of a row (half of a 32-pixel block pair) stay zero.
+         */
+        g_autofree uint8_t *rows = g_malloc0(2 * (size_t)w_px);
+        cxd90045_craw2_encode_bars_row(rows, w_px & ~31u, w_px, 0);
+        cxd90045_craw2_encode_bars_row(rows + w_px, w_px & ~31u, w_px, 1);
         for (uint32_t y = 0; y < h_ln; y++) {
-            for (uint32_t x = 0; x < w_px; x += 16) {
-                uint16_t grp[16];
-                unsigned bar = ((x + 8) * 8) / w_px;
-                for (unsigned i = 0; i < 16; i++) {
-                    unsigned px = x + i;
-                    if ((y & 1) == 0) {
-                        grp[i] = (px & 1) ? bars[bar][1] : bars[bar][0];
-                    } else {
-                        grp[i] = (px & 1) ? bars[bar][2] : bars[bar][1];
-                    }
-                }
-                cxd90045_craw2_pack_block16(grp, crow + x);
-            }
+            const uint8_t *crow = rows + (y & 1) * (size_t)w_px;
             hwaddr row_pa = (hwaddr)dst_pa + (uint64_t)y * w_px;
             MemTxResult res = address_space_write(&address_space_memory,
                                                   row_pa,
@@ -6203,16 +6224,45 @@ static void caif_pulse_strobe(Cxd90045CaifState *c, int64_t delay_us)
               qemu_clock_get_ns(QEMU_CLOCK_VIRTUAL) + delay_us * SCALE_US);
 }
 
+/*
+ * caif-capture-sync bookkeeping (not migrated: a snapshot taken mid-frame
+ * restarts the watchdog from zero, which only delays a recovery edge).
+ */
+static unsigned sony_a6400_caif_hdr_wait_ticks;
+
 static void caif_strobe_tick(void *opaque)
 {
     Cxd90045CaifState *c = opaque;
+    bool req = true;
+
+    if (c && sony_a6400_caif_capture_sync && c->rx_active && c->rx_hdr_sent &&
+        c->rx_rem == c->cur_len) {
+        /*
+         * Header taken, body not started: av-cam reads the body when the
+         * strobe IRQ re-enters, which a 50 us pin pulse does not always
+         * cover.  Give it another edge every 1 ms until the body starts.
+         */
+        sony_a6400_sm_step ^= 1;
+        qemu_log_mask(LOG_UNIMP, "cxd90045.caif: body re-strobe step=%d\n",
+                      sony_a6400_sm_step);
+        qemu_set_irq(qdev_get_gpio_in(sony_a6400_gpio, CXD90045_SM_STROBE_LINE),
+                     sony_a6400_sm_step);
+        caif_pulse_strobe(c, 1000);
+        return;
+    }
 
     if (!c || ((!c->rx_active || c->rx_hdr_sent) && !c->tx_active)) {
         return;
     }
 
     if (c->rx_active && !c->rx_hdr_sent) {
-        qemu_set_irq(qdev_get_gpio_in(sony_a6400_gpio, CXD90045_SM_REQ_LINE), 1);
+        if (sony_a6400_caif_capture_sync &&
+            (++sony_a6400_caif_hdr_wait_ticks % 8) == 0) {
+            /* Header still not taken after 8 strobes: drop SM_REQ once. */
+            req = false;
+            qemu_log_mask(LOG_UNIMP, "cxd90045.caif: header wait, SM_REQ re-edge\n");
+        }
+        qemu_set_irq(qdev_get_gpio_in(sony_a6400_gpio, CXD90045_SM_REQ_LINE), req);
     }
 
     /* Single-edge toggle on P0.8 (SM_STROBE, IRQ 129) */
@@ -6244,10 +6294,34 @@ static void caif_kick_next_rx(Cxd90045CaifState *c, int64_t delay_us)
     caif_pulse_strobe(c, delay_us);
 }
 
+/*
+ * caif-frame-pad (default on; E0820, E0821): av-cam receives a CAIF body
+ * into an osal_uipc message that it allocates with exactly the header length
+ * but fills from message offset 8 (SIO read called at 0x63AA2776 in
+ * ILCE-7RM4A 1.13 and at 0x63A5C7EA in ILCE-6400 2.00; same code).
+ * osal_uipc places the message at block + 12 of a 32-byte fblock
+ * (length <= 20) or of a ((length + 0x2B) & ~0x1F)-byte vblock, so a length
+ * with length % 32 in 13..20 overruns the block by length % 32 - 12 bytes
+ * and overwrites the start (free-list link) of the next block.  The model's
+ * (3, 0) 20 B and (3, 12) 14 B frames are in that window; send them as 24 B
+ * (zero body, as before).  The real frame lengths are not known.
+ */
+static uint16_t caif_capture_frame_len(uint16_t len)
+{
+    unsigned r = len & 31u;
+
+    if (sony_a6400_caif_frame_pad && r >= 13 && r <= 20) {
+        return (uint16_t)((len & ~31u) + 24);
+    }
+    return len;
+}
+
 static void caif_enqueue(Cxd90045CaifState *c, uint8_t cat, uint8_t sub,
                          uint16_t len)
 {
     unsigned next = (c->q_tail + 1) % ARRAY_SIZE(c->queue);
+
+    len = caif_capture_frame_len(len);
     if (next == c->q_head) {
         qemu_log_mask(LOG_GUEST_ERROR,
                       "cxd90045.caif: rx queue full, dropping (%u,%u len=%u)\n",
@@ -6338,6 +6412,8 @@ typedef struct Cxd90045RcCore {
 
 static Cxd90045RcCore *sony_a6400_rc0_core;
 static DeviceState *sony_a6400_rc0_aif;
+static Cxd90045RcCore *sony_a6400_rc1_core;
+static DeviceState *sony_a6400_rc1_aif;
 
 static uint64_t cxd90045_rc_core_read(void *opaque, hwaddr off, unsigned size)
 {
@@ -6407,6 +6483,10 @@ static void sony_a6400_on_fe_frame(void *opaque, int n, int level)
     if (level && sony_a6400_movie_codec_hle && sony_a6400_rc0_core &&
         sony_a6400_rc0_aif && (sony_a6400_rc0_core->regs[0x40 >> 2] & 0x2u)) {
         cxd90045_aif_trigger_pipe1(sony_a6400_rc0_aif);
+    }
+    if (level && sony_a6400_movie_codec_hle && sony_a6400_rc1_core &&
+        sony_a6400_rc1_aif && (sony_a6400_rc1_core->regs[0x40 >> 2] & 0x2u)) {
+        cxd90045_aif_trigger_pipe1(sony_a6400_rc1_aif);
     }
 }
 
@@ -6788,6 +6868,13 @@ static void sony_a6400_create_liveview_pipeline(MachineState *machine,
     memory_region_add_subregion_overlap(sysmem, 0xF3122000ULL, sif_mmio, -400);
     vmstate_register(NULL, 100, &vmstate_cxd_regblock400, sif_blk);
 
+    MemoryRegion *sif1_mmio = g_new(MemoryRegion, 1);
+    CxdRegBlock400 *sif1_blk = g_new0(CxdRegBlock400, 1);
+    memory_region_init_io(sif1_mmio, OBJECT(machine), &cxd90045_sif_ops,
+                          sif1_blk->regs, "cxd90045.sif1", 0x1000);
+    memory_region_add_subregion_overlap(sysmem, 0xF3123000ULL, sif1_mmio, -400);
+    vmstate_register(NULL, 200, &vmstate_cxd_regblock400, sif1_blk);
+
     for (int u = 0; u < 2; u++) {
         hwaddr fe_base = 0xF3000000ULL + (hwaddr)u * 0x100000ULL;
 
@@ -6834,6 +6921,16 @@ static void sony_a6400_create_liveview_pipeline(MachineState *machine,
         vmstate_register(NULL, VMSTATE_INSTANCE_ID_ANY,
                          &vmstate_cxd_rc_core, rc0_core);
         sony_a6400_rc0_core = rc0_core;
+
+        Cxd90045RcCore *rc1_core = g_new0(Cxd90045RcCore, 1);
+        memory_region_init_io(&rc1_core->mr, NULL, &cxd90045_rc_core_ops,
+                              rc1_core, "cxd90045.rc1-core-movie", 0x1000);
+        memory_region_add_subregion_overlap(sysmem, 0xF3980000ULL,
+                                            &rc1_core->mr, -350);
+        qemu_register_reset(cxd90045_rc_core_reset, rc1_core);
+        vmstate_register(NULL, VMSTATE_INSTANCE_ID_ANY,
+                         &vmstate_cxd_rc_core, rc1_core);
+        sony_a6400_rc1_core = rc1_core;
     }
 
     for (size_t k = 0; k < ARRAY_SIZE(aif_groups); k++) {
@@ -6877,6 +6974,9 @@ static void sony_a6400_create_liveview_pipeline(MachineState *machine,
                                 aif_groups[k].base, -300);
         if (aif_groups[k].base == 0xF3881000ULL) {
             sony_a6400_rc0_aif = aif;
+        }
+        if (aif_groups[k].base == 0xF3981000ULL) {
+            sony_a6400_rc1_aif = aif;
         }
         if (irq0) {
             sysbus_connect_irq(SYS_BUS_DEVICE(aif), 0, pic[irq0 - 32]);
@@ -7422,11 +7522,19 @@ static void sony_a6400_submicro_xfer(void *opaque, int ch, uint32_t mode,
                 };
                 memcpy(buf, hdr, 8);
                 c->rx_hdr_sent = true;
-                timer_del(c->strobe_timer);
+                sony_a6400_caif_hdr_wait_ticks = 0;
+                if (sony_a6400_caif_capture_sync) {
+                    caif_pulse_strobe(c, 1000);   /* body watchdog */
+                } else {
+                    timer_del(c->strobe_timer);
+                }
                 return;
             }
             if (c->rx_hdr_sent && (rx_only || !is_slot_tx)) {
                 uint16_t take = (uint16_t)MIN((uint32_t)len, (uint32_t)c->rx_rem);
+                if (sony_a6400_caif_capture_sync && c->rx_rem == c->cur_len) {
+                    timer_del(c->strobe_timer);   /* body started */
+                }
                 memset(buf, 0, len);
                 c->rx_rem -= take;
                 if (c->rx_rem == 0) {
@@ -7436,7 +7544,9 @@ static void sony_a6400_submicro_xfer(void *opaque, int ch, uint32_t mode,
                     timer_del(c->strobe_timer);
                     qemu_set_irq(qdev_get_gpio_in(sony_a6400_gpio,
                                                   CXD90045_SM_REQ_LINE), 0);
-                    caif_kick_next_rx(c, 2000);
+                    caif_kick_next_rx(c, (sony_a6400_caif_capture_sync &&
+                                          c->cur_cat == 3 &&
+                                          c->cur_sub == 5) ? 500 : 2000);
                 }
                 return;
             }
@@ -8018,6 +8128,35 @@ static void sony_set_remote_suspend_bypass(Object *obj, bool enabled,
     sony_a6400_remote_suspend_bypass = enabled;
 }
 
+static bool sony_get_caif_capture_sync(Object *obj, Error **errp)
+{
+    return sony_a6400_caif_capture_sync;
+}
+
+static void sony_set_caif_capture_sync(Object *obj, bool enabled,
+                                       Error **errp)
+{
+    if (phase_check(PHASE_MACHINE_INITIALIZED)) {
+        error_setg(errp, "caif-capture-sync is a startup option");
+        return;
+    }
+    sony_a6400_caif_capture_sync = enabled;
+}
+
+static bool sony_get_caif_frame_pad(Object *obj, Error **errp)
+{
+    return sony_a6400_caif_frame_pad;
+}
+
+static void sony_set_caif_frame_pad(Object *obj, bool enabled, Error **errp)
+{
+    if (phase_check(PHASE_MACHINE_INITIALIZED)) {
+        error_setg(errp, "caif-frame-pad is a startup option");
+        return;
+    }
+    sony_a6400_caif_frame_pad = enabled;
+}
+
 static bool sony_get_still_capture(Object *obj, Error **errp)
 {
     return sony_a6400_still_capture;
@@ -8191,6 +8330,8 @@ static void sony_a6400_init(MachineState *machine)
     sony_a6400_gpdmac1 = NULL;
     sony_a6400_rc0_core = NULL;
     sony_a6400_rc0_aif = NULL;
+    sony_a6400_rc1_core = NULL;
+    sony_a6400_rc1_aif = NULL;
     sony_a6400_frames_split = NULL;
     sony_a6400_fe_dev = NULL;
     if (strcmp(body->target_id, "ilce_6400a") == 0) {
@@ -8510,6 +8651,15 @@ static void sony_a6400_init(MachineState *machine)
         sysbus_realize_and_unref(SYS_BUS_DEVICE(rf), &error_fatal);
         sysbus_mmio_map_overlap(SYS_BUS_DEVICE(rf), 0, 0xF3880000ULL, -500);
     }
+    {
+        DeviceState *rf = qdev_new("cxd90014-regfile");
+
+        qdev_prop_set_string(rf, "name", "cxd90045.f398-cfg");
+        qdev_prop_set_uint64(rf, "size", 0x10000);
+        qdev_prop_set_uint64(rf, "base", 0xF3980000ULL);
+        sysbus_realize_and_unref(SYS_BUS_DEVICE(rf), &error_fatal);
+        sysbus_mmio_map_overlap(SYS_BUS_DEVICE(rf), 0, 0xF3980000ULL, -500);
+    }
 
     /*
      * CamCore block at 0xF3010000 (64 KiB).  The av-cam core maps it 1:1
@@ -8808,6 +8958,13 @@ static void sony_a6400_init(MachineState *machine)
         memory_region_add_subregion_overlap(sysmem, 0xF3880000ULL, &rc0->mr,
                                             -450);
 
+        Cxd90045PblIp *rc1 = g_new0(Cxd90045PblIp, 1);
+        rc1->name = "cxd90045.rc1-pbl";
+        memory_region_init_io(&rc1->mr, NULL, &cxd90045_pbl_ip_ops, rc1,
+                              rc1->name, 0x10000);
+        memory_region_add_subregion_overlap(sysmem, 0xF3980000ULL, &rc1->mr,
+                                            -450);
+
         DeviceState *sa4_dev = qdev_new("cxd90014-sa");
         qdev_prop_set_uint32(sa4_dev, "index", 4);
         qdev_prop_set_uint64(sa4_dev, "base", 0xF35D0000ULL);
@@ -9060,6 +9217,7 @@ static void sony_a6400_init(MachineState *machine)
             object_property_add_child(OBJECT(machine), ccnr_units[k].name,
                                       OBJECT(ccnr));
             sysbus_realize_and_unref(SYS_BUS_DEVICE(ccnr), &error_fatal);
+            cxd90045_ccnr_set_source(ccnr, &sony_a6400_lv_src);
             sysbus_mmio_map_overlap(SYS_BUS_DEVICE(ccnr), 0,
                                     ccnr_units[k].base, -400);
             sysbus_connect_irq(SYS_BUS_DEVICE(ccnr), 0,
@@ -9860,6 +10018,21 @@ static void sony_cxd90045_common_machine_init(MachineClass *mc,
     object_class_property_set_description(OBJECT_CLASS(mc), "still-capture",
         "Enable post-boot Sub-Micro CAIF shutter/exposure link, active "
         "0xF3030000 IDT/RCRAW cRAW2 codec (IRQ 88), and FE-AIF IRQs 70..72");
+    object_class_property_add_bool(OBJECT_CLASS(mc), "caif-capture-sync",
+                                   sony_get_caif_capture_sync,
+                                   sony_set_caif_capture_sync);
+    object_class_property_set_description(OBJECT_CLASS(mc),
+        "caif-capture-sync",
+        "Sub-micro CAIF capture-frame recovery (ILCE-7RM4A still capture): "
+        "body re-strobe, SM_REQ re-edge, EBC after 500 us, no heartbeat "
+        "edge while CAIF is busy");
+    object_class_property_add_bool(OBJECT_CLASS(mc), "caif-frame-pad",
+                                   sony_get_caif_frame_pad,
+                                   sony_set_caif_frame_pad);
+    object_class_property_set_description(OBJECT_CLASS(mc), "caif-frame-pad",
+        "Send the (3,0) and (3,12) sub-micro capture frames as 24 B, outside "
+        "av-cam's osal_uipc receive overrun (length mod 32 in 13..20); "
+        "default on, off reproduces the pool corruption");
     object_class_property_add_bool(OBJECT_CLASS(mc), "movie-codec-hle",
                                    sony_get_movie_codec_hle,
                                    sony_set_movie_codec_hle);

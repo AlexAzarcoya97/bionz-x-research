@@ -18,11 +18,12 @@ Related: [mod README](../mods/wifisync/README.md),
 
 ```text
 im.elf (ILCE-6400 2.00)
-├── WiFiSync.mod (SMOD v2, 72,452 B, 315,392 B bss, no hook record, 5 camera profiles)
+├── WiFiSync.mod (SMOD v2, 85,216 B, 323,584 B bss, no hook record, 9 camera profiles)
 │   ├── ConPutWriteStill hook ──► capture counter + timestamp (O(1))
 │   ├── HTTP :8765 ◄── worker thread (SYS_clone, 64 KiB mmap stack)
 │   │     ├── /status /events /manifest /file /ack /preview
-│   │     └── Fsys_Open/Read/Close/Stat (read-only, identity-checked)
+│   │     ├── card catalog: /catalog /cpreview /cfile /cinfo (by DCF folder and name)
+│   │     └── Fsys_Open/Read/Close/Stat/FindFirst/FindNext (read-only, identity-checked)
 │   ├── discovery: DSC0<index>.ARW/JPG probe, Smart Single-Best
 │   └── AP control: WL_REG_ON GPIO ioctl + /tmp_bt/wifisync/ap.sh
 └── bcmdhd + wpa_supplicant (AP mode) + dhcpd  → 192.168.122.1/24
@@ -112,6 +113,57 @@ still-file types, not a path, so the mod does not interpret its layout.
   The camera timing target (< 80 ms for 24 MB) is **not** measured; only the
   host correctness is proven.
 
+### Card catalog (`/catalog`, `/cpreview`, `/cfile`, `/cinfo`)
+
+The phone needs to see every photo of the card and fetch one by name, which the
+send queue (1,024 records, forgotten at power-off, filled only by the scan)
+cannot give. The catalog is a second, read-only view beside it; the mod README
+has the routes, their JSON and their limits. Design choices:
+
+* **Directory listings only.** A page is built from `Fsys_FindFirst`/`FindNext`
+  walks: name, size, the FAT write date and time and the attribute byte are in
+  the find information block Sony's Fsys fills (`+0x08`, `+0x14`, `+0x16`,
+  `+0x26`; read in the three `libInfraFsys.so` builds the profiles use: the
+  helper `PrFILE_fsfirst` and `PrFILE_fsnext` share copies them from PrFILE's
+  DTA, which PrFILE fills from the directory entry). No file is opened to make
+  a page.
+* **Nothing kept between requests.** Fsys gives entries in directory order, and
+  a walk's state lives in a stack buffer that must not outlive the call (the
+  loader zeroes the mod's state at ON). So each page walks the folders it needs
+  whole and keeps the `limit` smallest names after the cursor in a heap in the
+  streaming buffer (O(n log limit) for n entries, any directory order). A cut
+  walk is never used in part, as for the folder listings.
+* **Bounded like the listings.** 5 ms of sleep after each 50 ms of walking, 6 s
+  for all the walks of one request (`503 busy` when not even one folder could
+  be walked whole), 12,000 entries a walk; the worker's maintenance runs after
+  each request, so the new-capture scan is never more than one page behind.
+* **By-name routes share the queue routes' code.** `/file/<seq>` and
+  `/cfile/<folder>/<name>` stream through one by-path function (Range, size,
+  CRC computed in the same pass), `/preview/<seq>` and `/cpreview` through
+  another (an `.ARW`'s TIFF from byte 0, a `.JPG`'s EXIF APP1 TIFF). A request's
+  name is checked (DCF folder, DCF name, 21 characters, nothing else) before
+  any Fsys call. CRCs computed by `/cfile` streams are kept in 16 slots for
+  `/cinfo`.
+* **A card that cannot be read is not an empty card.** Only Fsys's "no (more)
+  entry" code (2, read statically in `libInfraFsys.so` `8.2.5.7`) ends a
+  catalog walk or says a folder is absent; any other code (drive not mounted,
+  drive state bits, PrFILE errors) cuts it, so the phone gets `503 busy`
+  instead of `200` with no file and `done` true. The queue's listings keep
+  their old rule (any code ends the folder): changing what ON and the folder
+  listings do with a card in that state is a separate decision. `walk_end`
+  logs the code of the first folder end once per ON, for a camera to confirm.
+* **A page stops for a client that left.** Its walks ask the connection every
+  128 entries and between folders, as a stream asks between reads.
+* **A kept CRC follows the file, not its name.** It is stored with the file's
+  size and a change stamp (its creation and write dates and times from
+  `Fsys_Stat`, which hands its buffer to `PrFILE_fstat`), taken before the
+  read and checked again after it; `?crc=1` always reads the file.
+* **No passphrase lock on the catalog (the owner's choice).** With a published
+  passphrase (`weak_passphrase` in `/status`, logged at ON) anyone nearby can
+  join the AP, then list and fetch every photo of the card, as they can fetch
+  and acknowledge the queue's. Nothing is refused; a `psk` of the owner's keeps
+  others off the AP.
+
 ## 5. Smart Single-Best and dedup
 
 * Per stem: `.ARW` wins if present; otherwise `.JPG`.
@@ -178,10 +230,10 @@ hook".
 
 | Suite | Result | Artifact |
 | --- | --- | --- |
-| Core assertions (x86-64) | 384/384 (376 portable + 8 host-only) | `mods/wifisync/test_checks_host.c` output |
-| Unicorn Cortex-A5 Thumb + packaging + every camera profile against its firmware files | 600/600 (the files of the five profiles) | `artifacts/tests/wifisync-unicorn/receipt.json` |
-| Host protocol matrix (TCP, Range, CRC, SHA-256, ack, events, burst, OFF/ON, `/preview`, progress fields, cfg parsing) | 168/168 | `artifacts/tests/wifisync-host-matrix/receipt.json` |
-| Adapter host shim (`wifisync_mod.c` itself, Linux) | 150/150 | `tests/test_wifisync_adapter_shim.py` |
+| Core assertions (x86-64) | 474/474 (466 portable + 8 host-only) | `mods/wifisync/test_checks_host.c` output |
+| Unicorn Cortex-A5 Thumb + packaging + every camera profile against its firmware files | 862/862 (the files of the nine profiles) | `artifacts/tests/wifisync-unicorn/receipt.json` |
+| Host protocol matrix (TCP, Range, CRC, SHA-256, ack, events, burst, OFF/ON, `/preview`, the card catalog and its guards, progress fields, cfg parsing) | 205/205 | `artifacts/tests/wifisync-host-matrix/receipt.json` |
+| Adapter host shim (`wifisync_mod.c` itself, Linux) | 187/187 | `tests/test_wifisync_adapter_shim.py` |
 | Phase 0 contracts (not re-run for this revision: needs the extracted firmware) | 22/22 | `artifacts/analysis/wifisync-contracts/manifest.json` |
 | Script/config guard and `ap.sh` behaviour tests | 52/52 | `tests/test_wifisync_scripts.py` |
 | Contract unittest (needs the extracted firmware; not re-run for this revision) | 6/6 | `tests/test_wifisync_contracts.py` |

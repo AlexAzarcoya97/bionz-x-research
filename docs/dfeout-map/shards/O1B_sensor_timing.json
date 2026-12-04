@@ -18,8 +18,13 @@
     {
       "id": "p2s-sensor-mode-commands",
       "description": "P2S channel command bursts that put the sensor into each readout mode before the formatter starts",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8121",
+        "E8135",
+        "E8148",
+        "E8157"
+      ]
     },
     {
       "id": "syncseq-frame-boundary",
@@ -49,8 +54,10 @@
       "prior_evidence": [
         "doc:external-a6000-emulator/README.md"
       ],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8121"
+      ]
     },
     {
       "page": "0xfc089000",
@@ -58,8 +65,10 @@
       "prior_evidence": [
         "doc:external-a6000-emulator/README.md"
       ],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8121"
+      ]
     },
     {
       "page": "0xfc099000",
@@ -67,8 +76,10 @@
       "prior_evidence": [
         "doc:external-a6000-emulator/README.md"
       ],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8122"
+      ]
     },
     {
       "page": "0xfc0a1000",
@@ -368,9 +379,10 @@
       "constant_values": [
         "0x00000001"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8108"
+        "E8108",
+        "E8125"
       ]
     },
     {
@@ -382,9 +394,10 @@
       "constant_values": [
         "0x00000000"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8108"
+        "E8108",
+        "E8125"
       ]
     },
     {
@@ -396,9 +409,10 @@
       "constant_values": [
         "0x00000002"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8108"
+        "E8108",
+        "E8125"
       ]
     },
     {
@@ -410,9 +424,10 @@
       "constant_values": [
         "0x00000000"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8108"
+        "E8108",
+        "E8125"
       ]
     },
     {
@@ -424,9 +439,10 @@
       "constant_values": [
         "0x00000000"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8108"
+        "E8108",
+        "E8125"
       ]
     },
     {
@@ -439,9 +455,10 @@
         "0x01d00010",
         "0x03000010"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8108"
+        "E8108",
+        "E8125"
       ]
     },
     {
@@ -453,9 +470,10 @@
       "constant_values": [
         "0x00000000"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8108"
+        "E8108",
+        "E8125"
       ]
     },
     {
@@ -468,9 +486,10 @@
         "0x01c70010",
         "0x02f10010"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8108"
+        "E8108",
+        "E8125"
       ]
     },
     {
@@ -482,9 +501,10 @@
       "constant_values": [
         "0x00000000"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8108"
+        "E8108",
+        "E8125"
       ]
     },
     {
@@ -497,9 +517,10 @@
         "0x01c70010",
         "0x02f70010"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8108"
+        "E8108",
+        "E8125"
       ]
     },
     {
@@ -511,9 +532,10 @@
       "constant_values": [
         "0x00000000"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8108"
+        "E8108",
+        "E8125"
       ]
     },
     {
@@ -526,9 +548,10 @@
         "0x01c80010",
         "0x02f80010"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8108"
+        "E8108",
+        "E8125"
       ]
     },
     {
@@ -538,8 +561,10 @@
       "writes": 1,
       "functions": 1,
       "constant_values": [],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8122"
+      ]
     },
     {
       "address": "0xfc0a1208",
@@ -550,9 +575,10 @@
       "constant_values": [
         "0x00000000"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8108"
+        "E8108",
+        "E8125"
       ]
     },
     {
@@ -565,9 +591,10 @@
         "0x012f3ffe",
         "0x032a3ffe"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8108"
+        "E8108",
+        "E8125"
       ]
     },
     {
@@ -590,9 +617,10 @@
         "0x00001021",
         "0x00001033"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8108"
+        "E8108",
+        "E8125"
       ]
     },
     {
@@ -604,9 +632,10 @@
       "constant_values": [
         "0x3ffe3ffe"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8108"
+        "E8108",
+        "E8125"
       ]
     },
     {
@@ -618,9 +647,10 @@
       "constant_values": [
         "0x3ffe3ffe"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8108"
+        "E8108",
+        "E8125"
       ]
     },
     {
@@ -633,9 +663,10 @@
         "0x00000410",
         "0x3ffe3ffe"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8108"
+        "E8108",
+        "E8125"
       ]
     },
     {
@@ -648,9 +679,10 @@
         "0x02f80426",
         "0x3ffe3ffe"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8108"
+        "E8108",
+        "E8125"
       ]
     },
     {
@@ -662,9 +694,10 @@
       "constant_values": [
         "0x00000000"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8108"
+        "E8108",
+        "E8125"
       ]
     },
     {
@@ -687,9 +720,10 @@
         "0x02f81021",
         "0x02f81033"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8108"
+        "E8108",
+        "E8125"
       ]
     },
     {
@@ -701,9 +735,10 @@
       "constant_values": [
         "0x3ffe3ffe"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8108"
+        "E8108",
+        "E8125"
       ]
     },
     {
@@ -715,9 +750,10 @@
       "constant_values": [
         "0x3ffe3ffe"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8108"
+        "E8108",
+        "E8125"
       ]
     },
     {
@@ -730,9 +766,10 @@
         "0x00960410",
         "0x3ffe3ffe"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8108"
+        "E8108",
+        "E8125"
       ]
     },
     {
@@ -745,9 +782,10 @@
         "0x02640424",
         "0x3ffe3ffe"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8108"
+        "E8108",
+        "E8125"
       ]
     },
     {
@@ -760,9 +798,10 @@
         "0x0000000c",
         "0x0000000d"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8108"
+        "E8108",
+        "E8125"
       ]
     },
     {
@@ -785,9 +824,10 @@
         "0x02f8101f",
         "0x02f81031"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8108"
+        "E8108",
+        "E8125"
       ]
     },
     {
@@ -799,9 +839,10 @@
       "constant_values": [
         "0x00000000"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8108"
+        "E8108",
+        "E8125"
       ]
     },
     {
@@ -813,9 +854,10 @@
       "constant_values": [
         "0x00000000"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8108"
+        "E8108",
+        "E8125"
       ]
     },
     {
@@ -827,9 +869,10 @@
       "constant_values": [
         "0x00040001"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8108"
+        "E8108",
+        "E8125"
       ]
     },
     {
@@ -842,9 +885,10 @@
         "0x011f0117",
         "0x031a0312"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8108"
+        "E8108",
+        "E8125"
       ]
     },
     {
@@ -856,9 +900,10 @@
       "constant_values": [
         "0x00000000"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8108"
+        "E8108",
+        "E8125"
       ]
     },
     {
@@ -870,9 +915,10 @@
       "constant_values": [
         "0x00000000"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8108"
+        "E8108",
+        "E8125"
       ]
     },
     {
@@ -884,9 +930,10 @@
       "constant_values": [
         "0x00000000"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8108"
+        "E8108",
+        "E8125"
       ]
     },
     {
@@ -898,9 +945,10 @@
       "constant_values": [
         "0x00000000"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8108"
+        "E8108",
+        "E8125"
       ]
     },
     {
@@ -912,9 +960,10 @@
       "constant_values": [
         "0x00000000"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8108"
+        "E8108",
+        "E8125"
       ]
     },
     {
@@ -926,9 +975,10 @@
       "constant_values": [
         "0x00000000"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8108"
+        "E8108",
+        "E8125"
       ]
     },
     {
@@ -940,9 +990,10 @@
       "constant_values": [
         "0x00000000"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8108"
+        "E8108",
+        "E8125"
       ]
     },
     {
@@ -954,9 +1005,10 @@
       "constant_values": [
         "0x00000000"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8108"
+        "E8108",
+        "E8125"
       ]
     },
     {
@@ -968,9 +1020,10 @@
       "constant_values": [
         "0x00000000"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8108"
+        "E8108",
+        "E8125"
       ]
     },
     {
@@ -982,9 +1035,10 @@
       "constant_values": [
         "0x00000000"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8108"
+        "E8108",
+        "E8125"
       ]
     },
     {
@@ -996,9 +1050,10 @@
       "constant_values": [
         "0x00000000"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8108"
+        "E8108",
+        "E8125"
       ]
     },
     {
@@ -1010,9 +1065,10 @@
       "constant_values": [
         "0x00000000"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8108"
+        "E8108",
+        "E8125"
       ]
     },
     {
@@ -1030,9 +1086,10 @@
         "0x003c0025",
         "0x005c003c"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8108"
+        "E8108",
+        "E8125"
       ]
     },
     {
@@ -1044,9 +1101,10 @@
       "constant_values": [
         "0x00000436"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8108"
+        "E8108",
+        "E8125"
       ]
     },
     {
@@ -1058,9 +1116,10 @@
       "constant_values": [
         "0x00020000"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8108"
+        "E8108",
+        "E8125"
       ]
     },
     {
@@ -1072,9 +1131,10 @@
       "constant_values": [
         "0x00000000"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8108"
+        "E8108",
+        "E8125"
       ]
     },
     {
@@ -3554,8 +3614,10 @@
       "bases": 0,
       "direct_callers": 1,
       "chain_roots": 0,
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8122"
+      ]
     },
     {
       "va": "0x63789740",
@@ -3615,8 +3677,10 @@
       "bases": 1,
       "direct_callers": 1,
       "chain_roots": 0,
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8122"
+      ]
     }
   ],
   "strings": [
@@ -3626,8 +3690,10 @@
       "referencing_functions": [
         "0x63756cb8"
       ],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
     },
     {
       "va": "0x63ee9a3c",
@@ -3635,8 +3701,10 @@
       "referencing_functions": [
         "0x6375bcc8"
       ],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
     },
     {
       "va": "0x63ee9a6e",
@@ -3644,15 +3712,19 @@
       "referencing_functions": [
         "0x6375c0a8"
       ],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
     },
     {
       "va": "0x63eeb303",
       "keyword": "sgc1",
       "referencing_functions": [],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8120"
+      ]
     },
     {
       "va": "0x63ef1bea",
@@ -3660,8 +3732,10 @@
       "referencing_functions": [
         "0x6377d918"
       ],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8137"
+      ]
     },
     {
       "va": "0x63ef2814",
@@ -3669,78 +3743,100 @@
       "referencing_functions": [
         "0x6377ea0a"
       ],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
     },
     {
       "va": "0x63ef2cb7",
       "keyword": "drvsgc",
       "referencing_functions": [],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
     },
     {
       "va": "0x63ef2dd2",
       "keyword": "frame is not started",
       "referencing_functions": [],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
     },
     {
       "va": "0x63ef3414",
       "keyword": "frame is not started",
       "referencing_functions": [],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
     },
     {
       "va": "0x63ef353e",
       "keyword": "frame is not started",
       "referencing_functions": [],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
     },
     {
       "va": "0x63ef368d",
       "keyword": "frame is not started",
       "referencing_functions": [],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
     },
     {
       "va": "0x63ef3fa1",
       "keyword": "frame is not started",
       "referencing_functions": [],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
     },
     {
       "va": "0x63ef44a3",
       "keyword": "drvsgc",
       "referencing_functions": [],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8120"
+      ]
     },
     {
       "va": "0x63ef59ef",
       "keyword": "p2s",
       "referencing_functions": [],
       "state": "UNMAPPED",
-      "evidence": []
+      "evidence": [
+        "E8141"
+      ]
     },
     {
       "va": "0x63ef5a98",
       "keyword": "p2s",
       "referencing_functions": [],
       "state": "UNMAPPED",
-      "evidence": []
+      "evidence": [
+        "E8141"
+      ]
     },
     {
       "va": "0x63ef5aff",
       "keyword": "p2s_",
       "referencing_functions": [],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
     },
     {
       "va": "0x63ef5b35",
@@ -3748,8 +3844,10 @@
       "referencing_functions": [
         "0x6378b378"
       ],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
     },
     {
       "va": "0x63ef5be8",
@@ -3757,15 +3855,19 @@
       "referencing_functions": [
         "0x6378b3f4"
       ],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
     },
     {
       "va": "0x63ef7662",
       "keyword": "p2s",
       "referencing_functions": [],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8137"
+      ]
     },
     {
       "va": "0x63f060fa",
@@ -3773,8 +3875,10 @@
       "referencing_functions": [
         "0x638a746e"
       ],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8137"
+      ]
     },
     {
       "va": "0x63f0612b",
@@ -3782,8 +3886,10 @@
       "referencing_functions": [
         "0x638a77b0"
       ],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
     },
     {
       "va": "0x63f0614b",
@@ -3791,8 +3897,10 @@
       "referencing_functions": [
         "0x638a77b0"
       ],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
     },
     {
       "va": "0x63f061c1",
@@ -3800,15 +3908,19 @@
       "referencing_functions": [
         "0x638a7908"
       ],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
     },
     {
       "va": "0x63f061e0",
       "keyword": "sgc1",
       "referencing_functions": [],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
     },
     {
       "va": "0x63f06292",
@@ -3816,22 +3928,28 @@
       "referencing_functions": [
         "0x638a8340"
       ],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
     },
     {
       "va": "0x63f06974",
       "keyword": "syncseq",
       "referencing_functions": [],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8120"
+      ]
     },
     {
       "va": "0x63f0b991",
       "keyword": "sgc1",
       "referencing_functions": [],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
     },
     {
       "va": "0x63f0b9e8",
@@ -3839,8 +3957,10 @@
       "referencing_functions": [
         "0x638ca008"
       ],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
     },
     {
       "va": "0x63f0bd9c",
@@ -3848,8 +3968,10 @@
       "referencing_functions": [
         "0x638cae38"
       ],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
     },
     {
       "va": "0x63f0bfdd",
@@ -3857,8 +3979,10 @@
       "referencing_functions": [
         "0x638cc828"
       ],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
     },
     {
       "va": "0x63f0e1a6",
@@ -3866,8 +3990,10 @@
       "referencing_functions": [
         "0x638d9964"
       ],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
     },
     {
       "va": "0x63f0eb10",
@@ -3875,8 +4001,10 @@
       "referencing_functions": [
         "0x638dbfa0"
       ],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
     },
     {
       "va": "0x63f0eb76",
@@ -3884,50 +4012,64 @@
       "referencing_functions": [
         "0x638dbfa0"
       ],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
     },
     {
       "va": "0x63f11a9d",
       "keyword": "sgc1",
       "referencing_functions": [],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
     },
     {
       "va": "0x63f16ea3",
       "keyword": "sgc1",
       "referencing_functions": [],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
     },
     {
       "va": "0x63f3d5a3",
       "keyword": "syncseq",
       "referencing_functions": [],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8120"
+      ]
     },
     {
       "va": "0x63f3d763",
       "keyword": "syncseq",
       "referencing_functions": [],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8120"
+      ]
     },
     {
       "va": "0x63f65700",
       "keyword": "syncseq",
       "referencing_functions": [],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8120"
+      ]
     },
     {
       "va": "0x63f657b3",
       "keyword": "syncseq",
       "referencing_functions": [],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8120"
+      ]
     }
   ]
 }

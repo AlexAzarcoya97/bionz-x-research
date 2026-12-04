@@ -110,6 +110,12 @@ OBJECT_DECLARE_SIMPLE_TYPE(CxdSaState, CXD_SA)
 #define SA_ZMA_ESTIMATE_CMD  0x00001B00
 #define SA_ZMA1_FILL_BYTES   0x180
 #define SA_ZMA_TANZ_SORT_BYTES 0x200
+/*
+ * Full-frame tanz_sort output bound.  ILCE-7RM4A stills are 9504x6336
+ * (198 tanzaku strips: 64 + 196 x 48 + 32 px), above the 8192 bound kept
+ * for single encode/decode ops; baseline JPEG allows up to 65535.
+ */
+#define SA_TANZ_SORT_MAX_DIM 16384u
 #define SA_ZMA1_STARTUP_CODE_BYTES 2692
 #define SA_ZMA0_STARTUP_CODE_SHA256 \
     "83a3e61b07c48dc5ea132352da8763a742fded71a60eceedc735f02b3c0986c9"
@@ -220,9 +226,12 @@ static bool sa_ram_range(hwaddr addr, hwaddr len, bool write)
 }
 
 /*
- * E0650 / F01 DGI op 0x13: neutral 4:2:2 output fill. Supports both full-buffer
+ * E0650 / F01 DGI op 0x13: 4:2:2 output fill. Supports both full-buffer
  * fills (width == pitch, dst == ext_base) and 2D sub-rectangle fills (width <=
- * pitch, dst >= ext_base inside [ext_base, ext_base + ext_len)).
+ * pitch, dst >= ext_base inside [ext_base, ext_base + ext_len)).  +0x68 is the
+ * colour, one UYVY pixel pair written across the rectangle: the ILCE-6400 live
+ * view sends neutral 0x00800080 (E0650), the ILCE-7RM4A 1.13 movie thumbnail
+ * video-range black 0x10801080 over 1280 x 720 (E0825).
  */
 static bool sa_jpeg_fill(uint32_t pa)
 {
@@ -251,7 +260,7 @@ static bool sa_jpeg_fill(uint32_t pa)
     ext_len = ext_w0 & 0x0FFFFF80u;
 
     if (!width || (width & 1u) || width > pitch || pitch > 4096 ||
-        !height || height > 2160 || color != 0x00800080 ||
+        !height || height > 2160 ||
         num_ext != 1 || !(ext_w0 & 1u) || (ext_w0 & 0xF000007Eu) != 0 ||
         !ext_len || ext_base != ldl_le_p(d + 0x118)) {
         return false;
@@ -923,7 +932,8 @@ static bool sa_jpeg_tanz_sort(CxdSaState *s, uint32_t pa)
     if (sram_src) {
         if (t_height == 4000u) {
             out_w = 6000u;
-        } else if (t_total_width >= 16u && t_total_width <= 8192u) {
+        } else if (t_total_width >= 16u &&
+                   t_total_width <= SA_TANZ_SORT_MAX_DIM) {
             out_w = t_total_width & ~15u;
         } else {
             out_w = ((t_height * 3u) / 2u) & ~15u;
@@ -934,7 +944,8 @@ static bool sa_jpeg_tanz_sort(CxdSaState *s, uint32_t pa)
         out_pitch = out_w;
     }
 
-    if (!t_height || t_height > 8192u || !out_pitch || out_pitch > 8192u) {
+    if (!t_height || t_height > SA_TANZ_SORT_MAX_DIM || !out_pitch ||
+        out_pitch > SA_TANZ_SORT_MAX_DIM) {
         return false;
     }
     uint32_t src_stride = 2u * out_pitch;

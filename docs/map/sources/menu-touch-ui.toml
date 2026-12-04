@@ -24,6 +24,8 @@ records = [
   "E0523",
   "E2764",
   "E0812:zve10",
+  "E9319:viewunified2",
+  "E9377",
 ]
 
 [[entity]]
@@ -179,3 +181,10 @@ entities = ["ui.libobj-osd-overlay"]
 status = "verified-offline"
 text = "Across ZV-E10 2.03, ILCE-6400 2.00, and ILCE-6400A 1.01, libObj.so exports GEN_CacheInsImg::GEN_CacheInsImg() (144 B, contains 04f5ae76 = add.w r6, r4, #0x15c), ux::core::GraphicsImage::sys_getInternalObject(void*) (52 B, contains a069 = ldr r0, [r4, #0x18]), and ux::wgtsys::WidgetBase::onAnimate() (6 B, 80b500af80bd) with identical sizes and struct-offset encodings at body-specific VMAs (0x001527DD / 0x00403BB5 / 0x001435FD, 0x0064114D / 0x006422E1 / 0x00602291, 0x0062C8AB / 0x0060666B / 0x005ED743). PAS_MenuListTab and PAS_MenuListPopup reside only in viewUnified2.so on ILCE-6400 2.00 and ILCE-6400A 1.01, whereas ZV-E10 2.03 spans viewUnified2.so, viewUnified3.so, and viewUnified4.so."
 evidence = ["E0812:zve10"]
+
+[[claim]]
+id = "C17"
+entities = ["ui.uxc-menu"]
+status = "verified-offline"
+text = "On ILCE-6400 2.00, the camera layout factory at 0x3AA6DC binds eight Movie REC _169 IDs to converters. viewmovierecpatch.uxc contains the left and right Fn IDs. The MovieRecView widget-update path uses isPanelAspect16_9 for widget positioning. Layout selection by panel setting remains open."
+evidence = ["E9377"]

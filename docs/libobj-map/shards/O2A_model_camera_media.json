@@ -411,32 +411,40 @@
       "vaddr": "0x004e722c",
       "size": 34,
       "cpp_class": "<C/other>",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8570"
+      ]
     },
     {
       "symbol": "ModelCecToInstance",
       "vaddr": "0x004efa2c",
       "size": 34,
       "cpp_class": "<C/other>",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8570"
+      ]
     },
     {
       "symbol": "ModelCleaningToInstance",
       "vaddr": "0x004f04dc",
       "size": 34,
       "cpp_class": "<C/other>",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8570"
+      ]
     },
     {
       "symbol": "ModelClockToInstance",
       "vaddr": "0x004f1e5c",
       "size": 34,
       "cpp_class": "<C/other>",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8570"
+      ]
     },
     {
       "symbol": "ModelClusterToInstance",
@@ -459,8 +467,10 @@
       "vaddr": "0x004fc0ec",
       "size": 34,
       "cpp_class": "<C/other>",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8570"
+      ]
     },
     {
       "symbol": "ModelContShotsPbToInstance",
@@ -483,80 +493,100 @@
       "vaddr": "0x004ff200",
       "size": 36,
       "cpp_class": "<C/other>",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8570"
+      ]
     },
     {
       "symbol": "ModelCopyDiffExtDvdToInstance",
       "vaddr": "0x00502304",
       "size": 36,
       "cpp_class": "<C/other>",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8570"
+      ]
     },
     {
       "symbol": "ModelCopyDiffExtStorageToInstance",
       "vaddr": "0x00518ad8",
       "size": 34,
       "cpp_class": "<C/other>",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8570"
+      ]
     },
     {
       "symbol": "ModelCopySelectToInstance",
       "vaddr": "0x0051afe4",
       "size": 36,
       "cpp_class": "<C/other>",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8570"
+      ]
     },
     {
       "symbol": "ModelCopySelectExtDvdToInstance",
       "vaddr": "0x0051eca0",
       "size": 36,
       "cpp_class": "<C/other>",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8570"
+      ]
     },
     {
       "symbol": "ModelCreateAppStructureToInstance",
       "vaddr": "0x00520f9c",
       "size": 34,
       "cpp_class": "<C/other>",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8570"
+      ]
     },
     {
       "symbol": "ModelCreateFolderToInstance",
       "vaddr": "0x00521c18",
       "size": 34,
       "cpp_class": "<C/other>",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8570"
+      ]
     },
     {
       "symbol": "ModelDaNeutralToInstance",
       "vaddr": "0x005228f8",
       "size": 34,
       "cpp_class": "<C/other>",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8570"
+      ]
     },
     {
       "symbol": "ModelDeleteToInstance",
       "vaddr": "0x00522c1c",
       "size": 34,
       "cpp_class": "<C/other>",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8570"
+      ]
     },
     {
       "symbol": "ModelDeleteFolderToInstance",
       "vaddr": "0x0052646c",
       "size": 34,
       "cpp_class": "<C/other>",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8570"
+      ]
     },
     {
       "symbol": "ModelDemoPbToInstance",
@@ -571,8 +601,10 @@
       "vaddr": "0x00537f2c",
       "size": 34,
       "cpp_class": "<C/other>",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8570"
+      ]
     },
     {
       "symbol": "ModelDlnaPbToInstance",
@@ -1803,8 +1835,8 @@
   "functions": {
     "total": 188,
     "unmapped": 0,
-    "located": 136,
-    "decompiled": 48,
+    "located": 120,
+    "decompiled": 64,
     "spec_ready": 4,
     "sample_entries": [
       {

@@ -1970,6 +1970,9 @@ class TestIlce6100Support(unittest.TestCase):
             for pending_id in ("menu_touch_full", "arrivederci"):
                 self.assertFalse(mods_by_id[pending_id]["available"])
                 self.assertIn("not ported", str(mods_by_id[pending_id]["unavailable_reason"]))
+            # No a6100 Open Gate binary ships until one is tested on hardware.
+            for og_id in ("open_gate_32", "open_gate_sensor"):
+                self.assertFalse(mods_by_id[og_id]["available"])
 
     def test_mlv2_target_isolation_for_ilce_6100(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -2025,15 +2028,108 @@ class TestIlce6100Support(unittest.TestCase):
                 ),
             )
             cam_msc = svc_msc.detect_camera(mlv2_status=mlv2_6100)
-            self.assertEqual(cam_msc["state"], "msc_blocked")
+            self.assertEqual(cam_msc["state"], "msc_sd_boot")
             self.assertEqual(cam_msc["bootstrap_mode"], "sd_boot_only")
-            msc_plan = svc_msc.plan_install(
-                {"runtime_mods": {"photon_bin_6mp": True}, "pmca_tweaks": {}},
-                cat_6100,
-                cam_msc,
-                mlv2_6100,
-            )
+            # Without SD card / companion binaries, SD-boot plan blocks fail-closed.
+            with mock.patch("src.a6400.mod_manager.sd_sync.list_sd_drives", return_value=[]):
+                msc_plan = svc_msc.plan_install(
+                    {"runtime_mods": {"photon_bin_6mp": True}, "pmca_tweaks": {}},
+                    cat_6100,
+                    cam_msc,
+                    mlv2_6100,
+                )
             self.assertTrue(msc_plan["blocking_errors"])
+            self.assertTrue(msc_plan["needs_sd_boot_install"])
+            self.assertFalse(msc_plan["needs_debugger_bootstrap"])
+
+            # With SD card + companion binaries + Senser, SD-boot install writes MLV2.TAR and /setting/*.
+            comp_dir = dir_6100 / "companion"
+            comp_dir.mkdir(parents=True, exist_ok=True)
+            (comp_dir / "mlv2_sd_boot_hook.so").write_bytes(b"HOOK_ELF")
+            (comp_dir / "mlv2_card_read.elf").write_bytes(b"READ_ELF")
+            sd_root = tmp_path / "sd_card"
+            (sd_root / "DCIM").mkdir(parents=True)
+            class _FakeSdBootCam:
+                def __init__(self) -> None:
+                    self.files: dict[str, bytes] = {"/etc/ld.so.preload": b""}
+
+                def readFile(self, path: str) -> bytes:
+                    return self.files[path]
+
+                def writeFile(self, path: str, data: bytes) -> None:
+                    self.files[path] = data
+
+                def deleteFile(self, path: str) -> None:
+                    del self.files[path]
+
+            class _FakeSdBootCamAbsent(_FakeSdBootCam):
+                def readFile(self, path: str) -> bytes:
+                    if path not in self.files:
+                        raise RuntimeError("Senser file control error 130")
+                    return self.files[path]
+
+            fake_cam = _FakeSdBootCamAbsent()
+            sd_transport = _FakeTransport(
+                debugger=None,
+                msc_identity={"model_name": "ILCE-6100", "model_code": "4", "firmware_version": "1.00"},
+            )
+            sd_transport.run_senser = lambda cb: cb(fake_cam)  # type: ignore[method-assign]
+            svc_sd = CameraService(
+                root=PROJECT_ROOT,
+                data_dir=tmp_path / "data",
+                transport=sd_transport,
+            )
+            with mock.patch(
+                "src.a6400.mod_manager.sd_sync.list_sd_drives",
+                return_value=[{"root": str(sd_root), "looks_like_sony_sd": True}],
+            ):
+                sd_plan = svc_sd.plan_install(
+                    {"runtime_mods": {"photon_bin_6mp": True}, "pmca_tweaks": {}},
+                    cat_6100,
+                    cam_msc,
+                    mlv2_6100,
+                )
+            self.assertFalse(sd_plan["blocking_errors"])
+            self.assertTrue(sd_plan["needs_sd_boot_install"])
+            sd_res = svc_sd.execute_install(sd_plan, cat_6100, mlv2_6100, confirmed_permanent=True)
+            self.assertEqual(sd_res["status"], "success")
+            self.assertTrue((sd_root / "MLV2.TAR").is_file())
+            self.assertIn(b"/setting/mlv2_sd_boot_hook.so", fake_cam.files["/etc/ld.so.preload"])
+            self.assertIn("/setting/mlv2_sd_boot.sh", fake_cam.files)
+
+            # All mods OFF deletes the card package.
+            with mock.patch(
+                "src.a6400.mod_manager.sd_sync.list_sd_drives",
+                return_value=[{"root": str(sd_root), "looks_like_sony_sd": True, "has_mlv2_tar": True}],
+            ):
+                off_plan = svc_sd.plan_install(
+                    {"runtime_mods": {"photon_bin_6mp": False}, "pmca_tweaks": {}},
+                    cat_6100,
+                    cam_msc,
+                    mlv2_6100,
+                )
+            self.assertTrue(off_plan["has_changes"])
+            svc_sd.execute_install(off_plan, cat_6100, mlv2_6100, confirmed_permanent=True)
+            self.assertFalse((sd_root / "MLV2.TAR").exists())
+
+            # A lone removable drive without Sony folders is never written.
+            with mock.patch(
+                "src.a6400.mod_manager.sd_sync.list_sd_drives",
+                return_value=[{"root": str(sd_root), "looks_like_sony_sd": False}],
+            ):
+                other_plan = svc_sd.plan_install(
+                    {"runtime_mods": {"photon_bin_6mp": True}, "pmca_tweaks": {}},
+                    cat_6100,
+                    cam_msc,
+                    mlv2_6100,
+                )
+            self.assertTrue(other_plan["blocking_errors"])
+
+            # Restore removes the hook line and every SD-Boot file.
+            restored = svc_sd.restore_stock()
+            self.assertEqual(restored["status"], "restored")
+            self.assertNotIn(b"mlv2_sd_boot_hook", fake_cam.files.get("/etc/ld.so.preload", b""))
+            self.assertFalse([f for f in fake_cam.files if f.startswith("/setting/")])
 
             # When a native debugger session is active (e.g. SD-boot / QEMU), install succeeds.
             dbg_6100 = _FakeDebugger(
@@ -2360,6 +2456,89 @@ class TestIlce6100Support(unittest.TestCase):
             self.assertIn("ClassicChrome.mod", tar_res["receipt"]["members"])
             sh_text = Path(tar_res["receipt"]["script_path"]).read_text(encoding="ascii")
             self.assertIn(f"set -- {tar_res['receipt']['tar_sha256']}", sh_text)
+
+
+class TestFujiModsAndCrossPlatformFixes(unittest.TestCase):
+    def test_fuji_mods_present_and_verified_in_catalog(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            cat = build_catalog(root=PROJECT_ROOT, data_dir=Path(tmp), target_id="ilce_6400")
+            by_id = {m["id"]: m for m in cat["runtime_mods"]}
+            for mod_id, fname, expected_status in (
+                ("film_simulations", "FilmSimulations.mod", "verified"),
+                ("film_post", "FilmPost.mod", "usable"),
+            ):
+                self.assertIn(mod_id, by_id)
+                entry = by_id[mod_id]
+                self.assertEqual(entry["filename"], fname)
+                self.assertTrue(entry["available"], f"{mod_id} should be available on disk")
+                self.assertTrue(entry["requires_ack"])
+                self.assertEqual(entry["status"], expected_status)
+
+    def test_webview_runtime_allows_non_windows_native_backend(self) -> None:
+        from src.a6400.mod_manager import webview_runtime
+
+        with mock.patch.object(webview_runtime.sys, "platform", "darwin"), \
+                tempfile.TemporaryDirectory() as tmp:
+            self.assertTrue(webview_runtime.desktop_runtime_available(base=Path(tmp)))
+            fake_wv = mock.Mock()
+            fake_wv.settings = {}
+            prep = webview_runtime.prepare_webview(fake_wv, Path(tmp), base=Path(tmp))
+            self.assertNotIn("gui", prep["start_kwargs"])
+
+    def test_install_pyusb_libusb_backend_falls_back_to_libusb_package(self) -> None:
+        import types
+
+        from src.a6400.mod_manager import tools_bundle
+
+        fake_libusb1 = types.SimpleNamespace(get_backend=lambda find_library=None: None)
+        fake_backend = types.SimpleNamespace(__path__=[], libusb1=fake_libusb1)
+        fake_pkg = types.SimpleNamespace(get_libusb1_backend=lambda: "pkg-backend")
+        modules = {
+            "usb": types.SimpleNamespace(__path__=[], backend=fake_backend),
+            "usb.backend": fake_backend,
+            "usb.backend.libusb1": fake_libusb1,
+            "libusb_package": fake_pkg,
+        }
+        with mock.patch.dict("sys.modules", modules), \
+                mock.patch.object(tools_bundle, "_PYUSB_BACKEND_PATCHED", False):
+            self.assertTrue(tools_bundle.install_pyusb_libusb_backend())
+            self.assertEqual(fake_libusb1.get_backend(), "pkg-backend")
+
+    def test_retired_movie_film_sims_removed_on_usb_and_sd_sync(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+            mlv2_dir = tmp_path / "mlv2"
+            meta = _create_fake_mlv2_dir(mlv2_dir)
+            mlv2_status = validate_mlv2_build(mlv2_dir)
+
+            dbg = _FakeDebugger(hook_state="v2", mlv2_entries=meta["entries"])
+            dbg.files["/tmp_bt/mods/MovieFilmSims.mod"] = b"OLD_RETIRED"
+            dbg.files["/tmp_bt/mods/UserCustom.mod"] = b"KEEP_USER_MOD"
+            transport = _FakeTransport(
+                debugger=dbg,
+                msc_identity={"model_name": "ILCE-6400", "model_code": "1", "firmware_version": "2.00"},
+            )
+            svc = CameraService(root=PROJECT_ROOT, data_dir=tmp_path / "data", transport=transport)
+            cat = build_catalog(root=PROJECT_ROOT, data_dir=tmp_path / "data")
+            cam = svc.detect_camera(mlv2_status=mlv2_status)
+            self.assertEqual(cam["state"], "debugger_ready")
+
+            usb_plan = svc.plan_install(
+                {"runtime_mods": {"menu_touch_full": True}, "pmca_tweaks": {}},
+                cat,
+                cam,
+                mlv2_status,
+            )
+            self.assertEqual([m["filename"] for m in usb_plan["mods_to_remove"]], ["MovieFilmSims.mod"])
+
+            sd_root = tmp_path / "sd"
+            (sd_root / "DCIM").mkdir(parents=True)
+            (sd_root / "mods").mkdir(parents=True)
+            (sd_root / "mods" / "MovieFilmSims.mod").write_bytes(b"OLD_RETIRED")
+            (sd_root / "mods" / "UserCustom.mod").write_bytes(b"KEEP_USER_MOD")
+            mtf = next(m for m in cat["runtime_mods"] if m["id"] == "menu_touch_full")
+            sd_plan = plan_sd_sync(sd_root, [mtf], {m["filename"] for m in cat["runtime_mods"]})
+            self.assertEqual([m["filename"] for m in sd_plan["to_remove"]], ["MovieFilmSims.mod"])
 
 
 if __name__ == "__main__":

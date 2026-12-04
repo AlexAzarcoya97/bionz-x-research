@@ -163,7 +163,10 @@ the photo. See the [playback evidence](../../docs/evidence/0650-qemu-virtual-med
 
 `ZMA1_STARTUP=1` enables the captured startup-program interrupt on
 that accelerator. With it, `ZMA1_JPEG_FILL=1` also models the stock
-firmware's neutral playback-buffer fill and its accelerator result.
+firmware's DGI fill (the neutral playback buffer here, the black frame of
+the ILCE-7RM4A movie thumbnail in
+[E0825](../../docs/evidence/0825-ilce-7rm4a-movie-live-view-and-thumbnail-fill.md))
+in the colour its descriptor gives, and its accelerator result.
 The native fill now returns, but the stock LCD still says **Unable
 to display**. Neither operation decodes the JPEG.
 
@@ -344,14 +347,30 @@ gate on the **original Sony gadget** (MSC, or PTP `GetDeviceInfo` and a
 session/object read) before attempting UVC or PTP liveview. The QEMU USB
 fixture is not evidence that the Sony DWC3 device/OTG path enumerates.
 
-For the stock PC Remote gate, use `tools.research.qemu_usb_host_probe`
-with `--stock-attach before-first-view --stock-ptp-info` and the qualified
-inputs in [E0655](../../docs/evidence/0655-qemu-first-view-ptp-and-native-dwc3-reset.md).
-The probe requires native UDC configuration and a validated Sony
-`GetDeviceInfo` data/response pair. Stock firmware currently suppresses the
-USB input before gadget start, even after Play restores `ModelCamera`
-readiness. Do not count diagnostic HID enumeration or native bulk OUT
-fixtures as a Sony PTP transfer.
+For the stock PC Remote gate on the packaged ILCE-6400 2.00 inputs, use
+`tools.research.qemu_pc_remote_ptp` ([E0818](../../docs/evidence/0818-qemu-stock-pc-remote-ptp-session-on-packaged-inputs.md)).
+It needs the body's own `idt_cam.bin` in the data directory (without
+`IDT_CAM` VBUS starts no gadget), sets `NFC_RFDET_IDLE=1`, selects PC Remote
+through the stock menu with rear keys only (Network → Ctrl w/ Smartphone →
+Off, then Setup4 → USB Connection → PC Remote), plugs VBUS and runs a Sony
+PTP session on the strict DWC3 socket:
+
+```bash
+python3 -m tools.research.qemu_pc_remote_ptp --qemu-dir "$Q" --data-dir "$DATA" \
+    --ulogio "$ULOGIO" --report-dir artifacts/qemu-a6400/pc-remote-1
+```
+
+It passes only on guest bytes: `054C:0CAA` enumeration, GetDeviceInfo for an
+ILCE-6400, OpenSession, SDIOConnect 1/2/3, `0x9202`, `0x9209`, a white-balance
+SetControlDeviceA read back, and a live-view JPEG. Live view is the bars
+fixture, so the JPEG content is not a picture.
+
+The earlier captured-profile gate, `tools.research.qemu_usb_host_probe`
+with `--stock-attach before-first-view --stock-ptp-info` and the inputs in
+[E0655](../../docs/evidence/0655-qemu-first-view-ptp-and-native-dwc3-reset.md),
+runs without `IDT_CAM` and still stops before gadget start (USB input
+suppressed with reason `0x11`). Do not count diagnostic HID enumeration or
+native bulk OUT fixtures as a Sony PTP transfer.
 
 ## Milestone 2: Main firmware boot (E0521)
 
@@ -523,6 +542,63 @@ it needs. Then both slots work: hot-inserted cards in `pcie-sd0` and `pcie-sd1` 
 and SLOT 1 with the remaining shots (177 for 4 GiB at `3:2 60M FINE`). A shutter press does not
 yet record
 ([E0816](../../docs/evidence/0816-ilce-7rm4a-sd-slot-1-and-2-admitted-with-live-view-prerequisites.md)).
+A full shutter press then writes `DCIM/100MSDCF/DSC00001.JPG` (9504x6336 MPO with a 1616x1080
+preview and EXIF thumbnail; the pixels are the model's bars) with `STILL_CAPTURE=1
+FE_DMAC_POLL=1 ZMA1_STARTUP=1 ZMA1_JPEG_FILL=1 ZMA1_JPEG_DECODE=1 CLKRST_MODEL=1
+CAIF_CAPTURE_SYNC=1` and `QEMU_EXTRA_ADD="-global cxd90045-campig.iif1-model=on"`, about 6 min
+(wall) after the press, 12/12 runs. Check the card only after QEMU has exited
+([E0819](../../docs/evidence/0819-ilce-7rm4a-still-capture-chain-completes-write-not-issued.md),
+[E0820](../../docs/evidence/0820-ilce-7rm4a-shutter-press-writes-jpeg-to-card.md)).
+With the same recipe:
+- a second press writes `DSC00002.JPG`;
+- a card attached to `pcie-sd0` at QEMU start works like a hot-inserted one;
+- with `NFC_RFDET_IDLE=1` added, playback browses the shots. Without it, `nfc.ko` hits its
+  `nfc_event.c:319` BUG in playback.
+
+A MOVIE press and release writes `PRIVATE/M4ROOT/CLIP/C0001.MP4` (XAVC S HD 1080/59.94p; the
+pixels come from the codec model) when the recipe also has:
+- `MOVIE_CODEC_HLE=1 CODEC_LIMITS=1`;
+- `PL330_DMA=1 AUDIO_IO=1` and a lens, `EMOUNT_LENS=fe50f18` (`PERIPHERALS=1` includes the
+  last two);
+- `-global sd-card.speed-class=10`.
+
+Without the PL330 the clip stays at 0 B; without audio I/O or a lens no clip is written. In
+those cases the screen stays without OSD after stop
+([E0827](../../docs/evidence/0827-ilce-7rm4a-movie-needs-pl330-audio-io-and-a-lens.md)).
+E0823's larger F01 set also works. Playback still needs `NFC_RFDET_IDLE=1`.
+
+With `LIVEVIEW_SOURCE` set the panel shows the test image while recording, and after stop
+the camera writes the thumbnail `PRIVATE/M4ROOT/THMBNL/C0001T01.JPG` (wrong colours) and
+returns to the shooting screen
+([E0825](../../docs/evidence/0825-ilce-7rm4a-movie-live-view-and-thumbnail-fill.md)).
+
+Without the speed class the firmware asks for an SDXC Class10 card. In 1 of 15 double-press
+runs a guest Oops from IRQ 36 hit during the second capture
+([E0823](../../docs/evidence/0823-ilce-7rm4a-second-press-cold-card-playback-and-movie.md)).
+It fits a race in av-cam: the IRQ 36 dispatcher calls a delegate after its object was torn down
+on the other vCPU. `-icount` round-robin scheduling can widen that window
+([E0824](../../docs/evidence/0824-ilce-7rm4a-irq36-delegate-called-after-teardown.md), not
+reproduced; `tools/avcam_irq36_delegate_watch.c` traces it).
+
+On both bodies the model sends the `(3,0)` and `(3,12)` capture frames as 24 B by default
+(`caif-frame-pad`). With the earlier 20 B and 14 B, av-cam's CAIF receive overran an
+`osal_uipc` pool block. That corrupted the free list and led to capture stalls or guest kernel
+Oopses in `osal_uipc`: E0820 on the ILCE-7RM4A, and E0789's open Oopses on the ILCE-6400 F01.
+`CAIF_FRAME_PAD=0` reproduces the overrun. The F01 environment (`build_wbi_env`) also sets
+`NFC_RFDET_IDLE=1`. Without it the `nfc_rsrc_event_` BUG (E9278) stops the guest at about 33 s
+of guest time ([E0821](../../docs/evidence/0821-ilce-6400-f01-osal-uipc-oops-from-caif-frame-lengths.md)).
+The passive TCG plugin
+[`tools/osal_uipc_fbwatch.c`](tools/osal_uipc_fbwatch.c) (`body=a6400` or `body=a7rm4a`)
+reports the overrun, writes into free pool blocks and failed allocations.
+
+In a RAW+JPEG still capture (`still-capture=on`) the ARW strip is the FE AIF cRAW2 buffer, at
+1 byte per pixel with a row pitch equal to the RAW width: 6048 x 4024 at `0x96000000` on the
+ILCE-6400, 9600 x 6376 at `0x8EC00000` on the ILCE-7RM4A. The FE AIF model records that frame
+at each frame event and fills every still channel that starts inside it, by address, from one
+cRAW2 image of eight colour bars (RGGB, black 512, bar level 12116 through the tone curve the
+firmware writes in tag `0x7010`). The ARW then decodes (LibRaw) to the same bars as the JPG.
+Before this, the model wrote 16-bit Bayer values there and the ARW decoded to noise. RCRAW CompressRaw is not used by either body's capture
+([E0822](../../docs/evidence/0822-ilce-7rm4a-ilce-6400-arw-strip-is-fe-aif-craw2-buffer.md)).
 
 The builder needs `mkfs.fat` and `mcopy`. It records in `data/manifest.json` which bytes are
 packaged and which are constructed. Partitions the updater does not carry are zero-filled.
@@ -616,6 +692,12 @@ uses a binary P5 grayscale image with an 8-bit maxval. `none` supplies a
 black scene with the models enabled. Leave `LIVEVIEW_SOURCE` unset to keep
 the default machine. The two diagnostic switches above are not required
 when the live-view model is enabled.
+
+The same test image's luma also goes to the movie frames: when av-cam
+kicks the CCNR engine (`0xF3850000`) with a DRAM output plane, the model
+writes it there, so the panel shows the image while a movie records
+([E0825](../../docs/evidence/0825-ilce-7rm4a-movie-live-view-and-thumbnail-fill.md)).
+The CCNR model writes luma only.
 
 The CamPig/AIF overlay retains the a5000 model attribution and is licensed
 under GPL-2.0-or-later; see [COPYING](COPYING).

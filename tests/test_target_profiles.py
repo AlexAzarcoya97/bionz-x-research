@@ -278,7 +278,9 @@ class TestJsonView(unittest.TestCase):
         self.assertEqual(reloaded["ilce_6400"]["kallsyms"]["usb_gadgetcore_ioctl"], 0x602B8844)
         self.assertEqual(reloaded["ilce_6400"]["status"], STATUS_VERIFIED)
         self.assertEqual(reloaded["ilce_6100"]["status"], STATUS_REFERENCE)
-        self.assertEqual(reloaded["ilce_6100"]["kallsyms"]["usb_gadgetcore_ioctl"], 0x602BC864)
+        # ILCE-6100 1.00 kernel (E9106), not the ILCE-6100A 1.01 updater (E0482: 0x602BC864).
+        self.assertEqual(reloaded["ilce_6100"]["kallsyms"]["usb_gadgetcore_ioctl"], 0x602B8844)
+        self.assertEqual(reloaded["ilce_6100"]["firmware_version"], "1.00")
 
     def test_as_dict_keeps_unknowns_explicit(self):
         # uipc_queues cannot be recovered offline, so it stays explicitly empty rather than

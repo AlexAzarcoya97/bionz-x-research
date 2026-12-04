@@ -27,9 +27,11 @@
     },
     {
       "id": "plt-rel-plt-abi",
-      "state": "UNMAPPED",
+      "state": "LOCATED",
       "description": ".rel.plt / .plt lazy-binding stubs and 1,639 external symbol imports",
-      "evidence": []
+      "evidence": [
+        "E2755"
+      ]
     },
     {
       "id": "view-base-product-abi",
@@ -1459,113 +1461,157 @@
   "imports": [
     {
       "symbol": "_ZN13BackupManager10Bkup_WriteEiPKv",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2755"
+      ]
     },
     {
       "symbol": "_ZN13BackupManager12Bkup_ResetIdEi",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2755"
+      ]
     },
     {
       "symbol": "_ZN13BackupManager12Bkup_SaveAllEv",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2755"
+      ]
     },
     {
       "symbol": "_ZN13BackupManager13Bkup_AttachIdEi",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2755"
+      ]
     },
     {
       "symbol": "_ZN13BackupManager14view_test_blogEasssssss",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2755"
+      ]
     },
     {
       "symbol": "_ZN13BackupManager15CheckUpdateInfoEPK9ParamListm",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2755"
+      ]
     },
     {
       "symbol": "_ZN13BackupManager16Bkup_GetDataSizeEi",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2755"
+      ]
     },
     {
       "symbol": "_ZN13BackupManager22Bkup_Read_Setting_AttrEiiPv",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2755"
+      ]
     },
     {
       "symbol": "_ZN13BackupManager23Bkup_Write_Setting_AttrEiiPKv",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2755"
+      ]
     },
     {
       "symbol": "_ZN13BackupManager9Bkup_ReadEiPv",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2755"
+      ]
     },
     {
       "symbol": "dlopen",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2755"
+      ]
     },
     {
       "symbol": "free",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2755"
+      ]
     },
     {
       "symbol": "malloc",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2755"
+      ]
     },
     {
       "symbol": "memcpy",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2755"
+      ]
     },
     {
       "symbol": "memset",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2755"
+      ]
     },
     {
       "symbol": "osal_dynamic_id",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2755"
+      ]
     },
     {
       "symbol": "osal_free_msg",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2755"
+      ]
     },
     {
       "symbol": "osal_sig_sem",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2755"
+      ]
     },
     {
       "symbol": "osal_snd_msg",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2755"
+      ]
     },
     {
       "symbol": "osal_snd_sync_msg",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2755"
+      ]
     },
     {
       "symbol": "osal_valloc_msg_wait",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2755"
+      ]
     },
     {
       "symbol": "osal_wai_sem_tmo",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2755"
+      ]
     }
   ],
   "tags": [

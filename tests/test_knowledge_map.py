@@ -1,6 +1,8 @@
-"""Knowledge-map sources validate against docs/evidence and generated pages are current.
+"""Fast unit tests for the knowledge-map tool.
 
-Offline and standard-library only (runs in the guardrail job).
+The whole-repository checks (sources valid, outputs current, every evidence file assigned,
+generated links resolve) are slow and depend on other agents' in-flight evidence files, so
+they run only as ``python -m tools.research.knowledge_map check`` in the guardrail job.
 """
 import shutil
 import tempfile
@@ -11,36 +13,6 @@ from pathlib import Path
 from tools.research import knowledge_map as km
 
 ROOT = Path(__file__).resolve().parents[1]
-
-
-class RepositoryMapTest(unittest.TestCase):
-    def test_sources_valid_and_outputs_current(self):
-        stale = km.stale_outputs(ROOT)
-        self.assertEqual([], [p.relative_to(ROOT).as_posix() for p in stale],
-                         "run: python -m tools.research.knowledge_map build")
-
-    def test_query_reports_retraction(self):
-        text = km.query("E0379", ROOT)
-        self.assertIn("RETRACTED", text)
-        self.assertIn("superseded by", text)
-
-    def test_every_evidence_file_belongs_to_an_area(self):
-        areas = km.load_areas(ROOT / km.SOURCES_DIR_REL)
-        self.assertEqual([], km.unassigned_records(ROOT, areas))
-
-    def test_generated_page_links_resolve(self):
-        from tools.research.ci_check import iter_relative_markdown_links
-
-        broken = []
-        for page in (ROOT / km.MAP_DIR_REL).glob("*.md"):
-            for link in iter_relative_markdown_links(page.read_text(encoding="utf-8")):
-                target = link.split("#", 1)[0]
-                if target and not (page.parent / target).resolve().exists():
-                    broken.append(f"{page.name}: {link}")
-        self.assertEqual([], broken)
-
-    def test_query_by_address(self):
-        self.assertIn("__dwc3_ep0_do_control_status", km.query("0x602b253c", ROOT))
 
 
 class EvidenceResolutionTest(unittest.TestCase):
@@ -238,6 +210,64 @@ class ValidationTest(unittest.TestCase):
         joined = "\n".join(self.problems())
         self.assertIn("unknown status 'probably'", joined)
         self.assertIn("entity fn.b has no claim", joined)
+
+
+class RecordInfoCacheTest(unittest.TestCase):
+    """Cached extraction must equal a fresh one and never serve a stale entry."""
+
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, self.tmp, True)
+        self.evidence = self.tmp / "docs" / "evidence"
+        self.evidence.mkdir(parents=True)
+        self.cache = self.tmp / "cache.json"
+        (self.evidence / "0001-a.md").write_text(
+            "# E0001: first title\nDate 2026-01-02\nretracted by E0002\n", encoding="utf-8")
+        (self.evidence / "0002-b.md").write_text("# second\n", encoding="utf-8")
+
+    def infos(self):
+        return km.record_infos(self.evidence, ["0001-a.md", "0002-b.md"], cache_path=self.cache)
+
+    def test_cached_equals_fresh_and_edit_invalidates(self):
+        fresh = {rel: km.record_info(self.evidence, rel) for rel in ("0001-a.md", "0002-b.md")}
+        self.assertEqual(fresh, self.infos())  # cold: computes and writes the cache
+        self.assertTrue(self.cache.is_file())
+        self.assertEqual(fresh, self.infos())  # warm: served from the cache
+        (self.evidence / "0002-b.md").write_text("# changed title\n", encoding="utf-8")
+        self.assertEqual("changed title", self.infos()["0002-b.md"].title)
+
+    def test_no_cache_flag_writes_nothing(self):
+        km.USE_CACHE = False
+        try:
+            self.infos()
+        finally:
+            km.USE_CACHE = True
+        self.assertFalse(self.cache.exists())
+
+    def test_corrupt_cache_is_ignored(self):
+        self.cache.write_text("not json", encoding="utf-8")
+        self.assertEqual("first title", self.infos()["0001-a.md"].title)
+
+    def test_cache_version_mismatch_is_ignored(self):
+        self.infos()
+        self.cache.write_text(self.cache.read_text(encoding="utf-8").replace(
+            km._cache_version(), "0" * 64), encoding="utf-8")
+        (self.evidence / "0001-a.md").write_text("# E0001: third\n", encoding="utf-8")
+        self.assertEqual("third", self.infos()["0001-a.md"].title)
+
+    def test_source_cache_roundtrip_matches_tomllib(self):
+        sources = self.tmp / "docs" / "map" / "sources"
+        sources.mkdir(parents=True)
+        (sources / "x.toml").write_text('[meta]\nrecords = ["E0001"]\nwhen = 2026-01-02\n', encoding="utf-8")
+        (sources / "y.toml").write_text('[meta]\nrecords = ["E0002"]\n', encoding="utf-8")
+        first = [(a.name, a.data) for a in km.load_areas(sources)]
+        second = [(a.name, a.data) for a in km.load_areas(sources)]  # warm
+        self.assertEqual(first, second)
+        (sources / "y.toml").write_text('[meta]\nrecords = ["E0003"]\n', encoding="utf-8")
+        self.assertEqual(["E0003"], km.load_areas(sources)[1].data["meta"]["records"])
+
+
+
 
 
 if __name__ == "__main__":

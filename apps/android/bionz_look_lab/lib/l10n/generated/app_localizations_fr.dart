@@ -325,6 +325,26 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String cameraStateDownloading(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Connecté · $count fichiers arrivent',
+      one: 'Connecté · 1 fichier arrive',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cameraStatePreviews => 'Connecté · aperçus en cours';
+
+  @override
+  String get cameraStateDownloadsPaused => 'Connecté · fichiers en pause';
+
+  @override
+  String get cameraStateReadingCard => 'Connecté · lecture de la carte';
+
+  @override
   String get searchingHint =>
       'Vérifiez que l\'appareil est allumé et que WiFiSync est lancé.';
 
@@ -901,7 +921,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get liveSyncing => 'Synchronisation depuis l\'appareil';
 
   @override
-  String get livePaused => 'En pause : en attente du Wi-Fi de l\'appareil';
+  String get livePaused => 'En attente de l\'appareil';
+
+  @override
+  String get liveHeld => 'En pause';
 
   @override
   String liveCount(int done, int total) {
@@ -1213,7 +1236,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String obCameraFirmware(String firmware, String first, String second) {
-    return 'Firmware $firmware, dans ses deux versions internes ($first et $second). Chacune a son propre paquet WiFiSync.';
+    return 'Firmware $firmware, dans ses deux versions internes ($first et $second).';
   }
 
   @override
@@ -1238,8 +1261,14 @@ class AppLocalizationsFr extends AppLocalizations {
   String get obInstallTitle => 'Installer WiFiSync sur l\'appareil';
 
   @override
-  String get obInstallBody =>
-      'Depuis le téléphone : dans l\'onglet Mods, ajoutez WiFiSync dans « Vos fichiers .mod ». Il s\'efface quand vous éteignez l\'appareil (un redémarrage le retire) : ajoutez-le à nouveau la fois suivante. Ou installez-le depuis un ordinateur.';
+  String obInstallBody(String mod) {
+    return 'Depuis le téléphone : dans l\'onglet Mods, cochez « $mod », puis touchez Installer. Il s\'efface quand vous éteignez l\'appareil (un redémarrage le retire) : installez-le à nouveau la fois suivante. Ou installez-le depuis un ordinateur.';
+  }
+
+  @override
+  String obInstallBodyComputer(String model) {
+    return 'Depuis un ordinateur, avec le Mod Manager : le téléphone ne sait pas encore installer de mods sur votre $model.';
+  }
 
   @override
   String get obInstall1Title => 'Installer le Mod Loader';
@@ -1473,27 +1502,18 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String obBuildMismatch(
-    String cameraBuild,
-    String packageBuild,
-    String target,
-  ) {
-    return 'En USB, l\'appareil indique la version interne $cameraBuild, mais le WiFiSync qu\'il a fait tourner en dernier était fait pour la $packageBuild : il ne s\'allumera pas. Installez le paquet de la version $cameraBuild (cible $target).';
+  String obBuildMismatch(String cameraBuild, String packageBuild) {
+    return 'En USB, l\'appareil indique maintenant la version interne $cameraBuild ; WiFiSync a tourné en dernier sur la $packageBuild. WiFiSync n\'est pas encore fait pour la version $cameraBuild : il ne s\'allumera pas.';
   }
 
   @override
-  String obBuildMismatchNoPackage(String cameraBuild, String packageBuild) {
-    return 'En USB, l\'appareil indique la version interne $cameraBuild, mais le WiFiSync qu\'il a fait tourner en dernier était fait pour la $packageBuild : il ne s\'allumera pas. Aucun paquet WiFiSync n\'existe encore pour la version $cameraBuild.';
-  }
-
-  @override
-  String obInstallPackage(String build, String target) {
-    return 'Votre appareil est en version interne $build : prenez le paquet WiFiSync fait pour elle (cible $target).';
+  String obInstallPackage(String build) {
+    return 'Votre appareil est en version interne $build : WiFiSync est fait pour elle.';
   }
 
   @override
   String obInstallPackageAny(String firmware, String first, String second) {
-    return 'Le firmware $firmware existe en deux versions internes : $first, et $second, celle qu\'installe la mise à jour publique de Sony. Chacune a son paquet WiFiSync : prenez celui de la version de votre appareil.';
+    return 'Sur cet appareil, WiFiSync est fait pour le firmware $firmware, dans ses deux versions internes ($first et $second). Vérifiez la version du firmware dans le menu de l\'appareil.';
   }
 
   @override
@@ -1508,7 +1528,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String obCompatBody(String cameras) {
-    return 'WiFiSync, le mod qui envoie les photos à l\'app, n\'existe pour l\'instant que pour ces boîtiers : $cameras.';
+    return 'WiFiSync, le mod qui envoie les photos à l\'app, n\'existe pour l\'instant que pour ces boîtiers : $cameras.';
   }
 
   @override
@@ -2811,4 +2831,210 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get modKnowUsbStreamingTest => 'Diagnostic seulement.';
+
+  @override
+  String cardOnCamera(int count) {
+    return 'Sur votre appareil · $count';
+  }
+
+  @override
+  String get cardHint =>
+      'Touchez une photo pour la retoucher. Restez appuyé pour la télécharger.';
+
+  @override
+  String get badgeOnCamera => 'APPAREIL';
+
+  @override
+  String get badgeOnPhone => 'TÉLÉPHONE';
+
+  @override
+  String cardTileOnPhone(String name) {
+    return '$name, sur le téléphone';
+  }
+
+  @override
+  String get filterAll => 'Tout';
+
+  @override
+  String get filterNotOnPhone => 'Pas encore sur le téléphone';
+
+  @override
+  String get filterRaw => 'RAW';
+
+  @override
+  String get filterJpeg => 'JPEG';
+
+  @override
+  String get filterProtected => 'Protégées';
+
+  @override
+  String get filterAllDays => 'Tous les jours';
+
+  @override
+  String get cardNoMatch => 'Aucune photo ici.';
+
+  @override
+  String get downloadAll => 'Télécharger tous les fichiers';
+
+  @override
+  String get cardEdit => 'Retoucher';
+
+  @override
+  String get cardDownloadJpeg => 'Télécharger le JPEG';
+
+  @override
+  String get cardDownloadRaw => 'Télécharger le RAW';
+
+  @override
+  String get cardDownloadBoth => 'Télécharger les deux';
+
+  @override
+  String get cardDownloadPhoto => 'Télécharger la photo';
+
+  @override
+  String cardSizeEta(String size, String eta) {
+    return '$size · $eta';
+  }
+
+  @override
+  String get cardOnPhone => 'Cette photo est sur votre téléphone.';
+
+  @override
+  String get cardAsked =>
+      'Téléchargement demandé. Elle arrive dès que possible.';
+
+  @override
+  String get cardCameraOff =>
+      'Rallumez l\'appareil pour la voir en grand ou la télécharger.';
+
+  @override
+  String cardQueued(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Téléchargement de $count fichiers.',
+      one: 'Téléchargement de 1 fichier.',
+      zero: 'Rien à télécharger.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cardQueuedCameraOff =>
+      'Elle se téléchargera quand l\'appareil sera rallumé.';
+
+  @override
+  String get badgeSmallPreview => 'PETIT APERÇU';
+
+  @override
+  String get cardSmallPreview =>
+      'L\'appareil n\'a qu\'un petit aperçu de ce JPEG. Téléchargez-le pour le voir en grand.';
+
+  @override
+  String batchTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Télécharger $count photos ?',
+      one: 'Télécharger 1 photo ?',
+      zero: 'Télécharger ?',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String batchBody(String size, String eta) {
+    return '$size en tout, $eta.';
+  }
+
+  @override
+  String batchBodyNoSpeed(String size) {
+    return '$size en tout.';
+  }
+
+  @override
+  String get batchNote =>
+      'Chaque aperçu est remplacé par le vrai fichier. Vous pouvez mettre en pause ou annuler à tout moment.';
+
+  @override
+  String get batchPairs => 'Pour les photos prises en RAW+JPEG';
+
+  @override
+  String get pickBoth => 'Les deux';
+
+  @override
+  String get batchAction => 'Télécharger';
+
+  @override
+  String dlTitle(int done, int total) {
+    return 'Téléchargement des fichiers : $done sur $total';
+  }
+
+  @override
+  String dlPausedTitle(int done, int total) {
+    return 'En pause : $done fichiers sur $total';
+  }
+
+  @override
+  String get dlPause => 'Pause';
+
+  @override
+  String get dlResume => 'Reprendre';
+
+  @override
+  String get dlCancel => 'Annuler';
+
+  @override
+  String get dlCancelled =>
+      'Arrêté. Les fichiers déjà téléchargés restent sur votre téléphone.';
+
+  @override
+  String previewsComing(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Récupération des aperçus : encore $count',
+      one: 'Récupération des aperçus : encore 1',
+      zero: 'Récupération des aperçus : c\'est fini',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String cardReading(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Lecture de la carte de l\'appareil : $count photos trouvées',
+      one: 'Lecture de la carte de l\'appareil : 1 photo trouvée',
+      zero: 'Lecture de la carte de l\'appareil…',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cardOldWifiSync =>
+      'Votre appareil a une ancienne version de WiFiSync : les photos arrivent en entier, comme avant.';
+
+  @override
+  String get editorFetchingFull =>
+      'Récupération de la photo complète depuis l\'appareil. L\'export démarre dès son arrivée.';
+
+  @override
+  String get dlPausedNote =>
+      'Les fichiers complets attendent. Les aperçus continuent d\'arriver.';
+
+  @override
+  String syncStepFailed(String error) {
+    return 'Un problème : $error. L\'app réessaie.';
+  }
+
+  @override
+  String cardFailedLine(String names) {
+    return 'Téléchargement impossible : $names. Restez appuyé sur la photo pour réessayer.';
+  }
+
+  @override
+  String get editorPausedFull =>
+      'Les téléchargements sont en pause. Reprenez-les pour récupérer la photo complète et l\'exporter.';
 }

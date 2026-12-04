@@ -1,0 +1,547 @@
+# ILCE-7M3 4.04 av-cam.bin: sensor window records, EE frame-rate commands, MMIO gaps
+
+Static, offline work. No camera, USB or QEMU run was involved. Nothing from the
+firmware image is stored in the repository: only offsets, addresses and
+dimensions.
+
+## Input identity
+
+| Item | Value |
+| --- | --- |
+| Image | `av-cam.bin`, 18,449,784 bytes |
+| SHA-256 | `e1b0f84e8323005a34b43de6dd0083fca712d2c654f0d9716512e0a54631bbe7` (the image `docs/avcam-map-a7m3/` maps) |
+| Source | FAT12 partition `nflasha3` (`/system`) of a read-only full dump of a retail ILCE-7M3 on 4.04, read with a host-side FAT12 reader. The same bytes come from Sony's 4.04 updater (`0700_part_image/dev/nflasha3`). |
+| Addressing | ORIL base `0x635c6000`; `VA = 0x635c6000 + file offset`; on the camera `PA = VA - 0x60000000` |
+| ISA | ARM/Thumb-2 (BIONZ X), as `tools/research/avcam_a7m3_phase3.py` assumes |
+
+Reproduce:
+
+```bash
+python -m tools.research.avcam_a7m3_fe_windows <av-cam.bin>
+python -m unittest tests.test_avcam_a7m3_fe_windows
+```
+
+`python -m tools.research.avcam_indexer index <av-cam.bin> --out <dir>` on the
+same image gives the denominators `docs/avcam-map-a7m3/` publishes (57,567
+candidate functions, 322 commands, 759 tags, 177 MMIO pages).
+
+## 1. Front-end sensor window records
+
+Observation. 30 records of `0x540` bytes start at VA `0x63e0a318` (file
+`0x844318`). Each record starts with window descriptors of ten little-endian
+`u16`:
+
+`read_w, read_h, org_x, org_y, valid_w, valid_h, off_x, off_y, out_w, out_h`
+
+with `off + out <= read` and `out <= valid <= read` in every record. The first
+descriptor of each record:
+
+| # | VA | read | valid | offset | out | out aspect |
+| ---: | --- | --- | --- | --- | --- | ---: |
+| 0 | `0x63e0a318` | 3040x340 | 3032x336 | 4,12 | 3024x320 | 9.450 |
+| 1 | `0x63e0a858` | 1248x1146 | 1244x1136 | 0,16 | 1238x1124 | 1.101 |
+| 2 | `0x63e0ad98` | 2720x2852 | 2720x2828 | 0,28 | 2714x2820 | 0.962 |
+| 3 | `0x63e0b2d8` | 1056x732 | 1048x708 | 12,36 | 1024x684 | 1.497 |
+| 4 | `0x63e0b818` | **6048x4064** | 6024x4024 | 12,44 | **6000x4000** | 1.500 |
+| 5 | `0x63e0bd58` | 1952x1112 | 1936x1096 | 8,24 | 1920x1080 | 1.778 |
+| 6 | `0x63e0c298` | 1248x1146 | 1248x1136 | 6,16 | 1242x1124 | 1.105 |
+| 7 | `0x63e0c7d8` | **6048x4064** | 6024x4024 | 12,44 | **6000x4000** | 1.500 |
+| 8 | `0x63e0cd18` | 1216x1112 | 1216x1096 | 8,24 | 1208x1080 | 1.119 |
+| 9 | `0x63e0d258` | 2016x578 | 2012x574 | 6,6 | 2000x570 | 3.509 |
+| 10 | `0x63e0d798` | 3168x3426 | 3168x3392 | 12,42 | 3156x**3376** | 0.935 |
+| 11 | `0x63e0dcd8` | 1344x942 | 1324x880 | 6,66 | 1312x872 | 1.505 |
+| 12 | `0x63e0e218` | 2016x1146 | 2012x1136 | 6,16 | 2000x1124 | 1.779 |
+| 13 | `0x63e0e758` | 1216x1112 | 1216x1096 | 0,24 | 1208x1080 | 1.119 |
+| 14 | `0x63e0ec98` | 2016x578 | 2012x574 | 6,6 | 2000x570 | 3.509 |
+| 15 | `0x63e0f1d8` | **4032x2976** | 3960x2648 | 12,186 | **3936x2624** | 1.500 |
+| 16 | `0x63e0f718` | 2176x2208 | 2176x2176 | 12,40 | 2164x2160 | 1.002 |
+| 17 | `0x63e0fc58` | 2016x808 | 2012x802 | 6,8 | 2000x798 | 2.506 |
+| 18 | `0x63e10198` | 2208x2208 | 2200x2176 | 0,40 | 2188x2160 | 1.013 |
+| 19 | `0x63e106d8` | 2016x808 | 2012x802 | 6,8 | 2000x798 | 2.506 |
+| 20 | `0x63e10c18` | 2752x2852 | 2752x2828 | 6,28 | 2746x2820 | 0.974 |
+| 21 | `0x63e11158` | 1344x406 | 1324x382 | 6,28 | 1312x374 | 3.508 |
+| 22 | `0x63e11698` | 2016x4056 | 2008x4024 | 4,44 | 2000x4000 | 0.500 |
+| 23 | `0x63e11bd8` | 1344x406 | 1324x382 | 6,28 | 1312x374 | 3.508 |
+| 24 | `0x63e12118` | 2016x4056 | 2008x4024 | 4,44 | 2000x4000 | 0.500 |
+| 25 | `0x63e12658` | 1344x564 | 1324x532 | 6,36 | 1312x524 | 2.504 |
+| 26 | `0x63e12b98` | 3200x3426 | 3176x3392 | 0,42 | 3164x**3376** | 0.937 |
+| 27 | `0x63e130d8` | 1344x2822 | 1320x2648 | 4,186 | 1312x2624 | 0.500 |
+| 28 | `0x63e13618` | 2016x1350 | 2012x1340 | 6,14 | 2000x1332 | 1.502 |
+| 29 | `0x63e13b58` | **4032x2976** | 3960x2648 | 12,186 | **3936x2624** | 1.500 |
+
+The following descriptors in each record (`+0x14`, `+0x28`, `+0x3c`) are
+crops of the same readout (for record 4: `6024x4024 -> 6000x4000`,
+`6028x4024 -> 6000x4000`, `1736x1126 -> 1728x1118`).
+
+Inference (not yet tied to a code path):
+
+- Records 4 and 7 are the full-frame 3:2 still readout: the whole active area
+  `6048x4064` (origin row 32) is read and `6000x4000` is published. This is
+  the widest window in the table, and the open-gate 3:2 reference.
+- Records 15 and 29 are the APS-C (1.5x) 3:2 still readout, `4032x2976 ->
+  3936x2624`, starting at row 174.
+- Records 10 and 26 publish 3376 lines, the 16:9 height of a 6000-pixel-wide
+  frame (`6000 * 9 / 16 = 3375`). They are the only 3376-line windows and are
+  the 16:9 movie candidates. Their horizontal values (3156/3164) are not
+  6000/2 and are probably not pixels; the unit is open.
+- Records 22/24 (`2000x4000`) and 27 (`1312x2624`) keep the full still height
+  at one third of the width: the 1/3 horizontal sub-sampled variants of the
+  full-frame and APS-C still windows.
+- Records 5, 12 and 28 (1920x1080, 2000x1124, 2000x1332) are live-view or HD
+  windows; records 9, 14, 17, 19, 21, 23, 25 (aspect 2.5 to 3.5) look like
+  short AF / high-frame-rate readouts.
+
+So the 16:9 movie windows use 3376 of the 4024 valid lines, and an open-gate
+3:2 movie mode would need a window with the record 4 geometry
+(`read_h 4064`, `valid_h 4024`) on the movie path. No movie record in this
+table has it.
+
+Open:
+
+- No literal or GOT pointer holds `0x63e0a318` or any record start; the table is
+  reached through a computed base. The indexing function is not located yet.
+- The sensor class is `Camera::Imager::IMX410::C_ImagerCtrl_IMX410` (type name
+  at `0x63f02ca4`; `ImagerDrvParam_IMX410` at `0x63f02cd1`). Note: the `2B`
+  domain title in `avcam_progress.md` says IMX284, the ILCE-6400 sensor; the
+  ILCE-7M3 image carries IMX410 classes.
+- The pages `0xfc0b0000`-`0xfc0be000` are written by `0x637a7e1c`,
+  `0x637a8060` and `0x637a8b8c` (the imager/DFE window, see section 3); whether
+  these functions copy the records above into the front end is not checked.
+
+## 2. EE (live-view) frame-rate mode commands
+
+Observation. Four `av_command_table` entries carry a one-byte request at
+`msg + 8` into words of the LiroSeq parameter block at `0x645ff774`:
+
+| Command | Handler | Checker (`LiroSeq ParamCheckErr@%s[...]`) | Field | Word |
+| --- | --- | --- | --- | --- |
+| `0x40E1` | `0x63be1590` | `0x63be97a0` `ee_frate_mode_req` | `+0xb4` | `0x645ff828` |
+| `0x410D` | `0x63be1558` | `0x63be97d4` `ee_frate_mode_req_hi_speed` | `+0xb8` | `0x645ff82c` |
+| `0x40EB` | `0x63be1520` | `0x63be9808` `ee_frate_mode_by_hdmi` | `+0xbc` | `0x645ff830` |
+| `0x40EC` | `0x63be14e8` | `0x63be983c` `ee_frate_mode_by_evf` | `+0xc0` | `0x645ff834` |
+
+- Each handler logs `SET_EE_FRAME_RATE_MODE_BY_EVF[%d]` (and the HDMI,
+  still and still-hi-speed variants) through the `FW:` logger `0x6396abc0`
+  when the byte at `+0x32` of the object behind GOT slot `0x647582ac` is set,
+  and returns 1.
+- Each checker calls `0x63be5844` (returns the block at `0x645ff774`) and
+  compares the stored word with the new request byte.
+- The four words are 0 in the image (`.data`).
+- No other reader of these four words was found. The scans covered direct
+  `ldr [rX,#off]` after every PC-relative base in `0x645ff4a0..0x645ff834`, and
+  after all 275 `bl` call sites of the two getter thunks that return
+  `0x645ff774` (`0x63be5764`, `0x63be5844`; shape `ldr r0,[pc]; add r0,pc; bx lr`).
+  Only the four checkers read the words. The consumer probably copies the block
+  (`ldm`/memcpy) or indexes it with a register. Open.
+
+Relation to the rear-panel 60 fps work: the panel/EVF live-view rate request
+reaches av-cam as command `0x40EC` (by EVF) and `0x40E1` / `0x410D` (still
+live view). A QEMU write watchpoint on guest PA `0x045ff828`-`0x045ff837`,
+with Display Quality toggled from the menu, will show which value each panel
+setting sends and lead to the consumer.
+
+## 3. `sony-a7m3` MMIO gaps against the 177 av-cam pages
+
+Static heuristic over `emulators/qemu-a6400/qemu-overlay` at
+`origin/main` `36653406`: a page counts as modelled when the overlay names an
+address in it or maps a range over it. This is a lower bound on coverage
+(device bases computed at run time are missed); confirm with a `-d unimp`
+run before modelling anything.
+
+- 99 of 177 pages are named or mapped by a device.
+- 42 pages sit only inside a plain read-back register file
+  (`cxd90014-regfile`): `cxd90045.imager` `0xfc000000`+`0x200000` (34 pages,
+  among them `0xfc0b0000`-`0xfc0be000`), `clkgen-f28` (`0xf2801000`,
+  `0xf2806000`), `f35-cfg` (`0xf3502000`, `0xf3503000`, `0xf3506000`) and
+  `f388-cfg` (`0xf388c000`-`0xf388e000`). Writes read back; status bits,
+  busy flags and interrupts do not exist there.
+- 36 pages reach only `cxd90045.unmodelled` / `unassigned`:
+
+  `0xf07c2000 0xf2007000 0xf2913000 0xf292b000 0xf3002000 0xf3003000
+  0xf300c000 0xf300d000 0xf3011000 0xf3014000 0xf3015000 0xf30ad000
+  0xf3102000 0xf3103000 0xf3111000 0xf3114000 0xf3115000 0xf3405000
+  0xf3408000 0xf3442000 0xf3443000 0xf3480000 0xf3580000 0xf3851000
+  0xf3951000 0xf3a50000 0xf3a51000 0xf4001000 0xf4004000 0xf4005000
+  0xf500e000 0xf50a0000 0xf50b0000 0xf50c0000 0xf8cd9000 0xfb89d000`
+
+  Busiest referencing functions: `0x63773824` (`0xf3851000`, `0xf3951000`,
+  `0xf3a50000`, `0xf3a51000`, register strides of `0x100`), `0x6397c3ce` /
+  `0x6397c86a` / `0x6397cd42` (`0xf3003000`, `0xf3011000`, `0xf3014000`,
+  `0xf3103000`, `0xf3111000`, `0xf3114000`, offsets `+0x18c`/`+0x198`/`+0xa00`),
+  `0x63a19b4c` / `0x63a194a8` / `0x63a19870` (`0xf2806000`, `0xf3405000`,
+  `0xf3408000`, `0xf3442000`, `0xf388c000`-`0xf388e000`) and `0x63aa1c82`
+  (`0xf50a0000`/`0xf50b0000`/`0xf50c0000`, `+0x80`-`+0x8c`).
+
+How this relates to the 64.40 % in `avcam_progress.md`: that figure is a
+static mapping score. 168 of the 177 MMIO pages stay `DECOMPILED` because
+`avcam_a7m3_phase3.verify_mmio` needs a referencing function that returns from
+a zero-stub Unicorn replay with at least one access to the page. Callee stubs
+for the functions listed above (and register models with read values that let
+the polling loops exit) are what moves pages to `SPEC_READY`; the other weights
+are commands (96.02 %, 290/322 already `SPEC_READY`), tags (224 `UNMAPPED`) and
+candidate functions (7,703 `UNMAPPED`).
+
+## 4. Cross-check with slicey64/a7iii
+
+[slicey64/a7iii](https://github.com/slicey64/a7iii) at commit `4a2910769f`
+(`GPL-3.0`; see [RELATED_REPOSITORIES.md](../RELATED_REPOSITORIES.md)) maps the
+same image independently. Its repository was read only, none of its tools were
+run, and nothing of its text or code is copied here. Each point below was
+re-derived from the local bytes.
+
+| Upstream claim | Local check |
+| --- | --- |
+| `av_command_table` at `0x64739ca0`, 322 entries; names from the firmware's strings | Same table (file `0x1173ca0`, first entry `0x4000`). Its names for `0x40E1`/`0x40EB`/`0x40EC`/`0x410D` match section 2 (`SET_STILL_EE_FRAME_RATE_MODE`, `SET_EE_FRAME_RATE_MODE_BY_HDMI`, `SET_EE_FRAME_RATE_MODE_BY_EVF`, `SET_STILL_HI_SPEED_EE_FRAME_RATE_MODE`) |
+| One LiroSeq parameter block at `0x645ff774`, reached through getter `0x63be5844` | Same; a second getter `0x63be5764` returns it too |
+| Receiver V-total base `0x1296` (4758) — but see section 6: in `rt_t18` 0x1296/0x0e96 are line periods (µs × 256), not line counts | `movw r1/r1/ip, #0x1296` at `0x63b7536c`, `0x63b7539c`, `0x63b75414` |
+| V-total baseline `+0x1000` in `FUN_63b652d0` | `add.w r1,r1,#0x1000` at `0x63b65f48`/`0x63b66126` and `add.w r2,r2,#0x1000` at `0x63b65f5e`/`0x63b6613c`; the upstream byte list (`0x63b65f4a`/`0x63b65f60`/`0x63b66128`/`0x63b6613e`) addresses each instruction's immediate byte. `FUN_63b652d0` (4,982 bytes) has one caller, `0x63b7081c`; it calls `0x63b74f28` twice and `0x63b74e18` six times |
+| Runtime V-total tables `rt_t18` `0x641fece8`, `rt_t40` `0x641ff674` are built at mode init | Zero in the image (consistent). In QEMU they are built at boot by `0x635ca230`, not by `FUN_63b652d0`; entries 8/9 hold 4758/3734/3478 (section 5) |
+| 4K output 3840x2160 at `0x63de8ed8`; output raster H455 x V3300 at `0x63e21120` | Same values; `0x63e21120` is the sensor HMAX/VMAX record of mode 19 (47.952 Hz), not an output raster (section 6) |
+| 3376-line capture height in the `size_rows` block `0x63e22044` | 3376 sits at `+0x3c` (`0x63e22080`) and `+0x88` (`0x63e220cc`) of that block, not at its first word |
+
+How it fits section 1 (inference): the 16:9 movie windows (records 10/26) read
+3426 lines, inside a receiver V-total of 3734. The full-frame 3:2 window
+(record 4) reads 4064 lines, more than 3734. So a movie mode using that window
+cannot complete a frame under the stock V-total. This matches the upstream
+account of the open-gate freeze: frame 1 never completes and the next start
+misfires.
+
+Upstream reports that on the camera its RAM patch of the `+0x1000`
+immediates reverted while a data byte patched in the same pass persisted (its
+test18). The QEMU `sony-a7m3` machine offers a test bench without that limit.
+Patch the immediates in a copy of the emulator's `av-cam.bin` input, enter movie
+mode, then read `rt_t18`/`rt_t40` with `pmemsave` at guest PA `0x041fece8` /
+`0x041ff674` (`VA - 0x60000000`). That shows
+whether the generator follows the patch, before anyone writes camera RAM.
+
+The same upstream kit predicts that `/usr/lib/libJiritsu.so`,
+`/usr/lib/libsencore.so`, `/usr/codec/vcd_firmware.bin`,
+`/usr/share/pmbp/DeviceInfo.xml` and `/system/av-cam.bin` on a 4.04 body equal
+the update's files. All five SHA-256 values match its expected values in our 4.04
+partition dump (`nflasha15`/`nflasha3`), so that check needs no service mode. Its `DmmConfig.bin` prediction (`/setting`) stays open: the dump excludes
+`/setting` by policy.
+
+## 5. QEMU V-total bench
+
+Inputs:
+- `tools/research/avcam_a7m3_vtotal_bias.py` writes a new file. It never
+  modifies its source.
+- It accepts only the pinned 4.04 image.
+- It checks that each of the four sites decodes as `add.w rX, rX, #0x1000`.
+- It re-encodes the immediate as `0x1000 + bias` and checks the round trip.
+
+With the default `--bias 0x140` (+320, the upstream test18 value), only the imm8
+byte of each instruction changes (`0x80` → `0x8a`). The four bytes are
+`0x63b65f4a`, `0x63b65f60`, `0x63b66128` and `0x63b6613e`. Output SHA-256:
+`377617ba91631f805ad02d03d75ab724df9d3d82187b885da4161235d2f4017b`.
+
+`emulators/qemu-a6400/run.sh` gains `AVCAM_VTOTAL_BIAS=<bias>`, a declared
+stimulus and not a fix:
+- All hash gates, `IDT_CAM` included, still check the original packaged
+  av-cam.
+- Only the run-directory copy loaded at PA `0x035c6000` is patched.
+- The receipt is written to `vtotal-bias.json`.
+
+Where the generator runs (static): `FUN_63b652d0` has one caller, `0x63b7081c`.
+That function has 11 callers, among them still-capture paths
+(`0x63bd3c68` ← `0x63b91f00`, `EC_CaptureRaw_DSLRGP.cpp`; `0x63bd3cd8` ←
+`0x6391ce2c`, `RawDevInit`). So the generator is probably not movie-only, and
+the live-view shooting screen already reached in E0796 may build `rt_t18`.
+
+Procedure:
+1. Run A: the E0796 live-view recipe (base + F01 + `IMAGER_THERMISTOR=1
+   DFE_DDR_LP=1 IDT_CAM DFE_DRAM_MR8=0x1F IDT_REG_READBACK=1`). Use the TCG
+   trace plugin with a probe at PA `0x03b652d0`, to record whether the generator
+   ran.
+2. At the shooting screen, run HMP `pmemsave 0x041fece8 0x208 rt_t18.bin` (10 ×
+   0x34-byte entries) and `pmemsave 0x041ff674 0x208 rt_t40.bin`.
+3. Run B: the same with `AVCAM_VTOTAL_BIAS=0x140`.
+
+Reading the results:
+
+| Result | Meaning |
+| --- | --- |
+| Both dumps zero | The generator did not run; the test needs movie mode |
+| A has 3734 (`0x0e96`); B has `0x0e96 + 0x140` | The generator follows the code patch; on the camera, the revert seen in test18 is what blocks it |
+| A and B equal and non-zero | V-total comes from another path; re-check the chain |
+
+### Result (2026-12-03, runs `run17A`/`run17B`, QEMU 11.1.3 + overlay)
+
+Both runs used the E0796 live-view recipe plus `DFE_DRAM_MR8=0x1F`, with a
+cold boot and the first-boot wizard replayed over HMP. Both reached the P
+shooting screen with live-view bars and no kernel fault. The TCG plugin
+(`tools/tcg_trace.c`) had exact-PC probes at `0x63b652d0` (`gen`) and
+`0x63b7081c` (`caller`), plus a write watch on VA `0x641fece8..0x641ff87c`.
+Run B added `AVCAM_VTOTAL_BIAS=0x140`; HMP `xp` at the shooting screen read
+`f501 518a` at PA `0x03b65f48` and `0x03b66126`, so the patch was in RAM.
+
+[C] Observed:
+- `rt_t18` and `rt_t40` are built during boot, before any movie mode.
+  All 1308 watched writes come from one function, `0x635ca230`. It computes
+  each field in VFP double precision and stores it with `vstr`, the first at
+  `0x635ca29e`. Its caller chain is `0x637b5b14` ← `0x637b4a90` (string
+  `calcDrvParamWithArg ZAF Skip`).
+- `rt_t18` holds ten 0x34-byte entries. Entries 8 and 9 start with `0x1296`
+  (4758) and `0x0e96` (3734) and carry `0x0d96` (3478) at `+0x2a`: the same
+  values upstream read on the camera. Entries 0..7 start with `0x0fab`/`0x0bab`
+  (4011/2987), the same 0x400 apart.
+- `0x63b7081c` ran 619 times (607 from return address `0x63bb7229`).
+  `FUN_63b652d0` (`0x63b652d0`) ran **0** times in both runs.
+- With the bias in RAM, `rt_t18` and `rt_t40` are byte-identical between A and B
+  (`cmp` clean, 0x208 bytes each).
+
+[I] Reading: at least in still live view, the 3734 V-total in `rt_t18` is
+computed by `0x635ca230` from driver parameters. It does not pass through the
+`add.w #0x1000` sites. That alone explains why upstream's test18 saw `rt_t18`
+unchanged, whether or not its code bytes reverted on the camera. Whether
+`FUN_63b652d0` runs in movie mode, and what it writes there (receiver
+registers rather than `rt_t18`?), stays open: QEMU has not reached movie mode
+on this body. The lever to study next is the input of `0x635ca230`: the byte
+table reached through `r5`, and the double constants in its VFP chain.
+
+## 6. What the `rt_t18` words are: line period and VMAX
+
+Run `run17C` was a short boot with probes on the `0x635ca230` call site
+(`0x637b5bc6`), after its first helper call (`0x635ca250`), and on
+`0x63ced8da`. It read the builder's inputs for all 47 modes. Every input
+pointer lands in the image, and the bytes read at runtime equal the file's
+bytes. Tool: `tools/research/avcam_a7m3_sensor_timing.py`.
+
+| Input | Address | Content |
+| --- | --- | --- |
+| Context | `0x641fec38` | `+0x18` = `0x641fece8` (output), `+0x24` = C, `+0x28` = D, `+0x30`/`+0x34` = per-mode tables |
+| Mode timing A | `0x63e20f58 + n * 0x18` | `u32 hmax` (sensor clocks per line), `u32 vmax` (lines per frame), `u32`, `u32 hmax2` |
+| Descriptor D | `0x63e22724 + n * 0x24` | `u8` at +1 = 2 for every mode (lines per stored unit) |
+| Clock C | `0x63e4e79c` | `u16 72, 72, 2173, 2350`; 72 = sensor clock in MHz |
+
+`0x63ced8da` returns `hmax / 72` µs. `0x635ca230` then stores, at entry
+`0x641fece8 + n * 0x34`:
+- `+0x04`: `ceil(256 * 2 * hmax / 72)`, the period of two sensor lines in
+  1/256 µs;
+- `+0x00`: `+0x04` plus `256 * D.h4 / C.h0`. With `D.h4` = 288 and `C.h0` = 72,
+  that adds 4 µs = 0x400 (the descriptor's `+0x08` half-word is a multiplier, 1 here);
+- `+0x08`: `256 * D.h2 / C.h0` = 256 × 36 / 72 = 0x80 (0.5 µs);
+- `+0x18`/`+0x1a`: `vmax / 2`.
+
+[C] For all ten dumped entries, `+0x04` and `+0x18` equal these formulas exactly.
+`+0x04 / 256 * +0x18` is the frame period: 59.94, 119.88, 239.76 and 252.10 Hz.
+
+So **3734 (`0x0e96`) is not a line count**. It is 14.586 µs, the period of two
+lines at HMAX 525 (mode 8, 59.94 Hz, VMAX 2288). The sibling `0x1296` (4758)
+is that period plus 4 µs (1024/256). The match with `0x1296` literals in
+`FUN_63b74f28` is a numeric coincidence of value, not a data path.
+
+Selected modes (all 47 in the tool output):
+
+| n | A record | HMAX | VMAX | Frame rate |
+| --- | --- | --- | --- | --- |
+| 0, 5, 6, 16 | `0x63e20f58`… | 420 | 2860 | 59.94 |
+| 8, 13, 14, 17 | `0x63e21018`… | 525 | 2288 | 59.94 |
+| 18, 21, 24 | `0x63e21108`… | 455 | 2640 | 59.94 |
+| **19**, 22, 25 | **`0x63e21120`**, `0x63e21168`, `0x63e211b0` | **455** | **3300** | 47.952 (2 × 23.976) |
+| 26 | `0x63e211c8` | 440 | 2730 | 59.94 |
+| 28 | `0x63e211f8` | 525 | 2860 | 47.952 |
+| 30–32 | `0x63e21228`… | 1120 | 4500 | 14.286 |
+| 33, 34 | `0x63e21270` | 637 | 4500 | 25.118 |
+| 35–37 | `0x63e212a0`… | 1120 | 3260 | 19.720 |
+
+Mode 19 is the camlog line upstream quotes for the open-gate freeze
+(`DrvSgc0Start … H455,V3300`). Its record `0x63e21120` is the one upstream
+called the "output raster". It is the sensor HMAX/VMAX pair of that movie mode,
+and its `rt_t18` entry is at `0x641ff0c4` (`+0x04` = `0x0ca4`, 12.64 µs).
+
+[I] For the open-gate question this moves the lever:
+- The frame length in lines for the H455/V3300 mode is the constant VMAX
+  word at `0x63e21124` (with the same pair at `0x63e2116c` and `0x63e211b4`).
+  This is data in the image, not code.
+- `rt_t18` is built from it at boot. A change to the record after boot does not
+  reach `rt_t18` unless the builder runs again.
+- Readout of a taller window at the same HMAX needs a larger VMAX, which
+  lowers the frame rate (3300 → 4064 lines would give ~38.9 Hz).
+- Whether the sensor registers and the receiver take VMAX from this record or
+  from `rt_t18` is not established. The next QEMU bench is to patch
+  `0x63e21124` in a copy, as `AVCAM_VTOTAL_BIAS` does for code, and watch
+  `rt_t18` entry 19 and the DFE/SGC register writes.
+
+### VMAX data bench (2026-12-03, runs `run17D0`/`run17D1`)
+
+Setup:
+- `tools/research/avcam_a7m3_vmax_patch.py` writes a copy with per-mode VMAX
+  words changed (pinned image only; each target must hold VMAX > 1).
+- `run.sh` gains `AVCAM_MODE_VMAX=19=4064`. Like `AVCAM_VTOTAL_BIAS`, it
+  patches only the run-directory copy and writes a receipt; the two options
+  cannot be combined.
+- Both runs were short cold boots without the wizard. They used the
+  live-view recipe and a read watch on the whole table A
+  (`0x63e20f58..0x63e213c0`). At about 170 s, `pmemsave` dumped the full
+  47-entry array (`0x041fece8`, 0x98c bytes).
+- HMP `xp` in `run17D1` read `0x00000fe0` (4064) at `0x63e21124`.
+
+[C] Observed:
+- Readers of table A: in both runs, 1313 reads from 24 PCs, all inside the
+  boot-time builders `0x63ced75a`, `0x63ced824`, `0x63ced8da`, `0x635ca230` and
+  `0x635ca440`. Each mode is read once. Nothing else read the table up to the
+  language screen.
+- With mode 19 at VMAX 4064, only entry 19 (`0x641ff0c4`) changed, in 9 bytes:
+  `+0x18`/`+0x1a` 1650 → 2032 (VMAX/2), `+0x10` 1649 → 2031, and `+0x24`
+  `0x0051762b` → `0x00645239`. The other 46 entries and every other byte of
+  entry 19 are identical, including the `+0x04` line period `0x0ca4`.
+- `+0x24` is the frame period in 1/256 µs: 20854.2 µs (47.952 Hz) → 25681.2 µs
+  (38.94 Hz).
+
+[I] The record → `rt_t18` data path is confirmed. A data patch of `0x63e21124`
+made before the builder runs changes the mode-19 frame length and nothing else.
+QEMU has not reached the movie mode, so this bench cannot say whether the DFE/SGC
+receiver and the sensor registers then follow entry 19. That needs movie-mode
+entry in the emulator, or a read of entry 19 on a camera.
+
+### Live-view consumer and movie entry (2026-12-03, runs `run17E0`, `run17F0`/`run17F1`)
+
+[C] Movie button and card (run17E0):
+- The a6400 MOVIE input (host key `r`, GPIO P0.10) also works on the ILCE-7M3.
+  Without a card, the stock dialog reads "No memory card. Cannot record movie.
+  Slot 1".
+- The card is a fresh SDHC FAT32 image made with `qemu_media create-sdhc`,
+  inserted over QMP with `sd-attach`. It mounts (`[MMCD_IOCTL_MOUNT] END`,
+  `mmca10: p1`) and the slot-1 icon turns orange. 90 s later, MOVIE still shows
+  the same no-card dialog, so recording, and hence movie-mode entry, was not
+  reached. Formatting the card in the camera menu is the untried next step.
+
+[C] Readers of `rt_t18` in live view (run17E0, read watch on the whole array):
+- Entry 18 (HMAX 455, VMAX 2640, 59.94 Hz) is read 58,267 times, entry 5
+  5,903 times and entry 0 342 times. Every other entry is read 14 times.
+- The bulk reader is `0x63ced4f2..0x63ced50c` inside `0x63ced432`. That function
+  maps a mode id to an index (`0x63cecfe6`) and fills a capture-parameter block
+  from six per-mode tables reached through `[this+0x270]` vtable `+0x14..+0x2c`.
+  The `rt_t18` entry lands at `+0xa8`. It then calls `this` vtable `+0xec`.
+- So the P live view on this emulator runs mode 18, the HMAX-455 family that
+  mode 19 also belongs to.
+
+[C] Mode-18 VMAX bench (run17F0 stock, run17F1 `AVCAM_MODE_VMAX=18=3300`):
+- Both runs reached live view without faults. A probe after the copy
+  (`0x63ced50a`, deref `r5+0xa8`) shows the patched values in every copy: VMAX/2
+  1320 → 1650 and frame period `0x00412b56` → `0x0051762b` (16683 → 20854 µs).
+- A physical watch on `0xfc000000..0xfc200000` (72,038 writes in F0) found the
+  same 3773 registers written in both runs. Only four differed: frame or
+  sequence counters `0xfc088380` and `0xfc088398`, and buffer pointers
+  `0xfc0a5158` and `0xfc0a6158`.
+- No write in that window carries HMAX/VMAX values (455, 910, 2640, 1320).
+
+[I] Superseded by the next subsection: the search above looked for raw
+HMAX/VMAX values, but SGC0 stores them minus one and packed into one word.
+In F0/F1 (no card) `0xfc0a1120` was written only at boot, with the mode-0 word
+`0x01a30b2b`, so the mode-18 patch could not change it. With a card inserted,
+live view re-programs it with mode-18 timing (`run17J1`, below).
+
+### SGC0 timing register (2026-12-03, runs `run17I0`/`run17I1`)
+
+[S] Static chain (Thumb, 4.04 image):
+- `0x638e4d60` (string "Sync DrvSgc0Start Error %d") calls `DrvSgc0Start`
+  `0x63d25e78` with `r1 = 0x64326dc4`, the global capture-parameter block that
+  `0x63ced432` fills.
+- `DrvSgc0Start` calls `0x637a4738(block, …)`. That function reads
+  `H = u16 [block+0x38]` and `V = u16 [block+0x3c]`. If `u16 [block+0x18]` is
+  non-zero, `V` is multiplied by it. It then calls `0x63ce9128(sgc, H, V, …)`.
+- `0x63ce9128` passes `V − 1` to `0x63ce8e62` and `H − 1` to `0x63ce8e74`.
+  Both setters do a read-modify-write of the DrvSGC0 register `0xfc0a1120`:
+  - `0x63ce8e62` inserts `V − 1` into bits 0–13 (`bfi #0, #14`; store at pc
+    `0x63ce8e70`);
+  - `0x63ce8e74` inserts `H − 1` into bits 16–29 (`bfi #16, #14`; store at pc
+    `0x63ce8e82`).
+- So `0xfc0a1120 = ((HMAX − 1) << 16) | (VMAX − 1)`, with 14 bits per field.
+- These are the only two branch-and-link callers of the setters. The only
+  callers of `0x63ce9128` are `0x637a4778` (this path) and `0x63ce630a`.
+
+[C] Probe runs: first-boot wizard; probes at `0x637a4738` (block dump) and
+`0x63ce9128`; physical watch on `0xfc0a1100..0xfc0a1200`:
+- The write happens only after the first-boot wizard. A boot without the wizard
+  waits at the language screen and never starts SGC0.
+- Stock (`run17I0`): `DrvSgc0Start` runs twice with block `0x64326dc4`. In both
+  calls `+0x18 = 1`, `+0x38 = 420` and `+0x3c = 2860`. `0x63ce9128` gets
+  `H = 0x1a4` and `V = 0xb2c`, and the register ends at `0x01a30b2b`.
+  The two calls differ only in byte `+0x0a` of the block (`07`, then `05`).
+- `run17I1` (`AVCAM_MODE_VMAX=0=3000`, receipt `mode-vmax.json`):
+  - the first call carries `+0x3c = 3000`;
+  - `0x63ce9128` gets `V = 0xbb8`;
+  - the register is written `0x01a30bb7`, exactly the patched mode 0
+    `(420 − 1, 3000 − 1)`;
+  - the second call (byte `+0x0a = 05`) still carries 2860 and writes
+    `0x01a30b2b` back.
+  Modes 5, 6 and 16 share mode 0's H420/V2860, so the second call is one of
+  those modes. Which one is not identified.
+
+[I] This is a causal link from the per-mode timing record
+(`0x63e20f58 + n * 0x18`) through the capture-parameter block to an imager
+register. On this emulator SGC0 runs on a timing sequence built from HMAX/VMAX
+(the emulator's `cxd90045.imager` device accepts the write). Whether the real
+IMX sensor's own VMAX is this register, or is sent over the sensor serial link
+from the same block, is still open. The movie modes (19 and the other
+HMAX-455 modes) were not reached, so their write was not observed.
+
+### Card, movie recording and live-view SGC0 (2026-12-03, runs `run17J0`/`run17J1`)
+
+[C] Getting MOVIE to start (`run17J0`, stock image; first-boot wizard; fresh
+4 GiB SDHC image hot-attached over QMP; probes as in `run17I*`):
+- The camera menu lists the virtual card as **Slot 2**. Format → Slot 1 is greyed
+  out and Slot 2 is selectable.
+  - Format → Slot 2 → Enter shows "Formatting memory card...".
+  - The guest logs `emmc_trim() failed` three times, then a re-mount
+    (`mmca10: p1`).
+  - The image now holds the camera's own tree: `PRIVATE/SONY/SONYCARD.IND`,
+    `PRIVATE/M4ROOT/...`, `PRIVATE/AVCHD/BDMV/...` and `AVF_INFO/...`.
+- Rec. Media Settings → Prioritize Rec. Media starts at Slot 1. That is why
+  earlier runs showed "No memory card. Cannot record movie. Slot 1". After
+  switching it to Slot 2, the shooting screen shows the slot-2 icon and 440 shots.
+- MOVIE with the default XAVC S HD 60p 50M shows "Cannot record in this recording
+  setting ... SDXC Class10 or UHS-I/UHS-II ... Slot 2".
+- After switching to File Format AVCHD, Record Setting 60i 17M (FH), MOVIE starts
+  recording. The OSD shows `REC`, `AVCHD 60i FH`, slot 2, 33 min left, and audio
+  meters.
+  - The counter stays at `0:00`, and no clip is written to `STREAM`.
+  - Stopping clears the whole OSD to the green background.
+  - So the recording pipeline does not run on this emulator. AVCHD on this area
+    setting offers 60i only.
+
+[C] SGC0 during live view and movie start:
+- With the card in, `DrvSgc0Start` → `0x63ce9128` runs about 320 times in J0
+  (109 in J1). Except for the boot calls, every call carries `H = 455`,
+  `V = 2640` (block byte `+0x0a = 03`), i.e. the mode-18 timing. The register
+  reads `0x01c60a4f`.
+  - Between calls the register reads back `0x00800080`, then the setters write
+    `0x00800a4f`, then `0x01c60a4f`.
+  - The press of MOVIE (AVCHD 60i) causes one more call with the same 455/2640.
+    In this setting, movie and live view use the same sensor timing.
+- `run17J1` (`AVCAM_MODE_VMAX=18=3300`, same steps up to card attach, no menu):
+  every live-view call carries `V = 0xce4` (3300), and the register is written
+  `0x01c60ce3` 109 times. The boot calls still write the mode-0 word
+  `0x01a30b2b`.
+
+[I] So SGC0's line/frame counts follow the per-mode record of whichever mode
+is active:
+- mode 0 at boot;
+- mode 18 in P live view and in AVCHD 60i recording.
+
+Patching record `n` changes the register for mode `n` (two modes tested, two
+results). The live-view re-programming is seen only in runs with a card.
+Card admission restarts the capture pipeline, as on the ILCE-7RM4A
+([E0816](../evidence/0816-ilce-7rm4a-sd-slot-1-and-2-admitted-with-live-view-prerequisites.md)),
+which would explain why. This was not isolated.
+
+Mode 19 (47.952 Hz) needs a 24p setting: XAVC S 24p, which asks for an SDXC
+card, or AVCHD 24p, which needs a 50/24p area setting. Neither was reached here.
+
+## Next boundary
+
+1. Reach a 24p movie setting to observe mode 19 on SGC0 (expected
+   `(455 − 1, 3300 − 1)` = `0x01c60ce3`). Two routes: an SDXC-sized virtual card
+   that the camera formats as exFAT, so that XAVC S 24p is accepted; or an area
+   setting that offers AVCHD 24p. Then find the sensor serial-link writer that
+   reads the same block (`0x64326dc4` `+0x38`/`+0x3c`), and map block byte
+   `+0x0a` (07/05/03) to modes.
+2. Find the function that indexes the record table (`0x63e0a318 + n * 0x540`)
+   and map `n` to the movie/still modes; the `0xfc0bxxxx` writers are the first
+   candidates.
+3. QEMU watchpoint on `0x045ff828`-`0x045ff837` while changing Display Quality,
+   to find the EE frame-rate consumer.
+4. `-d unimp` run of `sony-a7m3` to confirm the 36 unmodelled pages, then
+   behaviour models for the ones on the boot path.
