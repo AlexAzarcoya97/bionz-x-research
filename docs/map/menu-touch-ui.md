@@ -4,7 +4,7 @@
 
 - **Scope:** Camera menu tree, WidgetSystem, original selection/activation, resource and sprite captures, menu .uxc containers and the touch prototypes up to the live MTF2 touch mod.
 - **Evidence span:** see record index; last reviewed 2026-12-01.
-- **Deep review:** 0 of 60 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 0 of 62 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -89,7 +89,7 @@ Current knowledge:
 
 - **C16** `OFFLINE` Across ZV-E10 2.03, ILCE-6400 2.00, and ILCE-6400A 1.01, libObj.so exports GEN_CacheInsImg::GEN_CacheInsImg() (144 B, contains 04f5ae76 = add.w r6, r4, #0x15c), ux::core::GraphicsImage::sys_getInternalObject(void*) (52 B, contains a069 = ldr r0, [r4, #0x18]), and ux::wgtsys::WidgetBase::onAnimate() (6 B, 80b500af80bd) with identical sizes and struct-offset encodings at body-specific VMAs (0x001527DD / 0x00403BB5 / 0x001435FD, 0x0064114D / 0x006422E1 / 0x00602291, 0x0062C8AB / 0x0060666B / 0x005ED743). PAS_MenuListTab and PAS_MenuListPopup reside only in viewUnified2.so on ILCE-6400 2.00 and ILCE-6400A 1.01, whereas ZV-E10 2.03 spans viewUnified2.so, viewUnified3.so, and viewUnified4.so. ([E0812](../evidence/0812-zve10-plugin-cxd90045-cross-body-contract-verification.md))
 
-## Record index (60 files)
+## Record index (62 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -154,4 +154,6 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E2764](../evidence/2764-ilce-6400a-e0679-identity-table-and-menu-touch-port-sites.md) | 2026-11-30 | ILCE-6400A 1.01: E0679's library identity table does not match the firmware, and two Menu Touch port sites differ from the ILCE-6400 ports |  | Corrects [E0679](../evidence/0679-ilce-6400a-mod-loader-v2-and-mods-port.md) (`0679-ilce-6400a-mod-loader-v2-and-mods-port.md`), |
 | [E9319](../evidence/9319-viewunified2-v2a-panel-aspect.md) | 2026-12-02 | viewUnified2.so V2A panel-aspect: pattern singleton, display-pattern selector, 16:9 flag, shooting-info factory, both V2A imports and the two tag strings |  | E0754's converter-table attribution is superseded. The converter at `0x2CC9B0` uses `0x785158`. |
 | [E9377](../evidence/9377-viewunified2-v2b-movie-rec-and-hlg.md) | 2026-12-03 | ILCE-6400 Movie REC layout bindings and HLG diagnostics |  |  |
+| [E9400](../evidence/9400-viewunified2-v2a-display-device-control.md) | 2026-12-04 | viewUnified2.so V2A: CmnViewDisplayDeviceControl singleton, LCD/EVF toggle, EVF popup status, concurrent HDMI/USB mode management |  |  |
+| [E9401](../evidence/9401-viewunified2-batch-export-disassembly.md) | 2026-12-05 | viewUnified2.so batch export disassembly: 1,941 exports promoted across all 10 shards |  |  |
 | [a6400-menu-inventory.md](../evidence/notes/a6400-menu-inventory.md) |  | Inventory of All Original Sony a6400 (ILCE-6400) Menu Items and Their Functions |  | 3. **Distortion Comp.:** Geometric lens distortion correction (Auto / Off). |

@@ -53420,8 +53420,14 @@
     "9399-a6700-runctl-p0-p2-acceptance-determinism-and-plugin-icount-fix.md": [
       "qemu-a6700"
     ],
+    "9400-viewunified2-v2a-display-device-control.md": [
+      "menu-touch-ui"
+    ],
     "9401-a6700-m0-view-vtable-and-first-screen-open-path.md": [
       "qemu-a6700"
+    ],
+    "9401-viewunified2-batch-export-disassembly.md": [
+      "menu-touch-ui"
     ],
     "9402-a6700-m0-boot-screen-gates-g1-g7b-all-hit-only-clear-draw.md": [
       "qemu-a6700"
