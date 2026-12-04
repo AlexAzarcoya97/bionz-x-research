@@ -874,6 +874,8 @@
       ],
       "anchor": "hardware-live.md#sys-camera-memory",
       "active_claims": [
+        "C55",
+        "C56",
         "C18",
         "C34",
         "C43"
@@ -3475,7 +3477,9 @@
         "C39",
         "C40",
         "C41",
-        "C9108"
+        "C9108",
+        "C42",
+        "C46"
       ],
       "inactive_claims": [
         "C18"
@@ -3612,7 +3616,8 @@
         "C997",
         "C998",
         "C37",
-        "C40"
+        "C40",
+        "C46"
       ],
       "inactive_claims": []
     },
@@ -3775,6 +3780,31 @@
       "anchor": "mods.md#mod-focus-bracket-a7c",
       "active_claims": [
         "C21"
+      ],
+      "inactive_claims": []
+    },
+    "mod.ram-app-runtime": {
+      "area": "mods",
+      "name": "External RAM-only app runtime (Arcade)",
+      "kind": "module",
+      "address": null,
+      "aliases": [
+        "Arcade.mod",
+        "Arcade 8.2.5.7",
+        "ARC1 package",
+        "RAM app runtime"
+      ],
+      "anchor": "mods.md#mod-ram-app-runtime",
+      "active_claims": [
+        "C42",
+        "C43",
+        "C44",
+        "C45",
+        "C46",
+        "C47",
+        "C48",
+        "C49",
+        "C50"
       ],
       "inactive_claims": []
     },
@@ -17066,6 +17096,13 @@
     ],
     "E0758": [
       {
+        "area": "hardware-live",
+        "kind": "claim",
+        "id": "C55",
+        "file": "0758-codec10-high-bit-depth-cortex-a5-codec.md",
+        "status": "verified-physical"
+      },
+      {
         "area": "imaging-pipeline",
         "kind": "claim",
         "id": "C22",
@@ -17761,6 +17798,13 @@
     ],
     "E0802": [
       {
+        "area": "mods",
+        "kind": "claim",
+        "id": "C46",
+        "file": "0802-bm-blockers-phase-a-8257-profile-live-picker-hardening.md",
+        "status": "verified-offline"
+      },
+      {
         "area": "qemu-a6400",
         "kind": "claim",
         "id": "C931",
@@ -18318,6 +18362,13 @@
         "id": "C40",
         "file": "0822-a6400-8257-physical-hardware-filmsims-and-mlv2-post-menu-fix.md",
         "status": "verified-physical"
+      },
+      {
+        "area": "mods",
+        "kind": "claim",
+        "id": "C46",
+        "file": "0822-a6400-8257-physical-hardware-filmsims-and-mlv2-post-menu-fix.md",
+        "status": "verified-offline"
       },
       {
         "area": "qemu-a6400",
@@ -38079,6 +38130,13 @@
     ],
     "E9248": [
       {
+        "area": "mods",
+        "kind": "claim",
+        "id": "C42",
+        "file": "9248-cp8-8257-libobj-mapping-and-aslr-anchor.md",
+        "status": "verified-physical"
+      },
+      {
         "area": "qemu-a6700",
         "kind": "claim",
         "id": "C67",
@@ -45648,6 +45706,20 @@
         "file": "external-a6000-emulator/README.md"
       },
       {
+        "area": "hardware-live",
+        "kind": "claim",
+        "id": "C55",
+        "file": "external-ram-app-runtime-retail-200/README.md",
+        "status": "verified-physical"
+      },
+      {
+        "area": "hardware-live",
+        "kind": "claim",
+        "id": "C56",
+        "file": "external-ram-app-runtime-retail-200/README.md",
+        "status": "inference"
+      },
+      {
         "area": "mods",
         "kind": "claim",
         "id": "C07",
@@ -45732,6 +45804,81 @@
         "status": "verified-offline"
       },
       {
+        "area": "mods",
+        "kind": "claim",
+        "id": "C42",
+        "file": "external-ram-app-runtime-retail-200/README.md",
+        "status": "verified-physical"
+      },
+      {
+        "area": "mods",
+        "kind": "claim",
+        "id": "C43",
+        "file": "external-ram-app-runtime-retail-200/README.md",
+        "status": "verified-physical"
+      },
+      {
+        "area": "mods",
+        "kind": "claim",
+        "id": "C44",
+        "file": "external-ram-app-runtime-retail-200/README.md",
+        "status": "verified-physical"
+      },
+      {
+        "area": "mods",
+        "kind": "claim",
+        "id": "C45",
+        "file": "external-ram-app-runtime-retail-200/README.md",
+        "status": "verified-physical"
+      },
+      {
+        "area": "mods",
+        "kind": "claim",
+        "id": "C46",
+        "file": "external-ram-app-runtime-retail-200/README.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "mods",
+        "kind": "claim",
+        "id": "C47",
+        "file": "external-ram-app-runtime-retail-200/README.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "mods",
+        "kind": "claim",
+        "id": "C48",
+        "file": "external-ram-app-runtime-retail-200/README.md",
+        "status": "inference"
+      },
+      {
+        "area": "mods",
+        "kind": "claim",
+        "id": "C49",
+        "file": "external-ram-app-runtime-retail-200/README.md",
+        "status": "inference"
+      },
+      {
+        "area": "mods",
+        "kind": "claim",
+        "id": "C50",
+        "file": "external-ram-app-runtime-retail-200/README.md",
+        "status": "inference"
+      },
+      {
+        "area": "mods",
+        "kind": "frontier",
+        "id": "F03",
+        "file": "external-ram-app-runtime-retail-200/README.md"
+      },
+      {
+        "area": "mods",
+        "kind": "hazard",
+        "id": "H01",
+        "file": "external-ram-app-runtime-retail-200/README.md"
+      },
+      {
         "area": "qemu-a6400",
         "kind": "claim",
         "id": "C25",
@@ -45764,6 +45911,15 @@
         "id": "C17",
         "file": "notes/ilce-7rm3a-qemu.md",
         "status": "verified-offline"
+      }
+    ],
+    "ilce6400-fw200-8257-macos-patch-notes": [
+      {
+        "area": "mods",
+        "kind": "claim",
+        "id": "C42",
+        "file": "notes/ilce6400-fw200-8257-macos-patch-notes.md",
+        "status": "verified-physical"
       }
     ],
     "integration-validation": [
@@ -53805,6 +53961,10 @@
       "mods"
     ],
     "external-open-gate-retail-200/README.md": [
+      "mods"
+    ],
+    "external-ram-app-runtime-retail-200/README.md": [
+      "hardware-live",
       "mods"
     ],
     "external-slog3-ext-retail-200/README.md": [

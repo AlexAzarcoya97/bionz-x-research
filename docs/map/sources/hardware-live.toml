@@ -6,7 +6,7 @@
 area = "hardware-live"
 title = "Live hardware observations and peripheral contracts"
 scope = """
-Read-only observations of the physical ILCE-6400: GPIO, bus power, HDMI/CEC, touch input, display/OSD, GPES BAR, MISCREG and the /dev/mem safety boundary, lens interface."""
+Read-only observations of the physical ILCE-6400: GPIO, bus power, HDMI/CEC, touch input, display/OSD, GPES BAR, MISCREG and the /dev/mem safety boundary, lens interface, Linux memory headroom with Sony running."""
 evidence_span = "E0068-E0075, E0084, E0297-E0298, E0313-E0314, E0647-E0649"
 reviewed = "2026-11-26"
 records = [
@@ -37,6 +37,7 @@ records = [
   "E2290",
   "E2291",
   "E2172:avcam-live-msc",
+  "external-ram-app-runtime-retail-200/*",
 ]
 deep_reviewed = [
   "E0068",
@@ -154,6 +155,20 @@ kind = "device"
 name = "ILCE-6400 boot memory layout"
 aliases = ["mem=1G@0", "memrsv=704M@0x14000000:uc"]
 summary = "Kernel command line and physical memory reservations of the live body, including the reserved first MiB and the DRAM windows."
+
+[[claim]]
+id = "C55"
+entities = ["sys.camera-memory"]
+status = "verified-physical"
+text = "With Sony's UI running on ILCE-6400 8.2.5.7, MemFree was 1,404-6,460 kB at 12 readings and MemFree + Inactive(file) 37,956-53,804 kB. In a RAM app session that ended with an 82 s doomgeneric app, that sum fell from 44,780 kB at the app's start to a session minimum of 35,040 kB and MemFree to 1,112 kB, with no failure. The 8.2.5.7 updater's kernel command line file (/setting/kemco.txt) sets page_alloc.minkb=128 lokb=1024 hikb=1280; this body's live command line was not read."
+evidence = ["doc:external-ram-app-runtime-retail-200/README.md", "E0758"]
+
+[[claim]]
+id = "C56"
+entities = ["sys.camera-memory"]
+status = "inference"
+text = "On 8.2.5.7 with Sony running, MemFree stays small by the kernel's page_alloc thresholds and the inactive file page cache is the reserve: under an app's load MemFree stayed near 1 MB while MemFree + Inactive(file) fell by about 9.7 MB, so the kernel reclaimed page cache. The logs hold no Cached value or reclaim counter."
+evidence = ["doc:external-ram-app-runtime-retail-200/README.md"]
 
 [[entity]]
 id = "proc.osal-uipc"
