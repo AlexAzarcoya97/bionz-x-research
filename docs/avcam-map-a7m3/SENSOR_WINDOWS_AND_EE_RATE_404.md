@@ -751,7 +751,7 @@ Setup:
   on the fact that the emulated sensor never answers. The register names are
   not established.
 
-### Where the shutter words come from (2026-12-04, runs `run18F`-`run18J`)
+### Where the shutter words come from (2026-12-04, runs `run18F`-`run18L`)
 
 [S] Static disassembly of the 4.04 `av-cam.bin` gives the packet path for the
 sensor register writes:
@@ -801,28 +801,43 @@ and `0x637b29b4` and dumped `p[0..0x20]`:
 - The first recording frames pass 0x334 (820) and 0x2ca (714) before 771.
 - So the value arrives already computed in the caller's struct.
 
-[S] The struct at `obj + 0x6c4` is filled by `0x63bcf8fc`, called at
-`0x63911238` with the output block at `sp + 0x19c` and the struct pointer in it
-at `+0x08`:
-- `u16 out[0]` is the result of `0x63bbecdc`, fed by `0x63bbec64`. `0x63bbec64`
-  returns a 16-bit count: a constant divided by `[r5 + 0x134]`, times
-  `[r5 + 0x15d]`.
-- `0x63b63bdc` turns the exposure word `[obj + 0x9d2]` into a duration. It
-  works from `0x1000 − x` and is called with `0x1000` and 256,000,000
-  (`0x0f424000`). `0x635dff40` then divides the result by `[r5 + 0x134]`.
-- At `0x63bcf9ea`: `shutter = uxth(out[0] − exposure)`. The result is clamped to
-  at least `u16 [r5 + 0x144]`, stored at `[r5 + 0x16c]`, and 20 bytes from there
-  are copied to `obj + 0x6c4`.
+[C] The static caller `0x6391127e` is not the live path. `run18K0` (stock 24p)
+probed `0x63bcf8fc`, the routine that fills `obj + 0x6c4` at `0x63911238`, and
+`0x63bbec64`, which it calls. Neither ran once during boot, live view or
+recording.
 
-[I] Reading of this chain:
-- `out[0]` is the frame length in lines (VMAX) and the subtracted term is the
-  exposure in lines. That makes `0x0005`/`0x000b` a start-of-exposure line
-  counted back from the end of the frame.
-- This fits the numbers. In the dark bars scene the auto exposure sits near
-  the slowest 24p speed. The stock frame gives `3300 − 3293 = 7`. The patched
-  frame keeps the same line time and exposure: `4064 − 3293 = 771`.
-- The meaning of `[r5 + 0x134]` (a clock-per-line or line-period term) and of
-  the constant in `0x63bbec64` has not been checked against the mode table.
+[C] `run18L` (patched mode 19) probed the entries of the two wrappers and
+watched `0x6462a970..0x6462a990`, the struct passed for `0x000b`:
+- Live view and recording reach both wrappers through tail calls:
+  - `0x637b2554` from the call at `0x6393c8a6` (return address `0x6393c8ab`),
+    via `0x638e41b0`;
+  - `0x637b257c` from the call at `0x6394f914` (return address `0x6394f919`),
+    via `0x638e41e0`.
+- The structs carry the same values as in `run18J` (4 in live view, 771 in
+  recording).
+- The `0x000b` struct at `0x6462a97e` is written only by the ARM copy routine
+  around `0x63ad2b1c`/`0x63ad2c18` (a `memcpy`).
+
+[S] Static disassembly of the `0x0005` caller:
+- Before the call at `0x6393c8a6`, the function copies 20 bytes from the
+  pointer at `[r6 + 0x28]` into its stack struct (`sp + 0x20`), at
+  `0x6393c798`-`0x6393c7ac`.
+- It then only adjusts a few fields (`+0x04`, `+0x06`, `+0x08`, `+0x09`) on
+  some flag paths.
+- So the shutter value arrives in a parameter block from further upstream.
+  Where it is computed has not been found.
+
+[I] Reading of the numbers, without the code:
+- The stock frame gives `3300 − 7 = 3293` and the patched frame
+  `4064 − 771 = 3293`. The line time is the same in both. This fits a
+  start-of-exposure line counted back from the end of the frame: frame lines
+  minus an unchanged exposure of 3293 lines. In the dark bars scene the
+  exposure sits near the slowest 24p speed.
+- `AVCAM_MODE_VMAX=19=4064` patches only the VMAX field of the mode-19 entry in
+  the mode table (`0x63e20f58 + n * 0x18`). The word follows it one for one, so
+  whatever computes it takes the frame length from that table entry, directly
+  or through a copy. This is a causal link (patch → value), not a located
+  read.
 
 [C] Live view to 24p, the 132 changed registers (`run18D` stock against
 `run18E` patched, same interval):
@@ -851,10 +866,10 @@ answers, the window cannot be read from the register values.
 1. Mode 19 is observed on SGC0, stock (`run18A`) and patched (`run18C`). On
    the sensor link (`run18D`/`run18E`) VMAX itself is never sent; the shutter
    words `0x0005`/`0x000b` move with it. Next:
-   - `0x0005`/`0x000b` = frame lines − exposure lines, computed at
-     `0x63bcf9ea` (`run18J`). Next, confirm that `0x63bbec64` takes VMAX from
-     the record or mode table; a probe there with `AVCAM_MODE_VMAX` would
-     settle it;
+   - `0x0005`/`0x000b` follow the mode-table VMAX one for one (frame lines −
+     3293 exposure lines). The value reaches the sensor driver precomputed, in
+     a parameter block that `0x6393c798` copies from `[r6 + 0x28]`. Next: probe
+     `0x6393c798` for the block address, then watch it to find the producer;
    - the readout window is not readable from the 132 changed registers (see
      above); the `0x003d`-`0x004a` group (3836 → 3924) is the first candidate;
    - repeat with a taller-window candidate (VMAX 4064 plus window registers)
