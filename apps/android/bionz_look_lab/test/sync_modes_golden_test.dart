@@ -1,8 +1,10 @@
 // Golden screenshots of the camera's card in the app, for design review:
-// its previews in the gallery, the hold sheet, "Download all files" with
-// Pause and Cancel, the editor on a preview, and the plain lines (camera
-// off, waiting for the camera, failed step). Synthetic photos only
-// (test/assets/sample_photos, TEST ASSET). macOS only, like the others.
+// the gallery as one library by day (at rest, downloading, paused, empty,
+// camera away), the Downloads sheet (one file at a time, three at once with
+// the developer setting, nothing on its way, a file that did not arrive),
+// the photo sheet, "Download all", the editor on a preview. Synthetic
+// photos only (test/assets/sample_photos, TEST ASSET). macOS only, like the
+// others.
 //
 // Regenerate:  flutter test --update-goldens test/sync_modes_golden_test.dart
 @Tags(['golden'])
@@ -14,6 +16,7 @@ import 'dart:io';
 import 'package:bionz_look_lab/main.dart';
 import 'package:bionz_look_lab/models/card_models.dart';
 import 'package:bionz_look_lab/models/sync_models.dart';
+import 'package:bionz_look_lab/ui/camera_status.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -84,10 +87,15 @@ Future<void> _pumpApp(
   _Window w,
   ModesSyncBridge bridge, {
   String language = 'en',
+  bool filesAtOnce = false,
 }) async {
   _window(tester, w);
   await tester.pumpWidget(
-    BionzLookLabApp(bridge: bridge, initialLanguage: language),
+    BionzLookLabApp(
+      bridge: bridge,
+      initialLanguage: language,
+      filesAtOnceSetting: filesAtOnce,
+    ),
   );
   await tester.pumpAndSettle();
   await _settleImages(tester);
@@ -124,42 +132,65 @@ const _words = {
 Future<void> _galleryOf(WidgetTester t, String lang) =>
     _tab(t, _words[lang]!['gallery']!);
 
-final _scenes = <String, (ModesSyncBridge Function(), _Scene)>{
-  // The card as previews: marks, the editing hint, one download action.
-  'modes_gallery': (ModesSyncBridge.new, _galleryOf),
-  // "Download all files" on its way, with Pause and Cancel.
-  'modes_gallery_downloading': (
-    () => ModesSyncBridge(snapshot: modesSnapshot(downloading: true)),
-    _galleryOf,
+Future<void> _downloadsOf(WidgetTester t, String lang) async {
+  await _galleryOf(t, lang);
+  await t.tap(find.byKey(const ValueKey('downloadsButton')));
+  await t.pumpAndSettle();
+  await _settleImages(t);
+}
+
+/// "Download all" on its way: DSC01849 arriving, DSC01850 asked for alone.
+ModesSyncBridge _downloading({bool paused = false}) => ModesSyncBridge(
+  snapshot: modesSnapshot(
+    downloading: true,
+    paused: paused,
+    inflight: [arriving1849()],
   ),
-  'modes_gallery_paused': (
-    () => ModesSyncBridge(
-      snapshot: modesSnapshot(downloading: true, paused: true),
-    ),
-    _galleryOf,
-  ),
-  // Files asked for, nothing moved for a minute: no "syncing", the line
-  // says the sync waits for the camera.
-  'modes_gallery_waiting': (
-    () => ModesSyncBridge(
-      snapshot: modesSnapshot(
-        downloading: true,
-        movedAtMs: DateTime.now().millisecondsSinceEpoch - 60000,
+  card: downloadingCard(),
+);
+
+/// Three files at once (the developer setting on).
+ModesSyncBridge _threeAtOnce() => ModesSyncBridge(
+  snapshot: modesSnapshot(
+    downloading: true,
+    inflight: [
+      arriving1849(),
+      const InflightFile(
+        folder: '100MSDCF',
+        name: 'DSC01850.ARW',
+        sizeBytes: 24 * mb,
+        receivedBytes: 7 * mb,
       ),
-    ),
-    _galleryOf,
+      const InflightFile(
+        folder: '100MSDCF',
+        name: 'DSC01845.ARW',
+        sizeBytes: 24 * mb,
+        receivedBytes: 2 * mb,
+      ),
+    ],
   ),
-  // A step that failed with the camera connected, and a file set aside.
+  card: downloadingCard(),
+)..config = const SyncConfig(filesAtOnce: 3);
+
+final _scenes = <String, (ModesSyncBridge Function(), _Scene)>{
+  // At rest: one library by day, one mark per photo, what is not on the
+  // phone yet with "Download all".
+  'modes_gallery': (ModesSyncBridge.new, _galleryOf),
+  // "Download all" on its way: the card is the progress, the button's ring.
+  'modes_gallery_downloading': (_downloading, _galleryOf),
+  'modes_gallery_paused': (() => _downloading(paused: true), _galleryOf),
+  // A file that did not arrive: said plainly, never the HTTP error.
   'modes_gallery_error': (
     () => ModesSyncBridge(
       snapshot: modesSnapshot(
-        lastError: '/cfile/102MSDCF/_DSC0620.ARW HTTP 404',
-        failed: ['_DSC0620.ARW'],
+        lastError: '/cfile/100MSDCF/DSC01845.ARW HTTP 404',
+        failed: ['DSC01845.ARW'],
+        failedKeys: ['100MSDCF/DSC01845.ARW'],
       ),
     ),
     _galleryOf,
   ),
-  // The card's list still being read: the photos found so far.
+  // The card's list still being read.
   'modes_gallery_reading': (
     () => ModesSyncBridge(
       snapshot: modesSnapshot(
@@ -169,8 +200,26 @@ final _scenes = <String, (ModesSyncBridge Function(), _Scene)>{
     ),
     _galleryOf,
   ),
+  // The camera away: what is not on the phone yet still says so.
+  'modes_gallery_camera_away': (
+    () => ModesSyncBridge(snapshot: modesSnapshot(connected: false)),
+    _galleryOf,
+  ),
+  // Nothing on the phone, nothing on the card yet.
+  'modes_gallery_empty': (
+    () => ModesSyncBridge(
+      snapshot: const SyncSnapshot(
+        serviceRunning: true,
+        connectionState: 'Connected',
+        cameraId: 'a6c5b626',
+        catalog: true,
+      ),
+      card: const [],
+    ),
+    _galleryOf,
+  ),
   // Files asked for that come through the camera's queue (the owner's
-  // test of 01/12): the same bar, with Pause and Cancel.
+  // test of 01/12): the same progress, with Pause.
   'modes_gallery_queue_downloads': (
     () => ModesSyncBridge(snapshot: _queueDownloads()),
     _galleryOf,
@@ -180,7 +229,35 @@ final _scenes = <String, (ModesSyncBridge Function(), _Scene)>{
     () => ModesSyncBridge(snapshot: _queueDownloads()),
     (t, lang) async {},
   ),
-  // A RAW+JPEG pair held: Edit, then the JPEG, the RAW or both.
+  // The Downloads sheet over the gallery: one file at a time.
+  'modes_downloads_sheet': (_downloading, _downloadsOf),
+  'modes_downloads_sheet_paused': (
+    () => _downloading(paused: true),
+    _downloadsOf,
+  ),
+  // Nothing on its way.
+  'modes_downloads_sheet_empty': (
+    () => ModesSyncBridge(
+      snapshot: modesSnapshot(cardSync: const CardSyncProgress()),
+      card: [
+        for (final f in sampleCard())
+          if (!f.requested) f,
+      ],
+    ),
+    _downloadsOf,
+  ),
+  // A file that did not arrive, with Try again.
+  'modes_downloads_sheet_failed': (
+    () => ModesSyncBridge(
+      snapshot: modesSnapshot(
+        failedKeys: ['100MSDCF/DSC01845.ARW'],
+        failed: ['DSC01845.ARW'],
+      ),
+    ),
+    _downloadsOf,
+  ),
+  // A RAW+JPEG pair held: where it is, the file to download, Edit and
+  // Download side by side.
   'modes_photo_sheet': (
     ModesSyncBridge.new,
     (t, lang) async {
@@ -196,6 +273,14 @@ final _scenes = <String, (ModesSyncBridge Function(), _Scene)>{
       await _holdPhoto(t, 1848);
     },
   ),
+  // A photo on the phone: Edit only.
+  'modes_photo_sheet_on_phone': (
+    ModesSyncBridge.new,
+    (t, lang) async {
+      await _galleryOf(t, lang);
+      await _holdPhoto(t, 1844);
+    },
+  ),
   // The camera is off: the kept preview, and the line to turn it back on.
   'modes_photo_sheet_camera_off': (
     () => ModesSyncBridge(snapshot: modesSnapshot(connected: false)),
@@ -204,7 +289,7 @@ final _scenes = <String, (ModesSyncBridge Function(), _Scene)>{
       await _holdPhoto(t, 1847);
     },
   ),
-  // "Download all files": how many, how big, how long, RAW or JPEG.
+  // "Download all": how many, how big, how long, RAW or JPEG.
   'modes_batch_sheet': (
     ModesSyncBridge.new,
     (t, lang) async {
@@ -223,6 +308,11 @@ final _scenes = <String, (ModesSyncBridge Function(), _Scene)>{
       await _settleImages(t);
     },
   ),
+};
+
+/// Rendered with the developer setting "Files at once" on.
+final _devScenes = <String, (ModesSyncBridge Function(), _Scene)>{
+  'modes_downloads_sheet_three': (_threeAtOnce, _downloadsOf),
 };
 
 /// 91 files asked for, served by the camera's queue, the 62nd arriving.
@@ -248,6 +338,12 @@ const _french = {
   'modes_home_queue_downloads',
   'modes_gallery_downloading',
   'modes_gallery_paused',
+  'modes_gallery_camera_away',
+  'modes_gallery_error',
+  'modes_downloads_sheet',
+  'modes_downloads_sheet_empty',
+  'modes_downloads_sheet_three',
+  'modes_photo_sheet',
   'modes_photo_sheet_camera_off',
   'modes_batch_sheet',
 };
@@ -255,19 +351,30 @@ const _french = {
 void main() {
   if (!committedGoldensMayRun()) return;
   setUpAll(_loadFonts);
+  // The sample card's days (28 and 29 Nov 2025) read "Yesterday" and
+  // "Today", whatever the day the goldens run.
+  setUpAll(() => labClock = () => DateTime(2025, 11, 29, 18));
 
-  for (final MapEntry(key: name, value: (bridge, scene)) in _scenes.entries) {
-    testWidgets('phone $name', skip: _skip, (tester) async {
-      await _pumpApp(tester, _phone, bridge());
-      await scene(tester, 'en');
-      await _expect(_phone, name);
-    });
-    if (_french.contains(name)) {
-      testWidgets('phone fr_$name', skip: _skip, (tester) async {
-        await _pumpApp(tester, _phone, bridge(), language: 'fr');
-        await scene(tester, 'fr');
-        await _expect(_phone, 'fr_$name');
+  for (final (scenes, dev) in [(_scenes, false), (_devScenes, true)]) {
+    for (final MapEntry(key: name, value: (bridge, scene)) in scenes.entries) {
+      testWidgets('phone $name', skip: _skip, (tester) async {
+        await _pumpApp(tester, _phone, bridge(), filesAtOnce: dev);
+        await scene(tester, 'en');
+        await _expect(_phone, name);
       });
+      if (_french.contains(name)) {
+        testWidgets('phone fr_$name', skip: _skip, (tester) async {
+          await _pumpApp(
+            tester,
+            _phone,
+            bridge(),
+            language: 'fr',
+            filesAtOnce: dev,
+          );
+          await scene(tester, 'fr');
+          await _expect(_phone, 'fr_$name');
+        });
+      }
     }
   }
 
@@ -275,5 +382,10 @@ void main() {
     await _pumpApp(tester, _landscape, ModesSyncBridge());
     await _tab(tester, 'Gallery');
     await _expect(_landscape, 'modes_gallery');
+  });
+  testWidgets('landscape modes_downloads_sheet', skip: _skip, (tester) async {
+    await _pumpApp(tester, _landscape, _downloading());
+    await _downloadsOf(tester, 'en');
+    await _expect(_landscape, 'modes_downloads_sheet');
   });
 }

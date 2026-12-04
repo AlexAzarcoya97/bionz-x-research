@@ -1634,12 +1634,6 @@ abstract class AppLocalizations {
   /// **'On the camera · {count}'**
   String liveOnCamera(int count);
 
-  /// No description provided for @liveOnPhone.
-  ///
-  /// In en, this message translates to:
-  /// **'On the phone · {count}'**
-  String liveOnPhone(int count);
-
   /// No description provided for @liveTileOnCamera.
   ///
   /// In en, this message translates to:
@@ -4405,30 +4399,6 @@ abstract class AppLocalizations {
   /// **'Diagnostic only.'**
   String get modKnowUsbStreamingTest;
 
-  /// No description provided for @cardOnCamera.
-  ///
-  /// In en, this message translates to:
-  /// **'On your camera · {count}'**
-  String cardOnCamera(int count);
-
-  /// No description provided for @cardHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Tap a photo to edit it. Hold it to download it.'**
-  String get cardHint;
-
-  /// No description provided for @badgeOnCamera.
-  ///
-  /// In en, this message translates to:
-  /// **'ON CAMERA'**
-  String get badgeOnCamera;
-
-  /// No description provided for @badgeOnPhone.
-  ///
-  /// In en, this message translates to:
-  /// **'ON PHONE'**
-  String get badgeOnPhone;
-
   /// No description provided for @cardTileOnPhone.
   ///
   /// In en, this message translates to:
@@ -4444,7 +4414,7 @@ abstract class AppLocalizations {
   /// No description provided for @filterNotOnPhone.
   ///
   /// In en, this message translates to:
-  /// **'Not on phone yet'**
+  /// **'Not on phone'**
   String get filterNotOnPhone;
 
   /// No description provided for @filterRaw.
@@ -4465,12 +4435,6 @@ abstract class AppLocalizations {
   /// **'Protected'**
   String get filterProtected;
 
-  /// No description provided for @filterAllDays.
-  ///
-  /// In en, this message translates to:
-  /// **'Every day'**
-  String get filterAllDays;
-
   /// No description provided for @cardNoMatch.
   ///
   /// In en, this message translates to:
@@ -4480,7 +4444,7 @@ abstract class AppLocalizations {
   /// No description provided for @downloadAll.
   ///
   /// In en, this message translates to:
-  /// **'Download all files'**
+  /// **'Download all'**
   String get downloadAll;
 
   /// No description provided for @cardEdit.
@@ -4489,41 +4453,11 @@ abstract class AppLocalizations {
   /// **'Edit'**
   String get cardEdit;
 
-  /// No description provided for @cardDownloadJpeg.
-  ///
-  /// In en, this message translates to:
-  /// **'Download the JPEG'**
-  String get cardDownloadJpeg;
-
-  /// No description provided for @cardDownloadRaw.
-  ///
-  /// In en, this message translates to:
-  /// **'Download the RAW'**
-  String get cardDownloadRaw;
-
-  /// No description provided for @cardDownloadBoth.
-  ///
-  /// In en, this message translates to:
-  /// **'Download both'**
-  String get cardDownloadBoth;
-
-  /// No description provided for @cardDownloadPhoto.
-  ///
-  /// In en, this message translates to:
-  /// **'Download the photo'**
-  String get cardDownloadPhoto;
-
   /// No description provided for @cardSizeEta.
   ///
   /// In en, this message translates to:
   /// **'{size} · {eta}'**
   String cardSizeEta(String size, String eta);
-
-  /// No description provided for @cardOnPhone.
-  ///
-  /// In en, this message translates to:
-  /// **'This photo is on your phone.'**
-  String get cardOnPhone;
 
   /// No description provided for @cardAsked.
   ///
@@ -4548,12 +4482,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'It will download when your camera is back on.'**
   String get cardQueuedCameraOff;
-
-  /// No description provided for @badgeSmallPreview.
-  ///
-  /// In en, this message translates to:
-  /// **'SMALL PREVIEW'**
-  String get badgeSmallPreview;
 
   /// No description provided for @cardSmallPreview.
   ///
@@ -4698,6 +4626,306 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Downloads are paused. Resume them to get the full photo for the export.'**
   String get editorPausedFull;
+
+  /// No description provided for @galleryDownloads.
+  ///
+  /// In en, this message translates to:
+  /// **'Downloads'**
+  String get galleryDownloads;
+
+  /// No description provided for @galleryDownloadsLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Downloads, 1 file left} other{Downloads, {count} files left}}'**
+  String galleryDownloadsLeft(int count);
+
+  /// No description provided for @galleryCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{total, plural, =1{1 photo} other{{total} photos}} · {onPhone} on the phone'**
+  String galleryCount(int total, int onPhone);
+
+  /// No description provided for @galleryCountPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No photo on the phone yet} =1{1 photo on the phone} other{{count} photos on the phone}}'**
+  String galleryCountPhone(int count);
+
+  /// No description provided for @galleryConnected.
+  ///
+  /// In en, this message translates to:
+  /// **'Connected to {camera} · {state}{vowel, select, other{}}'**
+  String galleryConnected(String camera, String vowel, String state);
+
+  /// No description provided for @galleryStateUpToDate.
+  ///
+  /// In en, this message translates to:
+  /// **'previews up to date'**
+  String get galleryStateUpToDate;
+
+  /// No description provided for @galleryStatePreviews.
+  ///
+  /// In en, this message translates to:
+  /// **'previews coming'**
+  String get galleryStatePreviews;
+
+  /// No description provided for @galleryStateReading.
+  ///
+  /// In en, this message translates to:
+  /// **'reading the card'**
+  String get galleryStateReading;
+
+  /// No description provided for @galleryStateArriving.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 file arriving} other{{count} files arriving}}'**
+  String galleryStateArriving(int count);
+
+  /// No description provided for @galleryStatePaused.
+  ///
+  /// In en, this message translates to:
+  /// **'downloads paused'**
+  String get galleryStatePaused;
+
+  /// No description provided for @gallerySummary.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} not on the phone yet'**
+  String gallerySummary(int count);
+
+  /// No description provided for @galleryProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Downloading: {done} of {total}'**
+  String galleryProgress(int done, int total);
+
+  /// No description provided for @galleryProgressPaused.
+  ///
+  /// In en, this message translates to:
+  /// **'Paused: {done} of {total}'**
+  String galleryProgressPaused(int done, int total);
+
+  /// No description provided for @gallerySeeList.
+  ///
+  /// In en, this message translates to:
+  /// **'See the list'**
+  String get gallerySeeList;
+
+  /// No description provided for @galleryFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 file didn\'t arrive} other{{count} files didn\'t arrive}}'**
+  String galleryFailed(int count);
+
+  /// No description provided for @legendPreview.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview · on camera'**
+  String get legendPreview;
+
+  /// No description provided for @legendPreviewShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview'**
+  String get legendPreviewShort;
+
+  /// No description provided for @legendWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting'**
+  String get legendWaiting;
+
+  /// No description provided for @legendOnPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'On phone'**
+  String get legendOnPhone;
+
+  /// No description provided for @markUpNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Up next'**
+  String get markUpNext;
+
+  /// No description provided for @dayToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get dayToday;
+
+  /// No description provided for @dayYesterday.
+  ///
+  /// In en, this message translates to:
+  /// **'Yesterday'**
+  String get dayYesterday;
+
+  /// No description provided for @dayUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'No date'**
+  String get dayUnknown;
+
+  /// No description provided for @dayHeader.
+  ///
+  /// In en, this message translates to:
+  /// **'{day} · {count}'**
+  String dayHeader(String day, int count);
+
+  /// No description provided for @tileWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, waiting'**
+  String tileWaiting(String name);
+
+  /// No description provided for @tileUpNext.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, up next'**
+  String tileUpNext(String name);
+
+  /// No description provided for @tileDownloading.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, downloading, {percent} %'**
+  String tileDownloading(String name, int percent);
+
+  /// No description provided for @tileFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, didn\'t arrive'**
+  String tileFailed(String name);
+
+  /// No description provided for @dlCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {total}'**
+  String dlCount(int done, int total);
+
+  /// No description provided for @dlCountPaused.
+  ///
+  /// In en, this message translates to:
+  /// **'Paused · {done} of {total}'**
+  String dlCountPaused(int done, int total);
+
+  /// No description provided for @dlCancelAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel all'**
+  String get dlCancelAll;
+
+  /// No description provided for @dlFinishFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{The file in progress finishes first.} other{The files in progress finish first.}}'**
+  String dlFinishFirst(int count);
+
+  /// No description provided for @dlFilesAtOnce.
+  ///
+  /// In en, this message translates to:
+  /// **'Files at once'**
+  String get dlFilesAtOnce;
+
+  /// No description provided for @dlFilesAtOnceNote.
+  ///
+  /// In en, this message translates to:
+  /// **'On trial: faster only if the camera keeps up.'**
+  String get dlFilesAtOnceNote;
+
+  /// No description provided for @dlInProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Downloading · {count}'**
+  String dlInProgress(int count);
+
+  /// No description provided for @dlWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting · {count}'**
+  String dlWaiting(int count);
+
+  /// No description provided for @dlWaitingMore.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{And 1 more} other{And {count} more}}'**
+  String dlWaitingMore(int count);
+
+  /// No description provided for @dlFinishingThenPause.
+  ///
+  /// In en, this message translates to:
+  /// **'Finishes, then pauses'**
+  String get dlFinishingThenPause;
+
+  /// No description provided for @dlFailedWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'The camera couldn\'t send it'**
+  String get dlFailedWhy;
+
+  /// No description provided for @dlRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get dlRetry;
+
+  /// No description provided for @dlEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing in progress. New photos arrive as previews.'**
+  String get dlEmpty;
+
+  /// No description provided for @dlKindSize.
+  ///
+  /// In en, this message translates to:
+  /// **'{kind} · {size}'**
+  String dlKindSize(String kind, String size);
+
+  /// No description provided for @sheetPreview.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview'**
+  String get sheetPreview;
+
+  /// No description provided for @sheetOnPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'On phone'**
+  String get sheetOnPhone;
+
+  /// No description provided for @sheetStillOnCamera.
+  ///
+  /// In en, this message translates to:
+  /// **'The full file is still on the camera.'**
+  String get sheetStillOnCamera;
+
+  /// No description provided for @sheetFullOnPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'The full file is on the phone.'**
+  String get sheetFullOnPhone;
+
+  /// No description provided for @sheetFileToDownload.
+  ///
+  /// In en, this message translates to:
+  /// **'File to download'**
+  String get sheetFileToDownload;
+
+  /// No description provided for @sheetPickBoth.
+  ///
+  /// In en, this message translates to:
+  /// **'Both · {size}'**
+  String sheetPickBoth(String size);
+
+  /// No description provided for @sheetGoesFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Goes before the waiting files.'**
+  String get sheetGoesFirst;
+
+  /// No description provided for @sheetEtaGoesFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'{eta}. Goes before the waiting files.'**
+  String sheetEtaGoesFirst(String eta);
 }
 
 class _AppLocalizationsDelegate

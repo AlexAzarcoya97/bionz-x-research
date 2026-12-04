@@ -637,7 +637,8 @@ void main() {
     // Gallery lists every synced photo; long press opens the photo actions.
     await tester.tap(find.byTooltip('Gallery'));
     await tester.pumpAndSettle();
-    await tester.longPress(find.text('DSC00123'));
+    // The photos have no caption: one mark each.
+    await tester.longPress(find.byKey(const ValueKey('DSC00123.ARW')));
     await tester.pumpAndSettle();
     expect(find.text('Edit in Look Lab'), findsOneWidget);
     await tester.tapAt(const Offset(10, 10));
@@ -664,7 +665,7 @@ void main() {
     // Editor: the central button opens Save Preset and Reset.
     await tester.tap(find.byTooltip('Gallery'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('DSC00123'));
+    await tester.tap(find.byKey(const ValueKey('DSC00123.ARW')));
     await tester.pumpAndSettle();
     await tester.tap(find.byTooltip('Presets'));
     await tester.pumpAndSettle();
@@ -696,17 +697,17 @@ void main() {
     // old for the live list still shows; "All cameras" shows the live list.
     await tester.tap(find.byTooltip('Gallery'));
     await tester.pumpAndSettle();
-    expect(find.text('DSC00005'), findsNothing);
+    expect(find.byKey(const ValueKey('DSC00005.ARW')), findsNothing);
     await tester.tap(find.text('Camera a6400001 (2)'));
     await tester.pumpAndSettle();
     expect(bridge.cameraQueries.last, 'a6400001');
-    expect(find.text('DSC00005'), findsOneWidget);
-    expect(find.text('DSC00004'), findsOneWidget);
-    expect(find.text('DSC01844'), findsNothing);
+    expect(find.byKey(const ValueKey('DSC00005.ARW')), findsOneWidget);
+    expect(find.byKey(const ValueKey('DSC00004.ARW')), findsOneWidget);
+    expect(find.byKey(const ValueKey('DSC01844.ARW')), findsNothing);
     await tester.tap(find.text('All cameras (3)'));
     await tester.pumpAndSettle();
-    expect(find.text('DSC00005'), findsOneWidget);
-    expect(find.text('DSC01844'), findsOneWidget);
+    expect(find.byKey(const ValueKey('DSC00005.ARW')), findsOneWidget);
+    expect(find.byKey(const ValueKey('DSC01844.ARW')), findsOneWidget);
 
     // Settings: forgetting asks first, then forgets that camera only.
     await tester.tap(find.byTooltip('Settings'));

@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 
 import '../l10n/l10n.dart';
 import '../models/card_models.dart';
+import '../models/library.dart';
 import '../models/look_models.dart';
 import '../models/mods_models.dart';
 import '../models/sync_models.dart';
@@ -41,9 +42,14 @@ class HomeScreen extends StatefulWidget {
     required this.bridge,
     this.modsBridge,
     this.phoneModsBridge,
+    this.filesAtOnceSetting = kFilesAtOnceSetting,
   });
 
   final SyncBridge bridge;
+
+  /// The Downloads sheet shows "Files at once" (a developer setting while
+  /// the camera side is measured); without it the app keeps 1.
+  final bool filesAtOnceSetting;
 
   /// The camera for the Mods tab. When null: the read-only USB scan on
   /// Android, a [FakeModsBridge] ("cannot read the camera") elsewhere.
@@ -106,6 +112,10 @@ class _HomeScreenState extends State<HomeScreen> {
     _ => null,
   };
 
+  /// Moves whenever what the Downloads sheet shows may have changed (a
+  /// snapshot, the card read again, a thumbnail): the open sheet follows.
+  final ValueNotifier<int> _liveTick = ValueNotifier(0);
+
   final Map<String, Uint8List> _thumbCache = {};
   final Map<String, String> _thumbSig = {};
   final Set<String> _thumbLoading = {};
@@ -124,6 +134,7 @@ class _HomeScreenState extends State<HomeScreen> {
       if (!mounted) return;
       final prev = _snapshot;
       setState(() => _snapshot = snap);
+      _liveTick.value++;
       _maybeAnswerSyncNow(snap, prev);
       _prefetchThumbnails(snap.recentFiles);
       _prefetchCameraPreviews(snap.cameraTilesBeside(snap.recentFiles));
@@ -145,6 +156,7 @@ class _HomeScreenState extends State<HomeScreen> {
   void dispose() {
     _cardRefresh?.cancel();
     _sub?.cancel();
+    _liveTick.dispose();
     _mods.removeListener(_noteUsbRead);
     _mods.dispose();
     super.dispose();
@@ -193,6 +205,7 @@ class _HomeScreenState extends State<HomeScreen> {
       _catalog = results[3] as LookCatalog;
       _gradedNames = results[4] as Set<String>;
     });
+    _keepFilesAtOnce();
     _prefetchThumbnails(snap.recentFiles);
     _prefetchCameraPreviews(snap.cameraTilesBeside(snap.recentFiles));
     _refreshHistory();
@@ -227,6 +240,7 @@ class _HomeScreenState extends State<HomeScreen> {
         _cardCameraId = id;
         _cardPhotos = CardPhoto.group(files.where((f) => f.onCard));
       });
+      _liveTick.value++;
     } finally {
       _cardLoading = false;
     }
@@ -434,6 +448,57 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
+  /// "Files at once" is a developer setting while the camera side is
+  /// measured: a build without it keeps 1, whatever an earlier build saved.
+  Future<void> _keepFilesAtOnce() async {
+    if (widget.filesAtOnceSetting || _config.filesAtOnce == 1) return;
+    await _setFilesAtOnce(1);
+  }
+
+  Future<void> _setFilesAtOnce(int n) async {
+    final saved = await widget.bridge.saveConfig(
+      _config.copyWith(filesAtOnce: n),
+    );
+    if (!mounted) return;
+    setState(() => _config = saved);
+    _liveTick.value++;
+  }
+
+  /// Try again on a file that did not arrive: asked for once more, with
+  /// the files waiting.
+  Future<void> _retryFile(DownloadRow row) async {
+    final card = _card;
+    final id = _cardCameraId;
+    if (card == null || id == null) return;
+    await card.requestCardFiles(id, [row.key], urgent: false);
+    if (!mounted) return;
+    _refreshCard();
+  }
+
+  /// The Downloads sheet, over the gallery: it follows the downloads while
+  /// it is open.
+  Future<void> _openDownloads() async {
+    final controls = _downloads;
+    await showFloatingSheet<void>(
+      context,
+      builder: (ctx) => ListenableBuilder(
+        listenable: _liveTick,
+        builder: (ctx, _) => DownloadsSheet(
+          progress: BatchProgress.of(_snapshot),
+          lists: DownloadLists.of(_snapshot, _shownCardPhotos),
+          thumbFor: _cardThumbFor,
+          filesAtOnce: _config.filesAtOnce,
+          actions: DownloadsActions(
+            onPauseResume: controls?.onPauseResume ?? () {},
+            onCancelAll: controls?.onCancel ?? () {},
+            onRetry: _retryFile,
+            onFilesAtOnce: widget.filesAtOnceSetting ? _setFilesAtOnce : null,
+          ),
+        ),
+      ),
+    );
+  }
+
   /// The editor, on a camera photo's preview, wants its full file for the
   /// export: asked for on its own (first, never paused).
   void _needFullFile(SyncedFile file) {
@@ -596,6 +661,7 @@ class _HomeScreenState extends State<HomeScreen> {
       // Ignore a late answer for a version that has since been replaced.
       if (_thumbSig[slot] != sig) return;
       setState(() => _thumbCache[slot] = bytes);
+      _liveTick.value++;
     });
   }
 
@@ -978,6 +1044,7 @@ class _HomeScreenState extends State<HomeScreen> {
           onCardPhotoLongPress: _cardPhotoActions,
           onDownloadCardPhotos: _downloadCardPhotos,
           downloads: _downloads,
+          onOpenDownloads: _openDownloads,
           onRefresh: _refreshCamera,
         );
       case 3:

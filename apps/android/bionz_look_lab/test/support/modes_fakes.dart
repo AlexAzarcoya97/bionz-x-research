@@ -40,6 +40,7 @@ CardFile cardFile(
   bool preview = true,
   bool downloaded = false,
   bool requested = false,
+  bool urgent = false,
   bool? protected = false,
   int? date,
   bool queued = false,
@@ -54,6 +55,7 @@ CardFile cardFile(
   preview: preview,
   downloaded: downloaded,
   requested: requested,
+  urgent: urgent,
   protected: protected,
   queued: queued,
   phoneName: phoneName,
@@ -74,6 +76,30 @@ List<CardFile> sampleCard() => [
   cardFile(1843, 'ARW', downloaded: true, preview: false),
   cardFile(1842, 'ARW', downloaded: true),
 ];
+
+/// The sample card during "Download all": DSC01849's RAW arriving, the
+/// RAW of DSC01850 asked for alone (up next), the others waiting.
+List<CardFile> downloadingCard() => [
+  cardFile(1850, 'ARW', baseline: false, requested: true, urgent: true),
+  cardFile(1850, 'JPG', baseline: false),
+  cardFile(1849, 'ARW', baseline: false, requested: true),
+  cardFile(1848, 'JPG', protected: true, requested: true),
+  cardFile(1847, 'ARW', requested: true),
+  cardFile(1847, 'JPG', requested: true),
+  cardFile(1846, 'JPG', preview: false, requested: true),
+  cardFile(1845, 'ARW', requested: true),
+  cardFile(1844, 'ARW', downloaded: true),
+  cardFile(1843, 'ARW', downloaded: true, preview: false),
+  cardFile(1842, 'ARW', downloaded: true),
+];
+
+/// DSC01849's RAW, [share] of it on the phone.
+InflightFile arriving1849([double share = 0.62]) => InflightFile(
+  folder: '100MSDCF',
+  name: 'DSC01849.ARW',
+  sizeBytes: 24 * mb,
+  receivedBytes: (24 * mb * share).round(),
+);
 
 /// The sample camera's own photos on the phone, with their card folder.
 List<SyncedFile> sampleOnPhone() => [
@@ -99,6 +125,8 @@ SyncSnapshot modesSnapshot({
   bool downloading = false,
   String lastError = '',
   List<String> failed = const [],
+  List<String> failedKeys = const [],
+  List<InflightFile> inflight = const [],
   int? movedAtMs,
   LiveSession live = const LiveSession(),
   String activeFile = '',
@@ -120,6 +148,7 @@ SyncSnapshot modesSnapshot({
   measuredRate: 2.7 * mb,
   lastError: lastError,
   cardFailed: failed,
+  cardFailedKeys: failedKeys,
   movedAtMs: movedAtMs,
   live: live,
   activeFile: activeFile,
@@ -136,6 +165,7 @@ SyncSnapshot modesSnapshot({
         filesDone: downloading ? 3 : 0,
         bytesDone: downloading ? 72 * mb : 0,
         paused: paused,
+        inflight: inflight,
       ),
 );
 

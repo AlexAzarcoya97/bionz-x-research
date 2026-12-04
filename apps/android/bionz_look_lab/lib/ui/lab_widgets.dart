@@ -187,11 +187,15 @@ class LabChip extends StatelessWidget {
     required this.label,
     required this.selected,
     required this.onTap,
+    this.outlined = false,
   });
 
   final String label;
   final bool selected;
   final VoidCallback? onTap;
+
+  /// A hairline around it when not selected: on a white sheet.
+  final bool outlined;
 
   @override
   Widget build(BuildContext context) {
@@ -200,7 +204,12 @@ class LabChip extends StatelessWidget {
       selected: selected,
       child: Material(
         color: selected ? LabColors.accent : LabColors.surface,
-        borderRadius: Radii.xsAll,
+        shape: RoundedRectangleBorder(
+          borderRadius: Radii.xsAll,
+          side: outlined && !selected
+              ? const BorderSide(color: LabColors.line)
+              : BorderSide.none,
+        ),
         child: InkWell(
           borderRadius: Radii.xsAll,
           onTap: onTap,

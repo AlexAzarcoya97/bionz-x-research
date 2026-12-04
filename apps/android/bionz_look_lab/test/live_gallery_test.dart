@@ -495,10 +495,32 @@ void main() {
       await tester.tap(find.byTooltip('Gallery'));
       await tester.pumpAndSettle();
 
+      // One library: the camera's files on top, one mark each, the
+      // phone's photos by day below.
       expect(find.text('ON THE CAMERA · 4'), findsOneWidget);
-      expect(find.text('ON THE PHONE · 12'), findsOneWidget);
-      expect(find.byType(CameraTile), findsNWidgets(4));
-      expect(find.text('DSC01848'), findsOneWidget);
+      expect(find.text('12 photos on the phone'), findsOneWidget);
+      for (final name in [
+        'DSC01851.ARW',
+        'DSC01850.ARW',
+        'DSC01849.ARW',
+        'DSC01848.JPG',
+      ]) {
+        expect(find.byKey(ValueKey('camera:$name')), findsOneWidget);
+      }
+      expect(find.byKey(const ValueKey('DSC01844.ARW')), findsOneWidget);
+      // The session is the card's progress; the file arriving shows its share.
+      expect(find.text('Downloading: 12 of 16'), findsOneWidget);
+      expect(
+        find.descendant(
+          of: find.byKey(const ValueKey('camera:DSC01851.ARW')),
+          matching: find.text('62%'),
+        ),
+        findsOneWidget,
+      );
+      // No technical line, no uppercase tags on the photos.
+      expect(find.textContaining('DCIM/BionzLookLab'), findsNothing);
+      expect(find.text('PREVIEW'), findsNothing);
+      expect(find.text('JPG'), findsNothing);
     });
 
     testWidgets('the full file replaces its preview tile, never both', (
@@ -761,10 +783,7 @@ void main() {
 
     testWidgets('the bar in French', (tester) async {
       await _pump(tester, twoLanes(), language: 'fr');
-      expect(
-        find.text('Nouvelles prises de vue : 2 en route'),
-        findsOneWidget,
-      );
+      expect(find.text('Nouvelles prises de vue : 2 en route'), findsOneWidget);
       final older = tester
           .widget<Text>(find.textContaining('Photos plus anciennes'))
           .data!;
@@ -911,9 +930,7 @@ void main() {
       final spot = tester.getTopLeft(camera);
 
       bridge.ctrl.add(
-        stage(
-          _item(1851, state: CameraItemState.receiving, received: 0.4),
-        ),
+        stage(_item(1851, state: CameraItemState.receiving, received: 0.4)),
       );
       await tester.pumpAndSettle();
       expect(camera, findsOneWidget);
@@ -1090,7 +1107,10 @@ void main() {
 
     test('in French too', () {
       final fr = lookupAppLocalizations(const Locale('fr'));
-      expect(fr.liveUnreadable(2), startsWith("2 photos n'ont pas pu être lues"));
+      expect(
+        fr.liveUnreadable(2),
+        startsWith("2 photos n'ont pas pu être lues"),
+      );
     });
   });
 }

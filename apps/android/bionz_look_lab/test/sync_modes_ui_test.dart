@@ -1,13 +1,15 @@
-// The camera's card in the app: its previews in the gallery, a tap that
-// opens the editor, a hold for the download sheet, "Download all files"
-// with Pause, Resume and Cancel, and the plain lines for a camera off,
-// a WiFiSync without a card catalog, a failed step or file.
+// The camera's card in the app: one library by day in the gallery, one
+// mark per photo, a tap that opens the editor, a hold for the photo's sheet,
+// "Download all" with Pause, Resume and Cancel all, the Downloads sheet,
+// and the plain lines for a camera off, a WiFiSync without a card catalog,
+// a file that did not arrive.
 import 'dart:typed_data';
 
 import 'package:bionz_look_lab/main.dart';
 import 'package:bionz_look_lab/models/card_models.dart';
 import 'package:bionz_look_lab/models/sync_models.dart';
 import 'package:bionz_look_lab/screens/snapseed_editor_screen.dart';
+import 'package:bionz_look_lab/ui/camera_status.dart';
 import 'package:bionz_look_lab/ui/sync_mode_widgets.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -62,33 +64,72 @@ Future<void> _show(WidgetTester tester, Finder f) async {
   await tester.pumpAndSettle();
 }
 
+Future<void> _openDownloads(WidgetTester tester) async {
+  await tester.tap(find.byKey(const ValueKey('downloadsButton')));
+  await tester.pumpAndSettle();
+}
+
 void main() {
-  testWidgets('the card shows as previews, each marked, the editing hint '
-      'and one download action', (tester) async {
+  // The sample card's days (28 and 29 Nov 2025) are "Yesterday" and "Today".
+  setUpAll(() => labClock = () => DateTime(2025, 11, 29, 18));
+  tearDownAll(() => labClock = DateTime.now);
+
+  testWidgets('one library by day: one mark per photo, the count, what is '
+      'not on the phone yet, and one download action', (tester) async {
     final semantics = tester.ensureSemantics();
     final bridge = ModesSyncBridge();
     await _pump(tester, bridge);
     await _gallery(tester);
-    expect(find.text('ON YOUR CAMERA · 9'), findsOneWidget);
-    expect(
-      find.text('Tap a photo to edit it. Hold it to download it.'),
-      findsOneWidget,
-    );
-    expect(find.text('Download all files'), findsOneWidget);
-    expect(
-      find.text('Getting previews from the camera: 3 left'),
-      findsOneWidget,
-    );
+    // The count says the same as the photos: 9 on the card, 3 on the phone.
+    expect(find.text('9 photos · 3 on the phone'), findsOneWidget);
+    expect(find.text('Connected to a6400 · previews coming'), findsOneWidget);
+    expect(find.text('5 not on the phone yet'), findsOneWidget);
+    expect(find.text('Download all'), findsOneWidget);
+    // The days are titles.
+    expect(find.text('TODAY · 4'), findsOneWidget);
+    // DSC01849 waits: the legend says the clock too.
+    expect(find.text('Preview'), findsOneWidget);
+    expect(find.text('Waiting'), findsOneWidget);
+    expect(find.text('On phone'), findsOneWidget);
     expect(find.bySemanticsLabel('DSC01850, on the camera'), findsOneWidget);
-    // The phone's photos stay in their own grid, downloaded ones too.
+    expect(find.bySemanticsLabel('DSC01849, waiting'), findsOneWidget);
     await tester.scrollUntilVisible(
-      find.text('ON THE PHONE · 3'),
+      find.text('YESTERDAY · 5'),
       300,
       scrollable: find.byType(Scrollable).first,
     );
-    expect(find.text('ON THE PHONE · 3'), findsOneWidget);
+    expect(find.bySemanticsLabel('DSC01844, on the phone'), findsOneWidget);
+    // A photo on the phone shows once, as the card's photo.
+    expect(find.byKey(const ValueKey('DSC01844.ARW')), findsNothing);
+    // No technical line, no hint, no uppercase tags on the photos.
+    expect(find.textContaining('DCIM/BionzLookLab'), findsNothing);
+    expect(
+      find.text('Tap a photo to edit it. Hold it to download it.'),
+      findsNothing,
+    );
+    for (final tag in ['ON CAMERA', 'ON PHONE', 'RAW+JPEG', 'UP NEXT']) {
+      expect(find.text(tag), findsNothing, reason: tag);
+    }
     expect(bridge.asked, isEmpty, reason: 'nothing downloads by itself');
     semantics.dispose();
+  });
+
+  testWidgets('the filters: not on the phone hides what is there', (
+    tester,
+  ) async {
+    await _pump(tester, ModesSyncBridge());
+    await _gallery(tester);
+    await tester.tap(find.text('Not on phone'));
+    await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(
+      find.text('YESTERDAY · 2'),
+      300,
+      scrollable: find.byType(Scrollable).first,
+    );
+    expect(_photo(1844), findsNothing);
+    expect(_photo(1845), findsOneWidget);
+    // The count is the card's, whatever the filter.
+    expect(find.text('9 photos · 3 on the phone'), findsOneWidget);
   });
 
   testWidgets('a tap opens the editor on the preview, nothing downloads', (
@@ -121,14 +162,15 @@ void main() {
     final bridge = ModesSyncBridge();
     await _pump(tester, bridge);
     await _gallery(tester);
-    expect(find.text('SMALL PREVIEW'), findsOneWidget);
+    // One mark, no "SMALL PREVIEW" tag: the sheet says it.
+    expect(find.text('SMALL PREVIEW'), findsNothing);
     await tester.tap(_photo(1848));
     await tester.pumpAndSettle();
     _expectAsked(bridge, ['100MSDCF/DSC01848.JPG'], urgent: true);
     expect(find.byType(SnapseedEditorScreen), findsOneWidget);
   });
 
-  testWidgets('a hold: Edit, then the JPEG, the RAW or both with sizes', (
+  testWidgets('a hold: where it is, the file to download, Edit and Download', (
     tester,
   ) async {
     final bridge = ModesSyncBridge();
@@ -136,18 +178,58 @@ void main() {
     await _gallery(tester);
     await tester.longPress(_photo(1850));
     await tester.pumpAndSettle();
-    expect(find.text('Edit'), findsOneWidget);
-    expect(find.text('Download the JPEG'), findsOneWidget);
-    expect(find.text('Download the RAW'), findsOneWidget);
+    expect(
+      find.descendant(
+        of: find.byKey(const ValueKey('cardPhotoSheet')),
+        matching: find.text('Preview'),
+      ),
+      findsOneWidget,
+    );
+    expect(find.text('The full file is still on the camera.'), findsOneWidget);
+    expect(find.text('File to download'), findsOneWidget);
+    expect(find.text('Both · 33 MB'), findsOneWidget);
+    expect(find.text('JPEG · 9 MB'), findsOneWidget);
+    expect(find.text('RAW · 24 MB'), findsOneWidget);
     // 33 MB at 2.7 MB/s: about 13 s.
-    expect(find.text('33 MB · less than a minute'), findsOneWidget);
-    await tester.tap(find.text('Download both'));
+    expect(
+      find.text('Less than a minute. Goes before the waiting files.'),
+      findsOneWidget,
+    );
+    expect(find.byKey(const ValueKey('sheetEdit')), findsOneWidget);
+    // Both by default.
+    await tester.tap(find.byKey(const ValueKey('sheetDownload')));
     await tester.pumpAndSettle();
     _expectAsked(bridge, [
       '100MSDCF/DSC01850.ARW',
       '100MSDCF/DSC01850.JPG',
     ], urgent: true);
     expect(find.text('Downloading 2 files.'), findsOneWidget);
+  });
+
+  testWidgets('a hold: the JPEG alone, once chosen', (tester) async {
+    final bridge = ModesSyncBridge();
+    await _pump(tester, bridge);
+    await _gallery(tester);
+    await tester.longPress(_photo(1850));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('JPEG · 9 MB'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('sheetDownload')));
+    await tester.pumpAndSettle();
+    _expectAsked(bridge, ['100MSDCF/DSC01850.JPG'], urgent: true);
+  });
+
+  testWidgets('a hold on a photo on the phone: Edit only', (tester) async {
+    final bridge = ModesSyncBridge();
+    await _pump(tester, bridge);
+    await _gallery(tester);
+    await _show(tester, _photo(1844));
+    await tester.longPress(_photo(1844));
+    await tester.pumpAndSettle();
+    expect(find.text('On phone'), findsWidgets);
+    expect(find.text('The full file is on the phone.'), findsOneWidget);
+    expect(find.byKey(const ValueKey('sheetDownload')), findsNothing);
+    expect(find.byKey(const ValueKey('sheetEdit')), findsOneWidget);
   });
 
   testWidgets('camera off: the line to turn it on, the request is kept', (
@@ -163,7 +245,9 @@ void main() {
       find.text('Turn your camera back on to see it full size or download it.'),
       findsOneWidget,
     );
-    await tester.tap(find.text('Download the photo'));
+    // One file: no choice, Download straight away.
+    expect(find.text('File to download'), findsNothing);
+    await tester.tap(find.byKey(const ValueKey('sheetDownload')));
     await tester.pumpAndSettle();
     expect(
       find.text('It will download when your camera is back on.'),
@@ -199,28 +283,62 @@ void main() {
     ]);
   });
 
-  testWidgets('downloads: Pause, Resume and Cancel', (tester) async {
-    final bridge = ModesSyncBridge(snapshot: modesSnapshot(downloading: true));
+  testWidgets('downloads: the card is the progress, Pause and Resume, '
+      'Cancel all in the list', (tester) async {
+    final bridge = ModesSyncBridge(
+      snapshot: modesSnapshot(downloading: true, inflight: [arriving1849()]),
+      card: downloadingCard(),
+    );
     await _pump(tester, bridge);
     await _gallery(tester);
-    expect(find.text('Downloading files: 3 of 9'), findsOneWidget);
+    expect(find.text('Downloading: 3 of 9'), findsOneWidget);
+    expect(find.text('105 MB left · less than a minute'), findsOneWidget);
     expect(find.byKey(const ValueKey('cardDownloadAll')), findsNothing);
-    await tester.tap(find.byKey(const ValueKey('downloadsPause')));
+    expect(find.text('Connected to a6400 · 1 file arriving'), findsOneWidget);
+    // The title's button: what is left, in a ring.
+    expect(
+      find.descendant(
+        of: find.byKey(const ValueKey('downloadsLeft')),
+        matching: find.text('6'),
+      ),
+      findsOneWidget,
+    );
+    // Each photo's one mark: arriving, waiting, up next.
+    expect(
+      find.descendant(of: _photo(1849), matching: find.text('62%')),
+      findsOneWidget,
+    );
+    expect(
+      find.descendant(of: _photo(1850), matching: find.text('Up next')),
+      findsOneWidget,
+    );
+    expect(find.text('Waiting'), findsOneWidget, reason: 'the legend');
+
+    await tester.tap(find.byKey(const ValueKey('galleryPause')));
     await tester.pumpAndSettle();
     expect(bridge.pauses, [true]);
 
-    bridge.emit(modesSnapshot(downloading: true, paused: true));
-    await tester.pumpAndSettle();
-    expect(find.text('Paused: 3 of 9 files'), findsOneWidget);
-    expect(
-      find.text('Full files wait. Previews still arrive.'),
-      findsOneWidget,
+    bridge.emit(
+      modesSnapshot(
+        downloading: true,
+        paused: true,
+        inflight: [arriving1849()],
+      ),
     );
+    await tester.pumpAndSettle();
+    expect(find.text('Paused: 3 of 9'), findsOneWidget);
     expect(find.text('Resume'), findsOneWidget);
-    await tester.tap(find.byKey(const ValueKey('downloadsPause')));
+    await tester.tap(find.byKey(const ValueKey('galleryPause')));
     await tester.pumpAndSettle();
     expect(bridge.pauses, [true, false]);
 
+    // The list: what arrives finishes first, then the pause.
+    await tester.tap(find.byKey(const ValueKey('gallerySeeList')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('downloadsSheet')), findsOneWidget);
+    expect(find.text('Paused · 3 of 9'), findsOneWidget);
+    expect(find.text('Finishes, then pauses'), findsOneWidget);
+    expect(find.text('The file in progress finishes first.'), findsOneWidget);
     await tester.tap(find.byKey(const ValueKey('downloadsCancel')));
     await tester.pumpAndSettle();
     expect(bridge.cancels, 1);
@@ -230,8 +348,76 @@ void main() {
     );
   });
 
+  testWidgets('the Downloads sheet: in progress, then waiting with the '
+      'photo asked for alone first', (tester) async {
+    final bridge = ModesSyncBridge(
+      snapshot: modesSnapshot(downloading: true, inflight: [arriving1849()]),
+      card: downloadingCard(),
+    );
+    await _pump(tester, bridge);
+    await _gallery(tester);
+    await _openDownloads(tester);
+    expect(find.text('Downloads'), findsWidgets);
+    expect(find.text('3 of 9'), findsOneWidget);
+    expect(find.text('DOWNLOADING · 1'), findsOneWidget);
+    expect(find.text('WAITING · 6'), findsOneWidget);
+    final arriving = find.byKey(
+      const ValueKey('downloadRow:100MSDCF/DSC01849.ARW'),
+    );
+    expect(
+      find.descendant(of: arriving, matching: find.text('62%')),
+      findsOneWidget,
+    );
+    expect(
+      find.descendant(of: arriving, matching: find.text('RAW · 24 MB')),
+      findsOneWidget,
+    );
+    // Asked for alone: first of the waiting files, marked.
+    final rows = tester
+        .widgetList<Container>(
+          find.byWidgetPredicate(
+            (w) => w is Container && '${w.key}'.contains('downloadRow:'),
+          ),
+        )
+        .map((w) => '${w.key}')
+        .toList();
+    expect(rows[1], contains('DSC01850.ARW'));
+    expect(
+      find.descendant(
+        of: find.byKey(const ValueKey('downloadRow:100MSDCF/DSC01850.ARW')),
+        matching: find.text('Up next'),
+      ),
+      findsOneWidget,
+    );
+    // "Files at once" is a developer setting: hidden.
+    expect(find.byKey(const ValueKey('filesAtOnce')), findsNothing);
+    expect(find.text('Files at once'), findsNothing);
+  });
+
+  testWidgets('the Downloads sheet with nothing on its way', (tester) async {
+    final bridge = ModesSyncBridge(
+      snapshot: modesSnapshot(cardSync: const CardSyncProgress()),
+      card: [
+        for (final f in sampleCard())
+          if (!f.requested) f,
+      ],
+    );
+    await _pump(tester, bridge);
+    await _gallery(tester);
+    // Nothing waits: the legend in full.
+    expect(find.text('Preview · on camera'), findsOneWidget);
+    // At rest, the button is an arrow: no count.
+    expect(find.byKey(const ValueKey('downloadsLeft')), findsNothing);
+    await _openDownloads(tester);
+    expect(
+      find.text('Nothing in progress. New photos arrive as previews.'),
+      findsOneWidget,
+    );
+    expect(find.byKey(const ValueKey('downloadsPause')), findsNothing);
+  });
+
   testWidgets('files asked for that come through the camera\'s queue: the '
-      'same bar, with Pause and Cancel', (tester) async {
+      'same progress, with Pause and Cancel all', (tester) async {
     // The owner's test of 01/12: 91 files asked for, served by the camera's
     // queue (its live pass), the 62nd arriving. The bar followed the card's
     // downloads only, so nothing could stop them.
@@ -255,16 +441,24 @@ void main() {
       ),
     );
     await _pump(tester, bridge);
-    for (final tab in ['Home', 'Gallery']) {
-      if (tab == 'Gallery') await _gallery(tester);
-      final title = find.text('Downloading files: 62 of 91');
-      await _show(tester, title);
-      expect(title, findsOneWidget, reason: tab);
-      expect(find.byKey(const ValueKey('downloadsPause')), findsOneWidget);
-      expect(find.byKey(const ValueKey('downloadsCancel')), findsOneWidget);
-      expect(find.text('Receiving _DSC0579.ARW'), findsOneWidget);
-    }
-    await _show(tester, find.byKey(const ValueKey('downloadsCancel')));
+    // Home keeps its bar.
+    final home = find.text('Downloading files: 62 of 91');
+    await _show(tester, home);
+    expect(home, findsOneWidget);
+    expect(find.byKey(const ValueKey('downloadsPause')), findsOneWidget);
+    expect(find.text('Receiving _DSC0579.ARW'), findsOneWidget);
+
+    await _gallery(tester);
+    expect(find.text('Downloading: 62 of 91'), findsOneWidget);
+    expect(find.byKey(const ValueKey('galleryPause')), findsOneWidget);
+    expect(find.textContaining('329'), findsNothing);
+    await _openDownloads(tester);
+    final row = find.byKey(const ValueKey('downloadRow:_DSC0579.ARW'));
+    expect(row, findsOneWidget);
+    expect(
+      find.descendant(of: row, matching: find.text('61%')),
+      findsOneWidget,
+    );
     await tester.tap(find.byKey(const ValueKey('downloadsCancel')));
     await tester.pumpAndSettle();
     expect(bridge.cancels, 1);
@@ -301,8 +495,9 @@ void main() {
     expect(find.text('329 files waiting on the camera'), findsNothing);
   });
 
-  testWidgets('while the card is read: the photos found, then the previews '
-      'out of the card\'s photos', (tester) async {
+  testWidgets('while the card is read, then its previews: one plain line', (
+    tester,
+  ) async {
     // The owner's test of 01/12: the gallery grew (90, then 140...) with
     // nothing saying the card was still being read.
     final bridge = ModesSyncBridge(
@@ -314,10 +509,7 @@ void main() {
     await _pump(tester, bridge);
     expect(find.text('Connected · reading the card'), findsOneWidget);
     await _gallery(tester);
-    expect(
-      find.text('Reading the card in your camera: 140 photos found'),
-      findsOneWidget,
-    );
+    expect(find.text('Connected to a6400 · reading the card'), findsOneWidget);
 
     bridge.emit(
       modesSnapshot(
@@ -325,35 +517,55 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    expect(find.byKey(const ValueKey('cardReading')), findsNothing);
-    expect(find.text('Loading previews · 60 of 140'), findsOneWidget);
+    expect(find.text('Connected to a6400 · previews coming'), findsOneWidget);
+
+    bridge.emit(modesSnapshot(cardSync: const CardSyncProgress()));
+    await tester.pumpAndSettle();
+    expect(
+      find.text('Connected to a6400 · previews up to date'),
+      findsOneWidget,
+    );
   });
 
-  testWidgets('a step that failed with the camera connected: the error, '
-      'not "waiting for the camera"', (tester) async {
+  testWidgets('a file that did not arrive: said plainly, never the HTTP '
+      'error, and Try again asks for it once more', (tester) async {
     final bridge = ModesSyncBridge(
       snapshot: modesSnapshot(
-        lastError: '/cfile/102MSDCF/_DSC0620.ARW HTTP 404',
-        failed: ['_DSC0620.ARW'],
+        lastError: '/cfile/100MSDCF/DSC01845.ARW HTTP 404',
+        failed: ['DSC01845.ARW'],
+        failedKeys: ['100MSDCF/DSC01845.ARW'],
       ),
     );
     await _pump(tester, bridge);
     await _gallery(tester);
-    expect(find.text('Waiting for the camera'), findsNothing);
-    expect(find.text('Syncing from the camera'), findsOneWidget);
+    expect(find.textContaining('HTTP'), findsNothing);
+    expect(find.textContaining('/cfile/'), findsNothing);
+    expect(find.text("1 file didn't arrive"), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('galleryFailed')));
+    await tester.pumpAndSettle();
     expect(
-      find.text(
-        'Something failed: /cfile/102MSDCF/_DSC0620.ARW HTTP 404. '
-        'The app tries again.',
-      ),
+      find.text("DSC01845.ARW · The camera couldn't send it"),
       findsOneWidget,
     );
-    expect(
-      find.text(
-        'Could not download: _DSC0620.ARW. Hold the photo to try again.',
-      ),
-      findsOneWidget,
+    await tester.tap(
+      find.byKey(const ValueKey('downloadsRetry:100MSDCF/DSC01845.ARW')),
     );
+    await tester.pumpAndSettle();
+    _expectAsked(bridge, ['100MSDCF/DSC01845.ARW'], urgent: false);
+  });
+
+  testWidgets('a file that did not arrive carries the alert mark', (
+    tester,
+  ) async {
+    final semantics = tester.ensureSemantics();
+    final bridge = ModesSyncBridge(
+      snapshot: modesSnapshot(failedKeys: ['100MSDCF/DSC01845.ARW']),
+    );
+    await _pump(tester, bridge);
+    await _gallery(tester);
+    await _show(tester, _photo(1845));
+    expect(find.bySemanticsLabel("DSC01845, didn't arrive"), findsOneWidget);
+    semantics.dispose();
   });
 
   Finder sessionLine(String text) => find.descendant(
@@ -368,8 +580,8 @@ void main() {
     final bridge = ModesSyncBridge(
       snapshot: modesSnapshot(downloading: true, movedAtMs: now - 1000),
     );
+    // Home's camera card; the gallery says it in its one line.
     await _pump(tester, bridge);
-    await _gallery(tester);
     expect(sessionLine('Syncing from the camera'), findsOneWidget);
 
     // Files wait, nothing moved for a minute: no "syncing".
@@ -401,7 +613,6 @@ void main() {
       ),
     );
     await _pump(tester, bridge);
-    await _gallery(tester);
     expect(sessionLine('Syncing from the camera'), findsOneWidget);
 
     // No new snapshot: 10 s after the last move, the line turns.
@@ -434,7 +645,7 @@ void main() {
     await _gallery(tester);
     await _show(tester, _photo(1830));
     expect(bridge.thumbs, contains('DSC01830.ARW'));
-    expect(tester.widget<CardTile>(_photo(1830)).bytes, isNotNull);
+    expect(tester.widget<LibraryTile>(_photo(1830)).bytes, isNotNull);
     await tester.tap(_photo(1830));
     await tester.pumpAndSettle();
     expect(find.byType(SnapseedEditorScreen), findsOneWidget);
@@ -509,10 +720,7 @@ void main() {
     );
     expect(find.byKey(const ValueKey('cardNeedsCatalog')), findsNothing);
     // Its queue's previews show as the card's (no "N new photos arriving").
-    expect(
-      find.text('Getting previews from the camera: 3 left'),
-      findsOneWidget,
-    );
+    expect(find.text('Connected to a6400 · previews coming'), findsOneWidget);
   });
 
   testWidgets('without a catalog, Download only for what the queue lists', (
@@ -535,7 +743,7 @@ void main() {
     // A photo of the old list: no download, the line instead.
     await tester.longPress(_photo(1849));
     await tester.pumpAndSettle();
-    expect(find.text('Download the photo'), findsNothing);
+    expect(find.byKey(const ValueKey('sheetDownload')), findsNothing);
     expect(
       find.descendant(
         of: find.byType(CardPhotoSheet),
@@ -550,10 +758,9 @@ void main() {
     await _show(tester, _photo(1847));
     await tester.longPress(_photo(1847));
     await tester.pumpAndSettle();
-    expect(find.text('Download the RAW'), findsNothing);
-    expect(find.text('Download the photo'), findsOneWidget);
+    expect(find.text('File to download'), findsNothing);
     expect(find.byKey(const ValueKey('cardNeedsCatalog')), findsOneWidget);
-    await tester.tap(find.text('Download the photo'));
+    await tester.tap(find.byKey(const ValueKey('sheetDownload')));
     await tester.pumpAndSettle();
     _expectAsked(bridge, ['100MSDCF/DSC01847.ARW'], urgent: true);
   });
@@ -610,8 +817,8 @@ void main() {
     );
     await _pump(tester, bridge);
     await _gallery(tester);
-    expect(find.text('Downloading files: 3 of 9'), findsOneWidget);
-    expect(find.byKey(const ValueKey('downloadsPause')), findsOneWidget);
+    expect(find.text('Downloading: 3 of 9'), findsOneWidget);
+    expect(find.byKey(const ValueKey('galleryPause')), findsOneWidget);
     expect(find.textContaining('179'), findsNothing);
   });
 

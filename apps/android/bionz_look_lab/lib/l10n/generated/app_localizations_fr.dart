@@ -952,11 +952,6 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String liveOnPhone(int count) {
-    return 'Sur le téléphone · $count';
-  }
-
-  @override
   String liveTileOnCamera(String name) {
     return '$name, sur l\'appareil';
   }
@@ -2833,21 +2828,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get modKnowUsbStreamingTest => 'Diagnostic seulement.';
 
   @override
-  String cardOnCamera(int count) {
-    return 'Sur votre appareil · $count';
-  }
-
-  @override
-  String get cardHint =>
-      'Touchez une photo pour la retoucher. Restez appuyé pour la télécharger.';
-
-  @override
-  String get badgeOnCamera => 'APPAREIL';
-
-  @override
-  String get badgeOnPhone => 'TÉLÉPHONE';
-
-  @override
   String cardTileOnPhone(String name) {
     return '$name, sur le téléphone';
   }
@@ -2856,7 +2836,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get filterAll => 'Tout';
 
   @override
-  String get filterNotOnPhone => 'Pas encore sur le téléphone';
+  String get filterNotOnPhone => 'Pas sur le téléphone';
 
   @override
   String get filterRaw => 'RAW';
@@ -2868,36 +2848,18 @@ class AppLocalizationsFr extends AppLocalizations {
   String get filterProtected => 'Protégées';
 
   @override
-  String get filterAllDays => 'Tous les jours';
-
-  @override
   String get cardNoMatch => 'Aucune photo ici.';
 
   @override
-  String get downloadAll => 'Télécharger tous les fichiers';
+  String get downloadAll => 'Tout télécharger';
 
   @override
   String get cardEdit => 'Retoucher';
 
   @override
-  String get cardDownloadJpeg => 'Télécharger le JPEG';
-
-  @override
-  String get cardDownloadRaw => 'Télécharger le RAW';
-
-  @override
-  String get cardDownloadBoth => 'Télécharger les deux';
-
-  @override
-  String get cardDownloadPhoto => 'Télécharger la photo';
-
-  @override
   String cardSizeEta(String size, String eta) {
     return '$size · $eta';
   }
-
-  @override
-  String get cardOnPhone => 'Cette photo est sur votre téléphone.';
 
   @override
   String get cardAsked =>
@@ -2922,9 +2884,6 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get cardQueuedCameraOff =>
       'Elle se téléchargera quand l\'appareil sera rallumé.';
-
-  @override
-  String get badgeSmallPreview => 'PETIT APERÇU';
 
   @override
   String get cardSmallPreview =>
@@ -3052,4 +3011,250 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get editorPausedFull =>
       'Les téléchargements sont en pause. Reprenez-les pour récupérer la photo complète et l\'exporter.';
+
+  @override
+  String get galleryDownloads => 'Téléchargements';
+
+  @override
+  String galleryDownloadsLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Téléchargements, $count fichiers restants',
+      one: 'Téléchargements, 1 fichier restant',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String galleryCount(int total, int onPhone) {
+    String _temp0 = intl.Intl.pluralLogic(
+      total,
+      locale: localeName,
+      other: '$total photos',
+      one: '1 photo',
+    );
+    return '$_temp0 · $onPhone sur le téléphone';
+  }
+
+  @override
+  String galleryCountPhone(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count photos sur le téléphone',
+      one: '1 photo sur le téléphone',
+      zero: 'Aucune photo sur le téléphone',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String galleryConnected(String camera, String vowel, String state) {
+    String _temp0 = intl.Intl.selectLogic(vowel, {
+      'yes': 'à l\'',
+      'other': 'au ',
+    });
+    return 'Connecté $_temp0$camera · $state';
+  }
+
+  @override
+  String get galleryStateUpToDate => 'aperçus à jour';
+
+  @override
+  String get galleryStatePreviews => 'aperçus en cours';
+
+  @override
+  String get galleryStateReading => 'lecture de la carte';
+
+  @override
+  String galleryStateArriving(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count fichiers arrivent',
+      one: '1 fichier arrive',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get galleryStatePaused => 'téléchargements en pause';
+
+  @override
+  String gallerySummary(int count) {
+    return '$count pas encore sur le téléphone';
+  }
+
+  @override
+  String galleryProgress(int done, int total) {
+    return 'Téléchargement : $done sur $total';
+  }
+
+  @override
+  String galleryProgressPaused(int done, int total) {
+    return 'En pause : $done sur $total';
+  }
+
+  @override
+  String get gallerySeeList => 'Voir la liste';
+
+  @override
+  String galleryFailed(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count fichiers pas reçus',
+      one: '1 fichier pas reçu',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get legendPreview => 'Aperçu · sur l\'appareil';
+
+  @override
+  String get legendPreviewShort => 'Aperçu';
+
+  @override
+  String get legendWaiting => 'En attente';
+
+  @override
+  String get legendOnPhone => 'Sur le téléphone';
+
+  @override
+  String get markUpNext => 'En premier';
+
+  @override
+  String get dayToday => 'Aujourd\'hui';
+
+  @override
+  String get dayYesterday => 'Hier';
+
+  @override
+  String get dayUnknown => 'Sans date';
+
+  @override
+  String dayHeader(String day, int count) {
+    return '$day · $count';
+  }
+
+  @override
+  String tileWaiting(String name) {
+    return '$name, en attente';
+  }
+
+  @override
+  String tileUpNext(String name) {
+    return '$name, en premier';
+  }
+
+  @override
+  String tileDownloading(String name, int percent) {
+    return '$name, téléchargement, $percent %';
+  }
+
+  @override
+  String tileFailed(String name) {
+    return '$name, pas reçu';
+  }
+
+  @override
+  String dlCount(int done, int total) {
+    return '$done sur $total';
+  }
+
+  @override
+  String dlCountPaused(int done, int total) {
+    return 'En pause · $done sur $total';
+  }
+
+  @override
+  String get dlCancelAll => 'Tout annuler';
+
+  @override
+  String dlFinishFirst(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Les fichiers en cours se terminent d\'abord.',
+      one: 'Le fichier en cours se termine d\'abord.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get dlFilesAtOnce => 'Fichiers en même temps';
+
+  @override
+  String get dlFilesAtOnceNote =>
+      'À l\'essai : plus rapide seulement si l\'appareil suit.';
+
+  @override
+  String dlInProgress(int count) {
+    return 'En cours · $count';
+  }
+
+  @override
+  String dlWaiting(int count) {
+    return 'En attente · $count';
+  }
+
+  @override
+  String dlWaitingMore(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Et $count autres',
+      one: 'Et 1 autre',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get dlFinishingThenPause => 'Se termine, puis pause';
+
+  @override
+  String get dlFailedWhy => 'L\'appareil n\'a pas pu l\'envoyer';
+
+  @override
+  String get dlRetry => 'Réessayer';
+
+  @override
+  String get dlEmpty =>
+      'Rien en cours. Les nouvelles photos arrivent en aperçu.';
+
+  @override
+  String dlKindSize(String kind, String size) {
+    return '$kind · $size';
+  }
+
+  @override
+  String get sheetPreview => 'Aperçu';
+
+  @override
+  String get sheetOnPhone => 'Sur le téléphone';
+
+  @override
+  String get sheetStillOnCamera =>
+      'Le fichier complet est encore sur l\'appareil.';
+
+  @override
+  String get sheetFullOnPhone => 'Le fichier complet est sur le téléphone.';
+
+  @override
+  String get sheetFileToDownload => 'Fichier à télécharger';
+
+  @override
+  String sheetPickBoth(String size) {
+    return 'Les deux · $size';
+  }
+
+  @override
+  String get sheetGoesFirst => 'Passe avant les fichiers en attente.';
+
+  @override
+  String sheetEtaGoesFirst(String eta) {
+    return '$eta. Passe avant les fichiers en attente.';
+  }
 }

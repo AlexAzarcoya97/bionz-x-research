@@ -942,11 +942,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String liveOnPhone(int count) {
-    return 'On the phone · $count';
-  }
-
-  @override
   String liveTileOnCamera(String name) {
     return '$name, on the camera';
   }
@@ -2795,20 +2790,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get modKnowUsbStreamingTest => 'Diagnostic only.';
 
   @override
-  String cardOnCamera(int count) {
-    return 'On your camera · $count';
-  }
-
-  @override
-  String get cardHint => 'Tap a photo to edit it. Hold it to download it.';
-
-  @override
-  String get badgeOnCamera => 'ON CAMERA';
-
-  @override
-  String get badgeOnPhone => 'ON PHONE';
-
-  @override
   String cardTileOnPhone(String name) {
     return '$name, on the phone';
   }
@@ -2817,7 +2798,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get filterAll => 'All';
 
   @override
-  String get filterNotOnPhone => 'Not on phone yet';
+  String get filterNotOnPhone => 'Not on phone';
 
   @override
   String get filterRaw => 'RAW';
@@ -2829,36 +2810,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get filterProtected => 'Protected';
 
   @override
-  String get filterAllDays => 'Every day';
-
-  @override
   String get cardNoMatch => 'No photo here.';
 
   @override
-  String get downloadAll => 'Download all files';
+  String get downloadAll => 'Download all';
 
   @override
   String get cardEdit => 'Edit';
 
   @override
-  String get cardDownloadJpeg => 'Download the JPEG';
-
-  @override
-  String get cardDownloadRaw => 'Download the RAW';
-
-  @override
-  String get cardDownloadBoth => 'Download both';
-
-  @override
-  String get cardDownloadPhoto => 'Download the photo';
-
-  @override
   String cardSizeEta(String size, String eta) {
     return '$size · $eta';
   }
-
-  @override
-  String get cardOnPhone => 'This photo is on your phone.';
 
   @override
   String get cardAsked => 'Download asked. It comes as soon as it can.';
@@ -2881,9 +2844,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get cardQueuedCameraOff =>
       'It will download when your camera is back on.';
-
-  @override
-  String get badgeSmallPreview => 'SMALL PREVIEW';
 
   @override
   String get cardSmallPreview =>
@@ -3008,4 +2968,245 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get editorPausedFull =>
       'Downloads are paused. Resume them to get the full photo for the export.';
+
+  @override
+  String get galleryDownloads => 'Downloads';
+
+  @override
+  String galleryDownloadsLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Downloads, $count files left',
+      one: 'Downloads, 1 file left',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String galleryCount(int total, int onPhone) {
+    String _temp0 = intl.Intl.pluralLogic(
+      total,
+      locale: localeName,
+      other: '$total photos',
+      one: '1 photo',
+    );
+    return '$_temp0 · $onPhone on the phone';
+  }
+
+  @override
+  String galleryCountPhone(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count photos on the phone',
+      one: '1 photo on the phone',
+      zero: 'No photo on the phone yet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String galleryConnected(String camera, String vowel, String state) {
+    String _temp0 = intl.Intl.selectLogic(vowel, {'other': ''});
+    return 'Connected to $camera · $state$_temp0';
+  }
+
+  @override
+  String get galleryStateUpToDate => 'previews up to date';
+
+  @override
+  String get galleryStatePreviews => 'previews coming';
+
+  @override
+  String get galleryStateReading => 'reading the card';
+
+  @override
+  String galleryStateArriving(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count files arriving',
+      one: '1 file arriving',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get galleryStatePaused => 'downloads paused';
+
+  @override
+  String gallerySummary(int count) {
+    return '$count not on the phone yet';
+  }
+
+  @override
+  String galleryProgress(int done, int total) {
+    return 'Downloading: $done of $total';
+  }
+
+  @override
+  String galleryProgressPaused(int done, int total) {
+    return 'Paused: $done of $total';
+  }
+
+  @override
+  String get gallerySeeList => 'See the list';
+
+  @override
+  String galleryFailed(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count files didn\'t arrive',
+      one: '1 file didn\'t arrive',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get legendPreview => 'Preview · on camera';
+
+  @override
+  String get legendPreviewShort => 'Preview';
+
+  @override
+  String get legendWaiting => 'Waiting';
+
+  @override
+  String get legendOnPhone => 'On phone';
+
+  @override
+  String get markUpNext => 'Up next';
+
+  @override
+  String get dayToday => 'Today';
+
+  @override
+  String get dayYesterday => 'Yesterday';
+
+  @override
+  String get dayUnknown => 'No date';
+
+  @override
+  String dayHeader(String day, int count) {
+    return '$day · $count';
+  }
+
+  @override
+  String tileWaiting(String name) {
+    return '$name, waiting';
+  }
+
+  @override
+  String tileUpNext(String name) {
+    return '$name, up next';
+  }
+
+  @override
+  String tileDownloading(String name, int percent) {
+    return '$name, downloading, $percent %';
+  }
+
+  @override
+  String tileFailed(String name) {
+    return '$name, didn\'t arrive';
+  }
+
+  @override
+  String dlCount(int done, int total) {
+    return '$done of $total';
+  }
+
+  @override
+  String dlCountPaused(int done, int total) {
+    return 'Paused · $done of $total';
+  }
+
+  @override
+  String get dlCancelAll => 'Cancel all';
+
+  @override
+  String dlFinishFirst(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'The files in progress finish first.',
+      one: 'The file in progress finishes first.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get dlFilesAtOnce => 'Files at once';
+
+  @override
+  String get dlFilesAtOnceNote =>
+      'On trial: faster only if the camera keeps up.';
+
+  @override
+  String dlInProgress(int count) {
+    return 'Downloading · $count';
+  }
+
+  @override
+  String dlWaiting(int count) {
+    return 'Waiting · $count';
+  }
+
+  @override
+  String dlWaitingMore(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'And $count more',
+      one: 'And 1 more',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get dlFinishingThenPause => 'Finishes, then pauses';
+
+  @override
+  String get dlFailedWhy => 'The camera couldn\'t send it';
+
+  @override
+  String get dlRetry => 'Try again';
+
+  @override
+  String get dlEmpty => 'Nothing in progress. New photos arrive as previews.';
+
+  @override
+  String dlKindSize(String kind, String size) {
+    return '$kind · $size';
+  }
+
+  @override
+  String get sheetPreview => 'Preview';
+
+  @override
+  String get sheetOnPhone => 'On phone';
+
+  @override
+  String get sheetStillOnCamera => 'The full file is still on the camera.';
+
+  @override
+  String get sheetFullOnPhone => 'The full file is on the phone.';
+
+  @override
+  String get sheetFileToDownload => 'File to download';
+
+  @override
+  String sheetPickBoth(String size) {
+    return 'Both · $size';
+  }
+
+  @override
+  String get sheetGoesFirst => 'Goes before the waiting files.';
+
+  @override
+  String sheetEtaGoesFirst(String eta) {
+    return '$eta. Goes before the waiting files.';
+  }
 }

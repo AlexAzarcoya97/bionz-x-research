@@ -341,6 +341,7 @@ class CardSyncProgress {
     this.previewsTotal = 0,
     this.reading = false,
     this.found = 0,
+    this.inflight = const [],
   });
 
   final int previewsDone;
@@ -370,6 +371,10 @@ class CardSyncProgress {
   /// The card file arriving now; "" when none.
   final String current;
 
+  /// Every card file arriving now, in the order they started: one, or up
+  /// to "Files at once".
+  final List<InflightFile> inflight;
+
   /// Full files are on their way (or paused).
   bool get downloading => filesLeft > 0;
 
@@ -391,6 +396,40 @@ class CardSyncProgress {
       previewsTotal: i('previewsTotal'),
       reading: (map['reading'] as bool?) ?? false,
       found: i('found'),
+      inflight: (map['inflight'] as List<dynamic>? ?? const [])
+          .whereType<Map<dynamic, dynamic>>()
+          .map(InflightFile.fromMap)
+          .where((f) => f.name.isNotEmpty)
+          .toList(growable: false),
     );
   }
+}
+
+/// A card file arriving now: its bytes on the phone so far.
+class InflightFile {
+  const InflightFile({
+    required this.folder,
+    required this.name,
+    required this.sizeBytes,
+    this.receivedBytes = 0,
+  });
+
+  final String folder;
+  final String name;
+  final int sizeBytes;
+  final int receivedBytes;
+
+  /// The camera file it is (see [cameraFileKey]).
+  String get key => cameraFileKey(folder, name);
+
+  /// Share received, 0..1.
+  double get progress =>
+      sizeBytes <= 0 ? 0 : (receivedBytes / sizeBytes).clamp(0.0, 1.0);
+
+  factory InflightFile.fromMap(Map<dynamic, dynamic> map) => InflightFile(
+    folder: (map['folder'] as String?) ?? '',
+    name: (map['name'] as String?) ?? '',
+    sizeBytes: (map['sizeBytes'] as num?)?.toInt() ?? 0,
+    receivedBytes: (map['receivedBytes'] as num?)?.toInt() ?? 0,
+  );
 }

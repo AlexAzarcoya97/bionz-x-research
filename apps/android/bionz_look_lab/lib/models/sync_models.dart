@@ -11,6 +11,12 @@ import 'card_models.dart';
 String cameraFileKey(String folder, String name) =>
     folder.isEmpty ? name : '$folder/$name';
 
+/// The Downloads sheet shows "Files at once" (1, 3 or 5) only in a build
+/// made with `--dart-define=LOOKLAB_FILES_AT_ONCE=true`: whether several
+/// files at once help is still measured on the camera side. Otherwise the
+/// app keeps it at 1.
+const bool kFilesAtOnceSetting = bool.fromEnvironment('LOOKLAB_FILES_AT_ONCE');
+
 class SyncConfig {
   const SyncConfig({
     this.ssid = 'A6400-5G-SYNC',
@@ -19,6 +25,7 @@ class SyncConfig {
     this.port = 8765,
     this.autoSuggestWifi = true,
     this.arwInstantPreview = true,
+    this.filesAtOnce = 1,
   });
 
   final String ssid;
@@ -28,6 +35,10 @@ class SyncConfig {
   final bool autoSuggestWifi;
   final bool arwInstantPreview;
 
+  /// Card files downloaded at once (1, 3 or 5): a developer setting while
+  /// the camera side is measured (see [kFilesAtOnceSetting]).
+  final int filesAtOnce;
+
   factory SyncConfig.fromMap(Map<dynamic, dynamic> map) {
     return SyncConfig(
       ssid: (map['ssid'] as String?) ?? 'A6400-5G-SYNC',
@@ -36,6 +47,7 @@ class SyncConfig {
       port: (map['port'] as num?)?.toInt() ?? 8765,
       autoSuggestWifi: (map['autoSuggestWifi'] as bool?) ?? true,
       arwInstantPreview: (map['arwInstantPreview'] as bool?) ?? true,
+      filesAtOnce: (map['filesAtOnce'] as num?)?.toInt() ?? 1,
     );
   }
 
@@ -46,6 +58,7 @@ class SyncConfig {
     int? port,
     bool? autoSuggestWifi,
     bool? arwInstantPreview,
+    int? filesAtOnce,
   }) {
     return SyncConfig(
       ssid: ssid ?? this.ssid,
@@ -54,6 +67,7 @@ class SyncConfig {
       port: port ?? this.port,
       autoSuggestWifi: autoSuggestWifi ?? this.autoSuggestWifi,
       arwInstantPreview: arwInstantPreview ?? this.arwInstantPreview,
+      filesAtOnce: filesAtOnce ?? this.filesAtOnce,
     );
   }
 
@@ -64,6 +78,7 @@ class SyncConfig {
         'port': port,
         'autoSuggestWifi': autoSuggestWifi,
         'arwInstantPreview': arwInstantPreview,
+        'filesAtOnce': filesAtOnce,
       };
 
   /// The camera connection as typed in Settings or in the setup: an empty
@@ -191,6 +206,7 @@ class SyncSnapshot {
     this.cardSync = const CardSyncProgress(),
     this.measuredRate = 0,
     this.cardFailed = const [],
+    this.cardFailedKeys = const [],
     this.movedAtMs,
     this.cardCheckedAtMs = 0,
     this.cardGone = 0,
@@ -296,6 +312,10 @@ class SyncSnapshot {
   /// no longer asked for, and the app says so.
   final List<String> cardFailed;
 
+  /// The same files by key ("100MSDCF/DSC00001.ARW"), to ask for them
+  /// again; empty from an older service (then [cardFailed] alone).
+  final List<String> cardFailedKeys;
+
   /// When the sync last moved something (a byte, a preview, an ack, a page
   /// of the card), in epoch milliseconds; 0: nothing yet in this run; null:
   /// not said (an older service).
@@ -399,6 +419,9 @@ class SyncSnapshot {
       cardCheckedAtMs: (map['cardCheckedAtMs'] as num?)?.toInt() ?? 0,
       cardGone: (map['cardGone'] as num?)?.toInt() ?? 0,
       cardFailed: (map['cardFailed'] as List<dynamic>? ?? const [])
+          .map((e) => e.toString())
+          .toList(growable: false),
+      cardFailedKeys: (map['cardFailedKeys'] as List<dynamic>? ?? const [])
           .map((e) => e.toString())
           .toList(growable: false),
       logs: rawLogs.map((e) => e.toString()).toList(growable: false),
