@@ -5691,7 +5691,8 @@
         "C8725",
         "C8726",
         "C8865",
-        "C8866"
+        "C8866",
+        "C8867"
       ],
       "inactive_claims": [
         "C49",
@@ -45543,6 +45544,15 @@
         "status": "verified-offline"
       }
     ],
+    "E9558": [
+      {
+        "area": "qemu-a6700",
+        "kind": "claim",
+        "id": "C8867",
+        "file": "9558-a6700-cp-static-census-local-model-batch-3-pipe-bit31-setter-functions-unicorn-verified.md",
+        "status": "verified-offline"
+      }
+    ],
     "README": [
       {
         "area": "a6000-emulator",
@@ -53706,6 +53716,9 @@
       "qemu-a6700"
     ],
     "9557-a6700-cp-static-census-local-model-batch-2-pipe-bit17-16-setters-remainder-tightened-verifier.md": [
+      "qemu-a6700"
+    ],
+    "9558-a6700-cp-static-census-local-model-batch-3-pipe-bit31-setter-functions-unicorn-verified.md": [
       "qemu-a6700"
     ],
     "cross_model/a6400-scalarwebapi-2026-11-20-transcript.jsonl": [
