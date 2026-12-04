@@ -77,6 +77,21 @@ The hook carries no file name; discovery is driven by the counter plus the
 bounded `Fsys_Stat` probe. `Cb_WriteStill` is a monitor record of entry IDs and
 still-file types, not a path, so the mod does not interpret its layout.
 
+### 3.2 Universal mode: the mod finds its addresses itself
+
+The same package also resolves its addresses at ON from the running camera
+([README, Universal mode](../mods/wifisync/README.md#universal-mode)).
+`on_prepare()` reads first and writes nothing until it has decided:
+
+* **Resolver** (`wifisync_resolver.c`): `ConPutWriteStill` and the six Fsys
+  entries by name in the mapped libraries, each checked against a masked
+  signature (Fsys family A or B, never a mix). Bounds-checked reads of
+  `/proc/self/maps` mappings only. `tools/fw_profiles` is the referee: on every
+  cached firmware set the resolver gives its values
+  (`tools/research/wifisync_resolver_check.py`).
+* **Shadow mode**: the camera profile decides as before; any difference refuses
+  ON with nothing written.
+
 ## 4. Transfer thread and I/O
 
 * One `SYS_clone` thread (`CLONE_VM|FS|FILES|SIGHAND|THREAD|SYSVSEM`) with a
@@ -249,6 +264,10 @@ hook".
 4. **Burst.** 15–20 RAW+JPG frames: the trigger cadence must be unchanged.
 5. **Resume.** Cut Wi-Fi mid-ARW; the client must resume with `Range` and match
    the SHA-256.
+7. **Universal mode.** Seen once on an ILCE-6400 `8.2.5.7` (test build
+   `291add7a`): `shadow_same 0`, the hooks placed, the AP up, photos synced; a
+   first ON refused (`on_refused_shadow 4`) while another mod held `im.elf`'s
+   `open` and `close`. Still to see: the same with this package.
 
 Do not start Phase 1 without the user's explicit go-ahead: it changes the Wi-Fi
 mode, loads kernel modules and starts the radio.
