@@ -50,7 +50,10 @@ class PhoneModCatalogTest {
         assertEquals("ilce_6400", catalog.catalogTargetId)
         assertEquals("ILCE-6400" to "8.2.5.7", catalog.model to catalog.build)
         assertEquals(
-            listOf("menu_touch_full", "arrivederci", "rear_lcd_60fps", "mods_tab_look", "open_gate_sensor", "open_gate_32", "wifisync"),
+            listOf(
+                "menu_touch_full", "arrivederci", "rear_lcd_60fps", "mods_tab_look", "open_gate_sensor", "open_gate_32",
+                "wifisync", "film_simulations", "film_post",
+            ),
             catalog.mods.map { it.id },
         )
         assertEquals(
@@ -68,7 +71,12 @@ class PhoneModCatalogTest {
         assertEquals(ReleaseBuild5.TOUCH_MOD.size to ReleaseBuild5.TOUCH_MOD.sha256, touch.size to touch.sha256)
         for (m in catalog.mods.filter { !it.available }) {
             assertNull(m.artifact)
-            assertTrue(m.id, m.id == "mods_tab_look" || m.reason!!.startsWith("Computer only for now"))
+            val waitsForALoader = m.id in setOf("mods_tab_look", "film_simulations", "film_post")
+            assertTrue(m.id, waitsForALoader || m.reason!!.startsWith("Computer only for now"))
+        }
+        // FilmSimulations and FilmPost keep their hooks in a per-build table the release core cannot read.
+        for (id in listOf("film_simulations", "film_post")) {
+            assertTrue(id, catalog.byId(id)!!.reason!!.contains("per-build table (SMOD v2 flag 64, \"TGT1\")"))
         }
         // ModsTabLook's 8.2.5.7 port waits for a Mod Loader release that looks for its hook there.
         assertTrue(catalog.byId("mods_tab_look")!!.reason!!.contains("looks for its hook at the 8.2.6.0 address only"))

@@ -193,6 +193,8 @@ extension ModsText on AppLocalizations {
     'open_gate_sensor' => modTitleOpenGateSensor,
     'open_gate_32' => modTitleOpenGate32,
     'wifisync' => modTitleWifiSync,
+    'film_simulations' => modTitleFilmSimulations,
+    'film_post' => modTitleFilmPost,
     'open_gate_5400_test' => modTitleOpenGate5400Test,
     'rcraw_enable_test' => modTitleRcrawEnableTest,
     'rcraw_w2_probe' => modTitleRcrawW2Probe,
@@ -211,6 +213,8 @@ extension ModsText on AppLocalizations {
     'open_gate_sensor' => modPlainOpenGateSensor,
     'open_gate_32' => modPlainOpenGate32,
     'wifisync' => modPlainWifiSync,
+    'film_simulations' => modPlainFilmSimulations,
+    'film_post' => modPlainFilmPost,
     'open_gate_5400_test' => modPlainOpenGate5400Test,
     'rcraw_enable_test' => modPlainRcrawEnableTest,
     'rcraw_w2_probe' => modPlainRcrawW2Probe,
@@ -225,6 +229,8 @@ extension ModsText on AppLocalizations {
     'open_gate_sensor' => modWarnOpenGateSensor,
     'open_gate_32' => modWarnOpenGate32,
     'wifisync' => modWarnWifiSync,
+    'film_simulations' => modWarnFilmSimulations,
+    'film_post' => modWarnFilmPost,
     _ => null,
   };
 

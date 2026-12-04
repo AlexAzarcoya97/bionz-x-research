@@ -160,6 +160,7 @@ Future<(ModsController, _Phone, _Camera)> _open(
   CameraScan? scan,
   String model = 'ILCE-6400',
   String language = 'en',
+  bool tickTouch = true,
 }) async {
   tester.view.physicalSize = const Size(393, 852);
   tester.view.devicePixelRatio = 1;
@@ -192,6 +193,16 @@ Future<(ModsController, _Phone, _Camera)> _open(
   if (model == 'ILCE-6400') {
     await controller.scan();
     await tester.pumpAndSettle();
+  }
+  // The Mac ticks nothing by default (catalog.py: MenuTouchFull
+  // default_enabled is False since #1188): the owner ticks the touch mod,
+  // when this camera can take it.
+  final touch = find.byKey(const ValueKey('phoneMod-menu_touch_full'));
+  if (tickTouch &&
+      touch.evaluate().isNotEmpty &&
+      tester.widget<Checkbox>(touch).onChanged != null &&
+      _ticked(tester, 'menu_touch_full') == false) {
+    await _tapKey(tester, 'phoneMod-menu_touch_full');
   }
   return (controller, phone, camera);
 }
@@ -292,6 +303,14 @@ void main() {
         'OpenGate32.mod',
         'WiFiSync.mod',
       ]);
+      // FilmSimulations and FilmPost: in the Mac's catalog, no file on either
+      // build: the phone's Mod Loader v2 cannot read their per-build hooks.
+      for (final id in ['film_simulations', 'film_post']) {
+        for (final b in t.builds) {
+          expect(t.pin(id, b)!.available, isFalse, reason: '$id $b');
+          expect(t.pin(id, b)!.reason, contains('"TGT1"'), reason: '$id $b');
+        }
+      }
       // WiFiSync: one package for both builds, the file the repository commits.
       expect(t.entry('wifisync')!.builds, ['8.2.5.7', '8.2.6.0']);
       expect(
@@ -570,7 +589,7 @@ void main() {
     testWidgets(
       'lists what this build can install, says why not for the rest',
       (tester) async {
-        await _open(tester);
+        await _open(tester, tickTouch: false);
         // The phone's files, in the technical details of "How it works".
         await _openDetails(tester);
         expect(
@@ -578,7 +597,9 @@ void main() {
           findsOneWidget,
         );
         await _dismiss(tester);
-        // The Mac's default: the recommended touch mod on.
+        // The Mac's default since #1188: nothing ticked, the touch mod too.
+        expect(_ticked(tester, 'menu_touch_full'), isFalse);
+        await _tapKey(tester, 'phoneMod-menu_touch_full');
         expect(_ticked(tester, 'menu_touch_full'), isTrue);
         // What the phone cannot install is listed apart, each with why.
         expect(
@@ -604,6 +625,15 @@ void main() {
           ),
           findsOneWidget,
         );
+        // The film mods are listed apart too: a file exists on the computer,
+        // none the phone can send yet.
+        for (final id in ['film_simulations', 'film_post']) {
+          expect(find.byKey(ValueKey('phoneMod-$id')), findsNothing);
+          expect(
+            _inRow(id, find.text('Not on the phone yet for your A6400.')),
+            findsOneWidget,
+          );
+        }
         // Its sheet says why first; the computer's own words folded.
         await _openSheet(tester, 'mods_tab_look');
         expect(

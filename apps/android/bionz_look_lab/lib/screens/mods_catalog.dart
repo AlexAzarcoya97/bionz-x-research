@@ -296,7 +296,7 @@ String? modsWhyNot(
       return l.phoneModsNoLoader(name);
     case WhereKind.unknownBuild:
       return builds.isEmpty
-          ? l.modsWhyNotMade(name)
+          ? l.modsWhyNotOnPhone(name)
           : l.modsWhyUnknownBuild(builds.join(', '));
     case WhereKind.notInBuild:
       return l.modsWhyMissingFile;
@@ -314,7 +314,9 @@ String? modsWhyNot(
           return l.modsWhyOtherBody(o, vowelOf(o), name, vowelOf(name));
         }
       }
-      return l.modsWhyNotMade(name);
+      // No file on any build: phone_mods.json says why (a file can exist on
+      // the computer, as FilmSimulations.mod does), so not "not made".
+      return l.modsWhyNotOnPhone(name);
   }
 }
 
