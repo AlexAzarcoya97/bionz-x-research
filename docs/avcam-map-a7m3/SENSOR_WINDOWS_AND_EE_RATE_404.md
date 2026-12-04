@@ -1,6 +1,7 @@
 # ILCE-7M3 4.04 av-cam.bin: sensor window records, EE frame-rate commands, MMIO gaps
 
-Static, offline work. No camera, USB or QEMU run was involved. Nothing from the
+Offline work: static analysis plus `sony-a7m3` QEMU runs (sections 5 and 6).
+No camera or USB was involved. Nothing from the
 firmware image is stored in the repository: only offsets, addresses and
 dimensions.
 
@@ -530,14 +531,109 @@ which would explain why. This was not isolated.
 Mode 19 (47.952 Hz) needs a 24p setting: XAVC S 24p, which asks for an SDXC
 card, or AVCHD 24p, which needs a 50/24p area setting. Neither was reached here.
 
+### Mode 19 on SGC0: XAVC S HD 24p on an SDXC-sized card (2026-12-04, run `run18A`)
+
+[S] How the emulator presents a card larger than 32 GiB (QEMU 11.1.3 tree
+used for these runs, `hw/sd/sd.c` and `hw/arm/sony_a6400.c`):
+- Any card above 2 GiB gets a CSD version 2.0 register (`csd[0] = 0x40`) with
+  `C_SIZE = size / 512 KiB - 1` in a 22-bit field, and OCR bit 30 (CCS) set.
+  SD has no separate SDXC flag: a CSD 2.0 card with `C_SIZE` above `0xFFFF`
+  (more than 32 GiB) is SDXC. A 64 GiB image gives `C_SIZE = 0x1FFFF`.
+- Speed class is advertised only with `SD_UHS_U3=1` (machine option
+  `sd-uhs-u3=on`): SD Status reports Class 10, UHS speed grade 3 and V30, and the
+  host reports UHS-I. Without it the speed class is 0.
+- `tools.research.qemu_media` `sd-attach` / `sd-blockdev` accept any regular
+  file above 2 GiB that is 512 KiB-aligned (power of two up to 2 GiB), so a
+  64 GiB image is accepted. Only `create-sdhc` is capped at 32 GiB. That cap
+  does not matter here, because the camera formats the card itself.
+
+Setup:
+- `truncate -s 64g` raw image (all zeros, no partition table), SHA-256 checked.
+- First-boot wizard, then `sd-attach` over QMP, with `SD_UHS_U3=1`.
+- Probes as in `run17I*`/`run17J*`: `0x637a4738` with a 0x48-byte dump of the
+  block, `0x63ce9128`, and a physical watch on `0xfc0a1100..0xfc0a1200`.
+
+[C] Card admission and format:
+- The guest log reads `mmc_mmcp_detect_uhs() ... card_ocr:0x1FFFF00` and
+  `mmca10: unknown partition table`.
+- The camera shows "Unable to use memory card. Format? Slot 2". Enter, then
+  Enter again, formats it.
+- The format writes the whole card: the host image grows at about 35 MB/s
+  until all 64 GiB are allocated (about 33 minutes of wall time).
+- The result has an MBR with one type `0x07` partition at LBA 32768 and an
+  `EXFAT` boot sector. It holds the camera's tree (`PRIVATE/SONY`,
+  `PRIVATE/M4ROOT`, `PRIVATE/AVCHD/BDMV`, `AVF_INFO`). `MEDIAPRO.XML` names
+  `systemKind="ILCE-7M3"` and `mediaKind="AffordableMemoryCard"`.
+
+[C] Recording:
+- Prioritize Rec. Media = Slot 2, then Movie1 → Record Setting → 24p 50M, with
+  File Format XAVC S HD.
+- MOVIE (host key `r`) starts recording. The OSD shows `REC`,
+  `XAVC S HD 24p 50`, slot 2 and 2h53m left. The counter reaches `0:05` after
+  about 45 s of wall time. In AVCHD 60i (run `run17J0`) it stayed at `0:00`.
+- Stopping clears the OSD to the green background, as in run `run17J0`.
+- The card then holds `PRIVATE/M4ROOT/CLIP/C0001.MP4`, 541,277 bytes. Its
+  first 0xc1 bytes are zero, and it has no `ftyp`, `moov` or `mdat` box, so the
+  container was never finalized. At 0xc1 the file holds SMPTE universal labels
+  (`06 0e 2b 34`). Five seconds at 50 Mbit/s would be about 31 MB, so most of
+  the video essence is missing. The emulator's encoder path is a high-level
+  model (`MOVIE_CODEC_HLE=1`).
+
+[C] SGC0 (151 calls of `DrvSgc0Start` → `0x63ce9128`):
+
+| Calls | When | `H`, `V` | Block `+0x0a` | Block `+0x30` | `0xfc0a1120` |
+| --- | --- | --- | --- | --- | --- |
+| 1 | boot | 420, 2860 | `07` | `01` | `0x01a30b2b` |
+| 2 | boot, and once after the card was admitted and formatted | 420, 2860 | `05` | `03` | `0x01a30b2b` |
+| 147 | P live view with the card | 455, 2640 | `03` | `05` | `0x01c60a4f` |
+| **1** | **MOVIE pressed, XAVC S HD 24p** | **455, 3300** | **`03`** | **`07`** | **`0x01c60ce3`** |
+
+- The 24p write is `0x01c60ce3 = ((455 − 1) << 16) | (3300 − 1)`. This is the
+  mode-19 timing H455/V3300 (47.952 Hz), from the stock image with no patch.
+  The setters write `0x00800ce3` and then `0x01c60ce3`, after a read-back of
+  `0x00800080`, as in the mode-18 calls.
+- No further call follows the stop of the recording.
+- The 24p block and the mode-18 live-view block differ in only two places in the
+  first 0x48 bytes: `+0x30` (`05` → `07`) and `+0x3c` (2640 → 3300). `+0x0a` is
+  `03` in both, so `+0x0a` does not tell mode 18 from mode 19. `+0x18` (V
+  multiplier) is 1 in every call.
+- After the format, live view did not program the mode-18 word again before
+  MOVIE. The register held the mode-0 word from the format until the 24p write.
+
+[S] Where the block comes from:
+- `0x638e4814` copies 0x144 bytes from its argument into `0x64326dc4`
+  (`blx` memcpy with `r0 = 0x64326dc4`, `r2 = 0x144`). It also stores `u16
+  [block+0x18]` in a nearby global.
+- The layout matches the output of `0x63ced432`, which fills `+0x00..+0x2f`,
+  `+0x30..+0xa7` (0x78 bytes), `+0xa8`, `+0xdc`, `+0xf0` and `+0xfc` from six
+  per-mode tables behind `[this+0x270]` vtable `+0x14..+0x2c`. The block's
+  `+0x0a` byte comes from the first table (`+0x14`). `+0x30`, `+0x38` (H) and
+  `+0x3c` (V) come from the second (`+0x18`).
+- The image never holds `0x64326dc4` as an absolute literal. Code reaches it
+  through `ldr rX, [pc, #i]` + `add rX, pc` pairs. All ten such references to
+  the block start lie in `0x638e4818..0x638e4f46`, the module around the
+  `DrvSgc0Start` callers (`0x638e4c6e`, `0x638e4c9c`, `0x638e4e66`). The
+  surrounding globals (`0x64326d00..0x64326f40`) have 90 such references, all
+  in `0x638e347e..0x638e5470`.
+
+[I] Result: on this emulator, choosing a 24p movie setting and pressing MOVIE
+programs DrvSGC0 with the mode-19 HMAX/VMAX record (`0x63e21120`). This is the
+camlog line `DrvSgc0Start … H455,V3300` upstream quotes for open gate. With
+the `run17D`/`run17I1`/`run17J1` benches, every link from the record to the
+register is now observed: record, `rt_t18` (boot), capture-parameter block,
+`0x637a4738`, `0x63ce9128`, `0xfc0a1120`. Whether the real IMX sensor's own
+VMAX is set from this block over the serial link is still open. No serial-link
+writer was identified in this session.
+
 ## Next boundary
 
-1. Reach a 24p movie setting to observe mode 19 on SGC0 (expected
-   `(455 − 1, 3300 − 1)` = `0x01c60ce3`). Two routes: an SDXC-sized virtual card
-   that the camera formats as exFAT, so that XAVC S 24p is accepted; or an area
-   setting that offers AVCHD 24p. Then find the sensor serial-link writer that
-   reads the same block (`0x64326dc4` `+0x38`/`+0x3c`), and map block byte
-   `+0x0a` (07/05/03) to modes.
+1. Mode 19 on SGC0 is observed (run `run18A`, above). Next: find the sensor
+   serial-link writer. A read watch on the block copy (`PA 0x04326dc4 + 0x38`
+   and `+0x3c`) during the 24p MOVIE press would name every reader. The DFE
+   mailbox (`0xFC0300F4`) and SIO are candidates. Then `AVCAM_MODE_VMAX=19=n`
+   with the same 24p steps, to see a patched mode 19 reach `0xfc0a1120`. Block
+   `+0x30` (01/03/05/07) changes with the mode; `+0x0a` (07/05/03) does not
+   separate modes 18 and 19.
 2. Find the function that indexes the record table (`0x63e0a318 + n * 0x540`)
    and map `n` to the movie/still modes; the `0xfc0bxxxx` writers are the first
    candidates.
