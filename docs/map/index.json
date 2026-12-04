@@ -94,8 +94,8 @@
     "qemu-a7c": {
       "title": "QEMU sony-a7c machine",
       "doc": "docs/map/qemu-a7c.md",
-      "reviewed": "2026-12-02",
-      "evidence_span": "E9317-E9318"
+      "reviewed": "2026-12-04",
+      "evidence_span": "E0828, E9317-E9318"
     },
     "storage-sd-backup": {
       "title": "Storage, SD card and backup service",
@@ -6694,7 +6694,9 @@
         "C1",
         "C2",
         "C3",
-        "C4"
+        "C4",
+        "C6",
+        "C7"
       ],
       "inactive_claims": []
     },
@@ -6770,6 +6772,22 @@
       ],
       "inactive_claims": []
     },
+    "a7c.fe-xram": {
+      "area": "qemu-a7c",
+      "name": "sony-a7c.fe_xram (0xFE220000..0xFEFFFFFF)",
+      "kind": "address",
+      "address": null,
+      "aliases": [
+        "0xFE5F5450",
+        "0xFE220000",
+        "0x63daea30"
+      ],
+      "anchor": "qemu-a7c.md#a7c-fe-xram",
+      "active_claims": [
+        "C6"
+      ],
+      "inactive_claims": []
+    },
     "mod.loader-v2-a7c": {
       "area": "qemu-a7c",
       "name": "Mod Loader v2 a7c target",
@@ -6778,7 +6796,9 @@
       "aliases": [
         "MLV2_FLUSH_CPU_MASK",
         "MLV2_MENU_REFRESH_OFF",
-        "ml_flush_all"
+        "ml_flush_all",
+        "verify_fw203_view",
+        "verify_fw203_libobj"
       ],
       "anchor": "qemu-a7c.md#mod-loader-v2-a7c",
       "active_claims": [
@@ -18432,6 +18452,35 @@
         "id": "C8869",
         "file": "0827-ilce-7rm4a-movie-needs-pl330-audio-io-and-a-lens.md",
         "status": "open"
+      }
+    ],
+    "E0828": [
+      {
+        "area": "qemu-a7c",
+        "kind": "claim",
+        "id": "C5",
+        "file": "0828-ilce-7c-203-sony-a7c-bringup-and-phase3-boundaries.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a7c",
+        "kind": "claim",
+        "id": "C6",
+        "file": "0828-ilce-7c-203-sony-a7c-bringup-and-phase3-boundaries.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a7c",
+        "kind": "claim",
+        "id": "C7",
+        "file": "0828-ilce-7c-203-sony-a7c-bringup-and-phase3-boundaries.md",
+        "status": "open"
+      },
+      {
+        "area": "qemu-a7c",
+        "kind": "frontier",
+        "id": "F2",
+        "file": "0828-ilce-7c-203-sony-a7c-bringup-and-phase3-boundaries.md"
       }
     ],
     "E1777": [
@@ -48450,6 +48499,9 @@
     ],
     "0827-ilce-7rm4a-movie-needs-pl330-audio-io-and-a-lens.md": [
       "qemu-a6400"
+    ],
+    "0828-ilce-7c-203-sony-a7c-bringup-and-phase3-boundaries.md": [
+      "qemu-a7c"
     ],
     "1777-avcam-compound-imaging-and-lens-correction.md": [
       "qemu-a6400"
