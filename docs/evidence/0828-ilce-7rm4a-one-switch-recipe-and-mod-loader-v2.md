@@ -37,8 +37,8 @@ Labels: [C] confirmed by a run receipt, a log, or the 1.13 binaries; [I] inferen
      boot with the card installed the loader with no console step (189 threads frozen).
    - The menu then had the Mods tab, and a toggle went ON.
    - Ejecting the card restored the six stock tabs; reinserting it brought the Mods tab back.
-   - The rebased build (sec. 4.3) repeated install and cold boot. A second cold boot on the same
-     overlay also changed the `Hello Options` submenu values (`mod_cfg`).
+   - The rebased build and the final build with the hardened guard (sec. 4.3) each repeated install
+     and cold boot, and a cold boot also changed the `Hello Options` submenu values (`mod_cfg`).
 
 ## 1. One switch: `RECIPE=ilce_7rm4a`
 
@@ -144,6 +144,14 @@ of the freeze protocol (attach and stop one thread at a time, compare the thread
 after, check PCs) is unchanged. Other targets do not define the macro, and their guards are
 byte-identical.
 
+A thread can set its own name, so the name alone is not trusted. A thread is skipped only if both
+hold:
+- its `/proc/<pid>/task/<tid>/stat` shows 0 user time (field 14), as observed above;
+- it is the only thread with that name.
+
+Otherwise the guard refuses with `MLV2_RESULT=-96 freeze`. It does this before it ptraces any
+thread, so nothing is written (build C, sec. 4.3).
+
 ### 2.4 Offline checks
 
 - **`tools/native_camera/mlv2/test_mlv2_ilce7rm4a_unicorn.py`** (shim and core on the real 1.13
@@ -155,14 +163,16 @@ byte-identical.
   - a submenu entered through the native menu refresh `0x6E2DB8`, with its options and Back;
   - a bad core hash and a bad mod hash refused, and the SD-disabled path restoring the stock menu.
 - **`tools/native_camera/mlv2/test_mlv2_ilce7rm4a_guard_unicorn.py`** (the gcc guard against the
-  1.13 libraries): 22/22. It covers:
+  1.13 libraries): 24/24 (the ILCE-7RM3A case needs that build as a third argument). It covers:
   - check, install, the bytes written at each site, relocation, and a second install as a no-op;
   - a changed byte at each site, a non-zero slot 6, and a ZV-E10 refresh prologue, each refused with
     nothing written;
   - a corrupted request refused;
   - the ILCE-7RM3A guard refusing the 1.13 libraries;
   - a `psm_dig_level_m` thread that would hang any blocking wait: it is never ptraced, and the
-    install completes.
+    install completes;
+  - a `psm_dig_level_m` thread with user time, and two threads of that name: each is refused (-96)
+    with no ptrace call and nothing written. Builds A and B fail these two cases.
 
 ## 3. Mod Loader v2 in QEMU on `sony-a7rm4a`
 
@@ -250,31 +260,40 @@ md7x or md8x. The `NO CARD` in the final md8x screen is expected: this plan star
   temporary object file in the symbol table of `shim.elf` and `shim-reloc.elf`; their loadable
   bytes are identical.
 
-### 4.3 Two builds
+### 4.3 Three builds
 
-The loader was first built and run on this branch before it was rebased onto the batch-39 `main`
-(build A). Batch 39 changed `core.c` for every target (radio submenus, auto-on actions), so the
-rebased branch (build B) has a different `core.bin`. The guard, shim, hook and reader are
-byte-identical in A and B. The archive and the worker's pinned digest follow `core.bin`.
+- **Build A:** the loader as first built and run on this branch, before it was rebased onto the
+  batch-39 `main`.
+- **Build B:** the rebased branch. Batch 39 changed `core.c` for every target (radio submenus,
+  auto-on actions), so B has a different `core.bin`.
+- **Build C:** the final branch. It adds the guard's user-time and single-match checks (sec. 2.3), so
+  only the guard changes from B.
 
-| file | A: bytes, SHA-256 prefix | B: bytes, SHA-256 prefix |
-| --- | --- | --- |
-| `core.bin` | 12,544 `ae9c24b3cee00569` | 14,200 `f7ee413513059799` |
-| `shim.bin` | 1,072 `c99323782ed3f8e9` | same |
-| `mlv2_guard_arm` | 692,908 `ad094ab1777162c4` | same |
-| `companion/mlv2_sd_boot_hook.so` | 4,868 `aab8606509979a04` | same |
-| `companion/mlv2_card_read.elf` | 4,928 `8a6ee301796d186c` | same |
-| `companion/mlv2_sd_boot.sh` | 5,188 `049868083c282dfc` | 5,188 `e4dfc594c1c6e0a4` |
-| `card/MLV2.TAR` | 716,800 `6e128dce9bd93a53` | 716,800 `c433d4d7f7e42484` |
+The archive and the worker's pinned digest follow `core.bin` and the guard.
 
-Runs md7x, md8x (sec. 3), si2 and sb1 used build A; si3, sb2 and sb3 used build B. The Unicorn
-counts in sec. 2.4 (39/39, 22/22) hold for both.
+| file | A: bytes, SHA-256 prefix | B | C |
+| --- | --- | --- | --- |
+| `core.bin` | 12,544 `ae9c24b3cee00569` | 14,200 `f7ee413513059799` | same as B |
+| `shim.bin` | 1,072 `c99323782ed3f8e9` | same | same |
+| `mlv2_guard_arm` | 692,908 `ad094ab1777162c4` | same | 692,908 `f166565b5e1006cb` |
+| `companion/mlv2_sd_boot_hook.so` | 4,868 `aab8606509979a04` | same | same |
+| `companion/mlv2_card_read.elf` | 4,928 `8a6ee301796d186c` | same | same |
+| `companion/mlv2_sd_boot.sh` | 5,188 `049868083c282dfc` | 5,188 `e4dfc594c1c6e0a4` | 5,188 `834393723c2d86bb` |
+| `card/MLV2.TAR` | 716,800 `6e128dce9bd93a53` | 716,800 `c433d4d7f7e42484` | 716,800 `33e80976a8049fef` |
+
+Which build each run used:
+- **A:** md7x, md8x (sec. 3), si2, sb1;
+- **B:** si3, sb2, sb3;
+- **C:** si4, sb4.
+
+The shim and core harness passes 39/39 on all three builds. The guard harness passes 24/24 on C; on
+A and B, only the two new refusal cases fail.
 
 ### 4.4 Install and cold boot in QEMU
 
-All runs used the E0825 build, `RECIPE=ilce_7rm4a`, `-icount`, and one eMMC overlay kept across runs
-(`PERSIST_EMMC_OVERLAY`). The card was the 4 GB FAT32 image of the other runs, with `MLV2.TAR` copied
-to its root.
+All runs used the E0825 build, `RECIPE=ilce_7rm4a` and `-icount`. Each install started a fresh eMMC
+overlay, kept by the cold boots after it (`PERSIST_EMMC_OVERLAY`). The card was the 4 GB FAT32 image
+of the other runs, with the build's `MLV2.TAR` copied to its root.
 
 1. **[C] Install (si2).**
    - `SETTING_FILES` staged the hook, the reader and the worker under 8.3 names, since
@@ -329,6 +348,17 @@ to its root.
    - OK on `Greeting` changed `Hi` → `Hello` (`mod_cfg 00000001`).
    - Back on the Mods page, the item reads `Hello Options  ON >`.
    - `dmesg` counted 0 Oops.
+7. **[C] Install and cold boot with build C (si4, sb4).** si4 repeated si2/si3 on a fresh overlay: three `sha256sum -c` OK, preload written
+   and synced.
+   - **sb4:** the sb2 plan, with the missing DOWN added after the menu reopens.
+   - **Worker receipt:** `card.tar: OK`, `FREEZE skip=1 comm=psm_dig_level_m` (the thread passed the
+     user-time check), `FREEZE threads=189`, `RESUME count=189 result=0`, `A7RM4A_SD_INSTALLED`.
+   - **Menu:** the Mods tab appeared. `Hello A7M3` went ON, and `Hello Action` ran and closed the
+     menu (`action_close`). After reopening, `Hello Options` showed `Mod Status` ON (`mod_on`) and
+     `Greeting` `Hello` (`mod_cfg 00000001`).
+   - **Card:** the eject logged `A7RM4A_SD_PACKAGE_UNAVAILABLE`, after which the menu had six tabs.
+     The reinsert logged `A7RM4A_SD_REACTIVATED`, after which it had seven.
+   - **Kernel:** `dmesg` counted 0 Oops.
 
 ## 5. Limits
 
@@ -342,7 +372,8 @@ to its root.
   `im.elf` from DDR self-refresh at power-on, so a preload hook may not run on every power-on. This
   was not examined for the ILCE-7RM4A.
 - **Slot 1 only.** The worker reads only slot 1 (`/dev/mmca1`).
-- The `psm_dig_level_m` exclusion matches the thread by name. On another firmware that thread
-  could run user code, but that build would need its own target and checks.
+- The `psm_dig_level_m` exclusion matches the thread by name and requires 0 user time and a single
+  match. A thread that renamed itself would also have to have never run in user space to be
+  skipped. Another firmware would need its own target and checks.
 - The recipe gives the options the records found necessary on this one host. It does not cover
   `PERIPHERALS`, the IMU, or HDMI.
