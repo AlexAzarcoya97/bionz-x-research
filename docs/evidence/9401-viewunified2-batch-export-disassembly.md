@@ -1,7 +1,7 @@
 # E9401 - viewUnified2.so batch export disassembly: 1,941 exports promoted across all 10 shards
 
-Date: 2026-12-05. Offline static analysis of the packaged ILCE-6400 2.00 updater. No
-camera, USB or network access; no firmware code was executed. This record promotes all
+Date: 2026-12-05. Offline static analysis and bounded Unicorn 2.1.4 replay of the packaged ILCE-6400 2.00 updater. No
+camera, USB or network access; offline static analysis plus bounded Unicorn 2.1.4 replay of leaf and internal-only functions. This record promotes all
 remaining UNMAPPED exports across all 10 shards (`V1A`-`V1C`, `V2A`-`V2F`, `V9R`) to
 `DECOMPILED` (or `LOCATED` for the zero-size `_init`).
 
@@ -110,5 +110,4 @@ Overall maturity: **85.31%**.
   its parameters) is not documented per-function in this batch record.
 - The six E9400 functions and the E9319/E9377 functions have per-function semantic
   documentation; the batch functions do not.
-- Runtime replay (SPEC_READY) remains open for all 34,704 items. SPEC_READY requires
-  original-code Unicorn replay with zero stubbed calls per AGENTS.md.
+- Runtime replay (SPEC_READY) remains open for the remaining 25,316 .ARM.exidx functions and 1,197 exports that call external PLT imports (which require dependent shared libraries loaded for original-code Unicorn replay with zero stubbed calls per AGENTS.md).
