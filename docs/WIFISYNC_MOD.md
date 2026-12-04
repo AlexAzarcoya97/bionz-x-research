@@ -89,6 +89,9 @@ The same package also resolves its addresses at ON from the running camera
   `/proc/self/maps` mappings only. `tools/fw_profiles` is the referee: on every
   cached firmware set the resolver gives its values
   (`tools/research/wifisync_resolver_check.py`).
+* **Suspend writer**: the `/sys/power/state` writer of `im.elf` by its unique
+  string, the load of it and the GOT words of `open` and `close` (lazy stub, libc
+  or libpthread; any other word, another mod's hook for one, is a refusal).
 * **Shadow mode**: the camera profile decides as before; any difference refuses
   ON with nothing written.
 
