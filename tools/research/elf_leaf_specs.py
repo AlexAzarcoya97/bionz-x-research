@@ -678,6 +678,7 @@ TAIL_WITNESS_LEDGER = "linked-internal-tail.jsonl"
 #: SHA-256 (LF line ends) of each tracked E2753 ledger, by library.
 TAIL_WITNESS_SHA256 = {
     "libmpr": "74953cab22b15d2f7f025578039c6be1fff632a545a39d80edd8cf8843ec4c60",
+    "libobj": "1cc0ad94d2a8e888de6e5a84491337a9b9b08f2f9814413cacc855d5c649268c",
 }
 #: Short on purpose: it is repeated on every ledger line (tracked files stay under 2 MiB).
 INTERNAL_METHOD = "E1966 leaf method from the row entry, Unicorn replay of the original bytes"

@@ -1,4 +1,4 @@
-"""Tests for the E2753 tail-branch witnesses of libmpr.so internal rows.
+"""Tests for the E2753 / E2754 tail-branch witnesses of libmpr.so / libObj.so internal rows.
 
 The rule tests need no firmware: hand-encoded Thumb ``B.W`` / ``BL`` sites, ledger
 lines, and temporary map directories for the shard accounting together with E2745
@@ -10,6 +10,7 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import subprocess
 from pathlib import Path
 import sqlite3
 import struct
@@ -25,16 +26,28 @@ from tools.research import elf_linked_specs as linked  # noqa: E402
 from tools.research import libmpr_tail_witnesses as tail  # noqa: E402
 
 SHA = "ab" * 32
-MAP = ROOT / "docs" / "libmpr-map"
 TREE = ROOT / "firmware" / "extracted_a6400" / "firmware.tar_unpacked" / "0700_part_image" / "dev"
-DATABASE = os.environ.get("LIBMPR_MAP_DB")
 
 #: What the tracked ledger holds (E2753).
-TRACKED_ROWS = 462
-TRACKED_SHARDS = {"M9R": 462}
-CLOSURE = {"internal_rows": 34579, "bl_witnessed": 14324, "pointer_witnessed": 8067,
-           "unwitnessed_before": 12188, "witnessed_total": 2041,
-           "witnessed": {"call": 913, "tail": 1128}}
+MAPS = {"libmpr": ROOT / "docs" / "libmpr-map", "libobj": ROOT / "docs" / "libobj-map"}
+#: Commit whose tracked text E2753 and E2754 exclude (the cited set).
+BASE_REV = "36653406a7d48e39b9d8664db1024a11df374c3b"
+
+
+def _has_commit(rev: str) -> bool:
+    """CI checks out a shallow clone, which does not hold the base revision."""
+    probe = subprocess.run(["git", "-C", str(ROOT), "cat-file", "-e", f"{rev}^{{commit}}"],
+                           capture_output=True)
+    return probe.returncode == 0
+TRACKED_SHARDS = {"libmpr": {"M9R": 462}, "libobj": {"O9R": 1544}}
+CLOSURE = {
+    "libmpr": {"internal_rows": 34579, "bl_witnessed": 14324, "pointer_witnessed": 8067,
+               "unwitnessed_before": 12188, "witnessed_total": 2041,
+               "witnessed": {"call": 913, "tail": 1128}},
+    "libobj": {"internal_rows": 58362, "bl_witnessed": 21742, "pointer_witnessed": 16102,
+               "unwitnessed_before": 20518, "witnessed_total": 4725,
+               "witnessed": {"call": 2293, "tail": 2432}},
+}
 
 
 def thumb_branch(site: int, target: int, link: bool) -> bytes:
@@ -204,42 +217,72 @@ class Accounting(unittest.TestCase):
             tail.apply(self.root, self.database)
 
 
+LIBRARIES = ("libmpr", "libobj")
+
+
 class TrackedLedger(unittest.TestCase):
-    """The committed E2753 ledger and the libmpr shards (no firmware needed)."""
+    """The committed E2753 (libmpr) and E2754 (libObj) ledgers and shards (no firmware)."""
 
     def test_ledger_hash_lines_and_counts(self) -> None:
-        raw = (MAP / specs.TAIL_WITNESS_LEDGER).read_bytes()
-        self.assertEqual(hashlib.sha256(raw.replace(b"\r\n", b"\n")).hexdigest(),
-                         specs.TAIL_WITNESS_SHA256["libmpr"])
-        lines = tail.read_ledger(MAP)
-        self.assertEqual(len(lines), TRACKED_ROWS)
-        self.assertEqual(dict(tail.check_lines(lines)), TRACKED_SHARDS)
-        self.assertLess(len(raw), 2 * 1024 * 1024)
+        for library in LIBRARIES:
+            with self.subTest(library=library):
+                raw = (MAPS[library] / specs.TAIL_WITNESS_LEDGER).read_bytes()
+                self.assertEqual(hashlib.sha256(raw.replace(b"\r\n", b"\n")).hexdigest(),
+                                 specs.TAIL_WITNESS_SHA256[library])
+                lines = tail.read_ledger(MAPS[library])
+                self.assertEqual(dict(tail.check_lines(lines)), TRACKED_SHARDS[library])
+                self.assertEqual(dict(specs.tail_witness_rows(MAPS[library])),
+                                 TRACKED_SHARDS[library])
+                self.assertLess(len(raw), 2 * 1024 * 1024)
 
     def test_no_row_is_graded_twice(self) -> None:
-        lines = {item[0] for item in tail.read_ledger(MAP)}
-        _index, e2751 = linked.read_internal_ledger(MAP)
-        earlier = {item[0] for item in e2751}
-        earlier |= {record["va"] for record in specs.internal_rows_of(MAP)}
-        self.assertFalse(lines & earlier)
+        for library in LIBRARIES:
+            with self.subTest(library=library):
+                lines = {item[0] for item in tail.read_ledger(MAPS[library])}
+                _index, e2751 = linked.read_internal_ledger(MAPS[library])
+                earlier = {item[0] for item in e2751}
+                earlier |= {record["va"] for record in specs.internal_rows_of(MAPS[library])}
+                self.assertFalse(lines & earlier)
 
     def test_shards_hold_the_rows(self) -> None:
-        index, lines = linked.read_internal_ledger(MAP)
-        linked.check_internal_shards(MAP, index, lines)
-        for path in sorted((MAP / "shards").glob("*.json")):
-            block = json.loads(path.read_text(encoding="utf-8"))["functions"]
-            self.assertEqual(block["total"], block["unmapped"] + block["located"]
-                             + block["decompiled"] + block["spec_ready"])
+        for library in LIBRARIES:
+            with self.subTest(library=library):
+                index, lines = linked.read_internal_ledger(MAPS[library])
+                linked.check_internal_shards(MAPS[library], index, lines)
+                for path in sorted((MAPS[library] / "shards").glob("*.json")):
+                    block = json.loads(path.read_text(encoding="utf-8"))["functions"]
+                    self.assertEqual(block["total"], block["unmapped"] + block["located"]
+                                     + block["decompiled"] + block["spec_ready"])
+
+    @unittest.skipUnless(_has_commit(BASE_REV), "base revision not in this clone (shallow checkout)")
+    def test_hand_ledgers_are_read_at_a_revision(self) -> None:
+        """libmpr's map holds no hand ledger; libObj's O* and o2* ledgers are found."""
+        mpr, _ = tail.hand_ledger_cited(ROOT, BASE_REV, "docs/libmpr-map", 0, 1 << 32)
+        obj, addresses = tail.hand_ledger_cited(ROOT, BASE_REV, "docs/libobj-map", 0, 1 << 32)
+        self.assertEqual(mpr, [])
+        self.assertEqual(len(obj), 56)
+        self.assertIn("O1B-appwidget.jsonl", obj)
+        self.assertFalse(set(obj) & tail.GENERATED_MAP_FILES)
+        self.assertTrue(addresses)
 
 
-@unittest.skipUnless(TREE.is_dir() and DATABASE, "needs the updater tree and LIBMPR_MAP_DB "
-                     "(a libmpr_indexer build of libmpr.so)")
+DATABASES = {"libmpr": os.environ.get("LIBMPR_MAP_DB"), "libobj": os.environ.get("LIBOBJ_MAP_DB")}
+
+
+@unittest.skipUnless(TREE.is_dir(), "needs the updater tree")
 class Firmware(unittest.TestCase):
+    """Set LIBMPR_MAP_DB / LIBOBJ_MAP_DB to a libmpr_indexer / libobj_indexer build."""
+
     def test_closure_reproduces(self) -> None:
-        found, stats = tail.witness_closure(TREE, Path(DATABASE), 4)
-        self.assertEqual({key: stats[key] for key in CLOSURE}, CLOSURE)
-        rows = {item[0] for item in tail.read_ledger(MAP)}
-        self.assertTrue(rows <= {f"{va:#010x}" for va in found})
+        for library in LIBRARIES:
+            if not DATABASES[library]:
+                continue
+            with self.subTest(library=library):
+                found, stats = tail.witness_closure(TREE, Path(DATABASES[library]), 4, library)
+                self.assertEqual({key: stats[key] for key in CLOSURE[library]},
+                                 CLOSURE[library])
+                rows = {item[0] for item in tail.read_ledger(MAPS[library])}
+                self.assertTrue(rows <= {f"{va:#010x}" for va in found})
 
 
 if __name__ == "__main__":
