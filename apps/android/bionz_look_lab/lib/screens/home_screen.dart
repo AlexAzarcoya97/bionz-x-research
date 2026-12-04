@@ -239,7 +239,9 @@ class _HomeScreenState extends State<HomeScreen> {
     return id != null && id == _cardCameraId ? _cardPhotos : const [];
   }
 
-  /// The phone's copy of a card photo, among the photos listed.
+  /// The phone's copy of a card photo: among the photos listed, else by
+  /// the name it was saved under (a photo older than the ones listed, or
+  /// saved before folders, found on the phone when the camera listed it).
   SyncedFile? _syncedOf(CardPhoto p) {
     for (final f in _shownFiles) {
       if (f.cameraId != _cardCameraId) continue;
@@ -249,7 +251,20 @@ class _HomeScreenState extends State<HomeScreen> {
         }
       }
     }
-    return null;
+    final copy = p.phoneCopy;
+    final id = _cardCameraId;
+    if (copy == null || id == null) return null;
+    return SyncedFile(
+      cameraId: id,
+      dcfName: copy.phoneName!,
+      seqId: 0,
+      sizeBytes: copy.sizeBytes,
+      crc32Hex: '',
+      localPath: '',
+      syncedAtMs: 0,
+      folder: copy.folder,
+      cardName: copy.name,
+    );
   }
 
   /// A card photo's thumbnail: its kept preview, else the phone's copy.

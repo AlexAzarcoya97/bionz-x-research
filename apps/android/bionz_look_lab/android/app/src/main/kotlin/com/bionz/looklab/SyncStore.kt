@@ -376,6 +376,40 @@ class SyncStore(context: Context) :
         return out
     }
 
+    /**
+     * The names [cameraId]'s photos were saved under on the phone, for the
+     * card's tiles and editor: a card file marked "on the phone" shows its
+     * phone copy, wherever it sits in the history. Copies deleted from the
+     * phone are left out; hidden ones stay (the file is still there).
+     */
+    @Synchronized
+    fun savedNames(cameraId: String): SavedNames {
+        val byFile = HashMap<String, String>()
+        readableDatabase.rawQuery(
+            "SELECT folder, dcf_name, size_bytes, shown_name FROM synced_files " +
+                "WHERE camera_id = ? AND gone = 0 ORDER BY synced_at_ms",
+            arrayOf(cameraId)
+        ).use { c ->
+            while (c.moveToNext()) {
+                // The newest copy of a file wins.
+                byFile[CardLedger.rowKey(c.getString(0), c.getString(1), c.getLong(2))] =
+                    c.getString(3).ifEmpty { c.getString(1) }
+            }
+        }
+        return SavedNames(byFile)
+    }
+
+    /** See [savedNames]. */
+    class SavedNames(private val byFile: Map<String, String>) {
+        /**
+         * The saved name of the card file [folder]/[name] of [sizeBytes]
+         * bytes; a copy saved before folders ("") stands for that name and
+         * size in any folder. null when the phone has none.
+         */
+        fun of(folder: String, name: String, sizeBytes: Long): String? =
+            byFile[CardLedger.rowKey(folder, name, sizeBytes)] ?: byFile[CardLedger.rowKey("", name, sizeBytes)]
+    }
+
     /** Every saved photo with where it went, for PhoneCopies (hidden ones too: the card's mark needs them). */
     @Synchronized
     fun copies(): List<PhoneCopies.Copy> {

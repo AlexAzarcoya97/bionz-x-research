@@ -18,6 +18,7 @@ class CardFile {
     this.requested = false,
     this.urgent = false,
     this.queued = false,
+    this.phoneName,
   }) : ext = ext ?? '';
 
   final String folder;
@@ -55,6 +56,10 @@ class CardFile {
   /// only those (by their place in its queue); with a catalog, any file.
   final bool queued;
 
+  /// The name its copy on the phone was saved under ("DSC00001.ARW", or
+  /// "DSC00001 (102).ARW"); null when the phone has none.
+  final String? phoneName;
+
   /// The camera file it is (see [cameraFileKey]).
   String get key => cameraFileKey(folder, name);
 
@@ -91,6 +96,7 @@ class CardFile {
     requested: (map['requested'] as bool?) ?? false,
     urgent: (map['urgent'] as bool?) ?? false,
     queued: (map['queued'] as bool?) ?? false,
+    phoneName: map['phoneName'] as String?,
   );
 
   static List<CardFile> listFrom(dynamic raw) {
@@ -147,6 +153,10 @@ class CardPhoto {
 
   /// A file of it is asked for and still to come.
   bool get requested => files.any((f) => f.requested && !f.downloaded);
+
+  /// Its file whose copy is on the phone (the RAW first); null when none.
+  CardFile? get phoneCopy =>
+      _first((f) => f.downloaded && (f.phoneName?.isNotEmpty ?? false));
 
   /// What a camera without a catalog can send of it: the files its queue
   /// lists, with those already on the phone (a pair stays a pair).

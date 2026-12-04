@@ -2,6 +2,8 @@
 // opens the editor, a hold for the download sheet, "Download all files"
 // with Pause, Resume and Cancel, and the plain lines for a camera off,
 // a WiFiSync without a card catalog, a failed step or file.
+import 'dart:typed_data';
+
 import 'package:bionz_look_lab/main.dart';
 import 'package:bionz_look_lab/models/card_models.dart';
 import 'package:bionz_look_lab/models/sync_models.dart';
@@ -398,6 +400,35 @@ void main() {
     expect(sessionLine('Waiting for the camera'), findsOneWidget);
   });
 
+  /// The owner's camera test of 04/12: photos found on the phone (no
+  /// preview fetched for them) showed "On phone" with a blank tile when
+  /// their copy was older than the photos the app lists.
+  testWidgets('a photo found on the phone shows its phone copy, and opens', (
+    tester,
+  ) async {
+    final bridge = _ThumbBridge(
+      card: [
+        cardFile(1850, 'ARW', baseline: false),
+        cardFile(
+          1830,
+          'ARW',
+          preview: false,
+          downloaded: true,
+          phoneName: 'DSC01830.ARW',
+        ),
+      ],
+    );
+    await _pump(tester, bridge);
+    await _gallery(tester);
+    await _show(tester, _photo(1830));
+    expect(bridge.thumbs, contains('DSC01830.ARW'));
+    expect(tester.widget<CardTile>(_photo(1830)).bytes, isNotNull);
+    await tester.tap(_photo(1830));
+    await tester.pumpAndSettle();
+    expect(find.byType(SnapseedEditorScreen), findsOneWidget);
+    expect(bridge.asked, isEmpty, reason: 'on the phone: nothing to fetch');
+  });
+
   testWidgets('a WiFiSync without a catalog is said in one plain line', (
     tester,
   ) async {
@@ -542,4 +573,17 @@ void main() {
     expect(find.text('What the phone gets'), findsNothing);
     expect(find.text('Space for previews'), findsNothing);
   });
+}
+
+/// Records the phone thumbnails the gallery asks for.
+class _ThumbBridge extends ModesSyncBridge {
+  _ThumbBridge({super.card});
+
+  final List<String> thumbs = [];
+
+  @override
+  Future<Uint8List?> loadPhotoThumbnail(String dcfName) {
+    thumbs.add(dcfName);
+    return super.loadPhotoThumbnail(dcfName);
+  }
 }

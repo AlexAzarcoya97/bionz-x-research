@@ -151,9 +151,13 @@ class MainActivity : FlutterActivity() {
                         val previews = LookLabImageIO.cardPreviews(appContext)
                         // A camera without a catalog sends only what its queue lists.
                         val queued = WifiSyncForegroundService.queuedRowKeys(cameraId)
-                        CardLedger.open(appContext) { it.rows(cameraId) }.map {
-                            it.toMap(previewCached = previews.has(cameraId, it.folder, it.name)) +
-                                ("queued" to (queued?.contains(it.rowKey) == true))
+                        // A file on the phone shows its phone copy (no preview was fetched for it).
+                        val saved = SyncStore.open(appContext) { it.savedNames(cameraId) }
+                        CardLedger.open(appContext) { it.rows(cameraId) }.map { row ->
+                            val phoneName = if (row.downloaded) saved.of(row.folder, row.name, row.sizeBytes) else null
+                            row.toMap(previewCached = previews.has(cameraId, row.folder, row.name)) +
+                                ("queued" to (queued?.contains(row.rowKey) == true)) +
+                                (if (phoneName != null) mapOf("phoneName" to phoneName) else emptyMap())
                         }
                     } catch (_: Throwable) {
                         emptyList()
