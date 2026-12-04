@@ -15,6 +15,7 @@ deep_reviewed = ["E0521", "E0522:qemu", "E0524:reproducible", "E0525:qemu", "E05
   "E0549-E0551", "E0553", "E0557", "E0561", "E0563-E0569", "E0571-E0574", "E0591",
   "E0614-E0618", "E0636", "E0637", "E0638-E0642", "E0644", "E0650", "E0651", "E0652", "E0665", "E0700", "E0705", "E0706", "E0715", "E0729", "E0757:dfe", "E0785", "E0786", "E0789:qemu-f01", "E0791", "E0812:ilce-7rm4a", "E0813:ilce-7rm4a", "E0816", "E0817:qemu-iif1", "E0819", "E0820:ilce-7rm4a", "E0820:qemu-pc-remote", "E0821", "E0822", "E0823", "E0824"]
   "E0614-E0618", "E0636", "E0637", "E0638-E0642", "E0644", "E0650", "E0651", "E0652", "E0665", "E0700", "E0705", "E0706", "E0715", "E0729", "E0757:dfe", "E0785", "E0786", "E0789:qemu-f01", "E0791", "E0812:ilce-7rm4a", "E0813:ilce-7rm4a", "E0816", "E0817:qemu-iif1", "E0819", "E0820:ilce-7rm4a", "E0820:qemu-pc-remote", "E0821", "E0822", "E0823", "E0825:ilce-7rm4a"]
+  "E0614-E0618", "E0636", "E0637", "E0638-E0642", "E0644", "E0650", "E0651", "E0652", "E0665", "E0700", "E0705", "E0706", "E0715", "E0729", "E0757:dfe", "E0785", "E0786", "E0789:qemu-f01", "E0791", "E0812:ilce-7rm4a", "E0813:ilce-7rm4a", "E0816", "E0817:qemu-iif1", "E0819", "E0820:ilce-7rm4a", "E0820:qemu-pc-remote", "E0821", "E0822", "E0823", "E0825:ilce-7rm4a", "E0827"]
 records = [
   "E0791",
   "E0789:qemu-f01",
@@ -500,6 +501,7 @@ records = [
   "E0825",
   "E0826",
   "E0825:ilce-7rm4a",
+  "E0827",
   "E2005",
   "E2006",
   "E2007",
@@ -7008,6 +7010,20 @@ entities = ["qemu.a7rm4a-boot"]
 status = "verified-offline"
 text = "On sony-a7rm4a (ILCE-7RM4A 1.13) after a movie stops, MSG_ID_SDF_RESIZE_ROTATE starts the thumbnail with a SA1 DGI fill (op 0x1300, descriptor 0x17f00180): 1280 x 720 at pitch 1920 to 0x1b200000, colour +0x68 = 0x10801080 (UYVY video-range black). The SA model accepted only 0x00800080 (E0650), so av-cam logged jpegErr 0x24 and SDF_INTRA_ERR_TIMEOUT and the screen stayed black (still black 900 s wall after stop). With the fill writing the descriptor colour the camera is back in still live view at the first check, 20 s wall after stop (OSD complete from the 60 s check), and stays there for 900 s; C0001.MP4, C0001M01.XML and THMBNL/C0001T01.JPG (1280 x 720) are written. The thumbnail decodes as magenta/green bars: its UYVY source is a VFX AIF (0xF30A1000) copy of a luma plane, which the model copies byte for byte."
 evidence = ["E0825:ilce-7rm4a"]
+
+[[claim]]
+id = "C8868"
+entities = ["qemu.a7rm4a-boot"]
+status = "verified-offline"
+text = "On sony-a7rm4a (ILCE-7RM4A 1.13, E0825 build) the movie clip needs, beyond the E0820 still recipe, MOVIE_CODEC_HLE=1 CODEC_LIMITS=1 and sd-card speed class 10, only PL330_DMA=1, AUDIO_IO=1 and a modelled lens (EMOUNT_LENS=fe50f18 or selp1650; PERIPHERALS=1 includes audio and a lens). With these three the clip (59 frames, 0 decode errors, 48 kHz stereo LPCM), XML and thumbnail are written and the camera returns to still live view. Without PL330_DMA C0001.MP4 stays at 0 B (thumbnail written); without AUDIO_IO or without a lens no clip is written; in each case the screen stays without OSD after stop. DFS_CONTROL, WORK_DMA, DDRB_CONTROL, SGC1_EVENT_A, CAMPIG_ENABLE_READBACK, HDMI_PLUGGED=0 and NFC_RFDET_IDLE made no difference (leave-one-out with full-set controls, wall-clock plan)."
+evidence = ["E0827"]
+
+[[claim]]
+id = "C8869"
+entities = ["qemu.a7rm4a-boot"]
+status = "open"
+text = "Why the ILCE-7RM4A 1.13 movie needs a lens, audio I/O and the PL330 is not established. The PL330 (0xF0030000) is driven only by kernel module dma330 (channel 2 via DBGINST, events 2 and 4 enabled, event 2 = IRQ 117 in the model); the client driver is not identified. Without PL330 the ADF stop sequence (ZNR_EE off, SA close, Idle Start) never runs. Without a lens or audio I/O, av-cam logs int_BONOBO_start_Handler #0 stop and BONOBO jitter NG and never sends SDF pin data; without audio the MIC_DLY_V delay lines are missing."
+evidence = ["E0827"]
 
 [[claim]]
 id = "C7950"
