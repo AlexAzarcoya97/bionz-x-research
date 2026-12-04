@@ -7028,7 +7028,7 @@ evidence = ["E0827"]
 id = "C8870"
 entities = ["qemu.a7rm4a-boot"]
 status = "verified-offline"
-text = "run.sh RECIPE=ilce_7rm4a sets, unless the caller already set them, every option E0812-E0827 found necessary for the ILCE-7RM4A 1.13 boot, both card slots, stills, movie and playback (refused unless manifest.json names body ilce_7rm4a); PCIE_SD0/PCIE_SD1 put a card image in a slot at start. Two runs (rc1, rc2, E0825 build) with only this switch each wrote DSC00001.JPG (9504 x 6336), C0001.MP4 (1920 x 1080, 60 video packets, no ffmpeg decode error), C0001M01.XML and the thumbnail, browsed both in playback, and logged no Oops."
+text = "run.sh RECIPE=ilce_7rm4a sets, unless the caller already set them, every option E0812-E0827 found necessary for the ILCE-7RM4A 1.13 boot, both card slots, stills, movie and playback (refused unless manifest.json names body ilce_7rm4a); PCIE_SD0/PCIE_SD1 put a card image in a slot at start. Two runs (rc1, rc2, E0825 build) with only this switch each wrote DSC00001.JPG (9504 x 6336), C0001.MP4 (1920 x 1080, 60 video packets, no decode error with PyAV/FFmpeg), C0001M01.XML and the thumbnail, browsed both in playback, and logged no Oops."
 evidence = ["E0828"]
 
 [[claim]]
