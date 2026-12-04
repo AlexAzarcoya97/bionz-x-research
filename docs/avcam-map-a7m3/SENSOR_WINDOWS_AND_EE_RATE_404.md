@@ -892,7 +892,7 @@ step further up:
 
 | Band | Changed | Pattern |
 | --- | --- | --- |
-| `0x0001`-`0x000d` | 6 | Mode bytes (`0x0001` 0x10 → 0x29, `0x0003` 0x19 → 0x18), shutter words and `0x0007`/`0x000d` (3 → 1) |
+| `0x0001`-`0x000d` | 6 | Mode bytes (`0x0001` 0x0a → 0x1d, `0x0003` 0x13 → 0x12; first written here as decimal with a `0x` prefix, corrected after `run21B`), shutter words and `0x0007`/`0x000d` (3 → 1) |
 | `0x0012`-`0x0094` | 29 | Four equal u16 at `0x003d`/`0x003f`/`0x0047`/`0x0049` (0x0efc → 0x0f54, 3836 → 3924); a timing group at `0x0081`-`0x008a` that repeats at `0x0571`-`0x0578`; 8 registers cleared to 0 |
 | `0x0240`, `0x0244` | 2 | Cleared to 0 |
 | `0x0429`-`0x05d8` | 63 | Mostly small increases (+2 to +28) in repeated pairs, a few decreases, and the repeat of the `0x0081` group; reads as timing-pulse positions |
@@ -1163,7 +1163,7 @@ value = 0xfff - round(0xfff / gain)   ; constants 0xfff, 0xfff at 0x63e4e8b0
 
 [I] So none of the 132 changed registers is an explicit window. The ones
 that change with the mode and not with VMAX are mode bytes (`0x0001`
-0x10 → 0x29, `0x0003` 0x19 → 0x18), the gain cap, a timing group
+0x0a → 0x1d, `0x0003` 0x13 → 0x12), the gain cap, a timing group
 (`0x0081`-`0x008a`, `0x0571`-`0x0578`), the `0x0429`-`0x05d8` pulse positions
 and the `0x0716`-`0x079f` block. The most likely reading is that the sensor
 takes its readout window from an internal mode table selected by `0x0001`.
@@ -1176,8 +1176,106 @@ The emulated sensor never answers, so this cannot be checked here.
 `0x637b3000`-`0x637b4500`. The live-view burst for `0x0505`
 (`36 00 20 00 03 36 00 03 36 03 ...`) is not in `av-cam.bin` as bytes, as
 `{u16 register, value}` records of 3 to 8 bytes, or as a column with a stride
-of 2 to 129 bytes. These blocks are built at run time or loaded from
-elsewhere; their writer is the next thing to trace.
+of 2 to 129 bytes. (Superseded: the burst is not stored as one record. Each register's value
+comes from its own entry, either a per-mode table column or the entry's
+static default; see "The per-mode register table" below.)
+
+### The per-mode register table (2026-12-04, runs `run21A`/`run21B`, stock)
+
+Runs `run21A` (probes on the list senders) and `run21B` (the same probes, plus
+a `vmem` watch on the entry array `0x64745800`-`0x64745e00`, 215 147 writes).
+Both use the stock setup: cold boot, SD, Slot 2, XAVC S HD 24p, record,
+stop.
+
+[S] How the sensor bank is sent:
+- `0x63cecf00(drv, x, list)` walks a null-terminated list of entry pointers.
+  For each entry `{u16 reg, u8 value, u8}` it calls `0x637b40b0`, a wrapper
+  around the packet builder `0x63ceceb4`. Nothing is skipped: there is no
+  dirty flag, so every list entry is sent each time.
+- The list `0x646f18b0` (lr `0x637b45fd`, 1055 sends in `run21A`) holds 336
+  entries: two pointers to `0x6460bb5c`/`0x6460bb58`, then 334 registers from
+  `0x0001` to `0x07dc`. These include the whole `0x0429`-`0x05d8` and
+  `0x0716`-`0x079f` ranges.
+- The "bursts" of the sensor link are this list. The packet builder merges
+  consecutive register numbers into one packet.
+
+[S] The per-mode table:
+- `0x637b280c(drv, idx)` is method `+ 0xf4` of the driver vtable
+  `0x646bb138`. It reads `col = u32[0x63e20220 + idx * 8]`.
+- It then walks the table `0x646f0320`: 229 rows of 0x18 bytes,
+  `{u32 &entry.value, u8 value[20]}`, ending with a null pointer. For each row
+  it stores `value[col]` into the entry (`0x637b2826: strb`).
+- If `[drv + 0x244]` ≠ 0 it walks a second table at `0x641fecd0` (RAM). In
+  `run21B` it was never taken: no write came from the second loop.
+- Its 229 rows cover 228 of the list's registers, including every
+  `0x0429`-`0x05d8` and `0x0716`-`0x079f` register that changes with the mode.
+- The mode-set method `0x637b418c` (vtable `+ 0x20`):
+  - takes `mode = [param]`, with 1 ≤ mode ≤ 0xca, and stores it at `[drv + 0x10c]`;
+  - stores `param[4]` at `[drv + 0x244]` (cleared when it is above 1);
+  - looks the mode up in the 0x2f-word table `0x63e20978` through
+    `0x63cecfe6`, stores the index at `[drv + 0x118]`, and calls `+ 0xf4`
+    with it.
+
+Mode → column (from `0x63e20978` and `0x63e20220`):
+
+| Column | Driver modes |
+| --- | --- |
+| 0 | 0x0b, 0x37, 0x50, 0xac, 0xaf, 0xb0, 0xb3, 0xc6, 0xc9 |
+| 1 / 2 / 3 / 4 | 0x68, 0x4e / 0x35, 0x38, 0x51 / 0x69, 0x4f / 0x0f |
+| 5 / 6 | 0x44 / 0x45 |
+| 7 | 0x03, 0x55 |
+| 8 | 0xa8 |
+| 9 / 10 | 0x31, 0x57 / 0xa9 |
+| 11 | 0x01, 0x08, 0x0a, 0x12, 0x66 |
+| 12 | 0x30, 0x36, 0x3f, 0x58, 0x67 |
+| 13 / 14 / 15 / 16 | 0x2f / 0x1f, 0x89 / 0x13 / 0x4c, 0x4d |
+| 17 | 0x05, 0x07, 0x46 |
+| 18 | 0x32, 0x33, 0x59 |
+
+[S] `run21B`, writes from `0x637b2826`:
+- 725 passes. Each writes all 228 values and equals one table column byte for
+  byte.
+- Column 11: 15 passes at boot. Column 7: 646 passes in live view before
+  MOVIE and 5 after it. Column 17: 27 passes during recording and 32 after
+  STOP.
+- No code changes the table values at run time.
+
+[I] So live view runs as driver mode 0x03 or 0x55, and XAVC S HD 24p as 0x05,
+0x07 or 0x46. The mode number itself was not captured.
+
+[C] Rebuilding the `run18D` sensor bank. Model: for each register in the list
+`0x646f18b0`, the table column if the register has a row, otherwise the
+entry's static default in `av-cam.bin`.
+- Against the P2S bank decoded from `run18D` (355 registers on channel `0x81`;
+  21 are not in the list), the model matches 312 of the 334 list registers in
+  live view (column 7) and 312 in recording (column 17).
+- This includes every register of both blocks except `0x05a6`/`0x05a8`, and
+  the `0x0505` burst (`0x36 00 20 00 03 36`).
+- The 22 that differ are exactly the registers that `run21B` shows with their
+  own writers after the table pass:
+  - the shutter words `0x0005`-`0x000d`;
+  - the analog gain `0x003d`-`0x004a`;
+  - `0x005c`/`0x005d` (`0x637b32bc`/`0x637b32ca`);
+  - `0x041f`/`0x0424` (`0x637b3bc6`/`0x637b30c4`);
+  - `0x05a6`/`0x05a8`/`0x05e1`/`0x05e2`/`0x05f7`/`0x05f8` (`0x637b3204`-`0x637b3242`, `0x637b3090`, `0x637b3b92`).
+
+[S] Per-mode content (column 7 → 17) of the blocks:
+- `0x0001` (mode byte): 0x0a → 0x1d.
+- `0x0003`: 0x13 → 0x12.
+- `0x0012`: 0x1a → 0x16.
+- `0x0429`-`0x05d8`: small per-mode steps (for example `0x0505` 0x36 → 0x3f,
+  `0x042d` 0x72 → 0x7e).
+- `0x0716`-`0x079f`: all zero in column 7. Columns 6, 17 and 18 (and most
+  of 0-4 and 13-16) fill them. `0x0728`/`0x0729` and `0x072a`/`0x072b` read
+  as two u16: 0x0173/0x0239 in column 17 and 0x0257/0x01ed in column 6.
+
+[I] None of these values is a recognisable window size, either as a byte or
+as a little-endian u16 (6000, 4000, 3840, 2160, 1920, 1080 or halves). So the
+bulk blocks are per-mode timing settings; the readout window is still taken
+to be selected inside the sensor by `0x0001`. The u16 pairs at
+`0x0728`-`0x072b` are the only candidates left in the blocks for a size or
+offset in some unit (for example lines/2 or 8-pixel steps), but nothing here
+supports that.
 
 ## Next boundary
 
@@ -1194,8 +1292,12 @@ elsewhere; their writer is the next thing to trace.
    - the readout window is not readable from the 132 changed registers (see
      above). The `0x003d`-`0x004a` group is the analog gain (see "Registers
      `0x003d`-`0x004a`: analog gain"). The window is most likely selected
-     inside the sensor by the mode byte `0x0001`; the
-     `0x0429`-`0x05d8` and `0x0716`-`0x079f` blocks are the next candidates;
+     inside the sensor by the mode byte `0x0001`. The
+     `0x0429`-`0x05d8` and `0x0716`-`0x079f` blocks are columns of the
+     per-mode table `0x646f0320` (see "The per-mode register table"); they
+     hold no recognisable size. Open: which driver mode number each camera
+     mode sets (probe `0x637b418c`), and what the `0x0728`-`0x072b` u16 pairs
+     count;
    - repeat with a taller-window candidate (VMAX 4064 plus window registers)
      only as an emulator experiment; the emulated sensor does not check them.
    - Block `+0x30` (01/03/05/07) changes with the mode; `+0x0a` (07/05/03)
