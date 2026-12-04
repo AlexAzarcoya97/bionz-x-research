@@ -114,6 +114,10 @@ The same package also resolves its addresses at ON from the running camera
 * **Wi-Fi power pin** (`wifisync_pin.c`): read the way Sony reads it, two
   `Backup_read_4Byte` calls on the menu thread, once per ON, last of the reads,
   and compared with the profile's.
+* **Trust** (`wifisync_trust.c`): `(body code, build)` against a short validated
+  list. Unknown: a dry run (everything read and logged, nothing written, ON
+  refused), or with `allow_untested=1` the card watcher only (no code patch, no
+  GOT word).
 
 ## 4. Transfer thread and I/O
 
