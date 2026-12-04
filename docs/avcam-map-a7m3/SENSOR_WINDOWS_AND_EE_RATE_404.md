@@ -625,15 +625,83 @@ register is now observed: record, `rt_t18` (boot), capture-parameter block,
 VMAX is set from this block over the serial link is still open. No serial-link
 writer was identified in this session.
 
+### Readers of the block and a patched mode 19 (2026-12-04, runs `run18B`/`run18C`)
+
+Setup:
+- Both runs use APFS clones of the card formatted in `run18A`, so no format
+  prompt appears. The steps are those of `run18A`: Slot 2, 24p 50M, MOVIE for
+  about 40 s, then stop. The counter reached `0:04` in both runs.
+- Probes as in `run18A`, plus a physical read/write watch on the whole block
+  copy (`PA 0x04326dc4..0x04326f08`).
+- `run18C` also watches SyncSeq (`0xfc080000..0xfc080100`) and runs with
+  `AVCAM_MODE_VMAX=19=4064` (receipt `mode-vmax.json`: `0x63e21124`
+  3300 → 4064).
+- `run18B` is the stock image.
+
+[C] Patched mode 19 (`run18C`): the MOVIE press makes one `DrvSgc0Start` call with
+`H = 455`, `V = 4064`. The register is written `0x01c60fdf` =
+`((455 − 1) << 16) | (4064 − 1)`. A data patch of the mode-19 record therefore
+reaches the SGC0 register for the 24p setting, as it did for modes 0 and 18.
+
+[C] Every PC that reads block `+0x38` (H) or `+0x3c` (V), with the same set in
+both runs (counts from `run18C`):
+
+| PC | Function | Reads | Values seen |
+| --- | --- | --- | --- |
+| `0x637a4758`/`0x637a475a` | `0x637a4738`, the SGC0 path | 3 | 420/2860 ×2, 455/4064 |
+| `0x635c9d3c`/`0x635c9d3e`, `0x635c9ec0` | `0x635c9ce8`, called from `0x637a4750` | 3 | the same three calls |
+| `0x63cd2e54`/`0x63cd2e5e` | `0x63cd2e1a` → `0x63780038` | about 7,300 | 455/2640, 420/2860, 455/4064 |
+| `0x63ced5ae`/`0x63ced5b0` | `0x63ced432` (the block filler) | about 4,300 | 455/2640 |
+
+- No other PC reads H or V from the block during these runs.
+- In live view, `0x63ced432` writes the block itself (its output pointer is
+  `0x64326dc4`; the `+0x30` copy goes through memcpy at `0x63ad2a8c`). It then
+  passes `V`, `H` to the helper at `0x63cec28c`.
+- In both runs, as after the format in `run18A`, live view filled the block
+  with mode-18 timing about 4,300 times but did not call `DrvSgc0Start`. The
+  SGC0 register kept the boot word until MOVIE.
+
+[S] `0x635c9ce8(block, cfg)`:
+- If `u8 [block+0x40]` is 0, it forms `H × V`. Otherwise it forms
+  `(H × [+0x41] + sxtb([+0x40]) × [+0x42]) × f(V)`.
+- It multiplies by `u16 [block+0x18]` when that is non-zero.
+- It compares the product with a limit computed in floating point from `cfg`.
+- It writes the product, or 0 if the product is not below the limit, through
+  `0x63ce83aa` to SyncSeq `0xfc080038` (`0xfc000000 + 0x80000 + 0x38`).
+- At `0x635c9ec0` it multiplies three `cfg` words by `H`, clamps each to at
+  least 0x11, and passes them to further SyncSeq setters.
+
+[C] SyncSeq writes (`run18C`):
+- `0xfc080038` is written 0 in all three calls (both boot calls and the patched
+  24p call). The limit test failed each time, so the frame length in clocks is
+  not stored there on this emulator.
+- The MOVIE call also writes `0xfc08006c = 0x954c` (38,220 = 455 × 84),
+  `0xfc080084 = 0xfc08009c = 0x11` (the clamp), `0xfc0800f4 = 0x152f20`, and
+  zeros to a dozen other SyncSeq words.
+
+[I] On this emulator the sensor timing reaches hardware through one path: the
+block feeds `0x637a4738`, which writes SGC0 `0xfc0a1120` and SyncSeq event
+times in units of `H`. No reader of the block's H/V looks like a serial-link
+writer. If the IMX VMAX is sent over a serial link, its writer takes the value
+from somewhere else:
+- the per-mode tables behind `0x63ced432`;
+- the helpers it calls (`0x63cec28c`, vtable `+0xec`);
+- the periodic calculator `0x63780038`.
+
+The patched-record runs show that what this emulator programs follows the
+record.
+
 ## Next boundary
 
-1. Mode 19 on SGC0 is observed (run `run18A`, above). Next: find the sensor
-   serial-link writer. A read watch on the block copy (`PA 0x04326dc4 + 0x38`
-   and `+0x3c`) during the 24p MOVIE press would name every reader. The DFE
-   mailbox (`0xFC0300F4`) and SIO are candidates. Then `AVCAM_MODE_VMAX=19=n`
-   with the same 24p steps, to see a patched mode 19 reach `0xfc0a1120`. Block
-   `+0x30` (01/03/05/07) changes with the mode; `+0x0a` (07/05/03) does not
-   separate modes 18 and 19.
+1. Mode 19 on SGC0 is observed, stock (`run18A`) and patched (`run18C`). No
+   reader of block H/V is a serial-link writer (`run18B`/`run18C`). Next:
+   - follow `0x63cec28c` and `this` vtable `+0xec` from `0x63ced432`, and the
+     periodic calculator `0x63780038`, for sensor-register or SIO/I2C writes;
+   - in QEMU, watch the SIO/SPI windows during the 24p MOVIE press and compare
+     stock with `AVCAM_MODE_VMAX=19=4064`. A word that moves with VMAX is the
+     sensor's own frame length.
+   - Block `+0x30` (01/03/05/07) changes with the mode; `+0x0a` (07/05/03)
+     does not separate modes 18 and 19.
 2. Find the function that indexes the record table (`0x63e0a318 + n * 0x540`)
    and map `n` to the movie/still modes; the `0xfc0bxxxx` writers are the first
    candidates.
