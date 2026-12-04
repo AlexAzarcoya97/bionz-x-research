@@ -930,17 +930,22 @@ it under `caffeinate`.
 - `run18X`, a write watch on `0x645f86c4`: the writer is `0x63b8c0e4`
   (`0x63b8c0dc` on the clamped path), inside `0x63b8c060`.
 
-[S] `0x63b8c060(r0 = T, r1 = d, r2 = frames out, r3 = shutter out)`, recording
-path (`[global + 0x2c]` = 0 selects it):
+[S] `0x63b8c060(r0 = T, r1 = d, r2 = frames out, r3 = shutter out)`. With
+`[global + 0x2c]` = 0 (the only path that fits every recorded call,
+see "Shutter inputs" below):
 
 ```text
-p      = [d + 4] * u16[d + 0x18]            ; frame period
-frames = T / p                              ; stored to *r2 (minus 1 if T is an exact multiple)
-r      = T - frames * p                     ; time left inside the frame
-lines  = (r - g([d] - [d + 8])) / [d + 4]   ; g = 0x63b8c0b8 helper, 0 if r is smaller
+frames = (int)T / (int)[d + 0x24]           ; signed divide, truncates; stored to *r2
+r      = T - frames * [d + 0x24]            ; time left inside the frame (mod 2^32)
+off    = [d] - [d + 8]                      ; 0x63b8c0b8 calls max(off, 0), unsigned: off unchanged
+lines  = (r > off) ? (r - off) / [d + 4] : 0 ; unsigned divide, truncates
 *r3    = (u16[d + 0x10] - u16[d + 0x14] < lines) ? u16[d + 0x14]
                                              : u16[d + 0x10] - lines
 ```
+
+With `[global + 0x2c]` ≠ 0 the frame period is `[d + 4] * u16[d + 0x18]` and
+`frames` drops by one when `T` is an exact multiple. A first version of this
+section showed that branch as the recording path; it is not taken in any run.
 
 [C] `run18Y2`, probes at the entry (`0x63b8c060`) and after the line count
 (`0x63b8c0ce`). The descriptor `d` is `0x645f80c0` or `0x645f82c0` (`[d + 0xc]`
@@ -959,7 +964,8 @@ differs between them):
 - `[d + 0x24]` is the frame period. `[d + 4]` is the line-pair time
   (`6,574,649 / 2032 = 3235.6`), rounded.
 
-[I] Units and the stock value:
+[I] Units and the stock value (superseded: the tick is 1/256 MHz, see
+"Shutter inputs" below; the frame rates here are half the real ones):
 - The tick appears to be 1/128 MHz:
   - live view: `128e6 / 4,270,934` = 29.97 fps;
   - patched 24p: `128e6 / 6,574,649` = 19.47 fps, which is
@@ -977,7 +983,8 @@ differs between them):
   halves.
 - How `g` and the division round is not settled. The live-view row needs
   rounding up (1422.9 → 1423), the recording row needs truncation
-  (1260.6 → 1260).
+  (1260.6 → 1260). (Settled in "Shutter inputs": both truncate; the
+  live-view mismatch came from using the wrong frame-period branch.)
 
 [C] So the path from the mode table to the sensor word is:
 
@@ -995,6 +1002,63 @@ mode table VMAX
 
 Not yet traced: who fills `d` from the per-mode descriptor, and who supplies
 `T`.
+
+### Shutter inputs (2026-12-04, runs `run19B`/`run19C`, stock)
+
+`run19B` and `run19C` are stock runs (no `AVCAM_MODE_VMAX`), on APFS clones of
+the `run18A` card, recording XAVC S HD 24p for 20 s with the `run18J` steps.
+
+#### Rounding and the tick
+
+[S] Helpers called by `0x63b8c060`:
+- `0x63dba378` (frames) returns 0 for a zero divisor, otherwise calls
+  `0x635e01b8`, a signed divide (sign from `eor r0, r1`, truncation toward 0);
+- `0x63d42f12` (the `0x63b8c0b8` call) is `r1 >= r0 ? r1 : r0` with an
+  unsigned compare; with `r1 = 0` it returns `[d] - [d + 8]` unchanged;
+- `0x63dbc966` (lines) returns 0 for a zero divisor, otherwise calls
+  `0x635dff40`, an unsigned divide (truncates).
+
+[C] A replay of the formula from the entry-probe registers and descriptor:
+- on the `run18Y2` trace, all 149,680 calls with a non-zero descriptor give the
+  line count read at `0x63b8c0ce`. That includes the live-view row
+  (`(4,261,416 − 9,856) / 2,987` = 1423.3 → 1423), which needs no rounding up
+  once the period is `[d + 0x24]`;
+- calls with `T` ≥ 2^31 (`0xffffffff`, 2,728,812,500, ...) only match with the
+  signed first division: `frames` comes out ≤ 0 and `lines` is huge. The final
+  clamp then stores `u16[d + 0x14]` (2 or 3). These calls come from caller
+  `0x63b8c14c`, not from the queue path.
+
+[S] The time unit is 1/256 MHz, not 1/128 MHz as assumed above. All three
+callers of `0x63b8c060` (`0x63b8c19c`, `0x63b8d59e`, `0x63b8dd90`) get `T` from
+`0x63b63bdc(code, 0x1000, 0x0f424000)`:
+
+```text
+code <= 0xc00 : T = 0xffffffff
+otherwise     : T = 256,000,000 * 2^((0x1000 - code) / 256)   ; table for the fraction, shift for the integer part
+```
+
+`0x0f424000` = 256,000,000 is one second, and `code` is a log2 time with 256
+steps per stop (`0x1000` = 1 s). In these units:
+- live-view descriptor: `256e6 / 4,270,934` = 59.94 Hz with 1430 line pairs
+  (2860 lines, mode 0's VMAX);
+- stock 24p descriptor: `256e6 / 5,338,667` = 47.952 Hz with 1650 line pairs
+  (VMAX 3300), mode 19's SGC0 rate;
+- patched 24p (`run18Y2`): `256e6 / 6,574,649` = 38.94 Hz = 47.952 × 3300 / 4064.
+
+[I] So the sensor runs mode 19 at twice the 24p rate. The recording `T` of
+10,659,423 is 41.6 ms, about two sensor frames (1/24 s).
+
+#### The stock shutter word
+
+[C] `run19B`, entry probe on `0x63b8c060` (stock, recording):
+
+| `T` | `[d]` | `[d + 4]` | `[d + 8]` | `u16 +0x10` | `u16 +0x14` | `u16 +0x18` | `[d + 0x24]` | frames | lines | Result |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 10,659,423 | 4,502 | 3,236 | 128 | 1,649 | 2 | 1,650 | 5,338,667 | 1 | 1,642 | 1649 − 1642 = **7** |
+
+This is the stock word of `run18D`, and the prediction made above from the
+patched run. The camera showed `1/25` in P mode during recording; the exposure
+code was `0x1496` (`2^(−1174/256)` s = 1/24.02 s).
 
 ## Next boundary
 
