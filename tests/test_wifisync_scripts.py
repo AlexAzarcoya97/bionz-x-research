@@ -137,7 +137,8 @@ class WifiSyncAdapterLifecycleTest(unittest.TestCase):
         # ws_init() zeroes ws_server (fs and platform callbacks included) and
         # bind_listener()/ml_clone() replace the listener and reuse the stack:
         # none of them may run before the gate.
-        for later in ("fsys_resolve()", "ws_init(&WS_STATE->srv", "bind_listener(8765)",
+        # on_prepare() reads the body, the profile (fsys_resolve) and the resolver's findings.
+        for later in ("on_prepare(&cfg", "ws_init(&WS_STATE->srv", "bind_listener(8765)",
                       "WS_STATE->stop_flag = 0", "ml_clone(ws_worker"):
             self.assertLess(gate, on.index(later), later)
         # The flag is raised before the clone, so an OFF/ON pressed before the
