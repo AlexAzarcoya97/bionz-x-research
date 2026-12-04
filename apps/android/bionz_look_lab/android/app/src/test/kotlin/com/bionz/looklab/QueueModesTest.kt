@@ -11,10 +11,9 @@ private fun entry(seq: Int, n: Int, ext: String = "ARW", size: Long = 24 * MB) =
     ManifestEntry(seq, "DSC%05d.$ext".format(n), ext, size, 0L, "", "100MSDCF")
 
 /**
- * The camera's queue with a camera that has a catalog (LiveSyncPass with
- * CatalogQueuePolicy): every photo gets its preview, new photos first, and a
- * full file only when asked for. A camera without a catalog keeps the sync
- * it had.
+ * The camera's queue (LiveSyncPass with CatalogQueuePolicy): every photo
+ * gets its preview, new photos first, and a full file only when asked for,
+ * with a catalog or without one (its queue alone).
  */
 private class QueueIo(private val onPreviewed: (ManifestEntry) -> Unit = {}) : LiveSyncIo {
     val calls = ArrayList<String>()
@@ -223,9 +222,87 @@ class QueueModesTest {
         assertFalse(io2.calls.any { it.startsWith("full") || it.startsWith("skip") || it.startsWith("ack") })
     }
 
+    /**
+     * The owner's test of 04/12: a WiFiSync without a catalog (the one the
+     * phone pins) queued the card again after a restart, and the app
+     * downloaded the RAWs on its own. Its queue now follows the same rules:
+     * previews, nothing downloaded unasked, and nothing acked that the phone
+     * did not get (the queue is its only way to the file). The photo the
+     * phone keeps is acked, as always.
+     */
     @Test
-    fun withoutACatalogEveryFileComesAsBefore() {
-        // An older WiFiSync: the default policy, the sync it had (Pause has no say).
+    fun withoutACatalogTheQueueBringsPreviewsAndAcksOnlyWhatThePhoneKeeps() {
+        val io = io().apply { synced.add("DSC00001.ARW") }
+        assertEquals(LiveSyncPass.Outcome.DONE, pass(io, queue(), policy(queueOnly = true)).run())
+        // The new RAW's preview (no JPEG preview without a catalog), then
+        // the copy the phone keeps acked; the rest waits in the queue.
+        assertEquals(listOf("preview 3", "ack 1"), io.calls)
+        val v = io.views.last()
+        assertEquals("nothing counts as coming", 0, v.filesTotal)
+        assertEquals("one preview wanted, done", 1 to 1, v.previewsDone to v.previewsTotal)
+    }
+
+    /** The owner's rule: a new shot first (as a preview), a photo asked for next, then the rest. */
+    @Test
+    fun withoutACatalogAPhotoAskedOnItsOwnComesBeforeTheOlderPreviews() {
+        val backlog = listOf(entry(1, 1), entry(2, 2), entry(3, 3))
+        ask(entry(1, 1), urgent = true)
+        val io = io().apply { polls.add(listOf(entry(4, 6))) }
+        pass(io, backlog, policy(queueOnly = true), pollEveryStep = true).run()
+        assertEquals(
+            listOf("preview 1", "preview 4", "full 1", "ack 1", "preview 3", "preview 2"),
+            io.calls
+        )
+    }
+
+    @Test
+    fun withoutACatalogDownloadAllComesAfterThePreviewsAndPauseHoldsIt() {
+        val backlog = listOf(entry(1, 1), entry(2, 2))
+        ask(entry(1, 1), urgent = false)
+        val io = io()
+        pass(io, backlog, policy(queueOnly = true)).run()
+        assertEquals(listOf("preview 2", "preview 1", "full 1", "ack 1"), io.calls)
+
+        rows.clear()
+        withPreview.clear()
+        ask(entry(1, 1), urgent = false)
+        paused = true
+        val io2 = io()
+        pass(io2, backlog, policy(queueOnly = true)).run()
+        assertEquals("previews only, nothing acked", listOf("preview 2", "preview 1"), io2.calls)
+    }
+
+    /**
+     * The owner's test of 04/12: Download on a photo of a card list kept
+     * from a WiFiSync with a catalog showed "downloading one file" for ever.
+     * Without a catalog, a file the queue does not list cannot come.
+     */
+    @Test
+    fun aFileAskedForThatTheQueueDoesNotListCannotCome() {
+        val inQueue = CardRow("100MSDCF", "DSC00001.ARW", 24 * MB, requestedMs = 5L)
+        val oldList = CardRow("100MSDCF", "DSC00009.ARW", 24 * MB, requestedMs = 5L, urgent = true)
+        val otherSize = CardRow("100MSDCF", "DSC00002.ARW", 25 * MB, requestedMs = 5L)
+        val onPhone = CardRow("100MSDCF", "DSC00003.ARW", 24 * MB, requestedMs = 5L, downloaded = true)
+        val queue = listOf(entry(1, 1), entry(2, 2), entry(3, 3))
+        assertEquals(
+            listOf(oldList, otherSize),
+            unservableRequests(listOf(inQueue, oldList, otherSize, onPhone), queue)
+        )
+    }
+
+    @Test
+    fun withoutACatalogThePreviewsCountLikeTheCards() {
+        val view = LiveSyncView(emptyList(), 0, 0, 0L, 0L, 0.0, previewsDone = 3, previewsTotal = 10, previewsSupported = true)
+        val card = queuePreviewsView(view)
+        assertEquals(3, card.previewsDone)
+        assertEquals(7, card.previewsLeft)
+        assertEquals(10, card.previewsTotal)
+        assertEquals("no file counted", 0, card.filesLeft)
+    }
+
+    @Test
+    fun theDefaultPolicyOfTheFirstVersionsStillDownloadsEverything() {
+        // Tests only: the service always uses CatalogQueuePolicy.
         paused = true
         val io = io()
         pass(io, queue(), QueuePolicy.DEFAULT, perFileAcks = false).run()

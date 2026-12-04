@@ -301,6 +301,17 @@ class CardLedger(context: Context) :
             arrayOf(cameraId)
         ).use { if (it.moveToFirst()) it.getInt(0) to it.getLong(1) else 0 to 0L }
 
+    /** The files of [cameraId]'s card asked for and not on the phone yet (the rows [requestedTotals] counts). */
+    @Synchronized
+    fun requestedRows(cameraId: String): List<CardRow> {
+        val out = ArrayList<CardRow>()
+        readableDatabase.rawQuery(
+            "SELECT $COLUMNS FROM card_files WHERE camera_id = ? AND requested_ms > 0 AND downloaded = 0 AND on_card = 1",
+            arrayOf(cameraId)
+        ).use { c -> while (c.moveToNext()) out.add(rowOf(c)) }
+        return out
+    }
+
     /** A file that cannot be downloaded: no longer asked for (the app says so). */
     @Synchronized
     fun dropRequest(cameraId: String, row: CardRow) {
@@ -382,6 +393,9 @@ class CardLedger(context: Context) :
         private val version = AtomicLong(0L)
 
         fun version(): Long = version.get()
+
+        /** Something the app shows of the card beside the ledger changed (which files the camera's queue lists). */
+        fun touch() = bump()
 
         private fun bump() {
             version.incrementAndGet()

@@ -60,6 +60,17 @@ fun withQueueFolder(entries: List<ManifestEntry>, folder: String?): List<Manifes
     if (folder == null) entries else entries.map { if (it.folder.isEmpty()) it.copy(folder = folder) else it }
 
 /**
+ * A camera without a catalog serves a full file only while its queue lists
+ * it (/file/<seq>): the files of [asked] (asked for, not on the phone yet)
+ * that [queue] does not list cannot come. Asked from a card list kept from
+ * an earlier WiFiSync, or with the camera off, they would wait for ever.
+ */
+fun unservableRequests(asked: Collection<CardRow>, queue: Collection<ManifestEntry>): List<CardRow> {
+    val listed = queue.mapTo(HashSet()) { CardLedger.rowKey(it.folder, it.name, it.sizeBytes) }
+    return asked.filter { it.requestedMs > 0L && !it.downloaded && it.rowKey !in listed }
+}
+
+/**
  * A read of the whole catalog in progress: where it is, and every file it
  * listed. Kept across busy answers and pauses for new photos, so the read
  * goes on from its cursor instead of starting over. [suspicious] once a
@@ -377,6 +388,17 @@ data class CardSyncView(
         val EMPTY = CardSyncView()
     }
 }
+
+/**
+ * The previews' counts of a pass over the queue of a camera without a
+ * catalog (its card's photos as the phone sees them): shown like the
+ * catalog pass's, "Loading previews · done of total".
+ */
+fun queuePreviewsView(view: LiveSyncView) = CardSyncView(
+    previewsDone = view.previewsDone,
+    previewsLeft = maxOf(0, view.previewsTotal - view.previewsDone),
+    previewsTotal = view.previewsTotal
+)
 
 /**
  * The full files asked for, counted the same whichever way they come (the
@@ -797,13 +819,21 @@ class CatalogPass(
 }
 
 /**
- * How the live pass treats each entry of the camera's queue. The default is
- * the sync before catalogs: every file downloaded, its preview first with the
- * instant preview setting, new arrivals told by seq.
+ * How the live pass treats each entry of the camera's queue. The default
+ * (tests only; the service always uses [CatalogQueuePolicy]) is the sync of
+ * the first versions: every file downloaded, its preview first, new arrivals
+ * told by seq.
  */
 interface QueuePolicy {
     /** true/false: [entry] is a new photo / part of the backlog; null: by seq (arrived after we looked). */
     fun isNew(entry: ManifestEntry): Boolean? = null
+
+    /**
+     * When the user asked for [entry] on its own (a photo's Download, an
+     * export): it then goes with the photos asked for, newest request first,
+     * before the backlog's previews; 0 when it was not.
+     */
+    fun askedAt(entry: ManifestEntry): Long = 0L
 
     /** Download the full file; false: only acknowledge it once its preview is settled. */
     fun wantsFull(entry: ManifestEntry): Boolean = true
@@ -830,11 +860,21 @@ interface QueuePolicy {
 }
 
 /**
- * The camera's queue with a camera that has a catalog: every new photo gets
- * its preview, and its full file comes only when the user asked for it (one
- * photo, or "Download all files" while not paused). Anything else is
- * acknowledged without a download once its preview is in, so it frees its
- * queue slot for new shots: the catalog still serves it by name.
+ * The camera's queue, with or without a catalog: every photo gets its
+ * preview, new photos first, and its full file comes only when the user
+ * asked for it (one photo, or "Download all files" while not paused).
+ *
+ * With the card routes ([queueOnly] false), anything else is acknowledged
+ * without a download once its preview is in, so it frees its queue slot for
+ * new shots: the catalog still serves it by name.
+ *
+ * Without them ([queueOnly]: a camera without a catalog, or one that refuses
+ * its card for now), nothing is acknowledged that the phone did not get. An
+ * acknowledgement tells the camera the phone has the photo: it leaves the
+ * queue (/file/<seq> answers 404 after it) and is not queued again in this
+ * camera session, and without a catalog the queue is the only way to it. So
+ * it waits in the queue, previewed, until it is asked for; files the phone
+ * already keeps are acknowledged as always.
  */
 class CatalogQueuePolicy(
     private val rowOf: (ManifestEntry) -> CardRow,
@@ -845,16 +885,22 @@ class CatalogQueuePolicy(
     /** The app changed the rows since [rowOf] read them (files asked for, Cancel): end the pass. */
     private val rowsChanged: () -> Boolean,
     /**
-     * The card routes do not answer for now (the camera refused its card):
-     * the same rules through the queue alone. Previews by /preview/<seq>
-     * (RAWs only), a full file by /file/<seq> when asked for, and nothing
-     * acked without a download, so it can still be asked for later.
+     * The card routes do not answer (a camera without a catalog, or one that
+     * refuses its card for now): the same rules through the queue alone.
+     * Previews by /preview/<seq> (RAWs only), a full file by /file/<seq>
+     * when asked for, and nothing acked without a download, so it can still
+     * be asked for later.
      */
     private val queueOnly: Boolean = false
 ) : QueuePolicy {
     override fun leavesUnwanted() = queueOnly
 
     override fun isNew(entry: ManifestEntry) = !rowOf(entry).baseline
+
+    override fun askedAt(entry: ManifestEntry): Long {
+        val r = rowOf(entry)
+        return if (r.urgent && !r.downloaded) r.requestedMs else 0L
+    }
 
     override fun wantsFull(entry: ManifestEntry): Boolean {
         val r = rowOf(entry)

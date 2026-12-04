@@ -174,10 +174,16 @@ data class CameraStatus(
     val suspendProtection: String = "",
     /**
      * The camera serves its card's catalog ("catalog":1): GET /catalog,
-     * /cpreview/<folder>/<name>, /cfile/<folder>/<name>. Without it the
-     * sync modes do not apply: every queued photo is downloaded, as before.
+     * /cpreview/<folder>/<name>, /cfile/<folder>/<name>. Without it the same
+     * rules go through the camera's queue alone: previews (/preview/<seq>),
+     * a full file only when asked for (/file/<seq>), see CatalogQueuePolicy.
      */
-    val catalog: Boolean = false
+    val catalog: Boolean = false,
+    /**
+     * The camera's first look over the card since ON is still going
+     * ("discovering"): photos already on the card may still join the queue.
+     */
+    val discovering: Boolean = false
 ) {
     /** What the app shows of the camera besides its id, by its snapshot keys. */
     fun factsMap(): Map<String, Any> = mapOf(

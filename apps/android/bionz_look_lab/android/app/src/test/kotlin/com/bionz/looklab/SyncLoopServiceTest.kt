@@ -6,6 +6,7 @@ import android.os.Looper
 import android.provider.MediaStore
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
@@ -53,6 +54,8 @@ class SyncLoopServiceTest {
         context.deleteDatabase("bionz_wifisync.db")
         context.deleteDatabase("bionz_card_ledger.db")
         SyncConfig.preferences(context).edit().clear().commit()
+        // The card's previews kept for this camera (shown with the camera off): another test's.
+        LookLabImageIO.cardPreviews(context).fileFor(cameraId, "102MSDCF", "x").parentFile?.parentFile?.deleteRecursively()
     }
 
     private fun intent(action: String) = Intent(context, WifiSyncForegroundService::class.java).setAction(action)
@@ -66,6 +69,48 @@ class SyncLoopServiceTest {
         cam.eventsHoldMs = 1_500L
         return cam
     }
+
+    /**
+     * The WiFiSync the phone pins (e88c78fd): no catalog, a queue without
+     * folders and, after a camera restart, without CRC-32. Its folder= mode
+     * queues the whole folder again after a restart: six RAWs and a JPEG-only
+     * shot (seq 1 to 7).
+     */
+    private fun noCatalogCamera(): FakeCatalogCamera {
+        val files = LinkedHashMap<String, ByteArray>()
+        for (n in 1..6) files["102MSDCF/DSC%05d.ARW".format(n)] = ByteArray(2_000 + n) { (it * n).toByte() }
+        files["102MSDCF/DSC00007.JPG"] = ByteArray(1_500) { it.toByte() }
+        val cam = FakeCatalogCamera(files, catalog = false)
+        files.keys.forEachIndexed { i, key -> cam.queue[i + 1] = key }
+        cam.manifestFolders = false
+        cam.manifestCrc = false
+        cam.dcimDir = "A:/DCIM/102MSDCF"
+        cam.eventsHoldMs = 1_500L
+        return cam
+    }
+
+    /** A photo already on the phone, saved from [folder] ("" before folders) with the date [mtime] (0: not kept). */
+    private fun keep(cam: FakeCatalogCamera, key: String, folder: String, mtime: Long) {
+        val name = key.substringAfter('/')
+        SyncStore.open(context) {
+            it.recordSynced(
+                SyncedFileRecord(
+                    cameraId = cameraId,
+                    dcfName = name,
+                    seqId = 0,
+                    sizeBytes = cam.files.getValue(key).size.toLong(),
+                    crc32Hex = "0a0b0c0d",
+                    localPath = "DCIM/BionzLookLab/$name",
+                    syncedAtMs = 1_000L,
+                    folder = folder,
+                    mtime = mtime
+                )
+            )
+        }
+    }
+
+    private fun rowKeyOf(cam: FakeCatalogCamera, key: String) =
+        CardLedger.rowKey(key.substringBefore('/'), key.substringAfter('/'), cam.files.getValue(key).size.toLong())
 
     private fun start(cam: FakeCatalogCamera) {
         SyncConfig.save(context, SyncConfig(host = "127.0.0.1", port = cam.port, autoSuggestWifi = false))
@@ -270,6 +315,82 @@ class SyncLoopServiceTest {
             assertEquals("the read is whole", false, m["reading"])
             assertEquals(0, (m["found"] as Number).toInt())
             assertEquals("the card's photos, for \"previews: N of 6\"", 6, (m["previewsTotal"] as Number).toInt())
+        }
+    }
+
+    /**
+     * The owner's camera test of 04/12, with the WiFiSync the phone pins (no
+     * catalog): after a camera restart its queue listed the card again, the
+     * app said "N new photos arriving", downloaded RAW files on its own and
+     * offered again photos the phone kept. Now the photos the phone keeps
+     * are found and acked, the others come as previews and wait in the
+     * queue, and a full file comes only when asked for.
+     */
+    @Test
+    fun withoutACatalogTheQueueBringsPreviewsAndOnlyTheFileAskedFor() {
+        noCatalogCamera().use { cam ->
+            // Downloaded by name from a catalog build (no date kept), and by an older sync (no folder).
+            keep(cam, "102MSDCF/DSC00001.ARW", folder = "102MSDCF", mtime = 0L)
+            keep(cam, "102MSDCF/DSC00002.ARW", folder = "", mtime = cam.mtimeOf("102MSDCF/DSC00002.ARW"))
+            start(cam)
+            assertTrue("the loop reaches its long poll", cam.idle())
+
+            assertEquals("no full file nobody asked for", 0, cam.count("GET /file/"))
+            assertEquals("the photos the phone keeps are acked", 1, cam.count("POST /ack/1"))
+            assertEquals(1, cam.count("POST /ack/2"))
+            assertEquals("nothing else leaves the queue", listOf(3, 4, 5, 6, 7), cam.queue.keys.toList())
+            assertEquals("the RAWs' previews: ${cam.requests}", 4, cam.count("GET /preview/"))
+            assertEquals("no JPEG preview to ask for without a catalog", 0, cam.count("GET /preview/7"))
+            val snap = WifiSyncForegroundService.getSnapshot(context)
+            assertEquals(0, snap["cameraCatalog"])
+            assertEquals("no tile, no file counted", 0, (snap["cameraQueue"] as List<*>).size)
+            assertEquals(Bar(0, 0), bar())
+            assertEquals("the previews, counted as the card's", 4, (cardSync()["previewsTotal"] as Number).toInt())
+            // The card as the app shows it: the queue's photos, previews kept, sendable.
+            val rows = CardLedger.open(context) { l -> l.rows(cameraId) }.associateBy { it.key }
+            for (n in 3..6) assertEquals(CardRow.PREVIEW_FETCHED, rows.getValue("102MSDCF/DSC%05d.ARW".format(n)).preview)
+            assertEquals(
+                (3..6).map { rowKeyOf(cam, "102MSDCF/DSC%05d.ARW".format(it)) }.toSet() + rowKeyOf(cam, "102MSDCF/DSC00007.JPG"),
+                WifiSyncForegroundService.queuedRowKeys(cameraId)
+            )
+
+            // A photo's Download: that file comes by its seq, and is acked.
+            ask("102MSDCF/DSC00005.ARW")
+            assertTrue(waitFor(15_000L) { cam.count("POST /ack/5") == 1 })
+            assertEquals(1, cam.count("GET /file/"))
+            assertEquals(1, cam.count("GET /file/5"))
+            assertEquals(listOf(3, 4, 6, 7), cam.queue.keys.toList())
+            assertTrue(cam.idle())
+            val idle = cam.requestsDuring(4_000L)
+            assertTrue("a resting loop: ${idle.size} requests in 4 s: $idle", idle.size <= 16)
+            assertEquals("still nothing else downloaded", 1, cam.count("GET /file/"))
+        }
+    }
+
+    /**
+     * The owner's camera test of 04/12: Download on a photo listed from an
+     * earlier catalog build showed "downloading one file" for ever, since a
+     * WiFiSync without a catalog cannot send a file its queue does not list.
+     * Once the camera has looked over its card, such a request is dropped.
+     */
+    @Test
+    fun withoutACatalogAFileAskedFromAnOldCardListIsNoLongerAskedFor() {
+        noCatalogCamera().use { cam ->
+            // Listed by a catalog build earlier, gone from this queue.
+            cam.files["102MSDCF/DSC00009.ARW"] = ByteArray(3_000)
+            SyncConfig.migrateCardState(context)
+            askedBefore(cam, listOf("102MSDCF/DSC00009.ARW"))
+            cam.discovering = true
+            start(cam)
+            assertTrue(cam.idle())
+            assertEquals("the camera still looks over its card: it may come", 1, askedInLedger())
+            assertFalse(WifiSyncForegroundService.queuedRowKeys(cameraId)!!.contains(rowKeyOf(cam, "102MSDCF/DSC00009.ARW")))
+
+            cam.discovering = false
+            cardChanged()
+            assertTrue("no longer asked for", waitFor(15_000L) { askedInLedger() == 0 })
+            assertTrue("the bar goes", waitFor(5_000L) { bar() == Bar(0, 0) })
+            assertEquals("nothing downloaded", 0, cam.count("GET /file/"))
         }
     }
 

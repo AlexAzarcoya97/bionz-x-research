@@ -238,7 +238,8 @@ class CameraHttpClient(
                 j.has("suspend_hook") -> if (j.optInt("suspend_hook", 0) == 1) "hook" else "none"
                 else -> ""
             },
-            catalog = catalogFlag(j)
+            catalog = catalogFlag(j),
+            discovering = j.optInt("discovering", 0) != 0
         )
     }
 
