@@ -77,8 +77,9 @@ List<CardFile> sampleCard() => [
   cardFile(1842, 'ARW', downloaded: true),
 ];
 
-/// The sample card during "Download all": DSC01849's RAW arriving, the
-/// RAW of DSC01850 asked for alone (up next), the others waiting.
+/// The sample card during "Download all": DSC01849's RAW arriving (one
+/// file at a time: [arriving]), the RAW of DSC01850 asked for alone (up
+/// next), the others waiting.
 List<CardFile> downloadingCard() => [
   cardFile(1850, 'ARW', baseline: false, requested: true, urgent: true),
   cardFile(1850, 'JPG', baseline: false),
@@ -92,14 +93,6 @@ List<CardFile> downloadingCard() => [
   cardFile(1843, 'ARW', downloaded: true, preview: false),
   cardFile(1842, 'ARW', downloaded: true),
 ];
-
-/// DSC01849's RAW, [share] of it on the phone.
-InflightFile arriving1849([double share = 0.62]) => InflightFile(
-  folder: '100MSDCF',
-  name: 'DSC01849.ARW',
-  sizeBytes: 24 * mb,
-  receivedBytes: (24 * mb * share).round(),
-);
 
 /// The sample camera's own photos on the phone, with their card folder.
 List<SyncedFile> sampleOnPhone() => [
@@ -125,8 +118,6 @@ SyncSnapshot modesSnapshot({
   bool downloading = false,
   String lastError = '',
   List<String> failed = const [],
-  List<String> failedKeys = const [],
-  List<InflightFile> inflight = const [],
   int? movedAtMs,
   LiveSession live = const LiveSession(),
   String activeFile = '',
@@ -148,7 +139,6 @@ SyncSnapshot modesSnapshot({
   measuredRate: 2.7 * mb,
   lastError: lastError,
   cardFailed: failed,
-  cardFailedKeys: failedKeys,
   movedAtMs: movedAtMs,
   live: live,
   activeFile: activeFile,
@@ -165,7 +155,6 @@ SyncSnapshot modesSnapshot({
         filesDone: downloading ? 3 : 0,
         bytesDone: downloading ? 72 * mb : 0,
         paused: paused,
-        inflight: inflight,
       ),
 );
 
@@ -253,3 +242,12 @@ class ModesSyncBridge extends SetupSyncBridge implements CardSyncing {
   }) async =>
       file.preview ? samplePhoto(int.parse(file.name.substring(3, 8))) : null;
 }
+
+/// DSC01849's RAW arriving, 62 % of it on the phone: the snapshot's file
+/// in flight (the camera sends one file at a time).
+SyncSnapshot arriving({bool paused = false}) => modesSnapshot(
+  downloading: true,
+  paused: paused,
+  activeFile: 'DSC01849.ARW',
+  progress: 0.62,
+);

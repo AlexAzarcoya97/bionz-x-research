@@ -3127,22 +3127,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get dlCancelAll => 'Cancel all';
 
   @override
-  String dlFinishFirst(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'The files in progress finish first.',
-      one: 'The file in progress finishes first.',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get dlFilesAtOnce => 'Files at once';
-
-  @override
-  String get dlFilesAtOnceNote =>
-      'On trial: faster only if the camera keeps up.';
+  String get dlFinishFirst => 'The file in progress finishes first.';
 
   @override
   String dlInProgress(int count) {

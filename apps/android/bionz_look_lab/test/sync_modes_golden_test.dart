@@ -1,7 +1,7 @@
 // Golden screenshots of the camera's card in the app, for design review:
 // the gallery as one library by day (at rest, downloading, paused, empty,
-// camera away), the Downloads sheet (one file at a time, three at once with
-// the developer setting, nothing on its way, a file that did not arrive),
+// camera away), the Downloads sheet (one file at a time, nothing on its
+// way, a file that did not arrive), on the phone and the unfolded screen,
 // the photo sheet, "Download all", the editor on a preview. Synthetic
 // photos only (test/assets/sample_photos, TEST ASSET). macOS only, like the
 // others.
@@ -37,7 +37,9 @@ class _Window {
 }
 
 const _phone = _Window('phone', Size(393, 852), 2.0, 28, 18);
+// The unfolded phone, both ways (its system bars: 24 dp on top, 16 below).
 const _landscape = _Window('landscape', Size(932, 704), 1.25, 24, 16);
+const _portrait = _Window('portrait', Size(704, 932), 1.25, 24, 16);
 
 Future<void> _loadFonts() async {
   final manifest = json.decode(
@@ -87,15 +89,10 @@ Future<void> _pumpApp(
   _Window w,
   ModesSyncBridge bridge, {
   String language = 'en',
-  bool filesAtOnce = false,
 }) async {
   _window(tester, w);
   await tester.pumpWidget(
-    BionzLookLabApp(
-      bridge: bridge,
-      initialLanguage: language,
-      filesAtOnceSetting: filesAtOnce,
-    ),
+    BionzLookLabApp(bridge: bridge, initialLanguage: language),
   );
   await tester.pumpAndSettle();
   await _settleImages(tester);
@@ -141,36 +138,9 @@ Future<void> _downloadsOf(WidgetTester t, String lang) async {
 
 /// "Download all" on its way: DSC01849 arriving, DSC01850 asked for alone.
 ModesSyncBridge _downloading({bool paused = false}) => ModesSyncBridge(
-  snapshot: modesSnapshot(
-    downloading: true,
-    paused: paused,
-    inflight: [arriving1849()],
-  ),
+  snapshot: arriving(paused: paused),
   card: downloadingCard(),
 );
-
-/// Three files at once (the developer setting on).
-ModesSyncBridge _threeAtOnce() => ModesSyncBridge(
-  snapshot: modesSnapshot(
-    downloading: true,
-    inflight: [
-      arriving1849(),
-      const InflightFile(
-        folder: '100MSDCF',
-        name: 'DSC01850.ARW',
-        sizeBytes: 24 * mb,
-        receivedBytes: 7 * mb,
-      ),
-      const InflightFile(
-        folder: '100MSDCF',
-        name: 'DSC01845.ARW',
-        sizeBytes: 24 * mb,
-        receivedBytes: 2 * mb,
-      ),
-    ],
-  ),
-  card: downloadingCard(),
-)..config = const SyncConfig(filesAtOnce: 3);
 
 final _scenes = <String, (ModesSyncBridge Function(), _Scene)>{
   // At rest: one library by day, one mark per photo, what is not on the
@@ -185,7 +155,6 @@ final _scenes = <String, (ModesSyncBridge Function(), _Scene)>{
       snapshot: modesSnapshot(
         lastError: '/cfile/100MSDCF/DSC01845.ARW HTTP 404',
         failed: ['DSC01845.ARW'],
-        failedKeys: ['100MSDCF/DSC01845.ARW'],
       ),
     ),
     _galleryOf,
@@ -248,12 +217,7 @@ final _scenes = <String, (ModesSyncBridge Function(), _Scene)>{
   ),
   // A file that did not arrive, with Try again.
   'modes_downloads_sheet_failed': (
-    () => ModesSyncBridge(
-      snapshot: modesSnapshot(
-        failedKeys: ['100MSDCF/DSC01845.ARW'],
-        failed: ['DSC01845.ARW'],
-      ),
-    ),
+    () => ModesSyncBridge(snapshot: modesSnapshot(failed: ['DSC01845.ARW'])),
     _downloadsOf,
   ),
   // A RAW+JPEG pair held: where it is, the file to download, Edit and
@@ -310,11 +274,6 @@ final _scenes = <String, (ModesSyncBridge Function(), _Scene)>{
   ),
 };
 
-/// Rendered with the developer setting "Files at once" on.
-final _devScenes = <String, (ModesSyncBridge Function(), _Scene)>{
-  'modes_downloads_sheet_three': (_threeAtOnce, _downloadsOf),
-};
-
 /// 91 files asked for, served by the camera's queue, the 62nd arriving.
 SyncSnapshot _queueDownloads() => modesSnapshot(
   live: const LiveSession(filesDone: 62, filesTotal: 91),
@@ -342,7 +301,6 @@ const _french = {
   'modes_gallery_error',
   'modes_downloads_sheet',
   'modes_downloads_sheet_empty',
-  'modes_downloads_sheet_three',
   'modes_photo_sheet',
   'modes_photo_sheet_camera_off',
   'modes_batch_sheet',
@@ -355,26 +313,18 @@ void main() {
   // "Today", whatever the day the goldens run.
   setUpAll(() => labClock = () => DateTime(2025, 11, 29, 18));
 
-  for (final (scenes, dev) in [(_scenes, false), (_devScenes, true)]) {
-    for (final MapEntry(key: name, value: (bridge, scene)) in scenes.entries) {
-      testWidgets('phone $name', skip: _skip, (tester) async {
-        await _pumpApp(tester, _phone, bridge(), filesAtOnce: dev);
-        await scene(tester, 'en');
-        await _expect(_phone, name);
+  for (final MapEntry(key: name, value: (bridge, scene)) in _scenes.entries) {
+    testWidgets('phone $name', skip: _skip, (tester) async {
+      await _pumpApp(tester, _phone, bridge());
+      await scene(tester, 'en');
+      await _expect(_phone, name);
+    });
+    if (_french.contains(name)) {
+      testWidgets('phone fr_$name', skip: _skip, (tester) async {
+        await _pumpApp(tester, _phone, bridge(), language: 'fr');
+        await scene(tester, 'fr');
+        await _expect(_phone, 'fr_$name');
       });
-      if (_french.contains(name)) {
-        testWidgets('phone fr_$name', skip: _skip, (tester) async {
-          await _pumpApp(
-            tester,
-            _phone,
-            bridge(),
-            language: 'fr',
-            filesAtOnce: dev,
-          );
-          await scene(tester, 'fr');
-          await _expect(_phone, 'fr_$name');
-        });
-      }
     }
   }
 
@@ -383,9 +333,27 @@ void main() {
     await _tab(tester, 'Gallery');
     await _expect(_landscape, 'modes_gallery');
   });
-  testWidgets('landscape modes_downloads_sheet', skip: _skip, (tester) async {
-    await _pumpApp(tester, _landscape, _downloading());
-    await _downloadsOf(tester, 'en');
-    await _expect(_landscape, 'modes_downloads_sheet');
+  // Wide windows: the Downloads list as a side sheet (landscape) or the
+  // floating sheet (upright), the photo sheet with its preview beside the
+  // details (landscape); always inside the system bars.
+  for (final w in [_landscape, _portrait]) {
+    testWidgets('${w.name} modes_downloads_sheet', skip: _skip, (tester) async {
+      await _pumpApp(tester, w, _downloading());
+      await _downloadsOf(tester, 'en');
+      await _expect(w, 'modes_downloads_sheet');
+    });
+    testWidgets('${w.name} modes_photo_sheet', skip: _skip, (tester) async {
+      await _pumpApp(tester, w, ModesSyncBridge());
+      await _galleryOf(tester, 'en');
+      await _holdPhoto(tester, 1850);
+      await _expect(w, 'modes_photo_sheet');
+    });
+  }
+  testWidgets('landscape fr_modes_downloads_sheet', skip: _skip, (
+    tester,
+  ) async {
+    await _pumpApp(tester, _landscape, _downloading(), language: 'fr');
+    await _downloadsOf(tester, 'fr');
+    await _expect(_landscape, 'fr_modes_downloads_sheet');
   });
 }

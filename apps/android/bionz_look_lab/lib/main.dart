@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 
 import 'l10n/l10n.dart';
-import 'models/sync_models.dart';
 import 'onboarding/onboarding_flow.dart';
 import 'onboarding/permission_bridge.dart';
 import 'onboarding/setup_store.dart';
@@ -39,7 +38,6 @@ class BionzLookLabApp extends StatefulWidget {
     this.setupStore,
     this.initialSetup,
     this.permissions,
-    this.filesAtOnceSetting = kFilesAtOnceSetting,
   });
 
   final SyncBridge bridge;
@@ -64,10 +62,6 @@ class BionzLookLabApp extends StatefulWidget {
 
   /// Runtime permissions for the setup (the platform channel when null).
   final PermissionBridge? permissions;
-
-  /// The Downloads sheet shows "Files at once" (a developer setting; see
-  /// [kFilesAtOnceSetting]).
-  final bool filesAtOnceSetting;
 
   @override
   State<BionzLookLabApp> createState() => _BionzLookLabAppState();
@@ -119,7 +113,6 @@ class _BionzLookLabAppState extends State<BionzLookLabApp> {
           bridge: widget.bridge,
           modsBridge: widget.modsBridge,
           phoneModsBridge: widget.phoneModsBridge,
-          filesAtOnceSetting: widget.filesAtOnceSetting,
         ),
       ),
     );

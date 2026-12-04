@@ -236,6 +236,9 @@ class CardPhotoSheet extends StatefulWidget {
   /// Opens the editor; null when there is nothing to open yet.
   final VoidCallback? onEdit;
 
+  /// Its width on a wide window, preview and details side by side.
+  static const double wideWidth = 720;
+
   @override
   State<CardPhotoSheet> createState() => _CardPhotoSheetState();
 }
@@ -292,147 +295,172 @@ class _CardPhotoSheetState extends State<CardPhotoSheet> {
     } else {
       where = l.sheetStillOnCamera;
     }
+    final preview = AspectRatio(
+      aspectRatio: 3 / 2,
+      child: FutureBuilder<Uint8List?>(
+        future: widget.preview,
+        builder: (ctx, snap) => PhotoThumb(
+          bytes: snap.data,
+          fit: photo.smallPreview ? BoxFit.scaleDown : BoxFit.cover,
+        ),
+      ),
+    );
+    final details = <Widget>[
+      Row(
+        children: [
+          Expanded(
+            child: Text(
+              photo.stem,
+              style: LabType.code.copyWith(
+                fontSize: 14,
+                color: LabColors.ink,
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+          ),
+          _Pill(onPhone: photo.onPhone),
+        ],
+      ),
+      const SizedBox(height: Space.xxs),
+      Text(
+        [
+          for (final f in photo.files)
+            '${f.isRaw ? 'RAW' : 'JPEG'} ${LabFormat.bytes(context, f.sizeBytes)}',
+          if (date != null)
+            MaterialLocalizations.of(context).formatMediumDate(date),
+        ].join(' · '),
+        style: LabType.caption.copyWith(fontFeatures: LabType.tabular),
+      ),
+      const SizedBox(height: Space.xs),
+      Text(
+        where,
+        key: const ValueKey('sheetWhere'),
+        style: LabType.caption.copyWith(
+          fontSize: 12.5,
+          fontWeight: FontWeight.w600,
+          color: LabColors.inkSoft,
+        ),
+      ),
+      if (photo.smallPreview && !onPhone) ...[
+        const SizedBox(height: Space.xxs),
+        Text(
+          l.cardSmallPreview,
+          key: const ValueKey('cardSmallPreview'),
+          style: LabType.caption,
+        ),
+      ],
+      if (!widget.cameraReachable && !onPhone) ...[
+        const SizedBox(height: Space.xs),
+        Text(
+          l.cardCameraOff,
+          key: const ValueKey('cardCameraOff'),
+          style: warn,
+        ),
+      ],
+      if (widget.queueOnly && photo.outOfQueue) ...[
+        const SizedBox(height: Space.xs),
+        Text(
+          l.cardNeedsCatalog,
+          key: const ValueKey('cardNeedsCatalog'),
+          style: warn,
+        ),
+      ],
+      if (options.length > 1) ...[
+        const SizedBox(height: 14),
+        Text(
+          l.sheetFileToDownload,
+          style: LabType.caption.copyWith(fontWeight: FontWeight.w600),
+        ),
+        const SizedBox(height: Space.xs),
+        Wrap(
+          spacing: 6,
+          runSpacing: 6,
+          children: [
+            for (final p in options)
+              LabChip(
+                key: ValueKey('sheetPick:${p.name}'),
+                label: chipLabel(p),
+                selected: p == pick,
+                outlined: true,
+                onTap: () => setState(() => _pick = p),
+              ),
+          ],
+        ),
+      ],
+      if (options.isNotEmpty) ...[
+        const SizedBox(height: Space.xs),
+        Text(
+          eta == null
+              ? l.sheetGoesFirst
+              : l.sheetEtaGoesFirst(_capitalized(LabFormat.eta(context, eta))),
+          key: const ValueKey('sheetEstimate'),
+          style: LabType.caption,
+        ),
+      ],
+      const SizedBox(height: 14),
+      Row(
+        children: [
+          if (edit != null)
+            Expanded(
+              child: OutlinedButton.icon(
+                key: const ValueKey('sheetEdit'),
+                onPressed: edit,
+                icon: const LabIcon(LabGlyph.sliders, size: 16),
+                label: Text(l.cardEdit),
+              ),
+            ),
+          if (edit != null && options.isNotEmpty)
+            const SizedBox(width: Space.xs),
+          if (options.isNotEmpty)
+            Expanded(
+              child: FilledButton.icon(
+                key: const ValueKey('sheetDownload'),
+                onPressed: () => widget.onDownload(pick),
+                icon: const LabIcon(
+                  LabGlyph.download,
+                  size: 16,
+                  color: LabColors.onAccent,
+                ),
+                label: Text(l.batchAction),
+              ),
+            ),
+        ],
+      ),
+    ];
     return Padding(
       padding: const EdgeInsets.all(Space.md),
-      child: Column(
-        key: const ValueKey('cardPhotoSheet'),
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          AspectRatio(
-            aspectRatio: 3 / 2,
-            child: FutureBuilder<Uint8List?>(
-              future: widget.preview,
-              builder: (ctx, snap) => PhotoThumb(
-                bytes: snap.data,
-                fit: photo.smallPreview ? BoxFit.scaleDown : BoxFit.cover,
-              ),
-            ),
-          ),
-          const SizedBox(height: Space.sm),
-          Row(
-            children: [
-              Expanded(
-                child: Text(
-                  photo.stem,
-                  style: LabType.code.copyWith(
-                    fontSize: 14,
-                    color: LabColors.ink,
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
-              ),
-              _Pill(onPhone: photo.onPhone),
-            ],
-          ),
-          const SizedBox(height: Space.xxs),
-          Text(
-            [
-              for (final f in photo.files)
-                '${f.isRaw ? 'RAW' : 'JPEG'} ${LabFormat.bytes(context, f.sizeBytes)}',
-              if (date != null)
-                MaterialLocalizations.of(context).formatMediumDate(date),
-            ].join(' · '),
-            style: LabType.caption.copyWith(fontFeatures: LabType.tabular),
-          ),
-          const SizedBox(height: Space.xs),
-          Text(
-            where,
-            key: const ValueKey('sheetWhere'),
-            style: LabType.caption.copyWith(
-              fontSize: 12.5,
-              fontWeight: FontWeight.w600,
-              color: LabColors.inkSoft,
-            ),
-          ),
-          if (photo.smallPreview && !onPhone) ...[
-            const SizedBox(height: Space.xxs),
-            Text(
-              l.cardSmallPreview,
-              key: const ValueKey('cardSmallPreview'),
-              style: LabType.caption,
-            ),
-          ],
-          if (!widget.cameraReachable && !onPhone) ...[
-            const SizedBox(height: Space.xs),
-            Text(
-              l.cardCameraOff,
-              key: const ValueKey('cardCameraOff'),
-              style: warn,
-            ),
-          ],
-          if (widget.queueOnly && photo.outOfQueue) ...[
-            const SizedBox(height: Space.xs),
-            Text(
-              l.cardNeedsCatalog,
-              key: const ValueKey('cardNeedsCatalog'),
-              style: warn,
-            ),
-          ],
-          if (options.length > 1) ...[
-            const SizedBox(height: 14),
-            Text(
-              l.sheetFileToDownload,
-              style: LabType.caption.copyWith(fontWeight: FontWeight.w600),
-            ),
-            const SizedBox(height: Space.xs),
-            Wrap(
-              spacing: 6,
-              runSpacing: 6,
+      child: LayoutBuilder(
+        builder: (ctx, c) {
+          // A wide sheet: the preview on the left, the rest beside it.
+          if (c.maxWidth >= 600) {
+            return Row(
+              key: const ValueKey('cardPhotoSheet'),
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                for (final p in options)
-                  LabChip(
-                    key: ValueKey('sheetPick:${p.name}'),
-                    label: chipLabel(p),
-                    selected: p == pick,
-                    outlined: true,
-                    onTap: () => setState(() => _pick = p),
+                Expanded(flex: 5, child: preview),
+                const SizedBox(width: Space.md),
+                Expanded(
+                  flex: 4,
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: details,
                   ),
+                ),
               ],
-            ),
-          ],
-          if (options.isNotEmpty) ...[
-            const SizedBox(height: Space.xs),
-            Text(
-              eta == null
-                  ? l.sheetGoesFirst
-                  : l.sheetEtaGoesFirst(
-                      _capitalized(LabFormat.eta(context, eta)),
-                    ),
-              key: const ValueKey('sheetEstimate'),
-              style: LabType.caption,
-            ),
-          ],
-          const SizedBox(height: 14),
-          Row(
+            );
+          }
+          return Column(
+            key: const ValueKey('cardPhotoSheet'),
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              if (edit != null)
-                Expanded(
-                  child: OutlinedButton.icon(
-                    key: const ValueKey('sheetEdit'),
-                    onPressed: edit,
-                    icon: const LabIcon(LabGlyph.sliders, size: 16),
-                    label: Text(l.cardEdit),
-                  ),
-                ),
-              if (edit != null && options.isNotEmpty)
-                const SizedBox(width: Space.xs),
-              if (options.isNotEmpty)
-                Expanded(
-                  child: FilledButton.icon(
-                    key: const ValueKey('sheetDownload'),
-                    onPressed: () => widget.onDownload(pick),
-                    icon: const LabIcon(
-                      LabGlyph.download,
-                      size: 16,
-                      color: LabColors.onAccent,
-                    ),
-                    label: Text(l.batchAction),
-                  ),
-                ),
+              preview,
+              const SizedBox(height: Space.sm),
+              ...details,
             ],
-          ),
-        ],
+          );
+        },
       ),
     );
   }

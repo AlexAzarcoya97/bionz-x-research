@@ -42,14 +42,9 @@ class HomeScreen extends StatefulWidget {
     required this.bridge,
     this.modsBridge,
     this.phoneModsBridge,
-    this.filesAtOnceSetting = kFilesAtOnceSetting,
   });
 
   final SyncBridge bridge;
-
-  /// The Downloads sheet shows "Files at once" (a developer setting while
-  /// the camera side is measured); without it the app keeps 1.
-  final bool filesAtOnceSetting;
 
   /// The camera for the Mods tab. When null: the read-only USB scan on
   /// Android, a [FakeModsBridge] ("cannot read the camera") elsewhere.
@@ -205,7 +200,6 @@ class _HomeScreenState extends State<HomeScreen> {
       _catalog = results[3] as LookCatalog;
       _gradedNames = results[4] as Set<String>;
     });
-    _keepFilesAtOnce();
     _prefetchThumbnails(snap.recentFiles);
     _prefetchCameraPreviews(snap.cameraTilesBeside(snap.recentFiles));
     _refreshHistory();
@@ -374,8 +368,11 @@ class _HomeScreenState extends State<HomeScreen> {
     if (card == null || id == null) return;
     final editable = _editableOf(photo);
     final preview = photo.previewFile;
+    // Wide windows: preview and details side by side.
+    final wide = MediaQuery.sizeOf(context).width >= Breakpoints.wide;
     final pick = await showFloatingSheet<CardPick>(
       context,
+      maxWidth: wide ? CardPhotoSheet.wideWidth : Breakpoints.column,
       builder: (ctx) => CardPhotoSheet(
         photo: photo,
         preview: preview == null
@@ -448,22 +445,6 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  /// "Files at once" is a developer setting while the camera side is
-  /// measured: a build without it keeps 1, whatever an earlier build saved.
-  Future<void> _keepFilesAtOnce() async {
-    if (widget.filesAtOnceSetting || _config.filesAtOnce == 1) return;
-    await _setFilesAtOnce(1);
-  }
-
-  Future<void> _setFilesAtOnce(int n) async {
-    final saved = await widget.bridge.saveConfig(
-      _config.copyWith(filesAtOnce: n),
-    );
-    if (!mounted) return;
-    setState(() => _config = saved);
-    _liveTick.value++;
-  }
-
   /// Try again on a file that did not arrive: asked for once more, with
   /// the files waiting.
   Future<void> _retryFile(DownloadRow row) async {
@@ -476,27 +457,36 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   /// The Downloads sheet, over the gallery: it follows the downloads while
-  /// it is open.
+  /// it is open. On a wide window (an unfolded phone, a tablet) it is a
+  /// side sheet along the right edge, under its button; otherwise the
+  /// app's floating sheet.
   Future<void> _openDownloads() async {
     final controls = _downloads;
-    await showFloatingSheet<void>(
-      context,
-      builder: (ctx) => ListenableBuilder(
-        listenable: _liveTick,
-        builder: (ctx, _) => DownloadsSheet(
-          progress: BatchProgress.of(_snapshot),
-          lists: DownloadLists.of(_snapshot, _shownCardPhotos),
-          thumbFor: _cardThumbFor,
-          filesAtOnce: _config.filesAtOnce,
-          actions: DownloadsActions(
-            onPauseResume: controls?.onPauseResume ?? () {},
-            onCancelAll: controls?.onCancel ?? () {},
-            onRetry: _retryFile,
-            onFilesAtOnce: widget.filesAtOnceSetting ? _setFilesAtOnce : null,
+    Widget sheet(BuildContext ctx, {VoidCallback? onClose}) =>
+        ListenableBuilder(
+          listenable: _liveTick,
+          builder: (ctx, _) => DownloadsSheet(
+            progress: BatchProgress.of(_snapshot),
+            lists: DownloadLists.of(_snapshot, _shownCardPhotos),
+            thumbFor: _cardThumbFor,
+            onClose: onClose,
+            actions: DownloadsActions(
+              onPauseResume: controls?.onPauseResume ?? () {},
+              onCancelAll: controls?.onCancel ?? () {},
+              onRetry: _retryFile,
+            ),
           ),
+        );
+    if (MediaQuery.sizeOf(context).width >= Breakpoints.wide) {
+      await showSideSheet<void>(
+        context,
+        builder: (ctx) => SingleChildScrollView(
+          child: sheet(ctx, onClose: () => Navigator.of(ctx).pop()),
         ),
-      ),
-    );
+      );
+      return;
+    }
+    await showFloatingSheet<void>(context, builder: (ctx) => sheet(ctx));
   }
 
   /// The editor, on a camera photo's preview, wants its full file for the
@@ -969,7 +959,9 @@ class _HomeScreenState extends State<HomeScreen> {
               onSelect: select,
             ),
             Expanded(
-              child: SafeArea(left: false, bottom: false, child: _buildTab()),
+              // No bottom bar here: the page keeps clear of the
+              // gesture bar itself.
+              child: SafeArea(left: false, child: _buildTab()),
             ),
           ],
         ),

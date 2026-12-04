@@ -695,26 +695,24 @@ class FailedLine extends StatelessWidget {
 const Color _warnSoft = Color(0xFFFBF1E3);
 const Color _liveSoft = Color(0xFFE3F3E9);
 
-/// What the Downloads sheet can do: Pause / Resume, Cancel all, try a
-/// file again, and "Files at once" (null: the setting is hidden).
+/// What the Downloads sheet can do: Pause / Resume, Cancel all, and try a
+/// file again.
 class DownloadsActions {
   const DownloadsActions({
     required this.onPauseResume,
     required this.onCancelAll,
     required this.onRetry,
-    this.onFilesAtOnce,
   });
 
   final VoidCallback onPauseResume;
   final VoidCallback onCancelAll;
   final ValueChanged<DownloadRow> onRetry;
-  final ValueChanged<int>? onFilesAtOnce;
 }
 
 /// The Downloads sheet, over the gallery: the total and what is left,
-/// Pause / Resume and Cancel all (the files in progress finish first),
-/// "Files at once" when shown, the files that did not arrive with Try
-/// again, then the files in progress and those waiting.
+/// Pause / Resume and Cancel all (the file in progress finishes first),
+/// the files that did not arrive with Try again, then the file in progress
+/// and those waiting.
 class DownloadsSheet extends StatelessWidget {
   const DownloadsSheet({
     super.key,
@@ -722,17 +720,18 @@ class DownloadsSheet extends StatelessWidget {
     required this.lists,
     required this.thumbFor,
     required this.actions,
-    this.filesAtOnce = 1,
+    this.onClose,
   });
+
+  /// As a side sheet (wide windows): a close button in the title row
+  /// instead of the grab handle; null under the gallery's floating sheet.
+  final VoidCallback? onClose;
 
   /// The files on their way; null when nothing is.
   final BatchProgress? progress;
   final DownloadLists lists;
   final Uint8List? Function(CardPhoto) thumbFor;
   final DownloadsActions actions;
-
-  /// The setting's value (1, 3 or 5).
-  final int filesAtOnce;
 
   /// Waiting files listed at most; the rest are counted.
   static const maxWaitingShown = 40;
@@ -745,9 +744,13 @@ class DownloadsSheet extends StatelessWidget {
     final eta = p?.eta;
     const gutter = EdgeInsets.symmetric(horizontal: Space.md);
     final mono = LabType.code.copyWith(fontSize: 11, color: LabColors.ink);
+    final close = onClose;
     final children = <Widget>[
-      const SheetHandle(),
-      const SizedBox(height: Space.sm),
+      if (close == null) ...[
+        const SheetHandle(),
+        const SizedBox(height: Space.sm),
+      ] else
+        const SizedBox(height: Space.md),
       Padding(
         padding: gutter,
         child: Row(
@@ -773,6 +776,15 @@ class DownloadsSheet extends StatelessWidget {
                   color: paused ? LabColors.warning : LabColors.ink,
                 ),
               ),
+            if (close != null) ...[
+              const SizedBox(width: Space.sm),
+              RoundIconButton(
+                key: const ValueKey('downloadsClose'),
+                glyph: LabGlyph.close,
+                tooltip: l.close,
+                onPressed: close,
+              ),
+            ],
           ],
         ),
       ),
@@ -829,7 +841,7 @@ class DownloadsSheet extends StatelessWidget {
           Padding(
             padding: gutter,
             child: Text(
-              l.dlFinishFirst(math.max(1, lists.inProgress.length)),
+              l.dlFinishFirst,
               key: const ValueKey('downloadsFinishFirst'),
               style: LabType.caption,
             ),
@@ -844,33 +856,6 @@ class DownloadsSheet extends StatelessWidget {
             key: const ValueKey('downloadsEmpty'),
             style: LabType.body,
           ),
-        ),
-      ],
-      if (actions.onFilesAtOnce case final pick?) ...[
-        const SizedBox(height: Space.sm),
-        Padding(
-          padding: gutter,
-          child: Row(
-            children: [
-              Expanded(
-                child: Text(
-                  l.dlFilesAtOnce,
-                  style: LabType.label.copyWith(fontSize: 12.5),
-                ),
-              ),
-              _Segmented(
-                key: const ValueKey('filesAtOnce'),
-                values: const [1, 3, 5],
-                selected: filesAtOnce,
-                onSelect: pick,
-              ),
-            ],
-          ),
-        ),
-        const SizedBox(height: Space.xxs),
-        Padding(
-          padding: gutter,
-          child: Text(l.dlFilesAtOnceNote, style: LabType.caption),
         ),
       ],
       if (lists.failed.isNotEmpty) ...[
@@ -1103,63 +1088,6 @@ class _FailedBlock extends StatelessWidget {
                     child: Text(l.dlRetry),
                   ),
                 ],
-              ),
-            ),
-        ],
-      ),
-    );
-  }
-}
-
-/// 1 · 3 · 5, one of them chosen.
-class _Segmented extends StatelessWidget {
-  const _Segmented({
-    super.key,
-    required this.values,
-    required this.selected,
-    required this.onSelect,
-  });
-
-  final List<int> values;
-  final int selected;
-  final ValueChanged<int> onSelect;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.all(2),
-      decoration: const BoxDecoration(
-        color: LabColors.sunken,
-        borderRadius: Radii.xsAll,
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          for (final v in values)
-            Semantics(
-              button: true,
-              selected: v == selected,
-              child: GestureDetector(
-                key: ValueKey('filesAtOnce:$v'),
-                onTap: () => onSelect(v),
-                child: Container(
-                  width: 38,
-                  height: 30,
-                  margin: EdgeInsets.only(left: v == values.first ? 0 : 2),
-                  alignment: Alignment.center,
-                  decoration: BoxDecoration(
-                    color: v == selected ? LabColors.surface : null,
-                    borderRadius: const BorderRadius.all(Radius.circular(2)),
-                  ),
-                  child: Text(
-                    '$v',
-                    style: LabType.code.copyWith(
-                      fontSize: 13,
-                      fontWeight: FontWeight.w700,
-                      color: v == selected ? LabColors.ink : LabColors.inkSoft,
-                    ),
-                  ),
-                ),
               ),
             ),
         ],

@@ -1,9 +1,6 @@
-// The gallery's Downloads sheet with "Files at once" (a developer setting,
-// hidden in a normal build), the French words of the gallery, and the
-// setting kept at 1 by a build without it.
+// The gallery's Downloads sheet: one file at a time, in French too, and
+// where the sheets sit on every screen size, inside the system bars.
 import 'package:bionz_look_lab/main.dart';
-import 'package:bionz_look_lab/models/card_models.dart';
-import 'package:bionz_look_lab/models/sync_models.dart';
 import 'package:bionz_look_lab/ui/camera_status.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -14,7 +11,6 @@ Future<void> _pump(
   WidgetTester tester,
   ModesSyncBridge bridge, {
   String language = 'en',
-  bool filesAtOnce = false,
 }) async {
   tester.platformDispatcher.accessibilityFeaturesTestValue =
       const FakeAccessibilityFeatures(disableAnimations: true);
@@ -23,13 +19,23 @@ Future<void> _pump(
   tester.view.devicePixelRatio = 2;
   addTearDown(tester.view.reset);
   await tester.pumpWidget(
-    BionzLookLabApp(
-      bridge: bridge,
-      initialLanguage: language,
-      filesAtOnceSetting: filesAtOnce,
-    ),
+    BionzLookLabApp(bridge: bridge, initialLanguage: language),
   );
   await tester.pumpAndSettle();
+}
+
+/// A window of [size] with system bars of [top] and [bottom] dp.
+void _window(
+  WidgetTester tester,
+  Size size, {
+  double top = 0,
+  double bottom = 0,
+}) {
+  tester.view.physicalSize = size * 2;
+  tester.view.devicePixelRatio = 2;
+  tester.view.padding = FakeViewPadding(top: top * 2, bottom: bottom * 2);
+  tester.view.viewPadding = FakeViewPadding(top: top * 2, bottom: bottom * 2);
+  addTearDown(tester.view.reset);
 }
 
 Future<void> _openDownloads(WidgetTester tester, String gallery) async {
@@ -39,81 +45,24 @@ Future<void> _openDownloads(WidgetTester tester, String gallery) async {
   await tester.pumpAndSettle();
 }
 
-/// Three files arriving at once ("Files at once": 3).
-List<InflightFile> threeArriving() => [
-  arriving1849(),
-  const InflightFile(
-    folder: '100MSDCF',
-    name: 'DSC01850.ARW',
-    sizeBytes: 24 * mb,
-    receivedBytes: 7 * mb,
-  ),
-  const InflightFile(
-    folder: '100MSDCF',
-    name: 'DSC01845.ARW',
-    sizeBytes: 24 * mb,
-    receivedBytes: 2 * mb,
-  ),
-];
-
 void main() {
   setUpAll(() => labClock = () => DateTime(2025, 11, 29, 18));
   tearDownAll(() => labClock = DateTime.now);
 
-  testWidgets('Files at once: 1 by default, 3 chosen and saved', (
-    tester,
-  ) async {
+  testWidgets('one file at a time: the file in progress, then the others, '
+      'and Pause lets it finish', (tester) async {
     final bridge = ModesSyncBridge(
-      snapshot: modesSnapshot(downloading: true, inflight: [arriving1849()]),
+      snapshot: arriving(paused: true),
       card: downloadingCard(),
     );
-    await _pump(tester, bridge, filesAtOnce: true);
-    await _openDownloads(tester, 'Gallery');
-    expect(find.text('Files at once'), findsOneWidget);
-    expect(
-      find.text('On trial: faster only if the camera keeps up.'),
-      findsOneWidget,
-    );
-    expect(find.text('The file in progress finishes first.'), findsOneWidget);
-    await tester.tap(find.byKey(const ValueKey('filesAtOnce:3')));
-    await tester.pumpAndSettle();
-    expect(bridge.saved.last.filesAtOnce, 3);
-    expect(bridge.config.filesAtOnce, 3);
-  });
-
-  testWidgets('three at once: three files in progress, and all of them '
-      'finish before a pause', (tester) async {
-    final bridge = ModesSyncBridge(
-      snapshot: modesSnapshot(
-        downloading: true,
-        paused: true,
-        inflight: threeArriving(),
-      ),
-      card: downloadingCard(),
-    )..config = const SyncConfig(filesAtOnce: 3);
-    await _pump(tester, bridge, filesAtOnce: true);
-    await tester.tap(find.byTooltip('Gallery'));
-    await tester.pumpAndSettle();
-    expect(find.text('Connected to a6400 · 3 files arriving'), findsOneWidget);
-    await tester.tap(find.byKey(const ValueKey('downloadsButton')));
-    await tester.pumpAndSettle();
-    expect(find.text('DOWNLOADING · 3'), findsOneWidget);
-    expect(find.text('Finishes, then pauses'), findsNWidgets(3));
-    expect(find.text('The files in progress finish first.'), findsOneWidget);
-    expect(find.text('WAITING · 4'), findsOneWidget);
-  });
-
-  testWidgets('a build without the setting keeps 1 and shows nothing', (
-    tester,
-  ) async {
-    final bridge = ModesSyncBridge(
-      snapshot: modesSnapshot(downloading: true, inflight: [arriving1849()]),
-      card: downloadingCard(),
-    )..config = const SyncConfig(filesAtOnce: 5);
     await _pump(tester, bridge);
-    expect(bridge.saved.last.filesAtOnce, 1);
     await _openDownloads(tester, 'Gallery');
-    expect(find.text('Files at once'), findsNothing);
+    expect(find.text('DOWNLOADING · 1'), findsOneWidget);
+    expect(find.text('Finishes, then pauses'), findsOneWidget);
+    expect(find.text('The file in progress finishes first.'), findsOneWidget);
+    expect(find.text('WAITING · 6'), findsOneWidget);
+    // No setting for several files at once: the camera sends one at a time.
+    expect(find.textContaining('at once'), findsNothing);
   });
 
   testWidgets('the gallery in French', (tester) async {
@@ -166,5 +115,96 @@ void main() {
     );
     expect(find.text('Retoucher'), findsOneWidget);
     expect(find.text('Télécharger'), findsOneWidget);
+  });
+
+  group('every screen size, inside the system bars', () {
+    Future<void> pumpIn(
+      WidgetTester tester,
+      Size size, {
+      double top = 0,
+      double bottom = 0,
+    }) async {
+      tester.platformDispatcher.accessibilityFeaturesTestValue =
+          const FakeAccessibilityFeatures(disableAnimations: true);
+      addTearDown(
+        tester.platformDispatcher.clearAccessibilityFeaturesTestValue,
+      );
+      _window(tester, size, top: top, bottom: bottom);
+      final bridge = ModesSyncBridge(
+        snapshot: arriving(),
+        card: downloadingCard(),
+      );
+      await tester.pumpWidget(
+        BionzLookLabApp(bridge: bridge, initialLanguage: 'en'),
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.byTooltip('Gallery'));
+      await tester.pumpAndSettle();
+    }
+
+    testWidgets('unfolded: the Downloads list is a side sheet on the right, '
+        'the whole height between the system bars', (tester) async {
+      await pumpIn(tester, const Size(932, 704), top: 24, bottom: 16);
+      await tester.tap(find.byKey(const ValueKey('downloadsButton')));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const ValueKey('downloadsClose')), findsOneWidget);
+      final sheet = tester.getRect(
+        find.ancestor(
+          of: find.byKey(const ValueKey('downloadsSheet')),
+          matching: find.byType(SingleChildScrollView),
+        ),
+      );
+      expect(sheet.right, closeTo(932 - 8, 1));
+      expect(sheet.width, lessThanOrEqualTo(440));
+      expect(sheet.top, greaterThanOrEqualTo(24));
+      expect(sheet.bottom, lessThanOrEqualTo(704 - 16));
+      await tester.tap(find.byKey(const ValueKey('downloadsClose')));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const ValueKey('downloadsSheet')), findsNothing);
+    });
+
+    testWidgets('unfolded upright: the floating sheet, 560 wide at most', (
+      tester,
+    ) async {
+      await pumpIn(tester, const Size(704, 932), top: 24, bottom: 16);
+      await tester.tap(find.byKey(const ValueKey('downloadsButton')));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const ValueKey('downloadsClose')), findsNothing);
+      final sheet = tester.getRect(
+        find.byKey(const ValueKey('downloadsSheet')),
+      );
+      expect(sheet.width, lessThanOrEqualTo(560));
+      expect(sheet.top, greaterThanOrEqualTo(24));
+    });
+
+    testWidgets('phone: a tall sheet stays below the status bar', (
+      tester,
+    ) async {
+      // Short and tall: the list fills the height.
+      await pumpIn(tester, const Size(393, 640), top: 36, bottom: 18);
+      await tester.tap(find.byKey(const ValueKey('downloadsButton')));
+      await tester.pumpAndSettle();
+      final sheet = tester.getRect(
+        find.ancestor(
+          of: find.byKey(const ValueKey('downloadsSheet')),
+          matching: find.byType(SingleChildScrollView),
+        ),
+      );
+      expect(sheet.top, greaterThanOrEqualTo(36));
+      expect(sheet.bottom, lessThanOrEqualTo(640 - 18));
+    });
+
+    testWidgets('unfolded: the photo sheet shows its preview beside the '
+        'details', (tester) async {
+      await pumpIn(tester, const Size(932, 704), top: 24, bottom: 16);
+      await tester.longPress(
+        find.byKey(const ValueKey('card:100MSDCF/DSC01847')),
+      );
+      await tester.pumpAndSettle();
+      final sheet = find.byKey(const ValueKey('cardPhotoSheet'));
+      expect(tester.widget(sheet), isA<Row>());
+      expect(tester.getRect(sheet).top, greaterThanOrEqualTo(24));
+      expect(find.byKey(const ValueKey('sheetDownload')), findsOneWidget);
+    });
   });
 }

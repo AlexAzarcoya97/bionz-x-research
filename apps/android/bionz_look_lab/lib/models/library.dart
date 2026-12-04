@@ -22,25 +22,23 @@ enum TileMark {
   failed,
 }
 
-/// What moves now, read from the snapshot: the files arriving (by camera
-/// file key, with their share received) and the files that did not arrive.
+/// What moves now, read from the snapshot: the file arriving (the camera
+/// sends one at a time; by camera file key or name, with its share
+/// received) and the files that did not arrive (by name).
 class DownloadState {
   const DownloadState({this.inflight = const {}, this.failed = const {}});
 
   /// File key ("100MSDCF/DSC00001.ARW", or the name alone) to share, 0..1.
   final Map<String, double> inflight;
 
-  /// Keys (or names, from an older service) of the files that did not come.
+  /// Names of the files that did not come.
   final Set<String> failed;
 
-  /// The files arriving: the card pass's list, else the one file the
-  /// camera's queue sends, else the snapshot's file in flight.
+  /// The file arriving: the camera queue's tile, else the snapshot's file
+  /// in flight (a card file, by its name).
   factory DownloadState.of(SyncSnapshot s) {
     final inflight = <String, double>{};
     if (s.serviceRunning) {
-      for (final f in s.cardSync.inflight) {
-        inflight[f.key] = f.progress;
-      }
       for (final t in s.cameraQueue) {
         if (t.state == CameraItemState.receiving) inflight[t.key] = t.progress;
       }
@@ -48,12 +46,7 @@ class DownloadState {
         inflight[s.activeFile] = s.progress.clamp(0.0, 1.0);
       }
     }
-    return DownloadState(
-      inflight: inflight,
-      failed: {
-        ...(s.cardFailedKeys.isNotEmpty ? s.cardFailedKeys : s.cardFailed),
-      },
-    );
+    return DownloadState(inflight: inflight, failed: {...s.cardFailed});
   }
 
   /// The share of [f] received when it is arriving, else null. A file the
@@ -306,36 +299,21 @@ class DownloadLists {
         byKey[keyOrName] ?? byName[keyOrName];
     String nameOf(String key) => key.substring(key.lastIndexOf('/') + 1);
 
+    // One file at a time: the snapshot's file in flight.
     final inProgress = <DownloadRow>[];
     final moving = <String>{};
-    if (s.serviceRunning) {
-      final files = s.cardSync.inflight;
-      if (files.isNotEmpty) {
-        for (final f in files) {
-          moving.add(f.key);
-          inProgress.add(
-            DownloadRow(
-              key: f.key,
-              name: f.name,
-              sizeBytes: f.sizeBytes,
-              progress: f.progress,
-              photo: find(f.key)?.$2,
-            ),
-          );
-        }
-      } else if (s.activeFile.isNotEmpty) {
-        final found = find(s.activeFile);
-        moving.add(found?.$1.key ?? s.activeFile);
-        inProgress.add(
-          DownloadRow(
-            key: found?.$1.key ?? s.activeFile,
-            name: s.activeFile,
-            sizeBytes: found?.$1.sizeBytes ?? 0,
-            progress: s.progress.clamp(0.0, 1.0),
-            photo: found?.$2,
-          ),
-        );
-      }
+    if (s.serviceRunning && s.activeFile.isNotEmpty) {
+      final found = find(s.activeFile);
+      moving.add(found?.$1.key ?? s.activeFile);
+      inProgress.add(
+        DownloadRow(
+          key: found?.$1.key ?? s.activeFile,
+          name: s.activeFile,
+          sizeBytes: found?.$1.sizeBytes ?? 0,
+          progress: s.progress.clamp(0.0, 1.0),
+          photo: found?.$2,
+        ),
+      );
     }
     final waitingFiles =
         [
@@ -351,8 +329,7 @@ class DownloadLists {
           return a.$1.key.compareTo(b.$1.key);
         });
     final failed = <DownloadRow>[];
-    for (final k
-        in s.cardFailedKeys.isNotEmpty ? s.cardFailedKeys : s.cardFailed) {
+    for (final k in s.cardFailed) {
       final found = find(k);
       if (found == null) {
         failed.add(DownloadRow(key: k, name: nameOf(k), sizeBytes: 0));

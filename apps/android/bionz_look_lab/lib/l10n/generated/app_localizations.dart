@@ -4816,20 +4816,8 @@ abstract class AppLocalizations {
   /// No description provided for @dlFinishFirst.
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, =1{The file in progress finishes first.} other{The files in progress finish first.}}'**
-  String dlFinishFirst(int count);
-
-  /// No description provided for @dlFilesAtOnce.
-  ///
-  /// In en, this message translates to:
-  /// **'Files at once'**
-  String get dlFilesAtOnce;
-
-  /// No description provided for @dlFilesAtOnceNote.
-  ///
-  /// In en, this message translates to:
-  /// **'On trial: faster only if the camera keeps up.'**
-  String get dlFilesAtOnceNote;
+  /// **'The file in progress finishes first.'**
+  String get dlFinishFirst;
 
   /// No description provided for @dlInProgress.
   ///

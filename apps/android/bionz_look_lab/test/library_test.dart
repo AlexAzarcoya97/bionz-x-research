@@ -14,8 +14,8 @@ void main() {
   group('one mark per photo', () {
     final card = downloadingCard();
     final moving = DownloadState(
-      inflight: {'100MSDCF/DSC01849.ARW': 0.62},
-      failed: {'100MSDCF/DSC01846.JPG'},
+      inflight: {'DSC01849.ARW': 0.62},
+      failed: {'DSC01846.JPG'},
     );
 
     test('arriving, up next, waiting, on the phone, preview', () {
@@ -37,32 +37,39 @@ void main() {
       expect(markOf(_photo(1846, again), moving).$1, TileMark.waiting);
     });
 
-    test('what moves, from the snapshot: the card pass, else the queue, '
-        'else the file in flight', () {
-      final s = modesSnapshot(
-        downloading: true,
-        inflight: [arriving1849(0.5)],
-        failedKeys: ['100MSDCF/DSC01846.JPG'],
-      );
-      final d = DownloadState.of(s);
-      expect(d.inflight, {'100MSDCF/DSC01849.ARW': 0.5});
-      expect(d.failed, {'100MSDCF/DSC01846.JPG'});
+    test('what moves, from the snapshot: the queue\'s tile, else the file '
+        'in flight; the files that did not come by name', () {
+      final d = DownloadState.of(arriving());
+      expect(d.inflight, {'DSC01849.ARW': 0.62});
+      expect(d.progressOf(cardFile(1849, 'ARW')), 0.62);
       expect(d.arriving, 1);
-
-      final older = DownloadState.of(
-        modesSnapshot(activeFile: 'DSC01849.ARW', progress: 0.3),
+      // A file the camera's queue sends: its tile says its folder too.
+      final queue = DownloadState.of(
+        const SyncSnapshot(
+          serviceRunning: true,
+          connectionState: 'Connected',
+          activeFile: 'DSC01849.ARW',
+          progress: 0.3,
+          cameraQueue: [
+            CameraQueueItem(
+              seqId: 3,
+              dcfName: 'DSC01849.ARW',
+              folder: '100MSDCF',
+              sizeBytes: 100,
+              receivedBytes: 40,
+              state: CameraItemState.receiving,
+            ),
+          ],
+        ),
       );
-      expect(older.inflight, {'DSC01849.ARW': 0.3});
-      expect(older.progressOf(cardFile(1849, 'ARW')), 0.3);
-      // An older service names the files that did not come.
+      expect(queue.inflight, {'100MSDCF/DSC01849.ARW': 0.4});
       expect(DownloadState.of(modesSnapshot(failed: ['X.ARW'])).failed, {
         'X.ARW',
       });
     });
 
     test('nothing moves once the sync is off', () {
-      final s = modesSnapshot(inflight: [arriving1849()], downloading: true);
-      final off = SyncSnapshot(cardSync: s.cardSync);
+      final off = SyncSnapshot(activeFile: 'DSC01849.ARW', progress: 0.5);
       expect(DownloadState.of(off).inflight, isEmpty);
     });
   });
@@ -186,7 +193,7 @@ void main() {
     test('in progress, then waiting: the photo asked for alone first, then '
         'by folder and name', () {
       final lists = DownloadLists.of(
-        modesSnapshot(downloading: true, inflight: [arriving1849()]),
+        arriving(),
         CardPhoto.group(downloadingCard()),
       );
       expect(lists.inProgress.single.name, 'DSC01849.ARW');
@@ -203,43 +210,23 @@ void main() {
       expect(lists.waiting.skip(1).any((r) => r.upNext), isFalse);
     });
 
-    test('three at once: three in progress, none of them waiting', () {
-      final three = [
-        arriving1849(),
-        const InflightFile(
-          folder: '100MSDCF',
-          name: 'DSC01850.ARW',
-          sizeBytes: 24 * mb,
-          receivedBytes: 3 * mb,
-        ),
-        const InflightFile(
-          folder: '100MSDCF',
-          name: 'DSC01845.ARW',
-          sizeBytes: 24 * mb,
-        ),
-      ];
-      final lists = DownloadLists.of(
-        modesSnapshot(downloading: true, inflight: three),
-        CardPhoto.group(downloadingCard()),
-      );
-      expect(lists.inProgress, hasLength(3));
-      expect(lists.waiting, hasLength(4));
-      expect(lists.waiting.any((r) => r.name == 'DSC01850.ARW'), isFalse);
-    });
-
     test('files that did not arrive, until asked for again', () {
-      final failedKeys = ['100MSDCF/DSC01845.ARW', '102MSDCF/_DSC0620.ARW'];
+      // The service names them; the card says their folder (Try again).
+      final failed = ['DSC01845.ARW', '_DSC0620.ARW'];
       final lists = DownloadLists.of(
-        modesSnapshot(failedKeys: failedKeys),
+        modesSnapshot(failed: failed),
         CardPhoto.group(sampleCard()),
       );
-      expect(lists.failed.map((r) => r.key), failedKeys);
+      expect(lists.failed.map((r) => r.key), [
+        '100MSDCF/DSC01845.ARW',
+        '_DSC0620.ARW',
+      ]);
       expect(lists.failed.first.photo?.stem, 'DSC01845');
       final again = DownloadLists.of(
-        modesSnapshot(failedKeys: failedKeys),
+        modesSnapshot(failed: failed),
         CardPhoto.group([cardFile(1845, 'ARW', requested: true)]),
       );
-      expect(again.failed.map((r) => r.key), ['102MSDCF/_DSC0620.ARW']);
+      expect(again.failed.map((r) => r.key), ['_DSC0620.ARW']);
     });
 
     test('nothing on its way', () {
@@ -285,13 +272,6 @@ void main() {
 
     test('nothing on its way', () {
       expect(BatchProgress.of(modesSnapshot()), isNull);
-    });
-
-    test('the setting, kept and sent', () {
-      final c = SyncConfig.fromMap({'filesAtOnce': 3});
-      expect(c.filesAtOnce, 3);
-      expect(c.copyWith(filesAtOnce: 1).toMap()['filesAtOnce'], 1);
-      expect(const SyncConfig().filesAtOnce, 1);
     });
   });
 }
