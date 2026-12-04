@@ -751,7 +751,7 @@ Setup:
   on the fact that the emulated sensor never answers. The register names are
   not established.
 
-### Where the shutter words come from (2026-12-04, runs `run18F`-`run18L`)
+### Where the shutter words come from (2026-12-04, runs `run18F`-`run18N`)
 
 [S] Static disassembly of the 4.04 `av-cam.bin` gives the packet path for the
 sensor register writes:
@@ -827,6 +827,24 @@ watched `0x6462a970..0x6462a990`, the struct passed for `0x000b`:
 - So the shutter value arrives in a parameter block from further upstream.
   Where it is computed has not been found.
 
+[C] `run18M` and `run18N` (patched mode 19) followed the parameter block one
+step further up:
+- At `0x6393c798`, `r6` is a static descriptor, `0x64356128` in BSS. It is
+  returned by `0x6394d76c` from the byte at `[obj + 0xe94]`.
+- `[r6 + 0x28]` points to `0x640e45a8` in all 988 calls (`run18M`).
+- In `run18N` the block at `0x640e45a8..0x640e45bc` was written only by
+  `0x63ba9aa4`/`0x63ba9aae`. That is about 26,000 writes in live view and 850
+  in recording, with the same values the driver receives (4 in live view; 771
+  in recording, after 0x334 and 0x2ca).
+
+[S] `0x63ba9a84` is one more copy:
+- It copies 20 bytes from `r1 + 0x114` into the block whose address arrives on
+  the stack, then 12 bytes from `r1 + 0x128` to the block's `+0x14`.
+- Its only direct caller is `0x63bd6210`, which passes `r1 = [sp + 0x1c]` (the
+  caller's `r7`) and the block pointer in `r11`.
+- A scan for conditional stores to `+0x114` finds nothing related. The code
+  that computes the value is still not located.
+
 [I] Reading of the numbers, without the code:
 - The stock frame gives `3300 − 7 = 3293` and the patched frame
   `4064 − 771 = 3293`. The line time is the same in both. This fits a
@@ -867,9 +885,10 @@ answers, the window cannot be read from the register values.
    the sensor link (`run18D`/`run18E`) VMAX itself is never sent; the shutter
    words `0x0005`/`0x000b` move with it. Next:
    - `0x0005`/`0x000b` follow the mode-table VMAX one for one (frame lines −
-     3293 exposure lines). The value reaches the sensor driver precomputed, in
-     a parameter block that `0x6393c798` copies from `[r6 + 0x28]`. Next: probe
-     `0x6393c798` for the block address, then watch it to find the producer;
+     3293 exposure lines). The value is copied three times on its way to the
+     driver: `obj + 0x114` → `0x640e45a8` → stack → driver. Next: probe the
+     entry of `0x63ba9a84` for `r1`, then watch `r1 + 0x114` to find the code
+     that subtracts the exposure from VMAX;
    - the readout window is not readable from the 132 changed registers (see
      above); the `0x003d`-`0x004a` group (3836 → 3924) is the first candidate;
    - repeat with a taller-window candidate (VMAX 4064 plus window registers)
