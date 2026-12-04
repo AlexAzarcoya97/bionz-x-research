@@ -902,7 +902,8 @@ step further up:
 obvious size (6000, 4000, 3840, 2160, 1920 or 1080 as a u16), apart from one
 3840 at `0x0046` under a 13-bit mask, which is taken to be a coincidence. The
 3836 → 3924 group is the best candidate for a row-related setting, but its
-meaning is not established. On this emulator, with a sensor that never
+meaning is not established. (Later shown to be the analog gain, see
+"Registers `0x003d`-`0x004a`: analog gain" below.) On this emulator, with a sensor that never
 answers, the window cannot be read from the register values.
 
 ### The shutter computation (2026-12-04, runs `run18R`-`run18Y2`)
@@ -1118,6 +1119,56 @@ shutter speed. With a dark scene the AE settles at the slowest time the mode
 allows: 1/15 s in live view, and about one 24p frame (two sensor frames) in
 recording. The AE stage that fills the locals at `0x63dbd50c` is not traced.
 
+### Registers `0x003d`-`0x004a`: analog gain (2026-12-04, run `run20A`, stock)
+
+The four equal u16 at `0x003d`/`0x003f`/`0x0047`/`0x0049` were the first
+readout-window candidate. They are the analog gain.
+
+[C] Over time in `run18D` (stock), the u16 at `0x003d` follows the
+auto-exposure in live view: 0, 11, 2064, 3480, 2113, 2735, 3071, 3752, then
+3836 until the end of live view. In recording it is 3924 (3967 or 0 in some
+frames, alternating by field like the shutter words).
+
+[S] Writers. The register entries are 4-byte records `{u16 register, u8 value,
+u8}` reached through the GOT (`0x003d` at `0x64745b9c`, slot `0x6475cdd8`).
+The only code that loads the slots of `0x003d`-`0x0040` is in
+`0x637b3a2c` (driver table `0x646bb138` + 0x34). For `0x0047`-`0x004a` it is
+`0x637b2fb0` (table + 0x38). Both compute the value with `0x637b4b80`:
+
+```text
+g     = min(max(code, lo), hi)        ; lo = u16 rt_t18[mode] + 0x1c (+ 2 per field), hi = + 0x20 (0x1000)
+gain  = 2^((0x1000 - g) / 256)        ; table 0x63e4eb8c for the fraction
+value = 0xfff - round(0xfff / gain)   ; constants 0xfff, 0xfff at 0x63e4e8b0
+```
+
+[C] `run20A`, probes on `0x637b3a2c` and `0x637b4b80`, recording stock 24p:
+
+| State | `code` | `lo` | Gain | Register value |
+| --- | --- | --- | --- | --- |
+| Live view, settled | `0x0c04` | `0x0c04` | 23.99 dB | 3836 |
+| Live view, converging | `0x0efd` | `0x0c04` | 6.09 dB | 2064 |
+| 24p recording | `0x0b6a` | `0x0a06` | 27.61 dB | 3924 |
+| 24p recording | `0x0b00` | `0x0a06` | 30.1 dB | 3967 |
+
+- The formula gives the `run18D` register values exactly.
+- The code reaches `0x637b3a2c` in `param + 2`, from the caller
+  `0x637b25bc`; `param + 1` is a frame counter.
+- `rt_t18[mode] + 0x1c` caps the analog gain per mode: `0x0c04`
+  (24 dB) in the live-view descriptor, `0x0a06` (36 dB) for mode 19.
+  `+ 0x1e` is `0x1000` (0 dB) in both, and the fields that use it get 0.
+- [I] The code is not the u16 at `+ 0xc` of the AE records (those ran
+  `0x0d44`, `0x0c8a`, `0x0bff`, ... down to `0x0800` while the method got
+  `0x0d44`, `0x0ef4`, `0x0e69`, ... `0x0c04`). An intermediate stage splits or
+  limits the AE gain; it is not traced.
+
+[I] So none of the 132 changed registers is an explicit window. The ones
+that change with the mode and not with VMAX are mode bytes (`0x0001`
+0x10 → 0x29, `0x0003` 0x19 → 0x18), the gain cap, a timing group
+(`0x0081`-`0x008a`, `0x0571`-`0x0578`), the `0x0429`-`0x05d8` pulse positions
+and the `0x0716`-`0x079f` block. The most likely reading is that the sensor
+takes its readout window from an internal mode table selected by `0x0001`.
+The emulated sensor never answers, so this cannot be checked here.
+
 ## Next boundary
 
 1. Mode 19 is observed on SGC0, stock (`run18A`) and patched (`run18C`). On
@@ -1131,7 +1182,10 @@ recording. The AE stage that fills the locals at `0x63dbd50c` is not traced.
      table behind the second descriptor (`+ 0x28` call), and the
      `[global + 0x2c]` ≠ 0 branch;
    - the readout window is not readable from the 132 changed registers (see
-     above); the `0x003d`-`0x004a` group (3836 → 3924) is the first candidate;
+     above). The `0x003d`-`0x004a` group is the analog gain (see "Registers
+     `0x003d`-`0x004a`: analog gain"). The window is most likely selected
+     inside the sensor by the mode byte `0x0001`; the
+     `0x0429`-`0x05d8` and `0x0716`-`0x079f` blocks are the next candidates;
    - repeat with a taller-window candidate (VMAX 4064 plus window registers)
      only as an emulator experiment; the emulated sensor does not check them.
    - Block `+0x30` (01/03/05/07) changes with the mode; `+0x0a` (07/05/03)
