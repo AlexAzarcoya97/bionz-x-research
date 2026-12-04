@@ -213,10 +213,18 @@ def _cases() -> list[tuple[str, str, bytes, str, int]]:
 
 
 def mac_verdict(filename: str, data: bytes) -> dict[str, object]:
-    """The Mac's "+ Add Custom .mod": import_custom_mod_bytes() into a scratch folder."""
+    """The Mac's "+ Add Custom .mod": import_custom_mod_bytes() into a scratch folder.
+
+    Since #1108 a built-in mod's file name is refused only while the Mod Manager has that
+    mod's own file (otherwise the import takes its place). The phone always has its own
+    pinned files, so the Mac looks for them in this repository (``root``), never in a
+    bundle (``bundle_dir``: an empty folder).
+    """
     with tempfile.TemporaryDirectory() as tmp:
         try:
-            entry = catalog.import_custom_mod_bytes(filename, data, Path(tmp))
+            entry = catalog.import_custom_mod_bytes(
+                filename, data, Path(tmp), root=REPO_ROOT, bundle_dir=Path(tmp) / "bundle"
+            )
         except smod.SmodError as exc:
             return {"ok": False, "error": str(exc)}
     return {

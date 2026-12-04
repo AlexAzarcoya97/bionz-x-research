@@ -2797,12 +2797,6 @@ abstract class AppLocalizations {
     String modelVowel,
   );
 
-  /// No description provided for @modsWhyNotMade.
-  ///
-  /// In en, this message translates to:
-  /// **'Not made for your {model} yet.'**
-  String modsWhyNotMade(String model);
-
   /// No description provided for @modsWhyKeepsSetting.
   ///
   /// In en, this message translates to:
@@ -4404,6 +4398,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Diagnostic only.'**
   String get modKnowUsbStreamingTest;
+
+  /// No description provided for @modTitleFilmSimulations.
+  ///
+  /// In en, this message translates to:
+  /// **'Fujifilm film looks'**
+  String get modTitleFilmSimulations;
+
+  /// No description provided for @modPlainFilmSimulations.
+  ///
+  /// In en, this message translates to:
+  /// **'13 Fujifilm and film looks for your photos and videos, picked from a strip over the live view.'**
+  String get modPlainFilmSimulations;
+
+  /// No description provided for @modWarnFilmSimulations.
+  ///
+  /// In en, this message translates to:
+  /// **'Starts as a small badge when you switch it on in MENU → Mods: pick a look to apply it. Switching it off puts the camera\'s own colors back.'**
+  String get modWarnFilmSimulations;
+
+  /// No description provided for @modTitleFilmPost.
+  ///
+  /// In en, this message translates to:
+  /// **'Film grain and glow on JPEGs'**
+  String get modTitleFilmPost;
+
+  /// No description provided for @modPlainFilmPost.
+  ///
+  /// In en, this message translates to:
+  /// **'Adds film grain, a glow around bright areas, Color Chrome and clarity to your JPEG photos, following the look picked in Fujifilm film looks.'**
+  String get modPlainFilmPost;
+
+  /// No description provided for @modWarnFilmPost.
+  ///
+  /// In en, this message translates to:
+  /// **'Goes with Fujifilm film looks: with no look picked there, your JPEGs stay as they are. Switch it on or off in MENU → Mods.'**
+  String get modWarnFilmPost;
 
   /// No description provided for @cardOnCamera.
   ///

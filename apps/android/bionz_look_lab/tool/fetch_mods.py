@@ -43,6 +43,9 @@ source, size and SHA-256, or the reason there is none:
   phone on an 8.2.6.0 camera yet.
 - ModsTabLook on build 8.2.5.7: its port (``mods/ilce_6400_8257/ModsTabLook.mod``) is not
   offered until a Mod Loader v2 release looks for its hook there (``MTL_8257_WAITS``).
+- FilmSimulations and FilmPost on both builds: one file each in ``mods/film_sims/``, with
+  their hooks in a per-build "TGT1" table that the core of ``mlv2-layout-build-5`` cannot
+  read; not offered until a Mod Loader v2 release can (``FILM_SIMS_WAITS``).
 - ILCE-6400A 1.01: ``mods/ilce_6400a/*.mod``, as the Mod Manager bundles them. No Mod
   Loader v2 build is published for this body (the Mac needs one built locally), so the
   phone cannot install them yet.
@@ -347,10 +350,28 @@ MTL_8257_WAITS = (
     "offered once a Mod Loader release has the 8.2.5.7 check (core.c mtl_present())."
 )
 
+
+def _per_build_table_waits(path: str) -> str:
+    """Why a mod whose hooks sit in a per-build "TGT1" table is not offered (both builds)."""
+    name = path.rsplit("/", 1)[1]
+    return (
+        f"{name} ({path}) keeps its hooks in a per-build table (SMOD v2 flag 64, \"TGT1\") that Mod "
+        "Loader v2 reads since c05299ab (core.c targets_parse(), 2026-12-01). The Mod Loader v2 core "
+        f"the phone installs (release {RELEASE_TAG}) has no such reader: the mod would switch on "
+        "with none of its hooks. It is offered once a Mod Loader release reads that table."
+    )
+
+
+# FilmSimulations and FilmPost (catalog since #1188): one file for both builds, hooks per build.
+FILM_SIMS_WAITS = {
+    "film_simulations": _per_build_table_waits("mods/film_sims/FilmSimulations.mod"),
+    "film_post": _per_build_table_waits("mods/film_sims/film_post_mod/FilmPost.mod"),
+}
+
 # (target, build) -> catalog id -> why there is no file for that build.
 NOT_PUBLISHED: dict[tuple[str, str], dict[str, str]] = {
-    ("ilce_6400", BUILD_8257): {"mods_tab_look": MTL_8257_WAITS},
-    ("ilce_6400", BUILD_8260): {},
+    ("ilce_6400", BUILD_8257): {"mods_tab_look": MTL_8257_WAITS, **FILM_SIMS_WAITS},
+    ("ilce_6400", BUILD_8260): dict(FILM_SIMS_WAITS),
     ("ilce_6400a", ""): {},
 }
 
