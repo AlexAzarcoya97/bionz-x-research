@@ -59,15 +59,15 @@
       "functions": 1122,
       "id": "PIPE",
       "intids": 1,
-      "maturity_pct": 35.55796652200896,
+      "maturity_pct": 36.59950402975856,
       "milestone": "P1",
       "pages": 3,
       "phase": 1,
       "registers": 485,
       "states": {
         "CONTRACT (needs-runtime)": 1,
-        "DECODED": 485,
-        "LOCATED": 1127
+        "DECODED": 533,
+        "LOCATED": 1079
       },
       "tasks": 1,
       "title": "cp-pipe pipeline block"
@@ -258,7 +258,7 @@
     },
     "functions": {
       "denominator": 4099,
-      "maturity_pct": 51.0831910221982,
+      "maturity_pct": 51.49304708465235,
       "sources": {
         "audit": {
           "count": 353,
@@ -266,7 +266,7 @@
         },
         "ghidra": {
           "count": 1864,
-          "maturity_pct": 53.89753218884247
+          "maturity_pct": 54.7988197424906
         },
         "sweep": {
           "count": 1882,
@@ -274,14 +274,14 @@
         }
       },
       "states": {
-        "DECODED": 3044,
-        "LOCATED": 1050,
+        "DECODED": 3092,
+        "LOCATED": 1002,
         "RESIDUE": 5
       },
       "verifier": {
         "FAIL": 5,
-        "PASS": 309,
-        "unverified": 3785
+        "PASS": 357,
+        "unverified": 3737
       },
       "weight": 0.15
     },
@@ -388,5 +388,5 @@
       "weight": 0.1
     }
   },
-  "overall_pct": 40.99402560085433
+  "overall_pct": 41.05550401022245
 }
