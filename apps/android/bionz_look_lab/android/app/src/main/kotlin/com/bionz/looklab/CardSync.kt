@@ -910,8 +910,9 @@ class CatalogQueuePolicy(
 
     override fun wantsPreview(entry: ManifestEntry): Boolean {
         val r = rowOf(entry)
-        // Without its folder it cannot be kept as the card's: the card's read brings it.
-        return r.servable && r.preview == CardRow.PREVIEW_NONE && !photoHasPreview(r)
+        // Without its folder it cannot be kept as the card's: the card's read
+        // brings it. One deleted on the camera has none to give.
+        return r.servable && r.onCard && r.preview == CardRow.PREVIEW_NONE && !photoHasPreview(r)
     }
 
     override fun shouldYield() = rowsChanged()

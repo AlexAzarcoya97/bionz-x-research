@@ -149,9 +149,11 @@ class CardLedger(context: Context) :
      * A full catalog read of [cameraId] ended: files it did not list are no
      * longer on the card, and the baseline is done. With [markGone] false (a
      * read that saw a page it could not trust), nothing is marked gone.
+     * Returns the photos (a RAW+JPG pair is one) marked gone now.
      */
     @Synchronized
-    fun finishScan(cameraId: String, listed: Set<String>, markGone: Boolean = true) {
+    fun finishScan(cameraId: String, listed: Set<String>, markGone: Boolean = true): Int {
+        var photosGone = 0
         val db = writableDatabase
         db.beginTransaction()
         try {
@@ -169,10 +171,12 @@ class CardLedger(context: Context) :
             if (markGone) for (args in gone) db.update("card_files", off, ROW_WHERE, args)
             db.execSQL("UPDATE card_cameras SET baseline_done = 1 WHERE camera_id = ?", arrayOf(cameraId))
             db.setTransactionSuccessful()
+            photosGone = if (markGone) gone.mapTo(HashSet()) { cameraFileKey(it[1], it[2].substringBeforeLast('.')) }.size else 0
         } finally {
             db.endTransaction()
         }
         bump()
+        return photosGone
     }
 
     /**
@@ -220,6 +224,23 @@ class CardLedger(context: Context) :
 
     @Synchronized
     fun setAcked(cameraId: String, row: CardRow) = set(cameraId, row, "acked", 1)
+
+    /**
+     * [row] is on the camera's card or no longer is (deleted on the camera).
+     * Gone, it is no longer asked for either. The phone's copy, if any, stays.
+     */
+    @Synchronized
+    fun setOnCard(cameraId: String, row: CardRow, onCard: Boolean) {
+        val cv = ContentValues().apply {
+            put("on_card", if (onCard) 1 else 0)
+            if (!onCard) {
+                put("requested_ms", 0)
+                put("urgent", 0)
+            }
+        }
+        writableDatabase.update("card_files", cv, ROW_WHERE, argsOf(cameraId, row))
+        bump()
+    }
 
     /** On the phone: never fetched again, and no longer asked for. */
     @Synchronized

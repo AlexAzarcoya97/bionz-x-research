@@ -394,6 +394,76 @@ class SyncLoopServiceTest {
         }
     }
 
+    /** "Sync now", or a pull on the gallery: the camera is looked at again whole. */
+    private fun syncNow() {
+        controller!!.get().onStartCommand(intent(WifiSyncForegroundService.ACTION_SYNC_NOW), 0, 3)
+    }
+
+    private fun onCard(key: String) = CardLedger.open(context) { l -> l.rows(cameraId).first { it.key == key }.onCard }
+
+    private fun snap(key: String) = (WifiSyncForegroundService.getSnapshot(context)[key] as Number).toLong()
+
+    /**
+     * The owner's camera test of 04/12: photos deleted on the camera while it
+     * synced (a WiFiSync without a catalog) stayed in the gallery. Its queue
+     * keeps them and their /file answers 503 "open_failed": looked at one
+     * byte at a time, they leave "on the camera". Nothing is acked, nothing
+     * downloaded, the phone's copies stay.
+     */
+    @Test
+    fun withoutACatalogAPhotoDeletedOnTheCameraLeavesTheGallery() {
+        noCatalogCamera().use { cam ->
+            keep(cam, "102MSDCF/DSC00001.ARW", folder = "102MSDCF", mtime = 0L)
+            cam.deleted.add("102MSDCF/DSC00004.ARW")
+            start(cam)
+            assertTrue(cam.idle())
+            // On its own, at the first turn: the queue's files are looked at.
+            assertTrue("deleted on the camera: off the card", waitFor(10_000L) { !onCard("102MSDCF/DSC00004.ARW") })
+            assertTrue(onCard("102MSDCF/DSC00003.ARW"))
+            assertEquals("looked at twice", 2, cam.count("PROBE /file/4"))
+            assertEquals("never asked of the camera for a file already on the phone", 0, cam.count("PROBE /file/1"))
+            assertEquals("no download", 0, cam.count("GET /file/"))
+            assertTrue("nothing acked for it", cam.queue.containsKey(4))
+            assertEquals(1, SyncStore.open(context) { it.totalCount() })
+
+            // Deleted while connected: a pull looks again at once.
+            cam.deleted.add("102MSDCF/DSC00006.ARW")
+            val before = snap("cardCheckedAtMs")
+            syncNow()
+            assertTrue(waitFor(15_000L) { snap("cardCheckedAtMs") > before })
+            assertFalse(onCard("102MSDCF/DSC00006.ARW"))
+            assertEquals("the photos that left it this time", 1L, snap("cardGone"))
+
+            // Back on the card (a passing refusal after all): on the camera again.
+            cam.deleted.clear()
+            val again = snap("cardCheckedAtMs")
+            syncNow()
+            assertTrue(waitFor(15_000L) { snap("cardCheckedAtMs") > again })
+            assertTrue(onCard("102MSDCF/DSC00004.ARW"))
+            assertTrue(onCard("102MSDCF/DSC00006.ARW"))
+            assertEquals(0, cam.count("GET /file/"))
+        }
+    }
+
+    /** With a catalog, a pull reads the card again: a photo deleted on the camera leaves the gallery. */
+    @Test
+    fun withACatalogAPullReadsTheCardAgain() {
+        camera().use { cam ->
+            start(cam)
+            // The card read, the queue acked (the card serves every file by name).
+            assertTrue(waitFor(20_000L) { cam.queue.isEmpty() })
+            assertTrue(cam.idle())
+            assertTrue(onCard("102MSDCF/DSC00006.ARW"))
+            cam.files.remove("102MSDCF/DSC00006.ARW")
+            val before = snap("cardCheckedAtMs")
+            syncNow()
+            assertTrue(waitFor(15_000L) { snap("cardCheckedAtMs") > before })
+            assertFalse(onCard("102MSDCF/DSC00006.ARW"))
+            assertTrue(onCard("102MSDCF/DSC00005.ARW"))
+            assertEquals(1L, snap("cardGone"))
+        }
+    }
+
     @Test
     fun theSnapshotSaysWhenSomethingLastMoved() {
         camera().use { cam ->

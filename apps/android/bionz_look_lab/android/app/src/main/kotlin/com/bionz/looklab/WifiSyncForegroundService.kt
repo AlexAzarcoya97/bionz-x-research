@@ -152,6 +152,15 @@ class WifiSyncForegroundService : Service() {
     @Volatile
     private var catalogRead = false
 
+    /** When the camera's catalog was last read whole (System.currentTimeMillis); it is read again after [CATALOG_REREAD_MS]. Worker only. */
+    private var catalogReadAtMs = 0L
+
+    /** When the queue of a camera without a catalog is looked at for photos deleted on the camera. Worker only. */
+    private var presence = QueuePresenceSchedule()
+
+    /** "Sync now" or a pull on the gallery: look at the whole camera again. */
+    private val lookAgainAsked = AtomicBoolean(false)
+
     /** The camera says "catalog":1 but its card routes are off (see [catalogBlock]) or missing. Worker only. */
     private var catalogBroken = false
 
@@ -363,8 +372,10 @@ class WifiSyncForegroundService : Service() {
             }
             ACTION_SYNC_NOW -> {
                 log("Manual sync trigger")
-                // The card is read again too: photos deleted or added meanwhile.
+                // The card is read again too: photos deleted or added meanwhile
+                // (without a catalog, every file of its queue is looked at).
                 catalogRead = false
+                lookAgainAsked.set(true)
                 val asked = manualSyncs.incrementAndGet()
                 updateState { syncNowAsked = asked }
                 // An idle long poll would hold the answer for up to 20 s.
@@ -1099,6 +1110,10 @@ class WifiSyncForegroundService : Service() {
                 }
                 // Stopped: no long poll, the stop is waiting for this worker.
                 if (!isCurrentRun(gen)) break
+                // The card is read again now and then: photos deleted on the camera leave the gallery.
+                if (catalogMode && catalogRead && System.currentTimeMillis() - catalogReadAtMs >= CATALOG_REREAD_MS) {
+                    catalogRead = false
+                }
                 if (catalogMode && !catalogRead && !readCatalog(client, status.cameraId, gen)) {
                     if (!isCurrentRun(gen)) break
                     // New photos came in during the read: the queue first, then
@@ -1126,6 +1141,15 @@ class WifiSyncForegroundService : Service() {
                     // The rows changed: the next turn reads them again.
                     againAfter(workAtStart, gen)
                     continue
+                }
+                // Without a catalog: are the queue's photos still on the card?
+                if (!catalogCamera) {
+                    if (lookAgainAsked.getAndSet(false)) presence.askAll()
+                    if (presence.due(System.currentTimeMillis()) && !checkQueuePresence(client, status, rows, entries, gen)) {
+                        if (!isCurrentRun(gen)) break
+                        againAfter(workAtStart, gen)
+                        continue
+                    }
                 }
 
                 updateNotification("Idle (${cfg.ssid}) • ${stateSnapshotSynced()} synced")
@@ -1455,6 +1479,8 @@ class WifiSyncForegroundService : Service() {
         failedNames.clear()
         lastFailureReached = false
         queuedOnCamera = null
+        presence = QueuePresenceSchedule()
+        catalogReadAtMs = 0L
         var gen = 0
         updateState {
             gen = live.open()
@@ -1465,6 +1491,7 @@ class WifiSyncForegroundService : Service() {
             catalog = -1
             cardFailed = emptyList()
             movedAtMs = 0L
+            cardGone = 0
         }
         return gen
     }
@@ -1870,8 +1897,10 @@ class WifiSyncForegroundService : Service() {
         }
         if (!whole) return false
         // A read that met a page it could not trust marks nothing gone.
-        ledger.finishScan(cameraId, scan.listed, markGone = !scan.suspicious)
+        val gone = ledger.finishScan(cameraId, scan.listed, markGone = !scan.suspicious)
         catalogRead = true
+        catalogReadAtMs = System.currentTimeMillis()
+        noteCardChecked(gone)
         cardScan = null
         showReading()
         updateState { cardVersion = CardLedger.version() }
@@ -1985,6 +2014,79 @@ class WifiSyncForegroundService : Service() {
         for (r in dropped) ledger.dropRequest(cameraId, r)
         log("No card catalog on this WiFiSync: ${dropped.size} files asked for are not in its queue, no longer asked for (${dropped.take(5).joinToString { it.key }})")
         updateState { cardVersion = CardLedger.version() }
+    }
+
+    /**
+     * A camera without a catalog: looks at its queued photos not on the
+     * phone (one byte of each, QueuePresence.kt), and those the camera can
+     * no longer open leave the gallery's "on the camera"; one that opens
+     * again comes back. Gives way to a tap in the app and to new photos.
+     * Returns false when it stopped before the end (the next turn goes on).
+     */
+    private fun checkQueuePresence(
+        client: CameraHttpClient,
+        status: CameraStatus,
+        rows: QueueRows,
+        entries: List<ManifestEntry>,
+        gen: Int
+    ): Boolean {
+        val cameraId = status.cameraId
+        val all = presence.allAsked
+        val picked = presence.pick(entries.filter { !rows.rowOf(it).downloaded })
+        var nextStatusNs = System.nanoTime() + STATUS_EVERY_NS
+        val result = lookAtQueue(
+            picked,
+            // Not "syncing" for the app: nothing it shows moves.
+            probe = { e -> client.probeFile(e.seqId) },
+            pace = { sleepWithSignal(SKIP_PACE_MS) },
+            confirmPause = { sleepWithSignal(CONFIRM_PAUSE_MS) },
+            keepGoing = {
+                if (!isCurrentRun(gen) || cardWake.get() || manualSyncs.get() > manualAnswered) {
+                    false
+                } else if (System.nanoTime() - nextStatusNs < 0L) {
+                    true
+                } else {
+                    // A new photo goes first: the look goes on at the next turn.
+                    nextStatusNs = System.nanoTime() + STATUS_EVERY_NS
+                    client.fetchStatus().queueHead <= status.queueHead
+                }
+            }
+        )
+        val gonePhotos = HashSet<String>()
+        for (e in result.gone) {
+            val row = rows.rowOf(e)
+            if (!row.onCard) continue
+            ledger.setOnCard(cameraId, row, false)
+            rows.update(row.copy(onCard = false, requestedMs = 0L, urgent = false))
+            gonePhotos.add(row.photoKey)
+        }
+        for (e in result.present) {
+            val row = rows.rowOf(e)
+            if (row.onCard || !row.servable) continue
+            ledger.setOnCard(cameraId, row, true)
+            rows.update(row.copy(onCard = true))
+        }
+        presence.done(System.currentTimeMillis(), result.complete)
+        if (gonePhotos.isNotEmpty()) {
+            log("No longer on the camera: ${gonePhotos.size} photos (${gonePhotos.take(5).joinToString()})")
+            noteRequested(cameraId)
+        }
+        if (result.complete && all) {
+            noteCardChecked(gonePhotos.size)
+        } else if (gonePhotos.isNotEmpty() || result.present.isNotEmpty()) {
+            updateState { cardVersion = CardLedger.version() }
+        }
+        return result.complete
+    }
+
+    /** The camera was looked at again whole ([gone] photos left it): the app's pull to refresh ends. */
+    private fun noteCardChecked(gone: Int) {
+        val now = System.currentTimeMillis()
+        updateState {
+            cardCheckedAtMs = now
+            cardGone = gone
+            cardVersion = CardLedger.version()
+        }
     }
 
     /** Keeps a card file's preview (capped cache) and notes it in the ledger. */
@@ -2320,8 +2422,22 @@ class WifiSyncForegroundService : Service() {
         /** After cutting the long poll short, before the next request. */
         private const val LONG_POLL_CUT_PAUSE_MS = 300L
 
-        /** Between two acks without download (a camera's whole queue at first contact). */
+        /** Between two acks without download (a camera's whole queue at first contact), and two looks at a file. */
         private const val SKIP_PACE_MS = 40L
+
+        /** Before a file the camera could not open is looked at again (a passing refusal is not a deletion). */
+        private const val CONFIRM_PAUSE_MS = 1_500L
+
+        /** During a look at the whole queue, /status every 2 s: a new photo goes first. */
+        private const val STATUS_EVERY_NS = 2_000_000_000L
+
+        /**
+         * The camera's catalog is read again after 10 minutes connected, so
+         * photos deleted on the camera leave the gallery: a read keeps the
+         * camera's one worker busy for a few seconds (pages of up to 200
+         * files, 300 ms apart).
+         */
+        private const val CATALOG_REREAD_MS = 600_000L
 
         /** Card files that could not be downloaded, named in the app at most. */
         private const val MAX_FAILED_SHOWN = 5
@@ -2424,6 +2540,10 @@ class WifiSyncForegroundService : Service() {
             /** When something last moved in this run (epoch ms; 0: nothing yet). */
             var movedAtMs: Long = 0L
 
+            /** When the camera was last looked at again whole (epoch ms; 0: not yet), and the photos that had left it. */
+            var cardCheckedAtMs: Long = 0L
+            var cardGone: Int = 0
+
             /** Camera tiles and session progress of the live gallery. */
             val live = LiveViewSlot()
             val logs: ArrayList<String> = ArrayList()
@@ -2461,6 +2581,8 @@ class WifiSyncForegroundService : Service() {
                 "measuredRate" to measuredRate,
                 "cardFailed" to cardFailed,
                 "movedAtMs" to movedAtMs,
+                "cardCheckedAtMs" to cardCheckedAtMs,
+                "cardGone" to cardGone,
                 "logs" to logs.toList()
             ) + cameraFacts
         }

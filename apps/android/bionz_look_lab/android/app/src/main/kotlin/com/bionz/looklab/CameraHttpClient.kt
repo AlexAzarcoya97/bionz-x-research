@@ -176,7 +176,9 @@ class CameraHttpClient(
         abortable: Boolean = false,
         maxBodyBytes: Int = MAX_JSON_BYTES,
         /** The whole body or a failure (JSON answers of the card routes). */
-        whole: Boolean = false
+        whole: Boolean = false,
+        /** One more request header ("Range: bytes=0-0"); none when null. */
+        header: String? = null
     ): HttpResponse {
         openBoundSocket(readTimeoutMs).use { sock ->
             if (abortable) waitSocket = sock
@@ -184,6 +186,7 @@ class CameraHttpClient(
             req.append(method).append(' ').append(target).append(" HTTP/1.1\r\n")
             req.append("Host: ").append(host).append(':').append(port).append("\r\n")
             req.append("Connection: close\r\n")
+            if (header != null) req.append(header).append("\r\n")
             if (body != null) {
                 req.append("Content-Type: application/json\r\n")
                 req.append("Content-Length: ").append(body.size).append("\r\n")
@@ -558,6 +561,18 @@ class CameraHttpClient(
             resp.bodyBytes,
             resp.headers["content-length"]?.toLongOrNull()
         )
+    }
+
+    /**
+     * Whether the camera can still open the file of queue entry [seqId]:
+     * GET /file/<seq> for its first byte only (the camera opens the file
+     * and reads one byte; no CRC). A file deleted on the card stays in the
+     * queue of a WiFiSync without a catalog, and its /file answers 503
+     * "open_failed". Network failures throw.
+     */
+    fun probeFile(seqId: Int): FilePresence {
+        val resp = requestText("GET", "/file/$seqId", maxBodyBytes = MAX_ERROR_BYTES, header = "Range: bytes=0-0")
+        return FilePresence.of(resp.statusCode, errorCodeOf(resp.bodyBytes))
     }
 
     fun postAck(seqId: Int, sizeBytes: Long, crc32Hex: String): Int {
