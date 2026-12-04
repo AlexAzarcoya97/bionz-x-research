@@ -41,6 +41,23 @@ relevant entries before implementing a new contract or repeating an experiment.
   (`av-cam.bin` at `0x635C6000`). Its `GPL-3.0` code/prose is not copied into `MIT`
   files, and its Senser/Jiritsu `libJit.so` and `/dev/mem` write tooling is excluded
   from local camera authorization.
+- 2026-12-03: the fork's A7III `av-cam` video findings were re-derived against the
+  local `ILCE-7M3` `4.04` image (`e1b0f84e…`) and recorded as facts in
+  [E0822](evidence/0822-ilce-7m3-hd-comp0-422-1080p-port-three-missing-imola-patches.md)
+  (the three IMOLA edits the `comp=0` 4:2:2 1080p port needs over the `abetllacer`
+  24-block base; closes the [E0808](evidence/0808-ilce-7m3-volatile-ram-launcher-libjiritsu-404-and-hooked-smod-in-qemu.md)
+  "stock bytes, not run on hardware" boundary),
+  [E0823](evidence/0823-ilce-7m3-config-start-param-avc-bitrate-table-full-map.md)
+  (`config_start_param_avc` 66-record map + the 4K 100M→200M raise),
+  [E0824](evidence/0824-ilce-7m3-10bit-internal-video-is-architectural-8bit-yc-sizer.md)
+  (internal 10-bit is architecturally walled: the YC producer path is 8-bit),
+  [E0825](evidence/0825-ilce-7m3-open-gate-path-a-vtotal-generator-fun-63b74f28.md)
+  (open-gate Path A: the VTOTAL generator `FUN_63b74f28`), and
+  [E0826](evidence/0826-ilce-7m3-mod-portability-triage-from-shared-avcam-tables.md)
+  (which of this repository's mods port to the A7III `av-cam`). The two ported rows
+  (`C0169`, `C0171`) were confirmed by the fork on the owner's own camera through its
+  own `/dev/mem` transport, which stays outside this repository's camera
+  authorization; the records are cross-checked firmware facts, not harness runs.
 - This is a reference catalog, not a dependency manifest, compatibility matrix,
   source audit or authorization to run upstream tools. No upstream tools were
   cloned or executed to create it.
@@ -120,7 +137,7 @@ These are comparative references, not declarations of `CXD90045` compatibility.
 | [leogenot/sony-a7iv-feature-research](https://github.com/leogenot/sony-a7iv-feature-research) | ILCE-7M4 firmware 6.02 extraction, product classes and feature availability | [README](https://github.com/leogenot/sony-a7iv-feature-research/blob/HEAD/README.md): research evidence, product-class analysis, feature inventory and runtime gates | Shared implementation or an accepted backup setting does not prove a reachable menu or recording path. Do not carry setting identifiers or hardware verification across models. |
 | [ArcaneLantern/a7iii-open-gate-test](https://github.com/ArcaneLantern/a7iii-open-gate-test) | ILCE-7M3 (4.04) squeezed 3:2 Open Gate RAM test kit (`og_m3_v2` / `m3og_v3`) | `K2_TEST.md`, `predictions.json`, and `m3og_design.h` at commit `1644dac1c30a037f76064b410a96712edda7ed1b`: `reglist` Y-window shift, 65 vertical FE record fields scaled into `3840x2160`, lockstep timing `(h, v)` scaling, and `S-Ele Refresh` root cause | Different sensor (`IMX410` vs ILCE-6400 `IMX284`), firmware (`4.04` vs `dd8f8d0c`), timing symmetry (`h1 != h2` vs `h1 == h2`), and OB reglist entries (absent on ILCE-6400). Re-map every address/contract locally and obtain explicit user GO before physical RAM writes. |
 | [abetllacer/a7iii-1080p-10bit-comp0](https://github.com/abetllacer/a7iii-1080p-10bit-comp0) | ILCE-7M3 (4.04) RAM patch for 1080p comp=0 4:2:2 recording | `patch/m3hd_comp0.c` at commit `609677e`: 24 av-cam blocks (YC mode table pool/comp words, four 50M AVC start and channel rows, VFX formats, AIC enables, SAIC port counts); all 24 hold their stock bytes in 4.04 / live QEMU RAM ([E0808](evidence/0808-ilce-7m3-volatile-ram-launcher-libjiritsu-404-and-hooked-smod-in-qemu.md)) | Uses the open-gate kit's Senser/Jiritsu transport (writes `libJit.so` to `nflasha6`, then deletes it) and writes av-cam DRAM through `/dev/mem`, which [AGENTS.MD](../AGENTS.MD) forbids on a camera. Not verified on hardware here. |
-| [slicey64/a7iii](https://github.com/slicey64/a7iii) (pinned commit `b0860edbc9`, `GPL-3.0`) | ILCE-7M3 (`4.04`) fork of `ArcaneLantern/a7iii-open-gate-test`: `av-cam.bin` `4.04` address map, `config_start_param_avc` 66-row bitrate table map, 10-bit vs. 8-bit YC sizer analysis, and initial 10-shard analysis tracker | `docs/03-address-map.md`, `docs/06-real-10bit.md` (`FUN_63d42b14` shared YC sizer / `FUN_63941720` movie producer), `docs/09-bitrate-table-map.md` (`0x63e34054..0x63e35a1b`), and `docs/10-deep-analysis-a7iii.md` at commit `b0860edbc9` | Leads and cross-check anchors only; verify every VA/table against the local `ILCE-7M3` `4.04` `av-cam.bin` (`e1b0f84e...`). Upstream code and prose are `GPL-3.0` — do not copy into `MIT` files. Excluded from local camera authorization: Senser/Jiritsu USB staging, `libJit.so` writes to `nflasha6`, and `/dev/mem` RAM writes. |
+| [slicey64/a7iii](https://github.com/slicey64/a7iii) (pinned commit `b0860edbc9`, `GPL-3.0`) | ILCE-7M3 (`4.04`) fork of `ArcaneLantern/a7iii-open-gate-test`: `av-cam.bin` `4.04` address map, `config_start_param_avc` 66-row bitrate table map, 10-bit vs. 8-bit YC sizer analysis, and initial 10-shard analysis tracker | `docs/03-address-map.md`, `docs/06-real-10bit.md` (`FUN_63d42b14` shared YC sizer / `FUN_63941720` movie producer), `docs/09-bitrate-table-map.md` (`0x63e34054..0x63e35a1b`), and `docs/10-deep-analysis-a7iii.md` at commit `b0860edbc9`. Findings cross-checked against the local image and recorded in `E0822`–`E0826` | Leads and cross-check anchors only; verify every VA/table against the local `ILCE-7M3` `4.04` `av-cam.bin` (`e1b0f84e...`). Upstream code and prose are `GPL-3.0` — do not copy into `MIT` files. Excluded from local camera authorization: Senser/Jiritsu USB staging, `libJit.so` writes to `nflasha6`, and `/dev/mem` RAM writes. |
 
 ## Maintaining the catalog
 
