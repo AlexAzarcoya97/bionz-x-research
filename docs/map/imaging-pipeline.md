@@ -4,7 +4,7 @@
 
 - **Scope:** av-cam CC 3D LUT and gamma, the Arrivederci/ARRI color work, debayer/PSF/detail stages, RAW develop, IMX284, CXD90045 DFE sensor front-end (DrvSGC0, SyncSeq, DfeTop, SLVS-EC, RdcW0), Open Gate and high-bit-depth paths, AIF DMA, the RCRAW probes, and the candidate mobile GPU 36-exposure ARW roll pipelines (SpektraFilm and fotufilm-engine).
 - **Evidence span:** see record index; last reviewed 2026-12-01.
-- **Deep review:** 0 of 774 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 0 of 782 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -1762,7 +1762,7 @@ Current knowledge:
 
 - **C0812-2** `OFFLINE` All 20 ZV-E10 2.03 .data/vtable slot pointers in ZVE10-Plugin zvp_craw_shm.h match local ZV-E10 2.03 av-cam.bin (20/20, image end 0x646430AC). The 8 corresponding class/module strings (SplitEEController, EEController, SplitCapController, Sequence_Movie.cpp, RdcW0, RdcW1, CamAif, hsMovieRec) are present in ILCE-6400 2.00 (0x63EA1C63..0x63F163AC, end 0x645ACE98) and ILCE-6400A 1.01 (0x63EBB986..0x63F30483, end 0x645D106C) at build-specific VMAs. ([E0812](../evidence/0812-zve10-plugin-cxd90045-cross-body-contract-verification.md))
 
-## Record index (774 files)
+## Record index (782 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -1838,6 +1838,11 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E0813](../evidence/0813-a6400-camera-lab-opengate-hd-m10-and-tkhd-writers.md) | 2026-12-01 | `ILCE-6400` `camera_lab` Autonomous Verification, `1A_m10_only` Liveview Tear/Drop, and Offline `libmpr.so` `tkhd` Box Serializer (`0x836FA4`) |  |  |
 | [E0814](../evidence/0814-a6400-opengate-longterm-hd32-10bit-and-tkhd-unicorn.md) | 2026-12-01 | `ILCE-6400` Long-Term Open Gate Campaign: Zero-Reboot Complete Spec Verification, Unicorn Proof of `tkhd` Serializer (`0x836FA4`/`0x827B24`), and `dd8f8d0c` 4K Descriptor Map |  |  |
 | [E0815](../evidence/0815-a6400-cxd90045-10bit-pre-imola-donor-audit.md) | 2026-12-02 | ILCE-6400 (CXD90045) 10-Bit Pre-IMOLA Pipeline & Multi-Donor Offline Audit |  | 3. Refuted Prior Assumptions (`[O]`) / 1. **`YC: CalcDither` (`0x6399b778..0x6399b924`) & `0xF3003900` are NOT `DEV` YC 10->8 dither (REFUTED; Track 1): |
+| [E0822](../evidence/0822-ilce-7m3-hd-comp0-422-1080p-port-three-missing-imola-patches.md) | 2026-12-01 | ILCE-7M3 4.04: the 1080p comp=0 4:2:2 (`hd_comp0`) port needs three IMOLA patches the base kit omits |  |  |
+| [E0823](../evidence/0823-ilce-7m3-config-start-param-avc-bitrate-table-full-map.md) | 2026-12-01 | ILCE-7M3 4.04: the `config_start_param_avc` bitrate table, mapped in full, and the 4K 100M→200M raise |  |  |
+| [E0824](../evidence/0824-ilce-7m3-10bit-internal-video-is-architectural-8bit-yc-sizer.md) | 2026-12-01 | ILCE-7M3 4.04: internal 10-bit video is architecturally walled — the YC producer path is 8-bit |  |  |
+| [E0825](../evidence/0825-ilce-7m3-open-gate-path-a-vtotal-generator-fun-63b74f28.md) | 2026-12-01 | ILCE-7M3 4.04: open-gate Path A — the VTOTAL generator `FUN_63b74f28` and why capture-side patches freeze |  |  |
+| [E0826](../evidence/0826-ilce-7m3-mod-portability-triage-from-shared-avcam-tables.md) | 2026-12-01 | ILCE-7M3 4.04: which of this repository's mods port to the A7III `av-cam`, and why |  |  |
 | [E1788](../evidence/1788-avcam-color-lut-and-gamma-inverse.md) |  | Color LUT node packing and gamma interpolation |  | The replay starts in Thumb state. The leaf and gamma helper end at a dedicated LR sentinel with limits of 128 and 2,200 instructions per invocation. Each interior route stops at `0x63ad0f8a` within 25,000 instructions. E |
 | [E1791](../evidence/1791-avcam-ec-gamma-work-tables.md) |  | EC gamma presets and work-table assembly |  |  |
 | [E1803](../evidence/1803-avcam-forward-gamma-and-state-updates.md) |  | Forward EC gamma resampling and fixed-point updates |  |  |
@@ -2542,3 +2547,6 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E9282](../evidence/9282-m2-look-lint-five-gates-waivers-and-bridge-glue.md) | 2026-11-30 | M2 close-out: five `RecipeChart` v2 look gates, `lint_waivers`, the shared cross-host fixture and the `lut_bridge` conversion glue |  |  |
 | [E9285](../evidence/9285-m3-continuation-gate-0x63ad2178.md) | 2026-12-01 | M3 continuation gate: the `0x63ad2178` fault is the dispatcher's saved link word, and the hook now continues cleanly |  |  |
 | [E9287](../evidence/9287-m3-subgates-lutmode-b8-live-verify.md) | 2026-12-01 | M3 sub-gates: movie CC-row LutMode activation, camera B8 bake, and live Level/ConvSD/YCbCr dispatch capture |  | Superseded default run retained in receipts as `logs/live_picker_unicorn_default.log` (`FAILED` at `:100-102`). |
+| [zve10-four-stage-color-pipeline.md](../evidence/notes/zve10-color-pipeline/zve10-four-stage-color-pipeline.md) |  | ZV-E10 four-stage color model and chroma grid evidence |  | \| Color correction grid \| Five luminance knots and nine knots on each chroma axis. The 405 nodes carry signed seven-bit increments. A nonlinear chroma model better describes the observed camera response near neutral co |
+| [zve10-native-color-porting-reference.md](../evidence/notes/zve10-color-pipeline/zve10-native-color-porting-reference.md) |  | ZV-E10 2.02 native color parameter and porting reference |  | Trace producer output, conditional copy, publication and consumer in that order. Identify the destination's lifetime and whether an intermediate copy makes one field stale. Use an asymmetric matrix to detect transpositio / Dynamic chroma.** The reader detour checks the caller context and full chroma mode before populating the consumer's 48-byte output. With eight signed 16-bit values per group, offsets 0, 16 and 32 receive the corrected ba |
+| [zve10-offline-look-model-and-fitting.md](../evidence/notes/zve10-color-pipeline/zve10-offline-look-model-and-fitting.md) |  | ZV-E10 offline look model and fitting reference |  | Version-two coef24 is eight base values followed by two eight-value dynamic correction groups. At the model's zero-delta reference, add [−32,−32,−32,−32,128,128,128,128] to the first eight entries and clip the shear code |

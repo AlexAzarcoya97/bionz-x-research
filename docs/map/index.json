@@ -64,7 +64,7 @@
     "mods": {
       "title": "Mod Loader and firmware mods",
       "doc": "docs/map/mods.md",
-      "reviewed": "2026-12-01",
+      "reviewed": "2026-12-02",
       "evidence_span": "see record index"
     },
     "native-debugger": {
@@ -785,6 +785,7 @@
         "C1249",
         "C1251",
         "C1252",
+        "C1254",
         "C1255",
         "C8503",
         "C8501",
@@ -3142,7 +3143,8 @@
         "C1247",
         "C1249",
         "C1251",
-        "C1252"
+        "C1252",
+        "C1253"
       ],
       "inactive_claims": []
     },
@@ -3471,11 +3473,28 @@
         "C36",
         "C37",
         "C39",
+        "C40",
+        "C41",
         "C9108"
       ],
       "inactive_claims": [
         "C18"
       ]
+    },
+    "mod.movie-film-sims": {
+      "area": "mods",
+      "name": "MovieFilmSims",
+      "kind": "module",
+      "address": null,
+      "aliases": [
+        "MovieFilmSims.mod",
+        "movie_film_sims"
+      ],
+      "anchor": "mods.md#mod-movie-film-sims",
+      "active_claims": [
+        "C41"
+      ],
+      "inactive_claims": []
     },
     "mod.a6100-picture-profile": {
       "area": "mods",
@@ -3592,24 +3611,47 @@
       "active_claims": [
         "C997",
         "C998",
-        "C37"
+        "C37",
+        "C40"
       ],
       "inactive_claims": []
     },
     "mod.remote-keypad": {
       "area": "mods",
-      "name": "Remote Keypad (kpguard)",
+      "name": "Remote Keypad (kpguard3)",
       "kind": "module",
       "address": null,
       "aliases": [
+        "kpguard3",
         "kpguard",
         "remote_keypad",
         "CtrlCode2InputKey",
-        "0xD2F1"
+        "MakeSupportedCodeList",
+        "0xD2F1",
+        "0xD2FC"
       ],
       "anchor": "mods.md#mod-remote-keypad",
       "active_claims": [
-        "C942"
+        "C942",
+        "C943"
+      ],
+      "inactive_claims": []
+    },
+    "mod.liveview-quality": {
+      "area": "mods",
+      "name": "LVQ+ live-view quality (lvqguard)",
+      "kind": "module",
+      "address": null,
+      "aliases": [
+        "lvqguard",
+        "LVQ+",
+        "liveview_quality",
+        "SET_PATH",
+        "0xFFFFC002"
+      ],
+      "anchor": "mods.md#mod-liveview-quality",
+      "active_claims": [
+        "C944"
       ],
       "inactive_claims": []
     },
@@ -4059,7 +4101,8 @@
         "C23",
         "C77",
         "C78",
-        "C216"
+        "C216",
+        "C8866"
       ],
       "inactive_claims": []
     },
@@ -5258,7 +5301,11 @@
         "C8862",
         "C8863",
         "C8864",
-        "C8865"
+        "C8865",
+        "C8866",
+        "C8867",
+        "C8868",
+        "C8869"
       ],
       "inactive_claims": []
     },
@@ -5642,7 +5689,9 @@
         "C8723",
         "C8724",
         "C8725",
-        "C8726"
+        "C8726",
+        "C8865",
+        "C8866"
       ],
       "inactive_claims": [
         "C49",
@@ -18264,6 +18313,13 @@
     ],
     "E0822": [
       {
+        "area": "mods",
+        "kind": "claim",
+        "id": "C40",
+        "file": "0822-a6400-8257-physical-hardware-filmsims-and-mlv2-post-menu-fix.md",
+        "status": "verified-physical"
+      },
+      {
         "area": "qemu-a6400",
         "kind": "claim",
         "id": "C216",
@@ -18285,6 +18341,13 @@
       }
     ],
     "E0823": [
+      {
+        "area": "mods",
+        "kind": "claim",
+        "id": "C41",
+        "file": "0823-a6400-8257-physical-hardware-movie-film-sims.md",
+        "status": "verified-physical"
+      },
       {
         "area": "qemu-a6400",
         "kind": "claim",
@@ -18320,6 +18383,54 @@
         "kind": "claim",
         "id": "C8865",
         "file": "0824-ilce-7rm4a-irq36-delegate-called-after-teardown.md",
+        "status": "open"
+      }
+    ],
+    "E0825": [
+      {
+        "area": "mods",
+        "kind": "claim",
+        "id": "C943",
+        "file": "0825-qemu-pc-remote-keypad-v3-wheel-dial-disp-c2-and-advertised-codes.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C8866",
+        "file": "0825-ilce-7rm4a-movie-live-view-and-thumbnail-fill.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C8867",
+        "file": "0825-ilce-7rm4a-movie-live-view-and-thumbnail-fill.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E0826": [
+      {
+        "area": "mods",
+        "kind": "claim",
+        "id": "C944",
+        "file": "0826-qemu-pc-remote-live-view-jpeg-producer-and-lvq-plus.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E0827": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C8868",
+        "file": "0827-ilce-7rm4a-movie-needs-pl330-audio-io-and-a-lens.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C8869",
+        "file": "0827-ilce-7rm4a-movie-needs-pl330-audio-io-and-a-lens.md",
         "status": "open"
       }
     ],
@@ -31264,6 +31375,20 @@
         "id": "C1245",
         "file": "2745-libmpr-libobj-internal-leaf-and-call-dag-function-contracts.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "l3-userspace",
+        "kind": "claim",
+        "id": "C1253",
+        "file": "2745-libmpr-libobj-internal-leaf-and-call-dag-function-contracts.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "l3-userspace",
+        "kind": "claim",
+        "id": "C1254",
+        "file": "2745-libmpr-libobj-internal-leaf-and-call-dag-function-contracts.md",
+        "status": "verified-offline"
       }
     ],
     "E2746": [
@@ -31307,6 +31432,20 @@
         "id": "C1249",
         "file": "2749-libmpr-libobj-linked-export-replay.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "l3-userspace",
+        "kind": "claim",
+        "id": "C1253",
+        "file": "2749-libmpr-libobj-linked-export-replay.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "l3-userspace",
+        "kind": "claim",
+        "id": "C1254",
+        "file": "2749-libmpr-libobj-linked-export-replay.md",
+        "status": "verified-offline"
       }
     ],
     "E2751": [
@@ -31314,6 +31453,20 @@
         "area": "l3-userspace",
         "kind": "claim",
         "id": "C1251",
+        "file": "2751-libmpr-libobj-linked-internal-row-replay.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "l3-userspace",
+        "kind": "claim",
+        "id": "C1253",
+        "file": "2751-libmpr-libobj-linked-internal-row-replay.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "l3-userspace",
+        "kind": "claim",
+        "id": "C1254",
         "file": "2751-libmpr-libobj-linked-internal-row-replay.md",
         "status": "verified-offline"
       }
@@ -31331,6 +31484,31 @@
         "kind": "claim",
         "id": "C1255",
         "file": "2752-libmpr-im-elf-process-scope-import-providers.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2753": [
+      {
+        "area": "l3-userspace",
+        "kind": "claim",
+        "id": "C1253",
+        "file": "2753-libmpr-tail-branch-entry-witnesses.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "l3-userspace",
+        "kind": "claim",
+        "id": "C1254",
+        "file": "2753-libmpr-tail-branch-entry-witnesses.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2754": [
+      {
+        "area": "l3-userspace",
+        "kind": "claim",
+        "id": "C1254",
+        "file": "2754-libobj-tail-branch-entry-witnesses.md",
         "status": "verified-offline"
       }
     ],
@@ -45347,6 +45525,24 @@
         "status": "verified-offline"
       }
     ],
+    "E9556": [
+      {
+        "area": "qemu-a6700",
+        "kind": "claim",
+        "id": "C8865",
+        "file": "9556-a6700-cp-static-census-local-model-batch-1-pipe-bit17-16-setter-functions-unicorn-verified.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E9557": [
+      {
+        "area": "qemu-a6700",
+        "kind": "claim",
+        "id": "C8866",
+        "file": "9557-a6700-cp-static-census-local-model-batch-2-pipe-bit17-16-setters-remainder-tightened-verifier.md",
+        "status": "verified-offline"
+      }
+    ],
     "README": [
       {
         "area": "a6000-emulator",
@@ -48209,13 +48405,50 @@
     "0821-ilce-6400-f01-osal-uipc-oops-from-caif-frame-lengths.md": [
       "qemu-a6400"
     ],
+    "0822-a6400-8257-physical-hardware-filmsims-and-mlv2-post-menu-fix.md": [
+      "mods"
+    ],
+    "0822-ilce-7m3-hd-comp0-422-1080p-port-three-missing-imola-patches.md": [
+      "imaging-pipeline"
+    ],
     "0822-ilce-7rm4a-ilce-6400-arw-strip-is-fe-aif-craw2-buffer.md": [
       "qemu-a6400"
+    ],
+    "0823-a6400-8257-physical-hardware-movie-film-sims.md": [
+      "mods"
+    ],
+    "0823-ilce-7m3-config-start-param-avc-bitrate-table-full-map.md": [
+      "imaging-pipeline"
     ],
     "0823-ilce-7rm4a-second-press-cold-card-playback-and-movie.md": [
       "qemu-a6400"
     ],
+    "0824-ilce-7m3-10bit-internal-video-is-architectural-8bit-yc-sizer.md": [
+      "imaging-pipeline"
+    ],
     "0824-ilce-7rm4a-irq36-delegate-called-after-teardown.md": [
+      "qemu-a6400"
+    ],
+    "0825-ilce-7m3-open-gate-path-a-vtotal-generator-fun-63b74f28.md": [
+      "imaging-pipeline"
+    ],
+    "0825-ilce-7rm4a-movie-live-view-and-thumbnail-fill.md": [
+      "qemu-a6400"
+    ],
+    "0825-qemu-pc-remote-keypad-v3-wheel-dial-disp-c2-and-advertised-codes.md": [
+      "mods",
+      "qemu-a6400",
+      "usb-emulated"
+    ],
+    "0826-ilce-7m3-mod-portability-triage-from-shared-avcam-tables.md": [
+      "imaging-pipeline"
+    ],
+    "0826-qemu-pc-remote-live-view-jpeg-producer-and-lvq-plus.md": [
+      "mods",
+      "qemu-a6400",
+      "usb-emulated"
+    ],
+    "0827-ilce-7rm4a-movie-needs-pl330-audio-io-and-a-lens.md": [
       "qemu-a6400"
     ],
     "1777-avcam-compound-imaging-and-lens-correction.md": [
@@ -51451,6 +51684,12 @@
     "2752-libmpr-im-elf-process-scope-import-providers.md": [
       "l3-userspace"
     ],
+    "2753-libmpr-tail-branch-entry-witnesses.md": [
+      "l3-userspace"
+    ],
+    "2754-libobj-tail-branch-entry-witnesses.md": [
+      "l3-userspace"
+    ],
     "2755-viewunified2-im-elf-process-scope-import-providers.md": [
       "l3-userspace"
     ],
@@ -53463,6 +53702,12 @@
     "9555-a6700-st5-0x0429-raw8-is-stored-last-recformat-freq-opt-in-st5b-settings-boot-reaches-e9418-head.md": [
       "qemu-a6700"
     ],
+    "9556-a6700-cp-static-census-local-model-batch-1-pipe-bit17-16-setter-functions-unicorn-verified.md": [
+      "qemu-a6700"
+    ],
+    "9557-a6700-cp-static-census-local-model-batch-2-pipe-bit17-16-setters-remainder-tightened-verifier.md": [
+      "qemu-a6700"
+    ],
     "cross_model/a6400-scalarwebapi-2026-11-20-transcript.jsonl": [
       "wifi-and-remote"
     ],
@@ -53636,6 +53881,15 @@
     ],
     "notes/ilce6400-fw200-8257-macos-patch-notes.md": [
       "platform-multidevice"
+    ],
+    "notes/zve10-color-pipeline/zve10-four-stage-color-pipeline.md": [
+      "imaging-pipeline"
+    ],
+    "notes/zve10-color-pipeline/zve10-native-color-porting-reference.md": [
+      "imaging-pipeline"
+    ],
+    "notes/zve10-color-pipeline/zve10-offline-look-model-and-fitting.md": [
+      "imaging-pipeline"
     ]
   }
 }
