@@ -691,15 +691,76 @@ from somewhere else:
 The patched-record runs show that what this emulator programs follows the
 record.
 
+### Sensor serial link (P2S channel 1) with stock and patched mode 19 (2026-12-04, runs `run18D`/`run18E`)
+
+[S] The emulator models the sensor register writer as P2S ("parallel to
+serial"), channel 1 at `0xFC088000`. The payload is one byte per word at
+`+0x340 + 4 * i`, in packets `0x81, len, chip, reg_hi, reg_lo, data[len − 3]`.
+Chip `0x81` is the image sensor. With `mode2-kick`, a transfer starts on a
+rising bit 0 of `+0xE08` while `+0xE00` mode is 2. This follows the QEMU model
+(`hw/misc/cxd90014_p2s.c`). Bit meanings beyond that are the model's.
+
+Setup:
+- Same 24p steps as `run18B`/`run18C` on fresh clones of the formatted card.
+- `P2S_TRACE=1`, and a physical watch on P2S channel 1 (`0xFC088000..0xFC089000`),
+  channel 0 (`0xF3C00000..0xF3C01000`) and SGC0.
+- `run18D` is stock. `run18E` runs with `AVCAM_MODE_VMAX=19=4064`.
+- The transfers were rebuilt from the watched writes and decoded into a
+  sensor register bank, then compared over the MOVIE-to-STOP interval
+  (about 40 s, counter `0:04` in both runs).
+
+[C] Link activity:
+- All sensor traffic goes over channel 1, written from PC `0x637b0456`: 2,478
+  transfers in `run18D` and 2,379 in `run18E`. Channel 0 gets no payload.
+- During recording the firmware re-sends the bank in three transfers
+  (registers `0x0000..0x0444`, `0x044d..0x07d2`, `0x07da..0x07dc`), 114 times in
+  `run18D`.
+- Live view to 24p recording changes 132 sensor registers (stock run).
+- SGC0 gets `0x01c60ce3` in `run18D` and `0x01c60fdf` in `run18E`.
+
+[C] Stock against patched VMAX, recording interval:
+- No sensor register holds VMAX, as a 16-bit value in either byte order, or
+  VMAX − 1 or VMAX / 2 (3300, 3299 or 1650 stock; 4064, 4063 or 2032 patched).
+- Only eight registers take a different set of values. The steady values
+  (more than 110 of about 120 writes) are:
+
+| Register (u16 LE) | Live view, both runs | 24p stock (V3300) | 24p patched (V4064) |
+| --- | --- | --- | --- |
+| `0x0005`/`0x0006` | 4 | 7 | 771 |
+| `0x000b`/`0x000c` | 4 | 7 | 771 |
+| `0x0007`, `0x000d` | 3 | 1 | 1 |
+
+- `771 − 7 = 764 = 4064 − 3300`, so the two words move one for one with the
+  VMAX change.
+- The other differences (`0x0009`, `0x000f`, `0x05e2`, and the first frames
+  after MOVIE) occur in a few writes only.
+- Live view, which runs mode 18 and is not patched in either run, sends
+  identical values in both runs.
+
+[I] On this emulator the frame length reaches the sensor only indirectly:
+- The sensor is never sent VMAX itself. That fits a sensor running as a timing
+  slave, with SGC0 (`0xfc0a1120`) generating the frame (XVS) and line (XHS)
+  timing.
+- The sensor is sent two shutter-type words (`0x0005`, `0x000b`), counted in
+  lines from the end of the frame. They grow by exactly the added VMAX, so the
+  exposure time stays the same while the frame gets longer.
+- A taller-window or lower-rate mode therefore needs the record's VMAX (for
+  SGC0) and these shutter words to agree. The firmware derives the shutter
+  words from the same mode data, as the patch shows.
+- Whether the real IMX is configured this way rests on the QEMU P2S model and
+  on the fact that the emulated sensor never answers. The register names are
+  not established.
+
 ## Next boundary
 
-1. Mode 19 on SGC0 is observed, stock (`run18A`) and patched (`run18C`). No
-   reader of block H/V is a serial-link writer (`run18B`/`run18C`). Next:
-   - follow `0x63cec28c` and `this` vtable `+0xec` from `0x63ced432`, and the
-     periodic calculator `0x63780038`, for sensor-register or SIO/I2C writes;
-   - in QEMU, watch the SIO/SPI windows during the 24p MOVIE press and compare
-     stock with `AVCAM_MODE_VMAX=19=4064`. A word that moves with VMAX is the
-     sensor's own frame length.
+1. Mode 19 is observed on SGC0, stock (`run18A`) and patched (`run18C`). On
+   the sensor link (`run18D`/`run18E`) VMAX itself is never sent; the shutter
+   words `0x0005`/`0x000b` move with it. Next:
+   - find where `0x637b0456`'s callers compute `0x0005`/`0x000b` from VMAX and
+     the exposure, and which of the 132 changed registers set the readout
+     window (rows/columns) of the 24p mode;
+   - repeat with a taller-window candidate (VMAX 4064 plus window registers)
+     only as an emulator experiment; the emulated sensor does not check them.
    - Block `+0x30` (01/03/05/07) changes with the mode; `+0x0a` (07/05/03)
      does not separate modes 18 and 19.
 2. Find the function that indexes the record table (`0x63e0a318 + n * 0x540`)
