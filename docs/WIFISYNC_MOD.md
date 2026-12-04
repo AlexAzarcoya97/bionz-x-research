@@ -77,6 +77,23 @@ The hook carries no file name; discovery is driven by the counter plus the
 bounded `Fsys_Stat` probe. `Cb_WriteStill` is a monitor record of entry IDs and
 still-file types, not a path, so the mod does not interpret its layout.
 
+### 3.1 Without the hook: card watcher
+
+`capture_hook=off` in `wifisync.cfg`, or a camera profile whose capture site
+the trampolines cannot replay, runs the card watcher instead
+([README, Card watcher](../mods/wifisync/README.md#card-watcher-no-capture-hook)).
+The hook gave three things; each has a replacement in the core:
+
+| The hook gave | Card watcher |
+| --- | --- |
+| a 300 ms quiet window after the camera's write, then a probe | a new stem is offered once the sizes of its two names have not changed for 0.8 s (2 s for a `.JPG` alone, whose `.ARW` may still come); until then only `Fsys_Stat`, no open |
+| the resync behind the mark after a capture | the same `probe_back` stems every 30 s |
+| a rediscovery of the DCF folder after a capture with no file found (no `folder=`) | a walk of `A:/DCIM` every 30 s; a new folder is followed once nothing of the old one is left to fetch |
+
+Its waits share the scan's 150 ms slice and its probe budget. On one ILCE-6400
+`8.2.5.7` (the universal test build `291add7a`, 2026-12-04) photos arrived about
+10 s after the shot (owner's observation); cost and battery not measured.
+
 ### 3.2 Universal mode: the mod finds its addresses itself
 
 The same package also resolves its addresses at ON from the running camera
@@ -267,6 +284,9 @@ hook".
 4. **Burst.** 15–20 RAW+JPG frames: the trigger cadence must be unchanged.
 5. **Resume.** Cut Wi-Fi mid-ARW; the client must resume with `Range` and match
    the SHA-256.
+6. **Card watcher.** With `capture_hook=off`: what one `Fsys_Stat` costs in a
+   big folder, the worker's CPU, the time from shot to `/manifest` (about 10 s
+   seen once), battery per hour against the hook; one burst.
 7. **Universal mode.** Seen once on an ILCE-6400 `8.2.5.7` (test build
    `291add7a`): `shadow_same 0`, the hooks placed, the AP up, photos synced; a
    first ON refused (`on_refused_shadow 4`) while another mod held `im.elf`'s
