@@ -47,6 +47,7 @@ records = [
   "E0820:qemu-pc-remote",
   "E0825:keypad",
   "E0826:lvq",
+  "E0828",
 ]
 
 [[entity]]
@@ -515,6 +516,13 @@ entities = ["mod.movie-film-sims", "mod.loader-v2"]
 status = "verified-physical"
 text = "Hookless SMOD v2 + 4-row SMNU MovieFilmSims.mod (MVS2, 0 hooks, 0 relocs, 59,476 B, 9dd25059...) ran cleanly on physical ILCE-6400 2.00 (8.2.5.7, oril_id 644d3380) alongside FilmSimulations.mod and MenuTouchFull.mod without Movie-mode unavailable popups; remap_slog3_ec_camera_scale() (srgb_eotf -> bt709_oetf, KNEE=0.18, anchored to hardware-verified Arrivederci GAMMA_ARRI: Acros k16=259, k32=408, k56=761) resolved the PP8 washout, and /tmp_bt/mods/movie_film_sims.log verified live PP8 cycling across all 13 looks (0x00..0x0c) plus clean movie_off restore and movie_on resume (MP4 capture parity and Movie PP Off slot verification remain open)."
 evidence = ["E0823:film-sims"]
+
+[[claim]]
+id = "C42"
+entities = ["mod.loader-v2"]
+status = "verified-offline"
+text = "Mod Loader v2 has a target ilce_7rm4a for the ILCE-7RM4A 1.13 (39103_07.2026013101). Its viewUnified2.so (d838dd8d...) carries the ILCE-6400 menu code: set_root +0x6e22e4, the PAS_MenuListTab row draw +0x6e2728 (frame 0x6c/0x18, menu in r4), openLevel2Popup +0x6e2cec and the menu refresh +0x6e2db8 are instruction-identical to the ILCE-6400 2.00 functions apart from call targets, so members, trampolines and original bytes are the ILCE-6400 ones. In QEMU (sony-a7rm4a, RECIPE=ilce_7rm4a, console install) the guard froze 190 im.elf threads and installed the shim and core; the menu showed a Mods tab with three demo mods, a toggle went ON and OFF, an action closed the menu and then showed Active, and a submenu opened. The guard for this target leaves im.elf's psm_dig_level_m thread out of the freeze: it runs only in accel.ko, and after any signal retries an interrupted receive with msleep() indefinitely, so a PTRACE_ATTACH SIGSTOP never stops it and the blocking waitpid() hung. Unicorn: guard 22/22, shim and core 39/39 on the 1.13 libraries; the seven other targets build byte-identical. Not run on an ILCE-7RM4A."
+evidence = ["E0828"]
 
 [[frontier]]
 id = "F02"
