@@ -10,6 +10,7 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import subprocess
 from pathlib import Path
 import sqlite3
 import struct
@@ -31,6 +32,13 @@ TREE = ROOT / "firmware" / "extracted_a6400" / "firmware.tar_unpacked" / "0700_p
 MAPS = {"libmpr": ROOT / "docs" / "libmpr-map", "libobj": ROOT / "docs" / "libobj-map"}
 #: Commit whose tracked text E2753 and E2754 exclude (the cited set).
 BASE_REV = "36653406a7d48e39b9d8664db1024a11df374c3b"
+
+
+def _has_commit(rev: str) -> bool:
+    """CI checks out a shallow clone, which does not hold the base revision."""
+    probe = subprocess.run(["git", "-C", str(ROOT), "cat-file", "-e", f"{rev}^{{commit}}"],
+                           capture_output=True)
+    return probe.returncode == 0
 TRACKED_SHARDS = {"libmpr": {"M9R": 462}, "libobj": {"O9R": 1544}}
 CLOSURE = {
     "libmpr": {"internal_rows": 34579, "bl_witnessed": 14324, "pointer_witnessed": 8067,
@@ -246,6 +254,7 @@ class TrackedLedger(unittest.TestCase):
                     self.assertEqual(block["total"], block["unmapped"] + block["located"]
                                      + block["decompiled"] + block["spec_ready"])
 
+    @unittest.skipUnless(_has_commit(BASE_REV), "base revision not in this clone (shallow checkout)")
     def test_hand_ledgers_are_read_at_a_revision(self) -> None:
         """libmpr's map holds no hand ledger; libObj's O* and o2* ledgers are found."""
         mpr, _ = tail.hand_ledger_cited(ROOT, BASE_REV, "docs/libmpr-map", 0, 1 << 32)
