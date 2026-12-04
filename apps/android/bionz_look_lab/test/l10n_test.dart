@@ -181,13 +181,11 @@ void main() {
     expect(queue().filesWaiting, 0, reason: 'previews are not files coming');
     expect(
       en.cardNoCatalog,
-      'This WiFiSync has no card catalog: you get a preview of each photo it '
-      'sends, and the full file when you ask.',
+      'This WiFiSync has no catalog: previews first, full files on request.',
     );
     expect(
       fr.cardNeedsCatalog,
-      'Ce WiFiSync ne peut pas envoyer les photos de la liste de la carte. '
-      'Il faut la version avec le catalogue de la carte.',
+      'Ces photos demandent la version de WiFiSync avec catalogue.',
     );
   });
 
@@ -256,24 +254,10 @@ void main() {
     String enHint(String camera) => en.emptyHintHome(camera, vowelOf(camera));
     String frHint(String camera) => fr.emptyHintHome(camera, vowelOf(camera));
     // The ILCE-6400's words, as before.
-    expect(
-      enHint('a6400'),
-      'Tap the camera card above to connect to the a6400 5 GHz hotspot.',
-    );
-    expect(
-      frHint('a6400'),
-      "Touchez la carte de l'appareil pour vous connecter au Wi-Fi 5 GHz "
-      "de l'a6400.",
-    );
-    expect(
-      enHint('a6400A'),
-      'Tap the camera card above to connect to the a6400A 5 GHz hotspot.',
-    );
-    expect(
-      frHint('ZV-E10'),
-      "Touchez la carte de l'appareil pour vous connecter au Wi-Fi 5 GHz "
-      'du ZV-E10.',
-    );
+    expect(enHint('a6400'), 'Tap the card to join the a6400 Wi-Fi.');
+    expect(frHint('a6400'), "Touchez la carte pour rejoindre le Wi-Fi de l'a6400.");
+    expect(enHint('a6400A'), 'Tap the card to join the a6400A Wi-Fi.');
+    expect(frHint('ZV-E10'), 'Touchez la carte pour rejoindre le Wi-Fi du ZV-E10.');
   });
 
   test('the language is saved through the app channel', () async {

@@ -422,9 +422,7 @@ void main() {
       expect(m.packageBuild, '8.2.5.7');
       expect(
         mismatchWarning(en, m),
-        'Over USB the camera now reads build 8.2.9.9; WiFiSync last ran on '
-        'build 8.2.5.7. WiFiSync is not made for build 8.2.9.9 yet: it will '
-        'not switch on.',
+        'The camera is on build 8.2.9.9 (WiFiSync: 8.2.5.7): WiFiSync won\'t switch on.',
       );
     });
 

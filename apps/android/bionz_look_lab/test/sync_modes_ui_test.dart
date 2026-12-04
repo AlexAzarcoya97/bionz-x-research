@@ -148,10 +148,7 @@ void main() {
     await tester.pumpAndSettle();
     _expectAsked(bridge, ['100MSDCF/DSC01850.ARW'], urgent: true);
     expect(
-      find.text(
-        'Getting the full photo from the camera. '
-        'The export starts as soon as it arrives.',
-      ),
+      find.text('Getting the full photo… The export follows.'),
       findsOneWidget,
     );
   });
@@ -242,7 +239,7 @@ void main() {
     await tester.longPress(_photo(1845));
     await tester.pumpAndSettle();
     expect(
-      find.text('Turn your camera back on to see it full size or download it.'),
+      find.text('Turn your camera back on to download it.'),
       findsOneWidget,
     );
     // One file: no choice, Download straight away.
@@ -286,7 +283,7 @@ void main() {
   testWidgets('downloads: the card is the progress, Pause and Resume, '
       'Cancel all in the list', (tester) async {
     final bridge = ModesSyncBridge(
-      snapshot: modesSnapshot(downloading: true, inflight: [arriving1849()]),
+      snapshot: arriving(),
       card: downloadingCard(),
     );
     await _pump(tester, bridge);
@@ -318,13 +315,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(bridge.pauses, [true]);
 
-    bridge.emit(
-      modesSnapshot(
-        downloading: true,
-        paused: true,
-        inflight: [arriving1849()],
-      ),
-    );
+    bridge.emit(arriving(paused: true));
     await tester.pumpAndSettle();
     expect(find.text('Paused: 3 of 9'), findsOneWidget);
     expect(find.text('Resume'), findsOneWidget);
@@ -343,7 +334,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(bridge.cancels, 1);
     expect(
-      find.text('Stopped. The files already downloaded stay on your phone.'),
+      find.text('Stopped. The files that came stay on the phone.'),
       findsOneWidget,
     );
   });
@@ -351,7 +342,7 @@ void main() {
   testWidgets('the Downloads sheet: in progress, then waiting with the '
       'photo asked for alone first', (tester) async {
     final bridge = ModesSyncBridge(
-      snapshot: modesSnapshot(downloading: true, inflight: [arriving1849()]),
+      snapshot: arriving(),
       card: downloadingCard(),
     );
     await _pump(tester, bridge);
@@ -361,15 +352,13 @@ void main() {
     expect(find.text('3 of 9'), findsOneWidget);
     expect(find.text('DOWNLOADING · 1'), findsOneWidget);
     expect(find.text('WAITING · 6'), findsOneWidget);
-    final arriving = find.byKey(
-      const ValueKey('downloadRow:100MSDCF/DSC01849.ARW'),
-    );
+    final row = find.byKey(const ValueKey('downloadRow:100MSDCF/DSC01849.ARW'));
     expect(
-      find.descendant(of: arriving, matching: find.text('62%')),
+      find.descendant(of: row, matching: find.text('62%')),
       findsOneWidget,
     );
     expect(
-      find.descendant(of: arriving, matching: find.text('RAW · 24 MB')),
+      find.descendant(of: row, matching: find.text('RAW · 24 MB')),
       findsOneWidget,
     );
     // Asked for alone: first of the waiting files, marked.
@@ -389,9 +378,6 @@ void main() {
       ),
       findsOneWidget,
     );
-    // "Files at once" is a developer setting: hidden.
-    expect(find.byKey(const ValueKey('filesAtOnce')), findsNothing);
-    expect(find.text('Files at once'), findsNothing);
   });
 
   testWidgets('the Downloads sheet with nothing on its way', (tester) async {
@@ -533,7 +519,6 @@ void main() {
       snapshot: modesSnapshot(
         lastError: '/cfile/100MSDCF/DSC01845.ARW HTTP 404',
         failed: ['DSC01845.ARW'],
-        failedKeys: ['100MSDCF/DSC01845.ARW'],
       ),
     );
     await _pump(tester, bridge);
@@ -559,7 +544,7 @@ void main() {
   ) async {
     final semantics = tester.ensureSemantics();
     final bridge = ModesSyncBridge(
-      snapshot: modesSnapshot(failedKeys: ['100MSDCF/DSC01845.ARW']),
+      snapshot: modesSnapshot(failed: ['DSC01845.ARW']),
     );
     await _pump(tester, bridge);
     await _gallery(tester);
@@ -695,12 +680,7 @@ void main() {
     );
     await tester.pumpAndSettle();
     expect(bridge.pulls, 0);
-    expect(
-      find.text(
-        'The camera is not connected yet. The app keeps looking for it.',
-      ),
-      findsOneWidget,
-    );
+    expect(find.text('The camera isn\'t connected yet.'), findsOneWidget);
   });
 
   testWidgets('a WiFiSync without a catalog is said in one plain line', (
@@ -713,8 +693,7 @@ void main() {
     await _gallery(tester);
     expect(
       find.text(
-        'This WiFiSync has no card catalog: you get a preview of each photo '
-        'it sends, and the full file when you ask.',
+        'This WiFiSync has no catalog: previews first, full files on request.',
       ),
       findsOneWidget,
     );
@@ -733,10 +712,7 @@ void main() {
     await _pump(tester, bridge);
     await _gallery(tester);
     expect(
-      find.text(
-        "This WiFiSync can't send photos from the card list. "
-        'It needs the version with the card catalog.',
-      ),
+      find.text('These photos need the WiFiSync version with a catalog.'),
       findsOneWidget,
     );
 

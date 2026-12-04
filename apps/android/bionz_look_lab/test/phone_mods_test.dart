@@ -589,8 +589,7 @@ void main() {
           _inRow(
             'arrivederci',
             find.text(
-              'Keeps a setting in the camera after it is switched off: not '
-              'offered on the phone yet.',
+              'Keeps a setting after power-off: not on the phone yet.',
             ),
           ),
           findsOneWidget,
@@ -650,8 +649,7 @@ void main() {
         _inSheet(
           'menu_touch_full',
           find.text(
-            "The phone can't install mods on your A6400A yet. For now, use a "
-            'computer.',
+            'The phone can\'t install mods on your A6400A yet: use a computer.',
           ),
         ),
         findsOneWidget,
@@ -712,9 +710,7 @@ void main() {
         _inSheet(
           'wifisync',
           find.text(
-            'Sends your photos to the phone over Wi-Fi. The camera '
-            'makes its own Wi-Fi network and the phone picks up new photos '
-            'in the background.',
+            'Sends your photos to the phone over the camera\'s Wi-Fi.',
           ),
         ),
         findsOneWidget,
@@ -745,8 +741,7 @@ void main() {
         _inSheet(
           'menu_touch_full',
           find.text(
-            "Made for version 8.2.5.7, 8.2.6.0: the phone didn't recognize "
-            "your camera's version.",
+            'Made for version 8.2.5.7, 8.2.6.0: your camera\'s version wasn\'t recognized.',
           ),
         ),
         findsOneWidget,
@@ -833,13 +828,16 @@ void main() {
         expect(find.text('· Open Gate video, 3:2'), findsOneWidget);
         expect(find.text('· Touch menus'), findsOneWidget);
         // The three things to know; the checks and /tmp_bt folded.
-        expect(find.textContaining('What happens:'), findsOneWidget);
         expect(
-          find.textContaining('Where: only in the camera'),
+          find.textContaining('The loader and the ticked mods'),
           findsOneWidget,
         );
         expect(
-          find.textContaining('To undo: turn the camera off.'),
+          find.textContaining('Working memory only'),
+          findsOneWidget,
+        );
+        expect(
+          find.textContaining('To undo: turn the camera off'),
           findsOneWidget,
         );
         expect(find.textContaining('SHA-256'), findsNothing);
@@ -852,8 +850,8 @@ void main() {
         expect(find.text('Read before you continue'), findsOneWidget);
         expect(
           find.text(
-            'Open Gate video, 3:2: Only tried in simulation so far. Check '
-            'step 1 first. Only one Open Gate mod at a time.',
+            'Open Gate video, 3:2: Only tried in simulation. Try step 1 '
+            'first. One Open Gate mod at a time.',
           ),
           findsOneWidget,
         );
@@ -890,7 +888,7 @@ void main() {
         expect(find.text('Copying to the camera'), findsOneWidget);
         expect(find.text('Touch menus: 25 %'), findsOneWidget);
         expect(
-          find.text('Do not unplug the camera. Keep this screen open.'),
+          find.text('Don\'t unplug the camera.'),
           findsOneWidget,
         );
         // The Mac's own step message, folded.
@@ -917,7 +915,7 @@ void main() {
           findsOneWidget,
         );
         expect(
-          find.textContaining('Technical details, Share install reports'),
+          find.textContaining('Install report kept on the phone'),
           findsOneWidget,
         );
         await _tapKey(tester, 'phoneModsClose');
@@ -1013,17 +1011,12 @@ void main() {
       expect(find.text('Installation arrêtée'), findsOneWidget);
       expect(
         find.text(
-          "L'appareil est dans un état que l'installateur ne reconnaît pas, "
-          "il s'est donc arrêté. Éteignez puis rallumez l'appareil, puis "
-          'réessayez.',
+          'État de l\'appareil inconnu : éteignez-le puis rallumez-le, et réessayez.',
         ),
         findsOneWidget,
       );
       expect(
-        find.textContaining(
-          'Des fichiers ont été copiés dans la mémoire de '
-          "travail de l'appareil",
-        ),
+        find.textContaining('pour effacer ce qui a été copié'),
         findsOneWidget,
       );
       expect(find.textContaining("Rien n'a été écrit"), findsNothing);
@@ -1059,8 +1052,7 @@ void main() {
       await _installThrough(tester);
       expect(
         find.text(
-          'The USB connection dropped. Unplug the camera, plug it back in, '
-          'then try again. Nothing was written.',
+          'USB connection lost: plug back in, then try again. Nothing was written.',
         ),
         findsOneWidget,
       );
@@ -1078,9 +1070,7 @@ void main() {
       expect(_enabled(tester, 'installMods'), isFalse);
       expect(
         _barNote(tester),
-        'The phone could not confirm this camera is the A6400 with firmware '
-        "2.00, so it won't write anything. Unplug the camera, plug it back "
-        'in, and check it again.',
+        'Could not confirm the A6400 at firmware 2.00: nothing will be written. Replug and check again.',
       );
     });
 
@@ -1100,7 +1090,7 @@ void main() {
       await _tapKey(tester, 'installMods');
       expect(find.text("Can't install right now"), findsOneWidget);
       expect(
-        find.textContaining('could not confirm this camera is the A6400'),
+        find.textContaining('Could not confirm the A6400'),
         findsOneWidget,
       );
       expect(find.text('Nothing was written to the camera.'), findsOneWidget);
@@ -1224,8 +1214,8 @@ void main() {
         await _tapKey(tester, 'addCustomMod');
         expect(
           find.text(
-            'Not added: The file name must end in .mod and use only letters, '
-            'numbers, dots, dashes and underscores.',
+            'Not added: A .mod name with letters, numbers, dots, dashes and '
+            'underscores only.',
           ),
           findsOneWidget,
         );

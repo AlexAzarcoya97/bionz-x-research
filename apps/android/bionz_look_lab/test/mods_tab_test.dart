@@ -174,8 +174,7 @@ void main() {
       expect(find.text('Available for your A6400'), findsOneWidget);
       expect(
         find.text(
-          'They go away when you switch the camera off. You put them back in '
-          'one tap.',
+          'They go away when the camera turns off.',
         ),
         findsOneWidget,
       );
@@ -184,8 +183,7 @@ void main() {
         _in(
           'mod-mods_tab_look',
           find.text(
-            "For version 8.2.6.0 only. The phone checks your camera's version "
-            'before sending it.',
+            'For version 8.2.6.0 only.',
           ),
         ),
         findsOneWidget,
@@ -296,7 +294,7 @@ void main() {
       );
       await _tap(tester, _key('modsNoticeLink'));
       expect(_key('modsComputerStep'), findsOneWidget);
-      expect(find.textContaining('follow “Guided Setup” up to'), findsOne);
+      expect(find.textContaining('“Guided Setup” → “Install'), findsOne);
     });
 
     testWidgets('ready: what is ready, how it was tried, what is not and why', (
@@ -323,8 +321,7 @@ void main() {
       for (final (id, why) in [
         (
           'arrivederci',
-          'Keeps a setting in the camera after it is switched off: not '
-              'offered on the phone yet.',
+          'Keeps a setting after power-off: not on the phone yet.',
         ),
         (
           'mods_tab_look',
@@ -401,8 +398,7 @@ void main() {
         _in(
           'modsNotYet',
           find.text(
-            "The phone can't install mods on your A6400A yet. For now, use a "
-            'computer.',
+            'The phone can\'t install mods on your A6400A yet: use a computer.',
           ),
         ),
         findsOneWidget,
@@ -428,8 +424,7 @@ void main() {
       expect(find.text('Version 8.2.6.0'), findsOneWidget);
       expect(
         find.text(
-          'Both versions show firmware 2.00 in the camera menu. To know '
-          'yours, plug the camera in and check it.',
+          'Both show firmware 2.00. Plug the camera in to know yours.',
         ),
         findsOneWidget,
       );
@@ -479,8 +474,7 @@ void main() {
         _in(
           'mod-menu_touch_full',
           find.text(
-            "Made for version 8.2.5.7, 8.2.6.0: the phone didn't recognize "
-            "your camera's version.",
+            'Made for version 8.2.5.7, 8.2.6.0: your camera\'s version wasn\'t recognized.',
           ),
         ),
         findsOneWidget,
@@ -621,8 +615,7 @@ void main() {
       );
       expect(
         find.text(
-          "Garde un réglage dans l'appareil après l'extinction : pas "
-          'encore proposé sur le téléphone.',
+          'Garde un réglage après l\'extinction : pas encore sur le téléphone.',
         ),
         findsOneWidget,
       );
@@ -771,7 +764,7 @@ void main() {
       }
       expect(
         en.modsErrorText('identity', facts),
-        startsWith('The phone could not confirm this camera is the A6400'),
+        startsWith('Could not confirm the A6400'),
       );
       expect(
         en.modsErrorText('usb_lost', const ModsErrorFacts(wrote: true)),
@@ -783,7 +776,7 @@ void main() {
       );
       expect(
         fr.modsErrorText('unplugged', const ModsErrorFacts(wrote: true)),
-        contains('ce qui a été copié s\'efface'),
+        contains('pour effacer ce qui a été copié'),
       );
       for (final code in [
         'not_mod',

@@ -311,8 +311,6 @@ class _SettingsTabState extends State<SettingsTab> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Text(l.settingsTitle, style: LabType.headline),
-              const SizedBox(height: Space.xxs),
-              Text(l.settingsSubtitle, style: LabType.caption),
               const SizedBox(height: Space.lg),
               _GroupLabel(l.groupConnection),
               _connection(),
@@ -551,8 +549,6 @@ class _SettingsTabState extends State<SettingsTab> {
             ],
           ),
           const SizedBox(height: Space.md),
-          Text(l.connectionHelp, style: LabType.caption),
-          const SizedBox(height: Space.sm),
           TextField(
             controller: _ssidCtrl,
             decoration: InputDecoration(labelText: l.fieldWifiName),

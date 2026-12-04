@@ -562,7 +562,7 @@ void main() {
       await tester.pump();
       expect(
         find.text(
-          'DSC01848 is still on the camera. You can open it as soon as it arrives.',
+          'DSC01848 is still on the camera.',
         ),
         findsOneWidget,
       );
@@ -589,7 +589,7 @@ void main() {
       await tester.pump();
       expect(
         find.text(
-          'Full photo not received yet. You can export it as soon as it arrives.',
+          'The full photo hasn\'t arrived yet.',
         ),
         findsOneWidget,
       );
@@ -861,7 +861,7 @@ void main() {
       expect(bridge.asked, isEmpty);
       expect(
         find.text(
-          'DSC01847 arrives in its turn: this camera sends photos in order.',
+          'DSC01847 comes in its turn: the camera sends in order.',
         ),
         findsOneWidget,
       );
@@ -1098,8 +1098,7 @@ void main() {
       );
       expect(
         find.text(
-          '1 photo could not be read from the camera: the others keep '
-          'coming, and it is asked for again later.',
+          "1 photo can't be read for now: asked for again later.",
         ),
         findsOneWidget,
       );
@@ -1109,7 +1108,7 @@ void main() {
       final fr = lookupAppLocalizations(const Locale('fr'));
       expect(
         fr.liveUnreadable(2),
-        startsWith("2 photos n'ont pas pu être lues"),
+        startsWith('2 photos illisibles'),
       );
     });
   });
