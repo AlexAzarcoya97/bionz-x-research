@@ -313,10 +313,11 @@ void main() {
         _in('mod-open_gate_sensor', find.text('Only tried in simulation')),
         findsOneWidget,
       );
-      // 8.2.5.7 has the smoother screen too (the 8.2.6.0 file, same code).
+      // 8.2.5.7 has the smoother screen too (the 8.2.6.0 file, same code),
+      // run once on a real camera (owner's observation).
       expect(_key('phoneMod-rear_lcd_60fps'), findsOneWidget);
       expect(
-        _in('mod-rear_lcd_60fps', find.text('Only tried in simulation')),
+        _in('mod-rear_lcd_60fps', find.text('Tried on a real A6400')),
         findsOneWidget,
       );
       expect(find.text('Not yet for your A6400'), findsOneWidget);
@@ -608,10 +609,10 @@ void main() {
       await _pumpMods(tester, bridge: FakeModsBridge.ready(), language: 'fr');
       expect(find.text('Disponibles pour votre A6400'), findsOneWidget);
       expect(find.text('Pas encore pour votre A6400'), findsOneWidget);
-      // Menu Touch Full and WiFiSync.
-      expect(find.text('Essayé sur un vrai A6400'), findsNWidgets(2));
-      // Rear LCD 60fps and the two Open Gate steps.
-      expect(find.text('Essayé en simulation seulement'), findsNWidgets(3));
+      // Menu Touch Full, WiFiSync and Rear LCD 60fps.
+      expect(find.text('Essayé sur un vrai A6400'), findsNWidgets(3));
+      // The two Open Gate steps.
+      expect(find.text('Essayé en simulation seulement'), findsNWidgets(2));
       expect(
         find.text(
           'Existe pour la version 8.2.6.0, pas encore pour votre '
@@ -726,9 +727,17 @@ void main() {
         expect(en.modTestLevels(mod('menu_touch_full'), ui), [
           'Tried on a real camera',
         ]);
+        // The catalog line names a real-camera trial, no emulator word.
         expect(en.modTestLevels(mod('rear_lcd_60fps'), ui), [
-          'Only tried in simulation',
+          'Works, less tested',
         ]);
+        expect(
+          en.modTestLevels(
+            mod('open_gate_sensor'),
+            ui,
+          ),
+          contains('Only tried in simulation'),
+        );
         expect(en.modTestLevels(mod('arrivederci'), ui), [
           'Works, less tested',
         ]);

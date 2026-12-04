@@ -29,7 +29,10 @@ const Map<(String, String, String), ModTrial> modTrials = {
   ('ilce_6400', '8.2.5.7', 'menu_touch_full'): ModTrial.camera,
   // The Mod Manager's file; catalog "verified", note: not from the phone yet.
   ('ilce_6400', '8.2.6.0', 'menu_touch_full'): ModTrial.camera,
-  // Catalog target_note "Unicorn Verified".
+  // Rear LCD 60fps: 8.2.5.7 catalog target_note "Tried on a real ILCE-6400
+  // (8.2.5.7)", phone note "Ran on one ILCE-6400 8.2.5.7". 8.2.6.0: phone
+  // note "checked offline in Unicorn".
+  ('ilce_6400', '8.2.5.7', 'rear_lcd_60fps'): ModTrial.camera,
   ('ilce_6400', '8.2.6.0', 'rear_lcd_60fps'): ModTrial.simulation,
   // Phone file "8.2.5.7 port, emulator only"; catalog "Emulator-verified".
   ('ilce_6400', '8.2.5.7', 'open_gate_sensor'): ModTrial.simulation,

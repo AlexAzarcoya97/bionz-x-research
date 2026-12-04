@@ -117,7 +117,7 @@ BUILTIN_RUNTIME_MODS: tuple[BuiltinModSpec, ...] = (
             "Quality (1996x800), or LA-EA mount-adapter paths, and applies live on ON/OFF when Rear LCD is active."
         ),
         status="usable",
-        target_note="ILCE-6400 (FW 2.00) · Unicorn Verified",
+        target_note="ILCE-6400 (FW 2.00) · Tried on a real ILCE-6400 (8.2.5.7)",
         candidate_paths=(
             "bundled_mods/RearLcd60fps.mod",
             "mods/rear_lcd_60fps/RearLcd60fps.mod",

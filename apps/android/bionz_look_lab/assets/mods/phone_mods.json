@@ -107,7 +107,7 @@
                 "path": "mods/rear_lcd_60fps/RearLcd60fps.mod",
                 "url": "https://raw.githubusercontent.com/ivica00/bionz-x-research/f958fd4ea2e209de7961766b2bf3f1b6cbf07c28/mods/rear_lcd_60fps/RearLcd60fps.mod"
               },
-              "note": "The same file as for build 8.2.6.0: its hook (Backup_read, libbackup.so + 0x1204) and the three viewUnified2.so functions it calls sit at the same offsets with the same code in 8.2.5.7. Not run from the phone on an 8.2.5.7 camera yet.",
+              "note": "The same file as for build 8.2.6.0: its hook (Backup_read, libbackup.so + 0x1204) and the three viewUnified2.so functions it calls sit at the same offsets with the same code in 8.2.5.7. Ran on one ILCE-6400 8.2.5.7 (owner's observation reported 2026-12-04; no log collected), not run from the phone yet.",
               "reason": null
             },
             {
@@ -125,7 +125,7 @@
                 "path": "mods/rear_lcd_60fps/RearLcd60fps.mod",
                 "url": "https://raw.githubusercontent.com/ivica00/bionz-x-research/f958fd4ea2e209de7961766b2bf3f1b6cbf07c28/mods/rear_lcd_60fps/RearLcd60fps.mod"
               },
-              "note": "Not run from the phone on an 8.2.6.0 camera yet.",
+              "note": "Not run on an 8.2.6.0 camera yet: checked offline in Unicorn against that build's files. Not run from the phone yet.",
               "reason": null
             }
           ]
