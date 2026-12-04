@@ -1,7 +1,7 @@
 {
   "image_sha256": "1e2867b6bff2d4fd4d3b93bacf8c7da0b9a86f266b4ba1763230e33badb6e7f2",
   "image_bytes": 11530552,
-  "overall_pct": 6.487709085268153,
+  "overall_pct": 6.524613236985221,
   "metrics": {
     "abi": {
       "weight": 0.15,
@@ -15,10 +15,10 @@
     "exports": {
       "weight": 0.2,
       "denominator": 1951,
-      "maturity_pct": 0.1230138390568939,
+      "maturity_pct": 0.3075345976422347,
       "states": {
-        "UNMAPPED": 1947,
-        "DECOMPILED": 4
+        "UNMAPPED": 1941,
+        "DECOMPILED": 10
       }
     },
     "tags": {
@@ -98,7 +98,7 @@
       "imports": 2,
       "tags": 2,
       "functions": 181,
-      "maturity_pct": 1.6485013623978202
+      "maturity_pct": 2.629427792915531
     },
     {
       "id": "V2B",
