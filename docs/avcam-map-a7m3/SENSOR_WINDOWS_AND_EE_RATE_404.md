@@ -1276,6 +1276,106 @@ to be selected inside the sensor by `0x0001`. The u16 pairs at
 `0x0728`-`0x072b` are the only candidates left in the blocks for a size or
 offset in some unit (for example lines/2 or 8-pixel steps), but nothing here
 supports that.
+(Revised in "Camera mode → driver mode → table column": the pair is a
+vertical start and count in line pairs, with a step.)
+
+### Camera mode → driver mode → table column (2026-12-04, runs `run22A`-`run22D`, stock)
+
+Four stock boots, one movie setting each (the emulated UI stops responding
+after the first STOP, so each setting needs its own boot). Cold boot, SD
+in Slot 2, then the setting, MOVIE, 10 s, STOP. Probes:
+- `0x637b418c` (mode-set method, 8 bytes at `r1`);
+- `0x637b280c` (table writer, `r1` = index);
+- `0x63ced4f2` (`r12` = `&rt_t18[n]`, the descriptor copy, so
+  `n = (r12 − 0x641fece8) / 0x34`);
+- `0x637a4738` (SGC0 block).
+
+[S] The driver mode list `0x63e20978` (47 words) and the timing source
+table `0x63e20f58` (47 × 0x18, the source of `rt_t18`) are parallel arrays
+with the same index. The sensor driver constructor `0x637b2dc0` passes
+both to the same init call `0x637b4a2c`, with the count `0x2f`. The other
+tables it passes are `0x63e1fef8`, `0x63e4e79c`, `0x63e20398`, `0x63e21840`,
+`0x63e20f58 + 0x468` (= `0x63e213c0`, the next 47 × 0x18 table),
+`0x63e22724`, `0x63e4e7a4` and `0x63e20a34`. `tabs22.py` (local) prints
+index, driver mode, column and the `rt_t18` source row side by side. Rows
+with equal H/V share a column: for example indices 30-32 (H1120/V4500) all
+use column 0.
+
+[C] Observed (each line is the first new value after the mode change; all
+probes agree):
+
+| Camera setting | Run | `rt_t18` n | `[r1]` at `0x637b418c` | Index at `0x637b280c` | Column | SGC0 H/V | SGC0 block `+0x30` |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Boot (before live view) | all | 0 | 0x01 | 0 | 11 | 420/2860 | 0x01 |
+| Photo live view (P) | all | 5 | 0x03 | 5 | 7 | 420/2860 | 0x03 |
+| XAVC S HD 60p 50M, REC | `run22A` | 18 | 0x05 | 18 | 17 | 455/2640 | 0x05 |
+| XAVC S HD 24p 50M, REC | `run18A`, `run21B` | 19 | (0x07) | (19) | 17 | 455/3300 | 0x07 |
+| XAVC S HD 120p 100M, REC | `run22C` | 20 | 0x46 | 20 | 17 | 455/1320 | 0x46 |
+| XAVC S 4K 30p 100M, REC | `run22D` | 26 | 0x13 | 26 | 15 | 440/2730 | 0x13 |
+| XAVC S 4K 24p 60M, REC | `run22B` | 28 | 0x1f | 28 | 14 | 525/2860 | 0x1f |
+
+In brackets: the HD 24p row was not probed at `0x637b418c` in these runs. Its
+values are the table entries for n = 19, and they agree with the column 17
+that `run21B` measured.
+
+- [C] In every case the index the driver stores at `[drv + 0x118]` equals the
+  `rt_t18` index that SGC0 uses. There is no translation table: both sides
+  index the same 47-entry set.
+- [C] The SGC0 block byte `+0x30` (listed as open in "Next boundary") is the
+  driver mode number (0x01, 0x03, 0x05, 0x07, 0x13, 0x1f, 0x46).
+- [S] Before the first real mode, `0x637b418c` is called about 4 360 times
+  with mode 0x11. That number is not in `0x63e20978`, so no table pass
+  follows. After that the method is still called once per frame, but it
+  reaches `+ 0xf4` only when the mode changes (`tc` lr is always
+  `0x637b41e5`).
+- [C] After STOP the driver stays in the recording mode (no return to n = 5
+  before the UI stops responding). This agrees with `run21B` (column 17 after
+  STOP).
+- [I] All XAVC S HD rates seen (24p, 60p, 120p) share one sensor column (17).
+  They differ only in the SGC0 VMAX (3300, 2640, 1320). 4K 24p and 4K 30p have
+  their own columns (14 and 15).
+
+#### The `0x0728`-`0x072b` pairs are a vertical window
+
+[S] Table values for the columns that fill the `0x0716`-`0x079f` block.
+`A` = u16 at `0x0728`, `B` = u16 at `0x072a` (little-endian), `k` = byte
+`0x0717` / 2.
+
+| Column | Driver modes | `A` | `B` | `0x0717` | `k` | `A + B·k` | `2·B·k` (rows) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 0, 1, 4 | stills (H1120/H637/H1300) | 59 | 2021 | 2 | 1 | 2080 | 4042 |
+| 2, 3 | 0x35/0x38/0x51, 0x69/0x4f | 605 | 1475 | 2 | 1 | 2080 | 2950 |
+| 6 | 0x45 | 599 | 493 | 6 | 3 | 2078 | 2958 |
+| 14 | 0x1f (4K 24p), 0x89 | 373 | 1706 | 2 | 1 | 2079 | 3412 |
+| 15 | 0x13 (4K 30p) | 665 | 1415 | 2 | 1 | 2080 | 2830 |
+| 16 | 0x4c, 0x4d | 983 | 1097 | 2 | 1 | 2080 | 2194 |
+| 17 | 0x05/0x07/0x46 (HD) | 371 | 569 | 6 | 3 | 2078 | 3414 |
+| 18 | 0x32, 0x33, 0x59 | 977 | 550 | 4 | 2 | 2077 | 2200 |
+
+- [C] `A + B·k` is 2077-2080 in all eleven columns that use the block. A
+  scan of every u16 pair in the table (`pairs22.py`, local) finds no other
+  pair with this property.
+- [I] Reading: `A` is a start position and `B` a count, both in line pairs.
+  `k` is the vertical step (1 = every pair, 2 or 3 = skipping), and the window
+  ends at pair ~2080 in all modes. Under this reading:
+  - stills read 4042 rows, which fits the sensor's ~4024 active rows plus
+    margins;
+  - 4K 24p reads 3412 rows, which fits a full-width 16:9 window
+    (6048 · 9/16 = 3402);
+  - XAVC S HD reads the same 3412-row span (1707 pairs) with a step of 3;
+  - 4K 30p reads 2830 rows, which fits the same 16:9 window with a ~1.2×
+    crop (3412 / 1.2 = 2843). The ~1.2× crop for 4K 30p on this body is
+    outside knowledge, not something read from the firmware.
+- [I] So the vertical readout window does scale with the setting (4K vs HD
+  vs 4K 30p), and it is set by the table, not only by the mode byte `0x0001`.
+  This replaces the earlier reading ("none of these values is a recognisable
+  window size"): the sizes are in line pairs, and they become recognisable
+  only once multiplied by `k`. No horizontal size has been found in the
+  table yet. Column 7 (photo live view) leaves the block at zero, which
+  suggests the block is only used by modes that set it.
+- [S] Other block registers follow the same step: `0x072c` equals `0x0717`,
+  and `0x071e`/`0x0734` are 1/3/5 and `0x0792` is 0x10/0x30/0x22 in the
+  k = 1/3/2 columns.
 
 ## Next boundary
 
@@ -1291,16 +1391,19 @@ supports that.
      `[global + 0x2c]` ≠ 0 branch;
    - the readout window is not readable from the 132 changed registers (see
      above). The `0x003d`-`0x004a` group is the analog gain (see "Registers
-     `0x003d`-`0x004a`: analog gain"). The window is most likely selected
-     inside the sensor by the mode byte `0x0001`. The
+     `0x003d`-`0x004a`: analog gain"). Byte by byte no size is readable;
+     the vertical size is there as line pairs (below). The
      `0x0429`-`0x05d8` and `0x0716`-`0x079f` blocks are columns of the
      per-mode table `0x646f0320` (see "The per-mode register table"); they
-     hold no recognisable size. Open: which driver mode number each camera
-     mode sets (probe `0x637b418c`), and what the `0x0728`-`0x072b` u16 pairs
-     count;
+     hold a vertical window in line pairs (`0x0728` start, `0x072a`
+     count, step `0x0717`/2; see "Camera mode → driver mode → table
+     column"). The driver mode index equals the `rt_t18` index (photo live
+     view 5, HD 18/19/20, 4K 30p 26, 4K 24p 28). Open: a horizontal size,
+     which camera-side code picks `n` for a setting, and what the remaining
+     `0x0429`-`0x05d8` values do;
    - repeat with a taller-window candidate (VMAX 4064 plus window registers)
      only as an emulator experiment; the emulated sensor does not check them.
-   - Block `+0x30` (01/03/05/07) changes with the mode; `+0x0a` (07/05/03)
+   - Block `+0x30` is the driver mode number (run22A-D); `+0x0a` (07/05/03)
      does not separate modes 18 and 19.
 2. Find the function that indexes the record table (`0x63e0a318 + n * 0x540`)
    and map `n` to the movie/still modes; the `0xfc0bxxxx` writers are the first
