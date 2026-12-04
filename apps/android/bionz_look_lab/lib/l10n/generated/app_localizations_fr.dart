@@ -3021,6 +3021,17 @@ class AppLocalizationsFr extends AppLocalizations {
       'Ce WiFiSync ne peut pas envoyer les photos de la liste de la carte. Il faut la version avec le catalogue de la carte.';
 
   @override
+  String cardGoneFromCamera(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count photos ne sont plus sur l\'appareil.',
+      one: '1 photo n\'est plus sur l\'appareil.',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get editorFetchingFull =>
       'Récupération de la photo complète depuis l\'appareil. L\'export démarre dès son arrivée.';
 

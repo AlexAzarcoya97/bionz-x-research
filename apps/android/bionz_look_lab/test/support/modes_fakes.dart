@@ -105,6 +105,8 @@ SyncSnapshot modesSnapshot({
   double progress = 0,
   int queueLen = 0,
   CardSyncProgress? cardSync,
+  int cardCheckedAtMs = 0,
+  int cardGone = 0,
 }) => SyncSnapshot(
   serviceRunning: true,
   connectionState: connected ? 'Connected' : 'Waiting (4000 ms)',
@@ -123,6 +125,8 @@ SyncSnapshot modesSnapshot({
   activeFile: activeFile,
   progress: progress,
   queueLen: queueLen,
+  cardCheckedAtMs: cardCheckedAtMs,
+  cardGone: cardGone,
   cardSync:
       cardSync ??
       CardSyncProgress(

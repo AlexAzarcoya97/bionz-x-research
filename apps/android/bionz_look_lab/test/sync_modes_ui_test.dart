@@ -35,6 +35,18 @@ Future<void> _gallery(WidgetTester tester) async {
 
 Finder _photo(int n) => find.byKey(ValueKey('card:100MSDCF/DSC0$n'));
 
+/// The owner's camera test of 04/12: a WiFiSync without a catalog, and the
+/// card list a catalog build left on the phone. Only what its queue lists
+/// can be downloaded; the rest says why, never "downloading" for ever.
+List<CardFile> _noCatalogCard() => [
+  cardFile(1850, 'ARW', baseline: false, queued: true),
+  cardFile(1849, 'ARW'),
+  cardFile(1848, 'JPG', preview: false),
+  cardFile(1847, 'ARW', queued: true),
+  cardFile(1847, 'JPG'),
+  cardFile(1844, 'ARW', downloaded: true),
+];
+
 void _expectAsked(
   ModesSyncBridge bridge,
   List<String> keys, {
@@ -429,6 +441,57 @@ void main() {
     expect(bridge.asked, isEmpty, reason: 'on the phone: nothing to fetch');
   });
 
+  /// The owner's camera test of 04/12: photos deleted on the camera while
+  /// it synced stayed in the gallery. A pull at the top looks at the camera
+  /// again; the photos it no longer has leave "on the camera".
+  testWidgets('a pull looks at the camera again, deleted photos leave', (
+    tester,
+  ) async {
+    final bridge = _PullBridge(
+      snapshot: modesSnapshot(catalog: false),
+      card: _noCatalogCard(),
+    );
+    bridge.after = [
+      for (final f in _noCatalogCard())
+        if (f.name != 'DSC01850.ARW') f,
+    ];
+    await _pump(tester, bridge);
+    await _gallery(tester);
+    expect(_photo(1850), findsOneWidget);
+    await tester.fling(
+      find.byType(CustomScrollView).first,
+      const Offset(0, 400),
+      1000,
+    );
+    await tester.pumpAndSettle();
+    expect(bridge.pulls, 1);
+    expect(find.text('1 photo is no longer on the camera.'), findsOneWidget);
+    expect(_photo(1850), findsNothing);
+    expect(_photo(1847), findsOneWidget);
+    expect(bridge.asked, isEmpty, reason: 'nothing downloaded, nothing sent');
+  });
+
+  testWidgets('a pull with the camera away says so and asks nothing', (
+    tester,
+  ) async {
+    final bridge = _PullBridge(snapshot: modesSnapshot(connected: false));
+    await _pump(tester, bridge);
+    await _gallery(tester);
+    await tester.fling(
+      find.byType(CustomScrollView).first,
+      const Offset(0, 400),
+      1000,
+    );
+    await tester.pumpAndSettle();
+    expect(bridge.pulls, 0);
+    expect(
+      find.text(
+        'The camera is not connected yet. The app keeps looking for it.',
+      ),
+      findsOneWidget,
+    );
+  });
+
   testWidgets('a WiFiSync without a catalog is said in one plain line', (
     tester,
   ) async {
@@ -452,24 +515,12 @@ void main() {
     );
   });
 
-  /// The owner's camera test of 04/12: a WiFiSync without a catalog, and the
-  /// card list a catalog build left on the phone. Only what its queue lists
-  /// can be downloaded; the rest says why, never "downloading" for ever.
-  List<CardFile> noCatalogCard() => [
-    cardFile(1850, 'ARW', baseline: false, queued: true),
-    cardFile(1849, 'ARW'),
-    cardFile(1848, 'JPG', preview: false),
-    cardFile(1847, 'ARW', queued: true),
-    cardFile(1847, 'JPG'),
-    cardFile(1844, 'ARW', downloaded: true),
-  ];
-
   testWidgets('without a catalog, Download only for what the queue lists', (
     tester,
   ) async {
     final bridge = ModesSyncBridge(
       snapshot: modesSnapshot(catalog: false),
-      card: noCatalogCard(),
+      card: _noCatalogCard(),
     );
     await _pump(tester, bridge);
     await _gallery(tester);
@@ -512,7 +563,7 @@ void main() {
   ) async {
     final bridge = ModesSyncBridge(
       snapshot: modesSnapshot(catalog: false),
-      card: noCatalogCard(),
+      card: _noCatalogCard(),
     );
     await _pump(tester, bridge);
     await _gallery(tester);
@@ -531,7 +582,7 @@ void main() {
     (tester) async {
       final bridge = ModesSyncBridge(
         snapshot: modesSnapshot(catalog: false),
-        card: noCatalogCard(),
+        card: _noCatalogCard(),
       );
       await _pump(tester, bridge);
       await _gallery(tester);
@@ -555,7 +606,7 @@ void main() {
   ) async {
     final bridge = ModesSyncBridge(
       snapshot: modesSnapshot(catalog: false, downloading: true, queueLen: 179),
-      card: noCatalogCard(),
+      card: _noCatalogCard(),
     );
     await _pump(tester, bridge);
     await _gallery(tester);
@@ -585,5 +636,23 @@ class _ThumbBridge extends ModesSyncBridge {
   Future<Uint8List?> loadPhotoThumbnail(String dcfName) {
     thumbs.add(dcfName);
     return super.loadPhotoThumbnail(dcfName);
+  }
+}
+
+/// "Sync now" from a pull: the camera is looked at again, and [after] is
+/// the card it then has.
+class _PullBridge extends ModesSyncBridge {
+  _PullBridge({super.snapshot, super.card});
+
+  int pulls = 0;
+  List<CardFile>? after;
+
+  @override
+  Future<void> syncNow() async {
+    pulls++;
+    final now = after;
+    final gone = now == null ? 0 : card.length - now.length;
+    if (now != null) card = now;
+    emit(modesSnapshot(catalog: false, cardCheckedAtMs: 1, cardGone: gone));
   }
 }

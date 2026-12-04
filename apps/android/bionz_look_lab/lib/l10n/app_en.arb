@@ -951,6 +951,8 @@
   "@cardReading": {"placeholders": {"count": {"type": "int"}}},
   "cardNoCatalog": "This WiFiSync has no card catalog: you get a preview of each photo it sends, and the full file when you ask.",
   "cardNeedsCatalog": "This WiFiSync can't send photos from the card list. It needs the version with the card catalog.",
+  "cardGoneFromCamera": "{count, plural, =1{1 photo is no longer on the camera.} other{{count} photos are no longer on the camera.}}",
+  "@cardGoneFromCamera": {"placeholders": {"count": {"type": "int"}}},
   "editorFetchingFull": "Getting the full photo from the camera. The export starts as soon as it arrives.",
   "dlPausedNote": "Full files wait. Previews still arrive.",
   "syncStepFailed": "Something failed: {error}. The app tries again.",

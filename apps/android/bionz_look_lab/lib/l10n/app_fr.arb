@@ -775,6 +775,7 @@
   "cardReading": "{count, plural, =0{Lecture de la carte de l'appareil…} =1{Lecture de la carte de l'appareil\u00a0: 1 photo trouvée} other{Lecture de la carte de l'appareil\u00a0: {count} photos trouvées}}",
   "cardNoCatalog": "Ce WiFiSync n'a pas de catalogue de la carte\u00a0: vous recevez un aperçu de chaque photo qu'il envoie, et le fichier complet quand vous le demandez.",
   "cardNeedsCatalog": "Ce WiFiSync ne peut pas envoyer les photos de la liste de la carte. Il faut la version avec le catalogue de la carte.",
+  "cardGoneFromCamera": "{count, plural, =1{1 photo n'est plus sur l'appareil.} other{{count} photos ne sont plus sur l'appareil.}}",
   "editorFetchingFull": "Récupération de la photo complète depuis l'appareil. L'export démarre dès son arrivée.",
   "dlPausedNote": "Les fichiers complets attendent. Les aperçus continuent d'arriver.",
   "syncStepFailed": "Un problème\u00a0: {error}. L'app réessaie.",

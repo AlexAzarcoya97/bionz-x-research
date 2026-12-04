@@ -48,7 +48,12 @@ class GalleryTab extends StatelessWidget {
     this.onCardPhotoLongPress,
     this.onDownloadCardPhotos,
     this.downloads,
+    this.onRefresh,
   });
+
+  /// A pull at the top: the camera is looked at again (photos deleted on
+  /// it leave "on the camera"); the spinner stays until the future ends.
+  final Future<void> Function()? onRefresh;
 
   /// The camera whose card [cardPhotos] are.
   final String? cardCameraId;
@@ -139,7 +144,11 @@ class GalleryTab extends StatelessWidget {
           onTap: () => onOpenPhoto(f),
           onLongPress: () => onPhotoActions(f),
         );
-        return CustomScrollView(
+        final view = CustomScrollView(
+          // A pull works even when the photos fill less than the screen.
+          physics: onRefresh == null
+              ? null
+              : const AlwaysScrollableScrollPhysics(),
           slivers: [
             SliverPadding(
               padding: EdgeInsets.fromLTRB(side, Space.sm, side, Space.md),
@@ -355,6 +364,13 @@ class GalleryTab extends StatelessWidget {
                 ),
               ),
           ],
+        );
+        final refresh = onRefresh;
+        if (refresh == null) return view;
+        return RefreshIndicator(
+          key: const ValueKey('galleryRefresh'),
+          onRefresh: refresh,
+          child: view,
         );
       },
     );

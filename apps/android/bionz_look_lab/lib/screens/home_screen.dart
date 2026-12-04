@@ -635,6 +635,34 @@ class _HomeScreenState extends State<HomeScreen> {
       ..showSnackBar(SnackBar(content: Text(text)));
   }
 
+  /// A pull on the gallery: the camera is looked at again whole (its
+  /// catalog read again, or each file of its queue), and photos deleted on
+  /// it leave "on the camera"; nothing on the phone is touched. The spinner
+  /// stays until that look ends, 30 s at most.
+  Future<void> _refreshCamera() async {
+    final l = context.l10n;
+    if (!_cameraReachable) {
+      _showMessage(l.syncNowNotConnected);
+      return;
+    }
+    final since = _snapshot.cardCheckedAtMs;
+    final looked = widget.bridge.events
+        .firstWhere(
+          (s) =>
+              s.cardCheckedAtMs > since ||
+              !s.serviceRunning ||
+              s.connectionState != 'Connected',
+        )
+        .timeout(const Duration(seconds: 30), onTimeout: () => _snapshot);
+    await widget.bridge.syncNow();
+    final s = await looked;
+    if (!mounted) return;
+    if (s.cardCheckedAtMs > since && s.cardGone > 0) {
+      _showMessage(l.cardGoneFromCamera(s.cardGone));
+    }
+    _refreshCard();
+  }
+
   /// A camera tile: its preview opens in the editor (which moves to the full
   /// file when that arrives); without a preview there is nothing to open yet.
   void _openCameraItem(CameraQueueItem item) {
@@ -950,6 +978,7 @@ class _HomeScreenState extends State<HomeScreen> {
           onCardPhotoLongPress: _cardPhotoActions,
           onDownloadCardPhotos: _downloadCardPhotos,
           downloads: _downloads,
+          onRefresh: _refreshCamera,
         );
       case 3:
         return ModsTab(controller: _mods);

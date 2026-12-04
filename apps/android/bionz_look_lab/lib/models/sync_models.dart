@@ -192,6 +192,8 @@ class SyncSnapshot {
     this.measuredRate = 0,
     this.cardFailed = const [],
     this.movedAtMs,
+    this.cardCheckedAtMs = 0,
+    this.cardGone = 0,
     this.logs = const [],
   });
 
@@ -299,6 +301,14 @@ class SyncSnapshot {
   /// not said (an older service).
   final int? movedAtMs;
 
+  /// When the camera was last looked at again whole (its catalog read
+  /// again, or each file of its queue), in epoch milliseconds; 0: not yet.
+  /// A pull on the gallery waits for it to move.
+  final int cardCheckedAtMs;
+
+  /// Photos that look found no longer on the camera.
+  final int cardGone;
+
   /// How long after the last move the sync still counts as moving.
   static const movingWindow = Duration(seconds: 10);
 
@@ -386,6 +396,8 @@ class SyncSnapshot {
           : const CardSyncProgress(),
       measuredRate: (map['measuredRate'] as num?)?.toDouble() ?? 0,
       movedAtMs: (map['movedAtMs'] as num?)?.toInt(),
+      cardCheckedAtMs: (map['cardCheckedAtMs'] as num?)?.toInt() ?? 0,
+      cardGone: (map['cardGone'] as num?)?.toInt() ?? 0,
       cardFailed: (map['cardFailed'] as List<dynamic>? ?? const [])
           .map((e) => e.toString())
           .toList(growable: false),

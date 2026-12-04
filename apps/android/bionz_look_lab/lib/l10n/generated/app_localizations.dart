@@ -4663,6 +4663,12 @@ abstract class AppLocalizations {
   /// **'This WiFiSync can\'t send photos from the card list. It needs the version with the card catalog.'**
   String get cardNeedsCatalog;
 
+  /// No description provided for @cardGoneFromCamera.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 photo is no longer on the camera.} other{{count} photos are no longer on the camera.}}'**
+  String cardGoneFromCamera(int count);
+
   /// No description provided for @editorFetchingFull.
   ///
   /// In en, this message translates to:
