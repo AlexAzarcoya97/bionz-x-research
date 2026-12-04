@@ -161,21 +161,21 @@
           "title": "Open Gate 3:2 (Sensor Stage)",
           "filename": "OpenGateSensor.mod",
           "summary": "3-tier 3:2 sensor gate (5.1K True 4K 5064x3376, 6K Reg01 6000x4000, or Full-FOV 1996x1332) into stock 3840x2160 / 1920x1080.",
-          "details": "SMOD v2 + SMNU submenu sensor stage: defaults to 5.1K True 4K (unbinned Mode 16/17 5064x3376 @ 24p/25p & Mode 15 4140x2760 @ 30p with FE <= 3445), plus experimental 6K Reg01 Full (reg 0x0001=0x40 + 6000x4000 + S-Ele crash guard) and Full-FOV 2K (Mode 10 1996x1332), leaving DMM/VPI/DVENC/libmpr stock.",
+          "details": "SMOD v2 + SMNU submenu sensor stage: defaults to 5.1K True 4K (unbinned Mode 16/17 5064x3376 @ 24p/25p & Mode 15 4140x2760 @ 30p with FE <= 3445), plus experimental 6K Reg01 Full (reg 0x0001=0x40 + 6000x4000) and Full-FOV 2K (Mode 10 1996x1332), leaving DMM/VPI/DVENC/libmpr stock.",
           "status": "experimental",
           "target_note": "ILCE-6400 (FW 2.00) · QEMU/Unicorn Verified",
           "persistence": "ram_only",
           "exclusive_group": "open_gate",
           "requires_ack": true,
-          "warning": "Emulator-verified (Unicorn + live sony-a6400 QEMU). Defaults to 5.1K True 4K (5064x3376 unbinned 3:2 in stock 16:9 container). Test this stage before Full.",
+          "warning": "Emulator-verified (Unicorn + live sony-a6400 QEMU). Defaults to 5.1K True 4K (5064x3376 unbinned 3:2 in stock 16:9 container). Test this stage before Full. HD routing is experimental and off by default; a failing setting reboots the camera.",
           "unavailable_reason": "Missing OpenGateSensor.mod",
           "default_enabled": false,
           "translations": {
             "fr": {
               "summary": "Fenêtre capteur 3:2 à trois niveaux (5.1K True 4K 5064x3376, 6K Reg01 6000x4000 ou Full-FOV 1996x1332) dans les formats d'origine 3840x2160 / 1920x1080.",
-              "details": "Étape capteur SMOD v2 avec sous-menu SMNU : 5.1K True 4K par défaut (Mode 16/17 sans binning 5064x3376 en 24p/25p et Mode 15 4140x2760 en 30p avec FE <= 3445), plus 6K Reg01 Full expérimental (reg 0x0001=0x40 + 6000x4000 + protection anti-plantage S-Ele) et Full-FOV 2K (Mode 10 1996x1332), en laissant DMM/VPI/DVENC/libmpr d'origine.",
+              "details": "Étape capteur SMOD v2 avec sous-menu SMNU : 5.1K True 4K par défaut (Mode 16/17 sans binning 5064x3376 en 24p/25p et Mode 15 4140x2760 en 30p avec FE <= 3445), plus 6K Reg01 Full expérimental (reg 0x0001=0x40 + 6000x4000) et Full-FOV 2K (Mode 10 1996x1332), en laissant DMM/VPI/DVENC/libmpr d'origine.",
               "target_note": "ILCE-6400 (FW 2.00) · vérifié sous QEMU/Unicorn",
-              "warning": "Vérifié en émulateur (Unicorn + QEMU sony-a6400 en direct). 5.1K True 4K par défaut (5064x3376 3:2 sans binning dans le conteneur 16:9 d'origine). Testez cette étape avant Full.",
+              "warning": "Vérifié en émulateur (Unicorn + QEMU sony-a6400 en direct). 5.1K True 4K par défaut (5064x3376 3:2 sans binning dans le conteneur 16:9 d'origine). Testez cette étape avant Full. Le routage HD est expérimental et désactivé par défaut ; un réglage qui échoue redémarre l'appareil.",
               "unavailable_reason": "Fichier OpenGateSensor.mod manquant"
             }
           }
@@ -185,21 +185,21 @@
           "title": "Open Gate 3:2 (5.1K / 6K / Full-FOV -> 3240x2160 + Submenu)",
           "filename": "OpenGate32.mod",
           "summary": "3-tier 3:2 Open Gate Movie recording (5.1K True 4K 5064x3376, 6K Reg01 6000x4000, Full-FOV 2K) -> 3240x2160 / 1620x1080.",
-          "details": "SMOD v2 + 4-row SMNU submenu mod: defaults to 5.1K True 4K (17.1 MP 5064x3376 @ 24p/25p & 11.4 MP 4140x2760 @ 30p supersampled into 3240x2160 with stock FE <= 3445), plus 6K Reg01 Full (reg 0x0001=0x40 + 6000x4000 + S-Ele crash guard) and Full-FOV 2K (Mode 10 1996x1332), synchronized across DMM/VPI/DVENC/libmpr.",
+          "details": "SMOD v2 + 4-row SMNU submenu mod: defaults to 5.1K True 4K (17.1 MP 5064x3376 @ 24p/25p & 11.4 MP 4140x2760 @ 30p supersampled into 3240x2160 with stock FE <= 3445), plus 6K Reg01 Full (reg 0x0001=0x40 + 6000x4000) and Full-FOV 2K (Mode 10 1996x1332), synchronized across DMM/VPI/DVENC/libmpr.",
           "status": "experimental",
           "target_note": "ILCE-6400 (FW 2.00) · QEMU/Unicorn Verified",
           "persistence": "ram_only",
           "exclusive_group": "open_gate",
           "requires_ack": true,
-          "warning": "Emulator-verified (Unicorn + live sony-a6400 QEMU). Defaults to 5.1K True 4K (5064x3376 -> 3240x2160 3:2). Verify Sensor Stage first.",
+          "warning": "Emulator-verified (Unicorn + live sony-a6400 QEMU). Defaults to 5.1K True 4K (5064x3376 -> 3240x2160 3:2). Verify Sensor Stage first. HD routing is experimental and off by default; a failing setting reboots the camera.",
           "unavailable_reason": "Missing OpenGate32.mod",
           "default_enabled": false,
           "translations": {
             "fr": {
               "summary": "Enregistrement vidéo Open Gate 3:2 à trois niveaux (5.1K True 4K 5064x3376, 6K Reg01 6000x4000, Full-FOV 2K) -> 3240x2160 / 1620x1080.",
-              "details": "Mod SMOD v2 avec sous-menu SMNU de 4 lignes : 5.1K True 4K par défaut (17,1 MP 5064x3376 en 24p/25p et 11,4 MP 4140x2760 en 30p suréchantillonnés en 3240x2160 avec le FE <= 3445 d'origine), plus 6K Reg01 Full (reg 0x0001=0x40 + 6000x4000 + protection anti-plantage S-Ele) et Full-FOV 2K (Mode 10 1996x1332), synchronisés entre DMM/VPI/DVENC/libmpr.",
+              "details": "Mod SMOD v2 avec sous-menu SMNU de 4 lignes : 5.1K True 4K par défaut (17,1 MP 5064x3376 en 24p/25p et 11,4 MP 4140x2760 en 30p suréchantillonnés en 3240x2160 avec le FE <= 3445 d'origine), plus 6K Reg01 Full (reg 0x0001=0x40 + 6000x4000) et Full-FOV 2K (Mode 10 1996x1332), synchronisés entre DMM/VPI/DVENC/libmpr.",
               "target_note": "ILCE-6400 (FW 2.00) · vérifié sous QEMU/Unicorn",
-              "warning": "Vérifié en émulateur (Unicorn + QEMU sony-a6400 en direct). 5.1K True 4K par défaut (5064x3376 -> 3240x2160 3:2). Vérifiez d'abord l'étape capteur (Sensor Stage).",
+              "warning": "Vérifié en émulateur (Unicorn + QEMU sony-a6400 en direct). 5.1K True 4K par défaut (5064x3376 -> 3240x2160 3:2). Vérifiez d'abord l'étape capteur (Sensor Stage). Le routage HD est expérimental et désactivé par défaut ; un réglage qui échoue redémarre l'appareil.",
               "unavailable_reason": "Fichier OpenGate32.mod manquant"
             }
           }
@@ -363,13 +363,13 @@
           "title": "Open Gate 3:2 (Sensor Stage)",
           "filename": "OpenGateSensor.mod",
           "summary": "3-tier 3:2 sensor gate (5.1K True 4K 5064x3376, 6K Reg01 6000x4000, or Full-FOV 1996x1332) into stock 3840x2160 / 1920x1080.",
-          "details": "ILCE-6400A 1.01 SMOD v2 + SMNU sensor stage: defaults to 5.1K True 4K (unbinned Mode 16/17 5064x3376 @ 24p/25p & Mode 15 4140x2760 @ 30p with FE <= 3445), plus experimental 6K Reg01 Full (reg 0x0001=0x40 + 6000x4000 + S-Ele crash guard) and Full-FOV 2K (Mode 10 1996x1332), leaving DMM/VPI/DVENC/libmpr stock.",
+          "details": "ILCE-6400A 1.01 SMOD v2 + SMNU sensor stage: defaults to 5.1K True 4K (unbinned Mode 16/17 5064x3376 @ 24p/25p & Mode 15 4140x2760 @ 30p with FE <= 3445), plus experimental 6K Reg01 Full (reg 0x0001=0x40 + 6000x4000) and Full-FOV 2K (Mode 10 1996x1332), leaving DMM/VPI/DVENC/libmpr stock.",
           "status": "experimental",
           "target_note": "ILCE-6400A (FW 1.01) · Unicorn Verified",
           "persistence": "ram_only",
           "exclusive_group": "open_gate",
           "requires_ack": true,
-          "warning": "Emulator-verified. Defaults to 5.1K True 4K (5064x3376 unbinned 3:2 in stock 16:9 container, avoiding E0728 Lost CAMOUT_V). Test first.",
+          "warning": "Emulator-verified. Defaults to 5.1K True 4K (5064x3376 unbinned 3:2 in stock 16:9 container, avoiding E0728 Lost CAMOUT_V). Test first. HD routing is experimental and off by default; a failing setting reboots the camera.",
           "unavailable_reason": "Missing OpenGateSensor.mod",
           "default_enabled": false,
           "translations": {}
@@ -379,13 +379,13 @@
           "title": "Open Gate 3:2 (5.1K / 6K / Full-FOV -> 3240x2160 + Submenu)",
           "filename": "OpenGate32.mod",
           "summary": "3-tier 3:2 Open Gate Movie recording (5.1K True 4K 5064x3376, 6K Reg01 6000x4000, Full-FOV 2K) -> 3240x2160 / 1620x1080.",
-          "details": "Full SMOD v2 + 4-row SMNU submenu port for ILCE-6400A 1.01: defaults to 5.1K True 4K (5064x3376 @ 24p/25p & 4140x2760 @ 30p -> 3240x2160), plus 6K Reg01 Full (reg 0x0001=0x40 + 6000x4000 + S-Ele crash guard) and Full-FOV 2K (Mode 10 1996x1332), synchronized across DMM/VPI/DVENC/libmpr.",
+          "details": "Full SMOD v2 + 4-row SMNU submenu port for ILCE-6400A 1.01: defaults to 5.1K True 4K (5064x3376 @ 24p/25p & 4140x2760 @ 30p -> 3240x2160), plus 6K Reg01 Full (reg 0x0001=0x40 + 6000x4000) and Full-FOV 2K (Mode 10 1996x1332), synchronized across DMM/VPI/DVENC/libmpr.",
           "status": "experimental",
           "target_note": "ILCE-6400A (FW 1.01) · Unicorn Verified",
           "persistence": "ram_only",
           "exclusive_group": "open_gate",
           "requires_ack": true,
-          "warning": "Emulator-verified. Defaults to 5.1K True 4K (5064x3376 -> 3240x2160 3:2) and restores stock on OFF. Verify Sensor Stage first.",
+          "warning": "Emulator-verified. Defaults to 5.1K True 4K (5064x3376 -> 3240x2160 3:2) and restores stock on OFF. Verify Sensor Stage first. HD routing is experimental and off by default; a failing setting reboots the camera.",
           "unavailable_reason": "Missing OpenGate32.mod",
           "default_enabled": false,
           "translations": {}

@@ -13,7 +13,7 @@ reviewed = "2026-12-01"
 deep_reviewed = ["E0521", "E0522:qemu", "E0524:reproducible", "E0525:qemu", "E0526:qemu", "E0527:real", "E0527:task43",
   "E0528", "E0529", "E0530:qemu", "E0531", "E0532:qemu", "E0533:qemu", "E0534:qemu", "E0535-E0544",
   "E0549-E0551", "E0553", "E0557", "E0561", "E0563-E0569", "E0571-E0574", "E0591",
-  "E0614-E0618", "E0636", "E0637", "E0638-E0642", "E0644", "E0650", "E0651", "E0652", "E0665", "E0700", "E0705", "E0706", "E0715", "E0729", "E0757:dfe", "E0785", "E0786", "E0789:qemu-f01", "E0791", "E0812:ilce-7rm4a", "E0813:ilce-7rm4a", "E0816", "E0817:qemu-iif1", "E0819", "E0820:ilce-7rm4a", "E0820:qemu-pc-remote", "E0821"]
+  "E0614-E0618", "E0636", "E0637", "E0638-E0642", "E0644", "E0650", "E0651", "E0652", "E0665", "E0700", "E0705", "E0706", "E0715", "E0729", "E0757:dfe", "E0785", "E0786", "E0789:qemu-f01", "E0791", "E0812:ilce-7rm4a", "E0813:ilce-7rm4a", "E0816", "E0817:qemu-iif1", "E0819", "E0820:ilce-7rm4a", "E0820:qemu-pc-remote", "E0821", "E0822:ilce-7rm4a", "E0823:ilce-7rm4a", "E0824:ilce-7rm4a", "E0825:ilce-7rm4a", "E0827"]
 records = [
   "E0791",
   "E0789:qemu-f01",
@@ -493,6 +493,13 @@ records = [
   "E0820:ilce-7rm4a",
   "E0820:qemu-pc-remote",
   "E0821",
+  "E0822:ilce-7rm4a",
+  "E0823:ilce-7rm4a",
+  "E0824:ilce-7rm4a",
+  "E0825:keypad",
+  "E0826:lvq",
+  "E0825:ilce-7rm4a",
+  "E0827",
   "E2005",
   "E2006",
   "E2007",
@@ -2947,8 +2954,8 @@ evidence = ["E1973"]
 id = "C216"
 entities = ["qemu.board", "qemu.display"]
 status = "verified-offline"
-text = "Opt-in Cxd90045RcrawIdtState DDR-B (0x80000000..0xBF800000, pure physical rcraw_pa_valid()) cRAW2 compression, synchronous idtsa ch2-ch4 completion, and CAIF 2000 us inter-message spacing with sony_a6400_sm_in_pulse deferral enable offline WBI RAW+JPEG capture+reopen (DSC00001.ARW 6048x4024 + DSC00001.JPG 6000x4000, after_shutter settle_s=20.0, MAE=6.104 <= 12; 148 tests, 0 failures, 3 skipped; rebuilt qemu-system-arm 46c4e9f2...) while preserving L0105/L0108/L0128b default-machine baselines."
-evidence = ["E0789:qemu-f01"]
+text = "Opt-in Cxd90045RcrawIdtState DDR-B (0x80000000..0xBF800000, pure physical rcraw_pa_valid()) cRAW2 compression, synchronous idtsa ch2-ch4 completion, and CAIF 2000 us inter-message spacing with sony_a6400_sm_in_pulse deferral enable offline WBI RAW+JPEG capture+reopen (DSC00001.ARW 6048x4024 + DSC00001.JPG 6000x4000, after_shutter settle_s=20.0, MAE=6.104 <= 12; 148 tests, 0 failures, 3 skipped; rebuilt qemu-system-arm 46c4e9f2...) while preserving L0105/L0108/L0128b default-machine baselines. E0822: this verified the ARW file and geometry, not its pixels; until E0822 the strip decoded to noise, because the ARW strip is the FE AIF cRAW2 buffer (not CompressRaw output) and the model filled it with 16-bit values (C8862)."
+evidence = ["E0789:qemu-f01", "E0822:ilce-7rm4a"]
 
 [[claim]]
 id = "C973"
@@ -5748,8 +5755,8 @@ id = "F01"
 title = "Stock playback, still capture and remaining controls in QEMU"
 state = "open"
 entities = ["qemu.board", "qemu.display"]
-evidence = ["E0591", "E0650", "E0651", "E0652", "E0715", "E0785", "E0786", "E0789:qemu-f01", "E0821"]
-next = "Stock WBI 2a playback, 2b Format, 2c JPEG and RAW+JPEG capture+reopen, and 2d XAVC S movie are verified offline, and both pre-CamPig1 CAIF/idtsa timing races are fixed; the kernel Oopses E0789 left open are reattributed by E0821 (osal_uipc/free_cb: the CAIF frame-length overrun, now padded by default; nfc_rsrc_event_/__migrate_enable: the NFC RF-detect deadline of E9278, now set by build_wbi_env); remaining F01 work covers additional modes/controls and residual multi-run capture stress flakiness."
+evidence = ["E0591", "E0650", "E0651", "E0652", "E0715", "E0785", "E0786", "E0789:qemu-f01", "E0821", "E0822:ilce-7rm4a"]
+next = "Stock WBI 2a playback, 2b Format, 2c JPEG and RAW+JPEG capture+reopen (ARW pixels decode to the model's bars since E0822), and 2d XAVC S movie are verified offline, and both pre-CamPig1 CAIF/idtsa timing races are fixed; the kernel Oopses E0789 left open are reattributed by E0821 (osal_uipc/free_cb: the CAIF frame-length overrun, now padded by default; nfc_rsrc_event_/__migrate_enable: the NFC RF-detect deadline of E9278, now set by build_wbi_env); remaining F01 work covers additional modes/controls and residual multi-run capture stress flakiness."
 
 [[hazard]]
 id = "H01"
@@ -6881,8 +6888,8 @@ evidence = ["E0813:ilce-7rm4a"]
 id = "C818"
 entities = ["qemu.a7rm4a-boot"]
 status = "open"
-text = "Still open after E0820: a card present at cold boot was not re-tested with the live-view prerequisites; and the code that reads sub-micro slot A byte 2 bits 4 and 6 on this body is not identified (the link-mode-1 decoder 0x63AAD9F0 is idle, mode 0 at run time). Resolved by E0816: the missing card writes at insertion (the capture pipeline, not the card path) and slot 2 detection (byte 2 bit 6). Resolved by E0819: the capture front end (STILL_CAPTURE, FE_DMAC_POLL and the IIF1 model). Resolved by E0820: the missing file write (a full press writes DCIM/100MSDCF/DSC00001.JPG with the ZMA1 JPEG options, the PRC model, the tanz_sort full-frame bound and caif-capture-sync)."
-evidence = ["E0813:ilce-7rm4a", "E0816", "E0819", "E0820:ilce-7rm4a"]
+text = "Still open after E0823: the code that reads sub-micro slot A byte 2 bits 4 and 6 on this body is not identified (the link-mode-1 decoder 0x63AAD9F0 is idle, mode 0 at run time). Resolved by E0816: the missing card writes at insertion (the capture pipeline, not the card path) and slot 2 detection (byte 2 bit 6). Resolved by E0819: the capture front end (STILL_CAPTURE, FE_DMAC_POLL and the IIF1 model). Resolved by E0820: the missing file write (a full press writes DCIM/100MSDCF/DSC00001.JPG with the ZMA1 JPEG options, the PRC model, the tanz_sort full-frame bound and caif-capture-sync). Resolved by E0823: a card present at cold boot (attached to pcie-sd0 from QEMU start, with the E0820 recipe) is read after the update notice and a full press writes DSC00001.JPG."
+evidence = ["E0813:ilce-7rm4a", "E0816", "E0819", "E0820:ilce-7rm4a", "E0823:ilce-7rm4a"]
 
 [[claim]]
 id = "C820"
@@ -6959,6 +6966,62 @@ entities = ["qemu.board", "qemu.submicro"]
 status = "verified-offline"
 text = "ILCE-6400 2.00 av-cam has the ILCE-7RM4A CAIF receive code at -0x45F8C (SIO read called at 0x63A5C7EA into 0x63A5C43C; overrunning copy stores 0x63A5B93C, 0x63A5B966, 0x63A5B96C) and an osal_uipc.ko whose allocator differs only by 4- or 8-byte function shifts, so the model's 20 B (3,0) and 14 B (3,12) capture frames overrun the fblock pool here too. F01 JPEG captures with NFC_RFDET_IDLE=1 under a passive allocator-mirroring TCG plugin: without the change 5/5 overran, 4/5 corrupted the free list, 2/5 stalled with no file and 2/5 Oopsed in osal_uipc after the press (PC 0xa5a5a5a4 / LR free_cb+0x29c, the E0789 f01-raw-jpeg-review signature; osal_lock <- vpool_alloc); with the frames sent as 24 B 0 overruns, 0 Oopses and a valid JPG in 5/5 (caif-capture-sync=on), 6/6 (lengths only, timing default) and 6/6 (this change), and 3/3 without the plugin. With CAIF_FRAME_PAD=0 on the final build the overrun returned (3/3 under the plugin) and a plugin-free run Oopsed with PC __k_is_user_cb+0x10/0x3c <- free_cb in uipc_dumper (the E0789 f01-raw-jpeg-final PC). ILCE-7RM4A E0820 recipe on the final build: 2/2 JPG, pool intact. caif-frame-pad, a startup property now default on (CAIF_FRAME_PAD=0 reproduces the overrun), carries the padding for every body. E0789's nfc_rsrc_event_/__migrate_enable Oopses are E9278's NFC deadline, not this cause. The real frame lengths are not known."
 evidence = ["E0821"]
+
+[[claim]]
+id = "C8862"
+entities = ["qemu.board", "qemu.a7rm4a-boot"]
+status = "verified-offline"
+text = "In a RAW+JPEG still capture on ILCE-6400 2.00 and ILCE-7RM4A 1.13 the ARW strip (ARW 2.3, Compression 32767) is the FE AIF cRAW2 buffer: 1 byte per pixel, row pitch = RAW width, 1 MiB-aligned base (ILCE-6400 6048 x 4024 at 0x96000000; ILCE-7RM4A 9600 x 6376 at 0x8EC00000), written through several still channels on the same buffer (whole frame or halves, vertical stripes at 32-byte offsets, every 3rd or 5th row). RCRAW CompressRaw (0xF3030000) executes no command during these captures. The model wrote 16-bit Bayer bars per channel (and skipped channels over 6000 lines), so the ARWs decoded to noise (LibRaw: 45 and 54 distinct values). The FE AIF model now records the frame of each buffer at every frame event (from the channel with the most lines, then the smallest pitch) and fills every still channel that starts inside a recorded frame by address from one cRAW2 image of eight RGGB colour bars (black 512, bar level 12116 through the 0x7010 tone curve 8000/10400/12900/14100 both bodies write). RAW+JPEG captures on both bodies then write ARWs that LibRaw 0.22.2 decodes to the bars with every pixel 512 or 12116, matching the camera JPG. The image is synthetic; the purpose of the ILCE-7RM4A's second buffer at 0x8B000000 is not known."
+evidence = ["E0822:ilce-7rm4a"]
+
+[[claim]]
+id = "C8863"
+entities = ["qemu.a7rm4a-boot"]
+status = "verified-offline"
+text = "On sony-a7rm4a (ILCE-7RM4A 1.13, E0820 recipe, main d2eadce5 + E0822) a second full shutter press 288 s (wall) after the first writes DCIM/100MSDCF/DSC00002.JPG (9504 x 6336 + MPF 1616 x 1080, 1/8000 s ISO 100) next to DSC00001.JPG (30 s ISO 12800) in 4 of 4 runs. Playback, with NFC_RFDET_IDLE=1, opens on the newest shot, browses both with the stock per-shot data and returns to shooting. Without NFC_RFDET_IDLE=1, nfc.ko hits kernel BUG nfc_event.c:319 at 57-61 s guest uptime, roughly 30 s after the Playback key (2 of 2), but not in the 20 still, double-press or cold-boot runs."
+evidence = ["E0823:ilce-7rm4a"]
+
+[[claim]]
+id = "C8864"
+entities = ["qemu.a7rm4a-boot"]
+status = "verified-offline"
+text = "On sony-a7rm4a (ILCE-7RM4A 1.13) MOVIE press and release writes PRIVATE/M4ROOT/CLIP/C0001.MP4 and C0001M01.XML when the E0820 recipe is combined with MOVIE_CODEC_HLE=1 CODEC_LIMITS=1, the F01 model set (AUDIO_IO DFS_CONTROL WORK_DMA DDRB_CONTROL PL330_DMA SGC1_EVENT_A CAMPIG_ENABLE_READBACK PERIPHERALS, HDMI_PLUGGED=0, NFC_RFDET_IDLE=1) and -global sd-card.speed-class=10. The firmware requests 1920 x 1080 59.94p H.264 High@4.2 at 50 Mbit/s with N 30, M 3; the clip has 30 video samples at 49.997 Mbit/s, 2-channel 48 kHz LPCM, and an XML naming ILCE-7RM4A, AVC_1920_1080_HP@L42 59.94p. The pixels are the codec model's flat grey. Without the speed class the firmware refuses with its SDXC Class10 message; without the F01 set REC is shown but no clip is written."
+evidence = ["E0823:ilce-7rm4a"]
+
+[[claim]]
+id = "C8865"
+entities = ["qemu.a7rm4a-boot"]
+status = "open"
+text = "In 1 of 15 double-press runs on sony-a7rm4a (build 84c59738, E0822 before the rebase), a kernel Oops hits during the second capture (estimated from the guest clock of the other runs): NULL dereference at 0x63d0ef1a in an av-cam member function (this 0x642b7878, field +0x48 null; zero in an idle live-view dump), reached from IRQ 36 via liro isr_wrapper; only DSC00001.JPG is written. E0824 (inferred, not reproduced: 0 Oops in 16 runs with a passive TCG plugin): the IRQ 36 dispatcher 0x6377b020 copies matching delegates under lock 0x13 and calls them after unlocking, while the object teardown (0x637772c0..0x6377734e) clears +0x48 under the same lock; the method 0x63d0ef0c serves objects 0x642b6bb8 and 0x642b7878, each torn down and re-initialised during captures (17 teardowns per run, every one right after an IRQ 36 dispatch ends; 0 calls between teardown and re-initialisation in 136). A teardown on the other vCPU between the dispatcher's unlock and its call fits the Oops; -icount round-robin vCPU scheduling (QEMU 11.1.3, kick period 100 ms virtual) can widen that window. No emulator change."
+evidence = ["E0823:ilce-7rm4a", "E0824:ilce-7rm4a"]
+
+[[claim]]
+id = "C8866"
+entities = ["qemu.a7rm4a-boot", "qemu.display"]
+status = "verified-offline"
+text = "On sony-a7rm4a (ILCE-7RM4A 1.13) with the E0823 movie recipe, while a movie records VPH ch51 scans six 1920 x 1080 luma planes at pitch 1920 (four from 0x1ddc2000 and two from 0x1edc2000, stride 0x1fa400) whose addresses reach only CCNR register 0xF38504A4 (engine 0xF3850000, IRQ 74), written once per frame; +0x24/+0x28/+0x2C hold 0x780/0x438/0x780. The CCNR model completed kicks without writing, so the panel was black. With a liveview-source the model now writes the source's luma into that plane (width and height 16..4096, pitch >= width, DRAM only); the still-capture kicks (pitch 0, output 0xFF020020 in SRAM) are left alone. The panel then shows the bars and the movie OSD while recording. Luma only; the clip's video samples are still the codec model's stream. ILCE-6400 2.00 programs the same layout (planes from 0x27000000), but its VPH ch51 line (lb 0x780) is read as UYVY by the VPH model, so its panel shows the bars in magenta/green while recording (uniform green before)."
+evidence = ["E0825:ilce-7rm4a"]
+
+[[claim]]
+id = "C8867"
+entities = ["qemu.a7rm4a-boot"]
+status = "verified-offline"
+text = "On sony-a7rm4a (ILCE-7RM4A 1.13) after a movie stops, MSG_ID_SDF_RESIZE_ROTATE starts the thumbnail with a SA1 DGI fill (op 0x1300, descriptor 0x17f00180): 1280 x 720 at pitch 1920 to 0x1b200000, colour +0x68 = 0x10801080 (UYVY video-range black). The SA model accepted only 0x00800080 (E0650), so av-cam logged jpegErr 0x24 and SDF_INTRA_ERR_TIMEOUT and the screen stayed black (still black 900 s wall after stop). With the fill writing the descriptor colour the camera is back in still live view at the first check, 20 s wall after stop (OSD complete from the 60 s check), and stays there for 900 s; C0001.MP4, C0001M01.XML and THMBNL/C0001T01.JPG (1280 x 720) are written. The thumbnail decodes as magenta/green bars: its UYVY source is a VFX AIF (0xF30A1000) copy of a luma plane, which the model copies byte for byte."
+evidence = ["E0825:ilce-7rm4a"]
+
+[[claim]]
+id = "C8868"
+entities = ["qemu.a7rm4a-boot"]
+status = "verified-offline"
+text = "On sony-a7rm4a (ILCE-7RM4A 1.13, E0825 build) the movie clip needs, beyond the E0820 still recipe, MOVIE_CODEC_HLE=1 CODEC_LIMITS=1 and sd-card speed class 10, only PL330_DMA=1, AUDIO_IO=1 and a modelled lens (EMOUNT_LENS=fe50f18 or selp1650; PERIPHERALS=1 includes audio and a lens). With these three the clip (59 frames, 0 decode errors, 48 kHz stereo LPCM), XML and thumbnail are written and the camera returns to still live view. Without PL330_DMA C0001.MP4 stays at 0 B (thumbnail written); without AUDIO_IO or without a lens no clip is written; in each case the screen stays without OSD after stop. DFS_CONTROL, WORK_DMA, DDRB_CONTROL, SGC1_EVENT_A, CAMPIG_ENABLE_READBACK, HDMI_PLUGGED=0 and NFC_RFDET_IDLE made no difference (leave-one-out with full-set controls, wall-clock plan)."
+evidence = ["E0827"]
+
+[[claim]]
+id = "C8869"
+entities = ["qemu.a7rm4a-boot"]
+status = "open"
+text = "Why the ILCE-7RM4A 1.13 movie needs a lens, audio I/O and the PL330 is not established. The PL330 (0xF0030000) is driven only by kernel module dma330 (channel 2 via DBGINST, events 2 and 4 enabled, event 2 = IRQ 117 in the model); the client driver is not identified. Without PL330 the ADF stop sequence (ZNR_EE off, SA close, Idle Start) never runs. Without a lens or audio I/O, av-cam logs int_BONOBO_start_Handler #0 stop and BONOBO jitter NG and never sends SDF pin data; without audio the MIC_DLY_V delay lines are missing."
+evidence = ["E0827"]
 
 [[claim]]
 id = "C7950"

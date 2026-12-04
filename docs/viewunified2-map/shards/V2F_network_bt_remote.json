@@ -588,18 +588,24 @@
   "imports": [
     {
       "symbol": "_ZN10ScalarView11isUSBDLmodeEv",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2755"
+      ]
     },
     {
       "symbol": "_ZN12SvcCautionIF13GetHitCautionEt",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2755"
+      ]
     },
     {
       "symbol": "_ZN12SvcCautionIF13IsAppFactorOnEt",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2755"
+      ]
     }
   ],
   "tags": [

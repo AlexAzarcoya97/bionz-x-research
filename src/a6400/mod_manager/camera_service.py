@@ -27,6 +27,7 @@ from tools.research.reload_mod import hook_bytes, parse_result, parse_smod_v2
 from tools.setup_usb_debugger import build_onboarding_bundle, detect_msc_camera
 
 from . import driver_broker, sd_sync, usb_driver
+from .catalog import RETIRED_MANAGED_MOD_FILENAMES
 from .ledger import KIND_DEBUGGER, KIND_SD_BOOT, KIND_TWEAK, CameraLedger, b64, unb64
 from .smod import parse_smod, validate_mod_filename
 from .tools_bundle import (
@@ -855,7 +856,9 @@ class CameraService:
         staged_by_name = {
             str(item["filename"]).lower(): item for item in camera.get("staged_mods", [])
         }
-        managed_filenames = {str(m["filename"]).lower() for m in catalog_mods.values()}
+        managed_filenames = {str(m["filename"]).lower() for m in catalog_mods.values()} | {
+            name.lower() for name in RETIRED_MANAGED_MOD_FILENAMES
+        }
 
         mods_to_add: list[dict[str, object]] = []
         mods_to_update: list[dict[str, object]] = []
