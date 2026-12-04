@@ -15,8 +15,10 @@ pub const BZLK_MAGIC: &[u8; 4] = b"BZLK";
 /// compiler, WSL or Python on the user's machine.
 pub mod smod_v2;
 pub use smod_v2::{
-    emit_live_smod_v2, emit_live_smod_v2_with_cfgs, emit_smod_v2, emit_universal_live_smod_v2,
-    emit_universal_live_smod_v2_with_cfgs, film_post_cfg_for_recipe, live_template_layout, mod_filename,
+    compose_movie_b8, emit_live_smod_v2, emit_live_smod_v2_with_cfgs, emit_live_smod_v2_with_movie,
+    emit_movie_live_smod_v2, emit_smod_v2, emit_universal_live_smod_v2,
+    emit_universal_live_smod_v2_with_cfgs, emit_universal_live_smod_v2_with_movie,
+    film_post_cfg_for_recipe, live_template_layout, mod_filename, remap_slog3_ec_camera_scale,
     template_layout, UniversalTargetLooks,
 };
 /// redlamp `RecipeChart` v2 five-gate look linter (see `look_lint.rs`).
@@ -29,6 +31,9 @@ pub mod stock_a6400;
 pub mod stock_a6400_8257;
 const FLAG_PERM_VERIFIED: u32 = 1;
 const FLAG_SYNTHETIC_STOCK: u32 = 1;
+/// In-memory flag indicating `CompiledTables` has already been fitted directly in hardware `PP8`
+/// (`Linear -> B8 -> Record-31 EC -> RefAdr`) order, bypassing `compose_movie_b8` / `remap_slog3_ec_camera_scale`.
+pub const FLAG_PP8_HW_DIRECT: u32 = 0x0010;
 
 #[derive(Debug, Error)]
 pub enum PresetError {
@@ -558,6 +563,21 @@ pub struct TargetAddrs {
     pub event_push_orig_bytes: &'static str,
     /// Address the trampoline resumes at inside `EventManager::push`, 0 when unmapped.
     pub event_push_resume_va: u32,
+    /// `libObj.so` `dmpNative::InternalCmdUpdate::set_data` VA (pre-`osd_pin` flip), 0 when unmapped.
+    pub render_end_va: u32,
+    /// The 12 prologue bytes at `render_end_va`, lowercase hex; empty when not captured.
+    pub render_end_orig_bytes: &'static str,
+    /// Address the render-end trampoline resumes at, 0 when unmapped.
+    pub render_end_resume_va: u32,
+    /// `libObj.so` Sugilite PPF display-transfer submit VA and PA->VA helper (Thumb), 0 when unmapped.
+    pub ppf_submit_va: u32,
+    pub ppf_submit_orig_bytes: &'static str,
+    pub ppf_submit_resume_va: u32,
+    pub pa_to_va_va: u32,
+    /// `libObj.so` `pViewManager` VA under E0261 ref base `0x05D18000`, 0 when unmapped.
+    pub view_mgr_va: u32,
+    /// `libObj.so` `IdGenerator::Get(const char*)` Thumb VA under E0261 ref base `0x05D18000`, 0 when unmapped.
+    pub id_gen_get_va: u32,
     /// `ORIL` header words at PA 0x035C6000 + 0xB8/0xBC; 0 when not verified.
     pub oril_b8: u32,
     pub oril_bc: u32,
@@ -570,12 +590,22 @@ pub struct TargetAddrs {
     pub record31_ec_pa: u32,
     pub color_b8_pa: u32,
     pub movie_cc_pa: u32,
-    /// Superseded: the CC output record is a runtime pointer (E9256), never a profile constant.
+    /// Superseded: the CC output record is a runtime pointer (E9256), never a constant.
     pub cc_out_pa: u32,
     /// `av-cam.bin` CC dispatcher entry; at its entry `r1 + 0x0c` is the active CC output record.
     pub movie_cc_dispatch_va: u32,
     /// The dispatcher's 12-byte prologue, lowercase hex; empty when not captured.
     pub movie_cc_dispatch_orig_bytes: &'static str,
+    /// Live Picture Profile state PAs (`PP_Mode` u32, `PP_ColorMode` u32, `PP_GammaType` u8).
+    pub pp_mode_pa: u32,
+    pub pp_color_mode_pa: u32,
+    pub pp_gamma_type_pa: u32,
+    /// Static `cc_out` double-buffer PAs for live `COLOR_B8` refresh without `MENU` exit.
+    pub cc_out0_idx_pa: u32,
+    pub cc_out0_copy2_pa: u32,
+    pub cc_out1_idx_pa: u32,
+    pub cc_out1_copy2_pa: u32,
+    pub cc_buf_idx_pa: u32,
 }
 
 impl TargetAddrs {
@@ -632,6 +662,15 @@ pub fn known_target(key: &str) -> Option<TargetAddrs> {
             event_push_va: 0x0655A528,
             event_push_orig_bytes: "2de9f04184b0044602af0846",
             event_push_resume_va: 0x0655A535,
+            render_end_va: 0,
+            render_end_orig_bytes: "",
+            render_end_resume_va: 0,
+            ppf_submit_va: 0,
+            ppf_submit_orig_bytes: "",
+            ppf_submit_resume_va: 0,
+            pa_to_va_va: 0,
+            view_mgr_va: 0,
+            id_gen_get_va: 0,
             // Verified ORIL header words at PA 0x035C6000 + 0xB8 / 0xBC (open_gate.c:159-160).
             oril_b8: 0x644F1000,
             oril_bc: 0x000D0798,
@@ -644,6 +683,14 @@ pub fn known_target(key: &str) -> Option<TargetAddrs> {
             cc_out_pa: 0,
             movie_cc_dispatch_va: 0,
             movie_cc_dispatch_orig_bytes: "",
+            pp_mode_pa: 0,
+            pp_color_mode_pa: 0,
+            pp_gamma_type_pa: 0,
+            cc_out0_idx_pa: 0,
+            cc_out0_copy2_pa: 0,
+            cc_out1_idx_pa: 0,
+            cc_out1_copy2_pa: 0,
+            cc_buf_idx_pa: 0,
         }),
         "a6100" => Some(TargetAddrs {
             key: "a6100",
@@ -660,6 +707,15 @@ pub fn known_target(key: &str) -> Option<TargetAddrs> {
             event_push_va: 0x0655A528,
             event_push_orig_bytes: "2de9f04184b0044602af0846",
             event_push_resume_va: 0x0655A535,
+            render_end_va: 0,
+            render_end_orig_bytes: "",
+            render_end_resume_va: 0,
+            ppf_submit_va: 0,
+            ppf_submit_orig_bytes: "",
+            ppf_submit_resume_va: 0,
+            pa_to_va_va: 0,
+            view_mgr_va: 0,
+            id_gen_get_va: 0,
             oril_b8: 0,
             oril_bc: 0,
             osd_a_pa: 0x23A80000,
@@ -670,6 +726,14 @@ pub fn known_target(key: &str) -> Option<TargetAddrs> {
             cc_out_pa: 0,
             movie_cc_dispatch_va: 0,
             movie_cc_dispatch_orig_bytes: "",
+            pp_mode_pa: 0,
+            pp_color_mode_pa: 0,
+            pp_gamma_type_pa: 0,
+            cc_out0_idx_pa: 0,
+            cc_out0_copy2_pa: 0,
+            cc_out1_idx_pa: 0,
+            cc_out1_copy2_pa: 0,
+            cc_buf_idx_pa: 0,
         }),
         // The packaged QEMU body: Sony's public retail updater `8.2.5.7` (`av-cam.bin` 90d515cf...).
         // Only the addresses verified against that image are populated (BM-1.1/BM-1.2); every
@@ -692,6 +756,17 @@ pub fn known_target(key: &str) -> Option<TargetAddrs> {
             // prologue `2de9f04184b0044602af0846`, resume at 0x8425A4 (Thumb 0x0655A5A5).
             event_push_orig_bytes: "2de9f04184b0044602af0846",
             event_push_resume_va: 0x0655A5A5,
+            // `libObj.so` 60ffd2b0... file offset 0x70AB9A (dmpNative post-GPU OSD update entry,
+            // calls UpdateStatusMonitor::draw_rects then InternalCmdUpdate::set_data).
+            render_end_va: 0x06422B9A,
+            render_end_orig_bytes: "2de9f04700f1080800af0446",
+            render_end_resume_va: 0x06422BA7,
+            ppf_submit_va: 0x06443430,
+            ppf_submit_orig_bytes: "2de9f04184b0054604af036b",
+            ppf_submit_resume_va: 0x0644343D,
+            pa_to_va_va: 0x06448151,
+            view_mgr_va: 0x0713CEAC,
+            id_gen_get_va: 0x0611ADB5,
             oril_b8: 0x644D3380,
             oril_bc: 0x000CEE64,
             // VPH ch53 scanout bases in the packaged 8.2.5.7 boot (E9256, E0535).
@@ -707,6 +782,14 @@ pub fn known_target(key: &str) -> Option<TargetAddrs> {
             // `av-cam.bin` 0x63D8FEC6 (ORIL offset 0x7C9EC6); `[r1+0xc]` is the active cc_out.
             movie_cc_dispatch_va: 0x63D8FEC6,
             movie_cc_dispatch_orig_bytes: "70b505460c4644f5a4fa2846",
+            pp_mode_pa: 0x04407DD8,
+            pp_color_mode_pa: 0x04407DDC,
+            pp_gamma_type_pa: 0x04407DFD,
+            cc_out0_idx_pa: 0x043AE994,
+            cc_out0_copy2_pa: 0x043AEF3E,
+            cc_out1_idx_pa: 0x043AFB84,
+            cc_out1_copy2_pa: 0x043B012E,
+            cc_buf_idx_pa: 0x044997D9,
         }),
         _ => None,
     }
