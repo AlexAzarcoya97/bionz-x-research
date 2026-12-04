@@ -55,6 +55,11 @@ snapshot or its recorded test count.
   library identities, hook site and Fsys entry points re-read from the updater, default
   package byte-identical, Unicorn packaging checks on the retail `libmpr.so`. Built
   offline, not run on a camera.
+- [ILCE-6400 retail FW 2.00 key, dial and touch event ids receipt, 2026-12-02/04](external-a6400-key-codes-retail-200/README.md):
+  `EventManager::push` ids of 13 buttons, both command dials (`0x1507003a/3b`, `0x1507004a/4b`) and
+  touch down/up (`0x17005004`/`0x17005005`) logged on one physical body (`8.2.5.7`) by a RAM-only
+  pass-through logger; each button id matches its `KEY_TACT_*` base in `viewUnified2.so`. Hazard:
+  remote key `0x1A00002E` is `KEY_REMOTE_FORMAT`. Dial direction and notches per event not established.
 - [ILCE-7C USB IDs receipt, 2026-11-21](external-ilce7c-usb-ids/README.md):
   external contributor (`mavanha`, Issue #60) `pmca` MSC `model_code` (`0032852231`)
   and Windows PnP USB PIDs (`054C:0D29`, `0D2A`, `0D2B`, `0DE6`, `bcdDevice 0x0200`)
