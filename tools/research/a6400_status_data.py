@@ -221,21 +221,23 @@ STATUS_SNAPSHOT = StatusSnapshot(
     schema_version=1,
     as_of="2026-12-03",
     latest=EvidenceRef(
-        evidence_id="E9555",
-        path="docs/evidence/9555-a6700-st5-0x0429-raw8-is-stored-last-recformat-freq-opt-in-st5b-settings-boot-reaches-e9418-head.md",
+        evidence_id="E9556",
+        path="docs/evidence/9556-a6700-cp-static-census-local-model-batch-1-pipe-bit17-16-setter-functions-unicorn-verified.md",
         date="2026-12-03",
-        title="ILCE-6700: ST5 (0x0429) carries the stored last_recformat_freq; opt-in row ST5b; a boot that loads stored settings reaches the E9418 0x020b head without PROBE options",
+        title="ILCE-6700 CP static census: local-model batch 1 decodes 15 PIPE bits[17:16] setter functions, verified by an independent Unicorn trace",
         demonstrated=(
-            "A boot that loads the camera's stored settings needs two settings-derived rows beyond the decoded upstream chain: IMG-4 "
-            "(0x402a w2 = 0, Display Quality Standard, E9554) and ST5b (0x0429 raw[8] = 0x0a, the stored last_recformat_freq of a PAL 100p "
-            "camera, key 0x02cf1118, E9555). With both and the decoded upstream rows it runs without a tripwire to head 32 on 0x9059000e "
-            "len 40 (VDF cmd 0x020b), the stop E9418 reached with PROBE options. Earlier milestones: AP+CP co-sim leaves init_hdmi and "
-            "presents the OSD (E9551); AP-only OSD, keys and MENU with stand-in CP replies (E9452)."
+            "In AP+CP co-sim with an assumed map-A overlay (the camera's own map-B value for Backup item 0x00FA006C) the real CP capsrv and "
+            "mpr::Init pass (E9513). The AP blocked in init_hdmi because the CP ADF readiness callbacks need a SYS_EVENT class-5 tick (E9516-E9519); "
+            "CP INTID 0xFB is the MTG RECV sync tick (E9550), and the opt-in cp-mtg-recv-tick model, derived from the guest-written period register, "
+            "lets the CP reply so that the AP leaves init_hdmi, reaches the first screen request, the boot presenter, the redraw and the OSD present "
+            "(E9551). Also recorded: AP-only firmware-rendered OSD, hardware-key input and MENU navigation with stand-in CP replies (E9452), the "
+            "cold-boot determinism fix (E9498) and the Windows/WSL host (E9478, E9490-E9505); the CP static census reached 40.92 % (E9520-E9526, E9556)."
         ),
         boundary=(
-            "AP-only boots from a diagnostic constructed Backup, not a recovered cold-boot state; the CP-side effect of the acked rows is not "
-            "modelled. The co-sim frontier is unchanged: the AP UI thread stalls in process_power_on for event 0x01000081 (E9553 open). No "
-            "camera, USB, SD or /dev/mem access."
+            "Offline QEMU contract with opt-in models and an assumed (not retail) Backup value, not firmware compatibility. The AP UI thread then "
+            "stalls inside process_power_on for event 0x01000081 on a blocking primitive that is not yet gated (E9553 open); the AP Icdt PCIe DMA "
+            "refusal is a side effect (E9552). No playback decode runs on the CP JPEG model (built, not run by firmware), no VPH/VFXMIX model "
+            "exists, and AP-only runs use stand-in CP replies. No camera, USB, SD or /dev/mem access."
         ),
         tier="PACKAGED QEMU (TECHNICAL CONTRACT)",
     ),
