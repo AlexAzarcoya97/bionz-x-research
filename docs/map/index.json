@@ -2080,6 +2080,7 @@
         "C8139",
         "C8131",
         "C8140",
+        "C8158",
         "C8135",
         "C8141",
         "C8142",
@@ -35277,6 +35278,13 @@
         "id": "C8140",
         "file": "8140-dfeout-formatter-link-flag-and-residual-format.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C8158",
+        "file": "8140-dfeout-formatter-link-flag-and-residual-format.md",
+        "status": "verified-physical"
       }
     ],
     "E8141": [
@@ -35472,6 +35480,15 @@
         "id": "C8157",
         "file": "8157-dfeout-p2s-events-and-first-arm.md",
         "status": "verified-offline"
+      }
+    ],
+    "E8158": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C8158",
+        "file": "8158-dfeout-physical-bof-trace.md",
+        "status": "verified-physical"
       }
     ],
     "E8501": [
@@ -52001,6 +52018,9 @@
       "imaging-pipeline"
     ],
     "8157-dfeout-p2s-events-and-first-arm.md": [
+      "imaging-pipeline"
+    ],
+    "8158-dfeout-physical-bof-trace.md": [
       "imaging-pipeline"
     ],
     "8501-libobj-o1b-viewbase-model-bridge.md": [
