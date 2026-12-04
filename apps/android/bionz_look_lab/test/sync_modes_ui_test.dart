@@ -1,11 +1,12 @@
 // The camera's card in the app: its previews in the gallery, a tap that
 // opens the editor, a hold for the download sheet, "Download all files"
 // with Pause, Resume and Cancel, and the plain lines for a camera off,
-// an older WiFiSync, a failed step or file.
+// a WiFiSync without a card catalog, a failed step or file.
 import 'package:bionz_look_lab/main.dart';
 import 'package:bionz_look_lab/models/card_models.dart';
 import 'package:bionz_look_lab/models/sync_models.dart';
 import 'package:bionz_look_lab/screens/snapseed_editor_screen.dart';
+import 'package:bionz_look_lab/ui/sync_mode_widgets.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -397,7 +398,9 @@ void main() {
     expect(sessionLine('Waiting for the camera'), findsOneWidget);
   });
 
-  testWidgets('an older WiFiSync is said in one line', (tester) async {
+  testWidgets('a WiFiSync without a catalog is said in one plain line', (
+    tester,
+  ) async {
     await _pump(
       tester,
       ModesSyncBridge(snapshot: modesSnapshot(catalog: false), card: const []),
@@ -405,10 +408,129 @@ void main() {
     await _gallery(tester);
     expect(
       find.text(
-        'Your camera has an older WiFiSync: photos come in full, as before.',
+        'This WiFiSync has no card catalog: you get a preview of each photo '
+        'it sends, and the full file when you ask.',
       ),
       findsOneWidget,
     );
+    expect(find.byKey(const ValueKey('cardNeedsCatalog')), findsNothing);
+    // Its queue's previews show as the card's (no "N new photos arriving").
+    expect(
+      find.text('Getting previews from the camera: 3 left'),
+      findsOneWidget,
+    );
+  });
+
+  /// The owner's camera test of 04/12: a WiFiSync without a catalog, and the
+  /// card list a catalog build left on the phone. Only what its queue lists
+  /// can be downloaded; the rest says why, never "downloading" for ever.
+  List<CardFile> noCatalogCard() => [
+    cardFile(1850, 'ARW', baseline: false, queued: true),
+    cardFile(1849, 'ARW'),
+    cardFile(1848, 'JPG', preview: false),
+    cardFile(1847, 'ARW', queued: true),
+    cardFile(1847, 'JPG'),
+    cardFile(1844, 'ARW', downloaded: true),
+  ];
+
+  testWidgets('without a catalog, Download only for what the queue lists', (
+    tester,
+  ) async {
+    final bridge = ModesSyncBridge(
+      snapshot: modesSnapshot(catalog: false),
+      card: noCatalogCard(),
+    );
+    await _pump(tester, bridge);
+    await _gallery(tester);
+    expect(
+      find.text(
+        "This WiFiSync can't send photos from the card list. "
+        'It needs the version with the card catalog.',
+      ),
+      findsOneWidget,
+    );
+
+    // A photo of the old list: no download, the line instead.
+    await tester.longPress(_photo(1849));
+    await tester.pumpAndSettle();
+    expect(find.text('Download the photo'), findsNothing);
+    expect(
+      find.descendant(
+        of: find.byType(CardPhotoSheet),
+        matching: find.byKey(const ValueKey('cardNeedsCatalog')),
+      ),
+      findsOneWidget,
+    );
+    await tester.tapAt(const Offset(20, 20));
+    await tester.pumpAndSettle();
+
+    // A pair whose RAW the queue lists: the RAW only.
+    await _show(tester, _photo(1847));
+    await tester.longPress(_photo(1847));
+    await tester.pumpAndSettle();
+    expect(find.text('Download the RAW'), findsNothing);
+    expect(find.text('Download the photo'), findsOneWidget);
+    expect(find.byKey(const ValueKey('cardNeedsCatalog')), findsOneWidget);
+    await tester.tap(find.text('Download the photo'));
+    await tester.pumpAndSettle();
+    _expectAsked(bridge, ['100MSDCF/DSC01847.ARW'], urgent: true);
+  });
+
+  testWidgets('without a catalog, "Download all files" takes the queue only', (
+    tester,
+  ) async {
+    final bridge = ModesSyncBridge(
+      snapshot: modesSnapshot(catalog: false),
+      card: noCatalogCard(),
+    );
+    await _pump(tester, bridge);
+    await _gallery(tester);
+    await tester.tap(find.byKey(const ValueKey('cardDownloadAll')));
+    await tester.pumpAndSettle();
+    expect(find.text('Download 2 photos?'), findsOneWidget);
+    await tester.tap(find.text('Download'));
+    await tester.pumpAndSettle();
+    final (keys, urgent) = bridge.asked.single;
+    expect(urgent, isFalse);
+    expect(keys, ['100MSDCF/DSC01850.ARW', '100MSDCF/DSC01847.ARW']);
+  });
+
+  testWidgets(
+    'without a catalog, a tap on a JPEG it cannot send asks nothing',
+    (tester) async {
+      final bridge = ModesSyncBridge(
+        snapshot: modesSnapshot(catalog: false),
+        card: noCatalogCard(),
+      );
+      await _pump(tester, bridge);
+      await _gallery(tester);
+      await _show(tester, _photo(1848));
+      await tester.tap(_photo(1848));
+      await tester.pumpAndSettle();
+      expect(bridge.asked, isEmpty);
+      // Its sheet says why.
+      expect(
+        find.descendant(
+          of: find.byType(CardPhotoSheet),
+          matching: find.byKey(const ValueKey('cardNeedsCatalog')),
+        ),
+        findsOneWidget,
+      );
+    },
+  );
+
+  testWidgets('without a catalog, files asked for show the bar with Pause', (
+    tester,
+  ) async {
+    final bridge = ModesSyncBridge(
+      snapshot: modesSnapshot(catalog: false, downloading: true, queueLen: 179),
+      card: noCatalogCard(),
+    );
+    await _pump(tester, bridge);
+    await _gallery(tester);
+    expect(find.text('Downloading files: 3 of 9'), findsOneWidget);
+    expect(find.byKey(const ValueKey('downloadsPause')), findsOneWidget);
+    expect(find.textContaining('179'), findsNothing);
   });
 
   testWidgets('no sync setting to understand, no setup question', (

@@ -322,7 +322,9 @@ String estimateText(BuildContext context, TransferEstimate e) {
 
 /// A photo of the card, held: its preview, Edit, and the files to download
 /// (the JPEG, the RAW or both for a pair) with their size and time. With
-/// the camera off, a line says to turn it back on.
+/// the camera off, a line says to turn it back on; with a camera without a
+/// catalog, only the files its queue lists can be downloaded, and a photo
+/// it does not list says why.
 class CardPhotoSheet extends StatelessWidget {
   const CardPhotoSheet({
     super.key,
@@ -332,6 +334,7 @@ class CardPhotoSheet extends StatelessWidget {
     required this.bytesPerSec,
     required this.onDownload,
     this.onEdit,
+    this.queueOnly = false,
   });
 
   final CardPhoto photo;
@@ -340,6 +343,9 @@ class CardPhotoSheet extends StatelessWidget {
   final double bytesPerSec;
   final ValueChanged<CardPick> onDownload;
 
+  /// Connected to a camera without a catalog ([SyncSnapshot.queueOnly]).
+  final bool queueOnly;
+
   /// Opens the editor; null when there is nothing to open yet.
   final VoidCallback? onEdit;
 
@@ -347,8 +353,9 @@ class CardPhotoSheet extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = context.l10n;
     final date = photo.time;
+    final sendable = photo.sendable(queueOnly: queueOnly);
     Widget option(CardPick pick, String title) {
-      final e = TransferEstimate.of(photo.filesFor(pick), bytesPerSec);
+      final e = TransferEstimate.of(sendable.filesFor(pick), bytesPerSec);
       return Padding(
         padding: const EdgeInsets.only(top: Space.xs),
         child: SheetOption(
@@ -361,14 +368,14 @@ class CardPhotoSheet extends StatelessWidget {
     }
 
     final downloads = <Widget>[
-      if (photo.isPair) ...[
-        if (photo.filesFor(CardPick.jpeg).isNotEmpty)
+      if (sendable.isPair) ...[
+        if (sendable.filesFor(CardPick.jpeg).isNotEmpty)
           option(CardPick.jpeg, l.cardDownloadJpeg),
-        if (photo.filesFor(CardPick.raw).isNotEmpty)
+        if (sendable.filesFor(CardPick.raw).isNotEmpty)
           option(CardPick.raw, l.cardDownloadRaw),
-        if (photo.filesFor(CardPick.both).length > 1)
+        if (sendable.filesFor(CardPick.both).length > 1)
           option(CardPick.both, l.cardDownloadBoth),
-      ] else if (photo.filesFor(CardPick.both).isNotEmpty)
+      ] else if (sendable.filesFor(CardPick.both).isNotEmpty)
         option(CardPick.both, l.cardDownloadPhoto),
     ];
     return Padding(
@@ -419,6 +426,17 @@ class CardPhotoSheet extends StatelessWidget {
             Text(
               l.cardCameraOff,
               key: const ValueKey('cardCameraOff'),
+              style: LabType.caption.copyWith(
+                color: LabColors.warning,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+          ],
+          if (queueOnly && photo.outOfQueue) ...[
+            const SizedBox(height: Space.sm),
+            Text(
+              l.cardNeedsCatalog,
+              key: const ValueKey('cardNeedsCatalog'),
               style: LabType.caption.copyWith(
                 color: LabColors.warning,
                 fontWeight: FontWeight.w600,

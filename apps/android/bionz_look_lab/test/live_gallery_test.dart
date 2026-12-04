@@ -738,10 +738,13 @@ void main() {
 
     testWidgets('the bar names both lanes in plain words', (tester) async {
       await _pump(tester, twoLanes(asked: true));
-      expect(find.text('New photos: 2 arriving'), findsOneWidget);
+      expect(find.text('New shots: 2 arriving'), findsOneWidget);
       expect(find.text('Asked for: 1 arriving'), findsOneWidget);
+      // The owner's test of 04/12: "0 of 179 · 4.2 GB left" read as a riddle.
       expect(
-        find.text('Older photos: 2,431 of 3,080 · 6.8 GB left'),
+        find.text(
+          'Older photos: 2,431 of 3,080 downloaded · 6.8 GB still to download',
+        ),
         findsOneWidget,
       );
       // Each lane line carries its count: no overall one, no seq numbers.
@@ -751,21 +754,25 @@ void main() {
 
     testWidgets('one lane: the usual count and time left', (tester) async {
       await _pump(tester, _midSession());
-      expect(find.textContaining('New photos'), findsNothing);
+      expect(find.textContaining('New shots'), findsNothing);
       expect(find.textContaining('Older photos'), findsNothing);
       expect(find.text('12 of 16'), findsOneWidget);
     });
 
     testWidgets('the bar in French', (tester) async {
       await _pump(tester, twoLanes(), language: 'fr');
-      expect(find.text('Nouvelles photos : 2 en route'), findsOneWidget);
+      expect(
+        find.text('Nouvelles prises de vue : 2 en route'),
+        findsOneWidget,
+      );
       final older = tester
           .widget<Text>(find.textContaining('Photos plus anciennes'))
           .data!;
       // French groups thousands with a narrow space.
       expect(
         older.replaceAll(RegExp('[   ]'), ' '),
-        'Photos plus anciennes : 2 431 sur 3 080 · 6,8 Go restants',
+        'Photos plus anciennes : 2 431 sur 3 080 téléchargées · '
+        'encore 6,8 Go à télécharger',
       );
     });
 

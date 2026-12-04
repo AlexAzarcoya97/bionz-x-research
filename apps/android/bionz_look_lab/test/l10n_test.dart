@@ -158,6 +158,39 @@ void main() {
     expect(card(sync: asked).filesWaiting, 29);
   });
 
+  test('without a card catalog, the state says what moves too', () {
+    // The owner's test of 04/12: a WiFiSync without a catalog, 259 photos
+    // in its queue after a restart, only previews coming.
+    SyncSnapshot queue({CardSyncProgress sync = const CardSyncProgress()}) =>
+        SyncSnapshot(
+          serviceRunning: true,
+          connectionState: 'Connected',
+          catalog: false,
+          queueLen: 259,
+          cardSync: sync,
+        );
+    expect(
+      en.cameraState(queue(sync: const CardSyncProgress(previewsLeft: 120))),
+      'Connected · getting previews',
+    );
+    expect(
+      en.cameraState(queue(sync: const CardSyncProgress(filesLeft: 2))),
+      'Connected · downloading 2 files',
+    );
+    expect(en.cameraState(queue()), 'Connected');
+    expect(queue().filesWaiting, 0, reason: 'previews are not files coming');
+    expect(
+      en.cardNoCatalog,
+      'This WiFiSync has no card catalog: you get a preview of each photo it '
+      'sends, and the full file when you ask.',
+    );
+    expect(
+      fr.cardNeedsCatalog,
+      'Ce WiFiSync ne peut pas envoyer les photos de la liste de la carte. '
+      'Il faut la version avec le catalogue de la carte.',
+    );
+  });
+
   test('a real failure once the camera is reached is said plainly', () {
     final cases = {
       'write failed: ENOSPC (No space left on device)': (

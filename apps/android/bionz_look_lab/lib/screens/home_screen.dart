@@ -303,13 +303,32 @@ class _HomeScreenState extends State<HomeScreen> {
   /// moves to it when it lands. Without anything to show yet, its sheet.
   void _openCardPhoto(CardPhoto photo) {
     final jpegOnly = photo.raw == null && !photo.onPhone;
-    if (jpegOnly) _needFullFiles(photo.filesFor(CardPick.jpeg));
+    // A camera without a catalog sends only what its queue lists.
+    final asked = jpegOnly
+        ? _sendable(photo).filesFor(CardPick.jpeg)
+        : const <CardFile>[];
+    _needFullFiles(asked);
     final file = _editableOf(photo);
     if (file == null) {
-      if (!jpegOnly) _cardPhotoActions(photo);
+      if (asked.isEmpty) _cardPhotoActions(photo);
       return;
     }
     _openEditor(file, placeholder: _cardThumbFor(photo));
+  }
+
+  CardPhoto _sendable(CardPhoto photo) =>
+      photo.sendable(queueOnly: _snapshot.queueOnly);
+
+  /// The editor's full file for [file] can be asked for: always with a
+  /// catalog; without one, when the camera's queue lists it.
+  bool _canFetchFull(SyncedFile file) {
+    if (!_snapshot.queueOnly) return true;
+    for (final p in _cardPhotos) {
+      for (final f in p.files) {
+        if (f.key == file.cardKey) return f.queued;
+      }
+    }
+    return false;
   }
 
   void _needFullFiles(List<CardFile> files) {
@@ -335,6 +354,7 @@ class _HomeScreenState extends State<HomeScreen> {
             : card.loadCardPreview(id, preview, maxDim: 1080),
         cameraReachable: _cameraReachable,
         bytesPerSec: _snapshot.measuredRate,
+        queueOnly: _snapshot.queueOnly,
         onDownload: (p) => Navigator.of(ctx).pop(p),
         onEdit: editable == null
             ? null
@@ -345,7 +365,7 @@ class _HomeScreenState extends State<HomeScreen> {
       ),
     );
     if (pick == null || !mounted) return;
-    await _askForFiles(photo.filesFor(pick), urgent: true);
+    await _askForFiles(_sendable(photo).filesFor(pick), urgent: true);
   }
 
   /// "Download all files": size and time first, then the files asked for
@@ -673,8 +693,11 @@ class _HomeScreenState extends State<HomeScreen> {
               _thumbFor(file.dcfName) ??
               _thumbFor('camera:${file.dcfName}'),
           heroTag: photoHeroTag(file.dcfName),
-          // A camera photo's preview: its full file comes for the export.
-          onNeedFullFile: _card == null ? null : _needFullFile,
+          // A camera photo's preview: its full file comes for the export
+          // (not from a camera without a catalog whose queue lacks it).
+          onNeedFullFile: _card == null || !_canFetchFull(file)
+              ? null
+              : _needFullFile,
         ),
       ),
     );

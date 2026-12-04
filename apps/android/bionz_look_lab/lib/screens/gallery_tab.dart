@@ -121,8 +121,11 @@ class GalleryTab extends StatelessWidget {
             .toList(growable: false);
         final shownCard = cardFilter.apply(cardPhotos);
         // "Download all files": every photo of the card not on the phone,
-        // whatever the filters show.
+        // whatever the filters show; with a camera without a catalog, what
+        // its queue lists.
+        final queueOnly = snapshot.queueOnly;
         final toDownload = cardPhotos
+            .map((p) => p.sendable(queueOnly: queueOnly))
             .where((p) => p.filesFor(CardPick.both).isNotEmpty && !p.requested)
             .toList(growable: false);
         Widget photo(SyncedFile f) => PhotoTile(
@@ -193,15 +196,23 @@ class GalleryTab extends StatelessWidget {
                       onStartService: onStartService,
                       downloads: downloads,
                     ),
-                    if (snapshot.serviceRunning &&
-                        snapshot.catalog == false &&
-                        snapshot.connectionState == 'Connected') ...[
+                    if (queueOnly) ...[
                       const SizedBox(height: Space.xs),
                       Text(
-                        l.cardOldWifiSync,
-                        key: const ValueKey('cardOldWifiSync'),
+                        l.cardNoCatalog,
+                        key: const ValueKey('cardNoCatalog'),
                         style: LabType.caption,
                       ),
+                      // Photos of a card list kept from a WiFiSync with
+                      // a catalog, which this one cannot send.
+                      if (cardPhotos.any((p) => p.outOfQueue)) ...[
+                        const SizedBox(height: Space.xs),
+                        Text(
+                          l.cardNeedsCatalog,
+                          key: const ValueKey('cardNeedsCatalog'),
+                          style: LabType.caption,
+                        ),
+                      ],
                     ],
                     if (cardPhotos.isNotEmpty && onCardFilter != null) ...[
                       const SizedBox(height: Space.sm),

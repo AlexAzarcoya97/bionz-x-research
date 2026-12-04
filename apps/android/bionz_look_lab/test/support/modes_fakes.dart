@@ -42,6 +42,7 @@ CardFile cardFile(
   bool requested = false,
   bool? protected = false,
   int? date,
+  bool queued = false,
 }) => CardFile(
   folder: '100MSDCF',
   name: 'DSC0$n.$ext',
@@ -53,6 +54,7 @@ CardFile cardFile(
   downloaded: downloaded,
   requested: requested,
   protected: protected,
+  queued: queued,
 );
 
 /// The card of the sample camera: new shots on the camera, a RAW+JPG pair,

@@ -17,6 +17,7 @@ class CardFile {
     this.downloaded = false,
     this.requested = false,
     this.urgent = false,
+    this.queued = false,
   }) : ext = ext ?? '';
 
   final String folder;
@@ -49,6 +50,10 @@ class CardFile {
   /// Asked for on its own (a download from its sheet, an export): first,
   /// never held by Pause. false within "Download all files".
   final bool urgent;
+
+  /// The camera's queue lists it now. A camera without a catalog can send
+  /// only those (by their place in its queue); with a catalog, any file.
+  final bool queued;
 
   /// The camera file it is (see [cameraFileKey]).
   String get key => cameraFileKey(folder, name);
@@ -85,6 +90,7 @@ class CardFile {
     downloaded: (map['downloaded'] as bool?) ?? false,
     requested: (map['requested'] as bool?) ?? false,
     urgent: (map['urgent'] as bool?) ?? false,
+    queued: (map['queued'] as bool?) ?? false,
   );
 
   static List<CardFile> listFrom(dynamic raw) {
@@ -141,6 +147,23 @@ class CardPhoto {
 
   /// A file of it is asked for and still to come.
   bool get requested => files.any((f) => f.requested && !f.downloaded);
+
+  /// What a camera without a catalog can send of it: the files its queue
+  /// lists, with those already on the phone (a pair stays a pair).
+  CardPhoto get inQueue => CardPhoto(key, [
+    for (final f in files)
+      if (f.queued || f.downloaded) f,
+  ]);
+
+  /// What can be downloaded of it now: with a camera without a catalog
+  /// ([queueOnly]), [inQueue]; otherwise all of it.
+  CardPhoto sendable({required bool queueOnly}) => queueOnly ? inQueue : this;
+
+  /// Something of it is still to download, and none of that is in the
+  /// camera's queue: a camera without a catalog cannot send it.
+  bool get outOfQueue =>
+      filesFor(CardPick.both).isNotEmpty &&
+      inQueue.filesFor(CardPick.both).isEmpty;
 
   /// The file whose preview the phone keeps (the RAW's first); null when none.
   CardFile? get previewFile => _first((f) => f.preview);

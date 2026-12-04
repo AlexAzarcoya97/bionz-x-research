@@ -958,7 +958,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String liveLaneNew(int count) {
-    return 'New photos: $count arriving';
+    return 'New shots: $count arriving';
   }
 
   @override
@@ -976,7 +976,7 @@ class AppLocalizationsEn extends AppLocalizations {
         intl.NumberFormat.decimalPattern(localeName);
     final String totalString = totalNumberFormat.format(total);
 
-    return 'Older photos: $doneString of $totalString · $size left';
+    return 'Older photos: $doneString of $totalString downloaded · $size still to download';
   }
 
   @override
@@ -2970,8 +2970,12 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get cardOldWifiSync =>
-      'Your camera has an older WiFiSync: photos come in full, as before.';
+  String get cardNoCatalog =>
+      'This WiFiSync has no card catalog: you get a preview of each photo it sends, and the full file when you ask.';
+
+  @override
+  String get cardNeedsCatalog =>
+      'This WiFiSync can\'t send photos from the card list. It needs the version with the card catalog.';
 
   @override
   String get editorFetchingFull =>

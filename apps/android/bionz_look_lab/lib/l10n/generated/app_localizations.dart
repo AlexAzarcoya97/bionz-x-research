@@ -1655,7 +1655,7 @@ abstract class AppLocalizations {
   /// No description provided for @liveLaneNew.
   ///
   /// In en, this message translates to:
-  /// **'New photos: {count} arriving'**
+  /// **'New shots: {count} arriving'**
   String liveLaneNew(int count);
 
   /// No description provided for @liveLaneAsked.
@@ -1667,7 +1667,7 @@ abstract class AppLocalizations {
   /// No description provided for @liveLaneOlder.
   ///
   /// In en, this message translates to:
-  /// **'Older photos: {done} of {total} · {size} left'**
+  /// **'Older photos: {done} of {total} downloaded · {size} still to download'**
   String liveLaneOlder(int done, int total, String size);
 
   /// No description provided for @liveTileNext.
@@ -4651,11 +4651,17 @@ abstract class AppLocalizations {
   /// **'{count, plural, =0{Reading the card in your camera…} =1{Reading the card in your camera: 1 photo found} other{Reading the card in your camera: {count} photos found}}'**
   String cardReading(int count);
 
-  /// No description provided for @cardOldWifiSync.
+  /// No description provided for @cardNoCatalog.
   ///
   /// In en, this message translates to:
-  /// **'Your camera has an older WiFiSync: photos come in full, as before.'**
-  String get cardOldWifiSync;
+  /// **'This WiFiSync has no card catalog: you get a preview of each photo it sends, and the full file when you ask.'**
+  String get cardNoCatalog;
+
+  /// No description provided for @cardNeedsCatalog.
+  ///
+  /// In en, this message translates to:
+  /// **'This WiFiSync can\'t send photos from the card list. It needs the version with the card catalog.'**
+  String get cardNeedsCatalog;
 
   /// No description provided for @editorFetchingFull.
   ///

@@ -266,9 +266,15 @@ class SyncSnapshot {
   final LiveSession live;
 
   /// The camera serves its card's catalog (WiFiSync "catalog":1): its
-  /// card's previews come, full files on request. false: an older
-  /// WiFiSync, every photo comes as before; null: not known yet.
+  /// card's previews come, full files on request. false: a WiFiSync without
+  /// one, the same rules through its queue alone (previews of the photos it
+  /// sends, a full file when asked for); null: not known yet.
   final bool? catalog;
+
+  /// Connected to a camera without a catalog: only the files its queue
+  /// lists can be downloaded ([CardFile.queued]).
+  bool get queueOnly =>
+      serviceRunning && connectionState == 'Connected' && catalog == false;
 
   /// "Download all files" is paused (photos asked for one by one still come).
   /// Not [syncPaused], which says why the sync stopped by itself.
