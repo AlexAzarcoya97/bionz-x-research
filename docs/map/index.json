@@ -784,6 +784,7 @@
         "C1248",
         "C1249",
         "C1251",
+        "C1254",
         "C8503",
         "C8501",
         "C8502",
@@ -31126,6 +31127,13 @@
         "id": "C1253",
         "file": "2745-libmpr-libobj-internal-leaf-and-call-dag-function-contracts.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "l3-userspace",
+        "kind": "claim",
+        "id": "C1254",
+        "file": "2745-libmpr-libobj-internal-leaf-and-call-dag-function-contracts.md",
+        "status": "verified-offline"
       }
     ],
     "E2746": [
@@ -31169,6 +31177,13 @@
         "id": "C1253",
         "file": "2749-libmpr-libobj-linked-export-replay.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "l3-userspace",
+        "kind": "claim",
+        "id": "C1254",
+        "file": "2749-libmpr-libobj-linked-export-replay.md",
+        "status": "verified-offline"
       }
     ],
     "E2751": [
@@ -31185,6 +31200,13 @@
         "id": "C1253",
         "file": "2751-libmpr-libobj-linked-internal-row-replay.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "l3-userspace",
+        "kind": "claim",
+        "id": "C1254",
+        "file": "2751-libmpr-libobj-linked-internal-row-replay.md",
+        "status": "verified-offline"
       }
     ],
     "E2753": [
@@ -31193,6 +31215,22 @@
         "kind": "claim",
         "id": "C1253",
         "file": "2753-libmpr-tail-branch-entry-witnesses.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "l3-userspace",
+        "kind": "claim",
+        "id": "C1254",
+        "file": "2753-libmpr-tail-branch-entry-witnesses.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2754": [
+      {
+        "area": "l3-userspace",
+        "kind": "claim",
+        "id": "C1254",
+        "file": "2754-libobj-tail-branch-entry-witnesses.md",
         "status": "verified-offline"
       }
     ],
@@ -51199,6 +51237,9 @@
       "l3-userspace"
     ],
     "2753-libmpr-tail-branch-entry-witnesses.md": [
+      "l3-userspace"
+    ],
+    "2754-libobj-tail-branch-entry-witnesses.md": [
       "l3-userspace"
     ],
     "2760-wifisync-power-save-suspend-dead-wifi-chip-and-pre-suspend-teardown.md": [

@@ -35,6 +35,7 @@ from collections import Counter
 from concurrent.futures import ProcessPoolExecutor
 import hashlib
 import json
+import re
 from pathlib import Path
 
 try:  # imported as tools.research.libmpr_tail_witnesses
@@ -47,7 +48,8 @@ except ImportError:  # imported with tools/research on sys.path
     import thumb_leaf_contract as leaf  # type: ignore
 
 EVIDENCE = "E2753"
-LIBRARY = "libmpr"
+LIBRARY = "libmpr"          #: default; libObj.so is E2754
+EVIDENCE_BY_LIBRARY = {"libmpr": "E2753", "libobj": "E2754"}
 LEDGER = specs.TAIL_WITNESS_LEDGER
 #: E2751's ten columns, then the shard, the closure level and the calling row.
 COLUMNS = linked.INTERNAL_COLUMNS + ("shard", "level", "caller")
@@ -81,10 +83,10 @@ def check_site(image, kind: str, site: int, target: int) -> None:
 _WORKER: dict = {}
 
 
-def _init(tree: str, database: str) -> None:
-    image = linked.LinkedImage(Path(tree), linked.TARGETS[LIBRARY])
+def _init(tree: str, database: str, library: str = LIBRARY) -> None:
+    image = linked.LinkedImage(Path(tree), linked.TARGETS[library])
     _WORKER["image"] = image
-    _WORKER["index"] = specs.RowIndex(specs.LIBRARIES[LIBRARY], image.target.data,
+    _WORKER["index"] = specs.RowIndex(specs.LIBRARIES[library], image.target.data,
                                       Path(database))
 
 
@@ -100,10 +102,11 @@ def _transfers(va: int) -> tuple[int, dict, dict, str | None]:
     return va, dict(decoded["tails"]), calls, None
 
 
-def witness_closure(tree: Path, database: Path, jobs: int) -> tuple[dict, dict]:
+def witness_closure(tree: Path, database: Path, jobs: int,
+                    library: str = LIBRARY) -> tuple[dict, dict]:
     """``(witnesses, stats)``: ``va -> (kind, site, caller, level)`` for unwitnessed rows."""
-    lib = specs.LIBRARIES[LIBRARY]
-    image = linked.LinkedImage(tree, linked.TARGETS[LIBRARY])
+    lib = specs.LIBRARIES[library]
+    image = linked.LinkedImage(tree, linked.TARGETS[library])
     if image.target.sha256 != lib.image_sha256:
         raise SystemExit("target image is not the mapped library")
     index = specs.RowIndex(lib, image.target.data, database)
@@ -120,7 +123,7 @@ def witness_closure(tree: Path, database: Path, jobs: int) -> tuple[dict, dict]:
     frontier = sorted(known)
     level = 0
     with ProcessPoolExecutor(max_workers=jobs, initializer=_init,
-                             initargs=(str(tree), str(database))) as pool:
+                             initargs=(str(tree), str(database), library)) as pool:
         while frontier:
             level += 1
             best: dict[int, tuple[int, int, str]] = {}
@@ -151,6 +154,45 @@ def witness_text(entry: tuple[str, int, int, int]) -> str:
     return f"{entry[0]} {entry[1]:#010x}"
 
 
+#: Files of a map directory written by tools (E2741 providers, E2742 tag sites, E2744
+#: orphans, E2746 ABI tables, E2752 process scope, E8518 PLT slots, the dashboards) or
+#: by the function-row ledgers (E2743, E2745, E2749, E2751, E2753). E2751's cited set
+#: leaves the whole map directory out; these stay out here as well.
+GENERATED_MAP_FILES = {
+    "abi-tables.json", "denominators.json", "import-providers.json", "orphan-imports.json",
+    "tag-xrefs.jsonl", "plt-slot-providers.jsonl", "process-scope-providers.jsonl",
+    "libmpr_progress.json", "libobj_progress.json", "leaf-functions.jsonl",
+    "internal-leaf-functions.jsonl", "dag-functions.jsonl", "linked-functions.jsonl",
+    "linked-internal-index.json", "linked-internal-spec-ready.jsonl",
+    specs.TAIL_WITNESS_LEDGER,
+}
+_ADDRESS = re.compile(r"(?<![0-9A-Za-z])0x([0-9A-Fa-f]{1,8})(?![0-9A-Za-z])")
+
+
+def hand_ledger_cited(root: Path, revision: str, map_dir: str, low: int,
+                      high: int) -> tuple[list[str], list[int]]:
+    """``(files, addresses)``: ``.text`` addresses in the hand-written ledgers of a map directory.
+
+    Every tracked ``*.json`` / ``*.jsonl`` directly in ``map_dir`` at ``revision`` that is
+    not a generated file (``GENERATED_MAP_FILES``, ``linked-internal-*``) is a ledger a
+    record wrote by hand to grade its items. A row whose range holds one of its addresses
+    is treated as cited.
+    """
+    import subprocess
+    git = ["git", "-C", str(root)]
+    names = subprocess.run([*git, "ls-tree", "--name-only", f"{revision}:{map_dir}"],
+                           capture_output=True, check=True, text=True).stdout.split()
+    files = sorted(name for name in names if name.endswith((".json", ".jsonl"))
+                   and name not in GENERATED_MAP_FILES and not name.startswith("linked-internal-"))
+    found: set[int] = set()
+    for name in files:
+        text = subprocess.run([*git, "show", f"{revision}:{map_dir}/{name}"],
+                              capture_output=True, check=True).stdout.decode("utf-8", "replace")
+        found |= {value for value in (int(m.group(1), 16) for m in _ADDRESS.finditer(text))
+                  if low <= value < high}
+    return files, sorted(found)
+
+
 # --------------------------------------------------------------------------
 # Scan, ledger, apply, verify.
 # --------------------------------------------------------------------------
@@ -168,15 +210,21 @@ def e2751_taken(image, index, map_dir: Path) -> set[int]:
 
 
 def run(tree: Path, database: Path, map_dir: Path, base_rev: str, jobs: int,
-        root: Path) -> tuple[list[dict], dict]:
-    found, stats = witness_closure(tree, database, jobs)
-    lib = specs.LIBRARIES[LIBRARY]
-    image = linked.LinkedImage(tree, linked.TARGETS[LIBRARY])
+        root: Path, library: str = LIBRARY) -> tuple[list[dict], dict]:
+    found, stats = witness_closure(tree, database, jobs, library)
+    lib = specs.LIBRARIES[library]
+    image = linked.LinkedImage(tree, linked.TARGETS[library])
     index = specs.RowIndex(lib, image.target.data, database)
     cited = linked.internal_cited(root, base_rev, index.text_low, index.text_high)
+    map_rel = Path(lib.map_dir).as_posix()
+    hand_files, hand = hand_ledger_cited(root, base_rev, map_rel, index.text_low,
+                                         index.text_high)
+    addresses = sorted(set(cited["addresses"]) | set(hand))
+    cited["hand_ledgers"] = {"files": len(hand_files), "addresses": len(hand),
+                             "new_addresses": len(addresses) - len(cited["addresses"])}
     pointers = {va: witness_text(entry) for va, entry in found.items()}
     vas = sorted(found)
-    initargs = (LIBRARY, str(tree), str(database), {}, pointers, cited["addresses"])
+    initargs = (library, str(tree), str(database), {}, pointers, addresses)
     with ProcessPoolExecutor(max_workers=jobs, initializer=linked._internal_init,
                              initargs=initargs) as pool:
         rows = list(pool.map(linked._internal_worker, vas, chunksize=8))
@@ -191,7 +239,7 @@ def run(tree: Path, database: Path, map_dir: Path, base_rev: str, jobs: int,
     cited["addresses"] = len(cited["addresses"])
     meta = {"stats": stats, "cited": cited, "linked_set_sha256": image.set_sha256,
             "run_linked_set_sha256": linked.LinkedImage(
-                tree, linked.TARGETS[LIBRARY], target_base=linked.RUN_BASE).set_sha256}
+                tree, linked.TARGETS[library], target_base=linked.RUN_BASE).set_sha256}
     return rows, meta
 
 
@@ -303,6 +351,7 @@ def summary(rows: list[dict], meta: dict) -> dict:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--library", choices=sorted(EVIDENCE_BY_LIBRARY), default=LIBRARY)
     sub = parser.add_subparsers(dest="command", required=True)
     for name in ("closure", "scan", "verify"):
         p = sub.add_parser(name)
@@ -322,15 +371,17 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--db", type=Path, required=True)
     p.add_argument("--map", type=Path)
     args = parser.parse_args(argv)
-    map_dir = Path(args.map or specs.LIBRARIES[LIBRARY].map_dir)
+    library = args.library
+    map_dir = Path(args.map or specs.LIBRARIES[library].map_dir)
 
     if args.command == "closure":
-        found, stats = witness_closure(args.tree, args.db, args.jobs)
+        found, stats = witness_closure(args.tree, args.db, args.jobs, library)
         print(json.dumps(stats, indent=1))
         return 0
     if args.command == "scan":
-        rows, meta = run(args.tree, args.db, map_dir, args.base_rev, args.jobs, args.root)
-        payload = {"evidence": EVIDENCE, "library": LIBRARY, "base_revision": args.base_rev,
+        rows, meta = run(args.tree, args.db, map_dir, args.base_rev, args.jobs, args.root,
+                         library)
+        payload = {"evidence": EVIDENCE_BY_LIBRARY[library], "library": library, "base_revision": args.base_rev,
                    "summary": summary(rows, meta),
                    "lines": [ledger_line(row) for row in rows
                              if row["state"] == linked.STATE_DECOMPILED],
@@ -338,7 +389,7 @@ def main(argv: list[str] | None = None) -> int:
                                                        "level", "caller") if key in row}
                             for row in rows]}
         args.out.mkdir(parents=True, exist_ok=True)
-        path = args.out / "libmpr_tail_witness_scan.json"
+        path = args.out / f"{library}_tail_witness_scan.json"
         path.write_text(json.dumps(payload, indent=1, sort_keys=True) + "\n", encoding="utf-8",
                         newline="\n")
         print(f"{len(rows)} rows: {payload['summary']['grading']['by_state']} -> {path}")
@@ -362,7 +413,7 @@ def main(argv: list[str] | None = None) -> int:
     base_rev = args.base_rev
     if base_rev is None:
         raise SystemExit("verify needs --base-rev (the scan's base revision, in E2753)")
-    rows, _meta = run(args.tree, args.db, map_dir, base_rev, args.jobs, args.root)
+    rows, _meta = run(args.tree, args.db, map_dir, base_rev, args.jobs, args.root, library)
     fresh = [ledger_line(row) for row in rows if row["state"] == linked.STATE_DECOMPILED]
     if fresh != lines:
         recorded = {line[0]: line for line in lines}
