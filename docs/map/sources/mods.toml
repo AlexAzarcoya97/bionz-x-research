@@ -45,6 +45,7 @@ records = [
   "E2770",
   "E0820:qemu-pc-remote",
   "E0825",
+  "E0826",
 ]
 
 [[entity]]
@@ -147,6 +148,20 @@ entities = ["mod.remote-keypad"]
 status = "verified-offline"
 text = "Remote Keypad v3 (mods/remote_keypad, kpguard3 10a63eb0..., 8,660 B) replaces v2 (C942) with a text-only patch of libInfraRemote.so (sha256 5e4685fb...): the 274-byte CtrlCode2InputKey body (0xb522) keeps the stock lookup and, for 0xD2F1-0xD2FD, posts the body-input message {phys, 0, state, 0} (id 0x016A8471) straight to InfraInput queue 0x7A0020, so no remote index, heap table or tbh entry is touched; MakeSupportedCodeList gets 13 more slots (0xd23e) and bl adv_hook instead of blx memcpy (0xd28c), so 0x9202 lists 31 controls instead of 18 from the next connection. Unicorn: the 65,523 other codes x 6 values return what stock returns with no calls, the 13 new codes x 256 values post only the expected messages and keep r4-r11 and sp. In QEMU sony-a6400 one control-wheel notch posts {0x10000016, 0, +-24, 0} then {..., 0, ...}, and 0xD2FC posts byte-identical messages; the wheel and dial moved the menu cursor and page, Fn + wheel set Drive Mode (0x5013 1 -> 2 -> 1), DISP cycled the display, C2 opened White Balance; the keys kept working after a VBUS cycle with no reinstall; stock codes behaved as without it; after remove the text mapping's MD5 equals the library file's. The stock property 0xD232 posts {0x1A000019, value, 1/0, 0} (AF frame not seen, no lens). Keys act only on value 1; power and format are not mapped; nothing is written to the heap, Backup, NAND, files or /tmp. Never run on a camera."
 evidence = ["E0825"]
+
+[[entity]]
+id = "mod.liveview-quality"
+kind = "module"
+name = "LVQ+ live-view quality (lvqguard)"
+aliases = ["lvqguard", "LVQ+", "liveview_quality", "SET_PATH", "0xFFFFC002"]
+summary = "RAM-only, data-only /dev/mem patch of av-cam's PC Remote live-view JPEG object (ILCE-6400 2.00, 8.2.5.7): ratio 5 -> 6 and quality-index cap 40 -> 80 at 1024x680; emulator only."
+
+[[claim]]
+id = "C944"
+entities = ["mod.liveview-quality"]
+status = "verified-offline"
+text = "In QEMU sony-a6400 (E0818 PC Remote session, packaged ILCE-6400 2.00 inputs, LIVEVIEW_SOURCE=pgm luma charts) the live-view JPEG (GetObject 0xFFFFC002) comes from a SET_PATH (0x2009) request Linux sends through IPC shared memory at PA 0x0883480c; JPEG open (av-cam 0x63A8293C) copies it into a static JPEG object at PA 0x043A6C8C, the selector 0x63A83080 derives the height from the width and the source aspect, and the rate controller 0x63A834A8 steps the quality index (+0x1D4) toward T = w*h*2/ratio, clamped to [5, 40] (max at +0x244). The source is the 1024x684 monitor plane: with width 1280 or 1920 the AIF copy is never issued and no frame comes out. The data-only LVQ+ guard (mods/liveview_quality, lvqguard c69613ec..., 2,656 B) writes two words through /dev/mem after a read-only preflight (ORIL build header, object fields, both words all stock or all LVQ+): ratio 5 -> 6 (+0x2B) and cap 40 -> 80 (+0x244). On the med1.5 chart frames grew from 164,986 B to 192,628-200,500 B with the index settling at 58 and the luma quant sum 825 -> 556 (IJG fit about 90 -> 93); 26/26 frames decoded, and after remove the frames were stock again (19/19). A JPEG open at USB reconnect reloads stock. Stock frames of the detail chart (339,790 B) exceed the 256,000 B encoder extent and wedge the QEMU live view (emulator behaviour). No code is loaded into im.elf and no ptrace is used; nothing is written to NAND, Backup or files. Cache coherence of the /dev/mem write on a real body is untested. Never run on a camera."
+evidence = ["E0826"]
 
 [[entity]]
 id = "mod.bitrate-boost"
