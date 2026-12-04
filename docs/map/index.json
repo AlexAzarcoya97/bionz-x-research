@@ -3402,7 +3402,8 @@
         "C06",
         "C07",
         "C09",
-        "C17"
+        "C17",
+        "C18"
       ],
       "inactive_claims": []
     },
@@ -45592,6 +45593,15 @@
         "status": "verified-offline"
       }
     ],
+    "E9558": [
+      {
+        "area": "menu-touch-ui",
+        "kind": "claim",
+        "id": "C18",
+        "file": "9558-viewunified2-v2b-hlg-moviereview-decompile.md",
+        "status": "verified-offline"
+      }
+    ],
     "README": [
       {
         "area": "a6000-emulator",
@@ -53759,6 +53769,9 @@
     ],
     "9557-a6700-cp-static-census-local-model-batch-2-pipe-bit17-16-setters-remainder-tightened-verifier.md": [
       "qemu-a6700"
+    ],
+    "9558-viewunified2-v2b-hlg-moviereview-decompile.md": [
+      "menu-touch-ui"
     ],
     "cross_model/a6400-scalarwebapi-2026-11-20-transcript.jsonl": [
       "wifi-and-remote"

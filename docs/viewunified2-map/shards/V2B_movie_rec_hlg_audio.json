@@ -517,9 +517,14 @@
       "tag": "ACT_HLG",
       "occurrences": 4,
       "sample_vaddr": "0x007d135d",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E9377"
+        "E9377",
+        "E9558",
+        "artifacts/tests/sl1a/05_hlg_annotated.log:202",
+        "artifacts/tests/sl1a/05_hlg_annotated.log:316",
+        "artifacts/tests/sl1a/05_hlg_annotated.log:362",
+        "artifacts/tests/sl1a/05_hlg_annotated.log:503"
       ]
     },
     {
@@ -533,9 +538,12 @@
       "tag": "MovieRecView",
       "occurrences": 2,
       "sample_vaddr": "0x007d1650",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E9377"
+        "E9377",
+        "E9558",
+        "artifacts/tests/sl1a/08_movierec_annotated.log:66",
+        "artifacts/tests/sl1a/08_movierec_annotated.log:444"
       ]
     }
   ],
