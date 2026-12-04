@@ -264,6 +264,8 @@ records = [
   "E9526",
   # E9556 (static, CP census local-model batch 1): 15 PIPE bits[17:16] setter functions DECODED, Unicorn-trace verified (claim C8865).
   "E9556",
+  # E9557 (static, CP census local-model batch 2): 22 more PIPE bits[17:16] setters DECODED; verifier checks ops, call args, direction (claim C8866).
+  "E9557",
   # E9498 (tooling): cold-boot bimodality root cause: the call_rcu thread's force-quiescent kick cuts the first rr slice at a host-timed instruction count; patch_rr_rcu_det.py (default on) removes it (claims C8635-C8637).
   "E9498",
   # E9461-E9462 (M0 memory card, LOOKAHEAD): SD slot decode and opt-in model, front-media and udate clock stand-ins, SDHCI v4; card mounted, database recreated, 85 shots; playback indexes 2 images then blank (claims C1998-C2002).
@@ -4440,3 +4442,10 @@ entities = ["qemu.a6700-cp-machine"]
 status = "verified-offline"
 text = "E9556 [O, verifier PASS 15/15, Unicorn trace]: the PIPE functions 0x00b7bb10, 0x00b7bd28..0x00b7c7d6, 0x00b7cb0c, 0x00b7cc1e, 0x00b7cf54 (step 0x112) are one setter per register 0xF5410100+8*n: bits[17:16] := arg0 bits[1:0], other bits kept (read-modify-write), readback, dsb sy, flag-gated call 0xb7ee4a (byte 0x01A684BD == 1), then call 0xb7ed80; local-model worker gated against static truth (15 of 20 kept)."
 evidence = ["E9556"]
+
+[[claim]]
+id = "C8866"
+entities = ["qemu.a6700-cp-machine"]
+status = "verified-offline"
+text = "E9557 [O, verifier PASS 22/22, Unicorn trace]: 21 more PIPE setters at 0x00b7bc1c..0x00b7e904 (step 0x112; registers 0xF5410108 and 0xF5410170..0xF5410258) and 0x00b83d54 (0xF541201C) store bits[17:16] := arg0 bits[1:0], keep the other bits, read back and issue dsb sy; the verifier now also checks per-bit OR/BIC/AND/XOR, traced call arguments, bracket ranges and copy direction."
+evidence = ["E9557"]
