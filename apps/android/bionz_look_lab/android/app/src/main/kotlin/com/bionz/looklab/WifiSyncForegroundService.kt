@@ -576,7 +576,8 @@ class WifiSyncForegroundService : Service() {
         appliedCfg = cfg
         SyncConfig.preferences(this).registerOnSharedPreferenceChangeListener(prefsListener)
         removeWifiSuggestions()
-        linkMode = cfg.autoSuggestWifi || forceLink
+        val staMode = cfg.connectionMode == SyncConfig.MODE_STA
+        linkMode = !staMode && (cfg.autoSuggestWifi || forceLink)
         registerNetworkCallback()
         if (linkMode) startLink(cfg, userAsked)
         acquireWifiLock()
@@ -999,7 +1000,8 @@ class WifiSyncForegroundService : Service() {
                 continue
             }
             val cfg = SyncConfig.load(this)
-            val client = CameraHttpClient(cfg.host, cfg.port, requireBoundNetwork = cameraNetworkRequired) { boundCameraNetwork }
+            val requireBound = if (cfg.connectionMode == SyncConfig.MODE_STA) false else cameraNetworkRequired
+            val client = CameraHttpClient(cfg.host, cfg.port, requireBoundNetwork = requireBound) { boundCameraNetwork }
             val workAtStart = workDone.get()
             try {
                 val status = client.fetchStatus()
@@ -1171,6 +1173,16 @@ class WifiSyncForegroundService : Service() {
                 // for its Wi-Fi".
                 val reached = cameraAnswered(t)
                 lastFailureReached = reached
+                if (!reached && cfg.connectionMode == SyncConfig.MODE_STA) {
+                    val discovered = LanDiscovery.discover(this, boundCameraNetwork, 1200)
+                        .firstOrNull { it.ip.isNotEmpty() }
+                    if (discovered != null && discovered.ip != cfg.host) {
+                        SyncConfig.save(this, cfg.copy(host = discovered.ip, port = discovered.port))
+                        log("Discovered camera on LAN at ${discovered.ip}:${discovered.port}")
+                        backoffMs = 1000L
+                        continue
+                    }
+                }
                 updateState {
                     connectionState = if (reached) "Connected" else "Waiting ($waitMs ms)"
                     lastError = msg

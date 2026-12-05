@@ -86,8 +86,110 @@ abstract class CardSyncing {
   });
 }
 
+class BleCameraCandidate {
+  const BleCameraCandidate({
+    required this.name,
+    required this.address,
+    required this.rssi,
+    required this.bonded,
+    required this.hasService,
+  });
+
+  final String name;
+  final String address;
+  final int rssi;
+  final bool bonded;
+  final bool hasService;
+
+  factory BleCameraCandidate.fromMap(Map<dynamic, dynamic> map) {
+    return BleCameraCandidate(
+      name: (map['name'] as String?) ?? '',
+      address: (map['address'] as String?) ?? '',
+      rssi: (map['rssi'] as num?)?.toInt() ?? 0,
+      bonded: (map['bonded'] as bool?) ?? false,
+      hasService: (map['hasService'] as bool?) ?? false,
+    );
+  }
+}
+
+class BleProvisionResult {
+  const BleProvisionResult({
+    required this.ok,
+    required this.mode,
+    required this.ip,
+    required this.port,
+    required this.ssid,
+    required this.state,
+    this.error = '',
+  });
+
+  final bool ok;
+  final String mode;
+  final String ip;
+  final int port;
+  final String ssid;
+  final String state;
+  final String error;
+
+  factory BleProvisionResult.fromMap(Map<dynamic, dynamic> map) {
+    return BleProvisionResult(
+      ok: (map['ok'] as bool?) ?? false,
+      mode: (map['mode'] as String?) ?? 'ap',
+      ip: (map['ip'] as String?) ?? '',
+      port: (map['port'] as num?)?.toInt() ?? 8765,
+      ssid: (map['ssid'] as String?) ?? '',
+      state: (map['state'] as String?) ?? '',
+      error: (map['error'] as String?) ?? '',
+    );
+  }
+}
+
+class DiscoveredCamera {
+  const DiscoveredCamera({
+    required this.ip,
+    required this.port,
+    required this.mode,
+    required this.ssid,
+    required this.cameraId,
+  });
+
+  final String ip;
+  final int port;
+  final String mode;
+  final String ssid;
+  final String cameraId;
+
+  factory DiscoveredCamera.fromMap(Map<dynamic, dynamic> map) {
+    return DiscoveredCamera(
+      ip: (map['ip'] as String?) ?? '',
+      port: (map['port'] as num?)?.toInt() ?? 8765,
+      mode: (map['mode'] as String?) ?? 'sta',
+      ssid: (map['ssid'] as String?) ?? '',
+      cameraId: (map['cameraId'] as String?) ?? '',
+    );
+  }
+}
+
+abstract interface class BleProvisioning {
+  Future<List<BleCameraCandidate>> bleScanCameras();
+  Future<BleProvisionResult> bleSendWifiCredentials({
+    required String address,
+    required String mode,
+    required String ssid,
+    required String psk,
+  });
+  Future<List<DiscoveredCamera>> discoverCameraOnLan();
+  Future<Map<String, String>> getCurrentWifiInfo();
+  Future<void> saveWifiCredential(String ssid, String psk);
+}
+
 class PlatformSyncBridge
-    implements SyncBridge, CameraWifiJoining, ConnectionTesting, CardSyncing {
+    implements
+        SyncBridge,
+        CameraWifiJoining,
+        ConnectionTesting,
+        CardSyncing,
+        BleProvisioning {
   static const MethodChannel _method = MethodChannel('com.bionz.looklab/sync');
   static const EventChannel _event = EventChannel('com.bionz.looklab/events');
 
@@ -158,6 +260,67 @@ class PlatformSyncBridge
 
   @override
   Future<void> startService() => _invokeVoid('startService');
+
+  @override
+  Future<List<BleCameraCandidate>> bleScanCameras() async {
+    try {
+      final raw = await _method.invokeMethod<dynamic>('bleScanCameras');
+      if (raw is List) {
+        return raw
+            .whereType<Map<dynamic, dynamic>>()
+            .map(BleCameraCandidate.fromMap)
+            .toList(growable: false);
+      }
+    } on MissingPluginException {
+      // No-op in headless widget tests.
+    }
+    return const [];
+  }
+
+  @override
+  Future<BleProvisionResult> bleSendWifiCredentials({
+    required String address,
+    required String mode,
+    required String ssid,
+    required String psk,
+  }) async {
+    try {
+      final raw = await _method.invokeMethod<dynamic>('bleSendWifiCredentials', {
+        'address': address,
+        'mode': mode,
+        'ssid': ssid,
+        'psk': psk,
+      });
+      if (raw is Map) return BleProvisionResult.fromMap(raw);
+    } on MissingPluginException {
+      // No-op in headless widget tests.
+    }
+    return const BleProvisionResult(
+      ok: false,
+      mode: 'sta',
+      ip: '',
+      port: 8765,
+      ssid: '',
+      state: 'UNSUPPORTED',
+      error: 'BLE provisioning unavailable',
+    );
+  }
+
+  @override
+  Future<List<DiscoveredCamera>> discoverCameraOnLan() async {
+    try {
+      final raw = await _method.invokeMethod<dynamic>('discoverCameraOnLan');
+      if (raw is List) {
+        return raw
+            .whereType<Map<dynamic, dynamic>>()
+            .map(DiscoveredCamera.fromMap)
+            .toList(growable: false);
+      }
+    } on MissingPluginException {
+      // No-op in headless widget tests.
+    }
+    return const [];
+  }
 
   @override
   Future<void> stopService() => _invokeVoid('stopService');
@@ -493,6 +656,38 @@ class PlatformSyncBridge
       return const ConnectionTestResult.failure(ConnectionProblem.unknown);
     } on PlatformException {
       return const ConnectionTestResult.failure(ConnectionProblem.unknown);
+    }
+  }
+
+  @override
+  Future<Map<String, String>> getCurrentWifiInfo() async {
+    try {
+      final raw = await _method.invokeMethod<Map<dynamic, dynamic>>(
+        'getCurrentWifiInfo',
+      );
+      if (raw == null) return const {'ssid': '', 'psk': ''};
+      return {
+        'ssid': (raw['ssid'] as String?) ?? '',
+        'psk': (raw['psk'] as String?) ?? '',
+      };
+    } on MissingPluginException {
+      return const {'ssid': '', 'psk': ''};
+    } on PlatformException {
+      return const {'ssid': '', 'psk': ''};
+    }
+  }
+
+  @override
+  Future<void> saveWifiCredential(String ssid, String psk) async {
+    try {
+      await _method.invokeMethod<void>('saveWifiCredential', {
+        'ssid': ssid,
+        'psk': psk,
+      });
+    } on MissingPluginException {
+      // Ignored in headless test environments.
+    } on PlatformException {
+      // Best-effort local credential cache.
     }
   }
 }

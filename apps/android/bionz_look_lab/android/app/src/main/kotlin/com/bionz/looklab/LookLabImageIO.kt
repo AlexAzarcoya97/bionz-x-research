@@ -43,7 +43,8 @@ data class EditorSessionData(
     val histW: Int,
     val histH: Int,
     val isLog2: Boolean,
-    val isTrueRaw: Boolean
+    val isTrueRaw: Boolean,
+    val isFloat32: Boolean = false
 )
 
 /**
@@ -99,7 +100,8 @@ object LookLabImageIO {
                     histW = res.histW,
                     histH = res.histH,
                     isLog2 = res.isLog2,
-                    isTrueRaw = res.isTrueRaw
+                    isTrueRaw = res.isTrueRaw,
+                    isFloat32 = res.isFloat32
                 )
             }
         }
@@ -215,7 +217,8 @@ object LookLabImageIO {
             histW = histW,
             histH = histH,
             isLog2 = false,
-            isTrueRaw = isTrueRaw
+            isTrueRaw = isTrueRaw,
+            isFloat32 = false
         )
     }
 

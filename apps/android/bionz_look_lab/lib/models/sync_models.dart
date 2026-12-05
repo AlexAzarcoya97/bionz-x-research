@@ -19,6 +19,7 @@ class SyncConfig {
     this.port = 8765,
     this.autoSuggestWifi = true,
     this.arwInstantPreview = true,
+    this.connectionMode = 'ap',
   });
 
   final String ssid;
@@ -27,8 +28,12 @@ class SyncConfig {
   final int port;
   final bool autoSuggestWifi;
   final bool arwInstantPreview;
+  final String connectionMode;
+
+  bool get isSta => connectionMode == 'sta';
 
   factory SyncConfig.fromMap(Map<dynamic, dynamic> map) {
+    final mode = (map['connectionMode'] as String?) == 'sta' ? 'sta' : 'ap';
     return SyncConfig(
       ssid: (map['ssid'] as String?) ?? 'A6400-5G-SYNC',
       psk: (map['psk'] as String?) ?? 'a6400-wifisync',
@@ -36,6 +41,7 @@ class SyncConfig {
       port: (map['port'] as num?)?.toInt() ?? 8765,
       autoSuggestWifi: (map['autoSuggestWifi'] as bool?) ?? true,
       arwInstantPreview: (map['arwInstantPreview'] as bool?) ?? true,
+      connectionMode: mode,
     );
   }
 
@@ -46,6 +52,7 @@ class SyncConfig {
     int? port,
     bool? autoSuggestWifi,
     bool? arwInstantPreview,
+    String? connectionMode,
   }) {
     return SyncConfig(
       ssid: ssid ?? this.ssid,
@@ -54,6 +61,7 @@ class SyncConfig {
       port: port ?? this.port,
       autoSuggestWifi: autoSuggestWifi ?? this.autoSuggestWifi,
       arwInstantPreview: arwInstantPreview ?? this.arwInstantPreview,
+      connectionMode: connectionMode ?? this.connectionMode,
     );
   }
 
@@ -64,6 +72,7 @@ class SyncConfig {
         'port': port,
         'autoSuggestWifi': autoSuggestWifi,
         'arwInstantPreview': arwInstantPreview,
+        'connectionMode': connectionMode,
       };
 
   /// The camera connection as typed in Settings or in the setup: an empty
