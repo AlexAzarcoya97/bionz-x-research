@@ -81,12 +81,14 @@ the block ends with a backward tail-branch to `0x50CC8C`.
   `05_hlg_annotated.log:147`) and formats the
   `pRDD18Meta->GAMMA=%d` diagnostic (`0x7D1389`,
   `07_hlg_literals.log:21`).
-- Calls the image-helper call target `0x575C40` (row start, `05_hlg_annotated.log:196`;
-  its body loads resource id `0x020CC17D` and reaches
-  `ux::resmgr::ResourceManager::getImageSize` and `GEN_Icon::setImage`,
-  `remediation/01_gen_icon_target.log:2`,
-  `remediation/01_gen_icon_target.log:30`,
-  `remediation/01_gen_icon_target.log:46`) and then
+- Calls the image-helper call target `0x575C40` (`05_hlg_annotated.log:196`).
+  The caller loads resource id `0x020CC17D` at `0x50CE3C`
+  (`remediation/01_gen_icon_target.log:2`) inside the `0x50CC8C` body; the
+  target body starts at `0x575C40` (`remediation/01_gen_icon_target.log:6`,
+  `remediation/01_gen_icon_target.log:7`) and reaches
+  `ux::resmgr::ResourceManager::getImageSize` and `GEN_Icon::setImage`
+  (`remediation/01_gen_icon_target.log:30`,
+  `remediation/01_gen_icon_target.log:46`). It then calls
   `LayoutableWidgetBase::setDispState(bool)` (`0x1530B4`,
   `05_hlg_annotated.log:199`) before returning
   (`05_hlg_annotated.log:202`).
