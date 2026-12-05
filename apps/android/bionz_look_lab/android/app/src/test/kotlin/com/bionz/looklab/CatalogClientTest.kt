@@ -40,6 +40,9 @@ class CatalogClientTest {
         }
         FakeCatalogCamera(card(1), catalog = false).use { cam ->
             assertFalse("an older WiFiSync: no catalog", cam.client().fetchStatus().catalog)
+            assertFalse(cam.client().fetchStatus().discovering)
+            cam.discovering = true
+            assertTrue("its first look over the card", cam.client().fetchStatus().discovering)
         }
     }
 

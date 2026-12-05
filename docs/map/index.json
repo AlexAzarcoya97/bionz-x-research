@@ -644,7 +644,12 @@
         "C26",
         "C27",
         "C28",
-        "C30"
+        "C30",
+        "C60",
+        "C61",
+        "C62",
+        "C63",
+        "C65"
       ],
       "inactive_claims": []
     },
@@ -874,6 +879,8 @@
       ],
       "anchor": "hardware-live.md#sys-camera-memory",
       "active_claims": [
+        "C55",
+        "C56",
         "C18",
         "C34",
         "C43"
@@ -952,6 +959,31 @@
       "anchor": "hardware-live.md#tool-ro-page",
       "active_claims": [
         "C33"
+      ],
+      "inactive_claims": []
+    },
+    "lib.dmp-gles-driver": {
+      "area": "hardware-live",
+      "name": "DMP OpenGL ES 2.0 / EGL driver linked into libObj.so",
+      "kind": "module",
+      "address": null,
+      "aliases": [
+        "SMAPH-S30 driver",
+        "rm_reg_init",
+        "glProgramBinaryOES",
+        "libDMPGlslc.so",
+        "F3D_CONF_REG_ADDR"
+      ],
+      "anchor": "hardware-live.md#lib-dmp-gles-driver",
+      "active_claims": [
+        "C57",
+        "C58",
+        "C59",
+        "C60",
+        "C62",
+        "C63",
+        "C64",
+        "C66"
       ],
       "inactive_claims": []
     },
@@ -3370,7 +3402,8 @@
         "C10",
         "C11",
         "C12",
-        "C14"
+        "C14",
+        "C20"
       ],
       "inactive_claims": []
     },
@@ -3443,6 +3476,68 @@
       ],
       "inactive_claims": []
     },
+    "ui.input-event-ids": {
+      "area": "menu-touch-ui",
+      "name": "Physical control event ids at EventManager::push (ILCE-6400 8.2.5.7)",
+      "kind": "field",
+      "address": null,
+      "aliases": [
+        "0x15010112",
+        "0x150102b2",
+        "0x15010322",
+        "0x150100f2",
+        "0x15010242",
+        "0x150102a2",
+        "0x1507003a",
+        "0x1507003b",
+        "0x1507004a",
+        "0x1507004b",
+        "0x17005004",
+        "0x17005005",
+        "0x15070320",
+        "KEY_TACT_FN",
+        "KEY_TACT_CUSTOM",
+        "KEY_TACT_DELETE",
+        "KEY_OTHER_WHEEL",
+        "KEY_OTHER_WHEEL2",
+        "KEY_REMOTE_FORMAT",
+        "0x1A00002E"
+      ],
+      "anchor": "menu-touch-ui.md#ui-input-event-ids",
+      "active_claims": [
+        "C18",
+        "C19",
+        "C20",
+        "C21",
+        "C22"
+      ],
+      "inactive_claims": []
+    },
+    "ui.camera-language": {
+      "area": "menu-touch-ui",
+      "name": "Camera UI language (backup 0x01070076, LkmLanguage)",
+      "kind": "field",
+      "address": null,
+      "aliases": [
+        "0x01070076",
+        "LkmLanguage",
+        "LkmLanguageIF::GetMode",
+        "LkmLanguageIF::SetMode",
+        "LkmLanguageIF::Create",
+        "SetupLanguage",
+        "isSetLangEnglish"
+      ],
+      "anchor": "menu-touch-ui.md#ui-camera-language",
+      "active_claims": [
+        "C23",
+        "C24",
+        "C25",
+        "C26",
+        "C27",
+        "C28"
+      ],
+      "inactive_claims": []
+    },
     "mod.loader-v2": {
       "area": "mods",
       "name": "Mod Loader v2",
@@ -3475,7 +3570,10 @@
         "C39",
         "C40",
         "C41",
-        "C9108"
+        "C51",
+        "C9108",
+        "C42",
+        "C46"
       ],
       "inactive_claims": [
         "C18"
@@ -3612,7 +3710,8 @@
         "C997",
         "C998",
         "C37",
-        "C40"
+        "C40",
+        "C46"
       ],
       "inactive_claims": []
     },
@@ -3775,6 +3874,31 @@
       "anchor": "mods.md#mod-focus-bracket-a7c",
       "active_claims": [
         "C21"
+      ],
+      "inactive_claims": []
+    },
+    "mod.ram-app-runtime": {
+      "area": "mods",
+      "name": "External RAM-only app runtime (Arcade)",
+      "kind": "module",
+      "address": null,
+      "aliases": [
+        "Arcade.mod",
+        "Arcade 8.2.5.7",
+        "ARC1 package",
+        "RAM app runtime"
+      ],
+      "anchor": "mods.md#mod-ram-app-runtime",
+      "active_claims": [
+        "C42",
+        "C43",
+        "C44",
+        "C45",
+        "C46",
+        "C47",
+        "C48",
+        "C49",
+        "C50"
       ],
       "inactive_claims": []
     },
@@ -5305,7 +5429,8 @@
         "C8866",
         "C8867",
         "C8868",
-        "C8869"
+        "C8869",
+        "C8870"
       ],
       "inactive_claims": []
     },
@@ -5691,7 +5816,9 @@
         "C8725",
         "C8726",
         "C8865",
-        "C8866"
+        "C8866",
+        "C8867",
+        "C8868"
       ],
       "inactive_claims": [
         "C49",
@@ -8696,6 +8823,13 @@
         "id": "C38",
         "file": "0084-live-hardware-touch-subsystem-and-input-event-architecture.md",
         "status": "verified-physical"
+      },
+      {
+        "area": "menu-touch-ui",
+        "kind": "claim",
+        "id": "C21",
+        "file": "0084-live-hardware-touch-subsystem-and-input-event-architecture.md",
+        "status": "verified-offline"
       }
     ],
     "E0085": [
@@ -8819,6 +8953,13 @@
         "area": "menu-touch-ui",
         "kind": "claim",
         "id": "C02",
+        "file": "0094-widget-system-singleton-and-layer-list.md",
+        "status": "verified-physical"
+      },
+      {
+        "area": "menu-touch-ui",
+        "kind": "claim",
+        "id": "C20",
         "file": "0094-widget-system-singleton-and-layer-list.md",
         "status": "verified-physical"
       }
@@ -9152,6 +9293,13 @@
         "area": "menu-touch-ui",
         "kind": "claim",
         "id": "C05",
+        "file": "0128-natural-touch-ui-thread-and-release-coordinate-trace.md",
+        "status": "verified-physical"
+      },
+      {
+        "area": "menu-touch-ui",
+        "kind": "claim",
+        "id": "C20",
         "file": "0128-natural-touch-ui-thread-and-release-coordinate-trace.md",
         "status": "verified-physical"
       }
@@ -10779,6 +10927,13 @@
       },
       {
         "area": "hardware-live",
+        "kind": "claim",
+        "id": "C60",
+        "file": "0298-safe-osd-capture-and-sugilite-correction.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "hardware-live",
         "kind": "hazard",
         "id": "H01",
         "file": "0298-safe-osd-capture-and-sugilite-correction.md"
@@ -10950,6 +11105,12 @@
         "id": "C30",
         "file": "0313-readonly-physical-gpes-bar-and-grm-state.md",
         "status": "verified-physical"
+      },
+      {
+        "area": "hardware-live",
+        "kind": "frontier",
+        "id": "F03",
+        "file": "0313-readonly-physical-gpes-bar-and-grm-state.md"
       }
     ],
     "E0314": [
@@ -14616,6 +14777,12 @@
     ],
     "E0530": [
       {
+        "area": "hardware-live",
+        "kind": "hazard",
+        "id": "H05",
+        "file": "0530-gles-tgid-completion-and-shared-memory-boundary.md"
+      },
+      {
         "area": "l3-userspace",
         "kind": "claim",
         "id": "C10",
@@ -15162,6 +15329,13 @@
       }
     ],
     "E0573": [
+      {
+        "area": "menu-touch-ui",
+        "kind": "claim",
+        "id": "C18",
+        "file": "0573-qemu-a6400-rear-panel-controls.md",
+        "status": "verified-physical"
+      },
       {
         "area": "qemu-a6400",
         "kind": "claim",
@@ -16109,6 +16283,13 @@
     ],
     "E0650": [
       {
+        "area": "menu-touch-ui",
+        "kind": "claim",
+        "id": "C18",
+        "file": "0650-qemu-virtual-media-gates.md",
+        "status": "verified-physical"
+      },
+      {
         "area": "qemu-a6400",
         "kind": "claim",
         "id": "C14",
@@ -16810,6 +16991,13 @@
         "file": "0707-firmware-dump-sets-a6100-a6400.md"
       },
       {
+        "area": "hardware-live",
+        "kind": "claim",
+        "id": "C58",
+        "file": "0707-firmware-dump-sets-a6100-a6400.md",
+        "status": "verified-offline"
+      },
+      {
         "area": "platform-multidevice",
         "kind": "claim",
         "id": "C14",
@@ -17065,6 +17253,13 @@
       }
     ],
     "E0758": [
+      {
+        "area": "hardware-live",
+        "kind": "claim",
+        "id": "C55",
+        "file": "0758-codec10-high-bit-depth-cortex-a5-codec.md",
+        "status": "verified-physical"
+      },
       {
         "area": "imaging-pipeline",
         "kind": "claim",
@@ -17761,6 +17956,13 @@
     ],
     "E0802": [
       {
+        "area": "mods",
+        "kind": "claim",
+        "id": "C46",
+        "file": "0802-bm-blockers-phase-a-8257-profile-live-picker-hardening.md",
+        "status": "verified-offline"
+      },
+      {
         "area": "qemu-a6400",
         "kind": "claim",
         "id": "C931",
@@ -18240,6 +18442,12 @@
     ],
     "E0820": [
       {
+        "area": "menu-touch-ui",
+        "kind": "hazard",
+        "id": "H01",
+        "file": "0820-qemu-pc-remote-0x9207-controls-and-remote-keypad.md"
+      },
+      {
         "area": "mods",
         "kind": "claim",
         "id": "C942",
@@ -18320,6 +18528,13 @@
         "status": "verified-physical"
       },
       {
+        "area": "mods",
+        "kind": "claim",
+        "id": "C46",
+        "file": "0822-a6400-8257-physical-hardware-filmsims-and-mlv2-post-menu-fix.md",
+        "status": "verified-offline"
+      },
+      {
         "area": "qemu-a6400",
         "kind": "claim",
         "id": "C216",
@@ -18388,6 +18603,13 @@
     ],
     "E0825": [
       {
+        "area": "menu-touch-ui",
+        "kind": "claim",
+        "id": "C22",
+        "file": "0825-qemu-pc-remote-keypad-v3-wheel-dial-disp-c2-and-advertised-codes.md",
+        "status": "inference"
+      },
+      {
         "area": "mods",
         "kind": "claim",
         "id": "C943",
@@ -18432,6 +18654,22 @@
         "id": "C8869",
         "file": "0827-ilce-7rm4a-movie-needs-pl330-audio-io-and-a-lens.md",
         "status": "open"
+      }
+    ],
+    "E0828": [
+      {
+        "area": "mods",
+        "kind": "claim",
+        "id": "C51",
+        "file": "0828-ilce-7rm4a-one-switch-recipe-and-mod-loader-v2.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C8870",
+        "file": "0828-ilce-7rm4a-one-switch-recipe-and-mod-loader-v2.md",
+        "status": "verified-offline"
       }
     ],
     "E1777": [
@@ -19805,6 +20043,18 @@
         "id": "C53",
         "file": "1880-avcam-live-service-table-irq-routing-and-build-identity.md",
         "status": "verified-physical"
+      },
+      {
+        "area": "hardware-live",
+        "kind": "frontier",
+        "id": "F03",
+        "file": "1880-avcam-live-service-table-irq-routing-and-build-identity.md"
+      },
+      {
+        "area": "hardware-live",
+        "kind": "hazard",
+        "id": "H05",
+        "file": "1880-avcam-live-service-table-irq-routing-and-build-identity.md"
       }
     ],
     "E1881": [
@@ -35916,6 +36166,33 @@
         "id": "C8512",
         "file": "8512-libobj-o1b-input-callbacks.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "menu-touch-ui",
+        "kind": "claim",
+        "id": "C19",
+        "file": "8512-libobj-o1b-input-callbacks.md",
+        "status": "verified-physical"
+      },
+      {
+        "area": "menu-touch-ui",
+        "kind": "claim",
+        "id": "C20",
+        "file": "8512-libobj-o1b-input-callbacks.md",
+        "status": "verified-physical"
+      },
+      {
+        "area": "menu-touch-ui",
+        "kind": "claim",
+        "id": "C22",
+        "file": "8512-libobj-o1b-input-callbacks.md",
+        "status": "inference"
+      },
+      {
+        "area": "menu-touch-ui",
+        "kind": "frontier",
+        "id": "F02",
+        "file": "8512-libobj-o1b-input-callbacks.md"
       }
     ],
     "E8514": [
@@ -36114,6 +36391,13 @@
         "id": "C8540",
         "file": "8540-libobj-wgtsys-layer-mouse.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "menu-touch-ui",
+        "kind": "claim",
+        "id": "C20",
+        "file": "8540-libobj-wgtsys-layer-mouse.md",
+        "status": "verified-physical"
       }
     ],
     "E8542": [
@@ -38079,6 +38363,13 @@
     ],
     "E9248": [
       {
+        "area": "mods",
+        "kind": "claim",
+        "id": "C42",
+        "file": "9248-cp8-8257-libobj-mapping-and-aslr-anchor.md",
+        "status": "verified-physical"
+      },
+      {
         "area": "qemu-a6700",
         "kind": "claim",
         "id": "C67",
@@ -38257,6 +38548,20 @@
       }
     ],
     "E9256": [
+      {
+        "area": "menu-touch-ui",
+        "kind": "claim",
+        "id": "C18",
+        "file": "9256-cp13-hub-live-power-off-ids-and-cc-out-pointers.md",
+        "status": "verified-physical"
+      },
+      {
+        "area": "menu-touch-ui",
+        "kind": "claim",
+        "id": "C21",
+        "file": "9256-cp13-hub-live-power-off-ids-and-cc-out-pointers.md",
+        "status": "verified-offline"
+      },
       {
         "area": "mods",
         "kind": "claim",
@@ -38573,6 +38878,13 @@
       }
     ],
     "E9276": [
+      {
+        "area": "menu-touch-ui",
+        "kind": "claim",
+        "id": "C18",
+        "file": "9276-bm74-playback-ids-and-mode-dial-input-limit.md",
+        "status": "verified-physical"
+      },
       {
         "area": "mods",
         "kind": "claim",
@@ -45543,6 +45855,24 @@
         "status": "verified-offline"
       }
     ],
+    "E9558": [
+      {
+        "area": "qemu-a6700",
+        "kind": "claim",
+        "id": "C8867",
+        "file": "9558-a6700-cp-static-census-local-model-batch-3-pipe-bit31-setter-functions-unicorn-verified.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E9559": [
+      {
+        "area": "qemu-a6700",
+        "kind": "claim",
+        "id": "C8868",
+        "file": "9559-a6700-cp-static-census-local-model-batch-4-pipe-single-field-setter-functions-unicorn-verified.md",
+        "status": "verified-offline"
+      }
+    ],
     "README": [
       {
         "area": "a6000-emulator",
@@ -45648,6 +45978,197 @@
         "file": "external-a6000-emulator/README.md"
       },
       {
+        "area": "hardware-live",
+        "kind": "claim",
+        "id": "C55",
+        "file": "external-ram-app-runtime-retail-200/README.md",
+        "status": "verified-physical"
+      },
+      {
+        "area": "hardware-live",
+        "kind": "claim",
+        "id": "C56",
+        "file": "external-ram-app-runtime-retail-200/README.md",
+        "status": "inference"
+      },
+      {
+        "area": "hardware-live",
+        "kind": "claim",
+        "id": "C57",
+        "file": "external-smaph-s30-driver-map-retail-200/README.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "hardware-live",
+        "kind": "claim",
+        "id": "C58",
+        "file": "external-smaph-s30-driver-map-retail-200/README.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "hardware-live",
+        "kind": "claim",
+        "id": "C59",
+        "file": "external-smaph-s30-driver-map-retail-200/README.md",
+        "status": "inference"
+      },
+      {
+        "area": "hardware-live",
+        "kind": "claim",
+        "id": "C60",
+        "file": "external-smaph-s30-driver-map-retail-200/README.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "hardware-live",
+        "kind": "claim",
+        "id": "C61",
+        "file": "external-smaph-s30-driver-map-retail-200/README.md",
+        "status": "inference"
+      },
+      {
+        "area": "hardware-live",
+        "kind": "claim",
+        "id": "C62",
+        "file": "external-smaph-s30-driver-map-retail-200/README.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "hardware-live",
+        "kind": "claim",
+        "id": "C63",
+        "file": "external-smaph-s30-driver-map-retail-200/README.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "hardware-live",
+        "kind": "claim",
+        "id": "C64",
+        "file": "external-smaph-s30-driver-map-retail-200/README.md",
+        "status": "inference"
+      },
+      {
+        "area": "hardware-live",
+        "kind": "claim",
+        "id": "C65",
+        "file": "external-smaph-s30-driver-map-retail-200/README.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "hardware-live",
+        "kind": "claim",
+        "id": "C66",
+        "file": "external-smaph-s30-driver-map-retail-200/README.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "hardware-live",
+        "kind": "frontier",
+        "id": "F03",
+        "file": "external-smaph-s30-driver-map-retail-200/README.md"
+      },
+      {
+        "area": "hardware-live",
+        "kind": "hazard",
+        "id": "H05",
+        "file": "external-smaph-s30-driver-map-retail-200/README.md"
+      },
+      {
+        "area": "menu-touch-ui",
+        "kind": "claim",
+        "id": "C18",
+        "file": "external-a6400-key-codes-retail-200/README.md",
+        "status": "verified-physical"
+      },
+      {
+        "area": "menu-touch-ui",
+        "kind": "claim",
+        "id": "C19",
+        "file": "external-a6400-key-codes-retail-200/README.md",
+        "status": "verified-physical"
+      },
+      {
+        "area": "menu-touch-ui",
+        "kind": "claim",
+        "id": "C20",
+        "file": "external-a6400-key-codes-retail-200/README.md",
+        "status": "verified-physical"
+      },
+      {
+        "area": "menu-touch-ui",
+        "kind": "claim",
+        "id": "C21",
+        "file": "external-a6400-key-codes-retail-200/README.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "menu-touch-ui",
+        "kind": "claim",
+        "id": "C22",
+        "file": "external-a6400-key-codes-retail-200/README.md",
+        "status": "inference"
+      },
+      {
+        "area": "menu-touch-ui",
+        "kind": "claim",
+        "id": "C23",
+        "file": "external-camera-ui-language-retail-200/README.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "menu-touch-ui",
+        "kind": "claim",
+        "id": "C24",
+        "file": "external-camera-ui-language-retail-200/README.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "menu-touch-ui",
+        "kind": "claim",
+        "id": "C25",
+        "file": "external-camera-ui-language-retail-200/README.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "menu-touch-ui",
+        "kind": "claim",
+        "id": "C26",
+        "file": "external-camera-ui-language-retail-200/README.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "menu-touch-ui",
+        "kind": "claim",
+        "id": "C27",
+        "file": "external-camera-ui-language-retail-200/README.md",
+        "status": "inference"
+      },
+      {
+        "area": "menu-touch-ui",
+        "kind": "claim",
+        "id": "C28",
+        "file": "external-camera-ui-language-retail-200/README.md",
+        "status": "open"
+      },
+      {
+        "area": "menu-touch-ui",
+        "kind": "frontier",
+        "id": "F02",
+        "file": "external-a6400-key-codes-retail-200/README.md"
+      },
+      {
+        "area": "menu-touch-ui",
+        "kind": "frontier",
+        "id": "F03",
+        "file": "external-camera-ui-language-retail-200/README.md"
+      },
+      {
+        "area": "menu-touch-ui",
+        "kind": "hazard",
+        "id": "H01",
+        "file": "external-a6400-key-codes-retail-200/README.md"
+      },
+      {
         "area": "mods",
         "kind": "claim",
         "id": "C07",
@@ -45732,6 +46253,81 @@
         "status": "verified-offline"
       },
       {
+        "area": "mods",
+        "kind": "claim",
+        "id": "C42",
+        "file": "external-ram-app-runtime-retail-200/README.md",
+        "status": "verified-physical"
+      },
+      {
+        "area": "mods",
+        "kind": "claim",
+        "id": "C43",
+        "file": "external-ram-app-runtime-retail-200/README.md",
+        "status": "verified-physical"
+      },
+      {
+        "area": "mods",
+        "kind": "claim",
+        "id": "C44",
+        "file": "external-ram-app-runtime-retail-200/README.md",
+        "status": "verified-physical"
+      },
+      {
+        "area": "mods",
+        "kind": "claim",
+        "id": "C45",
+        "file": "external-ram-app-runtime-retail-200/README.md",
+        "status": "verified-physical"
+      },
+      {
+        "area": "mods",
+        "kind": "claim",
+        "id": "C46",
+        "file": "external-ram-app-runtime-retail-200/README.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "mods",
+        "kind": "claim",
+        "id": "C47",
+        "file": "external-ram-app-runtime-retail-200/README.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "mods",
+        "kind": "claim",
+        "id": "C48",
+        "file": "external-ram-app-runtime-retail-200/README.md",
+        "status": "inference"
+      },
+      {
+        "area": "mods",
+        "kind": "claim",
+        "id": "C49",
+        "file": "external-ram-app-runtime-retail-200/README.md",
+        "status": "inference"
+      },
+      {
+        "area": "mods",
+        "kind": "claim",
+        "id": "C50",
+        "file": "external-ram-app-runtime-retail-200/README.md",
+        "status": "inference"
+      },
+      {
+        "area": "mods",
+        "kind": "frontier",
+        "id": "F03",
+        "file": "external-ram-app-runtime-retail-200/README.md"
+      },
+      {
+        "area": "mods",
+        "kind": "hazard",
+        "id": "H01",
+        "file": "external-ram-app-runtime-retail-200/README.md"
+      },
+      {
         "area": "qemu-a6400",
         "kind": "claim",
         "id": "C25",
@@ -45764,6 +46360,15 @@
         "id": "C17",
         "file": "notes/ilce-7rm3a-qemu.md",
         "status": "verified-offline"
+      }
+    ],
+    "ilce6400-fw200-8257-macos-patch-notes": [
+      {
+        "area": "mods",
+        "kind": "claim",
+        "id": "C42",
+        "file": "notes/ilce6400-fw200-8257-macos-patch-notes.md",
+        "status": "verified-physical"
       }
     ],
     "integration-validation": [
@@ -48449,6 +49054,10 @@
       "usb-emulated"
     ],
     "0827-ilce-7rm4a-movie-needs-pl330-audio-io-and-a-lens.md": [
+      "qemu-a6400"
+    ],
+    "0828-ilce-7rm4a-one-switch-recipe-and-mod-loader-v2.md": [
+      "mods",
       "qemu-a6400"
     ],
     "1777-avcam-compound-imaging-and-lens-correction.md": [
@@ -53714,6 +54323,12 @@
     "9557-a6700-cp-static-census-local-model-batch-2-pipe-bit17-16-setters-remainder-tightened-verifier.md": [
       "qemu-a6700"
     ],
+    "9558-a6700-cp-static-census-local-model-batch-3-pipe-bit31-setter-functions-unicorn-verified.md": [
+      "qemu-a6700"
+    ],
+    "9559-a6700-cp-static-census-local-model-batch-4-pipe-single-field-setter-functions-unicorn-verified.md": [
+      "qemu-a6700"
+    ],
     "cross_model/a6400-scalarwebapi-2026-11-20-transcript.jsonl": [
       "wifi-and-remote"
     ],
@@ -53792,8 +54407,14 @@
     "external-a6000-mods/README.md": [
       "mods"
     ],
+    "external-a6400-key-codes-retail-200/README.md": [
+      "menu-touch-ui"
+    ],
     "external-bitrate-boost-retail-200/README.md": [
       "mods"
+    ],
+    "external-camera-ui-language-retail-200/README.md": [
+      "menu-touch-ui"
     ],
     "external-dcv-soft-retail-200/README.md": [
       "mods"
@@ -53807,8 +54428,15 @@
     "external-open-gate-retail-200/README.md": [
       "mods"
     ],
+    "external-ram-app-runtime-retail-200/README.md": [
+      "hardware-live",
+      "mods"
+    ],
     "external-slog3-ext-retail-200/README.md": [
       "mods"
+    ],
+    "external-smaph-s30-driver-map-retail-200/README.md": [
+      "hardware-live"
     ],
     "external-wifisync-retail-200/README.md": [
       "mods"

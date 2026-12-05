@@ -35,11 +35,12 @@ class SyncActivity extends StatelessWidget {
     final l = context.l10n;
     final connected = s.connectionState == 'Connected';
     final receiving = s.activeFile.isNotEmpty;
-    // The card through its catalog: its previews, and full files asked for.
-    // Every full file then is one the user asked for, whichever way it
-    // comes (the camera's queue or its card): one bar, with Pause and
-    // Cancel, counted from the phone's list of files asked for.
-    final card = s.serviceRunning && s.catalog == true && s.cardSync.active;
+    // The card's previews, and full files asked for, with or without a
+    // card catalog. Every full file then is one the user asked for,
+    // whichever way it comes (the camera's queue or its card): one bar,
+    // with Pause and Cancel, counted from the phone's list of files asked
+    // for.
+    final card = s.serviceRunning && s.catalog != null && s.cardSync.active;
     final live = s.serviceRunning && s.live.active && !card;
     final Widget body;
     if (!s.serviceRunning) {
@@ -340,11 +341,11 @@ class _LiveProgress extends StatelessWidget {
   }
 }
 
-/// The card through its catalog: its list of photos while it is read
-/// ("Reading the card in your camera: 140 photos found"), the previews
-/// ("Loading previews · 60 of 140"), then "Download all files" (how many,
-/// what is left, Pause / Resume and Cancel); the file arriving now
-/// underneath.
+/// The card, through its catalog or the camera's queue alone: its list of
+/// photos while a catalog is read ("Reading the card in your camera: 140
+/// photos found"), the previews ("Loading previews · 60 of 140"), then
+/// "Download all files" (how many, what is left, Pause / Resume and
+/// Cancel); the file arriving now underneath.
 class _CardProgress extends StatelessWidget {
   const _CardProgress({required this.snapshot, this.downloads});
 
@@ -401,8 +402,8 @@ class _CardProgress extends StatelessWidget {
   }
 }
 
-/// The two lanes in plain words: "New photos: 1 arriving", then "Older
-/// photos: 2,431 of 3,080 · 6.8 GB left".
+/// The two lanes in plain words: "New shots: 1 arriving", then "Older
+/// photos: 2,431 of 3,080 downloaded · 6.8 GB still to download".
 class _Lanes extends StatelessWidget {
   const _Lanes({required this.live, required this.style});
 

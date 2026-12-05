@@ -271,6 +271,34 @@ class CardLedgerTest {
         assertEquals(row.key, ledger.find(cam, "", "DSC00001.ARW", 1000L)?.key)
     }
 
+    /** Photos deleted on the camera: a read of the card again says how many left it. */
+    @Test
+    fun aReadAgainCountsThePhotosThatLeftTheCard() {
+        readCard(e(1), e(1, "JPG"), e(2), e(3))
+        ledger.noteContact(cam, 1L)
+        ledger.merge(cam, listOf(e(3)), 2L) { false }
+        val gone = ledger.finishScan(cam, setOf(CardLedger.rowKey("100MSDCF", "DSC00003.ARW", 1000L)))
+        assertEquals("a RAW+JPG pair is one photo", 2, gone)
+        assertEquals(listOf("DSC00003.ARW"), ledger.rows(cam).filter { it.onCard }.map { it.name })
+        assertEquals("nothing more left", 0, ledger.finishScan(cam, setOf(CardLedger.rowKey("100MSDCF", "DSC00003.ARW", 1000L))))
+    }
+
+    /** Without a catalog: a queued file the camera can no longer open leaves the card, and is no longer asked for. */
+    @Test
+    fun aFileOffTheCardIsNoLongerAskedForAndComesBack() {
+        readCard(e(1), e(2))
+        ledger.request(cam, listOf("100MSDCF/DSC00001.ARW"), 5L)
+        val row = ledger.rows(cam).first { it.name == "DSC00001.ARW" }
+        ledger.setOnCard(cam, row, false)
+        val off = ledger.rows(cam).first { it.name == "DSC00001.ARW" }
+        assertFalse(off.onCard)
+        assertEquals(0L, off.requestedMs)
+        assertEquals(0 to 0L, ledger.requestedTotals(cam))
+        assertEquals("not asked for while off the card", 0, ledger.request(cam, listOf("100MSDCF/DSC00001.ARW"), 6L))
+        ledger.setOnCard(cam, off, true)
+        assertTrue(ledger.rows(cam).first { it.name == "DSC00001.ARW" }.onCard)
+    }
+
     @Test
     fun theCardsOfTwoCamerasStayApart() {
         readCard(e(1))

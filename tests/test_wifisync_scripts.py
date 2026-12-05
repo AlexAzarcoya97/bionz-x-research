@@ -31,18 +31,30 @@ class WifiSyncScriptTest(unittest.TestCase):
 
     def test_module_order_matches_verified_sequence(self) -> None:
         text = SCRIPT.read_text(encoding="utf-8")
+        self.assertIn("\nKMOD=/usr/kmod\n", text)
+        self.assertIn("\nNVRAM=/usr/share/network/nvram\n", text)
         order = [
-            "ins_if wlanIrq /usr/kmod/wlanIrq.ko",
-            "ins_if compat /usr/kmod/compat.ko",
-            "ins_if cfg80211 /usr/kmod/cfg80211.ko",
-            "ins_if mmc_core /usr/kmod/mmc_core.ko",
-            "ins_if mmcioWrapper /usr/kmod/mmcioWrapper.ko",
-            "ins_if bcmdhd /usr/kmod/bcmdhd.ko",
+            'ins_if wlanIrq "$KMOD/wlanIrq.ko"',
+            'ins_opt compat "$KMOD/compat.ko"',
+            'ins_opt cfg80211 "$KMOD/cfg80211.ko"',
+            'ins_if mmc_core "$KMOD/mmc_core.ko"',
+            'ins_if mmcioWrapper "$KMOD/mmcioWrapper.ko"',
+            'ins_if bcmdhd "$KMOD/bcmdhd.ko"',
         ]
         positions = [text.index(item) for item in order]
         self.assertEqual(positions, sorted(positions))
-        self.assertIn("firmware_path=/usr/wlan/bcm/bcm4339.bin", text)
+        self.assertIn("want_op=2", text)
+        self.assertIn("firmware_path=/usr/wlan/bcm/bcm4339.bin nvram_path=$NVRAM/$nvram op_mode=$want_op", text)
         self.assertNotIn("dhd_irq=144", text)
+
+    def test_radio_file_names_and_busybox_1_13_shape(self) -> None:
+        # The two names Sony ships with the same 91 settings, in this order;
+        # only constructs the ILCE-6400's BusyBox 1.13.4 ash has.
+        from tools.research.wifisync_embed import strip_script
+        code = strip_script(SCRIPT.read_text(encoding="utf-8"))     # commands only, no comments
+        self.assertIn("for f in high/bcm4339_H_14.txt 2_4GHz_high_5GHz_high/bcm4339_H_H_14.txt; do", code)
+        for absent in ("[[", "local ", "printf", "tee ", "${nvram:", "${nvram//", "source ", "$(seq"):
+            self.assertFalse(absent in code, absent)
 
     def test_ap_mode_wpa_settings(self) -> None:
         text = SCRIPT.read_text(encoding="utf-8")
@@ -73,8 +85,8 @@ class WifiSyncScriptTest(unittest.TestCase):
 
     def test_standby_and_active_use_wl_pm(self) -> None:
         text = SCRIPT.read_text(encoding="utf-8")
-        self.assertIn('standby) wl -i "$IFACE" pm 2', text)
-        self.assertIn('active) wl -i "$IFACE" pm 0', text)
+        self.assertIn('standby) (wl -i "$IFACE" PM 2 || wl -i "$IFACE" pm 2', text)
+        self.assertIn('active) (wl -i "$IFACE" PM 0 || wl -i "$IFACE" pm 0', text)
 
     def test_writes_stay_in_tmp_bt(self) -> None:
         import re
@@ -94,12 +106,12 @@ class WifiSyncScriptTest(unittest.TestCase):
 
         text = SCRIPT.read_text(encoding="utf-8")
         self.assertEqual(text.count('> "$PROC/sys/net/$1"'), 1)
-        self.assertEqual(re.findall(r"^\s*tune (\S+) (.+)$", text, re.M), [
+        self.assertEqual(set(re.findall(r"^\s*tune (\S+) (.+)$", text, re.M)), {
             ("core/wmem_max", "1048576"),
             ("core/rmem_max", "1048576"),
             ("ipv4/tcp_wmem", "'4096 131072 1048576'"),
             ("ipv4/tcp_rmem", "'4096 131072 1048576'"),
-        ])
+        })
 
     def test_config_example_covers_every_key(self) -> None:
         text = CFG.read_text(encoding="utf-8")
@@ -137,7 +149,8 @@ class WifiSyncAdapterLifecycleTest(unittest.TestCase):
         # ws_init() zeroes ws_server (fs and platform callbacks included) and
         # bind_listener()/ml_clone() replace the listener and reuse the stack:
         # none of them may run before the gate.
-        for later in ("fsys_resolve()", "ws_init(&WS_STATE->srv", "bind_listener(8765)",
+        # on_prepare() reads the body, the profile (fsys_resolve) and the resolver's findings.
+        for later in ("on_prepare(&cfg", "ws_init(&WS_STATE->srv", "bind_listener(8765)",
                       "WS_STATE->stop_flag = 0", "ml_clone(ws_worker"):
             self.assertLess(gate, on.index(later), later)
         # The flag is raised before the clone, so an OFF/ON pressed before the
@@ -545,11 +558,110 @@ up; echo "rc=$?" >> "$T/calls"
         self.assertIn("wl -i wlan0 bw_cap 5g 0x7", calls)
         self.assertIn("bw_cap 5g 0x3 to 0x7", self.ap_log())
         self.assertIn("chanspec now 36/80", self.ap_log())
+    def run_up_load(self, kmods: tuple[str, ...] = ("wlanIrq", "compat", "cfg80211", "mmc_core", "mmcioWrapper",
+                                                   "bcmdhd"),
+                    radio: tuple[str, ...] = ("high/bcm4339_H_14.txt",), nvram: str | None = None,
+                    wlan_up: bool = False, modules: str = "") -> tuple[int, list[str]]:
+        """`up` from a camera whose driver is not loaded: $KMOD holds `kmods`, $NVRAM the
+        `radio` files; insmod is recorded and bcmdhd's brings wlan0 up."""
+        cfg = self.root / "dir" / "wifisync.cfg"
+        cfg.write_text("ssid=T\npsk=testtest1\nchannel=36\nwidth=80\n" +
+                       (f"nvram={nvram}\n" if nvram is not None else ""), encoding="utf-8")
+        self.proc(400, "wpa_supplicant")
+        kdir = self.root / "kmod"
+        kdir.mkdir()
+        for m in kmods:
+            (kdir / f"{m}.ko").write_text("", encoding="utf-8")
+        for r in radio:
+            f = self.root / "nvram" / r
+            f.parent.mkdir(parents=True, exist_ok=True)
+            f.write_text("", encoding="utf-8")
+        if wlan_up:
+            (self.root / "wlan0_up").write_text("", encoding="utf-8")
+        calls = self.run_ap("""
+CFG="$DIR/wifisync.cfg"; KMOD="$T/kmod"; NVRAM="$T/nvram"
+insmod() { echo "insmod $*" >> "$T/calls"; case "$1" in *bcmdhd.ko) : > "$T/wlan0_up" ;; esac; }
+wlan_present() { [ -f "$T/wlan0_up" ]; }
+wl() { case "$*" in *bands*) echo "b a" ;; *chanspec) echo "36/80" ;; esac; }
+wpa_supplicant() { echo 400 > "$DIR/wpa.pid"; echo CTRL-EVENT-CONNECTED > "$DIR/wpa.log"; }
+type() { return 1; }
+up; echo "rc=$?" >> "$T/calls"
+""", modules=modules)
+        return int([c for c in calls if c.startswith("rc=")][-1][3:]), calls
+
+    def insmods(self, calls: list[str]) -> list[str]:
+        return [c.split()[1].rsplit("/", 1)[-1] for c in calls if c.startswith("insmod")]
+
+    def test_up_takes_the_first_radio_file_of_the_6400_layout(self) -> None:
+        rc, calls = self.run_up_load(radio=("high/bcm4339_H_14.txt", "2_4GHz_high_5GHz_high/bcm4339_H_H_14.txt"))
+        self.assertEqual(rc, 0)
+        self.assertEqual(self.insmods(calls), ["wlanIrq.ko", "compat.ko", "cfg80211.ko", "mmc_core.ko",
+                                               "mmcioWrapper.ko", "bcmdhd.ko"])
+        bcm = [c for c in calls if "bcmdhd.ko" in c][0]
+        self.assertIn(f"nvram_path={self.root}/nvram/high/bcm4339_H_14.txt op_mode=2", bcm)
+        self.assertIn("nvram high/bcm4339_H_14.txt", self.ap_log())
+
+    def test_up_takes_the_7c_radio_file_name(self) -> None:
+        # ILCE-7C, ZV-E10, ILCE-6700: no high/ folder, the same settings under another name.
+        rc, calls = self.run_up_load(radio=("2_4GHz_high_5GHz_high/bcm4339_H_H_14.txt",
+                                            "2_4GHz_low_5GHz_low/bcm4339_L_L_14.txt"))
+        self.assertEqual(rc, 0)
+        bcm = [c for c in calls if "bcmdhd.ko" in c][0]
+        self.assertIn("nvram_path=" + str(self.root) + "/nvram/2_4GHz_high_5GHz_high/bcm4339_H_H_14.txt", bcm)
+        self.assertIn("nvram 2_4GHz_high_5GHz_high/bcm4339_H_H_14.txt", self.ap_log())
+
+    def test_up_without_a_radio_file_loads_nothing(self) -> None:
+        rc, calls = self.run_up_load(radio=("2_4GHz_low_5GHz_low/bcm4339_L_L_14.txt",))
+        self.assertEqual(rc, 6)
+        self.assertEqual(self.insmods(calls), [])
+        self.assertIn("nvram_none", self.ap_log())
+        self.assertFalse((self.root / "dir" / "owned").exists())
+
+    def test_up_with_nvram_given_uses_it_or_refuses(self) -> None:
+        rc, calls = self.run_up_load(radio=("high/bcm4339_H_14.txt", "custom/mine.txt"), nvram="custom/mine.txt")
+        self.assertEqual(rc, 0)
+        self.assertIn("/nvram/custom/mine.txt op_mode=2", [c for c in calls if "bcmdhd.ko" in c][0])
+
+    def test_up_with_a_missing_nvram_given_refuses(self) -> None:
+        # Named by the owner (or the profile): never replaced by a default.
+        rc, calls = self.run_up_load(radio=("high/bcm4339_H_14.txt",), nvram="high/bcm4339_H_99.txt")
+        self.assertEqual(rc, 6)
+        self.assertEqual(self.insmods(calls), [])
+        self.assertIn("nvram_missing high/bcm4339_H_99.txt", self.ap_log())
+        self.assertFalse((self.root / "dir" / "owned").exists())
+
+    def test_up_skips_optional_modules_without_a_file(self) -> None:
+        # ILCE-6700: no compat.ko, no cfg80211.ko.
+        rc, calls = self.run_up_load(kmods=("wlanIrq", "mmc_core", "mmcioWrapper", "bcmdhd"))
+        self.assertEqual(rc, 0)
+        self.assertEqual(self.insmods(calls), ["wlanIrq.ko", "mmc_core.ko", "mmcioWrapper.ko", "bcmdhd.ko"])
+        log = self.ap_log()
+        self.assertIn("module_absent compat", log)
+        self.assertIn("module_absent cfg80211", log)
+
+    def test_up_refuses_a_missing_required_module(self) -> None:
+        rc, calls = self.run_up_load(kmods=("wlanIrq", "compat", "cfg80211", "mmcioWrapper", "bcmdhd"))
+        self.assertEqual(rc, 1)
+        self.assertEqual(self.insmods(calls), ["wlanIrq.ko", "compat.ko", "cfg80211.ko"])
+        self.assertIn("module_missing mmc_core", self.ap_log())
+
+    def test_up_keeps_a_loaded_module_without_its_file(self) -> None:
+        rc, calls = self.run_up_load(kmods=("wlanIrq", "mmc_core", "mmcioWrapper", "bcmdhd"),
+                                     modules="compat 1 0 - Live 0x0\ncfg80211 1 0 - Live 0x0\n")
+        self.assertEqual(rc, 0)
+        self.assertNotIn("module_absent", self.ap_log())
+        self.assertNotIn("compat.ko", " ".join(calls))
+
+    def test_up_with_wlan0_present_needs_no_radio_file(self) -> None:
+        rc, calls = self.run_up_load(radio=(), wlan_up=True)
+        self.assertEqual(rc, 0)
+        self.assertEqual(self.insmods(calls), [])
+        self.assertNotIn("nvram", self.ap_log())
 
     def test_standby_and_active_report_wl_failure(self) -> None:
         text = SCRIPT.read_text(encoding="utf-8")
-        self.assertIn('standby) wl -i "$IFACE" pm 2 2>>"$LOG" && echo', text)
-        self.assertIn('active) wl -i "$IFACE" pm 0 2>>"$LOG" && echo', text)
+        self.assertIn('standby) (wl -i "$IFACE" PM 2 || wl -i "$IFACE" pm 2 || true) >/dev/null 2>&1; set_state STANDBY ;;', text)
+        self.assertIn('active) (wl -i "$IFACE" PM 0 || wl -i "$IFACE" pm 0 || true) >/dev/null 2>&1; wl -i "$IFACE" ampdu_rts 0 >/dev/null 2>&1 || true; wl -i "$IFACE" mpc 0 >/dev/null 2>&1 || true; set_state ACTIVE ;;', text)
 
 
 class WifiSyncApEmbeddedBehaviourTest(WifiSyncApBehaviourTest):

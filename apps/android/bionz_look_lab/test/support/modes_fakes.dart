@@ -40,8 +40,11 @@ CardFile cardFile(
   bool preview = true,
   bool downloaded = false,
   bool requested = false,
+  bool urgent = false,
   bool? protected = false,
   int? date,
+  bool queued = false,
+  String? phoneName,
 }) => CardFile(
   folder: '100MSDCF',
   name: 'DSC0$n.$ext',
@@ -52,7 +55,10 @@ CardFile cardFile(
   preview: preview,
   downloaded: downloaded,
   requested: requested,
+  urgent: urgent,
   protected: protected,
+  queued: queued,
+  phoneName: phoneName,
 );
 
 /// The card of the sample camera: new shots on the camera, a RAW+JPG pair,
@@ -66,6 +72,23 @@ List<CardFile> sampleCard() => [
   cardFile(1847, 'JPG'),
   cardFile(1846, 'JPG', preview: false),
   cardFile(1845, 'ARW'),
+  cardFile(1844, 'ARW', downloaded: true),
+  cardFile(1843, 'ARW', downloaded: true, preview: false),
+  cardFile(1842, 'ARW', downloaded: true),
+];
+
+/// The sample card during "Download all": DSC01849's RAW arriving (one
+/// file at a time: [arriving]), the RAW of DSC01850 asked for alone (up
+/// next), the others waiting.
+List<CardFile> downloadingCard() => [
+  cardFile(1850, 'ARW', baseline: false, requested: true, urgent: true),
+  cardFile(1850, 'JPG', baseline: false),
+  cardFile(1849, 'ARW', baseline: false, requested: true),
+  cardFile(1848, 'JPG', protected: true, requested: true),
+  cardFile(1847, 'ARW', requested: true),
+  cardFile(1847, 'JPG', requested: true),
+  cardFile(1846, 'JPG', preview: false, requested: true),
+  cardFile(1845, 'ARW', requested: true),
   cardFile(1844, 'ARW', downloaded: true),
   cardFile(1843, 'ARW', downloaded: true, preview: false),
   cardFile(1842, 'ARW', downloaded: true),
@@ -101,6 +124,8 @@ SyncSnapshot modesSnapshot({
   double progress = 0,
   int queueLen = 0,
   CardSyncProgress? cardSync,
+  int cardCheckedAtMs = 0,
+  int cardGone = 0,
 }) => SyncSnapshot(
   serviceRunning: true,
   connectionState: connected ? 'Connected' : 'Waiting (4000 ms)',
@@ -119,6 +144,8 @@ SyncSnapshot modesSnapshot({
   activeFile: activeFile,
   progress: progress,
   queueLen: queueLen,
+  cardCheckedAtMs: cardCheckedAtMs,
+  cardGone: cardGone,
   cardSync:
       cardSync ??
       CardSyncProgress(
@@ -215,3 +242,12 @@ class ModesSyncBridge extends SetupSyncBridge implements CardSyncing {
   }) async =>
       file.preview ? samplePhoto(int.parse(file.name.substring(3, 8))) : null;
 }
+
+/// DSC01849's RAW arriving, 62 % of it on the phone: the snapshot's file
+/// in flight (the camera sends one file at a time).
+SyncSnapshot arriving({bool paused = false}) => modesSnapshot(
+  downloading: true,
+  paused: paused,
+  activeFile: 'DSC01849.ARW',
+  progress: 0.62,
+);

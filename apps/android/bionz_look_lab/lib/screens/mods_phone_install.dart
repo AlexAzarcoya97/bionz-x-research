@@ -227,6 +227,7 @@ Future<void> startPhoneModsInstall(
   final acknowledged = await showModalBottomSheet<bool>(
     context: context,
     isScrollControlled: true,
+    useSafeArea: true,
     showDragHandle: true,
     builder: (_) => _BeforeInstall(plan: plan, controller: controller),
   );
