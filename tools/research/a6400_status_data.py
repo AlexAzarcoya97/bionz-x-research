@@ -222,22 +222,23 @@ STATUS_SNAPSHOT = StatusSnapshot(
     as_of="2026-12-04",
     latest=EvidenceRef(
         evidence_id="E9559",
-        path="docs/evidence/9559-a6700-cp-static-census-local-model-batch-4-pipe-single-field-setter-functions-unicorn-verified.md",
+        path="docs/evidence/9559-libobj-o2b-movie-bridges.md",
         date="2026-12-04",
-        title="ILCE-6700 CP static census: local-model batch 4 decodes 48 PIPE single-field setter functions, verified by an independent Unicorn trace",
+        title="libObj.so O2B: the six ObjMovieRecorderMprAcsr.cpp encoder and recorder bridges",
         demonstrated=(
-            "In AP+CP co-sim with an assumed map-A overlay (the camera's own map-B value for Backup item 0x00FA006C) the real CP capsrv and "
-            "mpr::Init pass (E9513). The AP blocked in init_hdmi because the CP ADF readiness callbacks need a SYS_EVENT class-5 tick (E9516-E9519); "
-            "CP INTID 0xFB is the MTG RECV sync tick (E9550), and the opt-in cp-mtg-recv-tick model, derived from the guest-written period register, "
-            "lets the CP reply so that the AP leaves init_hdmi, reaches the first screen request, the boot presenter, the redraw and the OSD present "
-            "(E9551). Also recorded: AP-only firmware-rendered OSD, hardware-key input and MENU navigation with stand-in CP replies (E9452), the "
-            "cold-boot determinism fix (E9498) and the Windows/WSL host (E9478, E9490-E9505); the CP static census reached 41.06 % (E9520-E9526, E9556-E9559)."
+            "The O2B shard's six MprIf encoder/recorder imports (EncOpen, EncStart, EncStop, EncClose, RecStart, RecStop; PLT 0x000fcb50, 0x00102b1c, "
+            "0x001036a4, 0x001037a8, 0x00103950, 0x00102ccc) are decoded caller row by caller row from the packaged ILCE-6400 2.00 libObj.so "
+            "(SHA-256 60ffd2b0...), 1,204 B of code over six bodies with every terminating instruction recorded, and raised LOCATED -> DECOMPILED (E9559). "
+            "Also carried: the ILCE-6700 AP+CP co-sim reaching the AP's first screen request, boot presenter, redraw and OSD present with the opt-in "
+            "cp-mtg-recv-tick model (E9513, E9516-E9519, E9550-E9551), AP-only firmware-rendered OSD and MENU navigation (E9452), the cold-boot "
+            "determinism fix (E9498), the Windows/WSL host (E9478, E9490-E9505) and the CP static census at 41.06 % (E9520-E9526, E9556-E9559)."
         ),
         boundary=(
-            "Offline QEMU contract with opt-in models and an assumed (not retail) Backup value, not firmware compatibility. The AP UI thread then "
-            "stalls inside process_power_on for event 0x01000081 on a blocking primitive that is not yet gated (E9553 open); the AP Icdt PCIe DMA "
-            "refusal is a side effect (E9552). No playback decode runs on the CP JPEG model (built, not run by firmware), no VPH/VFXMIX model "
-            "exists, and AP-only runs use stand-in CP replies. No camera, USB, SD or /dev/mem access."
+            "Offline static analysis only for E9559: no firmware byte was executed, so nothing rises above DECOMPILED, and inf-movie-encoder-abi is not "
+            "promoted (already DECOMPILED; the InfMovieEncoder 413 and MprAcsr 244 consumer sets are too large for the slice). The QEMU work remains an "
+            "offline contract with opt-in models and an assumed (not retail) Backup value, not firmware compatibility: the AP UI thread stalls inside "
+            "process_power_on for event 0x01000081 (E9553 open), the AP Icdt PCIe DMA refusal is a side effect (E9552), no playback decode runs on the "
+            "CP JPEG model, no VPH/VFXMIX model exists, and AP-only runs use stand-in CP replies. No camera, USB, SD, network or /dev/mem access."
         ),
         tier="PACKAGED QEMU (TECHNICAL CONTRACT)",
     ),
