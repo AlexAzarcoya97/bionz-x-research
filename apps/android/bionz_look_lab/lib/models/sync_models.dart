@@ -19,6 +19,7 @@ class SyncConfig {
     this.port = 8765,
     this.autoSuggestWifi = true,
     this.arwInstantPreview = true,
+    this.connectionMode = 'ap',
   });
 
   final String ssid;
@@ -27,8 +28,12 @@ class SyncConfig {
   final int port;
   final bool autoSuggestWifi;
   final bool arwInstantPreview;
+  final String connectionMode;
+
+  bool get isSta => connectionMode == 'sta';
 
   factory SyncConfig.fromMap(Map<dynamic, dynamic> map) {
+    final mode = (map['connectionMode'] as String?) == 'sta' ? 'sta' : 'ap';
     return SyncConfig(
       ssid: (map['ssid'] as String?) ?? 'A6400-5G-SYNC',
       psk: (map['psk'] as String?) ?? 'a6400-wifisync',
@@ -36,6 +41,7 @@ class SyncConfig {
       port: (map['port'] as num?)?.toInt() ?? 8765,
       autoSuggestWifi: (map['autoSuggestWifi'] as bool?) ?? true,
       arwInstantPreview: (map['arwInstantPreview'] as bool?) ?? true,
+      connectionMode: mode,
     );
   }
 
@@ -46,6 +52,7 @@ class SyncConfig {
     int? port,
     bool? autoSuggestWifi,
     bool? arwInstantPreview,
+    String? connectionMode,
   }) {
     return SyncConfig(
       ssid: ssid ?? this.ssid,
@@ -54,6 +61,7 @@ class SyncConfig {
       port: port ?? this.port,
       autoSuggestWifi: autoSuggestWifi ?? this.autoSuggestWifi,
       arwInstantPreview: arwInstantPreview ?? this.arwInstantPreview,
+      connectionMode: connectionMode ?? this.connectionMode,
     );
   }
 
@@ -64,6 +72,7 @@ class SyncConfig {
         'port': port,
         'autoSuggestWifi': autoSuggestWifi,
         'arwInstantPreview': arwInstantPreview,
+        'connectionMode': connectionMode,
       };
 
   /// The camera connection as typed in Settings or in the setup: an empty
@@ -192,6 +201,8 @@ class SyncSnapshot {
     this.measuredRate = 0,
     this.cardFailed = const [],
     this.movedAtMs,
+    this.cardCheckedAtMs = 0,
+    this.cardGone = 0,
     this.logs = const [],
   });
 
@@ -266,9 +277,15 @@ class SyncSnapshot {
   final LiveSession live;
 
   /// The camera serves its card's catalog (WiFiSync "catalog":1): its
-  /// card's previews come, full files on request. false: an older
-  /// WiFiSync, every photo comes as before; null: not known yet.
+  /// card's previews come, full files on request. false: a WiFiSync without
+  /// one, the same rules through its queue alone (previews of the photos it
+  /// sends, a full file when asked for); null: not known yet.
   final bool? catalog;
+
+  /// Connected to a camera without a catalog: only the files its queue
+  /// lists can be downloaded ([CardFile.queued]).
+  bool get queueOnly =>
+      serviceRunning && connectionState == 'Connected' && catalog == false;
 
   /// "Download all files" is paused (photos asked for one by one still come).
   /// Not [syncPaused], which says why the sync stopped by itself.
@@ -292,6 +309,14 @@ class SyncSnapshot {
   /// of the card), in epoch milliseconds; 0: nothing yet in this run; null:
   /// not said (an older service).
   final int? movedAtMs;
+
+  /// When the camera was last looked at again whole (its catalog read
+  /// again, or each file of its queue), in epoch milliseconds; 0: not yet.
+  /// A pull on the gallery waits for it to move.
+  final int cardCheckedAtMs;
+
+  /// Photos that look found no longer on the camera.
+  final int cardGone;
 
   /// How long after the last move the sync still counts as moving.
   static const movingWindow = Duration(seconds: 10);
@@ -380,6 +405,8 @@ class SyncSnapshot {
           : const CardSyncProgress(),
       measuredRate: (map['measuredRate'] as num?)?.toDouble() ?? 0,
       movedAtMs: (map['movedAtMs'] as num?)?.toInt(),
+      cardCheckedAtMs: (map['cardCheckedAtMs'] as num?)?.toInt() ?? 0,
+      cardGone: (map['cardGone'] as num?)?.toInt() ?? 0,
       cardFailed: (map['cardFailed'] as List<dynamic>? ?? const [])
           .map((e) => e.toString())
           .toList(growable: false),

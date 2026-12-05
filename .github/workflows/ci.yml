@@ -208,6 +208,9 @@ jobs:
           # ZV-E10 2.02 (E2770): gcc build; the Unicorn harnesses need the firmware files and run offline
           CI_SKIP_SYSROOT=1 MLV2_TARGET=zv_e10 bash tools/native_camera/mlv2/build_wsl.sh $T/ci-mlv2-zve10
           python -c "import json,sys; b=json.load(open(sys.argv[1])); assert b['shim']['bytes'] <= 2048 and b['core']['bytes'] <= 65536, b; print('zv_e10 shim', b['shim']['bytes'], 'core', b['core']['bytes'])" $T/ci-mlv2-zve10/build.json
+          # ILCE-7RM4A 1.13 (E0828): the ILCE-6400 menu code at its own offsets; same checks, NEON check
+          CI_SKIP_SYSROOT=1 MLV2_TARGET=ilce_7rm4a bash tools/native_camera/mlv2/build_wsl.sh $T/ci-mlv2-a7rm4a
+          python -c "import json,sys; b=json.load(open(sys.argv[1])); assert b['shim']['bytes'] <= 2048 and b['core']['bytes'] <= 65536, b; print('ilce_7rm4a shim', b['shim']['bytes'], 'core', b['core']['bytes'])" $T/ci-mlv2-a7rm4a/build.json
           bash mods/menu_touch_full/build_mtf_v2_wsl.sh $T/ci-mtf
           python mods/menu_touch_full/test_mtf_v2_unicorn.py $T/ci-mtf
 

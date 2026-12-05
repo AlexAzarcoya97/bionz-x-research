@@ -18,7 +18,7 @@ Related: [mod README](../mods/wifisync/README.md),
 
 ```text
 im.elf (ILCE-6400 2.00)
-├── WiFiSync.mod (SMOD v2, 85,216 B, 323,584 B bss, no hook record, 9 camera profiles)
+├── WiFiSync.mod (SMOD v2, 85,936 B, 323,584 B bss, no hook record, 9 camera profiles)
 │   ├── ConPutWriteStill hook ──► capture counter + timestamp (O(1))
 │   ├── HTTP :8765 ◄── worker thread (SYS_clone, 64 KiB mmap stack)
 │   │     ├── /status /events /manifest /file /ack /preview
@@ -76,6 +76,51 @@ trampoline:
 The hook carries no file name; discovery is driven by the counter plus the
 bounded `Fsys_Stat` probe. `Cb_WriteStill` is a monitor record of entry IDs and
 still-file types, not a path, so the mod does not interpret its layout.
+
+### 3.1 Without the hook: card watcher
+
+`capture_hook=off` in `wifisync.cfg`, or a camera profile whose capture site
+the trampolines cannot replay, runs the card watcher instead
+([README, Card watcher](../mods/wifisync/README.md#card-watcher-no-capture-hook)).
+The hook gave three things; each has a replacement in the core:
+
+| The hook gave | Card watcher |
+| --- | --- |
+| a 300 ms quiet window after the camera's write, then a probe | a new stem is offered once the sizes of its two names have not changed for 0.8 s (2 s for a `.JPG` alone, whose `.ARW` may still come); until then only `Fsys_Stat`, no open |
+| the resync behind the mark after a capture | the same `probe_back` stems every 30 s |
+| a rediscovery of the DCF folder after a capture with no file found (no `folder=`) | a walk of `A:/DCIM` every 30 s; a new folder is followed once nothing of the old one is left to fetch |
+
+Its waits share the scan's 150 ms slice and its probe budget. On one ILCE-6400
+`8.2.5.7` (the universal test build `291add7a`, 2026-12-04) photos arrived about
+10 s after the shot (owner's observation); cost and battery not measured.
+
+### 3.2 Universal mode: the mod finds its addresses itself
+
+The same package also resolves its addresses at ON from the running camera
+([README, Universal mode](../mods/wifisync/README.md#universal-mode)).
+`on_prepare()` reads first and writes nothing until it has decided:
+
+* **Resolver** (`wifisync_resolver.c`): `ConPutWriteStill` and the six Fsys
+  entries by name in the mapped libraries, each checked against a masked
+  signature (Fsys family A or B, never a mix). Bounds-checked reads of
+  `/proc/self/maps` mappings only. `tools/fw_profiles` is the referee: on every
+  cached firmware set the resolver gives its values
+  (`tools/research/wifisync_resolver_check.py`).
+* **Suspend writer**: the `/sys/power/state` writer of `im.elf` by its unique
+  string, the load of it and the GOT words of `open` and `close` (lazy stub, libc
+  or libpthread; any other word, another mod's hook for one, is a refusal).
+* **`resolver=shadow`** (default): the camera profile decides as before; any
+  difference refuses ON with nothing written. **`resolver=decide`**: the
+  resolver's addresses are used, the capture hook through one generic
+  trampoline (`wifisync_trampoline.c`, no library address in the package), the
+  profile is only compared.
+* **Wi-Fi power pin** (`wifisync_pin.c`): read the way Sony reads it, two
+  `Backup_read_4Byte` calls on the menu thread, once per ON, last of the reads,
+  and compared with the profile's.
+* **Trust** (`wifisync_trust.c`): `(body code, build)` against a short validated
+  list. Unknown: a dry run (everything read and logged, nothing written, ON
+  refused), or with `allow_untested=1` the card watcher only (no code patch, no
+  GOT word).
 
 ## 4. Transfer thread and I/O
 
@@ -214,10 +259,11 @@ hook".
 ## 7. Safety boundaries
 
 * No `/dev/mem`, no bulk physical reads, no flash reads/writes, no SD mount.
-* WL_REG_ON uses `/dev/gpio` ioctl `0xC0104702` on the camera profile's pin (group 9,
-  bit 18 on the ILCE-6400, group 7, bit 5 on the ILCE-7C; mode 9 = high, 17 = low), the
-  same contract as the physically verified
-  `custom_os/launcher/wlan_gpio.c`; the mod does not use the helper binary.
+* WL_REG_ON uses `/dev/gpio` ioctl `0xC0104702` on the pin decided at ON (the camera
+  profile's, compared with the one Sony's backup service gives; group 9, bit 18 on the
+  ILCE-6400; mode 9 = high, 17 = low), the same contract as the physically verified
+  `custom_os/launcher/wlan_gpio.c`; the mod does not use the helper binary. With no
+  pin decided, nothing is driven.
 * Only `/tmp_bt/wifisync/` is written (script, config mirror, log, state,
   leases, pid files, wpa config). The card is read-only via Fsys
   (`A:/mods/wifisync.cfg`, optional `A:/mods/wifisync_ap.sh`).
@@ -230,13 +276,15 @@ hook".
 
 | Suite | Result | Artifact |
 | --- | --- | --- |
-| Core assertions (x86-64) | 474/474 (466 portable + 8 host-only) | `mods/wifisync/test_checks_host.c` output |
-| Unicorn Cortex-A5 Thumb + packaging + every camera profile against its firmware files | 862/862 (the files of the nine profiles) | `artifacts/tests/wifisync-unicorn/receipt.json` |
-| Host protocol matrix (TCP, Range, CRC, SHA-256, ack, events, burst, OFF/ON, `/preview`, the card catalog and its guards, progress fields, cfg parsing) | 205/205 | `artifacts/tests/wifisync-host-matrix/receipt.json` |
-| Adapter host shim (`wifisync_mod.c` itself, Linux) | 187/187 | `tests/test_wifisync_adapter_shim.py` |
+| Core assertions (x86-64) | 536/536 (528 portable + 8 host-only) | `mods/wifisync/test_checks_host.c` output |
+| Unicorn Cortex-A5 Thumb + packaging + every camera profile against its firmware files | 924/924 (the files of the nine profiles) | `artifacts/tests/wifisync-unicorn/receipt.json` |
+| Host protocol matrix (TCP, Range, CRC, SHA-256, ack, events, burst, OFF/ON, `/preview`, the card catalog and its guards, the card watcher, progress fields, cfg parsing) | 234/234 | `artifacts/tests/wifisync-host-matrix/receipt.json` |
+| Adapter host shim (`wifisync_mod.c` itself, Linux) | 236/236 | `tests/test_wifisync_adapter_shim.py` |
 | Phase 0 contracts (not re-run for this revision: needs the extracted firmware) | 22/22 | `artifacts/analysis/wifisync-contracts/manifest.json` |
 | Script/config guard and `ap.sh` behaviour tests | 52/52 | `tests/test_wifisync_scripts.py` |
 | Contract unittest (needs the extracted firmware; not re-run for this revision) | 6/6 | `tests/test_wifisync_contracts.py` |
+| Resolver against `tools/fw_profiles`, host self-test, Unicorn | self-test 395/395 (ASan, UBSan, fuzzing); 0 differing from tools/fw_profiles on nine sets; Unicorn 507 checks | `tests/test_wifisync_resolver.py`, `artifacts/tests/wifisync-resolver/receipt.json` |
+| Wi-Fi pin (host, Unicorn), trust (host), generic trampoline (host, Unicorn) | pin host 95/95, pin Unicorn 310; trust 125/125; trampoline Unicorn 1,312 | `test_pin_host.c`, `test_wifisync_pin_unicorn.py`, `tests/test_wifisync_trust.py`, `test_wifisync_trampoline.py` |
 ## 9. Open gates (physical session)
 
 1. **5 GHz exposure.** With stock `bcm4339.bin` + `high/` NVRAM, run `wl bands`
@@ -249,6 +297,14 @@ hook".
 4. **Burst.** 15–20 RAW+JPG frames: the trigger cadence must be unchanged.
 5. **Resume.** Cut Wi-Fi mid-ARW; the client must resume with `Range` and match
    the SHA-256.
+6. **Card watcher.** With `capture_hook=off`: what one `Fsys_Stat` costs in a
+   big folder, the worker's CPU, the time from shot to `/manifest` (about 10 s
+   seen once), battery per hour against the hook; one burst.
+7. **Universal mode.** Seen once on an ILCE-6400 `8.2.5.7` (test build
+   `291add7a`): `shadow_same 0`, the hooks placed, the AP up, photos synced; a
+   first ON refused (`on_refused_shadow 4`) while another mod held `im.elf`'s
+   `open` and `close`. Still to see: the same with this package, and
+   `resolver=decide` (never run on a camera).
 
 Do not start Phase 1 without the user's explicit go-ahead: it changes the Wi-Fi
 mode, loads kernel modules and starts the radio.

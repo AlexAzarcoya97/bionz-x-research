@@ -85,6 +85,33 @@ class FakeCatalogCamera(
     var queueHead = 0
 
     /**
+     * The camera's queue as WiFiSync before the card catalog lists it (the
+     * phone's pinned e88c78fd): no "folder" in /manifest, and after a camera
+     * restart no CRC-32 yet ([manifestCrc] false).
+     */
+    @Volatile
+    var manifestFolders = true
+
+    @Volatile
+    var manifestCrc = true
+
+    /** /status "dcim_dir": the folder WiFiSync watches; null: not said. */
+    @Volatile
+    var dcimDir: String? = null
+
+    /** /status "discovering": the camera's first look over its card since ON. */
+    @Volatile
+    var discovering = false
+
+    /**
+     * Files deleted on the card ("folder/name"). A WiFiSync without a catalog
+     * keeps them in its queue: /file and /preview answer 503 "open_failed"
+     * (Fsys_Open fails), /manifest still lists them. Every probe is counted
+     * in [requests].
+     */
+    val deleted: MutableSet<String> = Collections.synchronizedSet(HashSet())
+
+    /**
      * The camera's queue, seq -> "folder/name" of [files], not acked yet:
      * GET /manifest?since= (pages of [manifestPage]), /file/<seq> (Range),
      * /preview/<seq> (RAWs), POST /ack/<seq> (per-file acks). Empty: the
@@ -133,9 +160,11 @@ class FakeCatalogCamera(
         }
         val lines = head.split("\r\n")
         val (method, target) = lines[0].split(" ").let { it[0] to it[1] }
-        requests.add("$method $target")
-        val range = lines.firstOrNull { it.lowercase().startsWith("range:") }
-            ?.substringAfter("bytes=")?.substringBefore('-')?.trim()?.toLongOrNull()
+        val rangeSpec = lines.firstOrNull { it.lowercase().startsWith("range:") }?.substringAfter("bytes=")
+        // A look at one byte of a queued file is no download: "PROBE /file/<seq>".
+        requests.add(if (rangeSpec?.trim() == "0-0" && target.startsWith("/file/")) "PROBE $target" else "$method $target")
+        val range = rangeSpec?.substringBefore('-')?.trim()?.toLongOrNull()
+        val rangeEnd = rangeSpec?.substringAfter('-', "")?.trim()?.toLongOrNull()
         val out = sock.getOutputStream()
         val path = target.substringBefore('?')
         val query = target.substringAfter('?', "").split('&').filter { it.contains('=') }
@@ -155,7 +184,7 @@ class FakeCatalogCamera(
             }
             path == "/status" -> json(out, status())
             path == "/manifest" -> json(out, manifest(query["since"]?.toIntOrNull() ?: 0))
-            path.startsWith("/file/") -> queueFile(out, path.removePrefix("/file/").toIntOrNull() ?: 0, range)
+            path.startsWith("/file/") -> queueFile(out, path.removePrefix("/file/").toIntOrNull() ?: 0, range, rangeEnd)
             path.startsWith("/preview/") -> queuePreview(out, path.removePrefix("/preview/").toIntOrNull() ?: 0)
             path.startsWith("/ack/") && method == "POST" -> {
                 queue.remove(path.removePrefix("/ack/").toIntOrNull() ?: 0)
@@ -201,6 +230,8 @@ class FakeCatalogCamera(
         put("power_state", 2)
         put("ack_mode", "per_file")
         if (catalog) put("catalog", 1)
+        dcimDir?.let { put("dcim_dir", it) }
+        put("discovering", if (discovering) 1 else 0)
     }
 
     /** The camera's page: everything strictly after [after] (a key, or a bare folder). */
@@ -262,24 +293,26 @@ class FakeCatalogCamera(
                     put("name", key.substringAfter('/'))
                     put("ext", key.substringAfterLast('.'))
                     put("size", data.size)
-                    put("mtime", 1_700_000_000L + seq)
-                    put("crc32", crcOf(data))
-                    put("folder", key.substringBefore('/'))
+                    put("mtime", mtimeOf(key))
+                    put("crc32", if (manifestCrc) crcOf(data) else JSONObject.NULL)
+                    if (manifestFolders) put("folder", key.substringBefore('/'))
                 }
             )
         }
         return JSONObject().put("since", since).put("head", head()).put("files", arr)
     }
 
-    private fun queueFile(out: OutputStream, seq: Int, range: Long?) {
+    private fun queueFile(out: OutputStream, seq: Int, range: Long?, rangeEnd: Long? = null) {
         val key = queue[seq] ?: return error(out, 404, "unknown_seq")
+        if (key in deleted) return error(out, 503, "open_failed")
         val data = files.getValue(key)
         if (fileDelayMs > 0L) Thread.sleep(fileDelayMs)
         val from = range ?: 0L
+        val to = if (rangeEnd != null && rangeEnd < data.size - 1) rangeEnd + 1 else data.size.toLong()
         bytes(
             out,
             if (range != null) 206 else 200,
-            data.copyOfRange(from.toInt(), data.size),
+            data.copyOfRange(from.toInt(), to.toInt()),
             mapOf("X-File-Size" to data.size.toString(), "X-CRC32" to crcOf(data), "X-File-Name" to key.substringAfter('/'))
         )
     }
@@ -287,10 +320,14 @@ class FakeCatalogCamera(
     private fun queuePreview(out: OutputStream, seq: Int) {
         val key = queue[seq] ?: return error(out, 404, "unknown_seq")
         if (!key.endsWith(".ARW")) return error(out, 404, "not_arw")
+        if (key in deleted) return error(out, 503, "open_failed")
         bytes(out, 200, previews[key] ?: TINY_JPEG, emptyMap())
     }
 
     private fun crcOf(data: ByteArray) = "%08x".format(CRC32().apply { update(data) }.value)
+
+    /** The file's date as Fsys_Stat gives it: the same in every camera session. */
+    fun mtimeOf(key: String) = 1_700_000_000L + files.keys.indexOf(key)
 
     private fun cinfo(out: OutputStream, key: String, compute: Boolean) {
         val data = files[key] ?: return error(out, 404, "not_found")

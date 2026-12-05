@@ -55,10 +55,33 @@ snapshot or its recorded test count.
   library identities, hook site and Fsys entry points re-read from the updater, default
   package byte-identical, Unicorn packaging checks on the retail `libmpr.so`. Built
   offline, not run on a camera.
+- [ILCE-6400 retail FW 2.00 RAM-only app runtime receipt, 2026-12-02/04](external-ram-app-runtime-retail-200/README.md):
+  how a self-contained runtime loaded by Mod Loader v2 starts position-independent `ARC1` apps
+  from the SD card inside `im.elf`, what they reach (both OSD planes, swallowed keys, read-only
+  Fsys, one worker thread, an arena of about 25–27 MiB) and how it exits and gives memory back;
+  12 ON sessions and 14 app launches on one physical `8.2.5.7` body, page cache reclaimed under
+  load. Shares `im.elf`'s open/close GOT words with WiFiSync. Runtime code not included.
+- [ILCE-6400 retail FW 2.00 key, dial and touch event ids receipt, 2026-12-02/04](external-a6400-key-codes-retail-200/README.md):
+  `EventManager::push` ids of 13 buttons, both command dials (`0x1507003a/3b`, `0x1507004a/4b`) and
+  touch down/up (`0x17005004`/`0x17005005`) logged on one physical body (`8.2.5.7`) by a RAM-only
+  pass-through logger; each button id matches its `KEY_TACT_*` base in `viewUnified2.so`. Hazard:
+  remote key `0x1A00002E` is `KEY_REMOTE_FORMAT`. Dial direction and notches per event not established.
+- [ILCE-6400 FW 2.00 and ILCE-6400A 1.01 camera UI language receipt, 2026-12-05](external-camera-ui-language-retail-200/README.md):
+  the menu language is backup id `0x01070076`, kept in RAM by libObj's `LkmLanguage` object and
+  returned by `LkmLanguageIF::GetMode()` as Sony's language number 0..35 (table tied to Sony's own
+  tables and strings); read contract for RAM-only mods with per-build offsets and 32-byte pins on
+  `8.2.5.7`, `8.2.6.0` and ILCE-6400A `8.2.7.6`. Offline only, not read on a camera.
 - [ILCE-7C USB IDs receipt, 2026-11-21](external-ilce7c-usb-ids/README.md):
   external contributor (`mavanha`, Issue #60) `pmca` MSC `model_code` (`0032852231`)
   and Windows PnP USB PIDs (`054C:0D29`, `0D2A`, `0D2B`, `0DE6`, `bcdDevice 0x0200`)
   observed on a stock FW 2.00 body.
+- [ILCE-6400 retail FW 2.00 SMAPH-S30 driver map, 2026-12-05](external-smaph-s30-driver-map-retail-200/README.md):
+  the DMP GLES2/EGL driver linked into `libObj.so` (`8.2.5.7`): 191 of 196 entry points from
+  Sony's API-trace wrappers (`-0x70` in `8.2.6.0`), program binaries loaded by Sony's code with
+  `libDMPGlslc.so` absent from the updater's file systems, 292 register names, PPF descriptor and
+  request layout from the ILCE-6000 driver's DWARF, the list-closing writes, an alpha test whose
+  setter has no caller and the `grm_gles.ko` job timeout; vendor names proposed for `0x116`/`0x117`.
+  Offline only, not run on a camera.
 
 ## Latest records
 

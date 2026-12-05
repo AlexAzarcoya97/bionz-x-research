@@ -537,8 +537,9 @@ interface LiveSyncIo {
 /**
  * One pass over the camera's queue, from the manifest until nothing is left,
  * in two lanes on the camera's one connection:
- * - the priority lane: photos the user asked for ("Get it now"), newest request
- *   first, then new arrivals (seen as the queue head moving), newest first;
+ * - the priority lane: photos the user asked for ("Get it now", a photo's
+ *   Download), newest request first, then new arrivals (seen as the queue
+ *   head moving), newest first; the previews of both before their full files;
  * - the background lane: the backlog, previews newest first, then full files
  *   oldest first.
  *
@@ -577,7 +578,7 @@ class LiveSyncPass(
     private val requests: PriorityRequests = PriorityRequests(),
     private val resumes: ResumeBudget = ResumeBudget(),
     private val unreadable: UnreadableFiles = UnreadableFiles(),
-    /** Which files are downloaded, new, or paused (sync modes); the sync before catalogs by default. */
+    /** Which files are downloaded, new, or paused (sync modes); every file downloaded by default (tests). */
     private val policy: QueuePolicy = QueuePolicy.DEFAULT
 ) {
     /** YIELDED: files asked for outside the queue wait (QueuePolicy.shouldYield). */
@@ -678,7 +679,7 @@ class LiveSyncPass(
                 item.hasPreview = io.hasCachedPreview(e)
                 item.wantsPreview = item.hasPreview || (previews.wants(e) && policy.wantsPreview(e))
                 item.previewSettled = item.hasPreview
-                item.askedAt = requests.orderOf(e.key)
+                item.askedAt = askedAt(e)
             }
             items[e.seqId] = item
             if (e.seqId > maxSeq) maxSeq = e.seqId
@@ -687,9 +688,12 @@ class LiveSyncPass(
 
     private fun noteRequests() {
         for (item in items.values) {
-            if (!item.acked && !item.alreadySynced) item.askedAt = requests.orderOf(item.entry.key)
+            if (!item.acked && !item.alreadySynced) item.askedAt = askedAt(item.entry)
         }
     }
+
+    /** A "Get it now", or a photo the user asked for on its own (QueuePolicy.askedAt). */
+    private fun askedAt(e: ManifestEntry) = maxOf(requests.orderOf(e.key), policy.askedAt(e))
 
     /** Checks the camera for new arrivals; false when its queue started again. */
     private fun poll(): Boolean {
@@ -768,14 +772,18 @@ class LiveSyncPass(
         fun previewOf(list: List<Item>): Item? =
             list.lastOrNull { needsPreview(it) && it.previewAttempts == 0 }
                 ?: list.lastOrNull { needsPreview(it) }
-        // 1. Asked for, newest request first: its preview, then its full file.
+        // 1. Previews that jump: asked for (newest request first), then new
+        // arrivals (newest first). A new shot shows before any full file.
         val asked = pending.filter { it.askedAt > 0L }.sortedBy { it.askedAt }
-        previewOf(asked)?.let { return Step.Preview(it) }
-        if (fullsMayJump()) asked.lastOrNull { fullDue(it) && fullAllowed(it) }?.let { return Step.Full(it) }
-        // 2. New arrivals: previews newest first, then full files oldest first.
         val (fresh, backlog) = pending.filter { it.askedAt == 0L }.partition { it.fresh }
+        previewOf(asked)?.let { return Step.Preview(it) }
         previewOf(fresh)?.let { return Step.Preview(it) }
-        if (fullsMayJump()) fresh.firstOrNull { fullDue(it) && fullAllowed(it) }?.let { return Step.Full(it) }
+        // 2. Full files that jump: asked for (newest request first), then new
+        // arrivals (oldest first).
+        if (fullsMayJump()) {
+            asked.lastOrNull { fullDue(it) && fullAllowed(it) }?.let { return Step.Full(it) }
+            fresh.firstOrNull { fullDue(it) && fullAllowed(it) }?.let { return Step.Full(it) }
+        }
         // 3. The backlog: previews newest first, then full files strictly in seq order
         // (past a file the camera refuses, with per-file acks). Paused: no
         // download of the backlog, and with a cumulative ack nothing may pass it.

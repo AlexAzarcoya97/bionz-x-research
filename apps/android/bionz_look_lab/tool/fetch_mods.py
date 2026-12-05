@@ -43,6 +43,9 @@ source, size and SHA-256, or the reason there is none:
   phone on an 8.2.6.0 camera yet.
 - ModsTabLook on build 8.2.5.7: its port (``mods/ilce_6400_8257/ModsTabLook.mod``) is not
   offered until a Mod Loader v2 release looks for its hook there (``MTL_8257_WAITS``).
+- FilmSimulations and FilmPost on both builds: one file each in ``mods/film_sims/``, with
+  their hooks in a per-build "TGT1" table that the core of ``mlv2-layout-build-5`` cannot
+  read; not offered until a Mod Loader v2 release can (``FILM_SIMS_WAITS``).
 - ILCE-6400A 1.01: ``mods/ilce_6400a/*.mod``, as the Mod Manager bundles them. No Mod
   Loader v2 build is published for this body (the Mac needs one built locally), so the
   phone cannot install them yet.
@@ -200,7 +203,12 @@ REAR_LCD_60FPS = ("mods/rear_lcd_60fps/RearLcd60fps.mod", 768,
 SAME_FILE_8257 = (
     f"The same file as for build {BUILD_8260}: its hook (Backup_read, libbackup.so + 0x1204) and the "
     f"three viewUnified2.so functions it calls sit at the same offsets with the same code in {BUILD_8257}. "
-    f"Not run from the phone on an {BUILD_8257} camera yet."
+    f"Ran on one ILCE-6400 {BUILD_8257} (owner's observation reported 2026-12-04; no log collected), "
+    "not run from the phone yet."
+)
+NOTE_8260 = (
+    f"Not run on an {BUILD_8260} camera yet: checked offline in Unicorn against that build's files. "
+    "Not run from the phone yet."
 )
 
 
@@ -278,7 +286,7 @@ PINS: dict[tuple[str, str], dict[str, dict[str, object]]] = {
             "334a3dd491d04a87e5318694ac652fca65dfe7cd2575e7e6886620bc282b1b80", 1, f"captured 2.00 build {BUILD_8260}",
             note=f"SMOD v1, as the Mod Manager bundles it. {NOT_RUN_8260}",
         ),
-        "rear_lcd_60fps": _bundled(*REAR_LCD_60FPS, 2, f"captured 2.00 build {BUILD_8260}", note=NOT_RUN_8260),
+        "rear_lcd_60fps": _bundled(*REAR_LCD_60FPS, 2, f"captured 2.00 build {BUILD_8260}", note=NOTE_8260),
         "mods_tab_look": _pin(
             "ModsTabLook.mod", 2_000, "07a684c6c29e08b4001708b92cc10c4847a05ec8247f60859de5e8b110e05f15", 2,
             f"captured 2.00 build {BUILD_8260}, repository {MTL_COMMIT[:8]}",
@@ -319,21 +327,23 @@ PINS: dict[tuple[str, str], dict[str, dict[str, object]]] = {
 # WiFiSync: one package for every body and build it has a camera profile for, pinned at
 # the commit that added it. Upstream merges pull requests with merge commits (#1034 and
 # #1035 kept their commits), so this one is on the upstream branch once merged.
-WIFISYNC_COMMIT = "801f71da5b35a3f5d2eb239aab1d40c0b8eddd83"
-WIFISYNC = ("mods/wifisync/WiFiSync.mod", 74_352, "e88c78fd9883aa9ed75e06f05ad510b25c2d081fc87d11ca030088f73609ddfe")
+# This is the universal package (#1224): it has the card catalog (/status catalog 1).
+WIFISYNC_COMMIT = "05179687bee5995234b6821acd371b8d57fefa9c"
+WIFISYNC = ("mods/wifisync/WiFiSync.mod", 122_448, "7802fe52c354b8e84a989a9075ca1dd6eae2ae0f7c88ba5de232fea5e0410258")
 WIFISYNC_LAYOUT = "one package, a camera profile per body and build"
 WIFISYNC_NOTES = {
     ("ilce_6400", BUILD_8257): (
-        f"Ran on one ILCE-6400 {BUILD_8257} on 2026-12-03 (owner's observation: phone connected, "
-        "photos arrived, then switched OFF without trouble; no /status or camera log collected)."
+        f"Ran on one ILCE-6400 {BUILD_8257} on 2026-12-05 (owner's observation: default "
+        "resolver=shadow, 80 MHz, loaded from the phone; connected, card previews through the "
+        "catalog, new shots as previews first, one full file on request, then OFF; no /status or "
+        "camera log collected)."
     ),
     ("ilce_6400", BUILD_8260): (
-        f"Not run on an {BUILD_8260} camera yet: its camera profile is checked offline in "
+        f"Not run on an {BUILD_8260} camera: its camera profile is checked offline in "
         "Unicorn against that build's files."
     ),
     ("ilce_6400a", ""): (
-        "Not run on a physical ILCE-6400A yet. The package before it (3d9e46b3), with the same "
-        "ILCE-6400A profile, ran in the ILCE-6400A 1.01 emulator; this file has not."
+        "Not run on a physical ILCE-6400A. Not run in the ILCE-6400A emulator either with this file."
     ),
 }
 for _key, _note in WIFISYNC_NOTES.items():
@@ -347,10 +357,28 @@ MTL_8257_WAITS = (
     "offered once a Mod Loader release has the 8.2.5.7 check (core.c mtl_present())."
 )
 
+
+def _per_build_table_waits(path: str) -> str:
+    """Why a mod whose hooks sit in a per-build "TGT1" table is not offered (both builds)."""
+    name = path.rsplit("/", 1)[1]
+    return (
+        f"{name} ({path}) keeps its hooks in a per-build table (SMOD v2 flag 64, \"TGT1\") that Mod "
+        "Loader v2 reads since c05299ab (core.c targets_parse(), 2026-12-01). The Mod Loader v2 core "
+        f"the phone installs (release {RELEASE_TAG}) has no such reader: the mod would switch on "
+        "with none of its hooks. It is offered once a Mod Loader release reads that table."
+    )
+
+
+# FilmSimulations and FilmPost (catalog since #1188): one file for both builds, hooks per build.
+FILM_SIMS_WAITS = {
+    "film_simulations": _per_build_table_waits("mods/film_sims/FilmSimulations.mod"),
+    "film_post": _per_build_table_waits("mods/film_sims/film_post_mod/FilmPost.mod"),
+}
+
 # (target, build) -> catalog id -> why there is no file for that build.
 NOT_PUBLISHED: dict[tuple[str, str], dict[str, str]] = {
-    ("ilce_6400", BUILD_8257): {"mods_tab_look": MTL_8257_WAITS},
-    ("ilce_6400", BUILD_8260): {},
+    ("ilce_6400", BUILD_8257): {"mods_tab_look": MTL_8257_WAITS, **FILM_SIMS_WAITS},
+    ("ilce_6400", BUILD_8260): dict(FILM_SIMS_WAITS),
     ("ilce_6400a", ""): {},
 }
 

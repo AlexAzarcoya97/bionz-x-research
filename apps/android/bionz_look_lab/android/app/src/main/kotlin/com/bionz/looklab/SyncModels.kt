@@ -10,7 +10,8 @@ data class SyncConfig(
     val host: String = DEFAULT_HOST,
     val port: Int = DEFAULT_PORT,
     val autoSuggestWifi: Boolean = true,
-    val arwInstantPreview: Boolean = DEFAULT_ARW_INSTANT_PREVIEW
+    val arwInstantPreview: Boolean = DEFAULT_ARW_INSTANT_PREVIEW,
+    val connectionMode: String = MODE_AP
 ) {
     fun toMap(): Map<String, Any> = mapOf(
         "ssid" to ssid,
@@ -18,10 +19,13 @@ data class SyncConfig(
         "host" to host,
         "port" to port,
         "autoSuggestWifi" to autoSuggestWifi,
-        "arwInstantPreview" to arwInstantPreview
+        "arwInstantPreview" to arwInstantPreview,
+        "connectionMode" to connectionMode
     )
 
     companion object {
+        const val MODE_AP = "ap"
+        const val MODE_STA = "sta"
         const val DEFAULT_SSID = "A6400-5G-SYNC"
         const val DEFAULT_PSK = "a6400-wifisync"
         const val DEFAULT_HOST = "192.168.122.1"
@@ -43,7 +47,8 @@ data class SyncConfig(
                 host = prefs.getString("host", DEFAULT_HOST) ?: DEFAULT_HOST,
                 port = prefs.getInt("port", DEFAULT_PORT).coerceIn(1, 65535),
                 autoSuggestWifi = prefs.getBoolean("autoSuggestWifi", true),
-                arwInstantPreview = prefs.getBoolean("arwInstantPreview", DEFAULT_ARW_INSTANT_PREVIEW)
+                arwInstantPreview = prefs.getBoolean("arwInstantPreview", DEFAULT_ARW_INSTANT_PREVIEW),
+                connectionMode = if (prefs.getString("connectionMode", MODE_AP) == MODE_STA) MODE_STA else MODE_AP
             )
         }
 
@@ -55,6 +60,7 @@ data class SyncConfig(
                 .putInt("port", cfg.port.coerceIn(1, 65535))
                 .putBoolean("autoSuggestWifi", cfg.autoSuggestWifi)
                 .putBoolean("arwInstantPreview", cfg.arwInstantPreview)
+                .putString("connectionMode", if (cfg.connectionMode == MODE_STA) MODE_STA else MODE_AP)
                 .apply()
         }
 
@@ -174,10 +180,16 @@ data class CameraStatus(
     val suspendProtection: String = "",
     /**
      * The camera serves its card's catalog ("catalog":1): GET /catalog,
-     * /cpreview/<folder>/<name>, /cfile/<folder>/<name>. Without it the
-     * sync modes do not apply: every queued photo is downloaded, as before.
+     * /cpreview/<folder>/<name>, /cfile/<folder>/<name>. Without it the same
+     * rules go through the camera's queue alone: previews (/preview/<seq>),
+     * a full file only when asked for (/file/<seq>), see CatalogQueuePolicy.
      */
-    val catalog: Boolean = false
+    val catalog: Boolean = false,
+    /**
+     * The camera's first look over the card since ON is still going
+     * ("discovering"): photos already on the card may still join the queue.
+     */
+    val discovering: Boolean = false
 ) {
     /** What the app shows of the camera besides its id, by its snapshot keys. */
     fun factsMap(): Map<String, Any> = mapOf(

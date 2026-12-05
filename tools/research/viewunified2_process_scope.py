@@ -420,6 +420,7 @@ def shard_imports(map_dir: Path) -> dict[str, tuple[str, dict]]:
     return out
 
 
+STATE_RANK = {"UNMAPPED": 0, "LOCATED": 1, "DECOMPILED": 2, "SPEC_READY": 3}
 _ENTRY = '"symbol": {sym},(\\s+)"state": "UNMAPPED",(\\s+)"evidence": \\[\\]'
 # The ABI item this record locates: every .rel.plt slot's provider and the lazy-binding mode.
 ABI_ITEM = ("V1A", "plt-rel-plt-abi")
@@ -429,7 +430,7 @@ _ABI_ENTRY = ('("id": "plt-rel-plt-abi",\\s+)"state": "UNMAPPED",(\\s+"descripti
 
 def _apply_abi(text: str, data: dict, path: Path) -> tuple[str, bool]:
     item = next(i for i in data["abi_items"] if i["id"] == ABI_ITEM[1])
-    if (item["state"], item["evidence"]) == ("LOCATED", [EVIDENCE]):
+    if EVIDENCE in item.get("evidence", []) and STATE_RANK.get(item["state"], -1) >= STATE_RANK["LOCATED"]:
         return text, False
     if (item["state"], item["evidence"]) != ("UNMAPPED", []):
         raise SystemExit(f"{path.name}: {ABI_ITEM[1]} is {item['state']} {item['evidence']}")
@@ -495,13 +496,13 @@ def check(rows: list[dict], map_dir: Path) -> dict:
         if item["state"] == "UNMAPPED":
             raise SystemExit(f"{dom} {name}: provider {prov[name]} but still UNMAPPED")
         if cites:
-            if item["state"] != "LOCATED" or item["evidence"] != [EVIDENCE]:
+            if STATE_RANK.get(item["state"], -1) < STATE_RANK["LOCATED"]:
                 raise SystemExit(f"{dom} {name}: {EVIDENCE} entry is {item}")
             tagged[dom] += 1
     abi_path = dict(_shard_paths(map_dir))[ABI_ITEM[0]]
     abi = next(i for i in json.loads(abi_path.read_text(encoding="utf-8"))["abi_items"]
                if i["id"] == ABI_ITEM[1])
-    if (abi["state"], abi["evidence"]) != ("LOCATED", [EVIDENCE]):
+    if EVIDENCE not in abi.get("evidence", []) or STATE_RANK.get(abi["state"], -1) < STATE_RANK["LOCATED"]:
         raise SystemExit(f"{ABI_ITEM[1]} is {abi['state']} {abi['evidence']}")
     return {"located_by_e2755": sum(tagged.values()), "by_shard": dict(sorted(tagged.items())),
             "abi": {ABI_ITEM[1]: abi["state"]}}

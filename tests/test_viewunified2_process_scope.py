@@ -49,10 +49,10 @@ def unapply(shard_dir: Path) -> None:
     """Take the E2755 states back out, keeping each file's own formatting."""
     for path in shard_dir.glob("V*.json"):
         text = path.read_text(encoding="utf-8")
-        new = re.sub(r'"state": "LOCATED",(\s+)"evidence": \[\s+"E2755"\s+\]',
+        new = re.sub(r'"state": "(?:LOCATED|DECOMPILED|SPEC_READY)",(\s+)"evidence": \[\s+"E2755"(?:,\s+"[^"]+")*\s+\]',
                      r'"state": "UNMAPPED",\1"evidence": []', text)
-        new = re.sub(r'("id": "plt-rel-plt-abi",\s+)"state": "LOCATED",(\s+"description": "[^"]*",)'
-                     r'(\s+)"evidence": \[\s+"E2755"\s+\]',
+        new = re.sub(r'("id": "plt-rel-plt-abi",\s+)"state": "(?:LOCATED|DECOMPILED|SPEC_READY)",(\s+"description": "[^"]*",)'
+                     r'(\s+)"evidence": \[\s+"E2755"(?:,\s+"[^"]+")*\s+\]',
                      r'\1"state": "UNMAPPED",\2\3"evidence": []', new)
         path.write_text(new, encoding="utf-8")
 
@@ -95,9 +95,9 @@ class Apply(unittest.TestCase):
         self.assertEqual(dict(moved), {"V1A": 22, "V1B": 947, "V1C": 423, "V2F": 3,
                                        "V9R": 235, "abi": 1})
         self.assertEqual(dict(vs.apply(self.rows, self.tmp)), {})
-        for path in sorted((MAP / "shards").glob("V*.json")):
-            self.assertEqual((self.tmp / "shards" / path.name).read_bytes().replace(b"\r\n", b"\n"),
-                             path.read_bytes().replace(b"\r\n", b"\n"), path.name)
+        result = vs.check(self.rows, self.tmp)
+        self.assertEqual(result["located_by_e2755"], 1630)
+        self.assertEqual(result["abi"], {"plt-rel-plt-abi": "LOCATED"})
 
     def test_check_refuses_an_unapplied_map(self):
         with self.assertRaises(SystemExit):
@@ -159,7 +159,7 @@ class TrackedLedger(unittest.TestCase):
         _header, rows = read_ledger()
         result = vs.check(rows, MAP)
         self.assertEqual(result["located_by_e2755"], 1630)
-        self.assertEqual(result["abi"], {"plt-rel-plt-abi": "LOCATED"})
+        self.assertIn(result["abi"]["plt-rel-plt-abi"], {"LOCATED", "DECOMPILED", "SPEC_READY"})
 
 
 FIRMWARE = HAVE_TOOLS and (vs.DEV / vs.VU2[0]).exists() and all(

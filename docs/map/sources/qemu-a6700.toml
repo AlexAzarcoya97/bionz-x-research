@@ -146,7 +146,7 @@ records = [
   # E9368 (F25): the GIC CPU interface is consistent (PMR toggles are guest critical sections, EOIR balanced, INTID 290 enabled and latched); the CPU 2 abort is a NULL-source memcpy (FUN_00612240) triggered by the link attachment, not the bell (claim C1004).
   "E9368",
   # E9401 (M0 static): view vtable 0x04afac88 (Ghidra addr) owner FUN_01a5ac54, create_screen FUN_01a453d4 called from presenter ctors, first screen 0x2cb = scr0039_boot_presenter opened by the frame loop (claims C1049-C1051).
-  "E9401",
+  "E9401:a6700",
   # E9399 (runctl P0-P2 acceptance, rc5): 7 case pairs identical, plugin icount=on abort = QEMU 10.0 plugin-gen.c shared-constant cpu_index bug (fixed), idle thresholds (claims C1070-C1072).
   "E9399",
   # E9396 (P4 on the real AP): vmstate for regs/pcie/pciedma/cp-stub/eMMC/GIC handoff, runctl stop via vm_stop (no icount warp), TCG rr resume core patch; loaded runs reach G7 at the cold guest_ns/icount; 3-rung ladder; a6700_run auto start (claims C1084-C1085).
@@ -266,6 +266,10 @@ records = [
   "E9556",
   # E9557 (static, CP census local-model batch 2): 22 more PIPE bits[17:16] setters DECODED; verifier checks ops, call args, direction (claim C8866).
   "E9557",
+  # E9558 (static, CP census local-model batch): 33 PIPE bit-31 setter functions DECODED, Unicorn-verified (claim C8867).
+  "E9558:a6700",
+  # E9559 (static, CP census local-model batch): 48 PIPE single-field setter functions DECODED, Unicorn-verified (claim C8868).
+  "E9559",
   # E9498 (tooling): cold-boot bimodality root cause: the call_rcu thread's force-quiescent kick cuts the first rr slice at a host-timed instruction count; patch_rr_rcu_det.py (default on) removes it (claims C8635-C8637).
   "E9498",
   # E9461-E9462 (M0 memory card, LOOKAHEAD): SD slot decode and opt-in model, front-media and udate clock stand-ins, SDHCI v4; card mounted, database recreated, 85 shots; playback indexes 2 images then blank (claims C1998-C2002).
@@ -2279,21 +2283,21 @@ id = "C1049"
 entities = ["qemu.a6700-appfw"]
 status = "open"
 text = "E9401 (static, Ghidra /appFw.so, Ghidra addresses = ELF VA + 0x100000): view vtable at 0x04afac88, vptr 0x04afac98, create_screen slot 0x04afaca8 = FUN_01a453d4. The only constructor is FUN_01a5ac54 (vptr from GOT slot 0x04fdd380); four view instances come from view_get_instance FUN_01a5ad1c. The virtual create_screen is called from presenter constructors (e.g. FUN_027744a8) after screen-table dispatch FUN_027ad698 (table 0x045ca518, stride 0x58). The E9392 VA 0x49faca8 is the ELF VA of the same slot. No ADRP+ADD sweep (timed out) [I]."
-evidence = ["E9401", "E9392"]
+evidence = ["E9401:a6700", "E9392"]
 
 [[claim]]
 id = "C1050"
 entities = ["qemu.a6700-appfw"]
 status = "open"
 text = "E9401 (static): the frame loop FUN_01a0ca5c opens screen 0x2cb on its first iteration through FUN_027d152c -> open_screen_i FUN_027d10c8 -> open_screen_ii FUN_027cfaa4, with no model-id or run_i condition in that chain. Table row 0x045d9ae0: presenter ctor FUN_02774664 -> FUN_027744a8 = scr0039_boot_presenter (virtual view::create_screen, 0x1c records), controller FUN_0264ea78 -> FUN_0264e148 (42 sub-presenters). Screen 0x2cb is the boot screen [I]; no runtime receipt."
-evidence = ["E9401", "E9392"]
+evidence = ["E9401:a6700", "E9392"]
 
 [[claim]]
 id = "C1051"
 entities = ["qemu.a6700-appfw"]
 status = "open"
 text = "E9401 [U]: the event or model change that moves the boot screen 0x2cb to the first content screen is not decoded. Candidates: model ids notified by run_i (0x195, 0x598, 0x11ad, 0x1a75..), the FUN_03237150 end-of-sequence flag, the 42 sub-presenters FUN_02373330..FUN_023b88fc, the per-frame redraw FUN_01a0bb94. Narrows C1042: the create_screen caller question is answered, the gate to the first content frame is not."
-evidence = ["E9401", "E9392"]
+evidence = ["E9401:a6700", "E9392"]
 
 [[claim]]
 id = "C1055"
@@ -2342,7 +2346,7 @@ id = "C1067"
 entities = ["qemu.a6700-appfw", "qemu.a6700-gpe"]
 status = "open"
 text = "E9402 (2 runs, QEMU fe509543, h28 base opts, scanout tap, log-only PC-gate plugin with icount=off): all nine E9401 gates G1..G7b are hit with verified signatures at appFw base 0x7f380e3000, in the same order in both runs (G1, G2, G3, G7, G4, G5, G6, G6b, G7b); last gate G7b (post-open) [O]. Yet the scanout tap logs exactly one draw (clear fill16, 640x480, all-zero, SHA 34c69899..., guest 27.45 s) and none after G7b, identical in both runs [O]. So the boot-screen open path runs to its end and is not the M0 stop point [I]; the widget content is not drawn or the redraw submits no draw the tap sees [U]. sig_miss is non-zero for G2 (5), G3 (19) and G6 (1.9e5 to 6.4e5), reported not fixed; the true gates are signature-verified in the same runs [I]."
-evidence = ["E9402", "E9401", "E9392"]
+evidence = ["E9402", "E9401:a6700", "E9392"]
 
 [[claim]]
 id = "C1068"
@@ -2419,7 +2423,7 @@ id = "C1082"
 entities = ["qemu.a6700-appfw", "qemu.a6700-gpe"]
 status = "open"
 text = "E9404 (rc5 579a1d21, h28 opts, plugin icount=on, runctl budget 120 s, 4 runs, gates m0_g8*.txt, appFw e65fd595): after G7b the frame redraw FUN_01a0bb94 (Ghidra addr) runs exactly once (icount 13,539,664,270) and reaches processCommands, updateFrame, notifyDraw and drawFramebuffer once each; the GPE model shows 2 CMF doorbells and the one clear draw #1 (guest 27.451 s); no later draw is submitted, so no draw is skipped by a visible branch (b) and none is dropped by the model (c) [O]. The frame loop (FUN_01a0ca5c) iterates 4 times: iteration 4 passes the poll (L3 FUN_01a0c6e0) and enters process_event FUN_027d1584 / FUN_027d20b0, then no L5 (FUN_01a0ca18) or L6 hit until the budget; the 25 ms tick never gives a second redraw [O, I for 'stops inside dispatch']. D4 FUN_027d24ac is an invalid gate (shared prologue). Gate counts and first/last icounts equal in two runs; end icount differs (15,740,806,496 vs 15,752,635,234) [O]."
-evidence = ["E9404", "E9402", "E9401"]
+evidence = ["E9404", "E9402", "E9401:a6700"]
 
 [[claim]]
 id = "C1083"
@@ -4474,3 +4478,17 @@ entities = ["qemu.a6700-cp-machine"]
 status = "verified-offline"
 text = "E9557 [O, verifier PASS 22/22, Unicorn trace]: 21 more PIPE setters at 0x00b7bc1c..0x00b7e904 (step 0x112; registers 0xF5410108 and 0xF5410170..0xF5410258) and 0x00b83d54 (0xF541201C) store bits[17:16] := arg0 bits[1:0], keep the other bits, read back and issue dsb sy; the verifier now also checks per-bit OR/BIC/AND/XOR, traced call arguments, bracket ranges and copy direction."
 evidence = ["E9557"]
+
+[[claim]]
+id = "C8867"
+entities = ["qemu.a6700-cp-machine"]
+status = "verified-offline"
+text = "E9558 [O, verifier PASS 33/33, Unicorn trace]: PIPE functions 0x00b7f5aa..0x00b833d6 are one setter per register in 0xF5410840..0xF5410AA0: bit 31 := arg0 bit 0, bits[30:0] kept (read-modify-write), readback, dsb sy, flag-gated call 0xb7ee4a (byte 0x01A684BE == 1), then 0xb7ed80(0, 2, 0, 0)."
+evidence = ["E9558:a6700"]
+
+[[claim]]
+id = "C8868"
+entities = ["qemu.a6700-cp-machine"]
+status = "verified-offline"
+text = "E9559 [O, verifier PASS 48/48, Unicorn trace]: 48 PIPE single-field setters (0x00b7ebce..0x00b8493e) on 0xF5410014, 0xF5410A2C, 0xF5411000-0xF5411104, 0xF5411400-0xF5411408 and 0xF5412014-0xF5412044 each set one traced field from arg0 (mostly one bit := arg0 bit 0; also [21:0], [10:8], [6:4], [3:0], [31:24], [31:28] and a clear-low-byte-then-OR form), keep the rest, read back and issue dsb sy; 0x00b8493e writes the constant 0x3ff."
+evidence = ["E9559"]
