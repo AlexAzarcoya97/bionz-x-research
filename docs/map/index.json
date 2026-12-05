@@ -3475,6 +3475,7 @@
         "C39",
         "C40",
         "C41",
+        "C42",
         "C9108"
       ],
       "inactive_claims": [
@@ -5305,7 +5306,8 @@
         "C8866",
         "C8867",
         "C8868",
-        "C8869"
+        "C8869",
+        "C8870"
       ],
       "inactive_claims": []
     },
@@ -18432,6 +18434,22 @@
         "id": "C8869",
         "file": "0827-ilce-7rm4a-movie-needs-pl330-audio-io-and-a-lens.md",
         "status": "open"
+      }
+    ],
+    "E0828": [
+      {
+        "area": "mods",
+        "kind": "claim",
+        "id": "C42",
+        "file": "0828-ilce-7rm4a-one-switch-recipe-and-mod-loader-v2.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C8870",
+        "file": "0828-ilce-7rm4a-one-switch-recipe-and-mod-loader-v2.md",
+        "status": "verified-offline"
       }
     ],
     "E1777": [
@@ -48449,6 +48467,10 @@
       "usb-emulated"
     ],
     "0827-ilce-7rm4a-movie-needs-pl330-audio-io-and-a-lens.md": [
+      "qemu-a6400"
+    ],
+    "0828-ilce-7rm4a-one-switch-recipe-and-mod-loader-v2.md": [
+      "mods",
       "qemu-a6400"
     ],
     "1777-avcam-compound-imaging-and-lens-correction.md": [
