@@ -143,6 +143,33 @@ live view). A QEMU write watchpoint on guest PA `0x045ff828`-`0x045ff837`,
 with Display Quality toggled from the menu, will show which value each panel
 setting sends and lead to the consumer.
 
+### EE frame-rate words in QEMU (2026-12-05, run `run23G`, stock)
+
+Run `run23G`: cold boot. Then Setup2 → Display Quality, Slot 2, XAVC S HD
+60p, MOVIE 12 s, STOP. Probes: `vmem` on `0x645ff828`-`0x645ff837`, the
+mode-set method `0x637b418c`, and SGC0. Local script: `run23g.sh`.
+
+[C] Writes, all with value 0:
+- boot: `0x63beac2a`-`0x63beac36` (all four words, an init path not listed
+  above);
+- then the four handlers once each: `0x63be14f2` (`+0xc0`, by EVF),
+  `0x63be152a` (`+0xbc`, by HDMI), `0x63be1562` (`+0xb8`), `0x63be159a`
+  (`+0xb4`);
+- `+0xb4` and `+0xb8` are written again when live view starts (driver
+  mode 0x01 → 0x03), when the menu opens, and when REC starts (mode 0x05).
+
+[C] Reads: about 6 160 reads of each word, all by the copy routine at
+`0x63ad2a88`/`0x63ad2a90`. The same routine copies the FE records and the
+mode request block. So the consumer copies the whole parameter block every
+frame, as guessed above. The code that uses the copy is the next step (it
+needs the copy's caller, for example a probe on `0x63ad2a54` with `lr`).
+
+[C] In this emulator Display Quality shows "High" greyed out, and Enter
+answers "This function is currently disabled". So the request byte could not
+be changed, and all requests stayed 0. Whether 0 means 60 fps or 30 fps is
+open. The same factory presets give the rear LCD 29.97 fps under High
+(section 7).
+
 ## 3. `sony-a7m3` MMIO gaps against the 177 av-cam pages
 
 Static heuristic over `emulators/qemu-a6400/qemu-overlay` at
@@ -1605,6 +1632,86 @@ open-gate movie mode, not a sufficient one. Still unchecked:
 - the P2S bank actually sent (no P2S probe in `run23F`; the table copy is
   deterministic, see "The per-mode register table").
 
+## 7. Rear LCD refresh: `Display Quality` backup properties (static, 4.04)
+
+Question: does the ILCE-6400 `RearLcd60fps` finding
+([E0740](../evidence/0740-rear-lcd-60fps-high-quality-mod.md)) carry over to
+the ILCE-7M3 4.04? Inputs: the 4.04 updater's extracted `nflasha15`
+userland (`viewUnified2.so` SHA-256 `f561a1e5…`, `libbackup.so`
+`b6420f8f…`) and the 30 factory BK4 presets in
+`0110_backup/SYSASTRA-DSLR/TI*/` (CX62200/CX62201 and CH62200/CH62201).
+Nothing from these files is stored here.
+
+[S] Facts:
+- `libbackup.so` of the ILCE-7M3 4.04 is byte-identical to the ILCE-6400A
+  1.01 one listed in E0740 (same SHA-256 `b6420f8f…`). The `Backup_read`
+  prologue at `+0x1204` is the same 14 bytes
+  (`80b584b002af07f108034ff0ff32`).
+- `viewUnified2.so` holds the Display-Quality/EE-rate property group in
+  five literal pools (file offsets `0x28cd20`, `0x2a26dc`, `0x397fd0`,
+  `0x398290`, `0x46ad88`). Each pool holds `0x01070c8a`, the resolution IDs
+  `0x0107147a`-`0x0107147e` and the rate IDs `0x01071486`-`0x0107148a`,
+  the same group as on the ILCE-6400. `0x0107154d` (Finder Frame Rate)
+  appears twice, and `0x12006054` nine times.
+- All 30 factory presets hold the same values (`bk4dq23.py`, local; BK4
+  layout as in `tools/research/a6100_picture_profile.py`):
+
+| ID | `0c8a` | `147a` | `147b` | `147c` | `147d` | `147e` | `1486` | `1487` | `1488` | `1489` | `148a` |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Value | 1 | 1 | 0 | 0 | 1 | 1 | 1 | 2 | 1 | 2 | 1 |
+
+- [I] With the E0740 meaning of these IDs, the ILCE-7M3 factory table does
+  what the ILCE-6400 does. `0x01071489` = 2 (rear LCD, High → 29.97 fps)
+  and `0x0107148a` = 1 (rear LCD, Standard → 59.94 fps). The factory
+  default is `0x01070c8a` = 1. So, on this body too, "Display Quality: High"
+  halves the rear-LCD live-view rate, and a `Backup_read` override of
+  `0x01071489` → 1 (the E0740 method, in RAM only) is the matching lever.
+- Not done: the ILCE-7M3 load address of `libbackup.so` and the
+  `viewUnified2.so` helper offsets that a `RearLcd60fps` port would need,
+  and a check on a camera. The VPH panel timing presets that E0740 found in
+  the ILCE-6400 av-cam were not found in the ILCE-7M3 av-cam by a plain
+  search for the 858×525 / 864×625 totals (u16 or u32, within 24 bytes).
+  Their layout may differ.
+
+## 8. Video output path: IMOLA, YC/RC channels and limits (static, 4.04)
+
+[S] What the 4.04 images contain (string inventory, no code path traced):
+- `av-cam.bin` carries the IMOLA codec family, 181 strings
+  (`common/imola_common*.cpp`, `enc/imola_enc_ctrl.cpp`,
+  `dec/imola_dec_*.cpp`, `ImolaEncStart`, `IMOLA_ENC_*_DONE`). This is the
+  encoder that the QEMU movie model replaces on the ILCE-6400
+  ([E0802](../evidence/0802-qemu-imola-codec-limits-measurement-layer.md)).
+  The ZIMA noise-reduction channel appears too (`Rch_Rcv_Zima_Base`,
+  `CasDcvNrDevRchvSpcZima_Base`).
+- Resource channels `RC0` (`GetRC(RC0)`, `DistResizeHV_RC(RC0)`,
+  `Release_RC(RC0)`) and `YC0`/`YC1` (`arg1 [0:YC0 1:YC1]`,
+  `PROC_PIN_STOCER_YC0_DATA`).
+- Codec class names shared by the platform: `145_422_8BIT`,
+  `220_422_8BIT`, `220_422_10BIT`, `MPEG2_HD422`, `PRO_RES_422*`,
+  `XAVC_INTRA`, `XAVC_LONG`, `XAVC_CLASS_100/300`, `XAVC_MXF_L/I`,
+  `XAVC_PROXY_AVC/HEVC`. The 10-bit and ProRes names are table entries of a
+  shared platform. Their presence does not show that the body uses them.
+- `libObj.so` has the media-rate limits as Mbps fields
+  (`m_movXavcRecLimit`, `m_movDvRecLimit`, `movMultiRecLimit`, "Rec Media
+  Rate Limit"). It has the time counters as notifications
+  (`recTimeInContent`, `recTimeInTotal`, `PARAMID_SHS_REC_TIME_SEC/MSEC`).
+  `viewUnified2.so` has the setting node `AutoPowerOffTemp` ("Auto Pwr OFF
+  Temp.", seen in the Setup2 menu of `run23G`).
+
+[I] Reading:
+- Internal 10-bit is architecturally closed on this body
+  ([E0824](../evidence/0824-ilce-7m3-10bit-internal-video-is-architectural-8bit-yc-sizer.md):
+  the YC producer buffers are sized 8-bit). The IMOLA/RC/YC names alone do
+  not show a 10-bit 4:2:2 path like the ILCE-6400 HDMI one. Not checked
+  here.
+- No 29:59-style constant recording limit was found as a string or a
+  named parameter. A search for `1799`, `29:59`, `TimeLimit`, `MaxRecTime`
+  and `RecLimit` (time) in `av-cam.bin`, `libObj.so` and `viewUnified2.so`
+  found only the Mbps media limits above. The recording stop on this body is
+  probably governed by temperature ("Auto Pwr OFF Temp.") and media, not by
+  a fixed time. Finding the stop condition needs a code path (for example
+  the `recTimeInTotal` producer), not done.
+
 ## Next boundary
 
 1. Mode 19 is observed on SGC0, stock (`run18A`) and patched (`run18C`). On
@@ -1645,7 +1752,10 @@ open-gate movie mode, not a sufficient one. Still unchecked:
 2. Find the function that indexes the record table (`0x63e0a318 + n * 0x540`)
    and map `n` to the movie/still modes; the `0xfc0bxxxx` writers are the first
    candidates.
-3. QEMU watchpoint on `0x045ff828`-`0x045ff837` while changing Display Quality,
-   to find the EE frame-rate consumer.
+3. EE frame-rate words: watched in `run23G` (writes on live view, menu and
+   REC; the block is copied every frame by `0x63ad2a88`/`0x63ad2a90`).
+   Display Quality is disabled in the emulator, so the request stayed 0.
+   Next: the caller of that copy, and a way to enable Display Quality in QEMU.
+   Rear LCD: the factory presets match the ILCE-6400 (section 7).
 4. `-d unimp` run of `sony-a7m3` to confirm the 36 unmodelled pages, then
    behaviour models for the ones on the boot path.
