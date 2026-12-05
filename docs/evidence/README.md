@@ -55,6 +55,11 @@ snapshot or its recorded test count.
   library identities, hook site and Fsys entry points re-read from the updater, default
   package byte-identical, Unicorn packaging checks on the retail `libmpr.so`. Built
   offline, not run on a camera.
+- [ILCE-6400 FW 2.00 and ILCE-6400A 1.01 camera UI language receipt, 2026-12-05](external-camera-ui-language-retail-200/README.md):
+  the menu language is backup id `0x01070076`, kept in RAM by libObj's `LkmLanguage` object and
+  returned by `LkmLanguageIF::GetMode()` as Sony's language number 0..35 (table tied to Sony's own
+  tables and strings); read contract for RAM-only mods with per-build offsets and 32-byte pins on
+  `8.2.5.7`, `8.2.6.0` and ILCE-6400A `8.2.7.6`. Offline only, not read on a camera.
 - [ILCE-7C USB IDs receipt, 2026-11-21](external-ilce7c-usb-ids/README.md):
   external contributor (`mavanha`, Issue #60) `pmca` MSC `model_code` (`0032852231`)
   and Windows PnP USB PIDs (`054C:0D29`, `0D2A`, `0D2B`, `0DE6`, `bcdDevice 0x0200`)
