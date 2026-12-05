@@ -9,6 +9,7 @@ import json
 import os
 import re
 import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -52,6 +53,7 @@ class RecipeText(unittest.TestCase):
         self.assertLess(TEXT.index('case "${RECIPE:-}" in'), TEXT.index('ZMA1_JPEG_FILL=1 requires ZMA1_STARTUP=1'))
 
 
+@unittest.skipIf(sys.platform == 'win32', 'bash recipe tests require POSIX bash')
 class RecipeRefusals(unittest.TestCase):
     def test_unknown_recipe(self):
         r = _run({'RECIPE': 'ilce_9'})
@@ -112,6 +114,7 @@ def _block(d, env_extra=None, unset=()):
     return variables, args, exported
 
 
+@unittest.skipIf(sys.platform == 'win32', 'bash recipe tests require POSIX bash')
 class RecipeBlock(unittest.TestCase):
     def setUp(self):
         self._tmp = tempfile.TemporaryDirectory()
