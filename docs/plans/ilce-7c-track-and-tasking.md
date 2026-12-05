@@ -50,10 +50,10 @@ Bring **Sony ILCE-7C (a7C)** (`CXD90045`, 4x Cortex-A5, 24 MP Full-Frame) to ful
 ### Workstream B — `mlv2` FW 2.03 Verification & CI Coverage
 *Goal: Bring `MLV2_TARGET_A7C_203` to the same Unicorn + QEMU verification bar as `MLV2_TARGET_A7C` (FW 2.00).*
 
-- **B1. Add FW 2.03 `mlv2` Unicorn Guard & Shim+Core Harnesses**
+- **B1. Add FW 2.03 `mlv2` Unicorn Guard & Shim+Core Harnesses (`[DONE — E0831]`)**
   - *Action:* Add `tools/native_camera/mlv2/test_mlv2_a7c203_guard_unicorn.py` and `tools/native_camera/mlv2/test_mlv2_a7c203_unicorn.py` (mirroring the FW 2.00 harnesses) checking all 3 hook sites (`0x800bc0`, `0x800ff8`, `0x8015bc`), `MENU_REFRESH_OFF` (`0x801688`), `rect_tbl{1,2}_slot6`, `EventManager::push` (`+0x8a1895`), cross-target rejection (FW 2.00 guard rejects FW 2.03 binary and vice versa), and `MLV2_FLUSH_CPU_MASK = 0x3`.
-  - *Done when:* Both Unicorn harnesses pass 100% against packaged FW 2.03 binaries and `a7c` + `a7c_203` are built in CI (`Native Probes (ARMv7)`).
-- **B2. Verify `mlv2` + `FocusBracket.mod` live in `-M sony-a7c` (depends on A1)**
+  - *Done when:* Both Unicorn harnesses pass 100% against packaged FW 2.03 binaries and `a7c` + `a7c_203` are built in CI (`Native Probes (ARMv7)`). *(Completed in [E0831](../evidence/0831-ilce-7c-203-mlv2-unicorn-mtf-and-mod-manager.md).)*
+- **B2. Verify `mlv2` + `FocusBracket.mod` live in `-M sony-a7c` (depends on A1 + built `qemu-system-arm`)**
   - *Action:* Boot `-M sony-a7c` with `MLV2.TAR`, open `MENU -> Mods`, verify `core_load`, `SMNU` submenu relayout, and `FocusBracket.mod` toggle ON/OFF on both FW 2.00 and FW 2.03.
 
 ---
@@ -85,13 +85,11 @@ Bring **Sony ILCE-7C (a7C)** (`CXD90045`, 4x Cortex-A5, 24 MP Full-Frame) to ful
 ### Workstream D — `MenuTouchFull.mod` & Mod Manager Integration
 *Goal: Give a7C users 1-click Mod Manager installs and full touch UI support (including `.live_touch_cb` for the FilmSim ribbon).*
 
-- **D1. Port `MenuTouchFull.mod` (`TARGET_A7C` + `TARGET_A7C_203`)**
-  - Resolve the remaining **9 of 29** `MTF.*` sites in Ghidra for FW 2.00 (`WGT_INH_MODE`, `MENU_MAIN_STATE`, `POPUP_OPEN`, `POPUP_CANCEL`, `POPUP_UP`, `POPUP_DOWN`, `POPUP_SET_ROW`, `POPUP_APPLY`, `NODE_IDX_CHILD` — the other 20 are already in [ilce7c-fw200-8260.json](../../tools/fw_profiles/profiles/ilce7c-fw200-8260.json)), then map the FW 2.03 equivalents.
-  - Add `#elif defined(TARGET_A7C)` / `#elif defined(TARGET_A7C_203)` to [menu_touch_full.c](../../mods/menu_touch_full/menu_touch_full.c) (including Phase 2C `.live_touch_cb` dispatch) and add `IS_A7C` / `IS_A7C_203` to [test_mtf_v2_unicorn.py](../../mods/menu_touch_full/test_mtf_v2_unicorn.py).
-  - Verify touch coordinate space matches `640x480` on a7C.
-- **D2. Wire `ilce_7c` into Mod Manager**
-  - Add `"ilce_7c"` (handling FW `2.00` vs `2.03` target selection) to `SUPPORTED_CATALOG_TARGETS` and `BUILTIN_RUNTIME_MODS_ILCE7C` in [catalog.py](../../src/a6400/mod_manager/catalog.py) (universal `FilmSimulations.mod` + `FilmPost.mod`, per-FW `MenuTouchFull.mod`, `FocusBracket.mod`).
-  - Wire `mlv2` bundle selection (`a7c` vs `a7c_203`) in [camera_service.py](../../src/a6400/mod_manager/camera_service.py); qualify FW 2.03's `usb_extcmd.ko` / `libusbcmd.so` or gate FW 2.03 to SD-boot/RAM-only until `usb_debugger_compat.py` verifies it on live FW 2.03 hardware.
+- **D1. Port `MenuTouchFull.mod` (`TARGET_A7C` `[PARTIAL: 20/29]` + `TARGET_A7C_203` `[DONE — E0831]`)**
+  - FW 2.03 (`TARGET_A7C_203`): all 29/29 `MTF.*` sites resolved against unpacked FW 2.03 binaries, wired into [menu_touch_full.c](../../mods/menu_touch_full/menu_touch_full.c) + [reference_layout_ilce7c_203.txt](../../tools/native_camera/mlv2/reference_layout_ilce7c_203.txt), built to [MenuTouchFull.mod](../../mods/ilce_7c_203/MenuTouchFull.mod), verified in [test_mtf_v2_unicorn.py](../../mods/menu_touch_full/test_mtf_v2_unicorn.py), and wired into CI ([E0831](../evidence/0831-ilce-7c-203-mlv2-unicorn-mtf-and-mod-manager.md)).
+  - FW 2.00 (`TARGET_A7C`): 9 of 29 `MTF.*` sites (`WGT_INH_MODE`, `MENU_MAIN_STATE`, `POPUP_OPEN`, `POPUP_CANCEL`, `POPUP_UP`, `POPUP_DOWN`, `POPUP_SET_ROW`, `POPUP_APPLY`, `NODE_IDX_CHILD`) remain unverified without local FW 2.00 binaries (the other 20 are in [ilce7c-fw200-8260.json](../../tools/fw_profiles/profiles/ilce7c-fw200-8260.json)). Kept fail-closed until FW 2.00 binaries are available.
+- **D2. Wire `ilce_7c` & `ilce_7c_203` into Mod Manager (`[DONE — E0831]`)**
+  - Added `"ilce_7c"` (FW `2.00`, `FocusBracket.mod`) and `"ilce_7c_203"` (FW `2.03`, `MenuTouchFull.mod`, `sd_boot_only`) to `SUPPORTED_CATALOG_TARGETS` in [catalog.py](../../src/a6400/mod_manager/catalog.py), `SUPPORTED_MLV2_TARGETS` in [tools_bundle.py](../../src/a6400/mod_manager/tools_bundle.py), `TARGET_MLV2_LAYOUTS` in [camera_service.py](../../src/a6400/mod_manager/camera_service.py), [usb_debugger_compat.py](../../src/a6400/targets/usb_debugger_compat.py), and [mod_manager_ui](../../tools/mod_manager_ui/index.html) (verified in [E0831](../evidence/0831-ilce-7c-203-mlv2-unicorn-mtf-and-mod-manager.md); universal `FilmSimulations.mod` / `FilmPost.mod` catalog entries remain gated on Workstream C).
 
 ---
 
@@ -123,7 +121,7 @@ flowchart LR
 ```
 
 - **Can run in parallel immediately:** `B1` (FW 2.03 Unicorn harnesses), `D1` (9 remaining `MenuTouchFull` sites), and remaining `A2`/`A3` liveview post-wizard stability & still/movie file output.
-- **Completed in E0829 (2026-12-05):**
+- **Completed in E0831 (2026-12-05):**
   - `A1`: Unblocked `MENU`/`Playback` UI keys on `-M sony-a7c` FW 2.03 (default card-reader ID without `0x8750+0x8751`, MBR FAT32 `sd0.img`, wizard + DB dismissal); added `RECIPE=ilce_7c` to `emulators/qemu-a6400/run.sh`.
   - `A2` (partial) & `A3` (partial): Pre-wizard `watchdog=on` survived `146.36 s` guest uptime with 0 WDT resets; `savevm`/`loadvm` succeeded with 0 `0x6377ad8a` fault and `PRIVATE/M4ROOT` DB creation (still/movie file output & `Fn` key remain open).
   - `C1`–`C4`: Extracted FW 2.03 ISP PAs, full-frame `STOCK_A0/A1/B2/B8`, `movie_cc_dispatch_va` (`0x63DFD1D8`), `libObj.so`/`libmpr.so` hooks (`WriteStill+10` `0x6079`), emitted `stock_a7c_203.rs`, wired `a7c_203.toml` + fail-closed `a7c.toml` into `bionz-target`/`bionz-preset`/`bionz-cli` and `FilmPost.mod` (`build_{wsl,macos}.sh`, `film_post_trampoline.S`). (`cargo test` and `pa_to_va_va`/`pp_*`/`cc_out*` remain open.)

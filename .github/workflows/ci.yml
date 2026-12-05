@@ -211,8 +211,15 @@ jobs:
           # ILCE-7RM4A 1.13 (E0828): the ILCE-6400 menu code at its own offsets; same checks, NEON check
           CI_SKIP_SYSROOT=1 MLV2_TARGET=ilce_7rm4a bash tools/native_camera/mlv2/build_wsl.sh $T/ci-mlv2-a7rm4a
           python -c "import json,sys; b=json.load(open(sys.argv[1])); assert b['shim']['bytes'] <= 2048 and b['core']['bytes'] <= 65536, b; print('ilce_7rm4a shim', b['shim']['bytes'], 'core', b['core']['bytes'])" $T/ci-mlv2-a7rm4a/build.json
+          # ILCE-7C FW 2.00 & FW 2.03 (E0828): gcc builds + cave/core size checks
+          CI_SKIP_SYSROOT=1 MLV2_TARGET=a7c bash tools/native_camera/mlv2/build_wsl.sh $T/ci-mlv2-a7c
+          python -c "import json,sys; b=json.load(open(sys.argv[1])); assert b['shim']['bytes'] <= 2048 and b['core']['bytes'] <= 65536, b; print('a7c shim', b['shim']['bytes'], 'core', b['core']['bytes'])" $T/ci-mlv2-a7c/build.json
+          CI_SKIP_SYSROOT=1 MLV2_TARGET=a7c_203 bash tools/native_camera/mlv2/build_wsl.sh $T/ci-mlv2-a7c203
+          python -c "import json,sys; b=json.load(open(sys.argv[1])); assert b['shim']['bytes'] <= 2048 and b['core']['bytes'] <= 65536, b; print('a7c_203 shim', b['shim']['bytes'], 'core', b['core']['bytes'])" $T/ci-mlv2-a7c203/build.json
           bash mods/menu_touch_full/build_mtf_v2_wsl.sh $T/ci-mtf
           python mods/menu_touch_full/test_mtf_v2_unicorn.py $T/ci-mtf
+          bash mods/menu_touch_full/build_mtf_v2_wsl.sh $T/ci-mtf-a7c203 --target ilce_7c_203
+          python mods/menu_touch_full/test_mtf_v2_unicorn.py $T/ci-mtf-a7c203
 
       - name: Build and verify Film Simulation SMOD v2 mods (a6100 & a6400 ARMv7)
         run: |

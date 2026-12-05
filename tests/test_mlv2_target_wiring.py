@@ -64,7 +64,7 @@ SHARED = (
 )
 # package.py: targets whose guard request carries no v1 hook entries (build_wsl.sh aliases included).
 V1_NONE = {'ilce_6400a', 'a6100', 'ilce_6100', 'a7c', 'ilce_7c', 'a7c_203', 'ilce_7c_203', 'ilce_7m3', 'ilce_7rm3a', 'zv_e10', 'ilce_7rm4a'}
-CI_TARGETS = {'ilce_6400', 'a6100', 'ilce_7m3', 'ilce_7rm3a', 'zv_e10', 'ilce_7rm4a'}
+CI_TARGETS = {'ilce_6400', 'a6100', 'a7c', 'a7c_203', 'ilce_7m3', 'ilce_7rm3a', 'zv_e10', 'ilce_7rm4a'}
 
 
 def _logical_lines(text):

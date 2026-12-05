@@ -18,6 +18,7 @@ records = [
   "E9317:filmsims",
   "E0822:filmsims",
   "E0823:film-sims",
+  "E0831",
   "E0575-E0577",
   "E0592",
   "E9101-E9104",
@@ -648,3 +649,17 @@ state = "open"
 entities = ["mod.ram-app-runtime", "mod.loader-v2"]
 evidence = ["doc:external-ram-app-runtime-retail-200/README.md"]
 next = "The runtime ran only on one ILCE-6400 8.2.5.7. Run its built 8.2.6.0 package and an ILCE-6400A target; read the 12 EventManager::push bytes and the two im.elf GOT words before ON and after OFF with read-only debugger reads; exercise the watchdog, memory-floor, sleep and OFF-during-app exits on the camera; measure how much more than the 25-26 MiB arena left by the runtime's 16 MiB reserve an app can use with Sony running (Sony's DMM units or a larger Linux memory were only studied offline); run the pthread_create worker before any GPU (SMAPH-S30) use."
+
+[[entity]]
+id = "mod.menu-touch-full-a7c203"
+kind = "module"
+name = "MenuTouchFull.mod for ILCE-7C FW 2.03"
+aliases = ["mods/ilce_7c_203/MenuTouchFull.mod", "TARGET_A7C_203", "reference_layout_ilce7c_203.txt"]
+summary = "SMOD v2 + RLC1 MenuTouchFull.mod build for ILCE-7C FW 2.03 (8.2.7.6) with all 29 firmware sites verified across libObj.so, viewUnified2.so, and CautionConfig.so; verified offline in Unicorn, not yet run on physical hardware."
+
+[[claim]]
+id = "C9110"
+entities = ["mod.loader-v2", "mod.menu-touch-full-a7c203"]
+status = "verified-offline"
+text = "MLV2_TARGET_A7C_203 passes Unicorn guard verification (including cross-target refusal of a7c FW 2.00 and ilce_6400 guards) and Unicorn shim+core verification against unpacked ILCE-7C FW 2.03 libraries; MenuTouchFull.mod (TARGET_A7C_203, 40 RLC1 relocations across libObj.so, viewUnified2.so, and CautionConfig.so) passes Unicorn hook and .live_touch_cb verification at two bases, and Mod Manager exposes ilce_7c (FW 2.00, FocusBracket.mod) and ilce_7c_203 (FW 2.03, sd_boot_only, MenuTouchFull.mod)."
+evidence = ["E0831"]

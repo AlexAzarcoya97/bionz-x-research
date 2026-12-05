@@ -3,6 +3,7 @@ from pathlib import Path
 import unittest
 
 from src.a6400.targets.usb_debugger_compat import (
+    find_debugger_target_by_model,
     get_debugger_target,
     list_debugger_targets,
     load_reference_usb_extcmd,
@@ -11,6 +12,7 @@ from src.a6400.targets.usb_debugger_compat import (
 
 ROOT = Path(__file__).resolve().parents[1]
 ILCE_7C_PULL = ROOT / "artifacts/hardware/ilce-7c-2.00-pull"
+ILCE_7C_203_UNPACKED = ROOT / "artifacts/ilce7c-203"
 ILCE_6400_UPDATER = (
     ROOT
     / "firmware/extracted_a6400/firmware.tar_unpacked/0700_part_image/dev/nflasha15_unpacked"
@@ -117,6 +119,33 @@ class TestUsbDebuggerCompat(unittest.TestCase):
         fail_a6400a = verify_camera_debugger_compatibility(a6400a_spec, actual_ko, actual_lib, None)
         self.assertFalse(fail_a6400a["compatible"])
         self.assertFalse(fail_a6400a["libusbcmd_match"])
+
+    def test_ilce_7c_203_registry_and_model_firmware_dispatch(self):
+        targets = list_debugger_targets()
+        self.assertIn("ilce_7c_203", targets)
+        self.assertEqual(get_debugger_target("a7c").target_id, "ilce_7c")
+        self.assertEqual(get_debugger_target("a7c_203").target_id, "ilce_7c_203")
+        self.assertEqual(find_debugger_target_by_model("ILCE-7C", "2.00").target_id, "ilce_7c")
+        self.assertEqual(find_debugger_target_by_model("ILCE-7C", "2.03").target_id, "ilce_7c_203")
+        spec_203 = get_debugger_target("ilce_7c_203")
+        self.assertEqual(spec_203.qualification, "reference")
+        self.assertEqual(spec_203.bootstrap_mode, "sd_boot_only")
+        self.assertEqual(spec_203.usb_extcmd_normalized_sha256, "unverified")
+
+    @unittest.skipUnless(
+        (ILCE_7C_203_UNPACKED / "usb_extcmd.ko").is_file()
+        and (ILCE_7C_203_UNPACKED / "libusbcmd.so").is_file(),
+        "ILCE-7C FW 2.03 unpacked binaries not present",
+    )
+    def test_ilce_7c_203_unpacked_binaries_stay_fail_closed_for_senser(self):
+        spec = get_debugger_target("ilce_7c_203")
+        actual_ko = (ILCE_7C_203_UNPACKED / "usb_extcmd.ko").read_bytes()
+        actual_lib = (ILCE_7C_203_UNPACKED / "libusbcmd.so").read_bytes()
+        res = verify_camera_debugger_compatibility(spec, actual_ko, actual_lib, None)
+        self.assertTrue(res["libusbcmd_match"])
+        self.assertFalse(res["usb_extcmd_match"])
+        self.assertFalse(res["compatible"])
+        self.assertTrue(res["exact_usb_extcmd_match"])
 
 
 if __name__ == "__main__":

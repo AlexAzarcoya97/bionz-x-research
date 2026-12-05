@@ -262,7 +262,7 @@ BUILTIN_RUNTIME_MODS: tuple[BuiltinModSpec, ...] = (
     ),
 )
 
-SUPPORTED_CATALOG_TARGETS: tuple[str, ...] = ("ilce_6400", "ilce_6400a", "ilce_6100")
+SUPPORTED_CATALOG_TARGETS: tuple[str, ...] = ("ilce_6400", "ilce_6400a", "ilce_6100", "ilce_7c", "ilce_7c_203")
 
 BUILTIN_RUNTIME_MODS_ILCE6400A: tuple[BuiltinModSpec, ...] = (
     BuiltinModSpec(
@@ -651,9 +651,76 @@ BUILTIN_RUNTIME_MODS_ILCE6100: tuple[BuiltinModSpec, ...] = (
     ),
 )
 
+BUILTIN_RUNTIME_MODS_ILCE7C: tuple[BuiltinModSpec, ...] = (
+    BuiltinModSpec(
+        id="focus_bracket",
+        title="Focus Bracket",
+        filename="FocusBracket.mod",
+        summary="Automated focus bracketing stacker with step-size and frame-count submenu.",
+        details=(
+            "SMOD v2 + RLC1 + SMNU mod targeting ILCE-7C (FW 2.00) focus drive and capture pipeline."
+        ),
+        status="usable",
+        target_note="ILCE-7C (FW 2.00)",
+        candidate_paths=(
+            "bundled_mods/ilce_7c/FocusBracket.mod",
+            "mods/focus_bracket_a7c/FocusBracket.mod",
+        ),
+        unavailable_reason="Missing mods/focus_bracket_a7c/FocusBracket.mod.",
+    ),
+    BuiltinModSpec(
+        id="menu_touch_full",
+        title="Menu Touch Full (MTF2)",
+        filename="MenuTouchFull.mod",
+        summary="Full touch navigation across Sony's menu tabs, page dots, popups, and swipe paging.",
+        details=(
+            "9 of 29 MenuTouchFull sites on ILCE-7C FW 2.00 remain unverified without local FW 2.00 "
+            "libObj.so/viewUnified2.so binaries."
+        ),
+        status="experimental",
+        target_note="ILCE-7C (FW 2.00) · Port Pending",
+        candidate_paths=(
+            "bundled_mods/ilce_7c/MenuTouchFull.mod",
+            "mods/ilce_7c/MenuTouchFull.mod",
+        ),
+        unavailable_reason=(
+            "MenuTouchFull.mod for ILCE-7C (FW 2.00) is pending verification of 9 missing sites."
+        ),
+    ),
+)
+
+BUILTIN_RUNTIME_MODS_ILCE7C_203: tuple[BuiltinModSpec, ...] = (
+    BuiltinModSpec(
+        id="menu_touch_full",
+        title="Menu Touch Full (MTF2)",
+        filename="MenuTouchFull.mod",
+        summary="Full touch navigation across Sony's menu tabs, page dots, popups, and swipe paging.",
+        details=(
+            "SMOD v2 + RLC1 port for ILCE-7C FW 2.03 (build 8.2.7.6, E0831): all 29 firmware sites "
+            "resolved and Unicorn-verified across libObj.so, viewUnified2.so, and CautionConfig.so."
+        ),
+        status="experimental",
+        target_note="ILCE-7C (FW 2.03) · Unicorn-verified",
+        candidate_paths=(
+            "bundled_mods/ilce_7c_203/MenuTouchFull.mod",
+            "mods/ilce_7c_203/MenuTouchFull.mod",
+        ),
+        unavailable_reason=(
+            "MenuTouchFull.mod for ILCE-7C (FW 2.03) is not built yet "
+            "(build via mods/menu_touch_full/build_mtf_v2_wsl.sh <out> --target ilce_7c_203)."
+        ),
+    ),
+)
+
 BUILTIN_MOD_FILENAMES: frozenset[str] = frozenset(
     spec.filename.lower()
-    for spec in (*BUILTIN_RUNTIME_MODS, *BUILTIN_RUNTIME_MODS_ILCE6400A, *BUILTIN_RUNTIME_MODS_ILCE6100)
+    for spec in (
+        *BUILTIN_RUNTIME_MODS,
+        *BUILTIN_RUNTIME_MODS_ILCE6400A,
+        *BUILTIN_RUNTIME_MODS_ILCE6100,
+        *BUILTIN_RUNTIME_MODS_ILCE7C,
+        *BUILTIN_RUNTIME_MODS_ILCE7C_203,
+    )
 )
 
 
@@ -699,6 +766,10 @@ def _specs_for_target(target_id: str) -> tuple[BuiltinModSpec, ...]:
         return BUILTIN_RUNTIME_MODS_ILCE6400A
     if target_id == "ilce_6100":
         return BUILTIN_RUNTIME_MODS_ILCE6100
+    if target_id == "ilce_7c":
+        return BUILTIN_RUNTIME_MODS_ILCE7C
+    if target_id == "ilce_7c_203":
+        return BUILTIN_RUNTIME_MODS_ILCE7C_203
     return BUILTIN_RUNTIME_MODS
 
 
@@ -952,10 +1023,14 @@ def build_catalog(
     target_model = {
         "ilce_6400a": "ILCE-6400A",
         "ilce_6100": "ILCE-6100",
+        "ilce_7c": "ILCE-7C",
+        "ilce_7c_203": "ILCE-7C",
     }.get(target_id, "ILCE-6400")
     firmware_version = {
         "ilce_6400a": "1.01",
         "ilce_6100": "1.00",
+        "ilce_7c": "2.00",
+        "ilce_7c_203": "2.03",
     }.get(target_id, "2.00")
     return {
         "target_id": target_id,

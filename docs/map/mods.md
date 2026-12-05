@@ -4,7 +4,7 @@
 
 - **Scope:** Mod Loader v2 in QEMU and on cameras, command items, nested SMNU submenus, standalone SD auto-boot, the ILCE-6100 Picture Profile unlock and Mod Loader port, mod qualification, candidate 36-exposure film-roll tracking, the external ZV-E10 adapted menu, the external ILCE-6000 (CXD90014) Mods menu rows (Look, PhotonBin 6MP), and the external RAM-only app runtime that runs ARC1 packages from the SD card inside im.elf.
 - **Evidence span:** see record index; last reviewed 2026-12-02.
-- **Deep review:** 0 of 47 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 0 of 48 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -72,6 +72,7 @@ Current knowledge:
 - **C9108** `OFFLINE` OpenGate32.mod / OpenGateSensor.mod after E9106: Movie Scope defaults to 4K Only on every body (Movie Scope gates only the Mode 10 sensor routing: the ExlHelper 3:2 crop patch applies to every movie mode while the mod is ON, HD included; HD options remain, labelled experimental; Mod Loader v2 does not persist submenu values, so no saved index changes meaning); Sony's S-Ele restart (0x603F) is never patched, so a sensor setting that fails reboots the camera; the ILCE-6100 1.00 target is restored and refuses to patch unless /version.txt starts with 38115_ and av-cam.bin header words +0x48/+0xC0/+0xC4 match (the +0xB8/+0xBC words are shared with ILCE-6400 2.00 captured). Synthetic and real-firmware Unicorn; the ILCE-6100 hardware run is C9109; no ILCE-6100 binary is committed. Supersedes C18 (S-Ele NOP and HD-by-default). ([E9106](../evidence/9106-a6100-open-gate-hd-catch-all-identity-and-profile.md))
 - **C42** `PHYSICAL` On one ILCE-6400 8.2.5.7 the external RAM app runtime (builds fec6b5c9 and 75875f68) was switched ON 12 times on 2026-12-03/04 with no refusal. Each ON found OSD A/B as im.elf's own /dev/stream mappings (0x0e393000 and 0x0e879000 every time, three boots), checked MemFree + Inactive(file) against 11,696 kB, mapped a 256 KiB stack region and two 614,400 B buffers, and started one worker with a raw SYS_clone, which inherited SCHED_RR priority 1 and switched to SCHED_OTHER nice 10 on CPU 3 without error. The five Fsys entry points and WidgetSystem::sys_getInstance resolved by hash every time; libObj.so was mapped at 0x05a53000 in all three boots, the base of the live 8.2.5.7 session in the 8.2.5.7 patch notes, not the reference layout's 0x05d18000 that E9248 infers for the camera. The open/close GOT sleep hook went in at the 5 ONs of 2026-12-04 and was refused as busy at the 7 ONs of 2026-12-03 (open word 0x12a01f25, probably WiFiSync e88c78fd, run on the camera that day). ([README](../evidence/external-ram-app-runtime-retail-200/README.md), [E9248](../evidence/9248-cp8-8257-libobj-mapping-and-aslr-anchor.md), [ilce6400-fw200-8257-macos-patch-notes](../evidence/notes/ilce6400-fw200-8257-macos-patch-notes.md))
 - **C46** `OFFLINE` On 8.2.5.7 the runtime's input hook is Mod Loader v2's 12-byte jump at libObj.so 0x842598, the E0802 site (dynsym _ZN12EventManager4pushEP5Eventb 0x00842599, size 180; original bytes 2de9f04184b0044602af0846, which also occur at file offset 0x9c0808, so the site is identified by symbol and address). core.c calls a mod's on(1) after writing its hook, calls off before reverting, reverts only while the bytes still hold its own jump, keeps the mod's code mapped after OFF, and refuses a second mod on the same target (tgl_err 2): the runtime cannot be ON together with FilmSimulations or another EventManager::push mod. The sleep hook's words are im.elf GOT 0x14c20 (open) and 0x14cac (close), R_ARM_JUMP_SLOT, file value 0x8e58. ([README](../evidence/external-ram-app-runtime-retail-200/README.md), [E0822](../evidence/0822-a6400-8257-physical-hardware-filmsims-and-mlv2-post-menu-fix.md), [E0802](../evidence/0802-bm-blockers-phase-a-8257-profile-live-picker-hardening.md))
+- **C9110** `OFFLINE` MLV2_TARGET_A7C_203 passes Unicorn guard verification (including cross-target refusal of a7c FW 2.00 and ilce_6400 guards) and Unicorn shim+core verification against unpacked ILCE-7C FW 2.03 libraries; MenuTouchFull.mod (TARGET_A7C_203, 40 RLC1 relocations across libObj.so, viewUnified2.so, and CautionConfig.so) passes Unicorn hook and .live_touch_cb verification at two bases, and Mod Manager exposes ilce_7c (FW 2.00, FocusBracket.mod) and ilce_7c_203 (FW 2.03, sd_boot_only, MenuTouchFull.mod). ([E0831](../evidence/0831-ilce-7c-203-mlv2-unicorn-mtf-and-mod-manager.md))
 
 Do not rely on:
 
@@ -344,7 +345,19 @@ Current knowledge:
 
 Related: [Mod Loader v2](#mod-loader-v2), [WiFiSync](#mod-wifisync), [FilmSimulations Live Picker](#mod-film-sims-live-picker)
 
-## Record index (54 files)
+### <a id="mod-menu-touch-full-a7c203"></a>MenuTouchFull.mod for ILCE-7C FW 2.03
+
+`mod.menu-touch-full-a7c203` | module
+
+SMOD v2 + RLC1 MenuTouchFull.mod build for ILCE-7C FW 2.03 (8.2.7.6) with all 29 firmware sites verified across libObj.so, viewUnified2.so, and CautionConfig.so; verified offline in Unicorn, not yet run on physical hardware.
+
+Aliases: `mods/ilce_7c_203/MenuTouchFull.mod`, `TARGET_A7C_203`, `reference_layout_ilce7c_203.txt`
+
+Current knowledge:
+
+- **C9110** `OFFLINE` MLV2_TARGET_A7C_203 passes Unicorn guard verification (including cross-target refusal of a7c FW 2.00 and ilce_6400 guards) and Unicorn shim+core verification against unpacked ILCE-7C FW 2.03 libraries; MenuTouchFull.mod (TARGET_A7C_203, 40 RLC1 relocations across libObj.so, viewUnified2.so, and CautionConfig.so) passes Unicorn hook and .live_touch_cb verification at two bases, and Mod Manager exposes ilce_7c (FW 2.00, FocusBracket.mod) and ilce_7c_203 (FW 2.03, sd_boot_only, MenuTouchFull.mod). ([E0831](../evidence/0831-ilce-7c-203-mlv2-unicorn-mtf-and-mod-manager.md))
+
+## Record index (55 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -370,6 +383,7 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E0825](../evidence/0825-qemu-pc-remote-keypad-v3-wheel-dial-disp-c2-and-advertised-codes.md) | 2026-12-03 | Remote Keypad v3 in QEMU `sony-a6400`: wheel, dial, DISP and C2, self re-arm, advertised codes |  | Supersedes the mod design of [E0820](../evidence/0820-qemu-pc-remote-0x9207-controls-and-remote-keypad.md) part 2 (v2). E0820's stock `0x9207` results (part 1) still stand; this record observes its static `0xD232` readin… |
 | [E0826](../evidence/0826-qemu-pc-remote-live-view-jpeg-producer-and-lvq-plus.md) | 2026-12-03 | PC Remote live-view JPEG producer in QEMU `sony-a6400`, and the LVQ+ quality mod |  |  |
 | [E0828](../evidence/0828-ilce-7rm4a-one-switch-recipe-and-mod-loader-v2.md) | 2026-12-04 | ILCE-7RM4A 1.13 in QEMU: one-switch `RECIPE=ilce_7rm4a`, Mod Loader v2 target `ilce_7rm4a` with a Mods tab in the emulator, and its SD boot companion on cold boot |  |  |
+| [E0831](../evidence/0831-ilce-7c-203-mlv2-unicorn-mtf-and-mod-manager.md) | 2026-12-05 | ILCE-7C (a7C) FW 2.03 Mod Loader v2 Unicorn Verification, MenuTouchFull Port, and Mod Manager Integration |  |  |
 | [E2766](../evidence/2766-mlv2-a7c-settextdirect-and-setmode-plt-offsets.md) | 2026-11-30 | Mod Loader v2 `a7c` target: the `setTextDirect` and `setMode` PLT offsets were 0x40 too low |  | Corrects the two `SET_TEXT` / `SET_MODE` rows of [E9203](../evidence/9203-ilce-7c-qemu-and-mlv2-port.md) section 2; E9203 itself is not rewritten. |
 | [E2768](../evidence/2768-ilce-7rm3a-mod-loader-v2-port.md) | 2026-12-01 | ILCE-7RM3A 8.2.6.0: Mod Loader v2 `ilce_7rm3a` target; the five sites `tools/fw_profiles` left to a person, proved from the 7RM3A files; guard, shim, core and WiFiSync load checked in Unicorn |  |  |
 | [E2770](../evidence/2770-zve10-202-mod-loader-v2-target-and-two-hand-resolved-sites.md) | 2026-12-01 | ZV-E10 2.02 Mod Loader v2 target `zv_e10`: the two sites the profile tool left to a person, resolved offline |  |  |

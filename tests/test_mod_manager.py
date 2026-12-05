@@ -2588,5 +2588,67 @@ class TestFujiModsAndCrossPlatformFixes(unittest.TestCase):
             self.assertEqual(fake_libusb1.get_backend(), "pkg-backend")
 
 
+class TestIlce7cTargets(unittest.TestCase):
+    def test_ilce_7c_and_ilce_7c_203_catalogs(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            cat_200 = build_catalog(root=PROJECT_ROOT, data_dir=Path(tmp), target_id="ilce_7c")
+            self.assertEqual(cat_200["target_model"], "ILCE-7C")
+            self.assertEqual(cat_200["firmware_version"], "2.00")
+            self.assertFalse(cat_200["pmca_supported"])
+            by_id_200 = {m["id"]: m for m in cat_200["runtime_mods"]}
+            self.assertTrue(by_id_200["focus_bracket"]["available"])
+            self.assertFalse(by_id_200["menu_touch_full"]["available"])
+
+            cat_203 = build_catalog(root=PROJECT_ROOT, data_dir=Path(tmp), target_id="ilce_7c_203")
+            self.assertEqual(cat_203["target_model"], "ILCE-7C")
+            self.assertEqual(cat_203["firmware_version"], "2.03")
+            self.assertFalse(cat_203["pmca_supported"])
+            by_id_203 = {m["id"]: m for m in cat_203["runtime_mods"]}
+            self.assertTrue(by_id_203["menu_touch_full"]["available"])
+            self.assertEqual(by_id_203["menu_touch_full"]["smod"]["hook_count"], 2)
+
+    def test_validate_and_resolve_mlv2_build_for_a7c_targets(self) -> None:
+        for tid in ("ilce_7c", "ilce_7c_203"):
+            with tempfile.TemporaryDirectory() as tmp:
+                bdir = Path(tmp) / f"mlv2_{tid}"
+                _create_fake_mlv2_dir(bdir)
+                info = json.loads((bdir / "build.json").read_text(encoding="utf-8"))
+                info["target"] = "a7c" if tid == "ilce_7c" else "a7c_203"
+                (bdir / "build.json").write_text(json.dumps(info), encoding="utf-8")
+
+                verified = validate_mlv2_build(bdir)
+                self.assertEqual(verified["target_id"], tid)
+
+                res = resolve_mlv2_build(override_dir=bdir, target_id=tid)
+                self.assertTrue(res["available"])
+                self.assertEqual(res["target_id"], tid)
+
+                other_tid = "ilce_7c_203" if tid == "ilce_7c" else "ilce_7c"
+                mismatch = resolve_mlv2_build(override_dir=bdir, target_id=other_tid)
+                self.assertFalse(mismatch["available"])
+
+    def test_camera_service_detects_ilce_7c_203_as_sd_boot_only(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            data_dir = Path(tmp) / "data"
+            dbg = _FakeDebugger(target_id="ilce_7c_203", hook_state="v2")
+            transport = _FakeTransport(
+                debugger=dbg,
+                msc_identity={"model_name": "ILCE-7C", "firmware_version": "2.03", "model_code": "ILCE-7C"},
+            )
+            svc = CameraService(root=PROJECT_ROOT, data_dir=data_dir, transport=transport)
+            cam = svc.detect_camera(
+                mlv2_status={
+                    "target_id": "ilce_7c_203",
+                    "available": True,
+                    "entry_ints": [0x05662A19, 0x05662A69, 0x05662A79],
+                }
+            )
+            self.assertEqual(cam["model_name"], "ILCE-7C")
+            self.assertEqual(cam["firmware_version"], "2.03")
+            self.assertEqual(cam["qualification"], "reference")
+            self.assertEqual(cam["bootstrap_mode"], "sd_boot_only")
+            self.assertEqual(cam["mlv2_hook_state"], "v2")
+
+
 if __name__ == "__main__":
     unittest.main()

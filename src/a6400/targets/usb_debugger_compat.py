@@ -155,6 +155,26 @@ USB_DEBUGGER_TARGETS: Mapping[str, DebuggerTargetSpec] = {
             "usb_extcmd.ko is metadata-only equivalent; info/ps/exec verified in normal MSC."
         ),
     ),
+    "ilce_7c_203": DebuggerTargetSpec(
+        target_id="ilce_7c_203",
+        model_name="ILCE-7C",
+        firmware_versions=("2.03",),
+        qualification="reference",
+        usb_extcmd_size=14796,
+        usb_extcmd_normalized_sha256="unverified",
+        usb_extcmd_exact_sha256s=(
+            "050ff3913e172f1b98365d88f27c37f0dcd40ed7a6ec014ee8ccc82fba01ad2b",
+        ),
+        usb_extcmd_reference_paths=(),
+        libusbcmd_size=15996,
+        libusbcmd_sha256="23b94deb094d31f160cfe1d46330f2425e94d4801dfccb66720c4cf4b81cfb7e",
+        bootstrap_mode="sd_boot_only",
+        notes=(
+            "E0828/E0831 ILCE-7C (FW 2.03, Sony CE Linux 8.2.7.6) reference profile. "
+            "Normalized usb_extcmd.ko equivalence is unverified for Senser deployment; "
+            "SD-boot (MLV2.TAR) and Mod Loader v2 (MLV2_TARGET=a7c_203) are used for runtime mods."
+        ),
+    ),
     "ilce_6400a": DebuggerTargetSpec(
         target_id="ilce_6400a",
         model_name="ILCE-6400A",
@@ -231,6 +251,10 @@ def get_debugger_target(target_id: str) -> DebuggerTargetSpec:
         key = "zv_e10"
     elif key == "a6100":
         key = "ilce_6100"
+    elif key == "a7c":
+        key = "ilce_7c"
+    elif key == "a7c_203":
+        key = "ilce_7c_203"
     if key not in USB_DEBUGGER_TARGETS:
         known = ", ".join(list_debugger_targets())
         raise KeyError(

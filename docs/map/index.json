@@ -3576,7 +3576,8 @@
         "C51",
         "C9108",
         "C42",
-        "C46"
+        "C46",
+        "C9110"
       ],
       "inactive_claims": [
         "C18"
@@ -3902,6 +3903,22 @@
         "C48",
         "C49",
         "C50"
+      ],
+      "inactive_claims": []
+    },
+    "mod.menu-touch-full-a7c203": {
+      "area": "mods",
+      "name": "MenuTouchFull.mod for ILCE-7C FW 2.03",
+      "kind": "module",
+      "address": null,
+      "aliases": [
+        "mods/ilce_7c_203/MenuTouchFull.mod",
+        "TARGET_A7C_203",
+        "reference_layout_ilce7c_203.txt"
+      ],
+      "anchor": "mods.md#mod-menu-touch-full-a7c203",
+      "active_claims": [
+        "C9110"
       ],
       "inactive_claims": []
     },
@@ -18785,6 +18802,15 @@
         "kind": "claim",
         "id": "C2671",
         "file": "0830-ilce-7m3-404-interactive-capture-and-film-sim-target-wiring.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E0831": [
+      {
+        "area": "mods",
+        "kind": "claim",
+        "id": "C9110",
+        "file": "0831-ilce-7c-203-mlv2-unicorn-mtf-and-mod-manager.md",
         "status": "verified-offline"
       }
     ],
@@ -49214,6 +49240,9 @@
     ],
     "0830-ilce-7m3-404-interactive-capture-and-film-sim-target-wiring.md": [
       "qemu-a6400"
+    ],
+    "0831-ilce-7c-203-mlv2-unicorn-mtf-and-mod-manager.md": [
+      "mods"
     ],
     "1777-avcam-compound-imaging-and-lens-correction.md": [
       "qemu-a6400"
