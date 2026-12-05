@@ -179,7 +179,7 @@ class WifiSyncAdapterLifecycleTest(unittest.TestCase):
         # No unbounded wait loop on the busy flag is left.
         self.assertNotIn("while (WS_STATE->tx.busy) {\n        ws_futex_wait", tx)
         self.assertEqual(tx.count("while (WS_STATE->tx.busy)"), 1)          # tx_wait_idle only
-        self.assertIn("(uint32_t)(platform_now() - t0) >= cap_ms", tx)
+        self.assertIn("(uint32_t)(now - t0) >= cap_ms", tx)
         self.assertIn("(uint32_t)(platform_now() - t0) < WS_TX_STOP_MS", tx)
         # The 15 s is a no-progress cap: bytes moving restart it.
         self.assertIn("if (WS_STATE->tx.moved != seen) {", tx)
@@ -187,8 +187,17 @@ class WifiSyncAdapterLifecycleTest(unittest.TestCase):
         # STUCK only while the sender is alive: a dead one holds no socket.
         flush = tx[tx.index("static int tx_flush_fd(int fd)"):]
         flush = flush[:flush.index("\n}\n")]
-        self.assertIn("WS_STATE->tx.busy && WS_STATE->tx.running) return WS_TX_STUCK;", flush)
+        self.assertIn("return WS_TX_STUCK;", flush)
         self.assertIn("if (WS_STATE->tx.busy && !WS_STATE->tx.running) {", flush)
+        # Only the socket the stuck sender holds stays open, and no shutdown()
+        # (it would wait on the socket lock a sender blocked in sendto() holds).
+        self.assertIn("if (fd >= 0 && fd != WS_STATE->tx.fd) return -1;", flush)
+        self.assertNotIn("SYS_shutdown", tx)
+        # OFF bounds the wait on a busy sender (tx_wait_idle looks at the stop).
+        idle = tx[tx.index("static int tx_wait_idle(uint32_t cap_ms)"):]
+        idle = idle[:idle.index("\n}\n")]
+        self.assertIn("platform_should_stop(0)", idle)
+        self.assertIn(">= WS_TX_OFF_MS) return -1;", idle)
         worker = text[text.index("static void ws_worker(void)"):]
         worker = worker[:worker.index("/* -------------------------------------------------------------- config */")]
         self.assertIn("if (tx_flush_fd(fd) != WS_TX_STUCK) ml_close(fd);", worker)
