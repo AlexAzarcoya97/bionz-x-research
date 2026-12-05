@@ -280,6 +280,8 @@ records = [
   "E9563",
   # E9564 (static, CP census local-model batch): 30 struct-field and mixed accessor functions DECODED, Unicorn-verified (claim C8873).
   "E9564",
+  # E9565 (static, CP census local-model batch): 55 read-only field accessor functions DECODED, Unicorn-verified (claim C8874).
+  "E9565",
   # E9498 (tooling): cold-boot bimodality root cause: the call_rcu thread's force-quiescent kick cuts the first rr slice at a host-timed instruction count; patch_rr_rcu_det.py (default on) removes it (claims C8635-C8637).
   "E9498",
   # E9461-E9462 (M0 memory card, LOOKAHEAD): SD slot decode and opt-in model, front-media and udate clock stand-ins, SDHCI v4; card mounted, database recreated, 85 shots; playback indexes 2 images then blank (claims C1998-C2002).
@@ -4537,3 +4539,10 @@ entities = ["qemu.a6700-cp-machine"]
 status = "verified-offline"
 text = "E9564 [O, verifier PASS 30/30, Unicorn trace]: 30 struct-field and mixed accessor accessor functions (0x00285f28..0x00b830b6; registers 0xf1388f4c..0xf5410a84) DECODED with traced store fields per function (table in E9564)."
 evidence = ["E9564"]
+
+[[claim]]
+id = "C8874"
+entities = ["qemu.a6700-cp-machine"]
+status = "verified-offline"
+text = "E9565 [O, verifier PASS 55/55, Unicorn trace]: 55 read-only field accessor accessor functions (0x00b7c0a2..0x00bef6dc; registers 0xf1388f58..0xf5412044) DECODED with traced store fields per function (table in E9565)."
+evidence = ["E9565"]

@@ -5,15 +5,15 @@
       "functions": 2310,
       "id": "VPH",
       "intids": 14,
-      "maturity_pct": 59.317553027970796,
+      "maturity_pct": 59.36059022440486,
       "milestone": "P1",
       "pages": 31,
       "phase": 1,
       "registers": 897,
       "states": {
         "CONTRACT (needs-runtime)": 1,
-        "DECODED": 3188,
-        "LOCATED": 64
+        "DECODED": 3192,
+        "LOCATED": 60
       },
       "tasks": 0,
       "title": "VPH / VFXMIX / DPL display"
@@ -59,15 +59,15 @@
       "functions": 1122,
       "id": "PIPE",
       "intids": 1,
-      "maturity_pct": 37.163670179789584,
+      "maturity_pct": 38.24860508369542,
       "milestone": "P1",
       "pages": 3,
       "phase": 1,
       "registers": 485,
       "states": {
         "CONTRACT (needs-runtime)": 1,
-        "DECODED": 559,
-        "LOCATED": 1053
+        "DECODED": 609,
+        "LOCATED": 1003
       },
       "tasks": 1,
       "title": "cp-pipe pipeline block"
@@ -95,15 +95,15 @@
       "functions": 52,
       "id": "SCU",
       "intids": 0,
-      "maturity_pct": 51.99186991869926,
+      "maturity_pct": 52.276422764227725,
       "milestone": "P1",
       "pages": 6,
       "phase": 1,
       "registers": 59,
       "states": {
         "CONTRACT (needs-runtime)": 1,
-        "DECODED": 94,
-        "LOCATED": 27,
+        "DECODED": 95,
+        "LOCATED": 26,
         "UNMAPPED": 1
       },
       "tasks": 0,
@@ -258,30 +258,30 @@
     },
     "functions": {
       "denominator": 4099,
-      "maturity_pct": 52.73969260795041,
+      "maturity_pct": 53.20931934617914,
       "sources": {
         "audit": {
           "count": 353,
-          "maturity_pct": 50.481586402266075
+          "maturity_pct": 52.96033994334252
         },
         "ghidra": {
           "count": 1864,
-          "maturity_pct": 55.34334763948627
+          "maturity_pct": 55.38090128755493
         },
         "sweep": {
           "count": 1882,
-          "maturity_pct": 50.58448459086182
+          "maturity_pct": 51.105207226356015
         }
       },
       "states": {
-        "DECODED": 3238,
-        "LOCATED": 856,
+        "DECODED": 3293,
+        "LOCATED": 801,
         "RESIDUE": 5
       },
       "verifier": {
         "FAIL": 5,
-        "PASS": 503,
-        "unverified": 3591
+        "PASS": 558,
+        "unverified": 3536
       },
       "weight": 0.15
     },
@@ -388,5 +388,5 @@
       "weight": 0.1
     }
   },
-  "overall_pct": 41.242500838717156
+  "overall_pct": 41.31294484945147
 }

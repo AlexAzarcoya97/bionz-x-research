@@ -5823,7 +5823,8 @@
         "C8870",
         "C8871",
         "C8872",
-        "C8873"
+        "C8873",
+        "C8874"
       ],
       "inactive_claims": [
         "C49",
@@ -45923,6 +45924,15 @@
         "status": "verified-offline"
       }
     ],
+    "E9565": [
+      {
+        "area": "qemu-a6700",
+        "kind": "claim",
+        "id": "C8874",
+        "file": "9565-a6700-cp-static-census-local-model-batch-10-read-only-field-accessor-unicorn-verified.md",
+        "status": "verified-offline"
+      }
+    ],
     "README": [
       {
         "area": "a6000-emulator",
@@ -54392,6 +54402,9 @@
       "qemu-a6700"
     ],
     "9564-a6700-cp-static-census-local-model-batch-9-struct-field-and-mixed-accessor-unicorn-verified.md": [
+      "qemu-a6700"
+    ],
+    "9565-a6700-cp-static-census-local-model-batch-10-read-only-field-accessor-unicorn-verified.md": [
       "qemu-a6700"
     ],
     "cross_model/a6400-scalarwebapi-2026-11-20-transcript.jsonl": [
