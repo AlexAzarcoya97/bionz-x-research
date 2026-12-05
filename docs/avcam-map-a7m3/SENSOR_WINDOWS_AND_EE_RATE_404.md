@@ -101,6 +101,8 @@ Open:
 
 - No literal or GOT pointer holds `0x63e0a318` or any record start; the table is
   reached through a computed base. The indexing function is not located yet.
+  (Readers and the record used per movie setting are now measured; see
+  "Horizontal window: front-end records per mode".)
 - The sensor class is `Camera::Imager::IMX410::C_ImagerCtrl_IMX410` (type name
   at `0x63f02ca4`; `ImagerDrvParam_IMX410` at `0x63f02cd1`). Note: the `2B`
   domain title in `avcam_progress.md` says IMX284, the ILCE-6400 sensor; the
@@ -1377,6 +1379,98 @@ that `run21B` measured.
   and `0x071e`/`0x0734` are 1/3/5 and `0x0792` is 0x10/0x30/0x22 in the
   k = 1/3/2 columns.
 
+### Horizontal window: front-end records per mode (2026-12-05, runs `run23A`-`run23C`, stock)
+
+Question: where is the horizontal readout width set (6000 px stills vs the
+16:9 movie windows)? Two places were checked: the per-mode sensor table
+`0x646f0320` and the front-end (FE) window records `0x63e0a318 + n * 0x540`
+of section 1.
+
+#### The sensor table carries no horizontal size
+
+[S] Columns 14 (4K 24p) and 15 (4K 30p, the ~1.2× crop) differ in only
+six registers outside the vertical block `0x0716`-`0x079f`:
+
+| Register | Col 14 (4K 24p) | Col 15 (4K 30p) | Col 17 (HD) | Col 7 (photo LV) |
+| --- | --- | --- | --- | --- |
+| `0x0001` (mode byte) | 0x16 | 0x18 | 0x1d | 0x0a |
+| `0x0012` | 0x17 | 0x13 | 0x16 | 0x1a |
+| `0x002c` | 4 | 8 | 4 | 0 |
+| `0x002e` | 17 | 13 | 17 | 21 |
+| `0x023c` | 0x30 | 0x6d | 0x6d | 0x6d |
+| `0x0728`-`0x072b` (vertical window) | 373 / 1706 | 665 / 1415 | 371 / 569 | 0 / 0 |
+
+- [C] The whole `0x0429`-`0x05d8` block is identical in columns 14 and 15
+  (and in columns 5-12). So that block cannot hold the 4K 30p crop. Read as
+  u16 (little-endian), at /8 or /16, or with the `0x0717` step, none of its
+  values gives 3840, 6000, 6048 or a 1.2 ratio between the two 4K columns
+  (`diff23.py`, local). Its three value groups follow the line-period
+  families instead: columns 0/2/13 (H960/H1120), 1/3/4/16/17/18 (H455-H1300)
+  and 5-12/14/15 (H420/H440/H525).
+- [C] `0x002c + 0x002e` = 21 in every column except 13 (both 0). The pair is
+  a start and a count with a fixed end, like `0x0728`/`0x072a`:
+  0/21 (stills, photo LV), 6/15 (columns 2, 3, 6, 9, 10, 12), 4/17 (4K 24p,
+  HD), 8/13 (4K 30p), 10/11 (columns 16, 18).
+- [I] The count tracks the vertical window, not a horizontal one: columns
+  with 4042, ~2950, ~3412, 2830 and ~2200 rows get 21, 15, 17, 13 and 11. A
+  horizontal reading fails, because 4K 24p reads the full sensor width but
+  gets 17 of 21. Best reading: a coarse vertical block window (about 200 rows
+  per unit), on top of the fine window `0x0728`/`0x072a`.
+- [I] So the only sensor-side difference between 4K 24p and 4K 30p that is
+  not vertical is `0x0001` (mode byte), `0x0012` and `0x023c`. If the sensor
+  crops horizontally in 4K 30p, it does so inside the mode byte, not through
+  a width register in the table.
+
+#### The FE window record follows the camera setting
+
+Runs `run23A` (XAVC S 4K 24p 60M), `run23B` (XAVC S 4K 30p 100M) and
+`run23C` (XAVC S HD 60p 50M), each one stock boot with one recording. Same flow as `run22A`-`run22D`. Probes as
+`run22A` plus a `vmem` watch (reads) on the 30 FE records
+`0x63e0a318`-`0x63e14098`, and a `mem` watch on the imager/DFE pages
+`0xfc0b0000`-`0xfc0bf000`. Local tools: `run23a.sh`, `seg23.py` (timeline
+of record reads and driver modes), `fe23.py`.
+
+[C] Which record is read, by driver mode (each record is read again every
+frame while the mode is active; readers `0x63ccca4c` (descriptor copy),
+`0x63cc9892`-`0x63cc98ac`, `0x63ad2a88`/`0x63ad2a90`):
+
+| State | Driver mode | Column | FE records read | Record 0 descriptor `read` / `out` |
+| --- | --- | --- | --- | --- |
+| Boot | 0x01 | 11 | 9 | 2016×578 / 2000×570 |
+| Photo live view | 0x03 | 7 | 17 | 2016×808 / 2000×798 |
+| XAVC S 4K 24p, REC | 0x1f | 14 | 10 and 26 (alternating) | 3168×3426 / 3156×3376 and 3200×3426 / 3164×3376 |
+| XAVC S 4K 30p, REC | 0x13 | 15 | 2 and 20 (alternating) | 2720×2852 / 2714×2820 and 2752×2852 / 2746×2820 |
+| XAVC S HD 60p, REC (`run23C`) | 0x05 | 17 | 12 | 2016×1146 / 2000×1124 |
+
+- [C] The switch to the new record happens a few hundred trace lines before
+  the mode-set call (`0x637b418c`) and the new SGC0 value. The record reads
+  are part of the same mode change.
+- [C] The imager/DFE pages `0xfc0b1000`-`0xfc0be000` are written once at
+  boot by `0x63cec172` (bit-pattern tables) and never again. No FE width or
+  height value (3168, 3200, 3426, 2720, 2016, 808 and so on) is written to
+  any `0xfc......` page watched in `run23A`. The records feed software
+  structures (`0x63ccca4c` copies each u16 into a u32 slot). The hardware
+  block that finally gets the window is not in the watched pages.
+- [I] Vertical agreement: the FE `read_h` of the movie records matches the
+  sensor's vertical window plus a margin: 4K 24p 3426 vs 3412 rows, 4K 30p
+  2852 vs 2830 rows. Photo live view (column 7, no vertical window)
+  reads 808 ≈ 4042 / 5 lines, boot reads 578 ≈ 4042 / 7.
+- [I] Horizontal: live view, boot and XAVC S HD all read 2016 = 6048 / 3
+  columns, which fits a 1/3 horizontal skip of the full 6048-pixel row. HD
+  reads 1146 lines, the 4K 24p span (3412 rows) at the vertical step 3 of
+  column 17, so HD is a 1/3 × 1/3 skip of the same 16:9 window. The 4K records read
+  3168/3200 (4K 24p) and 2720/2752 (4K 30p). Between the two 4K settings the
+  read width shrinks 1.165× (out width 1.163×) and the read height 1.201×.
+  So the 4K 30p horizontal crop is visible in the FE record, not in the
+  sensor table. 3168 is not a plain fraction of 6048 (6048 / 3168 = 1.91),
+  so the horizontal unit of the 4K records is still open (2:1 binning plus a
+  margin is one possibility).
+- [I] Consequence for an open-gate 3:2 movie: the horizontal size is set on
+  the FE side (record per mode). A 3:2 movie window would need both a taller
+  sensor window (`0x0728`/`0x072a`, `0x002c`/`0x002e`, VMAX) and an FE record
+  with stills-like geometry (record 4: 6048×4064 → 6000×4000) on the movie
+  path. Section 1 already notes that no movie record has that geometry.
+
 ## Next boundary
 
 1. Mode 19 is observed on SGC0, stock (`run18A`) and patched (`run18C`). On
@@ -1398,9 +1492,13 @@ that `run21B` measured.
      hold a vertical window in line pairs (`0x0728` start, `0x072a`
      count, step `0x0717`/2; see "Camera mode → driver mode → table
      column"). The driver mode index equals the `rt_t18` index (photo live
-     view 5, HD 18/19/20, 4K 30p 26, 4K 24p 28). Open: a horizontal size,
-     which camera-side code picks `n` for a setting, and what the remaining
-     `0x0429`-`0x05d8` values do;
+     view 5, HD 18/19/20, 4K 30p 26, 4K 24p 28). The horizontal size is not
+     in the sensor table: it is in the FE window record chosen per mode
+     (photo LV 17, HD 12, 4K 24p 10/26, 4K 30p 2/20; see "Horizontal window:
+     front-end records per mode"). Open: the unit of the 4K record widths,
+     the hardware block that receives the record values, which camera-side
+     code picks `n` for a setting, and what the remaining `0x0429`-`0x05d8`
+     values do;
    - repeat with a taller-window candidate (VMAX 4064 plus window registers)
      only as an emulator experiment; the emulated sensor does not check them.
    - Block `+0x30` is the driver mode number (run22A-D); `+0x0a` (07/05/03)
