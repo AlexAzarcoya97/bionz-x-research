@@ -1747,8 +1747,36 @@ open-gate movie mode, not a sufficient one. Still unchecked:
   `0x0001` mode byte 0x16 that may still fix the horizontal readout);
 - the real FE, ISP, resizer and encoder buffer sizes (this emulator runs
   the codec as a high-level model with no real pixels);
-- the P2S bank actually sent (no P2S probe in `run23F`; the table copy is
-  deterministic, see "The per-mode register table").
+- the P2S bank actually sent: checked in `run24B`, below.
+
+#### Sensor-link bank with the tall window (run `run24B`, patched)
+
+Same patch (`AVCAM_WINDOW_PATCH=tall32`, output SHA `e1c5b72c…`), plus a
+physical watch on P2S ch1 `0xfc088000`-`0xfc089000` with `P2S_TRACE=1`
+(local `run24b.sh`; decoded with the session-18 `p2sdec.py`). XAVC S 4K
+24p 60M, MOVIE, 12 s of REC, STOP.
+
+[C] Driver mode 0x1f, SGC0 `0x020c1a8f`, FE records 10/26 (patched),
+exactly as in `run23F`. Bank sent up to STOP compared with the patched
+table column 14 (local `bank24.py`):
+- 204 of 229 table registers are sent with the column value; 7 rows were
+  not sent in the window;
+- the 18 differing registers are the ones with their own run-time writer
+  already listed in "Sensor bursts" (shutter `0x0005`-`0x0007`,
+  `0x000b`/`0x000c`; gain `0x003d`-`0x004a`; `0x005c`/`0x005d`;
+  `0x041f`/`0x0424`; `0x05e2`);
+- the patched window reaches the link: `0x0728`/`0x0729` = 59, 0 and
+  `0x072a`/`0x072b` = 229, 7 (2021 line pairs), step `0x0717` = 2,
+  `0x002c`/`0x002e` = 0 / 21, all as in column 0. `0x0001` stays 0x16
+  (column 14).
+- In REC the shutter words read `0x0005`/`0x0006` = 0x08b3 and
+  `0x000b`/`0x000c` = 0x0222 (not interpreted for this patched VMAX).
+- The 4K STOP fault at `0x639357b0` happens again.
+
+[I] So in the emulator the sensor would receive the full stills vertical
+window on the 4K 24p mode. Whether the real IMX accepts that window with
+mode byte `0x0001` = 0x16 and the 4K horizontal setup is still the open
+question; this cannot be answered without hardware.
 
 ## 7. Rear LCD refresh: `Display Quality` backup properties (static, 4.04)
 
@@ -1868,8 +1896,8 @@ Nothing from these files is stored here.
      the emulator), and what the remaining `0x0429`-`0x05d8` values do;
    - the emulator-only tall-window run is done (`run23F`, preset `tall32`):
      av-cam takes a 6048×4064 FE window, the stills vertical window and VMAX
-     3400 on the 4K 24p mode up to STOP. Next: a P2S probe to read the bank
-     that is sent, and the stock 4K STOP fault at `0x639357b0`.
+     3400 on the 4K 24p mode up to STOP, and the P2S bank carries the patched
+     window (`run24B`). Next: the stock 4K STOP fault at `0x639357b0`.
    - Block `+0x30` is the driver mode number (run22A-D); `+0x0a` (07/05/03)
      does not separate modes 18 and 19.
 2. The record table index is resolved statically (`0x637872c4`, see "Mode
