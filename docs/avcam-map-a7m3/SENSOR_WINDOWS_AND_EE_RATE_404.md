@@ -101,6 +101,8 @@ Open:
 
 - No literal or GOT pointer holds `0x63e0a318` or any record start; the table is
   reached through a computed base. The indexing function is not located yet.
+  (Readers and the record used per movie setting are now measured; see
+  "Horizontal window: front-end records per mode".)
 - The sensor class is `Camera::Imager::IMX410::C_ImagerCtrl_IMX410` (type name
   at `0x63f02ca4`; `ImagerDrvParam_IMX410` at `0x63f02cd1`). Note: the `2B`
   domain title in `avcam_progress.md` says IMX284, the ILCE-6400 sensor; the
@@ -140,6 +142,33 @@ reaches av-cam as command `0x40EC` (by EVF) and `0x40E1` / `0x410D` (still
 live view). A QEMU write watchpoint on guest PA `0x045ff828`-`0x045ff837`,
 with Display Quality toggled from the menu, will show which value each panel
 setting sends and lead to the consumer.
+
+### EE frame-rate words in QEMU (2026-12-05, run `run23G`, stock)
+
+Run `run23G`: cold boot. Then Setup2 → Display Quality, Slot 2, XAVC S HD
+60p, MOVIE 12 s, STOP. Probes: `vmem` on `0x645ff828`-`0x645ff837`, the
+mode-set method `0x637b418c`, and SGC0. Local script: `run23g.sh`.
+
+[C] Writes, all with value 0:
+- boot: `0x63beac2a`-`0x63beac36` (all four words, an init path not listed
+  above);
+- then the four handlers once each: `0x63be14f2` (`+0xc0`, by EVF),
+  `0x63be152a` (`+0xbc`, by HDMI), `0x63be1562` (`+0xb8`), `0x63be159a`
+  (`+0xb4`);
+- `+0xb4` and `+0xb8` are written again when live view starts (driver
+  mode 0x01 → 0x03), when the menu opens, and when REC starts (mode 0x05).
+
+[C] Reads: about 6 160 reads of each word, all by the copy routine at
+`0x63ad2a88`/`0x63ad2a90`. The same routine copies the FE records and the
+mode request block. So the consumer copies the whole parameter block every
+frame, as guessed above. The code that uses the copy is the next step (it
+needs the copy's caller, for example a probe on `0x63ad2a54` with `lr`).
+
+[C] In this emulator Display Quality shows "High" greyed out, and Enter
+answers "This function is currently disabled". So the request byte could not
+be changed, and all requests stayed 0. Whether 0 means 60 fps or 30 fps is
+open. The same factory presets give the rear LCD 29.97 fps under High
+(section 7).
 
 ## 3. `sony-a7m3` MMIO gaps against the 177 av-cam pages
 
@@ -1377,6 +1406,458 @@ that `run21B` measured.
   and `0x071e`/`0x0734` are 1/3/5 and `0x0792` is 0x10/0x30/0x22 in the
   k = 1/3/2 columns.
 
+### Horizontal window: front-end records per mode (2026-12-05, runs `run23A`-`run23C`, stock)
+
+Question: where is the horizontal readout width set (6000 px stills vs the
+16:9 movie windows)? Two places were checked: the per-mode sensor table
+`0x646f0320` and the front-end (FE) window records `0x63e0a318 + n * 0x540`
+of section 1.
+
+#### The sensor table carries no horizontal size
+
+[S] Columns 14 (4K 24p) and 15 (4K 30p, the ~1.2× crop) differ in only
+six registers outside the vertical block `0x0716`-`0x079f`:
+
+| Register | Col 14 (4K 24p) | Col 15 (4K 30p) | Col 17 (HD) | Col 7 (photo LV) |
+| --- | --- | --- | --- | --- |
+| `0x0001` (mode byte) | 0x16 | 0x18 | 0x1d | 0x0a |
+| `0x0012` | 0x17 | 0x13 | 0x16 | 0x1a |
+| `0x002c` | 4 | 8 | 4 | 0 |
+| `0x002e` | 17 | 13 | 17 | 21 |
+| `0x023c` | 0x30 | 0x6d | 0x6d | 0x6d |
+| `0x0728`-`0x072b` (vertical window) | 373 / 1706 | 665 / 1415 | 371 / 569 | 0 / 0 |
+
+- [C] The whole `0x0429`-`0x05d8` block is identical in columns 14 and 15
+  (and in columns 5-12). So that block cannot hold the 4K 30p crop. Read as
+  u16 (little-endian), at /8 or /16, or with the `0x0717` step, none of its
+  values gives 3840, 6000, 6048 or a 1.2 ratio between the two 4K columns
+  (`diff23.py`, local). Its three value groups follow the line-period
+  families instead: columns 0/2/13 (H960/H1120), 1/3/4/16/17/18 (H455-H1300)
+  and 5-12/14/15 (H420/H440/H525).
+- [C] `0x002c + 0x002e` = 21 in every column except 13 (both 0). The pair is
+  a start and a count with a fixed end, like `0x0728`/`0x072a`:
+  0/21 (stills, photo LV), 6/15 (columns 2, 3, 6, 9, 10, 12), 4/17 (4K 24p,
+  HD), 8/13 (4K 30p), 10/11 (columns 16, 18).
+- [I] The count tracks the vertical window, not a horizontal one: columns
+  with 4042, ~2950, ~3412, 2830 and ~2200 rows get 21, 15, 17, 13 and 11. A
+  horizontal reading fails, because 4K 24p reads the full sensor width but
+  gets 17 of 21. Best reading: a coarse vertical block window (about 200 rows
+  per unit), on top of the fine window `0x0728`/`0x072a`.
+- [I] So the only sensor-side difference between 4K 24p and 4K 30p that is
+  not vertical is `0x0001` (mode byte), `0x0012` and `0x023c`. If the sensor
+  crops horizontally in 4K 30p, it does so inside the mode byte, not through
+  a width register in the table.
+
+#### The FE window record follows the camera setting
+
+Runs `run23A` (XAVC S 4K 24p 60M), `run23B` (XAVC S 4K 30p 100M) and
+`run23C` (XAVC S HD 60p 50M), each one stock boot with one recording. Same flow as `run22A`-`run22D`. Probes as
+`run22A` plus a `vmem` watch (reads) on the 30 FE records
+`0x63e0a318`-`0x63e14098`, and a `mem` watch on the imager/DFE pages
+`0xfc0b0000`-`0xfc0bf000`. Local tools: `run23a.sh`, `seg23.py` (timeline
+of record reads and driver modes), `fe23.py`.
+
+[C] Which record is read, by driver mode (each record is read again every
+frame while the mode is active; readers `0x63ccca4c` (descriptor copy),
+`0x63cc9892`-`0x63cc98ac`, `0x63ad2a88`/`0x63ad2a90`):
+
+| State | Driver mode | Column | FE records read | Record 0 descriptor `read` / `out` |
+| --- | --- | --- | --- | --- |
+| Boot | 0x01 | 11 | 9 | 2016×578 / 2000×570 |
+| Photo live view | 0x03 | 7 | 17 | 2016×808 / 2000×798 |
+| XAVC S 4K 24p, REC | 0x1f | 14 | 10 and 26 (alternating) | 3168×3426 / 3156×3376 and 3200×3426 / 3164×3376 |
+| XAVC S 4K 30p, REC | 0x13 | 15 | 2 and 20 (alternating) | 2720×2852 / 2714×2820 and 2752×2852 / 2746×2820 |
+| XAVC S HD 60p, REC (`run23C`) | 0x05 | 17 | 12 | 2016×1146 / 2000×1124 |
+
+- [C] The switch to the new record happens a few hundred trace lines before
+  the mode-set call (`0x637b418c`) and the new SGC0 value. The record reads
+  are part of the same mode change.
+- [C] The imager/DFE pages `0xfc0b1000`-`0xfc0be000` are written once at
+  boot by `0x63cec172` (bit-pattern tables) and never again. No FE width or
+  height value (3168, 3200, 3426, 2720, 2016, 808 and so on) is written to
+  any `0xfc......` page watched in `run23A`. The records feed software
+  structures (`0x63ccca4c` copies each u16 into a u32 slot). The hardware
+  block that finally gets the window is not in the watched pages.
+- [I] Vertical agreement: the FE `read_h` of the movie records matches the
+  sensor's vertical window plus a margin: 4K 24p 3426 vs 3412 rows, 4K 30p
+  2852 vs 2830 rows. Photo live view (column 7, no vertical window)
+  reads 808 ≈ 4042 / 5 lines, boot reads 578 ≈ 4042 / 7.
+- [I] Horizontal: live view, boot and XAVC S HD all read 2016 = 6048 / 3
+  columns, which fits a 1/3 horizontal skip of the full 6048-pixel row. HD
+  reads 1146 lines, the 4K 24p span (3412 rows) at the vertical step 3 of
+  column 17, so HD is a 1/3 × 1/3 skip of the same 16:9 window. The 4K records read
+  3168/3200 (4K 24p) and 2720/2752 (4K 30p). Between the two 4K settings the
+  read width shrinks 1.165× (out width 1.163×) and the read height 1.201×.
+  So the 4K 30p horizontal crop is visible in the FE record, not in the
+  sensor table. 3168 is not a plain fraction of 6048 (6048 / 3168 = 1.91),
+  so the horizontal unit of the 4K records is still open (2:1 binning plus a
+  margin is one possibility).
+- [I] Consequence for an open-gate 3:2 movie: the horizontal size is set on
+  the FE side (record per mode). A 3:2 movie window would need both a taller
+  sensor window (`0x0728`/`0x072a`, `0x002c`/`0x002e`, VMAX) and an FE record
+  with stills-like geometry (record 4: 6048×4064 → 6000×4000) on the movie
+  path. Section 1 already notes that no movie record has that geometry.
+
+### Who picks the driver mode, and AVCHD / HD 30p (2026-12-05, runs `run23C`-`run23E`, stock)
+
+Runs: `run23C` (XAVC S HD 60p 50M), `run23D` (AVCHD 60i 17M FH) and
+`run23E` (XAVC S HD 30p 50M), one setting per boot. Same probes as
+`run23A`, plus:
+- probes on `0x638e41b0`, `0x638e41e0`, `0x6393c8a6` (`r4 + 0x1a0`, 0x20
+  bytes) and `0x6394f914` (`r3 + 0xd0`, 0x10 bytes);
+- `vmem` watches on the mode words `0x640e1498` and `0x6434986c`
+  (`run23D`);
+- `vmem` watches on the request blocks `0x64356224` and `0x64356498`
+  (0x5c bytes each, `run23E`).
+
+Local scripts: `run23c.sh`, `run23d.sh`, `run23e.sh`.
+
+#### Call chain from the request to the driver
+
+[C] Measured order, from the camera side down to the sensor driver (all
+writers and readers below are from the watches; each step carries the
+same mode number 0x01 → 0x03 → 0x05 as the run moves from boot to photo
+live view to HD recording):
+
+1. `0x63933290(mode, flag, ...)` builds a request block. It stores the mode
+   at `0x64356498 + 0` (`0x639332cc`) and the flag byte at `+4`. It is
+   called through thin wrappers `0x63933538`, `0x6393358c` and `0x639335bc`.
+   `0x63933568` is the same wrapper with the mode fixed at 0x11. That is
+   the boot-time dummy (4 072 of 6 559 writes in `run23E`), which the driver
+   ignores because 0x11 is not in its list.
+2. `0x6394ed60` copies the 0x5c-byte block to `0x64356224` (memcpy) and
+   stores word 0 at `S + 0xb00` = `0x640e1498` (`0x6394edb6`), where
+   `S` = `0x640e0998`. This is the `[x + 0xd4]` field read at
+   `0x6394f55e`/`0x6394f90e`, with `x` = `0x640e13c4`. The same structure
+   holds the descriptor copy `0x640e15cc` ("Who fills the descriptor
+   `d`").
+3. `0x63934620` reads `0x640e1498` and stores it at `+ 0x1b0` of four
+   pipeline objects (`0x643496bc`, `0x6434a574`, `0x6434c2e4`,
+   `0x6434d19c`) at `0x63934624`.
+4. `0x6393c8a6` calls `0x638e41b0(mode = [obj + 0x1b0], param, lock)`.
+   `0x638e41b0` writes the mode into the driver parameter block, then
+   calls `0x638e414c(3)`. That stage function tail-calls the wrapper
+   `0x637b252c`, which calls driver method `+ 0x20` = `0x637b418c`
+   (mode-set). The probe on `0x637b252c` sees `lr` = `0x638e41c3` for every
+   real mode (0x01, 0x03, 0x05, 0x1f). `lr` = `0x6394f575` appears only for
+   the 0x11 dummy (stage 2 of `0x638e414c`).
+5. `0x638e41e0` (called from `0x6394f914` with `[x + 0xd4]`) is a second
+   entry. It reaches `0x638e414c(3)` too, but its calls were never the ones
+   that reached the driver in these runs.
+
+[S] The mode number is chosen above step 1, in the large function around
+`0x63933700`-`0x63934000`. It switches on fields of a settings structure
+(`+0x1c`, `+0x28`, `+0x48`, `+0x4c`, `+0x58`, `+0x5d`, `+0x60`, `+0x6c`)
+and on `[[r4] + 0x544]`/`+0x630`. Every case ends in one of the wrappers of
+step 1 with a mode in `r0`. Two cases are plain constants:
+- `0x63933ea8`: `mode = ([s + 0x1c] == 3) ? 0x07 : 0x05`, which is
+  HD 24p vs HD 60p/30p;
+- the 0x11 cases at `0x63933c98`-`0x63933cda`.
+Others call helpers (`0x63932e4c`, `0x63932cec`, `0x63937f18`) or pick
+values 0x21-0x2e and 0x40-0x43 (`0x63933ae0`-`0x63933d64`). Those values
+are not in the driver list `0x63e20978`. They are probably request codes
+of another class (S&Q/HFR or stills), not checked.
+- [I] So `[s + 0x1c]` is a frame-rate code with 3 = 24p, and HD 30p uses
+  the 60p sensor mode. This agrees with the next table.
+- `0x63933290` also tests `mode == 0x46` (HD 120p) against a global and
+  sets byte `+0x19` of the request (`0x639332b4`-`0x639332be`).
+
+#### AVCHD 60i and HD 30p
+
+[C] Measured (seg23.py):
+
+| Setting | Run | Driver mode | `rt_t18` n | FE record | SGC0 register |
+| --- | --- | --- | --- | --- | --- |
+| AVCHD 60i 17M (FH), REC | `run23D` | 0x05 | 18 | 12 | `0x01c60a4f` (H455/V2640) |
+| XAVC S HD 30p 50M, REC | `run23E` | 0x05 | 18 | 12 | `0x01c60a4f` (H455/V2640) |
+| XAVC S HD 60p 50M, REC | `run23C` | 0x05 | 18 | 12 | `0x01c60a4f` (H455/V2640) |
+
+- [C] AVCHD 60i, XAVC S HD 30p and XAVC S HD 60p use the same sensor mode,
+  the same column (17) and the same FE window. They differ only after the
+  sensor (encoder). AVCHD 60i on mode 18 agrees with `run17J`.
+- [I] Of the HD settings measured, only HD 24p (mode 0x07, VMAX 3300) and
+  HD 120p (mode 0x46, VMAX 1320) change the sensor timing.
+
+S&Q was not measured. S&Q is a mode-dial position on this body, and the
+`sony-a7m3` machine models no mode dial (no key or QMP input in
+`run.sh`, the overlay or `rear_panel.py`). In the movie menu, "S&Q
+Exposure Mode" is greyed out. Open: a dial input for the emulator, or
+reaching the S&Q request codes another way.
+
+### Mode codes, the crop remap and the FE record selector (2026-12-05, static, 4.04)
+
+[S] What the driver accepts. `0x637b418c` takes any code 1-0xca, but looks
+it up in the 47 codes of `0x63e20978` (`0x63cecfe6`, 0x2f entries). When the
+code is not there the lookup returns 0xff and the method stores it and
+returns without calling `+0xf4`: no table column is written and the sensor
+keeps its previous bank. So the A7III driver silently ignores every request
+code outside its list.
+
+[S] Codes the selector can produce. Every case of `0x639336dc` ends in the
+wrapper `0x63933538` (tail at `0x63933eca`) or its siblings with the code in
+`r0`. Constant codes: 0x03, 0x05, 0x07, 0x09, 0x0f, 0x11, 0x21, 0x25, 0x26,
+0x28, 0x2a-0x2e, 0x47, 0x6a, 0x70. The helper `0x63937f1c` adds 0x47,
+0x5b-0x65 and 0x71-0x76 (by `[s + 0x60]` = 2..7, `[s + 0x6c]` and
+`[s + 0x1c]` = 3). Only 0x03, 0x05, 0x07 and 0x0f are in the A7III list.
+[I] The rest are request codes for other sensor drivers of the same
+platform build. The 4K codes 0x13 and 0x1f do not appear as constants here;
+they come from another path (not traced).
+
+[S] Crop remap. `0x63933290` calls `0x63d42290(code)` before storing the
+code when its first stack argument is non-zero (`0x639332c0`). That argument
+is the selector's `[sp + 0x4c]`, which the only caller (`0x639379fc`) sets
+to `[[obj + 8] + 0x568] != 0`. `0x63d42290` is a pure code-to-code map
+(local `remap24.py`):
+
+| Code | → | Code | Columns | Driver timing (H/V) |
+| --- | --- | --- | --- | --- |
+| 0x01 | → | 0x30 | 11 → 12 | H420/V2860 → H525/V2288 |
+| 0x03 (photo LV) | → | 0x31 | 7 → 9 | H420/V2860 → H525/V2288 |
+| 0x05 (HD 60p/30p) | → | 0x32 | 17 → 18 | H455/V2640 (same) |
+| 0x07 (HD 24p) | → | 0x33 | 17 → 18 | H455/V3300 (same) |
+| 0x46 (HD 120p) | → | 0x59 | 17 → 18 | H455/V1320 (same) |
+| 0x13 (4K 30p) | → | 0x4c | 15 → 16 | H440/V2730 → H455/V2640 |
+| 0x1f (4K 24p) | → | 0x4d | 14 → 16 | H525/V2860 → H455/V3300 |
+
+Other pairs: 0x08 → 0x58, 0x0a → 0x36, 0x0b → 0x35, 0x10 → 0x34,
+0x12 → 0x3f, 0x37 → 0x38, 0x39 → 0x3a, 0x44 → 0x45, 0x47 → 0x5a,
+0x54 → 0x56, 0x55 → 0x57, 0x89 → 0x4c, 0xa8 → 0xa9, and 0x5b-0x5f,
+0x71-0x73 → 0x92-0x99.
+
+[S] The vertical window of the remapped columns is about 1.5 times
+smaller and centred lower on the sensor (same end row ≈ 2080):
+
+| Column | `0x0728` start | `0x072a` count | `0x0717` step | Rows ≈ | `0x002c`/`0x002e` |
+| --- | --- | --- | --- | --- | --- |
+| 14 (4K 24p) | 373 | 1706 | 2 | 3412 | 4 / 17 |
+| 15 (4K 30p) | 665 | 1415 | 2 | 2830 | 8 / 13 |
+| 16 (remapped 4K) | 983 | 1097 | 2 | 2194 | 10 / 11 |
+| 17 (HD) | 371 | 569 | 6 | 3414 | 4 / 17 |
+| 18 (remapped HD) | 977 | 550 | 4 | 2200 | 10 / 11 |
+
+[I] 3412 / 2194 = 1.56 and 3414 / 2200 = 1.55, close to the 1.5 crop of
+APS-C / Super 35. So the remap is very likely the "APS-C/Super 35mm"
+setting, with `[settings + 0x568]` its flag. Confirmed in QEMU (`run24A`,
+below).
+
+[S] FE record selector. `0x637872c4(req)` returns the front-end window
+record `0x63e0a318 + n * 0x540` for `req[0]` = driver code and
+`req[2]` (`+8`) = a sub-index. Most codes accept one sub-index (0 or 1);
+the movie codes take 10 or 25, which picks one of two records (local
+`fesel24.py`, a small interpreter over the disassembly):
+
+| Code | Sub 10 | Sub 25 | Read (w × h) → out |
+| --- | --- | --- | --- |
+| 0x1f, 0x89 (4K 24p) | 10 | 26 | 3168/3200 × 3426 → 3156/3164 × 3376 |
+| 0x13 (4K 30p) | 20 | 2 | 2752/2720 × 2852 → 2746/2714 × 2820 |
+| 0x4c, 0x4d (remapped 4K) | 16 | 18 | 2176/2208 × 2208 → 2164/2188 × 2160 |
+| 0x46 (HD 120p) | 6 | 1 | 1248 × 1146 → 1242/1238 × 1124 |
+| 0x59 (remapped HD 120p) | 8 | 13 | 1216 × 1112 → 1208 × 1080 |
+
+With a single sub-index: 0x01/0x08/0x12 → 9, 0x03/0x55 → 17, 0x05/0x07 →
+12, 0x32/0x33 → 5 (1952 × 1112 → 1920 × 1080), 0x0f → 3, 0x31/0x57/0xa9
+→ 25, 0x30/0x3f/0x58 → 21, 0x44 → 28, 0x45 → 11, stills codes 0x0b/0x37/0x50
+→ 22, 0xac/0xb0 → 4 (6048 × 4064 → 6000 × 4000).
+- [C] This reproduces every record measured in `run23A`-`run23E`: boot 9,
+  photo live view 17, HD 12, 4K 24p 10/26, 4K 30p 2/20.
+- [I] The remapped 4K records keep the 4K height 2160 at the output. The
+  HD 120p records read only 1248 columns (FE units) against 2016 for the
+  other HD modes. The meaning of the two sub-indices (10, 25) is open.
+
+#### APS-C / Super 35 in QEMU (run `run24A`, stock)
+
+Setup: `run23a.sh` plus probes on `0x63933290` (request builder, with the
+first stack word) and `0x63d42290` (remap), and a `vmem` watch on the mode
+word `0x640e1498` (local `run24a.sh`). Card as in `run23A` (clone of
+`sd-18x.img`, Slot 2). Menu: XAVC S 4K, 24p 60M, then Camera 1 →
+APS-C/Super 35mm → "APS-C S35 Shooting" = Manual and
+"APS-C S35 Shoot.: Manual" = On. MOVIE, 12 s of REC, STOP.
+
+[C] Measured:
+
+| State | Request (`0x63933290` r0, flag) | Driver mode | Table column | FE records | SGC0 register |
+| --- | --- | --- | --- | --- | --- |
+| Photo live view, APS-C off | 0x03, flag 0 | 0x03 | 7 | 17 | `0x01a30b2b` |
+| Live view after APS-C on | 0x03, flag 1 → remap | 0x31 | 9 | (not checked) | `0x020c08ef` (H525/V2288) |
+| 4K 24p REC, APS-C on | 0x4d, flag 1 (from `0x63933c62`) | 0x4d | 16 | 16 / 18 | `0x01c619c7` (H455/V6600 = 2 × 3300) |
+
+- [C] The flag on the request is 1 once APS-C is on, and the remap runs
+  for every request (`0x63d42290` sees 0x03 and 0x4d; 0x4d maps to itself).
+- [C] In REC the FE reader alternates between records 16 and 18, as the
+  selector table predicts, instead of 10 and 26 for full-frame 4K 24p.
+- [C] The 4K request arrives already as 0x4d from the selector path at
+  `0x63933c62` (`r0` = the selector's second argument). That argument comes
+  from `0x63937a30`, which reads the code from `[[obj + 0xc] + 4]` (or
+  `+ 0x18` when bit 7 of `[[obj + 8] + 0x68a]` is set). So the 4K codes
+  are prepared in a settings object, not chosen by the selector's
+  constants.
+- [S] `0x63937a30` ends with an override: if the word at
+  `0x6433aa40 + 0x10` is non-zero it replaces the code (`0x63937abc`). The
+  structure is zero in the image; its writer was not found (the other
+  users of the same GOT slot read bytes `+0x1`..`+0x2b`). Not watched in
+  this run.
+- [C] The emulator fault 8 s after STOP at `pc 0x639357b0` happens here
+  too, as in every 4K run.
+- [I] On this body Super 35 4K 24p runs the sensor at H455/V3300 per two
+  lines, the same as HD 24p, with the 1.5 crop vertical window (column 16)
+  and an FE window that outputs 2160 lines.
+
+### Emulator-only tall window on the 4K 24p mode (2026-12-05, run `run23F`, patched)
+
+Purpose: check whether av-cam's own software accepts a stills-sized (3:2)
+window on a movie mode. Only the run-dir copy of `av-cam.bin` is patched
+(`run.sh AVCAM_WINDOW_PATCH=tall32`, new tool
+`tools/research/avcam_a7m3_window_patch.py`). The emulated sensor and FE do
+not check their registers, so this says nothing about the real sensor or
+about real pixel throughput.
+
+Preset `tall32` (receipt `window-patch.json`, output SHA-256 `e1c5b72c…`):
+- per-mode table column 14 (4K 24p) takes the stills values of column 0:
+  `0x0728`/`0x072a` = 59/2021 (was 373/1706) and `0x002c`/`0x002e` = 0/21
+  (was 4/17);
+- FE records 10 and 26 take the four window descriptors of record 4
+  (6048×4064 read, 6000×4000 out; were 3168/3200×3426);
+- `rt_t18` mode 28 VMAX 2860 → 3400 (×1.19, for about 4042/3412 more
+  rows; about 20.2 fps instead of 23.976).
+
+Run: cold boot, SD in Slot 2, XAVC S 4K 24p 60M, MOVIE 12 s, STOP. Probes
+as `run23A`.
+
+[C] Results:
+- the driver goes to mode 0x1f as in the stock run, and the SGC0 timing
+  register gets `0x020c1a8f` (H 525, 6800 lines = 2 × 3400). Stock
+  `run23A` gives `0x020c1657` (5720 lines = 2 × 2860). So SGC0 counts 2 ×
+  VMAX lines on this mode;
+- the patched FE records 10/26 are read every frame by the same readers as
+  in `run23A`;
+- the UI enters REC (counter 0:00, as in every stock run of this
+  emulator). The log shows no new error between MOVIE and STOP;
+- 8 s after STOP, av-cam faults at `pc 0x639357b0` (page domain fault at
+  address 0, task `liro-kliro_101`). The same fault, at the same pc, ends
+  the stock 4K runs `run22B`, `run23A` and `run23B`. It does not appear in
+  the HD/AVCHD runs `run23C`-`run23E`. It is an emulator-side 4K STOP fault,
+  not caused by the patch. It is probably what lies behind "the UI stops
+  responding after STOP" on 4K.
+
+[I] Reading: on the emulator, av-cam's mode, timing and FE-record path
+takes a 6048×4064 window and a longer frame on the 4K 24p mode without any
+software check firing before STOP. This is a necessary condition for an
+open-gate movie mode, not a sufficient one. Still unchecked:
+- the real sensor (column 14 with a stills vertical window, and the
+  `0x0001` mode byte 0x16 that may still fix the horizontal readout);
+- the real FE, ISP, resizer and encoder buffer sizes (this emulator runs
+  the codec as a high-level model with no real pixels);
+- the P2S bank actually sent: checked in `run24B`, below.
+
+#### Sensor-link bank with the tall window (run `run24B`, patched)
+
+Same patch (`AVCAM_WINDOW_PATCH=tall32`, output SHA `e1c5b72c…`), plus a
+physical watch on P2S ch1 `0xfc088000`-`0xfc089000` with `P2S_TRACE=1`
+(local `run24b.sh`; decoded with the session-18 `p2sdec.py`). XAVC S 4K
+24p 60M, MOVIE, 12 s of REC, STOP.
+
+[C] Driver mode 0x1f, SGC0 `0x020c1a8f`, FE records 10/26 (patched),
+exactly as in `run23F`. Bank sent up to STOP compared with the patched
+table column 14 (local `bank24.py`):
+- 204 of 229 table registers are sent with the column value; 7 rows were
+  not sent in the window;
+- the 18 differing registers are the ones with their own run-time writer
+  already listed in "Sensor bursts" (shutter `0x0005`-`0x0007`,
+  `0x000b`/`0x000c`; gain `0x003d`-`0x004a`; `0x005c`/`0x005d`;
+  `0x041f`/`0x0424`; `0x05e2`);
+- the patched window reaches the link: `0x0728`/`0x0729` = 59, 0 and
+  `0x072a`/`0x072b` = 229, 7 (2021 line pairs), step `0x0717` = 2,
+  `0x002c`/`0x002e` = 0 / 21, all as in column 0. `0x0001` stays 0x16
+  (column 14).
+- In REC the shutter words read `0x0005`/`0x0006` = 0x08b3 and
+  `0x000b`/`0x000c` = 0x0222 (not interpreted for this patched VMAX).
+- The 4K STOP fault at `0x639357b0` happens again.
+
+[I] So in the emulator the sensor would receive the full stills vertical
+window on the 4K 24p mode. Whether the real IMX accepts that window with
+mode byte `0x0001` = 0x16 and the 4K horizontal setup is still the open
+question; this cannot be answered without hardware.
+
+## 7. Rear LCD refresh: `Display Quality` backup properties (static, 4.04)
+
+Question: does the ILCE-6400 `RearLcd60fps` finding
+([E0740](../evidence/0740-rear-lcd-60fps-high-quality-mod.md)) carry over to
+the ILCE-7M3 4.04? Inputs: the 4.04 updater's extracted `nflasha15`
+userland (`viewUnified2.so` SHA-256 `f561a1e5…`, `libbackup.so`
+`b6420f8f…`) and the 30 factory BK4 presets in
+`0110_backup/SYSASTRA-DSLR/TI*/` (CX62200/CX62201 and CH62200/CH62201).
+Nothing from these files is stored here.
+
+[S] Facts:
+- `libbackup.so` of the ILCE-7M3 4.04 is byte-identical to the ILCE-6400A
+  1.01 one listed in E0740 (same SHA-256 `b6420f8f…`). The `Backup_read`
+  prologue at `+0x1204` is the same 14 bytes
+  (`80b584b002af07f108034ff0ff32`).
+- `viewUnified2.so` holds the Display-Quality/EE-rate property group in
+  five literal pools (file offsets `0x28cd20`, `0x2a26dc`, `0x397fd0`,
+  `0x398290`, `0x46ad88`). Each pool holds `0x01070c8a`, the resolution IDs
+  `0x0107147a`-`0x0107147e` and the rate IDs `0x01071486`-`0x0107148a`,
+  the same group as on the ILCE-6400. `0x0107154d` (Finder Frame Rate)
+  appears twice, and `0x12006054` nine times.
+- All 30 factory presets hold the same values (`bk4dq23.py`, local; BK4
+  layout as in `tools/research/a6100_picture_profile.py`):
+
+| ID | `0c8a` | `147a` | `147b` | `147c` | `147d` | `147e` | `1486` | `1487` | `1488` | `1489` | `148a` |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Value | 1 | 1 | 0 | 0 | 1 | 1 | 1 | 2 | 1 | 2 | 1 |
+
+- [I] With the E0740 meaning of these IDs, the ILCE-7M3 factory table does
+  what the ILCE-6400 does. `0x01071489` = 2 (rear LCD, High → 29.97 fps)
+  and `0x0107148a` = 1 (rear LCD, Standard → 59.94 fps). The factory
+  default is `0x01070c8a` = 1. So, on this body too, "Display Quality: High"
+  halves the rear-LCD live-view rate, and a `Backup_read` override of
+  `0x01071489` → 1 (the E0740 method, in RAM only) is the matching lever.
+- Not done: the ILCE-7M3 load address of `libbackup.so` and the
+  `viewUnified2.so` helper offsets that a `RearLcd60fps` port would need,
+  and a check on a camera. The VPH panel timing presets that E0740 found in
+  the ILCE-6400 av-cam were not found in the ILCE-7M3 av-cam by a plain
+  search for the 858×525 / 864×625 totals (u16 or u32, within 24 bytes).
+  Their layout may differ.
+
+## 8. Video output path: IMOLA, YC/RC channels and limits (static, 4.04)
+
+[S] What the 4.04 images contain (string inventory, no code path traced):
+- `av-cam.bin` carries the IMOLA codec family, 181 strings
+  (`common/imola_common*.cpp`, `enc/imola_enc_ctrl.cpp`,
+  `dec/imola_dec_*.cpp`, `ImolaEncStart`, `IMOLA_ENC_*_DONE`). This is the
+  encoder that the QEMU movie model replaces on the ILCE-6400
+  ([E0802](../evidence/0802-qemu-imola-codec-limits-measurement-layer.md)).
+  The ZIMA noise-reduction channel appears too (`Rch_Rcv_Zima_Base`,
+  `CasDcvNrDevRchvSpcZima_Base`).
+- Resource channels `RC0` (`GetRC(RC0)`, `DistResizeHV_RC(RC0)`,
+  `Release_RC(RC0)`) and `YC0`/`YC1` (`arg1 [0:YC0 1:YC1]`,
+  `PROC_PIN_STOCER_YC0_DATA`).
+- Codec class names shared by the platform: `145_422_8BIT`,
+  `220_422_8BIT`, `220_422_10BIT`, `MPEG2_HD422`, `PRO_RES_422*`,
+  `XAVC_INTRA`, `XAVC_LONG`, `XAVC_CLASS_100/300`, `XAVC_MXF_L/I`,
+  `XAVC_PROXY_AVC/HEVC`. The 10-bit and ProRes names are table entries of a
+  shared platform. Their presence does not show that the body uses them.
+- `libObj.so` has the media-rate limits as Mbps fields
+  (`m_movXavcRecLimit`, `m_movDvRecLimit`, `movMultiRecLimit`, "Rec Media
+  Rate Limit"). It has the time counters as notifications
+  (`recTimeInContent`, `recTimeInTotal`, `PARAMID_SHS_REC_TIME_SEC/MSEC`).
+  `viewUnified2.so` has the setting node `AutoPowerOffTemp` ("Auto Pwr OFF
+  Temp.", seen in the Setup2 menu of `run23G`).
+
+[I] Reading:
+- Internal 10-bit is architecturally closed on this body
+  ([E0824](../evidence/0824-ilce-7m3-10bit-internal-video-is-architectural-8bit-yc-sizer.md):
+  the YC producer buffers are sized 8-bit). The IMOLA/RC/YC names alone do
+  not show a 10-bit 4:2:2 path like the ILCE-6400 HDMI one. Not checked
+  here.
+- No 29:59-style constant recording limit was found as a string or a
+  named parameter. A search for `1799`, `29:59`, `TimeLimit`, `MaxRecTime`
+  and `RecLimit` (time) in `av-cam.bin`, `libObj.so` and `viewUnified2.so`
+  found only the Mbps media limits above. The recording stop on this body is
+  probably governed by temperature ("Auto Pwr OFF Temp.") and media, not by
+  a fixed time. Finding the stop condition needs a code path (for example
+  the `recTimeInTotal` producer), not done.
+
 ## Next boundary
 
 1. Mode 19 is observed on SGC0, stock (`run18A`) and patched (`run18C`). On
@@ -1398,17 +1879,35 @@ that `run21B` measured.
      hold a vertical window in line pairs (`0x0728` start, `0x072a`
      count, step `0x0717`/2; see "Camera mode → driver mode → table
      column"). The driver mode index equals the `rt_t18` index (photo live
-     view 5, HD 18/19/20, 4K 30p 26, 4K 24p 28). Open: a horizontal size,
-     which camera-side code picks `n` for a setting, and what the remaining
-     `0x0429`-`0x05d8` values do;
-   - repeat with a taller-window candidate (VMAX 4064 plus window registers)
-     only as an emulator experiment; the emulated sensor does not check them.
+     view 5, HD 18/19/20, 4K 30p 26, 4K 24p 28). The horizontal size is not
+     in the sensor table: it is in the FE window record chosen per mode
+     (photo LV 17, HD 12, 4K 24p 10/26, 4K 30p 2/20; see "Horizontal window:
+     front-end records per mode"). The camera side picks the mode in the
+     selector around `0x63933700`-`0x63934000` and hands it down through the
+     request block `0x64356498` (see "Who picks the driver mode"). The
+     driver ignores codes outside its 47-code list, the APS-C/Super 35
+     setting remaps codes through `0x63d42290` (4K → 0x4c/0x4d, column 16,
+     FE records 16/18; confirmed in `run24A`), and `0x637872c4` maps every
+     driver code to its FE record (see "Mode codes, the crop remap and the
+     FE record selector"). Open: who fills the movie code at
+     `[[obj + 0xc] + 4]`, the override word `0x6433aa40 + 0x10`, the meaning
+     of the FE sub-indices 10/25, the unit of the 4K record widths, the
+     hardware block that receives the record values, S&Q (no mode dial in
+     the emulator), and what the remaining `0x0429`-`0x05d8` values do;
+   - the emulator-only tall-window run is done (`run23F`, preset `tall32`):
+     av-cam takes a 6048×4064 FE window, the stills vertical window and VMAX
+     3400 on the 4K 24p mode up to STOP, and the P2S bank carries the patched
+     window (`run24B`). Next: the stock 4K STOP fault at `0x639357b0`.
    - Block `+0x30` is the driver mode number (run22A-D); `+0x0a` (07/05/03)
      does not separate modes 18 and 19.
-2. Find the function that indexes the record table (`0x63e0a318 + n * 0x540`)
-   and map `n` to the movie/still modes; the `0xfc0bxxxx` writers are the first
-   candidates.
-3. QEMU watchpoint on `0x045ff828`-`0x045ff837` while changing Display Quality,
-   to find the EE frame-rate consumer.
+2. The record table index is resolved statically (`0x637872c4`, see "Mode
+   codes, the crop remap and the FE record selector"). Next: the caller that
+   fills the sub-index (`req + 8`, 10 or 25) and the consumer of the copied
+   record.
+3. EE frame-rate words: watched in `run23G` (writes on live view, menu and
+   REC; the block is copied every frame by `0x63ad2a88`/`0x63ad2a90`).
+   Display Quality is disabled in the emulator, so the request stayed 0.
+   Next: the caller of that copy, and a way to enable Display Quality in QEMU.
+   Rear LCD: the factory presets match the ILCE-6400 (section 7).
 4. `-d unimp` run of `sony-a7m3` to confirm the 36 unmodelled pages, then
    behaviour models for the ones on the boot path.
