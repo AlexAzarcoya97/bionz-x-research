@@ -106,3 +106,13 @@ Procedure: In-camera `Menu -> Setup -> Format` on a 16 GB SDHC card (`FAT32`, 15
 	</AcquisitionRecord>
 </NonRealTimeMeta>
 ```
+
+## 3. Senser Read-Only ABI Pull & `/etc/ld.so.preload` Observation
+
+- `pmca` MSC detection on this body reported `ILCE-7C (code=0032852226, FW=2.00)` (note `0032852226` vs `0032852231` in Issue #60).
+- Senser read-only pull (`054C:0D29` -> `054C:0336`) verified exact SHA-256 matches against `ilce_7c` in `src/a6400/targets/usb_debugger_compat.py`:
+  - `/usr/kmod/usb_extcmd.ko`: `14,808 B`, SHA-256 `db7383e9ad731cc23d5334dffdd4756e53dbb6aa9e32039dc503f2e2d8a246ef` (normalized SHA-256 `9d7c97bdb8015cde3882d39379a18ebb2b0678ba5b517e50e620a5f54019d0d8`)
+  - `/usr/lib/libusbcmd.so`: `15,948 B`, SHA-256 `9fbf3339792e40caa73faa63d6b2dfa962ca4c47853320b49ff589595283ba71`
+  - `/etc/ld.so.preload` was initially absent (`Senser file control error 130`).
+- Deploying `/setting/a6400_usb_debugd.elf` + `/setting/usb_debug_launcher.so` + `/etc/ld.so.preload` succeeded with read-back verification, and `/etc/ld.so.preload` persisted across cold battery-pull reboots, **but `usb_debug_launcher.so` did not execute** (neither `/setting/a6400_usb_debug_launcher.log` nor `/tmp/a6400_usb_debug_launcher.lock` was created, and `camera_debugger.py info` returned `Sense 0x5 0x20 0x0`).
+- All three deployed files were cleanly deleted via Senser and verified absent (`error 130`), restoring the camera to stock.
