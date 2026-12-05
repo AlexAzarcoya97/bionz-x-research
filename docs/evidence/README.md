@@ -70,6 +70,13 @@ snapshot or its recorded test count.
   external contributor (`mavanha`, Issue #60) `pmca` MSC `model_code` (`0032852231`)
   and Windows PnP USB PIDs (`054C:0D29`, `0D2A`, `0D2B`, `0DE6`, `bcdDevice 0x0200`)
   observed on a stock FW 2.00 body.
+- [ILCE-6400 retail FW 2.00 SMAPH-S30 driver map, 2026-12-05](external-smaph-s30-driver-map-retail-200/README.md):
+  the DMP GLES2/EGL driver linked into `libObj.so` (`8.2.5.7`): 191 of 196 entry points from
+  Sony's API-trace wrappers (`-0x70` in `8.2.6.0`), program binaries loaded by Sony's code with
+  `libDMPGlslc.so` absent from the updater's file systems, 292 register names, PPF descriptor and
+  request layout from the ILCE-6000 driver's DWARF, the list-closing writes, an alpha test whose
+  setter has no caller and the `grm_gles.ko` job timeout; vendor names proposed for `0x116`/`0x117`.
+  Offline only, not run on a camera.
 
 ## Latest records
 
