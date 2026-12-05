@@ -117,7 +117,7 @@
           "summary": "Unlocks 59.94 fps (60 fps) Live-View on the rear LCD while keeping Display Quality = High on EVF.",
           "details": "Hooks Backup_read (libbackup.so+0x1204) to override BK4 0x01071489 (NoAdapter High Rear LCD EE FrameRate) from 30 fps (0x02) to 60 fps (0x01) in RAM without touching Backup.bin, EVF High Quality (1996x800), or LA-EA mount-adapter paths, and applies live on ON/OFF when Rear LCD is active.",
           "status": "usable",
-          "target_note": "ILCE-6400 (FW 2.00) · Unicorn Verified",
+          "target_note": "ILCE-6400 (FW 2.00) · Tried on a real ILCE-6400 (8.2.5.7)",
           "persistence": "ram_only",
           "exclusive_group": null,
           "requires_ack": false,

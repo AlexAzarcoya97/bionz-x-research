@@ -200,7 +200,12 @@ REAR_LCD_60FPS = ("mods/rear_lcd_60fps/RearLcd60fps.mod", 768,
 SAME_FILE_8257 = (
     f"The same file as for build {BUILD_8260}: its hook (Backup_read, libbackup.so + 0x1204) and the "
     f"three viewUnified2.so functions it calls sit at the same offsets with the same code in {BUILD_8257}. "
-    f"Not run from the phone on an {BUILD_8257} camera yet."
+    f"Ran on one ILCE-6400 {BUILD_8257} (owner's observation reported 2026-12-04; no log collected), "
+    "not run from the phone yet."
+)
+NOTE_8260 = (
+    f"Not run on an {BUILD_8260} camera yet: checked offline in Unicorn against that build's files. "
+    "Not run from the phone yet."
 )
 
 
@@ -278,7 +283,7 @@ PINS: dict[tuple[str, str], dict[str, dict[str, object]]] = {
             "334a3dd491d04a87e5318694ac652fca65dfe7cd2575e7e6886620bc282b1b80", 1, f"captured 2.00 build {BUILD_8260}",
             note=f"SMOD v1, as the Mod Manager bundles it. {NOT_RUN_8260}",
         ),
-        "rear_lcd_60fps": _bundled(*REAR_LCD_60FPS, 2, f"captured 2.00 build {BUILD_8260}", note=NOT_RUN_8260),
+        "rear_lcd_60fps": _bundled(*REAR_LCD_60FPS, 2, f"captured 2.00 build {BUILD_8260}", note=NOTE_8260),
         "mods_tab_look": _pin(
             "ModsTabLook.mod", 2_000, "07a684c6c29e08b4001708b92cc10c4847a05ec8247f60859de5e8b110e05f15", 2,
             f"captured 2.00 build {BUILD_8260}, repository {MTL_COMMIT[:8]}",
