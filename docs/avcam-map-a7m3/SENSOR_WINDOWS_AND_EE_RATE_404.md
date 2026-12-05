@@ -1584,6 +1584,124 @@ S&Q was not measured. S&Q is a mode-dial position on this body, and the
 Exposure Mode" is greyed out. Open: a dial input for the emulator, or
 reaching the S&Q request codes another way.
 
+### Mode codes, the crop remap and the FE record selector (2026-12-05, static, 4.04)
+
+[S] What the driver accepts. `0x637b418c` takes any code 1-0xca, but looks
+it up in the 47 codes of `0x63e20978` (`0x63cecfe6`, 0x2f entries). When the
+code is not there the lookup returns 0xff and the method stores it and
+returns without calling `+0xf4`: no table column is written and the sensor
+keeps its previous bank. So the A7III driver silently ignores every request
+code outside its list.
+
+[S] Codes the selector can produce. Every case of `0x639336dc` ends in the
+wrapper `0x63933538` (tail at `0x63933eca`) or its siblings with the code in
+`r0`. Constant codes: 0x03, 0x05, 0x07, 0x09, 0x0f, 0x11, 0x21, 0x25, 0x26,
+0x28, 0x2a-0x2e, 0x47, 0x6a, 0x70. The helper `0x63937f1c` adds 0x47,
+0x5b-0x65 and 0x71-0x76 (by `[s + 0x60]` = 2..7, `[s + 0x6c]` and
+`[s + 0x1c]` = 3). Only 0x03, 0x05, 0x07 and 0x0f are in the A7III list.
+[I] The rest are request codes for other sensor drivers of the same
+platform build. The 4K codes 0x13 and 0x1f do not appear as constants here;
+they come from another path (not traced).
+
+[S] Crop remap. `0x63933290` calls `0x63d42290(code)` before storing the
+code when its first stack argument is non-zero (`0x639332c0`). That argument
+is the selector's `[sp + 0x4c]`, which the only caller (`0x639379fc`) sets
+to `[[obj + 8] + 0x568] != 0`. `0x63d42290` is a pure code-to-code map
+(local `remap24.py`):
+
+| Code | → | Code | Columns | Driver timing (H/V) |
+| --- | --- | --- | --- | --- |
+| 0x01 | → | 0x30 | 11 → 12 | H420/V2860 → H525/V2288 |
+| 0x03 (photo LV) | → | 0x31 | 7 → 9 | H420/V2860 → H525/V2288 |
+| 0x05 (HD 60p/30p) | → | 0x32 | 17 → 18 | H455/V2640 (same) |
+| 0x07 (HD 24p) | → | 0x33 | 17 → 18 | H455/V3300 (same) |
+| 0x46 (HD 120p) | → | 0x59 | 17 → 18 | H455/V1320 (same) |
+| 0x13 (4K 30p) | → | 0x4c | 15 → 16 | H440/V2730 → H455/V2640 |
+| 0x1f (4K 24p) | → | 0x4d | 14 → 16 | H525/V2860 → H455/V3300 |
+
+Other pairs: 0x08 → 0x58, 0x0a → 0x36, 0x0b → 0x35, 0x10 → 0x34,
+0x12 → 0x3f, 0x37 → 0x38, 0x39 → 0x3a, 0x44 → 0x45, 0x47 → 0x5a,
+0x54 → 0x56, 0x55 → 0x57, 0x89 → 0x4c, 0xa8 → 0xa9, and 0x5b-0x5f,
+0x71-0x73 → 0x92-0x99.
+
+[S] The vertical window of the remapped columns is about 1.5 times
+smaller and centred lower on the sensor (same end row ≈ 2080):
+
+| Column | `0x0728` start | `0x072a` count | `0x0717` step | Rows ≈ | `0x002c`/`0x002e` |
+| --- | --- | --- | --- | --- | --- |
+| 14 (4K 24p) | 373 | 1706 | 2 | 3412 | 4 / 17 |
+| 15 (4K 30p) | 665 | 1415 | 2 | 2830 | 8 / 13 |
+| 16 (remapped 4K) | 983 | 1097 | 2 | 2194 | 10 / 11 |
+| 17 (HD) | 371 | 569 | 6 | 3414 | 4 / 17 |
+| 18 (remapped HD) | 977 | 550 | 4 | 2200 | 10 / 11 |
+
+[I] 3412 / 2194 = 1.56 and 3414 / 2200 = 1.55, close to the 1.5 crop of
+APS-C / Super 35. So the remap is very likely the "APS-C/Super 35mm"
+setting, with `[settings + 0x568]` its flag. Confirmed in QEMU (`run24A`,
+below).
+
+[S] FE record selector. `0x637872c4(req)` returns the front-end window
+record `0x63e0a318 + n * 0x540` for `req[0]` = driver code and
+`req[2]` (`+8`) = a sub-index. Most codes accept one sub-index (0 or 1);
+the movie codes take 10 or 25, which picks one of two records (local
+`fesel24.py`, a small interpreter over the disassembly):
+
+| Code | Sub 10 | Sub 25 | Read (w × h) → out |
+| --- | --- | --- | --- |
+| 0x1f, 0x89 (4K 24p) | 10 | 26 | 3168/3200 × 3426 → 3156/3164 × 3376 |
+| 0x13 (4K 30p) | 20 | 2 | 2752/2720 × 2852 → 2746/2714 × 2820 |
+| 0x4c, 0x4d (remapped 4K) | 16 | 18 | 2176/2208 × 2208 → 2164/2188 × 2160 |
+| 0x46 (HD 120p) | 6 | 1 | 1248 × 1146 → 1242/1238 × 1124 |
+| 0x59 (remapped HD 120p) | 8 | 13 | 1216 × 1112 → 1208 × 1080 |
+
+With a single sub-index: 0x01/0x08/0x12 → 9, 0x03/0x55 → 17, 0x05/0x07 →
+12, 0x32/0x33 → 5 (1952 × 1112 → 1920 × 1080), 0x0f → 3, 0x31/0x57/0xa9
+→ 25, 0x30/0x3f/0x58 → 21, 0x44 → 28, 0x45 → 11, stills codes 0x0b/0x37/0x50
+→ 22, 0xac/0xb0 → 4 (6048 × 4064 → 6000 × 4000).
+- [C] This reproduces every record measured in `run23A`-`run23E`: boot 9,
+  photo live view 17, HD 12, 4K 24p 10/26, 4K 30p 2/20.
+- [I] The remapped 4K records keep the 4K height 2160 at the output. The
+  HD 120p records read only 1248 columns (FE units) against 2016 for the
+  other HD modes. The meaning of the two sub-indices (10, 25) is open.
+
+#### APS-C / Super 35 in QEMU (run `run24A`, stock)
+
+Setup: `run23a.sh` plus probes on `0x63933290` (request builder, with the
+first stack word) and `0x63d42290` (remap), and a `vmem` watch on the mode
+word `0x640e1498` (local `run24a.sh`). Card as in `run23A` (clone of
+`sd-18x.img`, Slot 2). Menu: XAVC S 4K, 24p 60M, then Camera 1 →
+APS-C/Super 35mm → "APS-C S35 Shooting" = Manual and
+"APS-C S35 Shoot.: Manual" = On. MOVIE, 12 s of REC, STOP.
+
+[C] Measured:
+
+| State | Request (`0x63933290` r0, flag) | Driver mode | Table column | FE records | SGC0 register |
+| --- | --- | --- | --- | --- | --- |
+| Photo live view, APS-C off | 0x03, flag 0 | 0x03 | 7 | 17 | `0x01a30b2b` |
+| Live view after APS-C on | 0x03, flag 1 → remap | 0x31 | 9 | (not checked) | `0x020c08ef` (H525/V2288) |
+| 4K 24p REC, APS-C on | 0x4d, flag 1 (from `0x63933c62`) | 0x4d | 16 | 16 / 18 | `0x01c619c7` (H455/V6600 = 2 × 3300) |
+
+- [C] The flag on the request is 1 once APS-C is on, and the remap runs
+  for every request (`0x63d42290` sees 0x03 and 0x4d; 0x4d maps to itself).
+- [C] In REC the FE reader alternates between records 16 and 18, as the
+  selector table predicts, instead of 10 and 26 for full-frame 4K 24p.
+- [C] The 4K request arrives already as 0x4d from the selector path at
+  `0x63933c62` (`r0` = the selector's second argument). That argument comes
+  from `0x63937a30`, which reads the code from `[[obj + 0xc] + 4]` (or
+  `+ 0x18` when bit 7 of `[[obj + 8] + 0x68a]` is set). So the 4K codes
+  are prepared in a settings object, not chosen by the selector's
+  constants.
+- [S] `0x63937a30` ends with an override: if the word at
+  `0x6433aa40 + 0x10` is non-zero it replaces the code (`0x63937abc`). The
+  structure is zero in the image; its writer was not found (the other
+  users of the same GOT slot read bytes `+0x1`..`+0x2b`). Not watched in
+  this run.
+- [C] The emulator fault 8 s after STOP at `pc 0x639357b0` happens here
+  too, as in every 4K run.
+- [I] On this body Super 35 4K 24p runs the sensor at H455/V3300 per two
+  lines, the same as HD 24p, with the 1.5 crop vertical window (column 16)
+  and an FE window that outputs 2160 lines.
+
 ### Emulator-only tall window on the 4K 24p mode (2026-12-05, run `run23F`, patched)
 
 Purpose: check whether av-cam's own software accepts a stills-sized (3:2)
@@ -1738,20 +1856,26 @@ Nothing from these files is stored here.
      (photo LV 17, HD 12, 4K 24p 10/26, 4K 30p 2/20; see "Horizontal window:
      front-end records per mode"). The camera side picks the mode in the
      selector around `0x63933700`-`0x63934000` and hands it down through the
-     request block `0x64356498` (see "Who picks the driver mode"). Open: the
-     unit of the 4K record widths, the hardware block that receives the
-     record values, the full case table of the selector (values 0x21-0x2e,
-     0x40-0x43), S&Q (no mode dial in the emulator), and what the remaining
-     `0x0429`-`0x05d8` values do;
+     request block `0x64356498` (see "Who picks the driver mode"). The
+     driver ignores codes outside its 47-code list, the APS-C/Super 35
+     setting remaps codes through `0x63d42290` (4K → 0x4c/0x4d, column 16,
+     FE records 16/18; confirmed in `run24A`), and `0x637872c4` maps every
+     driver code to its FE record (see "Mode codes, the crop remap and the
+     FE record selector"). Open: who fills the movie code at
+     `[[obj + 0xc] + 4]`, the override word `0x6433aa40 + 0x10`, the meaning
+     of the FE sub-indices 10/25, the unit of the 4K record widths, the
+     hardware block that receives the record values, S&Q (no mode dial in
+     the emulator), and what the remaining `0x0429`-`0x05d8` values do;
    - the emulator-only tall-window run is done (`run23F`, preset `tall32`):
      av-cam takes a 6048×4064 FE window, the stills vertical window and VMAX
      3400 on the 4K 24p mode up to STOP. Next: a P2S probe to read the bank
      that is sent, and the stock 4K STOP fault at `0x639357b0`.
    - Block `+0x30` is the driver mode number (run22A-D); `+0x0a` (07/05/03)
      does not separate modes 18 and 19.
-2. Find the function that indexes the record table (`0x63e0a318 + n * 0x540`)
-   and map `n` to the movie/still modes; the `0xfc0bxxxx` writers are the first
-   candidates.
+2. The record table index is resolved statically (`0x637872c4`, see "Mode
+   codes, the crop remap and the FE record selector"). Next: the caller that
+   fills the sub-index (`req + 8`, 10 or 25) and the consumer of the copied
+   record.
 3. EE frame-rate words: watched in `run23G` (writes on live view, menu and
    REC; the block is copied every frame by `0x63ad2a88`/`0x63ad2a90`).
    Display Quality is disabled in the emulator, so the request stayed 0.
