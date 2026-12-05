@@ -290,6 +290,7 @@ void main() {
       ];
       expect(files('8.2.5.7'), [
         'MenuTouchFull.mod',
+        'Arrivederci.mod',
         'RearLcd60fps.mod',
         'OpenGateSensor.mod',
         'OpenGate32.mod',
@@ -332,12 +333,24 @@ void main() {
         t.pin('rear_lcd_60fps', '8.2.5.7')!.sha256,
         t.pin('rear_lcd_60fps', '8.2.6.0')!.sha256,
       );
-      // Controller ruling: Arrivederci stays on the computer, on every target.
-      for (final target in m.targets) {
-        final arri = target.pin('arrivederci', target.builds.first)!;
-        expect(arri.available, isFalse);
-        expect(arri.computerOnly, isTrue);
-        expect(arri.reason, startsWith('Computer only for now'));
+      // Arrivederci: the 8.2.5.7 file is the tone curve only (nothing saved in
+      // Backup.bin); the 8.2.6.0 and ILCE-6400A files keep their colour matrix
+      // and stay on the computer.
+      final arri8257 = t.pin('arrivederci', '8.2.5.7')!;
+      expect(arri8257.available, isTrue);
+      expect(arri8257.computerOnly, isFalse);
+      expect(arri8257.size, 1692);
+      expect(
+        arri8257.source!.label,
+        'mods/ilce_6400_8257/Arrivederci.mod @ fa9f5cc7',
+      );
+      for (final (target, build) in [
+        (t, '8.2.6.0'),
+        (m.forModel('ILCE-6400A')!, m.forModel('ILCE-6400A')!.builds.first),
+      ]) {
+        final arri = target.pin('arrivederci', build)!;
+        expect(arri.available, isFalse, reason: build);
+        expect(arri.reason, startsWith('Computer only for now'), reason: build);
       }
       final mtf = t.pin('menu_touch_full', '8.2.5.7')!;
       expect(mtf.sha256, _mtfSha);
@@ -601,20 +614,12 @@ void main() {
         expect(_ticked(tester, 'menu_touch_full'), isFalse);
         await _tapKey(tester, 'phoneMod-menu_touch_full');
         expect(_ticked(tester, 'menu_touch_full'), isTrue);
-        // What the phone cannot install is listed apart, each with why.
+        // Arrivederci's 8.2.5.7 file (tone curve only) can be ticked.
         expect(
           find.byKey(const ValueKey('phoneMod-arrivederci')),
-          findsNothing,
-        );
-        expect(
-          _inRow(
-            'arrivederci',
-            find.text(
-              'Keeps a setting after power-off: not on the phone yet.',
-            ),
-          ),
           findsOneWidget,
         );
+        // What the phone cannot install is listed apart, each with why.
         expect(
           _inRow(
             'mods_tab_look',
