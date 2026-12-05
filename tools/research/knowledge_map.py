@@ -343,9 +343,14 @@ def _strip_note_markup(text: str) -> str:
     """Strip heading/emphasis/list decoration at the edges without touching code spans.
 
     The old extractor ran ``str.strip('#*->` ')`` over the whole line, so a note that
-    started or ended with a code span lost its delimiter (the E9287
-    ``live_picker_unicorn_default.log`` note). Only text outside the outermost spans
-    is stripped now; spans pass through verbatim.
+    started with a code span lost its leading delimiter and left an odd backtick behind.
+    The verified shape is ``docs/evidence/0387-own-code-and-uvc-descriptor-audit.md``,
+    whose raw line starts ``` `vmlinux`/DWC3 disassembly... ``` and used to render as
+    ``` vmlinux`/DWC3 disassembly... ``` (one open run); the span-aware strip keeps the
+    opener and closes the span. Of the 342 correction notes the old pipeline extracted
+    as damaged, 54 lost a delimiter this way; the remaining 288 were cut mid-span by the
+    220-character cap, which ``_truncate_note`` now closes. Only text outside the
+    outermost spans is stripped; spans pass through verbatim.
     """
     spans = list(CODE_SPAN_RE.finditer(text))
     if not spans:

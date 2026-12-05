@@ -295,12 +295,13 @@ class NoteStrippingTest(unittest.TestCase):
     """Span-safe edge stripping replaces ``str.strip('#*->` ')``."""
 
     def test_span_at_the_end_keeps_its_delimiter(self):
-        # The E9287 live_picker_unicorn_default.log case: supersession note ends in a span.
+        # A note ending in a span keeps both delimiters under the span-aware strip.
         note = "superseded by `logs/live_picker_unicorn_default.log`"
         self.assertEqual(note, km._strip_note_markup(note))
         self.assertEqual([], km._open_spans(note))
 
     def test_span_at_the_start_keeps_its_delimiter(self):
+        # The E0387 shape: a raw line starting with a code span (see knowledge_map.py).
         note = "`0x63ad396c` overrides the CC row"
         self.assertEqual(note, km._strip_note_markup("- " + note))
         self.assertEqual([], km._open_spans(km._strip_note_markup("- " + note)))
@@ -311,8 +312,13 @@ class NoteStrippingTest(unittest.TestCase):
         self.assertEqual("plain", km._strip_note_markup("- plain"))
 
     def test_positive_control_old_charset_would_break_the_span(self):
-        """The OLD strip charset leaves an odd backtick; the new code does not."""
-        note = "superseded by `logs/live_picker_unicorn_default.log`"
+        """When the strip charset reaches a delimiter itself, it leaves an odd backtick.
+
+        This is the control that the old ``strip('#*->` ')`` fails and the span-aware one
+        passes; the real-record shape it guards is a note whose first character is a
+        backtick (E0387), not the label-only note used above.
+        """
+        note = "`vmlinux`/DWC3 disassembly. This supersedes the earlier reading."
         old = km._one_line(note.strip("#*->` "))
         new = km._strip_note_markup(note)
         self.assertEqual(1, len(km._open_spans(old)), "the old behaviour must still be broken")
@@ -320,7 +326,7 @@ class NoteStrippingTest(unittest.TestCase):
         self.assertNotEqual(old, new)
 
     def test_note_that_is_one_whole_span_survives(self):
-        self.assertEqual("`E9287:run8`", km._strip_note_markup("- `E9287:run8`"))
+        self.assertEqual("`0x63ad396c`", km._strip_note_markup("- `0x63ad396c`"))
 
 
 class TruncateNoteTest(unittest.TestCase):
