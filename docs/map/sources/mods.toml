@@ -6,7 +6,7 @@
 area = "mods"
 title = "Mod Loader and firmware mods"
 scope = """
-Mod Loader v2 in QEMU and on cameras, command items, nested SMNU submenus, standalone SD auto-boot, the ILCE-6100 Picture Profile unlock and Mod Loader port, mod qualification, candidate 36-exposure film-roll tracking, the external ZV-E10 adapted menu, and the external ILCE-6000 (CXD90014) Mods menu rows (Look, PhotonBin 6MP)."""
+Mod Loader v2 in QEMU and on cameras, command items, nested SMNU submenus, standalone SD auto-boot, the ILCE-6100 Picture Profile unlock and Mod Loader port, mod qualification, candidate 36-exposure film-roll tracking, the external ZV-E10 adapted menu, the external ILCE-6000 (CXD90014) Mods menu rows (Look, PhotonBin 6MP), and the external RAM-only app runtime that runs ARC1 packages from the SD card inside im.elf."""
 evidence_span = "see record index"
 reviewed = "2026-12-02"
 records = [
@@ -41,6 +41,7 @@ records = [
   "external-slog3-ext-retail-200/*",
   "external-wifisync-retail-200/*",
   "external-a6000-mods/*",
+  "external-ram-app-runtime-retail-200/*",
   "E2766",
   "E2768",
   "E2770",
@@ -559,3 +560,89 @@ entities = ["mod.open-gate-32"]
 status = "verified-physical"
 text = "On one ILCE-6100 1.00, RAM-only via the Mod Manager, OpenGate32.mod 11291adf (ILCE-6100 build) passed its body check and applied every write. With the default 5.1K + Native 3:2 4K canvas (3240x2160), the camera stopped a 4K 24p recording within a second and saved no file, without restarting; the Anamorphic canvas (stock 3840x2160 encoder) and OFF recorded 4K 24p, and 1080p 59.94 with the mod ON matched OFF. The 3240x2160 canvas is the likely cause (not traced). 6K, Full-FOV and HD routing were not recorded."
 evidence = ["E9106"]
+
+[[entity]]
+id = "mod.ram-app-runtime"
+kind = "module"
+name = "External RAM-only app runtime (Arcade)"
+aliases = ["Arcade.mod", "Arcade 8.2.5.7", "ARC1 package", "RAM app runtime"]
+related = ["mod.loader-v2", "mod.wifisync", "mod.film-sims-live-picker"]
+summary = "Contributor's SMOD v2 mod (code not published) that runs position-independent ARC1 apps read from the SD card on one worker thread inside im.elf, draws into both OSD planes and gives everything back at exit; run on one ILCE-6400 8.2.5.7."
+
+[[claim]]
+id = "C42"
+entities = ["mod.ram-app-runtime", "mod.loader-v2"]
+status = "verified-physical"
+text = "On one ILCE-6400 8.2.5.7 the external RAM app runtime (builds fec6b5c9 and 75875f68) was switched ON 12 times on 2026-12-03/04 with no refusal. Each ON found OSD A/B as im.elf's own /dev/stream mappings (0x0e393000 and 0x0e879000 every time, three boots), checked MemFree + Inactive(file) against 11,696 kB, mapped a 256 KiB stack region and two 614,400 B buffers, and started one worker with a raw SYS_clone, which inherited SCHED_RR priority 1 and switched to SCHED_OTHER nice 10 on CPU 3 without error. The five Fsys entry points and WidgetSystem::sys_getInstance resolved by hash every time; libObj.so was mapped at 0x05a53000 in all three boots, the base of the live 8.2.5.7 session in the 8.2.5.7 patch notes, not the reference layout's 0x05d18000 that E9248 infers for the camera. The open/close GOT sleep hook went in at the 5 ONs of 2026-12-04 and was refused as busy at the 7 ONs of 2026-12-03 (open word 0x12a01f25, probably WiFiSync e88c78fd, run on the camera that day)."
+evidence = ["doc:external-ram-app-runtime-retail-200/README.md", "E9248:cp8", "doc:notes/ilce6400-fw200-8257-macos-patch-notes.md"]
+
+[[claim]]
+id = "C43"
+entities = ["mod.ram-app-runtime"]
+status = "verified-physical"
+text = "The runtime loaded 14 ARC1 packages from A:/Arcade through Sony's Fsys (read flag only) with 0 refusals and pkg_fails 0. An ARC1 package is a position-independent image with R_ARM_RELATIVE relocations only, loaded with its bss into a fresh RWX mapping, caches flushed on all four CPUs, given a fresh read-write arena and unmapped when it returns. pkg_start to pkg_init took 0.05-0.35 s for 67 KB to 1.8 MB images and 2.36 s for doomgeneric, whose init reads its WAD. Package budgets on 2026-12-04 were 26,472,448-28,344,320 B (available memory minus 16 MiB kept for Sony, the runtime's 1,456 KiB and the resident launcher). 8 packages returned to the launcher, 6 sessions ended by MENU held 800 ms and 6 by the launcher; all 9 logged OFFs wrote off_worker_gone. Fsys found 8.3 upper-case names; a path that is not on the card returned 0x80000041."
+evidence = ["doc:external-ram-app-runtime-retail-200/README.md"]
+
+[[claim]]
+id = "C44"
+entities = ["mod.ram-app-runtime"]
+status = "verified-physical"
+text = "Available memory (MemFree + Inactive(file)) at consecutive ONs of the runtime on 8.2.5.7 changed by +56 kB (Active(file) unchanged, AnonPages +12 kB) and by -64 kB (Active(file) +20 kB, AnonPages +8 kB). Between the first two ONs after a boot it fell by 8,452 kB while Active(file) rose by 7,732 kB and AnonPages by 940 kB (origin unknown). On 2026-12-03, without Active(file) in the log, it fell by 5,516 kB over 7 cycles. Every OFF logged off_worker_gone."
+evidence = ["doc:external-ram-app-runtime-retail-200/README.md"]
+
+[[claim]]
+id = "C45"
+entities = ["mod.ram-app-runtime"]
+status = "verified-physical"
+text = "Copying a whole 640x480 RGBA4444 frame into both OSD planes from inside im.elf cost 22.55 ms per frame with 4-byte stores (build fec6b5c9, 18,058 frames) and 8.95-9.36 ms with 32-byte LDM/STM blocks (build 75875f68; 14.67 ms in one 13 s launcher-only session). The two first sessions of 2026-12-04 ran at 29.9 and 28.3 frames per second against a 33 ms tick; the about 28 frames per second of the doomgeneric app is inferred from a session total."
+evidence = ["doc:external-ram-app-runtime-retail-200/README.md"]
+
+[[claim]]
+id = "C46"
+entities = ["mod.ram-app-runtime", "mod.loader-v2", "mod.film-sims-live-picker"]
+status = "verified-offline"
+text = "On 8.2.5.7 the runtime's input hook is Mod Loader v2's 12-byte jump at libObj.so 0x842598, the E0802 site (dynsym _ZN12EventManager4pushEP5Eventb 0x00842599, size 180; original bytes 2de9f04184b0044602af0846, which also occur at file offset 0x9c0808, so the site is identified by symbol and address). core.c calls a mod's on(1) after writing its hook, calls off before reverting, reverts only while the bytes still hold its own jump, keeps the mod's code mapped after OFF, and refuses a second mod on the same target (tgl_err 2): the runtime cannot be ON together with FilmSimulations or another EventManager::push mod. The sleep hook's words are im.elf GOT 0x14c20 (open) and 0x14cac (close), R_ARM_JUMP_SLOT, file value 0x8e58."
+evidence = ["doc:external-ram-app-runtime-retail-200/README.md", "E0822:filmsims", "E0802:bm-blockers"]
+
+[[claim]]
+id = "C47"
+entities = ["mod.ram-app-runtime"]
+status = "verified-offline"
+text = "The runtime build that ran on 2026-12-04 (75875f68, 29,304 B) has 175 svc sites using 23 system calls: exit, read, write, open, close, unlink, lseek, rename, mkdir, munmap, setpriority, clone, sched_getparam, sched_setscheduler, sched_getscheduler, nanosleep, prctl, mmap2, gettid, sched_setaffinity, sched_getaffinity, clock_gettime and cacheflush. The paths it opens are /proc/self/maps, /proc/meminfo, /proc/self/task/<tid>/comm, files under /tmp_bt/arcade and A:/Arcade/ (through Fsys, read flag); it contains no /dev string. The 2026-12-03 build fec6b5c9 is the same (159 svc sites, a subset of these calls without rename). The runtime's own stores outside its mappings are the OSD pixels and the two im.elf GOT words; Mod Loader writes the 12 hook bytes; its Fsys and WidgetSystem calls change Sony's state like any caller's. Apps were not scanned."
+evidence = ["doc:external-ram-app-runtime-retail-200/README.md"]
+
+[[claim]]
+id = "C48"
+entities = ["mod.ram-app-runtime"]
+status = "inference"
+text = "The hook sites were back after each OFF, though neither was read: the two im.elf GOT words because the next ON installed the sleep hook (suspend_hook 1 needs both words in libc, libpthread or im.elf code), 3 times on 2026-12-04; the 12 EventManager::push bytes because Mod Loader refuses ON (tgl_err 2) unless the target holds its original bytes and a failed revert keeps the mod enabled, and all 9 ONs that followed an OFF in the same boot reached the runtime's on(). Mod Loader's own log (/tmp_bt/mods/mod_loader.log) was not kept. The watchdog, memory-floor, sleep and OFF-during-app exits ran in simulation only."
+evidence = ["doc:external-ram-app-runtime-retail-200/README.md"]
+
+[[claim]]
+id = "C49"
+entities = ["mod.ram-app-runtime"]
+status = "inference"
+text = "An ARC1 app has no sandbox: it is native code in im.elf's address space and can call Sony functions, issue system calls and write any writable im.elf memory. A fault in an app is a fault in im.elf, and with exception.reboot=1 on the kernel command line a camera restart is expected; no app fault happened in the 12 recorded sessions. Swallowed key events are never freed by Sony (about 184 B each, estimated from the allocation path, not measured)."
+evidence = ["doc:external-ram-app-runtime-retail-200/README.md"]
+
+[[claim]]
+id = "C50"
+entities = ["mod.ram-app-runtime"]
+status = "inference"
+text = "The runtime leaks no memory between ONs: every OFF unmapped its mappings (off_worker_gone on camera; the same mapping list after 7 ON/OFF cycles in the contributor's simulation), the next-ON changes in one boot were +56 kB and -64 kB, and the drop after a boot is mostly Sony's file cache becoming active (91 % matched by Active(file)). The 940 kB AnonPages rise after that boot and the +12 kB in another pair are not attributed."
+evidence = ["doc:external-ram-app-runtime-retail-200/README.md"]
+
+[[hazard]]
+id = "H01"
+title = "Two mods on im.elf's open/close GOT words (WiFiSync and the external RAM app runtime)"
+effect = "WiFiSync on main saves another mod's hook found in these GOT words as its original, does not chain to it and writes it back at OFF. With the runtime ON first, the runtime's sleep stop never runs, and if the runtime goes OFF before WiFiSync, im.elf's open and close then run through the runtime's code, which Mod Loader keeps mapped. That order was not run. The runtime refuses busy words: on 2026-12-03 it backed off at 7 ONs, probably with WiFiSync ON first; the universal WiFiSync test build refused ON next to it on 2026-12-04."
+rule = "Never switch WiFiSync and the RAM app runtime ON together. A mod that takes these words must refuse a word that is neither the lazy stub nor an address in libc, libpthread or its own hook (pending PR #1220 makes WiFiSync do this)."
+evidence = ["doc:external-ram-app-runtime-retail-200/README.md"]
+
+[[frontier]]
+id = "F03"
+title = "One RAM app contract across bodies and builds, with more memory per app"
+state = "open"
+entities = ["mod.ram-app-runtime", "mod.loader-v2"]
+evidence = ["doc:external-ram-app-runtime-retail-200/README.md"]
+next = "The runtime ran only on one ILCE-6400 8.2.5.7. Run its built 8.2.6.0 package and an ILCE-6400A target; read the 12 EventManager::push bytes and the two im.elf GOT words before ON and after OFF with read-only debugger reads; exercise the watchdog, memory-floor, sleep and OFF-during-app exits on the camera; measure how much more than the 25-26 MiB arena left by the runtime's 16 MiB reserve an app can use with Sony running (Sony's DMM units or a larger Linux memory were only studied offline); run the pthread_create worker before any GPU (SMAPH-S30) use."

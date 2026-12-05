@@ -55,6 +55,12 @@ snapshot or its recorded test count.
   library identities, hook site and Fsys entry points re-read from the updater, default
   package byte-identical, Unicorn packaging checks on the retail `libmpr.so`. Built
   offline, not run on a camera.
+- [ILCE-6400 retail FW 2.00 RAM-only app runtime receipt, 2026-12-02/04](external-ram-app-runtime-retail-200/README.md):
+  how a self-contained runtime loaded by Mod Loader v2 starts position-independent `ARC1` apps
+  from the SD card inside `im.elf`, what they reach (both OSD planes, swallowed keys, read-only
+  Fsys, one worker thread, an arena of about 25–27 MiB) and how it exits and gives memory back;
+  12 ON sessions and 14 app launches on one physical `8.2.5.7` body, page cache reclaimed under
+  load. Shares `im.elf`'s open/close GOT words with WiFiSync. Runtime code not included.
 - [ILCE-7C USB IDs receipt, 2026-11-21](external-ilce7c-usb-ids/README.md):
   external contributor (`mavanha`, Issue #60) `pmca` MSC `model_code` (`0032852231`)
   and Windows PnP USB PIDs (`054C:0D29`, `0D2A`, `0D2B`, `0DE6`, `bcdDevice 0x0200`)
