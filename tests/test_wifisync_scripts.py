@@ -155,8 +155,9 @@ class WifiSyncScriptTest(unittest.TestCase):
                 self.assertLessEqual(end, readable, f"{key}= ends at byte {end}, the mod reads {readable}")
                 # And the mod knows the key (wl_reg_on= is read by the pin scan).
                 self.assertTrue(f'"{key}"' in core or f'"{key}"' in pin or f'"{key}="' in pin, key)
-        # BLE provisioning is off unless the owner turns it on.
-        self.assertIn(b"\n#ble_prov=0\n", data)
+        # BLE provisioning is off unless the owner turns it on. A Windows
+        # checkout may turn the file's line ends into CRLF.
+        self.assertRegex(data, re.compile(rb"^#ble_prov=0\r?$", re.M))
 
 
 class WifiSyncAdapterLifecycleTest(unittest.TestCase):
