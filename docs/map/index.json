@@ -3443,6 +3443,31 @@
       ],
       "inactive_claims": []
     },
+    "ui.camera-language": {
+      "area": "menu-touch-ui",
+      "name": "Camera UI language (backup 0x01070076, LkmLanguage)",
+      "kind": "field",
+      "address": null,
+      "aliases": [
+        "0x01070076",
+        "LkmLanguage",
+        "LkmLanguageIF::GetMode",
+        "LkmLanguageIF::SetMode",
+        "LkmLanguageIF::Create",
+        "SetupLanguage",
+        "isSetLangEnglish"
+      ],
+      "anchor": "menu-touch-ui.md#ui-camera-language",
+      "active_claims": [
+        "C23",
+        "C24",
+        "C25",
+        "C26",
+        "C27",
+        "C28"
+      ],
+      "inactive_claims": []
+    },
     "mod.loader-v2": {
       "area": "mods",
       "name": "Mod Loader v2",
@@ -45648,6 +45673,54 @@
         "file": "external-a6000-emulator/README.md"
       },
       {
+        "area": "menu-touch-ui",
+        "kind": "claim",
+        "id": "C23",
+        "file": "external-camera-ui-language-retail-200/README.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "menu-touch-ui",
+        "kind": "claim",
+        "id": "C24",
+        "file": "external-camera-ui-language-retail-200/README.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "menu-touch-ui",
+        "kind": "claim",
+        "id": "C25",
+        "file": "external-camera-ui-language-retail-200/README.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "menu-touch-ui",
+        "kind": "claim",
+        "id": "C26",
+        "file": "external-camera-ui-language-retail-200/README.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "menu-touch-ui",
+        "kind": "claim",
+        "id": "C27",
+        "file": "external-camera-ui-language-retail-200/README.md",
+        "status": "inference"
+      },
+      {
+        "area": "menu-touch-ui",
+        "kind": "claim",
+        "id": "C28",
+        "file": "external-camera-ui-language-retail-200/README.md",
+        "status": "open"
+      },
+      {
+        "area": "menu-touch-ui",
+        "kind": "frontier",
+        "id": "F03",
+        "file": "external-camera-ui-language-retail-200/README.md"
+      },
+      {
         "area": "mods",
         "kind": "claim",
         "id": "C07",
@@ -53794,6 +53867,9 @@
     ],
     "external-bitrate-boost-retail-200/README.md": [
       "mods"
+    ],
+    "external-camera-ui-language-retail-200/README.md": [
+      "menu-touch-ui"
     ],
     "external-dcv-soft-retail-200/README.md": [
       "mods"
