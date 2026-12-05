@@ -1557,6 +1557,54 @@ S&Q was not measured. S&Q is a mode-dial position on this body, and the
 Exposure Mode" is greyed out. Open: a dial input for the emulator, or
 reaching the S&Q request codes another way.
 
+### Emulator-only tall window on the 4K 24p mode (2026-12-05, run `run23F`, patched)
+
+Purpose: check whether av-cam's own software accepts a stills-sized (3:2)
+window on a movie mode. Only the run-dir copy of `av-cam.bin` is patched
+(`run.sh AVCAM_WINDOW_PATCH=tall32`, new tool
+`tools/research/avcam_a7m3_window_patch.py`). The emulated sensor and FE do
+not check their registers, so this says nothing about the real sensor or
+about real pixel throughput.
+
+Preset `tall32` (receipt `window-patch.json`, output SHA-256 `e1c5b72c…`):
+- per-mode table column 14 (4K 24p) takes the stills values of column 0:
+  `0x0728`/`0x072a` = 59/2021 (was 373/1706) and `0x002c`/`0x002e` = 0/21
+  (was 4/17);
+- FE records 10 and 26 take the four window descriptors of record 4
+  (6048×4064 read, 6000×4000 out; were 3168/3200×3426);
+- `rt_t18` mode 28 VMAX 2860 → 3400 (×1.19, for about 4042/3412 more
+  rows; about 20.2 fps instead of 23.976).
+
+Run: cold boot, SD in Slot 2, XAVC S 4K 24p 60M, MOVIE 12 s, STOP. Probes
+as `run23A`.
+
+[C] Results:
+- the driver goes to mode 0x1f as in the stock run, and the SGC0 timing
+  register gets `0x020c1a8f` (H 525, 6800 lines = 2 × 3400). Stock
+  `run23A` gives `0x020c1657` (5720 lines = 2 × 2860). So SGC0 counts 2 ×
+  VMAX lines on this mode;
+- the patched FE records 10/26 are read every frame by the same readers as
+  in `run23A`;
+- the UI enters REC (counter 0:00, as in every stock run of this
+  emulator). The log shows no new error between MOVIE and STOP;
+- 8 s after STOP, av-cam faults at `pc 0x639357b0` (page domain fault at
+  address 0, task `liro-kliro_101`). The same fault, at the same pc, ends
+  the stock 4K runs `run22B`, `run23A` and `run23B`. It does not appear in
+  the HD/AVCHD runs `run23C`-`run23E`. It is an emulator-side 4K STOP fault,
+  not caused by the patch. It is probably what lies behind "the UI stops
+  responding after STOP" on 4K.
+
+[I] Reading: on the emulator, av-cam's mode, timing and FE-record path
+takes a 6048×4064 window and a longer frame on the 4K 24p mode without any
+software check firing before STOP. This is a necessary condition for an
+open-gate movie mode, not a sufficient one. Still unchecked:
+- the real sensor (column 14 with a stills vertical window, and the
+  `0x0001` mode byte 0x16 that may still fix the horizontal readout);
+- the real FE, ISP, resizer and encoder buffer sizes (this emulator runs
+  the codec as a high-level model with no real pixels);
+- the P2S bank actually sent (no P2S probe in `run23F`; the table copy is
+  deterministic, see "The per-mode register table").
+
 ## Next boundary
 
 1. Mode 19 is observed on SGC0, stock (`run18A`) and patched (`run18C`). On
@@ -1588,8 +1636,10 @@ reaching the S&Q request codes another way.
      record values, the full case table of the selector (values 0x21-0x2e,
      0x40-0x43), S&Q (no mode dial in the emulator), and what the remaining
      `0x0429`-`0x05d8` values do;
-   - repeat with a taller-window candidate (VMAX 4064 plus window registers)
-     only as an emulator experiment; the emulated sensor does not check them.
+   - the emulator-only tall-window run is done (`run23F`, preset `tall32`):
+     av-cam takes a 6048×4064 FE window, the stills vertical window and VMAX
+     3400 on the 4K 24p mode up to STOP. Next: a P2S probe to read the bank
+     that is sent, and the stock 4K STOP fault at `0x639357b0`.
    - Block `+0x30` is the driver mode number (run22A-D); `+0x0a` (07/05/03)
      does not separate modes 18 and 19.
 2. Find the function that indexes the record table (`0x63e0a318 + n * 0x540`)
