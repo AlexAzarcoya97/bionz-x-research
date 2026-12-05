@@ -340,6 +340,10 @@ void main() {
       expect(arri8257.available, isTrue);
       expect(arri8257.computerOnly, isFalse);
       expect(arri8257.size, 1692);
+      // Its own warning replaces the catalog's (colour matrix in Backup.bin).
+      expect(arri8257.warning, startsWith('Tone curve only on 8.2.5.7'));
+      expect(t.pin('arrivederci', '8.2.6.0')!.warning, isNull);
+      expect(t.pin('menu_touch_full', '8.2.5.7')!.warning, isNull);
       expect(
         arri8257.source!.label,
         'mods/ilce_6400_8257/Arrivederci.mod @ fa9f5cc7',
@@ -614,11 +618,30 @@ void main() {
         expect(_ticked(tester, 'menu_touch_full'), isFalse);
         await _tapKey(tester, 'phoneMod-menu_touch_full');
         expect(_ticked(tester, 'menu_touch_full'), isTrue);
-        // Arrivederci's 8.2.5.7 file (tone curve only) can be ticked.
+        // Arrivederci's 8.2.5.7 file (tone curve only) can be ticked, and its
+        // sheet gives this file's warning, not the colour-matrix one.
         expect(
           find.byKey(const ValueKey('phoneMod-arrivederci')),
           findsOneWidget,
         );
+        await _openSheet(tester, 'arrivederci');
+        expect(
+          _inSheet(
+            'arrivederci',
+            find.textContaining('it changes the tone curve only'),
+          ),
+          findsOneWidget,
+        );
+        expect(
+          _inSheet(
+            'arrivederci',
+            find.text(
+              'For S-Log3 video. Switch it off before power-off, or its colors stay saved.',
+            ),
+          ),
+          findsNothing,
+        );
+        await _dismiss(tester);
         // What the phone cannot install is listed apart, each with why.
         expect(
           _inRow(

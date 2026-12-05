@@ -176,8 +176,8 @@ def _repo(path: str, commit: str = REPO_COMMIT) -> dict[str, str]:
 
 
 def _pin(filename: str, size: int, sha256: str, smod_version: int, version: str, source: dict[str, str],
-         note: str | None = None):
-    return {
+         note: str | None = None, warning: str | None = None):
+    pin = {
         "filename": filename,
         "size": size,
         "sha256": sha256,
@@ -186,6 +186,11 @@ def _pin(filename: str, size: int, sha256: str, smod_version: int, version: str,
         "source": source,
         "note": note,
     }
+    # Only for a file whose risk differs from the catalog's per-mod warning: it replaces
+    # that warning for this build (phone_mods.json "warning" on the file).
+    if warning is not None:
+        pin["warning"] = warning
+    return pin
 
 
 def _bundled(path: str, size: int, sha256: str, smod_version: int, layout: str, note: str | None = None,
@@ -409,6 +414,12 @@ NOT_PUBLISHED[("ilce_6400a", "")]["arrivederci"] = ARRIVEDERCI_COMPUTER_ONLY
 # Arrivederci for build 8.2.5.7: the tone curve only (EC record 31), no colour matrix, no
 # sabin mounts, no CC tuning or RefAdr write, so a restart undoes it (mods/ilce_6400_8257/).
 # Commit that added the file (branch feat/arrivederci-8257; update it if that branch is rebased).
+# The catalog's Arrivederci warning (catalog.py) is about the colour matrix saved in Backup.bin;
+# it stays for 8.2.6.0 and the ILCE-6400A. This file writes no matrix, so its own warning says so.
+ARRI_8257_WARNING = (
+    f"Tone curve only on {BUILD_8257}: no colour matrix, nothing is saved at power-off, and a restart "
+    "returns to stock. Turn Arrivederci OFF in camera MENU -> Mods before recording normal footage."
+)
 ARRI_8257_COMMIT = "fa9f5cc734aca3a97f1234f50a12d762bca55ff3"
 PINS[("ilce_6400", BUILD_8257)]["arrivederci"] = _pin(
     "Arrivederci.mod", 1_692, "a34256b880d2d798d33e3c2765c665149490764e85bb62ee996091a9d2b0ca13", 2,
@@ -420,6 +431,7 @@ PINS[("ilce_6400", BUILD_8257)]["arrivederci"] = _pin(
         f"ilce_6400_8257, checked offline in Unicorn and in the {BUILD_8257} emulator (ON, OFF, ON). "
         "Not run on a camera yet."
     ),
+    warning=ARRI_8257_WARNING,
 )
 
 _PACKAGE = "_phone_mods_source"
@@ -513,6 +525,7 @@ def build_manifest() -> dict[str, object]:
                         "source": pin["source"],
                         "note": pin["note"],
                         "reason": None,
+                        **({"warning": pin["warning"]} if "warning" in pin else {}),
                     })
                 else:
                     files.append({"build": build, "available": False, "reason": NOT_PUBLISHED[(target_id, build)][spec.id]})
@@ -565,7 +578,9 @@ def catalog_view(manifest: dict[str, object], target_id: str, build: str | None)
         else:
             reason = f and f["reason"]
         out.append({
-            **{k: m[k] for k in ("id", "filename", "title", "exclusive_group", "requires_ack", "warning")},
+            **{k: m[k] for k in ("id", "filename", "title", "exclusive_group", "requires_ack")},
+            # A file's own warning replaces the catalog's for that build.
+            "warning": (f.get("warning") if available else None) or m["warning"],
             "available": available,
             "reason": reason,
             "asset": f["asset"] if available else None,

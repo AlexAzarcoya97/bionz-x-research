@@ -65,6 +65,9 @@ class PhoneModCatalogTest {
             Artifact("ilce_6400-8.2.5.7/Arrivederci.mod", 1692, "a34256b880d2d798d33e3c2765c665149490764e85bb62ee996091a9d2b0ca13"),
             catalog.byId("arrivederci")!!.artifact,
         )
+        // Its own warning replaces the catalog's colour-matrix one for this build.
+        assertTrue(catalog.byId("arrivederci")!!.warning!!.startsWith("Tone curve only on 8.2.5.7"))
+        assertTrue(catalog.byId("arrivederci")!!.requiresAck)
         // RearLcd60fps: the 8.2.6.0 file, its hook and calls checked on 8.2.5.7 (same offsets and code).
         assertEquals(
             Artifact("ilce_6400-8.2.5.7/RearLcd60fps.mod", 768, "7767a887ffed98217d99fe7a6b7701a7e33bca2c299e7b2109c312700d3eb2af"),
@@ -102,6 +105,7 @@ class PhoneModCatalogTest {
         // The 8.2.6.0 Arrivederci keeps its colour matrix (saved in Backup.bin): computer only.
         assertFalse(c.byId("arrivederci")!!.available)
         assertTrue(c.byId("arrivederci")!!.reason!!.startsWith("Computer only for now"))
+        assertTrue(c.byId("arrivederci")!!.warning!!.contains("Backup.bin"))
         assertEquals(
             Artifact("ilce_6400-8.2.6.0/ModsTabLook.mod", 2000, "07a684c6c29e08b4001708b92cc10c4847a05ec8247f60859de5e8b110e05f15"),
             c.byId("mods_tab_look")!!.artifact,

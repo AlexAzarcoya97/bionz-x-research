@@ -26,7 +26,7 @@
      "filename": "Arrivederci.mod",
      "exclusive_group": "movie_slog3",
      "requires_ack": true,
-     "warning": "Turn Arrivederci OFF in camera MENU -> Mods before power-off (color matrix persists in Backup.bin).",
+     "warning": "Tone curve only on 8.2.5.7: no colour matrix, nothing is saved at power-off, and a restart returns to stock. Turn Arrivederci OFF in camera MENU -> Mods before recording normal footage.",
      "available": true,
      "unavailable_reason": null,
      "path": "mods/ilce_6400-8.2.5.7/Arrivederci.mod",
@@ -153,7 +153,7 @@
      "filename": "Arrivederci.mod",
      "exclusive_group": "movie_slog3",
      "requires_ack": true,
-     "warning": "Turn Arrivederci OFF in camera MENU -> Mods before power-off (color matrix persists in Backup.bin).",
+     "warning": "Tone curve only on 8.2.5.7: no colour matrix, nothing is saved at power-off, and a restart returns to stock. Turn Arrivederci OFF in camera MENU -> Mods before recording normal footage.",
      "available": true,
      "unavailable_reason": null,
      "path": "mods/ilce_6400-8.2.5.7/Arrivederci.mod",
@@ -308,7 +308,7 @@
      "filename": "Arrivederci.mod",
      "exclusive_group": "movie_slog3",
      "requires_ack": true,
-     "warning": "Turn Arrivederci OFF in camera MENU -> Mods before power-off (color matrix persists in Backup.bin).",
+     "warning": "Tone curve only on 8.2.5.7: no colour matrix, nothing is saved at power-off, and a restart returns to stock. Turn Arrivederci OFF in camera MENU -> Mods before recording normal footage.",
      "available": true,
      "unavailable_reason": null,
      "path": "mods/ilce_6400-8.2.5.7/Arrivederci.mod",
@@ -902,7 +902,7 @@
     "has_changes": true,
     "blocking_errors": [],
     "warnings": [
-     "Arrivederci (ARRI Classic Look): Turn Arrivederci OFF in camera MENU -> Mods before power-off (color matrix persists in Backup.bin).",
+     "Arrivederci (ARRI Classic Look): Tone curve only on 8.2.5.7: no colour matrix, nothing is saved at power-off, and a restart returns to stock. Turn Arrivederci OFF in camera MENU -> Mods before recording normal footage.",
      "Open Gate 3:2 (Sensor Stage): Emulator-verified (Unicorn + live sony-a6400 QEMU). Defaults to 5.1K True 4K (5064x3376 unbinned 3:2 in stock 16:9 container). Test this stage before Full. HD routing is experimental and off by default; a failing setting reboots the camera."
     ],
     "requires_confirmation": true,
@@ -910,7 +910,7 @@
      {
       "kind": "mod_warning",
       "title": "Arrivederci (ARRI Classic Look)",
-      "message": "Turn Arrivederci OFF in camera MENU -> Mods before power-off (color matrix persists in Backup.bin)."
+      "message": "Tone curve only on 8.2.5.7: no colour matrix, nothing is saved at power-off, and a restart returns to stock. Turn Arrivederci OFF in camera MENU -> Mods before recording normal footage."
      },
      {
       "kind": "mod_warning",
@@ -1030,14 +1030,14 @@
     "has_changes": true,
     "blocking_errors": [],
     "warnings": [
-     "Arrivederci (ARRI Classic Look): Turn Arrivederci OFF in camera MENU -> Mods before power-off (color matrix persists in Backup.bin)."
+     "Arrivederci (ARRI Classic Look): Tone curve only on 8.2.5.7: no colour matrix, nothing is saved at power-off, and a restart returns to stock. Turn Arrivederci OFF in camera MENU -> Mods before recording normal footage."
     ],
     "requires_confirmation": true,
     "confirmation_items": [
      {
       "kind": "mod_warning",
       "title": "Arrivederci (ARRI Classic Look)",
-      "message": "Turn Arrivederci OFF in camera MENU -> Mods before power-off (color matrix persists in Backup.bin)."
+      "message": "Tone curve only on 8.2.5.7: no colour matrix, nothing is saved at power-off, and a restart returns to stock. Turn Arrivederci OFF in camera MENU -> Mods before recording normal footage."
      }
     ],
     "needs_debugger_bootstrap": false,
@@ -1149,14 +1149,14 @@
     "has_changes": true,
     "blocking_errors": [],
     "warnings": [
-     "Arrivederci (ARRI Classic Look): Turn Arrivederci OFF in camera MENU -> Mods before power-off (color matrix persists in Backup.bin)."
+     "Arrivederci (ARRI Classic Look): Tone curve only on 8.2.5.7: no colour matrix, nothing is saved at power-off, and a restart returns to stock. Turn Arrivederci OFF in camera MENU -> Mods before recording normal footage."
     ],
     "requires_confirmation": true,
     "confirmation_items": [
      {
       "kind": "mod_warning",
       "title": "Arrivederci (ARRI Classic Look)",
-      "message": "Turn Arrivederci OFF in camera MENU -> Mods before power-off (color matrix persists in Backup.bin)."
+      "message": "Tone curve only on 8.2.5.7: no colour matrix, nothing is saved at power-off, and a restart returns to stock. Turn Arrivederci OFF in camera MENU -> Mods before recording normal footage."
      }
     ],
     "needs_debugger_bootstrap": false,
@@ -1214,14 +1214,14 @@
     "has_changes": true,
     "blocking_errors": [],
     "warnings": [
-     "Arrivederci (ARRI Classic Look): Turn Arrivederci OFF in camera MENU -> Mods before power-off (color matrix persists in Backup.bin)."
+     "Arrivederci (ARRI Classic Look): Tone curve only on 8.2.5.7: no colour matrix, nothing is saved at power-off, and a restart returns to stock. Turn Arrivederci OFF in camera MENU -> Mods before recording normal footage."
     ],
     "requires_confirmation": true,
     "confirmation_items": [
      {
       "kind": "mod_warning",
       "title": "Arrivederci (ARRI Classic Look)",
-      "message": "Turn Arrivederci OFF in camera MENU -> Mods before power-off (color matrix persists in Backup.bin)."
+      "message": "Tone curve only on 8.2.5.7: no colour matrix, nothing is saved at power-off, and a restart returns to stock. Turn Arrivederci OFF in camera MENU -> Mods before recording normal footage."
      }
     ],
     "needs_debugger_bootstrap": false,
@@ -1656,7 +1656,7 @@
      "Too many runtime mods enabled (3 > 2)."
     ],
     "warnings": [
-     "Arrivederci (ARRI Classic Look): Turn Arrivederci OFF in camera MENU -> Mods before power-off (color matrix persists in Backup.bin).",
+     "Arrivederci (ARRI Classic Look): Tone curve only on 8.2.5.7: no colour matrix, nothing is saved at power-off, and a restart returns to stock. Turn Arrivederci OFF in camera MENU -> Mods before recording normal footage.",
      "Open Gate 3:2 (5.1K / 6K / Full-FOV -> 3240x2160 + Submenu): Emulator-verified (Unicorn + live sony-a6400 QEMU). Defaults to 5.1K True 4K (5064x3376 -> 3240x2160 3:2). Verify Sensor Stage first. HD routing is experimental and off by default; a failing setting reboots the camera."
     ],
     "requires_confirmation": true,
@@ -1664,7 +1664,7 @@
      {
       "kind": "mod_warning",
       "title": "Arrivederci (ARRI Classic Look)",
-      "message": "Turn Arrivederci OFF in camera MENU -> Mods before power-off (color matrix persists in Backup.bin)."
+      "message": "Tone curve only on 8.2.5.7: no colour matrix, nothing is saved at power-off, and a restart returns to stock. Turn Arrivederci OFF in camera MENU -> Mods before recording normal footage."
      },
      {
       "kind": "mod_warning",
@@ -1731,7 +1731,7 @@
     "has_changes": true,
     "blocking_errors": [],
     "warnings": [
-     "Arrivederci (ARRI Classic Look): Turn Arrivederci OFF in camera MENU -> Mods before power-off (color matrix persists in Backup.bin).",
+     "Arrivederci (ARRI Classic Look): Tone curve only on 8.2.5.7: no colour matrix, nothing is saved at power-off, and a restart returns to stock. Turn Arrivederci OFF in camera MENU -> Mods before recording normal footage.",
      "Open Gate 3:2 (5.1K / 6K / Full-FOV -> 3240x2160 + Submenu): Emulator-verified (Unicorn + live sony-a6400 QEMU). Defaults to 5.1K True 4K (5064x3376 -> 3240x2160 3:2). Verify Sensor Stage first. HD routing is experimental and off by default; a failing setting reboots the camera."
     ],
     "requires_confirmation": true,
@@ -1739,7 +1739,7 @@
      {
       "kind": "mod_warning",
       "title": "Arrivederci (ARRI Classic Look)",
-      "message": "Turn Arrivederci OFF in camera MENU -> Mods before power-off (color matrix persists in Backup.bin)."
+      "message": "Tone curve only on 8.2.5.7: no colour matrix, nothing is saved at power-off, and a restart returns to stock. Turn Arrivederci OFF in camera MENU -> Mods before recording normal footage."
      },
      {
       "kind": "mod_warning",
