@@ -3370,7 +3370,8 @@
         "C10",
         "C11",
         "C12",
-        "C14"
+        "C14",
+        "C20"
       ],
       "inactive_claims": []
     },
@@ -3440,6 +3441,43 @@
       "anchor": "menu-touch-ui.md#ui-libobj-osd-overlay",
       "active_claims": [
         "C16"
+      ],
+      "inactive_claims": []
+    },
+    "ui.input-event-ids": {
+      "area": "menu-touch-ui",
+      "name": "Physical control event ids at EventManager::push (ILCE-6400 8.2.5.7)",
+      "kind": "field",
+      "address": null,
+      "aliases": [
+        "0x15010112",
+        "0x150102b2",
+        "0x15010322",
+        "0x150100f2",
+        "0x15010242",
+        "0x150102a2",
+        "0x1507003a",
+        "0x1507003b",
+        "0x1507004a",
+        "0x1507004b",
+        "0x17005004",
+        "0x17005005",
+        "0x15070320",
+        "KEY_TACT_FN",
+        "KEY_TACT_CUSTOM",
+        "KEY_TACT_DELETE",
+        "KEY_OTHER_WHEEL",
+        "KEY_OTHER_WHEEL2",
+        "KEY_REMOTE_FORMAT",
+        "0x1A00002E"
+      ],
+      "anchor": "menu-touch-ui.md#ui-input-event-ids",
+      "active_claims": [
+        "C18",
+        "C19",
+        "C20",
+        "C21",
+        "C22"
       ],
       "inactive_claims": []
     },
@@ -8700,6 +8738,13 @@
         "id": "C38",
         "file": "0084-live-hardware-touch-subsystem-and-input-event-architecture.md",
         "status": "verified-physical"
+      },
+      {
+        "area": "menu-touch-ui",
+        "kind": "claim",
+        "id": "C21",
+        "file": "0084-live-hardware-touch-subsystem-and-input-event-architecture.md",
+        "status": "verified-offline"
       }
     ],
     "E0085": [
@@ -8823,6 +8868,13 @@
         "area": "menu-touch-ui",
         "kind": "claim",
         "id": "C02",
+        "file": "0094-widget-system-singleton-and-layer-list.md",
+        "status": "verified-physical"
+      },
+      {
+        "area": "menu-touch-ui",
+        "kind": "claim",
+        "id": "C20",
         "file": "0094-widget-system-singleton-and-layer-list.md",
         "status": "verified-physical"
       }
@@ -9156,6 +9208,13 @@
         "area": "menu-touch-ui",
         "kind": "claim",
         "id": "C05",
+        "file": "0128-natural-touch-ui-thread-and-release-coordinate-trace.md",
+        "status": "verified-physical"
+      },
+      {
+        "area": "menu-touch-ui",
+        "kind": "claim",
+        "id": "C20",
         "file": "0128-natural-touch-ui-thread-and-release-coordinate-trace.md",
         "status": "verified-physical"
       }
@@ -15167,6 +15226,13 @@
     ],
     "E0573": [
       {
+        "area": "menu-touch-ui",
+        "kind": "claim",
+        "id": "C18",
+        "file": "0573-qemu-a6400-rear-panel-controls.md",
+        "status": "verified-physical"
+      },
+      {
         "area": "qemu-a6400",
         "kind": "claim",
         "id": "C09",
@@ -16112,6 +16178,13 @@
       }
     ],
     "E0650": [
+      {
+        "area": "menu-touch-ui",
+        "kind": "claim",
+        "id": "C18",
+        "file": "0650-qemu-virtual-media-gates.md",
+        "status": "verified-physical"
+      },
       {
         "area": "qemu-a6400",
         "kind": "claim",
@@ -18244,6 +18317,12 @@
     ],
     "E0820": [
       {
+        "area": "menu-touch-ui",
+        "kind": "hazard",
+        "id": "H01",
+        "file": "0820-qemu-pc-remote-0x9207-controls-and-remote-keypad.md"
+      },
+      {
         "area": "mods",
         "kind": "claim",
         "id": "C942",
@@ -18391,6 +18470,13 @@
       }
     ],
     "E0825": [
+      {
+        "area": "menu-touch-ui",
+        "kind": "claim",
+        "id": "C22",
+        "file": "0825-qemu-pc-remote-keypad-v3-wheel-dial-disp-c2-and-advertised-codes.md",
+        "status": "inference"
+      },
       {
         "area": "mods",
         "kind": "claim",
@@ -35936,6 +36022,33 @@
         "id": "C8512",
         "file": "8512-libobj-o1b-input-callbacks.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "menu-touch-ui",
+        "kind": "claim",
+        "id": "C19",
+        "file": "8512-libobj-o1b-input-callbacks.md",
+        "status": "verified-physical"
+      },
+      {
+        "area": "menu-touch-ui",
+        "kind": "claim",
+        "id": "C20",
+        "file": "8512-libobj-o1b-input-callbacks.md",
+        "status": "verified-physical"
+      },
+      {
+        "area": "menu-touch-ui",
+        "kind": "claim",
+        "id": "C22",
+        "file": "8512-libobj-o1b-input-callbacks.md",
+        "status": "inference"
+      },
+      {
+        "area": "menu-touch-ui",
+        "kind": "frontier",
+        "id": "F02",
+        "file": "8512-libobj-o1b-input-callbacks.md"
       }
     ],
     "E8514": [
@@ -36134,6 +36247,13 @@
         "id": "C8540",
         "file": "8540-libobj-wgtsys-layer-mouse.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "menu-touch-ui",
+        "kind": "claim",
+        "id": "C20",
+        "file": "8540-libobj-wgtsys-layer-mouse.md",
+        "status": "verified-physical"
       }
     ],
     "E8542": [
@@ -38278,6 +38398,20 @@
     ],
     "E9256": [
       {
+        "area": "menu-touch-ui",
+        "kind": "claim",
+        "id": "C18",
+        "file": "9256-cp13-hub-live-power-off-ids-and-cc-out-pointers.md",
+        "status": "verified-physical"
+      },
+      {
+        "area": "menu-touch-ui",
+        "kind": "claim",
+        "id": "C21",
+        "file": "9256-cp13-hub-live-power-off-ids-and-cc-out-pointers.md",
+        "status": "verified-offline"
+      },
+      {
         "area": "mods",
         "kind": "claim",
         "id": "C998",
@@ -38593,6 +38727,13 @@
       }
     ],
     "E9276": [
+      {
+        "area": "menu-touch-ui",
+        "kind": "claim",
+        "id": "C18",
+        "file": "9276-bm74-playback-ids-and-mode-dial-input-limit.md",
+        "status": "verified-physical"
+      },
       {
         "area": "mods",
         "kind": "claim",
@@ -45684,6 +45825,53 @@
         "kind": "hazard",
         "id": "H01",
         "file": "external-a6000-emulator/README.md"
+      },
+      {
+        "area": "menu-touch-ui",
+        "kind": "claim",
+        "id": "C18",
+        "file": "external-a6400-key-codes-retail-200/README.md",
+        "status": "verified-physical"
+      },
+      {
+        "area": "menu-touch-ui",
+        "kind": "claim",
+        "id": "C19",
+        "file": "external-a6400-key-codes-retail-200/README.md",
+        "status": "verified-physical"
+      },
+      {
+        "area": "menu-touch-ui",
+        "kind": "claim",
+        "id": "C20",
+        "file": "external-a6400-key-codes-retail-200/README.md",
+        "status": "verified-physical"
+      },
+      {
+        "area": "menu-touch-ui",
+        "kind": "claim",
+        "id": "C21",
+        "file": "external-a6400-key-codes-retail-200/README.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "menu-touch-ui",
+        "kind": "claim",
+        "id": "C22",
+        "file": "external-a6400-key-codes-retail-200/README.md",
+        "status": "inference"
+      },
+      {
+        "area": "menu-touch-ui",
+        "kind": "frontier",
+        "id": "F02",
+        "file": "external-a6400-key-codes-retail-200/README.md"
+      },
+      {
+        "area": "menu-touch-ui",
+        "kind": "hazard",
+        "id": "H01",
+        "file": "external-a6400-key-codes-retail-200/README.md"
       },
       {
         "area": "mods",
@@ -53839,6 +54027,9 @@
     ],
     "external-a6000-mods/README.md": [
       "mods"
+    ],
+    "external-a6400-key-codes-retail-200/README.md": [
+      "menu-touch-ui"
     ],
     "external-bitrate-boost-retail-200/README.md": [
       "mods"
