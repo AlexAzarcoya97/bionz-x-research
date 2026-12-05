@@ -66,6 +66,11 @@ snapshot or its recorded test count.
   touch down/up (`0x17005004`/`0x17005005`) logged on one physical body (`8.2.5.7`) by a RAM-only
   pass-through logger; each button id matches its `KEY_TACT_*` base in `viewUnified2.so`. Hazard:
   remote key `0x1A00002E` is `KEY_REMOTE_FORMAT`. Dial direction and notches per event not established.
+- [ILCE-6400 FW 2.00 and ILCE-6400A 1.01 camera UI language receipt, 2026-12-05](external-camera-ui-language-retail-200/README.md):
+  the menu language is backup id `0x01070076`, kept in RAM by libObj's `LkmLanguage` object and
+  returned by `LkmLanguageIF::GetMode()` as Sony's language number 0..35 (table tied to Sony's own
+  tables and strings); read contract for RAM-only mods with per-build offsets and 32-byte pins on
+  `8.2.5.7`, `8.2.6.0` and ILCE-6400A `8.2.7.6`. Offline only, not read on a camera.
 - [ILCE-7C USB IDs receipt, 2026-11-21](external-ilce7c-usb-ids/README.md):
   external contributor (`mavanha`, Issue #60) `pmca` MSC `model_code` (`0032852231`)
   and Windows PnP USB PIDs (`054C:0D29`, `0D2A`, `0D2B`, `0DE6`, `bcdDevice 0x0200`)
