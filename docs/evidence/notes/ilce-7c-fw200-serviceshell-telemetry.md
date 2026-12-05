@@ -2395,3 +2395,47 @@ FF      0 0 0 0 1 0 0 0
 
 44AB    0 0 1
 ```
+
+## Physical MMIO (`Senser readMemory`), `/proc/udm/*`, and `mlv2` Hashes
+
+### 1. Live Physical MMIO / XRAM Reads (`cam.readMemory`, 64 B each, first 32 B shown)
+- `GPIO` (`0xF2910000`): `11080100 00000000 00000000 00000000 dffc0000 00000000 00000000 00000000`
+  - `+0x00` (`00DIR`): `0x00010811`, `+0x10` (`00RDATA`): `0x0000fcdf` (matches `/proc/udm/gpio`)
+- `SGC` (`0xF3120200`): `01000000 00000000 00000000 01000000 01010100 00000000 00000000 00000000`
+- `VPH AIF59` (`0xF3441300`): `02000000 00000080 12000400 00000000 00e8b022 00000000 00000000 0b2a0000`
+- `DMP SMAPH-S30` (`0xF1000000`): `00000b00 00000000 00000000 00000000 40240604 40500704 00000000 00000000`
+- `fe_xram` (`0xFE5F0000`): `21000586 24034503 7215880d 60b42f40 389a5a0e ea05b4f2 e115076c 3ef04f00`
+
+### 2. `mlv2` (`a7c_layout.py`) FW 2.00 Binary Identity
+- `/usr/lib/libtestcmd.so`: `10,080 B`, SHA-256 `ebd2afaab57d26a2e3d93637768a8bb2e0fd2467f4ccbcf27707b53a64545ad5` (matches `a7c_layout.py` `TESTCMD_SHA256`)
+- `/usr/bin/im.elf`: `23,172 B`, SHA-256 `fca372d437333271f5d21c880768c02a99509bcc2629e3ba00122fb7a9f716af` (matches `a7c_layout.py` `IM_ELF_SHA256`)
+- `/usr/lib/libObj.so`: `21,269,480 B` (Nov 14 2021)
+- `/usr/lib/viewUnified2.so`: `13,600,200 B` (Nov 14 2021)
+
+### 3. `/proc/udm/dmm_info`, `/proc/udm/ma_memspace_info`, `/proc/udm/gpio`
+```text
+---UDM_DMM_INFO---
+dmm is active.
+        dmm    ver    : Nov 15 2021(03:51:52)
+        config ver    : for ilc8g-astra          2020/11/11 10:32:26
+        mudule ver    : 0.0
+        load/now time : 1761f5 / 1188e84e (HZ=100)
+
+---UDM_MA_MEMSPACE---
+[Memspace info] ptr=0x60ad5520 name=[NULL]         uhdl=0x093d phys=0x22b48000 size=0x00096000 chunk=1   type=monolithic
+[Memspace info] ptr=0x69f71f60 name=[NULL]         uhdl=0x0f01 phys=0x22ab2000 size=0x00096000 chunk=1   type=monolithic
+[Memspace info] ptr=0x60ad8860 name=mpMemoryHeap2  uhdl=0x0421 phys=0x22712000 size=0x001a0000 chunk=104 type=malloc
+[Memspace info] ptr=0x60ad88e0 name=mpTextHeap     uhdl=0x0420 phys=0x228b2000 size=0x00200000 chunk=148 type=malloc
+[Memspace info] ptr=0x69ac72e0 name=mpMemoryHeap   uhdl=0x041f phys=0x22312000 size=0x00400000 chunk=4   type=malloc
+[Memspace info] ptr=0x69986f20 name=gl_common      uhdl=0x0419 phys=0x20312000 size=0x02000000 chunk=71  type=malloc
+
+---UDM_GPIO---
+00DIR   : 0x00010811 (0x00010010)   00RDATA : 0x0000fcdf   00IEN : 0x0000f7ee   00PORT : 0x0001ffff   00WDATA : 0x00000811
+01DIR   : 0x00000001                01RDATA : 0x0000002b   01IEN : 0x0000007e   01PORT : 0x0000007f   01WDATA : 0x00000001
+02DIR   : 0x00202880                02RDATA : 0x01a8c000   02IEN : 0x79dfd77f   02PORT : 0x01acfcac   02WDATA : 0x00200000
+03DIR   : 0x00000000                03RDATA : 0x00000000   03IEN : 0x00000000   03PORT : 0x00000000   03WDATA : 0x00000000
+04DIR   : 0x001ffc00                04RDATA : 0x00000000   04IEN : 0x00e003ff   04PORT : 0x00000000   04WDATA : 0x00000000
+05DIR   : 0x0044ea44                05RDATA : 0x00044f54   05IEN : 0x0fbbb5bb   05PORT : 0x0f444f54   05WDATA : 0x00044a44
+06DIR   : 0x00000008 (0x00000008)   06RDATA : 0x0000000c   06IEN : 0x00000007   06PORT : 0x0000000f   06WDATA : 0x00000008
+07DIR   : 0x0001effa (0x00000020)   07RDATA : 0x00010042   07IEN : 0x00000004   07PORT : 0x0001effe   07WDATA : 0x00010042
+```
