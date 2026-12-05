@@ -15,7 +15,7 @@ records = [
   "E0802:bm-blockers",
   "E9283:m4",
   "E9316:m4",
-  "E9317",
+  "E9317:filmsims",
   "E0822:filmsims",
   "E0823:film-sims",
   "E0575-E0577",
@@ -495,7 +495,7 @@ entities = ["mod.film-sims-live-picker", "mod.loader-v2"]
 status = "verified-offline"
 text = "FilmSimulations.mod (universal TGT1+LVT1, a6400/a6400_8257, LIVE_PUBLISH_FILM_POST_CFG 1) packs per-recipe [film_post] settings into film_post_cfg[21][4] via bionz-preset/bionz-cli/bionz-app and publishes /tmp_bt/mods/fuji_recipe_state.bin (FRC1, 32 B) for FilmPost.mod Follow mode; verified with Round-4 safety hardening across Unicorn (62/62 LivePicker, 9/9 FilmPost), Ubuntu Linux ptrace (test_mlv2_guard_host.py), and packaged sony-a6400 QEMU Follow-mode IPC (DSC00002.JPG 6000x4000, frs_follow 00000001 cfg=00000002, fp_jpg #0001, 0 faults). No physical camera or hardware /dev/mem run."
 evidence = ["E9316:m4",
-  "E9317", "E9283:m4"]
+  "E9317:filmsims", "E9283:m4"]
 
 [[claim]]
 id = "C39"

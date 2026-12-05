@@ -345,7 +345,8 @@ records = [
   "E7050",
   "E1888",
   "E1889",
-  "E1890",
+  "E1890:dual-axis",
+  "E1890:1a-abi",
   "E1891",
   "E1892",
   "E1893",
@@ -2577,7 +2578,7 @@ id = "C147"
 entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "A complete native geometry helper aligns two origins to multiples of four and their adjusted extents to multiples of sixteen. The 48 returns reproduce 528 ordered output stores."
-evidence = ["E1890"]
+evidence = ["E1890:dual-axis"]
 
 [[claim]]
 id = "C148"

@@ -219,11 +219,11 @@ class StatusSnapshot:
 
 STATUS_SNAPSHOT = StatusSnapshot(
     schema_version=1,
-    as_of="2026-12-03",
+    as_of="2026-12-04",
     latest=EvidenceRef(
-        evidence_id="E9557",
-        path="docs/evidence/9557-a6700-cp-static-census-local-model-batch-2-pipe-bit17-16-setters-remainder-tightened-verifier.md",
-        date="2026-12-03",
+        evidence_id="E9558",
+        path="docs/evidence/9558-viewunified2-v2b-hlg-moviereview-decompile.md",
+        date="2026-12-04",
         title="ILCE-6700 CP static census: local-model batch 2 decodes 22 more PIPE bits[17:16] setter functions; the Unicorn verifier now checks operations, call arguments and copy direction",
         demonstrated=(
             "In AP+CP co-sim with an assumed map-A overlay (the camera's own map-B value for Backup item 0x00FA006C) the real CP capsrv and "
