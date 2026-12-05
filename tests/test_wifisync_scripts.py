@@ -165,6 +165,28 @@ class WifiSyncAdapterLifecycleTest(unittest.TestCase):
         self.assertIn("ml_close(lfd);", worker)
         self.assertNotIn("ml_close(WS_STATE->listen_fd)", worker)
 
+    def test_sender_thread_waits_are_bounded(self) -> None:
+        # The sender (tx_thread_entry) runs on the worker stack mapping, not
+        # in the state Mod Loader v2 zeroes at every ON; every wait on it is
+        # bounded by the clock; a sender still holding the socket keeps it
+        # open; and the worker leaves a sender still running named in its file.
+        text = (MOD / "wifisync_mod.c").read_text(encoding="utf-8")
+        tx = text[text.index("static void tx_thread_entry(void)"):]
+        tx = tx[:tx.index("#else\n#define WS_TX_STUCK")]
+        self.assertNotIn("tx.stack", text)
+        self.assertIn("WS_STATE->worker_stack + WS_TX_STACK_TOP", tx)
+        self.assertIn("WS_STATE->session == session", tx)
+        # No unbounded wait loop on the busy flag is left.
+        self.assertNotIn("while (WS_STATE->tx.busy) {\n        ws_futex_wait", tx)
+        self.assertEqual(tx.count("while (WS_STATE->tx.busy)"), 1)          # tx_wait_idle only
+        self.assertIn("(uint32_t)(platform_now() - t0) >= cap_ms", tx)
+        self.assertIn("(uint32_t)(platform_now() - t0) < WS_TX_STOP_MS", tx)
+        worker = text[text.index("static void ws_worker(void)"):]
+        worker = worker[:worker.index("/* -------------------------------------------------------------- config */")]
+        self.assertIn("if (tx_flush_fd(fd) != WS_TX_STUCK) ml_close(fd);", worker)
+        self.assertIn("worker_mark(tx_left);", worker)
+        self.assertLess(worker.index("tx_stop();"), worker.index("tx_left = "))
+
     def test_state_region_is_word_aligned(self) -> None:
         # Declared as bytes, every WS_STATE field was read and written byte
         # by byte (ldrb/strb), so a word another thread writes could be seen
