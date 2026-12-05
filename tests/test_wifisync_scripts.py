@@ -180,10 +180,13 @@ class WifiSyncAdapterLifecycleTest(unittest.TestCase):
         text = (MOD / "wifisync_mod.c").read_text(encoding="utf-8")
         cold = text[text.index("static int ap_cold_start(void) {"):]
         cold = cold[:cold.index("\n}\n")]
+        # The STA attempt gets WS_STA_UP_CAP_MS, the AP after it what is left
+        # of WS_UP_CAP_MS: both together never exceed the one cap of before.
         fb = cold.index("ws_sta_fallback(&WS_STATE->srv, (uint32_t)rc)")
-        self.assertLess(cold.index('rc = run_ap("up");'), fb)
+        self.assertLess(cold.index('rc = run_ap_cap("up", WS_STA_UP_CAP_MS);'), fb)
         self.assertLess(fb, cold.index("write_effective_cfg(&WS_STATE->srv.cfg);"))
-        self.assertLess(cold.index("write_effective_cfg(&WS_STATE->srv.cfg);"), cold.rindex('rc = run_ap("up");'))
+        self.assertLess(cold.index("write_effective_cfg(&WS_STATE->srv.cfg);"), cold.index('rc = run_ap_cap("up", left);'))
+        self.assertIn("left = used < WS_UP_CAP_MS ? WS_UP_CAP_MS - used : 0u;", cold)
         self.assertLess(cold.index("if (rc == 0) {"), cold.index("ws_sta_joined(&WS_STATE->srv)"))
         # The suspend and dead-chip kills (SIGKILL by pidfile) include STA's DHCP client.
         kill = text[text.index("static void kill_daemons_cb(void *ctx)"):]
@@ -493,11 +496,11 @@ up; echo "rc=$?" >> "$T/calls"
 
     def test_sta_association_that_never_completes_fails_fast(self) -> None:
         # Before: logged sta_not_completed after 15 s and went on, `up ok sta
-        # ip=none` (rc 0). Now: 10 s, our daemons stopped, code 7 so the mod
+        # ip=none` (rc 0). Now: 8 s, our daemons stopped, code 7 so the mod
         # brings the normal AP up instead.
         rc, calls = self.run_up(wpa_starts=True, wpa_cli="SCANNING", cfg_text=self.STA_CFG, udhcpc_ip="")
         self.assertEqual(rc, 7)
-        self.assertEqual(calls.count("usleep 300000"), 34)          # 10 s in 300 ms steps
+        self.assertEqual(calls.count("usleep 300000"), 27)          # 8 s in 300 ms steps
         self.assertIn("kill 400", calls)                             # our wpa_supplicant stopped
         self.assertNotIn("udhcpc", calls)
         log = self.ap_log()
@@ -507,14 +510,14 @@ up; echo "rc=$?" >> "$T/calls"
     def test_sta_without_wpa_cli_unconfirmed_fails(self) -> None:
         rc, calls = self.run_up(wpa_starts=True, operstate="dormant", cfg_text=self.STA_CFG, udhcpc_ip="")
         self.assertEqual(rc, 7)
-        self.assertEqual(calls.count("usleep 300000"), 34)
+        self.assertEqual(calls.count("usleep 300000"), 27)
         self.assertIn("sta_failed association (no_wpa_cli, operstate dormant)", self.ap_log())
 
     def test_sta_without_an_address_fails_and_stops_udhcpc(self) -> None:
         rc, calls = self.run_up(wpa_starts=True, wpa_cli="COMPLETED", cfg_text=self.STA_CFG, udhcpc_ip="")
         self.assertEqual(rc, 8)
         self.assertIn("udhcpc", calls)
-        self.assertEqual(calls.count("usleep 200000"), 25)          # 5 s in 200 ms steps
+        self.assertEqual(calls.count("usleep 200000"), 10)          # 2 s in 200 ms steps
         self.assertIn("kill 500", calls)                             # the DHCP client stopped too
         self.assertIn("kill 400", calls)
         self.assertIn("sta_failed no_ip", self.ap_log())
@@ -529,15 +532,37 @@ up; echo "rc=$?" >> "$T/calls"
         self.assertIn("mode=sta", (self.root / "dir" / "ap.state").read_text(encoding="utf-8"))
 
     def test_sta_waits_fit_the_mods_cap(self) -> None:
-        # wlan0 (3 s) + association (10 s) + DHCP (5 s) + the one stop pause
-        # (1 s) stay well inside the mod's 30 s cap on `up`, leaving room for
-        # the commands themselves (each wl, wpa_cli and insmod takes time).
+        # The worst case of a STA `up` that fails, summed from the values in
+        # the script: wlan0, association, udhcpc in the foreground (-t tries
+        # of -T s before -b sends it to the background), the wait for its
+        # address and the one 1 s stop pause. It must leave room for the
+        # commands themselves (each wl, wpa_cli, insmod) inside the STA cap
+        # the mod uses, and the AP `up` that follows a fallback must fit in
+        # what is left of the 30 s.
+        import re
+
         text = SCRIPT.read_text(encoding="utf-8")
-        self.assertIn("retry_ms 3000 100 wlan_present", text)
-        self.assertIn("retry_ms 10000 300 ap_completed", text)
-        self.assertIn("retry_ms 10000 300 ap_seen", text)
-        self.assertIn('retry_ms 5000 200 test -s "$DIR/sta.ip"', text)
-        self.assertNotIn("retry_ms 15000", text)
+        sta = text[text.index('  if [ "$mode" = sta ]; then\n    ifconfig'):text.index('say "up ok sta')]
+        ap = text[text.index('say "up ok sta'):text.index('say "up ok $spec"')]
+        wlan = int(re.search(r"retry_ms (\d+) \d+ wlan_present", text).group(1))
+        assoc = [int(v) for v in re.findall(r"retry_ms (\d+) \d+ ap_(?:completed|seen)", sta)]
+        self.assertEqual(len(set(assoc)), 1, assoc)
+        tries = {(int(t), int(w)) for t, w in re.findall(r"udhcpc .*?-t (\d+) -T (\d+) .*?-b", sta)}
+        self.assertEqual(len(tries), 1, tries)
+        (t, w), = tries
+        dhcp_wait = int(re.search(r'retry_ms (\d+) \d+ test -s "\$DIR/sta.ip"', sta).group(1))
+        sta_worst = wlan + assoc[0] + t * w * 1000 + dhcp_wait + 1000
+        mod = (MOD / "wifisync_mod.c").read_text(encoding="utf-8")
+        up_cap = int(re.search(r"#define WS_UP_CAP_MS\s+(\d+)u", mod).group(1))
+        sta_cap = int(re.search(r"#define WS_STA_UP_CAP_MS\s+(\d+)u", mod).group(1))
+        min_left = int(re.search(r"#define WS_FALLBACK_MIN_MS\s+(\d+)u", mod).group(1))
+        self.assertEqual(up_cap, 30000)
+        self.assertLessEqual(sta_worst, sta_cap - 4000, f"STA sleeps {sta_worst} ms, cap {sta_cap} ms")
+        # The AP `up` after a fallback: wlan0 again (the driver is reloaded in
+        # AP mode) and the AP wait, in what the STA attempt can leave.
+        ap_wait = max(int(v) for v in re.findall(r"retry_ms (\d+) \d+ ap_(?:completed|seen)", ap))
+        self.assertLessEqual(wlan + ap_wait, up_cap - sta_cap)
+        self.assertLessEqual(min_left, up_cap - sta_cap)
 
     def bw_wl(self, cap: str = "0x7", set_while_up: bool = True, set_while_down: bool = True) -> str:
         """A `wl` like the chip's: every call recorded; `bw_cap 5g` answers
