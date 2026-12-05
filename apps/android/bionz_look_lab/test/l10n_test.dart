@@ -158,6 +158,37 @@ void main() {
     expect(card(sync: asked).filesWaiting, 29);
   });
 
+  test('without a card catalog, the state says what moves too', () {
+    // The owner's test of 04/12: a WiFiSync without a catalog, 259 photos
+    // in its queue after a restart, only previews coming.
+    SyncSnapshot queue({CardSyncProgress sync = const CardSyncProgress()}) =>
+        SyncSnapshot(
+          serviceRunning: true,
+          connectionState: 'Connected',
+          catalog: false,
+          queueLen: 259,
+          cardSync: sync,
+        );
+    expect(
+      en.cameraState(queue(sync: const CardSyncProgress(previewsLeft: 120))),
+      'Connected · getting previews',
+    );
+    expect(
+      en.cameraState(queue(sync: const CardSyncProgress(filesLeft: 2))),
+      'Connected · downloading 2 files',
+    );
+    expect(en.cameraState(queue()), 'Connected');
+    expect(queue().filesWaiting, 0, reason: 'previews are not files coming');
+    expect(
+      en.cardNoCatalog,
+      'This WiFiSync has no catalog: previews first, full files on request.',
+    );
+    expect(
+      fr.cardNeedsCatalog,
+      'Ces photos demandent la version de WiFiSync avec catalogue.',
+    );
+  });
+
   test('a real failure once the camera is reached is said plainly', () {
     final cases = {
       'write failed: ENOSPC (No space left on device)': (
@@ -223,24 +254,10 @@ void main() {
     String enHint(String camera) => en.emptyHintHome(camera, vowelOf(camera));
     String frHint(String camera) => fr.emptyHintHome(camera, vowelOf(camera));
     // The ILCE-6400's words, as before.
-    expect(
-      enHint('a6400'),
-      'Tap the camera card above to connect to the a6400 5 GHz hotspot.',
-    );
-    expect(
-      frHint('a6400'),
-      "Touchez la carte de l'appareil pour vous connecter au Wi-Fi 5 GHz "
-      "de l'a6400.",
-    );
-    expect(
-      enHint('a6400A'),
-      'Tap the camera card above to connect to the a6400A 5 GHz hotspot.',
-    );
-    expect(
-      frHint('ZV-E10'),
-      "Touchez la carte de l'appareil pour vous connecter au Wi-Fi 5 GHz "
-      'du ZV-E10.',
-    );
+    expect(enHint('a6400'), 'Tap the card to join the a6400 Wi-Fi.');
+    expect(frHint('a6400'), "Touchez la carte pour rejoindre le Wi-Fi de l'a6400.");
+    expect(enHint('a6400A'), 'Tap the card to join the a6400A Wi-Fi.');
+    expect(frHint('ZV-E10'), 'Touchez la carte pour rejoindre le Wi-Fi du ZV-E10.');
   });
 
   test('the language is saved through the app channel', () async {

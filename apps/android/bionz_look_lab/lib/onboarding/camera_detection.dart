@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 
 import '../l10n/l10n.dart';
 import '../ui/lab_widgets.dart';
-import '../ui/tokens.dart';
 import 'camera_catalog.dart';
 import 'camera_identity.dart';
 import 'setup_store.dart';
@@ -75,26 +74,17 @@ class CameraIdentityRow extends StatelessWidget {
         ? l.detectedNone
         : '${describeIdentity(l, detected)}\n'
               '${detectionSourceLabel(l, detected.source)}';
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
+    return RowGroup(
       children: [
-        RowGroup(
-          children: [
-            SettingRow(
-              title: camera.code,
-              subtitle: subtitle,
-              trailing: TextButton(
-                onPressed: setup == null
-                    ? null
-                    : () => setup.replay(from: SetupStep.camera),
-                child: Text(l.changeCamera),
-              ),
-            ),
-          ],
-        ),
-        Padding(
-          padding: const EdgeInsets.fromLTRB(Space.xxs, Space.xs, Space.xxs, 0),
-          child: Text(l.cameraReadNote, style: LabType.caption),
+        SettingRow(
+          title: camera.code,
+          subtitle: subtitle,
+          trailing: TextButton(
+            onPressed: setup == null
+                ? null
+                : () => setup.replay(from: SetupStep.camera),
+            child: Text(l.changeCamera),
+          ),
         ),
       ],
     );

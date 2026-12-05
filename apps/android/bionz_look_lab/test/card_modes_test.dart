@@ -94,8 +94,20 @@ void main() {
       );
     });
 
-    test('an older WiFiSync, and no camera yet', () {
+    test('a WiFiSync without a catalog, and no camera yet', () {
       expect(SyncSnapshot.fromMap({'cameraCatalog': 0}).catalog, isFalse);
+      SyncSnapshot connected(int catalog) => SyncSnapshot.fromMap({
+        'cameraCatalog': catalog,
+        'serviceRunning': true,
+        'connectionState': 'Connected',
+      });
+      expect(connected(0).queueOnly, isTrue);
+      expect(connected(1).queueOnly, isFalse);
+      expect(
+        SyncSnapshot.fromMap({'cameraCatalog': 0}).queueOnly,
+        isFalse,
+        reason: 'camera off: a request waits for it',
+      );
       expect(SyncSnapshot.fromMap({'cameraCatalog': -1}).catalog, isNull);
       expect(const SyncSnapshot().catalog, isNull);
       expect(const SyncSnapshot().downloadsPaused, isFalse);
@@ -124,6 +136,28 @@ void main() {
       expect(pair.bytesFor(CardPick.both), 33 * _mb);
       // One file: whatever the pick, that file.
       expect(photos[1].filesFor(CardPick.raw).single.name, 'DSC00002.JPG');
+    });
+
+    test('without a catalog, only the files the queue lists can come', () {
+      final photos = _photos([
+        {..._file(1, 'ARW'), 'queued': true},
+        _file(1, 'JPG'),
+        _file(2, 'ARW'),
+        _file(3, 'ARW', downloaded: true),
+      ]);
+      final pair = photos.firstWhere((p) => p.stem == 'DSC00001');
+      expect(pair.files.first.queued, isTrue);
+      expect(pair.files.last.queued, isFalse, reason: 'not said: not listed');
+      expect(pair.outOfQueue, isFalse);
+      expect(pair.inQueue.filesFor(CardPick.both).map((f) => f.name), [
+        'DSC00001.ARW',
+      ]);
+      expect(photos.firstWhere((p) => p.stem == 'DSC00002').outOfQueue, isTrue);
+      expect(
+        photos.firstWhere((p) => p.stem == 'DSC00003').outOfQueue,
+        isFalse,
+        reason: 'on the phone: nothing to download',
+      );
     });
 
     test('a file already on the phone is never asked for again', () {

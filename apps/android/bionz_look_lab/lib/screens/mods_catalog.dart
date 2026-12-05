@@ -524,6 +524,7 @@ Future<void> showModSheet(
 ) => showModalBottomSheet<void>(
   context: context,
   isScrollControlled: true,
+  useSafeArea: true,
   showDragHandle: true,
   builder: (ctx) => ListenableBuilder(
     listenable: controller,

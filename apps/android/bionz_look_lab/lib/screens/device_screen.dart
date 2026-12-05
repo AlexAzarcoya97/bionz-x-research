@@ -73,7 +73,6 @@ class _DeviceScreenState extends State<DeviceScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       body: SafeArea(
-        bottom: false,
         child: LayoutBuilder(
           builder: (ctx, c) =>
               c.maxWidth >= Breakpoints.wide ? _wide(c) : _single(c),

@@ -259,7 +259,7 @@ void main() {
     await _pump(tester, store: MemorySetupStore());
     await _openSetupAt(tester, 'install');
     expect(
-      find.textContaining('in both of its builds (8.2.6.0 and 8.2.5.7)'),
+      find.textContaining('firmware 2.00 (8.2.6.0 and 8.2.5.7)'),
       findsOneWidget,
     );
   });
@@ -308,9 +308,7 @@ void main() {
     await _openSetupAt(tester, 'install');
     expect(
       find.text(
-        'Over USB the camera now reads build 8.2.9.9; WiFiSync last ran on '
-        'build 8.2.6.0. WiFiSync is not made for build 8.2.9.9 yet: it will '
-        'not switch on.',
+        'The camera is on build 8.2.9.9 (WiFiSync: 8.2.6.0): WiFiSync won\'t switch on.',
       ),
       findsOneWidget,
     );

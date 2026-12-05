@@ -120,6 +120,12 @@ class SyncStore(context: Context) :
      * the CRC alone would download the whole card again); the row then takes
      * that folder ([adoptLegacyRow]), so it never counts for a second folder.
      *
+     * An entry of unknown folder whose CRC-32 the camera does not know yet
+     * (it lists its queue again without CRC-32 after a restart) counts with
+     * a row of the same name and size and the same date, both known: the
+     * size alone does not tell two photos apart (Sony's compressed RAWs of
+     * one body all have the same size).
+     *
      * [includeGone]: a photo deleted from the phone since (PhoneCopies) still
      * counts, so the camera's queue never sends it again on its own; false
      * where the card decides and a tap may fetch it again.
@@ -133,6 +139,11 @@ class SyncStore(context: Context) :
         if (entry.folder.isNotEmpty()) {
             if (sameFolderRowMatches(cameraId, entry, if (crcKnown) crc else null, onPhone)) return true
             if (adoptLegacyRow(cameraId, entry, if (crcKnown) crc else null, onPhone)) return true
+        } else if (!crcKnown && entry.mtime != 0L) {
+            return hasRow(
+                "camera_id = ? AND dcf_name = ? AND size_bytes = ? AND mtime = ? $onPhone",
+                arrayOf(cameraId, entry.name, entry.sizeBytes.toString(), entry.mtime.toString())
+            )
         }
         if (!crcKnown) return false
         // A camera that sends no folder (back to such a build included) cannot
@@ -363,6 +374,40 @@ class SyncStore(context: Context) :
             }
         }
         return out
+    }
+
+    /**
+     * The names [cameraId]'s photos were saved under on the phone, for the
+     * card's tiles and editor: a card file marked "on the phone" shows its
+     * phone copy, wherever it sits in the history. Copies deleted from the
+     * phone are left out; hidden ones stay (the file is still there).
+     */
+    @Synchronized
+    fun savedNames(cameraId: String): SavedNames {
+        val byFile = HashMap<String, String>()
+        readableDatabase.rawQuery(
+            "SELECT folder, dcf_name, size_bytes, shown_name FROM synced_files " +
+                "WHERE camera_id = ? AND gone = 0 ORDER BY synced_at_ms",
+            arrayOf(cameraId)
+        ).use { c ->
+            while (c.moveToNext()) {
+                // The newest copy of a file wins.
+                byFile[CardLedger.rowKey(c.getString(0), c.getString(1), c.getLong(2))] =
+                    c.getString(3).ifEmpty { c.getString(1) }
+            }
+        }
+        return SavedNames(byFile)
+    }
+
+    /** See [savedNames]. */
+    class SavedNames(private val byFile: Map<String, String>) {
+        /**
+         * The saved name of the card file [folder]/[name] of [sizeBytes]
+         * bytes; a copy saved before folders ("") stands for that name and
+         * size in any folder. null when the phone has none.
+         */
+        fun of(folder: String, name: String, sizeBytes: Long): String? =
+            byFile[CardLedger.rowKey(folder, name, sizeBytes)] ?: byFile[CardLedger.rowKey("", name, sizeBytes)]
     }
 
     /** Every saved photo with where it went, for PhoneCopies (hidden ones too: the card's mark needs them). */

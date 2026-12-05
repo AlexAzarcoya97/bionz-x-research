@@ -115,14 +115,14 @@ void main() {
     expect(find.text('Works with WiFiSync'), findsWidgets);
     expect(find.textContaining('8.2.6.0 and 8.2.5.7'), findsOneWidget);
     expect(
-      find.textContaining('build 8.2.5.7, including a sync'),
+      find.textContaining('ILCE-6400 (build 8.2.5.7)'),
       findsOneWidget,
     );
     expect(find.textContaining('not run on a camera yet'), findsNothing);
 
     await _tapText(tester, 'ZV-E10');
     expect(store.cameraModel, 'zv_e10');
-    expect(find.textContaining("can't send photos to the app"), findsOneWidget);
+    expect(find.textContaining("can't send photos yet"), findsOneWidget);
 
     // No WiFiSync to install: what works with it instead, then no camera
     // Wi-Fi and no sync permissions (6 steps, not 8).
@@ -130,7 +130,7 @@ void main() {
     expect(find.text('What works with the ZV-E10'), findsOneWidget);
     expect(find.text('Step 4 of 6'), findsOneWidget);
     expect(
-      find.textContaining('WiFiSync is not built for the ZV-E10'),
+      find.textContaining('no WiFiSync for the ZV-E10'),
       findsOneWidget,
     );
     expect(
@@ -226,8 +226,7 @@ void main() {
     await _next(tester, 2);
     expect(
       find.text(
-        'Photos come from WiFiSync, a mod that runs on the camera. So far '
-        'it is built for two cameras.',
+        'Photos come through WiFiSync, a camera mod (2 cameras so far).',
       ),
       findsOneWidget,
     );
@@ -237,7 +236,7 @@ void main() {
     );
     expect(find.text('Firmware 1.01, build 8.2.7.6.'), findsOneWidget);
     expect(
-      find.textContaining('For the ILCE-6400A (firmware 1.01, build 8.2.7.6)'),
+      find.textContaining('Other builds are tested off-camera only'),
       findsOneWidget,
     );
     // Every body with mods has WiFiSync now: no "Mods only" group.
@@ -279,8 +278,7 @@ void main() {
     expect(find.text('Step 4 of 8'), findsOneWidget);
     expect(
       find.text(
-        'On this camera, WiFiSync is made for firmware 1.01 (build 8.2.7.6). '
-        "Check the firmware version in the camera's menu.",
+        'WiFiSync is made for firmware 1.01 (8.2.7.6). Check it in the camera\'s menu.',
       ),
       findsOneWidget,
     );
@@ -289,8 +287,7 @@ void main() {
     // No Mod Loader for it on the phone: WiFiSync goes on from a computer.
     expect(
       find.text(
-        "From a computer, with the Mod Manager: the phone can't install mods "
-        'on your ILCE-6400A yet.',
+        'On your ILCE-6400A, mods install from a computer (Mod Manager).',
       ),
       findsOneWidget,
     );
@@ -305,8 +302,7 @@ void main() {
     expect(find.text('Step 8 of 8'), findsOneWidget);
     expect(
       find.text(
-        'Switch WiFiSync on in the camera, then start syncing. New shots '
-        'appear on Home within seconds.',
+        'Switch WiFiSync on in the camera, then start syncing.',
       ),
       findsOneWidget,
     );
@@ -324,18 +320,13 @@ void main() {
     await _next(tester, 3);
     expect(
       find.text(
-        'From the phone: in the Mods tab, tick “Photos to your phone over '
-        'Wi-Fi”, then tap Install. It goes away when you turn the camera off '
-        '(a restart removes it), so install it again next time. Or install it '
-        'from a computer.',
+        'Mods tab: tick “Photos to your phone over Wi-Fi”, then Install. Again after each camera power-off.',
       ),
       findsOneWidget,
     );
     expect(
       find.text(
-        'On this camera, WiFiSync is made for firmware 2.00, in both of its '
-        "builds (8.2.6.0 and 8.2.5.7). Check the firmware version in the "
-        "camera's menu.",
+        'WiFiSync is made for firmware 2.00 (8.2.6.0 and 8.2.5.7). Check it in the camera\'s menu.',
       ),
       findsOneWidget,
     );
@@ -354,9 +345,7 @@ void main() {
     expect(find.text('Step 4 of 6'), findsOneWidget);
     expect(
       find.text(
-        'WiFiSync, the mod that sends photos to the app, is built only for '
-        'these cameras so far: ILCE-6400 (firmware 2.00), ILCE-6400A '
-        '(firmware 1.01).',
+        'WiFiSync is built only for: ILCE-6400 (firmware 2.00), ILCE-6400A (firmware 1.01).',
       ),
       findsOneWidget,
     );
@@ -535,7 +524,7 @@ void main() {
     expect(find.textContaining('Connected to CAM-2'), findsOneWidget);
     bridge.link(CameraLinkState.notFound);
     await tester.pumpAndSettle();
-    expect(find.textContaining('CAM-2 was not found'), findsOneWidget);
+    expect(find.textContaining('CAM-2 not found'), findsOneWidget);
   });
 
   testWidgets('the Wi-Fi step can be set up later: nothing saved or joined', (
@@ -564,7 +553,7 @@ void main() {
     // The summary says it is left to do; there is nothing to sync yet.
     await _next(tester, 2);
     expect(find.text('To do later'), findsOneWidget);
-    expect(find.textContaining('connect it from Home'), findsOneWidget);
+    expect(find.textContaining('from Home once it is on'), findsOneWidget);
     expect(find.text('Start syncing'), findsNothing);
     await tester.tap(find.text('Open the app'));
     await tester.pumpAndSettle();
