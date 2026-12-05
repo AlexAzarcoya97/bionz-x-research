@@ -18,6 +18,8 @@ records = [
   "E0828:ilce-7c",
   "E9317:ilce-7c",
   "E9318:ilce-7c",
+  "notes/ilce-7c-fw200-serviceshell-telemetry.md",
+  "notes/ilce-7c-fw200-usb-and-sd-ground-truth.md",
 ]
 
 [[entity]]

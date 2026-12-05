@@ -4,7 +4,7 @@
 
 - **Scope:** The QEMU sony-a7c board for the ILCE-7C (CXD90045, four Cortex-A5) in emulators/qemu-a7c and emulators/qemu-a6400 (sony-a7c profile): live-view CamCore sequencing and ParamSet in av-cam, the S-Ele Refresh limit and its forced exception, the 0xF3040110 DRO/RCRAW stop-and-wait, IIF0 SGC3 (0xF3120410), VPH and front-end AIF busy bits, the SG raster clock, FW 2.03 bringup (fe_xram, PCIe SD card-detect, cakey_latch), and Mod Loader v2 core loading on this machine.
 - **Evidence span:** E0828, E9317-E9318; last reviewed 2026-12-04.
-- **Deep review:** 3 of 3 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 3 of 5 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -117,7 +117,7 @@ Current knowledge:
 
 - **C5** `OFFLINE` Mod Loader v2 core load hung the UI on the A7C because ml_flush_all pinned the thread to CPU 2, where av-cam's 0xF3040110 wait spun; MLV2_FLUSH_CPU_MASK 0x3 keeps the flush on CPUs 0-1, and submenus use the list relayout MLV2_MENU_REFRESH_OFF 0x7fada8 (FW 2.00) or 0x801688 (FW 2.03). QEMU only. ([E9318](../evidence/9318-ilce-7c-mod-loader-core-load-cpu-pin-and-menu-relayout.md), [E0828](../evidence/0828-ilce-7c-203-sony-a7c-bringup-and-phase3-boundaries.md))
 
-## Record index (3 files)
+## Record index (5 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -126,3 +126,5 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E0828](../evidence/0828-ilce-7c-203-sony-a7c-bringup-and-phase3-boundaries.md) | 2026-12-04 | ILCE-7C FW 2.03 QEMU (`sony-a7c`) Bringup, Offset Maps, and Phase 3 Boundaries | yes |  |
 | [E9317](../evidence/9317-ilce-7c-camcore-sequence-errors-and-s-ele-refresh-assert.md) | 2026-12-02 | ILCE-7C QEMU: why live view ended in the S-Ele Refresh assert, and four model fixes | yes |  |
 | [E9318](../evidence/9318-ilce-7c-mod-loader-core-load-cpu-pin-and-menu-relayout.md) | 2026-12-01 | ILCE-7C Mod Loader v2: core load hangs the UI on CPU 2, and submenus need the list relayout | yes |  |
+| [ilce-7c-fw200-serviceshell-telemetry.md](../evidence/notes/ilce-7c-fw200-serviceshell-telemetry.md) | 2026-12-05 | ILCE-7C (FW 2.00) Read-Only `serviceshell` Telemetry |  |  |
+| [ilce-7c-fw200-usb-and-sd-ground-truth.md](../evidence/notes/ilce-7c-fw200-usb-and-sd-ground-truth.md) | 2026-12-05 | ILCE-7C (FW 2.00) USB Descriptors and Ground-Truth SD Card Snapshot |  |  |
