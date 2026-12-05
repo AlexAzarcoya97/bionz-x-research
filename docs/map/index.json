@@ -3159,7 +3159,8 @@
       "aliases": [],
       "anchor": "l3-userspace.md#lib-viewunified2",
       "active_claims": [
-        "C1255"
+        "C1255",
+        "C8588"
       ],
       "inactive_claims": []
     },
@@ -45945,6 +45946,15 @@
         "status": "verified-offline"
       }
     ],
+    "E9560": [
+      {
+        "area": "l3-userspace",
+        "kind": "claim",
+        "id": "C8588",
+        "file": "9560-viewunified2-v2c-still-drive-wb-iso-decompile.md",
+        "status": "verified-offline"
+      }
+    ],
     "README": [
       {
         "area": "a6000-emulator",
@@ -54417,6 +54427,9 @@
     "9559-libobj-o2b-movie-bridges.md": [
       "l3-userspace"
 >>>>>>> 27f4ae4d (docs(libobj-map): O2B movie-path slice - promote six MprIf Enc*/Rec* bridges to DECOMPILED (E9559))
+    ],
+    "9560-viewunified2-v2c-still-drive-wb-iso-decompile.md": [
+      "l3-userspace"
     ],
     "cross_model/a6400-scalarwebapi-2026-11-20-transcript.jsonl": [
       "wifi-and-remote"

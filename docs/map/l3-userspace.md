@@ -4,7 +4,7 @@
 
 - **Scope:** Original Sony user-space processes (interpreter, linker, libc/NPTL, UIPC/OSAL, DMM, timers, GRM, GLES/Sugilite) executed under InterpreterProbe with explicit guest contracts.
 - **Evidence span:** see record index; last reviewed 2026-12-01.
-- **Deep review:** 14 of 168 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 14 of 169 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -229,6 +229,7 @@ Do not rely on:
 Current knowledge:
 
 - **C1255** `OFFLINE` In the updater 2.00 image, libObj.so (60ffd2b0...) loads viewUnified2.so (1e2867b6...) with dlopen("viewUnified2.so", 0x101) = RTLD_LAZY | RTLD_GLOBAL: the only file of nflasha15/nflasha7/nflasha3 besides viewUnified2.so that contains the name is libObj.so, which holds it once at 0xf24d04, referenced by no absolute word and, of 497 raw ldr/add-pc candidates, only by the straight-line pair 0x3fd7d4 ldr r0 / 0x3fd7da add r0, pc; 0x3fd7e4 bl 0x3fd6a0 passes r0 untouched, and the helper sets r1 with movw r1, #0x101 and calls the dlopen PLT entry 0x102930 at 0x3fd6b0. With E2752's im.elf scope (libObj.so opened with 0x101), viewUnified2.so's lookup order is im.elf's list, libObj.so's list, then its own (CautionConfig.so). tools/research/viewunified2_process_scope.py looks up all 1,639 undefined GLOBAL/WEAK imports there with E2752's glibc 2.11 match rules: 1,632 resolve (libObj.so 1,146, CautionConfig.so 388, libstdc++ 49, libc 24, libosal_uipc 7, libMWF 6, libm 5, libdl 3, libgcc_s 2, libbackup 1, libpthread 1); 471 equal E2741's rule on the library's own list, raise moves from libc.so.6 to libpthread.so.0 (im.elf's order), and the 1,160 others each have exactly one ET_DYN definer in the trees. Seven (__gmon_start__, _Jv_RegisterClasses and five Sony methods) have no definition anywhere. 1,630 imports and the V1A ABI item plt-rel-plt-abi move UNMAPPED -> LOCATED (ledger docs/viewunified2-map/process-scope-providers.jsonl, 2ce70f5d...); viewUnified2.so overall maturity 0.59 % -> 5.93 %. ([E2755](../evidence/2755-viewunified2-im-elf-process-scope-import-providers.md), [E2752](../evidence/2752-libmpr-im-elf-process-scope-import-providers.md), [E2741](../evidence/2741-libmpr-libobj-import-providers.md), [E0413](../evidence/0413-cxd90045-updater-mode-offline-analysis.md))
+- **C8588** `OFFLINE` Shard V2C (`docs/viewunified2-map/shards/V2C_still_drive_wb_iso.json`) reads eight viewUnified2.so still/drive/WB/ISO exports in full from the updater 2.00 image (`1e2867b6...`, 11,530,552 B, load base 0) and moves them `UNMAPPED -> DECOMPILED` (E9560): `CmnViewIsoDataMgr::isMfNR` 0x002c65b4 (18 B), `CmnViewStillAFSlectionStateMgr::setStateAFSelection` 0x003f50c8 (14 B), `setStateNormal` 0x003f50d6 (14 B), `isStateAFSelection` 0x003f5118 (20 B), `CmnViewBigModelUtil::isSimultaneousStillOn` 0x00419540 (40 B), `CmnViewIsoUtil::isAutoAct` 0x00438f40 (22 B), `CmnForUseMultipleViewStatus::getStillShootingStatus` 0x00411c4c (24 B) and `setViewIntervalShoot` 0x004120fc (24 B), 176 B total; all eight are Thumb (`dynsym` `st_value` odd) and decode exactly to their `dynsym` size. The shard function block moves `unmapped 57 -> 49`, `decompiled 0 -> 8`; V2C maturity 0.00 -> 7.87 % and overall 6.74 -> 6.79 %. No tag, ABI item, import or function outside V2C moves, and nothing is `SPEC_READY`: no original byte was executed. ([E9560](../evidence/9560-viewunified2-v2c-still-drive-wb-iso-decompile.md))
 
 ### <a id="lib-libmpr"></a>libmpr.so (MprIf / AviMMgr media library)
 
@@ -420,7 +421,7 @@ Current knowledge:
 
 - **C0812-2** `OFFLINE` Across ZV-E10 2.03, ILCE-6400 2.00, and ILCE-6400A 1.01, im.elf is ET_EXEC EM_ARM with e_flags = 0x05000002 (EABI5, EF_ARM_ABI_FLOAT_HARD clear) and .gnu.version_r requiring only GLIBC_2.4 and GCC_3.5 (plus OPENSSL_3.0.0 on ZV-E10 2.03 and ILCE-6400A 1.01). ([E0812](../evidence/0812-zve10-plugin-cxd90045-cross-body-contract-verification.md))
 
-## Record index (168 files)
+## Record index (169 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -593,4 +594,5 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E9005](../evidence/9005-rea-provider-limit-and-20ms-sites.md) | 2026-11-21 | REA deep analysis is unavailable for the ARM libObj on this host; the 20 ms constant has six libObj sites |  |  |
 | [E9006](../evidence/9006-captured-dmm-unit-4092e-authentic-osd-surface.md) | 2026-11-21 | Captured DMM unit 0x4092e is OSD A/B; an opt-in mapping opens the authentic 640x480 surface |  |  |
 | [E9559](../evidence/9559-libobj-o2b-movie-bridges.md) | 2026-12-04 | libObj.so O2B: the six `ObjMovieRecorderMprAcsr.cpp` encoder and recorder bridges |  |  |
+| [E9560](../evidence/9560-viewunified2-v2c-still-drive-wb-iso-decompile.md) | 2026-12-05 | viewUnified2.so V2C: eight still/drive/WB/ISO predicates and accessors read in full |  |  |
 | [2026-11-21-l3-osd-progress.md](../evidence/notes/2026-11-21-l3-osd-progress.md) | 2026-11-21 | L3 progress report - 2026-11-21 |  |  |
