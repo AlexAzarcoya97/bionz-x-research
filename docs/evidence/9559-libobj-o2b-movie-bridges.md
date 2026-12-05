@@ -14,9 +14,10 @@ imports `LOCATED -> DECOMPILED`:
 | `MprIf::RecStart` | `0x00103950` | `0x008f6218` | `0x008f6246` | `0x008f627c pop {r4,r5,r6,r7,pc}` |
 | `MprIf::RecStop` | `0x00102ccc` | `0x008f70b8` | `0x008f70fc` | `0x008f71ac pop.w {r4,r5,r6,r7,r8,sb,pc}` |
 
-The six PLT entries are `abi-tables.json` indices 0, 1940, 1975, 2174, 2194 and 2228,
-all resolving to `libmpr.so` (`07_contract.log` is not the source for these; the
-index/slot values are read from `docs/libobj-map/abi-tables.json`). Each caller row is
+The six PLT entries are `abi-tables.json` entries at lines 413, 2353, 2587, 2607, 2641
+and 2388 of that file (EncOpen index 0, EncStart index 1940, EncStop index 2174,
+EncClose index 2194, RecStart index 2228, RecStop index 1975), each carrying
+`"provider": "libmpr.so"`. Each caller row is
 one `.ARM.exidx` row, decoded from its start to its last instruction, and the totals
 are 1,204 B of code over six bodies (`14_spans.log:3,8,13,18,23,28,32`).
 
@@ -89,11 +90,16 @@ Common state, read from `19_contract.log`:
 - `[this+0x2c]` is the `MprIf*` receiver: every bridge call is
   `blx <PLT>` with `r0 = [r4+0x2c]` (`19_contract.log:14,36,59,81,102,126`, i.e.
   `0x008f6cd2`, `0x008f63f4`, `0x008f6bb2`, `0x008f6aaa`, `0x008f6242`, `0x008f70f6`).
-- `this+4` is a busy byte: it is set to 1 immediately before the pre-call drain and
-  cleared to 0 on every exit — set at `10_annotated.log:35` (`0x008f6cca`), `:202`
-  (`0x008f6baa`), `:312` (`0x008f6aa2`), `:485` (`0x008f70ee`); cleared at `:101`
-  (`0x008f6d74`), `:264` (`0x008f6c48`), `:376` (`0x008f6b46`), `:556`
-  (`0x008f71a4`).
+- `this+4` is a busy byte, but only the four guarded bodies touch it:
+  `EncOpen`, `EncStop`, `EncClose` and `RecStop` store 1 before the drain and 0 on
+  every exit — `movs r3,#1` / `strb r3,[r4,#4]` at `10_annotated.log:33,35`
+  (`0x008f6cc6`,`0x008f6cca`), `:200,202`, `:310,312`, `:483,485`; cleared by
+  `movs r3,#0` / `strb` at `:99,101` (`0x008f6d70`,`0x008f6d74`), `:262,264`,
+  `:374,376`, `:554,556`. `EncStart` and `RecStart` have **no** busy-byte store and
+  **no** drain: their bridge call follows the trace directly
+  (`19_contract.log:24-44` for `EncStart`, `:91-111` for `RecStart`; the annotated
+  listings at `10_annotated.log:139-147` and `:418-427` show no `strb` and no
+  `bl 0x8f6a3c`).
 - The pre-call drain `0x008f6a3c` (`13_helpers.log:145-166`) empties the event queue:
   it constructs an `MWF::ObjMsg` (`blx #0xfff30`, `13_helpers.log:150`), reads
   `EventReceiver::GetEvtCount` (`0x00104348`, `:152`) once, then loops
@@ -109,7 +115,11 @@ Common state, read from `19_contract.log`:
 - The error path `0x009129ac` (`13_helpers.log:108-142`, entry at `:109`) takes
   `(id, status, file, line)` and is followed by the exit helper `0x009140b2`.
 
-Per-body trace constants (`19_contract.log:21,43,66,88,110,135`):
+Per-body trace constants. `19_contract.log:21,66,88,135` carry the complete triple for
+`EncOpen`, `EncStop`, `EncClose` and `RecStop`; for `EncStart` and `RecStart` the
+constant table omits the first line, so the pairs below are cited from the annotated
+listing (`10_annotated.log:140-141` = `0x809`/`0xd5`, `:161-163` = `0x814` for
+`EncStart`; `:419-420` = `0x5d7`/`0xc3`, `:438` = `0x5e0` for `RecStart`):
 
 | Body | first `(id, line)` | success line | error line | error id |
 | --- | --- | ---: | ---: | ---: |
@@ -139,9 +149,11 @@ Four bodies reject a null request pointer and return 2; two do not check at all:
 | `EncStart` | none (`19_contract.log:24-43`) | n/a |
 | `RecStart` | none (`19_contract.log:91-111`) | n/a |
 
-The bridge call itself is unconditional after the guard: the `strb ... ,[r4,#4]` busy
-flag set and the `bl 0x008f6a3c` drain both sit between the guard and the `blx`
-(`19_contract.log:9-14`, `54-59`, `76-81`, `123-128`). A nonzero bridge status goes to
+The bridge call itself is unconditional where a guard exists, and for the four guarded
+bodies the `strb ... ,[r4,#4]` busy-flag set and the `bl 0x008f6a3c` drain both sit
+between the guard and the `blx` (`19_contract.log:9-14`, `54-59`, `76-81`,
+`123-128`). `EncStart` and `RecStart` reach their `blx` directly after the trace with
+neither store nor drain (`19_contract.log:30`, `:97`). A nonzero bridge status goes to
 the error path and is returned through the exit helper; a zero status returns directly.
 `EncStop`, `EncClose`, `EncOpen` and `RecStop` also poll the receiver on the success
 path: `EventHandlerWrapper::WaitEvent(-1)` (`0x000fec28`), then
@@ -154,7 +166,7 @@ have no such poll.
 
 ## Cold landing pad
 
-Five of the six rows carry a landing pad after the terminating `pop`; only
+Four of the six rows carry a landing pad after the terminating `pop`; only
 `0x008f63cc` (`EncStart`) and `0x008f6218` (`RecStart`) do not need one, and both of
 those end with a `nop` and no pad (`14_spans.log:9,24`). The pad is
 `mov r0,r7` / `blx 0x000ff798` (`MWF::ObjMsg::~ObjMsg`) /
@@ -207,11 +219,15 @@ tracing when it is already nonzero (`movs r5,#0` at `0x008f63b4`,
 `16_helper_8f6368.log:32`); otherwise it traces, calls the setter
 (`16_helper_8f6368.log:13`), and increments the counter at `[this+8]`
 (`ldr r3,[r4,#8]` / `str r3,[r4,#8]`, `16_helper_8f6368.log:33,36`). The `EncOpen` body
-then re-runs the same helper with argument 3 and only proceeds when it yields 0
-(`10_annotated.log:22-31`). The counter decrement lives in `0x008f643c`
-(`subs r3,#1` at `0x008f6450`, `17_helper_8f643c.log:10`) and is called by `EncClose`
-(`0x008f6b3a`, `10_annotated.log:371`) and by `EncOpen` (`0x008f6cb4`,
-`10_annotated.log:26`) once the open succeeded.
+then re-runs the same helper with argument 3 and proceeds only when it yields 0
+(`10_annotated.log:23-24`: `bl 0x8f6368` then `cbz r0,0x8f6cc6`). The decrement at
+`0x008f643c` (`subs r3,#1` at `0x008f6450`, `17_helper_8f643c.log:10`) is called from
+`0x008f6cb4` (`10_annotated.log:26`) only on the **nonzero-result path**: `cbz` at
+`0x008f6cb0` jumps to `0x008f6cc6` when the retry already returns 0, so `0x008f6cb4`
+runs only when the retry returned nonzero, and the helper is then retried again
+(`0x008f6cbc`, `10_annotated.log:29`) with the result checked at `0x008f6cc2`
+(`bne 0x8f6d64`, `10_annotated.log:31-32`). `EncClose` calls the same decrement at
+`0x008f6b3a` (`10_annotated.log:371`).
 
 ## Callers
 
@@ -264,7 +280,8 @@ already read in full in E8568 (`docs/evidence/8568-libobj-o2b-mp4-tags.md`, item
 - Helpers used but not attributed: `0x009129ac`, `0x00913f30`, `0x00913ea8`,
   `0x009140b2`, `0x008f6a3c`, `0x008f6368`, `0x008f643c`. `0x009140b2` and `0x009129ac`
   are not `.ARM.exidx` row starts (`18_helper_rows.log:6,7`); `0x008f6368`,
-  `0x008f643c`, `0x008f6a3c`, `0x00913f30` and `0x00913ea8` are (`18_helper_rows.log:1-5`).- `[this+4]`, `[this+8]`, `[this+0x24]`, `[this+0x28]`, `[this+0x2c]` and `[this+0x34]`
+  `0x008f643c`, `0x008f6a3c`, `0x00913f30` and `0x00913ea8` are (`18_helper_rows.log:1-5`).
+- `[this+4]`, `[this+8]`, `[this+0x24]`, `[this+0x28]`, `[this+0x2c]` and `[this+0x34]`
   are described by the accesses recorded above; the object layout, the concrete class
   and the meaning of the busy byte and the open counter are not established.
 - Callers are as the direct-`bl` scan reports them; indirect calls and vtable dispatch
