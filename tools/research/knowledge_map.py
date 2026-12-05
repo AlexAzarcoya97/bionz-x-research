@@ -183,27 +183,29 @@ SHARED_CLAIM_IDS: dict[str, str] = {
     "ghidra-a6700,hardware-live,imaging-pipeline,l2-kernel-boot,l3-userspace,menu-touch-ui,mods,platform-multidevice,qemu-a6400,qemu-a6700,usb-composite,usb-emulated,usb-ep0":
         "C14",
     "ghidra-a6700,hardware-live,imaging-pipeline,l2-kernel-boot,l3-userspace,menu-touch-ui,mods,platform-multidevice,qemu-a6400,qemu-a6700,usb-composite,usb-ep0":
-        "C15 C16 C17 C18",
-    "ghidra-a6700,hardware-live,imaging-pipeline,l2-kernel-boot,l3-userspace,mods,platform-multidevice,qemu-a6400,qemu-a6700,usb-composite,usb-ep0":
-        "C19 C20 C21",
-    "ghidra-a6700,hardware-live,imaging-pipeline,l2-kernel-boot,l3-userspace,mods,qemu-a6400,qemu-a6700,usb-composite,usb-ep0":
+        "C15 C16 C17 C18 C19 C20 C21",
+    "ghidra-a6700,hardware-live,imaging-pipeline,l2-kernel-boot,l3-userspace,menu-touch-ui,mods,qemu-a6400,qemu-a6700,usb-composite,usb-ep0":
         "C22 C23 C24 C25 C26",
+    "hardware-live,imaging-pipeline,l2-kernel-boot,l3-userspace,menu-touch-ui,mods,qemu-a6400,qemu-a6700,usb-composite,usb-ep0":
+        "C27 C28 C29",
     "hardware-live,imaging-pipeline,l2-kernel-boot,l3-userspace,mods,qemu-a6400,qemu-a6700,usb-composite,usb-ep0":
-        "C27 C28 C29 C30 C31 C32 C33 C34",
+        "C30 C31 C32 C33 C34",
     "hardware-live,imaging-pipeline,l2-kernel-boot,l3-userspace,mods,qemu-a6400,qemu-a6700,usb-ep0":
-        "C35 C36 C37 C38 C39 C40 C41",
-    "hardware-live,imaging-pipeline,l2-kernel-boot,l3-userspace,qemu-a6400,qemu-a6700,usb-ep0":
-        "C43 C44 C45 C46 C47",
-    "hardware-live,imaging-pipeline,l3-userspace,qemu-a6400,qemu-a6700":
-        "C49 C50 C51 C52 C53 C54",
-    "hardware-live,imaging-pipeline,l3-userspace,qemu-a6400,qemu-a6700,usb-ep0":
+        "C35 C36 C37 C38 C39 C40 C41 C43 C44 C45 C46 C47",
+    "hardware-live,imaging-pipeline,l3-userspace,mods,qemu-a6400,qemu-a6700":
+        "C49 C50 C51",
+    "hardware-live,imaging-pipeline,l3-userspace,mods,qemu-a6400,qemu-a6700,usb-ep0":
         "C48",
-    "imaging-pipeline,l2-kernel-boot,l3-userspace,qemu-a6400,qemu-a6700,usb-ep0":
+    "hardware-live,imaging-pipeline,l3-userspace,qemu-a6400,qemu-a6700":
+        "C52 C53 C54 C55 C56 C57 C58 C59 C60 C61 C62 C63 C65 C66",
+    "hardware-live,l3-userspace,qemu-a6400,qemu-a6700":
+        "C64",
+    "imaging-pipeline,l2-kernel-boot,l3-userspace,mods,qemu-a6400,qemu-a6700,usb-ep0":
         "C42",
     "imaging-pipeline,l3-userspace":
         "C0812 C0812-2",
     "imaging-pipeline,l3-userspace,qemu-a6400,qemu-a6700":
-        "C55 C56 C57 C58 C59 C60 C61 C62 C63 C65 C66 C67 C68",
+        "C67 C68",
     "imaging-pipeline,qemu-a6400":
         "C141 C142 C144 C145 C146 C147 C150 C152 C153 C154 C155 C157 C161 C167 C168 C169 C175 C182 C183 C184 C186 C189 C190 C191 C192 C193 C195 C199 C201 C205 C207 C211 C214 C217 C219 C220 C221 C225 C227 C228 C231 C232 C233 C236 C238 C239 C242 C243 C244 C245 C246 C248 C249 C252 C253 C254 C255 C256 C258 C259 C260 C262 C263 C264 C265 C266 C267 C269 C270 C271 C272 C273 C274 C275 C276 C277 C278 C279 C280 C281 C282 C283 C284 C285 C286 C287 C288 C289 C290 C291 C292 C293 C295 C296 C298 C299 C300 C301 C302 C303 C304 C305 C307 C308 C309 C310 C311 C312 C313 C314 C315 C316 C317 C318 C319 C320 C321 C322 C323 C324 C325 C326 C327 C328 C329 C330 C331 C332 C333 C334 C335 C336 C337 C339 C340 C341 C342 C343 C345 C346 C348 C350 C351 C352 C353 C354 C355 C356 C363 C364 C366 C367 C368 C369 C370 C371 C372 C374 C375 C377 C378 C380 C381 C382 C383 C384 C386 C387 C388 C389 C390 C391 C392 C393 C394 C396 C397 C399 C400 C401 C408 C409 C412 C413 C414 C416 C417 C418 C419 C420 C421 C422 C423 C424 C425 C426 C427 C428 C429 C430 C431 C432 C433 C434 C435 C436 C437 C438 C439 C440 C441 C442 C443 C444 C445 C446 C447 C448 C449 C450 C451 C452 C453 C454 C455 C457 C458 C459 C460 C461 C462 C463 C464 C465 C466 C468 C469 C470 C471 C472 C473 C474 C476 C477 C478 C481 C482 C484 C485 C486 C487 C489 C490 C491 C492 C493 C495 C2591 C2592 C2593 C2594 C2595 C2596 C2597 C2598 C2599 C2600 C2601 C2602 C2603 C2604 C2606 C2607 C2608 C2609 C2610 C2611 C2612 C2613 C2614 C2615 C2616 C2617 C2618 C2619 C2620 C2622 C2623 C2628 C2629 C2630 C2633 C2634 C2635 C2636 C2637 C2639 C2640 C2641 C2642 C2643 C2645 C2646 C2647 C2648 C2649 C2650 C2651 C2654 C2655 C2656 C2657 C2658 C2659 C2660 C2661 C2662 C2663 C2664 C2665 C2666 C2667 C2668 C2669 C7939 C7940 C7941 C7943",
     "imaging-pipeline,qemu-a6400,qemu-a6700":
@@ -218,8 +220,6 @@ SHARED_CLAIM_IDS: dict[str, str] = {
         "R06",
     "l2-kernel-boot,usb-ep0":
         "R07 R08 R09 R10",
-    "l3-userspace,qemu-a6400,qemu-a6700":
-        "C64",
     "l3-userspace,qemu-a6700":
         "C8543 C8544 C8545 C8546 C8547 C8548 C8549 C8550 C8551 C8552",
     "mods,platform-multidevice":
@@ -227,7 +227,7 @@ SHARED_CLAIM_IDS: dict[str, str] = {
     "mods,qemu-a6700":
         "C997 C998",
     "qemu-a6400,qemu-a6700":
-        "C112 C125 C128 C129 C133 C134 C137 C977 C978 C979 C980 C981 C982 C983 C984 C1201 C1202 C1203 C1204 C1205 C1211 C1212 C8862 C8863 C8864 C8865 C8866",
+        "C112 C125 C128 C129 C133 C134 C137 C977 C978 C979 C980 C981 C982 C983 C984 C1201 C1202 C1203 C1204 C1205 C1211 C1212 C8862 C8863 C8864 C8865 C8866 C8867 C8868",
 }
 
 # Rendered rows whose source text already carries an odd number of backticks before this

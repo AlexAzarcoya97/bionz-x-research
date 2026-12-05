@@ -45930,19 +45930,17 @@
     ],
     "E9559": [
       {
-        "area": "qemu-a6700",
-        "kind": "claim",
-        "id": "C8868",
-        "file": "9559-a6700-cp-static-census-local-model-batch-4-pipe-single-field-setter-functions-unicorn-verified.md",
-        "status": "verified-offline"
-      }
-    ],
-    "E9559": [
-      {
         "area": "l3-userspace",
         "kind": "claim",
         "id": "C8571",
         "file": "9559-libobj-o2b-movie-bridges.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "claim",
+        "id": "C8868",
+        "file": "9559-a6700-cp-static-census-local-model-batch-4-pipe-single-field-setter-functions-unicorn-verified.md",
         "status": "verified-offline"
       }
     ],
@@ -54420,13 +54418,11 @@
     "9558-viewunified2-v2b-hlg-moviereview-decompile.md": [
       "menu-touch-ui"
     ],
-<<<<<<< HEAD
     "9559-a6700-cp-static-census-local-model-batch-4-pipe-single-field-setter-functions-unicorn-verified.md": [
       "qemu-a6700"
-=======
+    ],
     "9559-libobj-o2b-movie-bridges.md": [
       "l3-userspace"
->>>>>>> 27f4ae4d (docs(libobj-map): O2B movie-path slice - promote six MprIf Enc*/Rec* bridges to DECOMPILED (E9559))
     ],
     "9560-viewunified2-v2c-still-drive-wb-iso-decompile.md": [
       "l3-userspace"
