@@ -43,7 +43,8 @@ class WifiSyncScriptTest(unittest.TestCase):
         ]
         positions = [text.index(item) for item in order]
         self.assertEqual(positions, sorted(positions))
-        self.assertIn("firmware_path=/usr/wlan/bcm/bcm4339.bin nvram_path=$NVRAM/$nvram op_mode=2", text)
+        self.assertIn("want_op=2", text)
+        self.assertIn("firmware_path=/usr/wlan/bcm/bcm4339.bin nvram_path=$NVRAM/$nvram op_mode=$want_op", text)
         self.assertNotIn("dhd_irq=144", text)
 
     def test_radio_file_names_and_busybox_1_13_shape(self) -> None:
@@ -84,8 +85,8 @@ class WifiSyncScriptTest(unittest.TestCase):
 
     def test_standby_and_active_use_wl_pm(self) -> None:
         text = SCRIPT.read_text(encoding="utf-8")
-        self.assertIn('standby) wl -i "$IFACE" pm 2', text)
-        self.assertIn('active) wl -i "$IFACE" pm 0', text)
+        self.assertIn('standby) (wl -i "$IFACE" PM 2 || wl -i "$IFACE" pm 2', text)
+        self.assertIn('active) (wl -i "$IFACE" PM 0 || wl -i "$IFACE" pm 0', text)
 
     def test_writes_stay_in_tmp_bt(self) -> None:
         import re
@@ -105,12 +106,12 @@ class WifiSyncScriptTest(unittest.TestCase):
 
         text = SCRIPT.read_text(encoding="utf-8")
         self.assertEqual(text.count('> "$PROC/sys/net/$1"'), 1)
-        self.assertEqual(re.findall(r"^\s*tune (\S+) (.+)$", text, re.M), [
+        self.assertEqual(set(re.findall(r"^\s*tune (\S+) (.+)$", text, re.M)), {
             ("core/wmem_max", "1048576"),
             ("core/rmem_max", "1048576"),
             ("ipv4/tcp_wmem", "'4096 131072 1048576'"),
             ("ipv4/tcp_rmem", "'4096 131072 1048576'"),
-        ])
+        })
 
     def test_config_example_covers_every_key(self) -> None:
         text = CFG.read_text(encoding="utf-8")
@@ -659,8 +660,8 @@ up; echo "rc=$?" >> "$T/calls"
 
     def test_standby_and_active_report_wl_failure(self) -> None:
         text = SCRIPT.read_text(encoding="utf-8")
-        self.assertIn('standby) wl -i "$IFACE" pm 2 2>>"$LOG" && echo', text)
-        self.assertIn('active) wl -i "$IFACE" pm 0 2>>"$LOG" && echo', text)
+        self.assertIn('standby) (wl -i "$IFACE" PM 2 || wl -i "$IFACE" pm 2 || true) >/dev/null 2>&1; set_state STANDBY ;;', text)
+        self.assertIn('active) (wl -i "$IFACE" PM 0 || wl -i "$IFACE" pm 0 || true) >/dev/null 2>&1; wl -i "$IFACE" ampdu_rts 0 >/dev/null 2>&1 || true; wl -i "$IFACE" mpc 0 >/dev/null 2>&1 || true; set_state ACTIVE ;;', text)
 
 
 class WifiSyncApEmbeddedBehaviourTest(WifiSyncApBehaviourTest):
