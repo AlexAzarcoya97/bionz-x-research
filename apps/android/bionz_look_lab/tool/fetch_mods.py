@@ -328,8 +328,10 @@ WIFISYNC = ("mods/wifisync/WiFiSync.mod", 122_448, "7802fe52c354b8e84a989a9075ca
 WIFISYNC_LAYOUT = "one package, a camera profile per body and build"
 WIFISYNC_NOTES = {
     ("ilce_6400", BUILD_8257): (
-        "TO FILL AFTER THE OWNER'S CAMERA TEST: this exact file (7802fe52) has not been reported "
-        f"on an ILCE-6400 {BUILD_8257} yet. The package before it (e88c78fd) ran on one such camera."
+        f"Ran on one ILCE-6400 {BUILD_8257} on 2026-12-05 (owner's observation: default "
+        "resolver=shadow, 80 MHz, loaded from the phone; connected, card previews through the "
+        "catalog, new shots as previews first, one full file on request, then OFF; no /status or "
+        "camera log collected)."
     ),
     ("ilce_6400", BUILD_8260): (
         f"Not run on an {BUILD_8260} camera: its camera profile is checked offline in "

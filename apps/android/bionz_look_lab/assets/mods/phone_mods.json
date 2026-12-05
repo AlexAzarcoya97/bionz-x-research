@@ -286,7 +286,7 @@
                 "path": "mods/wifisync/WiFiSync.mod",
                 "url": "https://raw.githubusercontent.com/ivica00/bionz-x-research/05179687bee5995234b6821acd371b8d57fefa9c/mods/wifisync/WiFiSync.mod"
               },
-              "note": "TO FILL AFTER THE OWNER'S CAMERA TEST: this exact file (7802fe52) has not been reported on an ILCE-6400 8.2.5.7 yet. The package before it (e88c78fd) ran on one such camera.",
+              "note": "Ran on one ILCE-6400 8.2.5.7 on 2026-12-05 (owner's observation: default resolver=shadow, 80 MHz, loaded from the phone; connected, card previews through the catalog, new shots as previews first, one full file on request, then OFF; no /status or camera log collected).",
               "reason": null
             },
             {
