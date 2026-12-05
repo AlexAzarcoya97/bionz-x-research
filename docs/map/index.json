@@ -1104,6 +1104,7 @@
         "C995",
         "C7939",
         "C7941",
+<<<<<<< HEAD
         "C7943",
         "C2383",
         "C2385",
@@ -1158,6 +1159,9 @@
         "C2666",
         "C2667",
         "C2669"
+=======
+        "C7943"
+>>>>>>> origin/feat/bm-blockers-phase-a
       ],
       "inactive_claims": [
         "C7940"
@@ -3473,6 +3477,7 @@
         "C35",
         "C36",
         "C37",
+<<<<<<< HEAD
         "C39",
         "C40",
         "C41",
@@ -3494,6 +3499,9 @@
       "anchor": "mods.md#mod-movie-film-sims",
       "active_claims": [
         "C41"
+=======
+        "C38"
+>>>>>>> origin/feat/bm-blockers-phase-a
       ],
       "inactive_claims": []
     },
@@ -3653,6 +3661,25 @@
       "anchor": "mods.md#mod-liveview-quality",
       "active_claims": [
         "C944"
+      ],
+      "inactive_claims": []
+    },
+    "mod.film-sims-live-picker": {
+      "area": "mods",
+      "name": "FilmSimulations Live Picker",
+      "kind": "module",
+      "address": null,
+      "aliases": [
+        "FilmSimulations.mod",
+        "live picker",
+        "Film Simulations mod"
+      ],
+      "anchor": "mods.md#mod-film-sims-live-picker",
+      "active_claims": [
+        "C997",
+        "C998",
+        "C37",
+        "C38"
       ],
       "inactive_claims": []
     },
@@ -39447,6 +39474,7 @@
         "id": "C37",
         "file": "9316-m4-filmsims-round4-hardening-and-qemu-follow-ipc.md",
         "status": "verified-offline"
+<<<<<<< HEAD
       },
       {
         "area": "qemu-a6700",
@@ -39460,10 +39488,13 @@
         "kind": "frontier",
         "id": "F25",
         "file": "9316-a6700-bk4-idt-cam-observer-free.md"
+=======
+>>>>>>> origin/feat/bm-blockers-phase-a
       }
     ],
     "E9317": [
       {
+<<<<<<< HEAD
         "area": "qemu-a6700",
         "kind": "claim",
         "id": "C133",
@@ -45600,6 +45631,13 @@
         "id": "C18",
         "file": "9558-viewunified2-v2b-hlg-moviereview-decompile.md",
         "status": "verified-offline"
+=======
+        "area": "mods",
+        "kind": "claim",
+        "id": "C38",
+        "file": "9317-a6400-8257-physical-hardware-filmsims-and-mlv2-post-menu-fix.md",
+        "status": "verified-physical"
+>>>>>>> origin/feat/bm-blockers-phase-a
       }
     ],
     "README": [
@@ -53280,6 +53318,7 @@
     "9315-a6700-bk4-idt-cam-preload.md": [
       "qemu-a6700"
     ],
+<<<<<<< HEAD
     "9316-a6700-bk4-idt-cam-observer-free.md": [
       "qemu-a6700"
     ],
@@ -53772,6 +53811,13 @@
     ],
     "9558-viewunified2-v2b-hlg-moviereview-decompile.md": [
       "menu-touch-ui"
+=======
+    "9316-m4-filmsims-round4-hardening-and-qemu-follow-ipc.md": [
+      "mods"
+    ],
+    "9317-a6400-8257-physical-hardware-filmsims-and-mlv2-post-menu-fix.md": [
+      "mods"
+>>>>>>> origin/feat/bm-blockers-phase-a
     ],
     "cross_model/a6400-scalarwebapi-2026-11-20-transcript.jsonl": [
       "wifi-and-remote"
