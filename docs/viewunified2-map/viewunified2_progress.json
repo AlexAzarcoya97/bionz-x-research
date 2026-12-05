@@ -1,7 +1,7 @@
 {
   "image_sha256": "1e2867b6bff2d4fd4d3b93bacf8c7da0b9a86f266b4ba1763230e33badb6e7f2",
   "image_bytes": 11530552,
-  "overall_pct": 6.487709085268153,
+  "overall_pct": 6.737709085268153,
   "metrics": {
     "abi": {
       "weight": 0.15,
@@ -24,10 +24,11 @@
     "tags": {
       "weight": 0.15,
       "denominator": 42,
-      "maturity_pct": 2.380952380952381,
+      "maturity_pct": 4.0476190476190474,
       "states": {
         "UNMAPPED": 38,
-        "LOCATED": 4
+        "LOCATED": 2,
+        "DECOMPILED": 2
       }
     },
     "functions": {
@@ -110,7 +111,7 @@
       "imports": 1,
       "tags": 4,
       "functions": 60,
-      "maturity_pct": 0.5952380952380952
+      "maturity_pct": 1.1507936507936507
     },
     {
       "id": "V2C",
