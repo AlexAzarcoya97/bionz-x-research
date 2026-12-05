@@ -195,7 +195,9 @@ void main() {
         _in('mod-rear_lcd_60fps', find.textContaining('For version')),
         findsNothing,
       );
-      expect(find.text('Install 1 mod on the A6400'), findsOneWidget);
+      // Nothing ticked by default: the Mac's catalog sets no default since
+      // #1188.
+      expect(find.text('Install on the A6400'), findsOneWidget);
       expect(_enabled(tester, 'installMods'), isFalse);
       expect(_barNote(tester), 'Plug in the camera to install.');
     });

@@ -1733,11 +1733,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String modsWhyNotMade(String model) {
-    return 'Not made for your $model yet.';
-  }
-
-  @override
   String get modsWhyKeepsSetting =>
       'Keeps a setting in the camera after it is switched off: not offered on the phone yet.';
 
@@ -2793,6 +2788,28 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get modKnowUsbStreamingTest => 'Diagnostic only.';
+
+  @override
+  String get modTitleFilmSimulations => 'Fujifilm film looks';
+
+  @override
+  String get modPlainFilmSimulations =>
+      '13 Fujifilm and film looks for your photos and videos, picked from a strip over the live view.';
+
+  @override
+  String get modWarnFilmSimulations =>
+      'Starts as a small badge when you switch it on in MENU → Mods: pick a look to apply it. Switching it off puts the camera\'s own colors back.';
+
+  @override
+  String get modTitleFilmPost => 'Film grain and glow on JPEGs';
+
+  @override
+  String get modPlainFilmPost =>
+      'Adds film grain, a glow around bright areas, Color Chrome and clarity to your JPEG photos, following the look picked in Fujifilm film looks.';
+
+  @override
+  String get modWarnFilmPost =>
+      'Goes with Fujifilm film looks: with no look picked there, your JPEGs stay as they are. Switch it on or off in MENU → Mods.';
 
   @override
   String cardOnCamera(int count) {

@@ -1756,11 +1756,6 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String modsWhyNotMade(String model) {
-    return 'Pas encore fait pour votre $model.';
-  }
-
-  @override
   String get modsWhyKeepsSetting =>
       'Garde un réglage dans l\'appareil après l\'extinction : pas encore proposé sur le téléphone.';
 
@@ -2831,6 +2826,28 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get modKnowUsbStreamingTest => 'Diagnostic seulement.';
+
+  @override
+  String get modTitleFilmSimulations => 'Rendus film Fujifilm';
+
+  @override
+  String get modPlainFilmSimulations =>
+      '13 rendus Fujifilm et film pour vos photos et vos vidéos, à choisir dans un bandeau sur l\'image en direct.';
+
+  @override
+  String get modWarnFilmSimulations =>
+      'Démarre en petit badge quand vous l\'activez dans MENU → Mods : choisissez un rendu pour l\'appliquer. Le couper remet les couleurs d\'origine de l\'appareil.';
+
+  @override
+  String get modTitleFilmPost => 'Grain et halo film sur les JPEG';
+
+  @override
+  String get modPlainFilmPost =>
+      'Ajoute du grain film, un halo autour des zones claires, Color Chrome et de la clarté à vos photos JPEG, en suivant le rendu choisi dans Rendus film Fujifilm.';
+
+  @override
+  String get modWarnFilmPost =>
+      'Va avec Rendus film Fujifilm : sans rendu choisi, vos JPEG restent tels quels. Activez-le ou coupez-le dans MENU → Mods.';
 
   @override
   String cardOnCamera(int count) {
