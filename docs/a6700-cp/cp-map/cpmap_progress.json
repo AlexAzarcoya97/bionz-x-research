@@ -5,15 +5,15 @@
       "functions": 2310,
       "id": "VPH",
       "intids": 14,
-      "maturity_pct": 58.94097755917285,
+      "maturity_pct": 59.317553027970796,
       "milestone": "P1",
       "pages": 31,
       "phase": 1,
       "registers": 897,
       "states": {
         "CONTRACT (needs-runtime)": 1,
-        "DECODED": 3153,
-        "LOCATED": 99
+        "DECODED": 3188,
+        "LOCATED": 64
       },
       "tasks": 0,
       "title": "VPH / VFXMIX / DPL display"
@@ -258,11 +258,11 @@
     },
     "functions": {
       "denominator": 4099,
-      "maturity_pct": 52.09075384239799,
+      "maturity_pct": 52.38960722127083,
       "sources": {
         "audit": {
           "count": 353,
-          "maturity_pct": 45.920679886685384
+          "maturity_pct": 49.39093484419244
         },
         "ghidra": {
           "count": 1864,
@@ -274,14 +274,14 @@
         }
       },
       "states": {
-        "DECODED": 3162,
-        "LOCATED": 932,
+        "DECODED": 3197,
+        "LOCATED": 897,
         "RESIDUE": 5
       },
       "verifier": {
         "FAIL": 5,
-        "PASS": 427,
-        "unverified": 3667
+        "PASS": 462,
+        "unverified": 3632
       },
       "weight": 0.15
     },
@@ -388,5 +388,5 @@
       "weight": 0.1
     }
   },
-  "overall_pct": 41.145160023884294
+  "overall_pct": 41.18998803071522
 }
