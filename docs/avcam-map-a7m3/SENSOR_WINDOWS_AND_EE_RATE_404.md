@@ -1471,6 +1471,92 @@ frame while the mode is active; readers `0x63ccca4c` (descriptor copy),
   with stills-like geometry (record 4: 6048×4064 → 6000×4000) on the movie
   path. Section 1 already notes that no movie record has that geometry.
 
+### Who picks the driver mode, and AVCHD / HD 30p (2026-12-05, runs `run23C`-`run23E`, stock)
+
+Runs: `run23C` (XAVC S HD 60p 50M), `run23D` (AVCHD 60i 17M FH) and
+`run23E` (XAVC S HD 30p 50M), one setting per boot. Same probes as
+`run23A`, plus:
+- probes on `0x638e41b0`, `0x638e41e0`, `0x6393c8a6` (`r4 + 0x1a0`, 0x20
+  bytes) and `0x6394f914` (`r3 + 0xd0`, 0x10 bytes);
+- `vmem` watches on the mode words `0x640e1498` and `0x6434986c`
+  (`run23D`);
+- `vmem` watches on the request blocks `0x64356224` and `0x64356498`
+  (0x5c bytes each, `run23E`).
+
+Local scripts: `run23c.sh`, `run23d.sh`, `run23e.sh`.
+
+#### Call chain from the request to the driver
+
+[C] Measured order, from the camera side down to the sensor driver (all
+writers and readers below are from the watches; each step carries the
+same mode number 0x01 → 0x03 → 0x05 as the run moves from boot to photo
+live view to HD recording):
+
+1. `0x63933290(mode, flag, ...)` builds a request block. It stores the mode
+   at `0x64356498 + 0` (`0x639332cc`) and the flag byte at `+4`. It is
+   called through thin wrappers `0x63933538`, `0x6393358c` and `0x639335bc`.
+   `0x63933568` is the same wrapper with the mode fixed at 0x11. That is
+   the boot-time dummy (4 072 of 6 559 writes in `run23E`), which the driver
+   ignores because 0x11 is not in its list.
+2. `0x6394ed60` copies the 0x5c-byte block to `0x64356224` (memcpy) and
+   stores word 0 at `S + 0xb00` = `0x640e1498` (`0x6394edb6`), where
+   `S` = `0x640e0998`. This is the `[x + 0xd4]` field read at
+   `0x6394f55e`/`0x6394f90e`, with `x` = `0x640e13c4`. The same structure
+   holds the descriptor copy `0x640e15cc` ("Who fills the descriptor
+   `d`").
+3. `0x63934620` reads `0x640e1498` and stores it at `+ 0x1b0` of four
+   pipeline objects (`0x643496bc`, `0x6434a574`, `0x6434c2e4`,
+   `0x6434d19c`) at `0x63934624`.
+4. `0x6393c8a6` calls `0x638e41b0(mode = [obj + 0x1b0], param, lock)`.
+   `0x638e41b0` writes the mode into the driver parameter block, then
+   calls `0x638e414c(3)`. That stage function tail-calls the wrapper
+   `0x637b252c`, which calls driver method `+ 0x20` = `0x637b418c`
+   (mode-set). The probe on `0x637b252c` sees `lr` = `0x638e41c3` for every
+   real mode (0x01, 0x03, 0x05, 0x1f). `lr` = `0x6394f575` appears only for
+   the 0x11 dummy (stage 2 of `0x638e414c`).
+5. `0x638e41e0` (called from `0x6394f914` with `[x + 0xd4]`) is a second
+   entry. It reaches `0x638e414c(3)` too, but its calls were never the ones
+   that reached the driver in these runs.
+
+[S] The mode number is chosen above step 1, in the large function around
+`0x63933700`-`0x63934000`. It switches on fields of a settings structure
+(`+0x1c`, `+0x28`, `+0x48`, `+0x4c`, `+0x58`, `+0x5d`, `+0x60`, `+0x6c`)
+and on `[[r4] + 0x544]`/`+0x630`. Every case ends in one of the wrappers of
+step 1 with a mode in `r0`. Two cases are plain constants:
+- `0x63933ea8`: `mode = ([s + 0x1c] == 3) ? 0x07 : 0x05`, which is
+  HD 24p vs HD 60p/30p;
+- the 0x11 cases at `0x63933c98`-`0x63933cda`.
+Others call helpers (`0x63932e4c`, `0x63932cec`, `0x63937f18`) or pick
+values 0x21-0x2e and 0x40-0x43 (`0x63933ae0`-`0x63933d64`). Those values
+are not in the driver list `0x63e20978`. They are probably request codes
+of another class (S&Q/HFR or stills), not checked.
+- [I] So `[s + 0x1c]` is a frame-rate code with 3 = 24p, and HD 30p uses
+  the 60p sensor mode. This agrees with the next table.
+- `0x63933290` also tests `mode == 0x46` (HD 120p) against a global and
+  sets byte `+0x19` of the request (`0x639332b4`-`0x639332be`).
+
+#### AVCHD 60i and HD 30p
+
+[C] Measured (seg23.py):
+
+| Setting | Run | Driver mode | `rt_t18` n | FE record | SGC0 register |
+| --- | --- | --- | --- | --- | --- |
+| AVCHD 60i 17M (FH), REC | `run23D` | 0x05 | 18 | 12 | `0x01c60a4f` (H455/V2640) |
+| XAVC S HD 30p 50M, REC | `run23E` | 0x05 | 18 | 12 | `0x01c60a4f` (H455/V2640) |
+| XAVC S HD 60p 50M, REC | `run23C` | 0x05 | 18 | 12 | `0x01c60a4f` (H455/V2640) |
+
+- [C] AVCHD 60i, XAVC S HD 30p and XAVC S HD 60p use the same sensor mode,
+  the same column (17) and the same FE window. They differ only after the
+  sensor (encoder). AVCHD 60i on mode 18 agrees with `run17J`.
+- [I] Of the HD settings measured, only HD 24p (mode 0x07, VMAX 3300) and
+  HD 120p (mode 0x46, VMAX 1320) change the sensor timing.
+
+S&Q was not measured. S&Q is a mode-dial position on this body, and the
+`sony-a7m3` machine models no mode dial (no key or QMP input in
+`run.sh`, the overlay or `rear_panel.py`). In the movie menu, "S&Q
+Exposure Mode" is greyed out. Open: a dial input for the emulator, or
+reaching the S&Q request codes another way.
+
 ## Next boundary
 
 1. Mode 19 is observed on SGC0, stock (`run18A`) and patched (`run18C`). On
@@ -1495,10 +1581,13 @@ frame while the mode is active; readers `0x63ccca4c` (descriptor copy),
      view 5, HD 18/19/20, 4K 30p 26, 4K 24p 28). The horizontal size is not
      in the sensor table: it is in the FE window record chosen per mode
      (photo LV 17, HD 12, 4K 24p 10/26, 4K 30p 2/20; see "Horizontal window:
-     front-end records per mode"). Open: the unit of the 4K record widths,
-     the hardware block that receives the record values, which camera-side
-     code picks `n` for a setting, and what the remaining `0x0429`-`0x05d8`
-     values do;
+     front-end records per mode"). The camera side picks the mode in the
+     selector around `0x63933700`-`0x63934000` and hands it down through the
+     request block `0x64356498` (see "Who picks the driver mode"). Open: the
+     unit of the 4K record widths, the hardware block that receives the
+     record values, the full case table of the selector (values 0x21-0x2e,
+     0x40-0x43), S&Q (no mode dial in the emulator), and what the remaining
+     `0x0429`-`0x05d8` values do;
    - repeat with a taller-window candidate (VMAX 4064 plus window registers)
      only as an emulator experiment; the emulated sensor does not check them.
    - Block `+0x30` is the driver mode number (run22A-D); `+0x0a` (07/05/03)
