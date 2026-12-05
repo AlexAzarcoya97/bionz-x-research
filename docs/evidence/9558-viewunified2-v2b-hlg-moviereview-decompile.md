@@ -40,6 +40,7 @@ number below (D-010).
 | `10_ref_counts.log` | references per consuming body |
 | `11_abi_rows.log` | exidx containment for the layout constructors/factory |
 | `12_movierec_strings.log` | resolved `m_mode` format string |
+| `remediation/01_gen_icon_target.log` | `0x575C40` call target: entry, resource id, callees |
 
 ## ACT_HLG
 
@@ -55,7 +56,8 @@ The tag has 17 verified references in V2B (`02_xrefs_venv.log:8`,
 
 Correction to E9377: `0x50CEEC` is **not** a `.ARM.exidx` row start. The row
 starts at `0x50CED4` and `0x50CEEC` is a branch target inside it
-(`03_exidx_rows.log:3`). The row's first body (`0x50CED4..0x50CEEA`) and the
+(`03_exidx_rows.log:32` for the row start; the negative check is
+`03_exidx_rows.log:3`). The row's first body (`0x50CED4..0x50CEEA`) and the
 target block (`0x50CEEC..0x50CF4C`) are both read to a terminating instruction:
 the block ends with a backward tail-branch to `0x50CC8C`.
 
@@ -79,8 +81,12 @@ the block ends with a backward tail-branch to `0x50CC8C`.
   `05_hlg_annotated.log:147`) and formats the
   `pRDD18Meta->GAMMA=%d` diagnostic (`0x7D1389`,
   `07_hlg_literals.log:21`).
-- Calls the `GEN_Icon` image helper at `0x575C40`
-  (`05_hlg_annotated.log:196`) and then
+- Calls the image-helper call target `0x575C40` (row start, `05_hlg_annotated.log:196`;
+  its body loads resource id `0x020CC17D` and reaches
+  `ux::resmgr::ResourceManager::getImageSize` and `GEN_Icon::setImage`,
+  `remediation/01_gen_icon_target.log:2`,
+  `remediation/01_gen_icon_target.log:30`,
+  `remediation/01_gen_icon_target.log:46`) and then
   `LayoutableWidgetBase::setDispState(bool)` (`0x1530B4`,
   `05_hlg_annotated.log:199`) before returning
   (`05_hlg_annotated.log:202`).
@@ -99,7 +105,7 @@ calls `LayoutableWidgetBase::attachEventId` (`0x151A64`,
 ### Body `0x50CF68`: dial-rec-view bit test
 
 - Reads the singleton (`CmnViewBigModelUtil::getInstance`, `0x15327C`,
-  `05_hlg_annotated.log:335`) and calls
+  `05_hlg_annotated.log:336`) and calls
   `getRecViewFromDial(false)` (`0x151728`, `05_hlg_annotated.log:338`).
 - Rejects indices above `0x14` (`0x50CF78 cmp r0,#0x14`,
   `05_hlg_annotated.log:339`), shifts `1 << index`, and tests the mask
@@ -118,17 +124,20 @@ calls `LayoutableWidgetBase::attachEventId` (`0x151A64`,
   `07_hlg_literals.log:46`) or through
   `BackupManager::Bkup_Read` (`0x150784`, `05_hlg_annotated.log:402`,
   parameter id `0x0107031C`, `07_hlg_literals.log:47`).
-- Loads that halfword as gamma (`0x50D01E ldrsb`, `05_hlg_annotated.log:416`),
+- Loads that halfword as gamma (`0x50D01E ldrsh.w`, `05_hlg_annotated.log:416`),
   subtracts 1 and bounds the TBB to indices 1..10
-  (`05_hlg_annotated.log:418`, `05_hlg_annotated.log:419`,
-  `05_hlg_annotated.log:421`).
+  (`05_hlg_annotated.log:417`, `05_hlg_annotated.log:418`,
+  `05_hlg_annotated.log:419`), dispatching through
+  `tbb [pc, r3]` (`05_hlg_annotated.log:420`).
 - The TBB byte table at `0x50D02C` is
   `05 25 08 0b 0e 11 14 17 1a 1d` (`06_consts_strings.log:4`); the targets load
   parameter-id pairs such as `0x01070E96/0x01070299` and
   `0x0107117B/0x0107029F` (`07_hlg_literals.log:50`,
   `07_hlg_literals.log:51`, `07_hlg_literals.log:60`,
   `07_hlg_literals.log:61`).
-- Reads the selected stored gamma byte (`05_hlg_annotated.log:475`) and returns
+- Reads the selected stored gamma byte as a signed byte
+  (`0x50D09A ldrsb.w`, `05_hlg_annotated.log:473`) and then as a raw byte
+  (`0x50D0B4 ldrb`, `05_hlg_annotated.log:484`), and returns
   true only when it lies in 13..16: subtract `0xD`, `cmp #3`, `bhi` to the false
   path (`05_hlg_annotated.log:485`, `05_hlg_annotated.log:486`,
   `05_hlg_annotated.log:487`, `05_hlg_annotated.log:488`).
@@ -162,15 +171,16 @@ The tag has 2 verified references (`02_xrefs_venv.log:201`,
 - Row size 160 B (`03_exidx_rows.log:7`). Bails when `[this+0x1D8] == 0xC`
   (`08_movierec_annotated.log:386`) or `[this+0x1DC] == 6`
   (`08_movierec_annotated.log:389`) or `[this+0x3E0] == 0`
-  (`08_movierec_annotated.log:391`).
+  (`08_movierec_annotated.log:392`).
 - Calls `0x2F576C` and stores its result at `[this+0x3E4]`
   (`08_movierec_annotated.log:394`, `08_movierec_annotated.log:395`).
 - TBB on `[this+0x1D8]` (`08_movierec_annotated.log:401`) into update counts
   `6`, `0x13`, `0x10`, `0xF`, `8`, `7`, `0x15`
   (`08_movierec_annotated.log:409`, `:412`, `:415`, `:418`, `:422`, `:435`,
   `:438`), one branch emitting the `m_mode=%d` format at `0x7D1681`
-  (`08_movierec_annotated.log:47`, `12_movierec_strings.log:3`) at line
-  `0x17C` (`08_movierec_annotated.log:37`).
+  (`08_movierec_annotated.log:430`, `08_movierec_annotated.log:431`,
+  `12_movierec_strings.log:3`) at line
+  `0x17C` (`08_movierec_annotated.log:426`).
 - Calls `0x510E18` (`08_movierec_annotated.log:439`), clears `[this+0x1E0]`
   (`08_movierec_annotated.log:441`), and returns
   (`08_movierec_annotated.log:444`).
@@ -229,6 +239,11 @@ bytes were executed.
 
 Set `image` to the file in the input table. Run from the repository root with
 `venv/bin/python` (Capstone 5.0.7).
+
+The tag ledger cited above (`02_xrefs_venv.log`) was generated under
+`--evidence E9377` when the two tags were still `LOCATED`; its counts were
+re-verified unchanged for this record (17 `ACT_HLG`, 2 `MovieRecView`). The
+command below refreshes the same scan under this record's E-id:
 
 ```sh
 shasum -a 256 "$image"
