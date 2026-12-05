@@ -20,16 +20,18 @@ import '../ui/tokens.dart';
 
 /// The editor photo on the GPU, with its halation and Structure maps.
 class _GpuPhoto {
-  const _GpuPhoto(this.photo, this.glow, this.mean);
+  const _GpuPhoto(this.photo, this.glow, this.mean, this.toneBase);
 
   final ui.Image photo;
   final ui.Image glow;
   final ui.Image mean;
+  final ui.Image toneBase;
 
   void dispose() {
     photo.dispose();
     glow.dispose();
     mean.dispose();
+    toneBase.dispose();
   }
 }
 
@@ -39,12 +41,14 @@ class _ShaderRenderState {
     required this.splitMode,
     required this.splitPos,
     required this.isLog2,
+    this.isFloat32 = false,
   });
 
   final LookPreset preset;
   final int splitMode; // 0 = graded, 1 = split, 2 = original
   final double splitPos;
   final bool isLog2;
+  final bool isFloat32;
 }
 
 /// Zero-lag GPU Impeller GLSL + 14-bit RAW Develop & SpektraFilm studio editor.
@@ -200,6 +204,7 @@ class _SnapseedEditorScreenState extends State<SnapseedEditorScreen> {
       splitMode: mode,
       splitPos: _splitPos,
       isLog2: _rawSession?.isLog2 ?? false,
+      isFloat32: _rawSession?.isFloat32 ?? false,
     );
   }
 
@@ -244,14 +249,22 @@ class _SnapseedEditorScreenState extends State<SnapseedEditorScreen> {
     _onLookMutated(immediateHist: true);
   }
 
-  Future<ui.Image> _decodeRgbaImage(Uint8List bytes, int w, int h) {
+  Future<ui.Image> _decodeRgbaImage(
+    Uint8List bytes,
+    int w,
+    int h, {
+    bool isFloat32 = false,
+  }) {
     final c = Completer<ui.Image>();
     ui.decodeImageFromPixels(
       bytes,
       w,
       h,
-      ui.PixelFormat.rgba8888,
+      isFloat32 ? ui.PixelFormat.rgbaFloat32 : ui.PixelFormat.rgba8888,
       c.complete,
+      targetFormat: isFloat32
+          ? ui.TargetPixelFormat.rgbaFloat32
+          : ui.TargetPixelFormat.dontCare,
     );
     return c.future;
   }
@@ -267,11 +280,23 @@ class _SnapseedEditorScreenState extends State<SnapseedEditorScreen> {
           session.width,
           session.height,
           isLog2: session.isLog2,
+          isFloat32: session.isFloat32,
         );
         final gpu = _GpuPhoto(
-          await _decodeRgbaImage(session.rgbaBytes, session.width, session.height),
+          await _decodeRgbaImage(
+            session.rgbaBytes,
+            session.width,
+            session.height,
+            isFloat32: session.isFloat32,
+          ),
           await _decodeRgbaImage(maps.glow, maps.width, maps.height),
           await _decodeRgbaImage(maps.mean, maps.width, maps.height),
+          await _decodeRgbaImage(
+            maps.toneBase,
+            maps.width,
+            maps.height,
+            isFloat32: true,
+          ),
         );
         if (!mounted || ticket != _loadTicket) {
           gpu.dispose();
@@ -1558,7 +1583,7 @@ class _SpektraShaderPainter extends CustomPainter {
     shader.setFloat(idx++, size.height);
     shader.setFloat(idx++, image.width.toDouble());
     shader.setFloat(idx++, image.height.toDouble());
-    shader.setFloat(idx++, s.isLog2 ? 1.0 : 0.0);
+    shader.setFloat(idx++, s.isFloat32 ? 2.0 : (s.isLog2 ? 1.0 : 0.0));
     shader.setFloat(idx++, s.splitMode.toDouble());
     shader.setFloat(idx++, s.splitPos);
 
@@ -1608,6 +1633,7 @@ class _SpektraShaderPainter extends CustomPainter {
     shader.setImageSampler(0, image);
     shader.setImageSampler(1, gpu.glow, filterQuality: FilterQuality.low);
     shader.setImageSampler(2, gpu.mean, filterQuality: FilterQuality.low);
+    shader.setImageSampler(3, gpu.toneBase, filterQuality: FilterQuality.low);
 
     final paint = Paint()..shader = shader;
     canvas.drawRect(Rect.fromLTWH(0, 0, size.width, size.height), paint);
@@ -1684,6 +1710,11 @@ HistogramData _computeFastSampleHistogram(RawEditorSession session, LookPreset p
     return (s * 63.0 + 0.5).toInt().clamp(0, 63);
   }
 
+  double smoothstep(double edge0, double edge1, double x) {
+    final t = ((x - edge0) / (edge1 - edge0)).clamp(0.0, 1.0);
+    return t * t * (3.0 - 2.0 * t);
+  }
+
   final m = stock.matrix;
   final dm = stock.dirOffDiag;
   for (var i = 0; i + 2 < rgb.length; i += 6) {
@@ -1691,16 +1722,26 @@ HistogramData _computeFastSampleHistogram(RawEditorSession session, LookPreset p
     var g = decodeByte(rgb[i + 1]) * wbG;
     var b = decodeByte(rgb[i + 2]) * wbB;
 
-    if (session.isLog2 && (hi < -0.01 || wh < -0.01)) {
-      final rawLum = 0.2126 * r + 0.7152 * g + 0.0722 * b;
-      if (rawLum > 0.70) {
-        final pull = (-hi * 0.55 - wh * 0.40).clamp(0.0, 0.95);
-        final knee = 0.70 + (rawLum - 0.70) / (1.0 + pull * 2.4 * (rawLum - 0.70));
-        final ks = knee / rawLum;
-        r *= ks;
-        g *= ks;
-        b *= ks;
-      }
+    if (hi.abs() > 0.002 || sh.abs() > 0.002) {
+      final logL = math.log(math.max(0.2126 * r + 0.7152 * g + 0.0722 * b, 1e-5)) / math.ln2;
+      final hiW = smoothstep(-2.0, 0.6, logL);
+      final shW = (1.0 - smoothstep(-6.5, -1.8, logL)) * smoothstep(-11.0, -8.5, logL);
+      final hiEv = hi * (hi < 0.0 ? 2.2 : 1.1) * hiW;
+      final shEv = sh * (sh > 0.0 ? 2.2 : 1.4) * shW;
+      final ks = math.pow(2.0, hiEv + shEv).toDouble();
+      r *= ks;
+      g *= ks;
+      b *= ks;
+    }
+
+    if (wh.abs() > 0.002 || bl.abs() > 0.002) {
+      final logL2 = math.log(math.max(0.2126 * r + 0.7152 * g + 0.0722 * b, 1e-5)) / math.ln2;
+      final whW = smoothstep(-1.0, 1.2, logL2);
+      final blW = 1.0 - smoothstep(-8.5, -3.5, logL2);
+      final ks = math.pow(2.0, wh * 1.15 * whW + bl * 1.50 * blW).toDouble();
+      r *= ks;
+      g *= ks;
+      b *= ks;
     }
 
     if (!bypass) {
@@ -1722,23 +1763,31 @@ HistogramData _computeFastSampleHistogram(RawEditorSession session, LookPreset p
       g = paperMap(dg, paperC, paper.gainG, paper.dMinG);
       b = paperMap(db, paperC, paper.gainB, paper.dMinB);
     } else {
-      final nc = 1.0 + p.contrast * 0.45 / 100.0;
-      r = paperMap(r.clamp(0.0, 1.35), nc, 1.0, 0.0);
-      g = paperMap(g.clamp(0.0, 1.35), nc, 1.0, 0.0);
-      b = paperMap(b.clamp(0.0, 1.35), nc, 1.0, 0.0);
-    }
-
-    final lum = (0.2126 * r + 0.7152 * g + 0.0722 * b).clamp(0.0, 1.5);
-    if (lum > 0.0005 && (hi.abs() > 0.005 || sh.abs() > 0.005 || wh.abs() > 0.005 || bl.abs() > 0.005)) {
-      final t = lum.clamp(0.0, 1.0);
-      final omt = 1.0 - t;
-      final shM = omt * omt;
-      final hiM = t * t;
-      final target = math.max(0.0, lum + sh * 0.24 * shM + hi * 0.22 * hiM + bl * 0.16 * shM * shM + wh * 0.20 * hiM * t);
-      final sc = (target / lum).clamp(0.28, 2.8);
-      r *= sc;
-      g *= sc;
-      b *= sc;
+      final cSlope = 1.0 + (p.contrast / 100.0) * 0.55;
+      if ((cSlope - 1.0).abs() > 0.002) {
+        final logL3 = math.log(math.max(0.2126 * r + 0.7152 * g + 0.0722 * b, 1e-5)) / math.ln2;
+        final cs = math.pow(2.0, (logL3 - (-2.473931)) * (cSlope - 1.0)).toDouble();
+        r *= cs;
+        g *= cs;
+        b *= cs;
+      }
+      final lum = math.max(0.2126 * r + 0.7152 * g + 0.0722 * b, 1e-5);
+      final lt = lum <= 0.50 ? lum : (0.50 + 0.50 * (1.0 - math.exp(-(lum - 0.50) / 0.50)));
+      final ms = lt / lum;
+      r *= ms;
+      g *= ms;
+      b *= ms;
+      final maxC = math.max(r, math.max(g, b));
+      if (maxC > 0.92) {
+        final desat = smoothstep(0.92, 1.80, maxC) * 0.75;
+        final target = math.min(lt, 1.0);
+        r = r + (target - r) * desat;
+        g = g + (target - g) * desat;
+        b = b + (target - b) * desat;
+      }
+      r = r.clamp(0.0, 1.0);
+      g = g.clamp(0.0, 1.0);
+      b = b.clamp(0.0, 1.0);
     }
 
     final postLum = 0.2126 * r + 0.7152 * g + 0.0722 * b;

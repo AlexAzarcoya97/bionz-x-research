@@ -5,7 +5,11 @@ import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.net.ConnectivityManager
+import android.net.NetworkCapabilities
 import android.net.Uri
+import android.net.wifi.WifiInfo
+import android.net.wifi.WifiManager
 import android.os.Build
 import android.os.Handler
 import android.os.Looper
@@ -249,10 +253,45 @@ class MainActivity : FlutterActivity() {
                     host = (args["host"] as? String) ?: current.host,
                     port = (args["port"] as? Number)?.toInt() ?: current.port,
                     autoSuggestWifi = (args["autoSuggestWifi"] as? Boolean) ?: current.autoSuggestWifi,
-                    arwInstantPreview = (args["arwInstantPreview"] as? Boolean) ?: current.arwInstantPreview
+                    arwInstantPreview = (args["arwInstantPreview"] as? Boolean) ?: current.arwInstantPreview,
+                    connectionMode = (args["connectionMode"] as? String) ?: current.connectionMode
                 )
                 SyncConfig.save(this, updated)
                 result.success(updated.toMap())
+            }
+            "bleScanCameras" -> {
+                if (!ensureBlePermissions()) {
+                    result.error("BLE_PERMISSION", "Bluetooth permission required", null)
+                    return
+                }
+                val appContext = applicationContext
+                connectionTestExecutor.execute {
+                    val cams = BleProvisioner.scanCameras(appContext).map { it.toMap() }
+                    mainHandler.post { result.success(cams) }
+                }
+            }
+            "bleSendWifiCredentials" -> {
+                if (!ensureBlePermissions()) {
+                    result.error("BLE_PERMISSION", "Bluetooth permission required", null)
+                    return
+                }
+                val args = call.arguments as? Map<*, *> ?: emptyMap<String, Any>()
+                val address = (args["address"] as? String).orEmpty()
+                val mode = (args["mode"] as? String) ?: SyncConfig.MODE_STA
+                val ssid = (args["ssid"] as? String).orEmpty()
+                val psk = (args["psk"] as? String).orEmpty()
+                val appContext = applicationContext
+                connectionTestExecutor.execute {
+                    val res = BleProvisioner.sendWifiCredentials(appContext, address, mode, ssid, psk)
+                    mainHandler.post { result.success(res.toMap()) }
+                }
+            }
+            "discoverCameraOnLan" -> {
+                val appContext = applicationContext
+                connectionTestExecutor.execute {
+                    val cams = LanDiscovery.discover(appContext, WifiSyncForegroundService.currentCameraNetwork).map { it.toMap() }
+                    mainHandler.post { result.success(cams) }
+                }
             }
             "getSnapshot" -> {
                 result.success(WifiSyncForegroundService.getSnapshot(this))
@@ -400,7 +439,8 @@ class MainActivity : FlutterActivity() {
                                     "histW" to session.histW,
                                     "histH" to session.histH,
                                     "isLog2" to session.isLog2,
-                                    "isTrueRaw" to session.isTrueRaw
+                                    "isTrueRaw" to session.isTrueRaw,
+                                    "isFloat32" to session.isFloat32
                                 )
                             )
                         }
@@ -500,6 +540,24 @@ class MainActivity : FlutterActivity() {
                     }
                 }
             }
+            "getCurrentWifiInfo" -> {
+                val ssid = currentPhoneWifiSsid()
+                val prefs = getSharedPreferences("wifisync_wifi_creds", Context.MODE_PRIVATE)
+                val psk = if (ssid.isNotEmpty()) (prefs.getString(ssid, "") ?: "") else ""
+                result.success(mapOf("ssid" to ssid, "psk" to psk))
+            }
+            "saveWifiCredential" -> {
+                val args = call.arguments as? Map<*, *> ?: emptyMap<String, Any>()
+                val ssid = ((args["ssid"] as? String) ?: "").trim()
+                val psk = (args["psk"] as? String) ?: ""
+                if (ssid.isNotEmpty()) {
+                    getSharedPreferences("wifisync_wifi_creds", Context.MODE_PRIVATE)
+                        .edit()
+                        .putString(ssid, psk)
+                        .apply()
+                }
+                result.success(null)
+            }
             else -> if (!saveFolder.handle(call, result)) result.notImplemented()
         }
     }
@@ -518,6 +576,41 @@ class MainActivity : FlutterActivity() {
             action = WifiSyncForegroundService.ACTION_CARD_CHANGED
             putExtra(WifiSyncForegroundService.EXTRA_START, start)
         }
+
+    private fun currentPhoneWifiSsid(): String {
+        return try {
+            var raw: String? = null
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                val cm = getSystemService(Context.CONNECTIVITY_SERVICE) as? ConnectivityManager
+                val net = cm?.activeNetwork
+                val caps = if (net != null) cm.getNetworkCapabilities(net) else null
+                if (caps?.hasTransport(NetworkCapabilities.TRANSPORT_WIFI) == true) {
+                    raw = (caps.transportInfo as? WifiInfo)?.ssid
+                }
+            }
+            if (raw.isNullOrEmpty() || raw == "<unknown ssid>") {
+                val wm = applicationContext.getSystemService(Context.WIFI_SERVICE) as? WifiManager
+                @Suppress("DEPRECATION")
+                raw = wm?.connectionInfo?.ssid
+            }
+            val cleaned = raw?.trim()?.removePrefix("\"")?.removeSuffix("\"") ?: ""
+            if (cleaned == "<unknown ssid>") "" else cleaned
+        } catch (_: Throwable) {
+            ""
+        }
+    }
+
+    private fun ensureBlePermissions(): Boolean {
+        val needed = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            listOf(Manifest.permission.BLUETOOTH_SCAN, Manifest.permission.BLUETOOTH_CONNECT)
+        } else {
+            listOf(Manifest.permission.ACCESS_FINE_LOCATION)
+        }
+        val missing = needed.filter { checkSelfPermission(it) != PackageManager.PERMISSION_GRANTED }
+        if (missing.isEmpty()) return true
+        requestPermissions(missing.toTypedArray(), 1002)
+        return false
+    }
 
     /** The sync's notification needs this from Android 13; asked on start. */
     private fun requestNotificationPermissionIfNeeded() {

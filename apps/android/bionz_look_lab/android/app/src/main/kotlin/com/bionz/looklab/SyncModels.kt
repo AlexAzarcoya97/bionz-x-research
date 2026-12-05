@@ -10,7 +10,8 @@ data class SyncConfig(
     val host: String = DEFAULT_HOST,
     val port: Int = DEFAULT_PORT,
     val autoSuggestWifi: Boolean = true,
-    val arwInstantPreview: Boolean = DEFAULT_ARW_INSTANT_PREVIEW
+    val arwInstantPreview: Boolean = DEFAULT_ARW_INSTANT_PREVIEW,
+    val connectionMode: String = MODE_AP
 ) {
     fun toMap(): Map<String, Any> = mapOf(
         "ssid" to ssid,
@@ -18,10 +19,13 @@ data class SyncConfig(
         "host" to host,
         "port" to port,
         "autoSuggestWifi" to autoSuggestWifi,
-        "arwInstantPreview" to arwInstantPreview
+        "arwInstantPreview" to arwInstantPreview,
+        "connectionMode" to connectionMode
     )
 
     companion object {
+        const val MODE_AP = "ap"
+        const val MODE_STA = "sta"
         const val DEFAULT_SSID = "A6400-5G-SYNC"
         const val DEFAULT_PSK = "a6400-wifisync"
         const val DEFAULT_HOST = "192.168.122.1"
@@ -43,7 +47,8 @@ data class SyncConfig(
                 host = prefs.getString("host", DEFAULT_HOST) ?: DEFAULT_HOST,
                 port = prefs.getInt("port", DEFAULT_PORT).coerceIn(1, 65535),
                 autoSuggestWifi = prefs.getBoolean("autoSuggestWifi", true),
-                arwInstantPreview = prefs.getBoolean("arwInstantPreview", DEFAULT_ARW_INSTANT_PREVIEW)
+                arwInstantPreview = prefs.getBoolean("arwInstantPreview", DEFAULT_ARW_INSTANT_PREVIEW),
+                connectionMode = if (prefs.getString("connectionMode", MODE_AP) == MODE_STA) MODE_STA else MODE_AP
             )
         }
 
@@ -55,6 +60,7 @@ data class SyncConfig(
                 .putInt("port", cfg.port.coerceIn(1, 65535))
                 .putBoolean("autoSuggestWifi", cfg.autoSuggestWifi)
                 .putBoolean("arwInstantPreview", cfg.arwInstantPreview)
+                .putString("connectionMode", if (cfg.connectionMode == MODE_STA) MODE_STA else MODE_AP)
                 .apply()
         }
 

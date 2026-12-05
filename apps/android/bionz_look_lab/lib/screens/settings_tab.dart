@@ -10,6 +10,7 @@ import '../services/connection_test.dart';
 import '../services/storage_bridge.dart';
 import '../services/usb_scan_bridge.dart';
 import '../services/sync_bridge.dart';
+import '../ui/ble_provision_sheet.dart';
 import '../ui/camera_status.dart';
 import '../ui/camera_wifi_join.dart';
 import '../ui/lab_icons.dart';
@@ -164,6 +165,45 @@ class _SettingsTabState extends State<SettingsTab> {
       _pskCtrl.text != _cfg.psk ||
       _hostCtrl.text != _cfg.host ||
       _portCtrl.text != '${_cfg.port}';
+
+  Future<void> _openBleProvision(BleProvisioning ble) async {
+    final saved = await showBleProvisionSheet(
+      context,
+      bridge: widget.bridge,
+      ble: ble,
+      currentConfig: _cfg,
+    );
+    if (!mounted || saved == null) return;
+    setState(() {
+      _cfg = saved;
+      _resetFields();
+    });
+    widget.onConfigSaved(saved);
+  }
+
+  Future<void> _discoverOnLan(BleProvisioning ble) async {
+    final cams = await ble.discoverCameraOnLan();
+    if (!mounted) return;
+    if (cams.isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('No camera found on this Wi-Fi network.')),
+      );
+      return;
+    }
+    final first = cams.first;
+    final saved = await widget.bridge.saveConfig(
+      _cfg.copyWith(connectionMode: 'sta', host: first.ip, port: first.port),
+    );
+    if (!mounted) return;
+    setState(() {
+      _cfg = saved;
+      _resetFields();
+    });
+    widget.onConfigSaved(saved);
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text('Found camera at ${first.ip}:${first.port}')),
+    );
+  }
 
   Future<void> _saveToggles(SyncConfig updated) async {
     setState(() => _cfg = updated);
@@ -582,6 +622,47 @@ class _SettingsTabState extends State<SettingsTab> {
               _cfg.copyWith(autoSuggestWifi: !_cfg.autoSuggestWifi),
             ),
           ),
+          if (widget.bridge case final BleProvisioning ble) ...[
+            const SizedBox(height: Space.sm),
+            Row(
+              children: [
+                const Expanded(
+                  child: Text(
+                    'Wi-Fi mode',
+                    style: TextStyle(fontSize: 13, fontWeight: FontWeight.w500),
+                  ),
+                ),
+                SegmentedButton<String>(
+                  segments: const [
+                    ButtonSegment(value: 'ap', label: Text('Camera AP')),
+                    ButtonSegment(value: 'sta', label: Text('Wi-Fi STA')),
+                  ],
+                  selected: {_cfg.connectionMode},
+                  onSelectionChanged: (v) => _saveToggles(
+                    _cfg.copyWith(connectionMode: v.first),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: Space.xs),
+            Wrap(
+              spacing: Space.xs,
+              runSpacing: Space.xs,
+              children: [
+                OutlinedButton.icon(
+                  onPressed: () => _openBleProvision(ble),
+                  icon: const Icon(Icons.bluetooth, size: 18),
+                  label: const Text('Configure Camera Wi-Fi (BLE)'),
+                ),
+                if (_cfg.isSta)
+                  OutlinedButton.icon(
+                    onPressed: () => _discoverOnLan(ble),
+                    icon: const Icon(Icons.wifi_find, size: 18),
+                    label: const Text('Find Camera on Wi-Fi'),
+                  ),
+              ],
+            ),
+          ],
           if (widget.bridge case final CameraWifiJoining joiner) ...[
             CameraWifiJoinPanel(
               state: CameraLinkState.parse(widget.snapshot.cameraLink),

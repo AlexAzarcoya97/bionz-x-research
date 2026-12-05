@@ -1008,6 +1008,7 @@ class _HomeScreenState extends State<HomeScreen> {
           onSelectAutoApply: _selectAutoApply,
           onOpenPhoto: _openEditor,
           onPhotoActions: _showPhotoActions,
+          snapshot: _snapshot,
         );
       case 2:
         return GalleryTab(
