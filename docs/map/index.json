@@ -644,7 +644,12 @@
         "C26",
         "C27",
         "C28",
-        "C30"
+        "C30",
+        "C60",
+        "C61",
+        "C62",
+        "C63",
+        "C65"
       ],
       "inactive_claims": []
     },
@@ -952,6 +957,31 @@
       "anchor": "hardware-live.md#tool-ro-page",
       "active_claims": [
         "C33"
+      ],
+      "inactive_claims": []
+    },
+    "lib.dmp-gles-driver": {
+      "area": "hardware-live",
+      "name": "DMP OpenGL ES 2.0 / EGL driver linked into libObj.so",
+      "kind": "module",
+      "address": null,
+      "aliases": [
+        "SMAPH-S30 driver",
+        "rm_reg_init",
+        "glProgramBinaryOES",
+        "libDMPGlslc.so",
+        "F3D_CONF_REG_ADDR"
+      ],
+      "anchor": "hardware-live.md#lib-dmp-gles-driver",
+      "active_claims": [
+        "C57",
+        "C58",
+        "C59",
+        "C60",
+        "C62",
+        "C63",
+        "C64",
+        "C66"
       ],
       "inactive_claims": []
     },
@@ -10779,6 +10809,13 @@
       },
       {
         "area": "hardware-live",
+        "kind": "claim",
+        "id": "C60",
+        "file": "0298-safe-osd-capture-and-sugilite-correction.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "hardware-live",
         "kind": "hazard",
         "id": "H01",
         "file": "0298-safe-osd-capture-and-sugilite-correction.md"
@@ -10950,6 +10987,12 @@
         "id": "C30",
         "file": "0313-readonly-physical-gpes-bar-and-grm-state.md",
         "status": "verified-physical"
+      },
+      {
+        "area": "hardware-live",
+        "kind": "frontier",
+        "id": "F03",
+        "file": "0313-readonly-physical-gpes-bar-and-grm-state.md"
       }
     ],
     "E0314": [
@@ -14616,6 +14659,12 @@
     ],
     "E0530": [
       {
+        "area": "hardware-live",
+        "kind": "hazard",
+        "id": "H05",
+        "file": "0530-gles-tgid-completion-and-shared-memory-boundary.md"
+      },
+      {
         "area": "l3-userspace",
         "kind": "claim",
         "id": "C10",
@@ -16808,6 +16857,13 @@
         "kind": "hazard",
         "id": "H02",
         "file": "0707-firmware-dump-sets-a6100-a6400.md"
+      },
+      {
+        "area": "hardware-live",
+        "kind": "claim",
+        "id": "C58",
+        "file": "0707-firmware-dump-sets-a6100-a6400.md",
+        "status": "verified-offline"
       },
       {
         "area": "platform-multidevice",
@@ -19805,6 +19861,18 @@
         "id": "C53",
         "file": "1880-avcam-live-service-table-irq-routing-and-build-identity.md",
         "status": "verified-physical"
+      },
+      {
+        "area": "hardware-live",
+        "kind": "frontier",
+        "id": "F03",
+        "file": "1880-avcam-live-service-table-irq-routing-and-build-identity.md"
+      },
+      {
+        "area": "hardware-live",
+        "kind": "hazard",
+        "id": "H05",
+        "file": "1880-avcam-live-service-table-irq-routing-and-build-identity.md"
       }
     ],
     "E1881": [
@@ -45648,6 +45716,88 @@
         "file": "external-a6000-emulator/README.md"
       },
       {
+        "area": "hardware-live",
+        "kind": "claim",
+        "id": "C57",
+        "file": "external-smaph-s30-driver-map-retail-200/README.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "hardware-live",
+        "kind": "claim",
+        "id": "C58",
+        "file": "external-smaph-s30-driver-map-retail-200/README.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "hardware-live",
+        "kind": "claim",
+        "id": "C59",
+        "file": "external-smaph-s30-driver-map-retail-200/README.md",
+        "status": "inference"
+      },
+      {
+        "area": "hardware-live",
+        "kind": "claim",
+        "id": "C60",
+        "file": "external-smaph-s30-driver-map-retail-200/README.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "hardware-live",
+        "kind": "claim",
+        "id": "C61",
+        "file": "external-smaph-s30-driver-map-retail-200/README.md",
+        "status": "inference"
+      },
+      {
+        "area": "hardware-live",
+        "kind": "claim",
+        "id": "C62",
+        "file": "external-smaph-s30-driver-map-retail-200/README.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "hardware-live",
+        "kind": "claim",
+        "id": "C63",
+        "file": "external-smaph-s30-driver-map-retail-200/README.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "hardware-live",
+        "kind": "claim",
+        "id": "C64",
+        "file": "external-smaph-s30-driver-map-retail-200/README.md",
+        "status": "inference"
+      },
+      {
+        "area": "hardware-live",
+        "kind": "claim",
+        "id": "C65",
+        "file": "external-smaph-s30-driver-map-retail-200/README.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "hardware-live",
+        "kind": "claim",
+        "id": "C66",
+        "file": "external-smaph-s30-driver-map-retail-200/README.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "hardware-live",
+        "kind": "frontier",
+        "id": "F03",
+        "file": "external-smaph-s30-driver-map-retail-200/README.md"
+      },
+      {
+        "area": "hardware-live",
+        "kind": "hazard",
+        "id": "H05",
+        "file": "external-smaph-s30-driver-map-retail-200/README.md"
+      },
+      {
         "area": "mods",
         "kind": "claim",
         "id": "C07",
@@ -53809,6 +53959,9 @@
     ],
     "external-slog3-ext-retail-200/README.md": [
       "mods"
+    ],
+    "external-smaph-s30-driver-map-retail-200/README.md": [
+      "hardware-live"
     ],
     "external-wifisync-retail-200/README.md": [
       "mods"
