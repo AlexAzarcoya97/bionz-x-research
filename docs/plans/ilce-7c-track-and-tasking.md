@@ -122,4 +122,8 @@ flowchart LR
     C4 --> D2
 ```
 
-- **Can run in parallel immediately:** `A1` (QEMU UI keys), `B1` (FW 2.03 Unicorn harnesses), `C1`/`C2` (Ghidra + `av-cam.bin` address/table extraction), and `D1` (9 remaining `MenuTouchFull` sites).
+- **Can run in parallel immediately:** `B1` (FW 2.03 Unicorn harnesses), `D1` (9 remaining `MenuTouchFull` sites), and remaining `A2`/`A3` liveview post-wizard stability & still/movie file output.
+- **Completed in E0829 (2026-12-05):**
+  - `A1`: Unblocked `MENU`/`Playback` UI keys on `-M sony-a7c` FW 2.03 (default card-reader ID without `0x8750+0x8751`, MBR FAT32 `sd0.img`, wizard + DB dismissal); added `RECIPE=ilce_7c` to `emulators/qemu-a6400/run.sh`.
+  - `A2` (partial) & `A3` (partial): Pre-wizard `watchdog=on` survived `146.36 s` guest uptime with 0 WDT resets; `savevm`/`loadvm` succeeded with 0 `0x6377ad8a` fault and `PRIVATE/M4ROOT` DB creation (still/movie file output & `Fn` key remain open).
+  - `C1`–`C4`: Extracted FW 2.03 ISP PAs, full-frame `STOCK_A0/A1/B2/B8`, `movie_cc_dispatch_va` (`0x63DFD1D8`), `libObj.so`/`libmpr.so` hooks (`WriteStill+10` `0x6079`), emitted `stock_a7c_203.rs`, wired `a7c_203.toml` + fail-closed `a7c.toml` into `bionz-target`/`bionz-preset`/`bionz-cli` and `FilmPost.mod` (`build_{wsl,macos}.sh`, `film_post_trampoline.S`). (`cargo test` and `pa_to_va_va`/`pp_*`/`cc_out*` remain open.)

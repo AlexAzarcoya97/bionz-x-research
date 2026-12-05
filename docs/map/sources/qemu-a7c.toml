@@ -11,11 +11,12 @@ emulators/qemu-a6400 (sony-a7c profile): live-view CamCore sequencing and ParamS
 the S-Ele Refresh limit and its forced exception, the 0xF3040110 DRO/RCRAW stop-and-wait,
 IIF0 SGC3 (0xF3120410), VPH and front-end AIF busy bits, the SG raster clock, FW 2.03 bringup
 (fe_xram, PCIe SD card-detect, cakey_latch), and Mod Loader v2 core loading on this machine."""
-evidence_span = "E0828, E9317-E9318"
-reviewed = "2026-12-04"
-deep_reviewed = ["E0828:ilce-7c", "E9317:ilce-7c", "E9318:ilce-7c"]
+evidence_span = "E0828-E0829, E9317-E9318"
+reviewed = "2026-12-05"
+deep_reviewed = ["E0828:ilce-7c", "E0829:ilce-7c", "E9317:ilce-7c", "E9318:ilce-7c"]
 records = [
   "E0828:ilce-7c",
+  "E0829:ilce-7c",
   "E9317:ilce-7c",
   "E9318:ilce-7c",
   "notes/ilce-7c-fw200-serviceshell-telemetry.md",
@@ -113,12 +114,26 @@ status = "verified-offline"
 text = "On ILCE-7C FW 2.03 in QEMU 11.1.3 (-M sony-a7c, preserving all -M sony-a6400 defaults), mapping sony-a7c.fe_xram (0xFE220000..0xFEFFFFFF, priority -1) eliminates the 41.9 s liro-kliro_65 page domain fault at 0x63daea30, allowing clean boot to im.elf, double-buffered OSD ([VPH] ch53), [VPH] ch51 YUV liveview bars after wizard dismissal, and FAT32 pcie-sd0 mount (mmca10: p1) with Sony AVF_INFO/PRIVATE/M4ROOT DB creation."
 evidence = ["E0828:ilce-7c"]
 
+[[entity]]
+id = "a7c.film-sim-203"
+kind = "module"
+name = "ILCE-7C FW 2.03 FilmSimulations & FilmPost target"
+aliases = ["a7c_203", "stock_a7c_203", "ilce_7c_203", "0x63DFD1D8"]
+summary = "Full-frame ILCE-7C FW 2.03 ISP/libObj/libmpr target profile (EC 0x03EC0E84, FC 0x03EFF90A, Rec31 0x03EBF190, STOCK_A0/A1/B2/B8, movie_cc_dispatch_va 0x63DFD1D8, WriteStill+10 0x6079) with fail-closed a7c FW 2.00 stub."
+
 [[claim]]
 id = "C7"
 entities = ["qemu.a7c-board"]
-status = "open"
-text = "After [VPH] ch51 liveview starts on FW 2.03, the OSD settles to a minimal P badge and shooting-mode UI keys (m/p/f/up/5) produce no screendump change despite active slot-A polling (tx21=190 in 8 s), blocking MENU -> Shooting -> Drive Mode, Format, Playback, and PC Remote menu enablement; still/movie capture produce no output, WATCHDOG=0 is needed past 123 s, and LOADVM faults at 0x6377ad8a."
-evidence = ["E0828:ilce-7c"]
+status = "verified-offline"
+text = "On ILCE-7C FW 2.03 in QEMU (-M sony-a7c), shooting-mode UI keys (MENU m, down/right/ret, Playback p) are unblocked by keeping sony-a7c's default PCIe card-reader ID (without 0x8750+0x8751 override), using an MBR-partitioned FAT32 sd0.img, and dismissing both the initial wizard and Image Database dialog. savevm/loadvm succeeds without 0x6377ad8a fault, and pre-wizard watchdog=on survives 146.36 s guest uptime with 0 WDT resets; still (s->spc) and movie (r) capture still write no JPG/ARW/MP4 files (only PRIVATE/M4ROOT DB) and Fn (f) produces no screendump change. QEMU only."
+evidence = ["E0829:ilce-7c"]
+
+[[claim]]
+id = "C8"
+entities = ["a7c.film-sim-203"]
+status = "verified-offline"
+text = "ILCE-7C FW 2.03 FilmSimulations (stock_a7c_203.rs, a7c_203.toml, movie_cc_dispatch_va 0x63DFD1D8) and FilmPost (ilce_7c_203 with WriteStill+10 0x6079) are extracted from verified FW 2.03 binaries and live LIRO pmemsave dumps, with unverified pa_to_va_va/pp_*/cc_out* and FW 2.00 (a7c.toml) kept fail-closed; cargo test was not run on host."
+evidence = ["E0829:ilce-7c"]
 
 [[frontier]]
 id = "F1"
@@ -133,5 +148,5 @@ id = "F2"
 title = "Post-ch51 shooting-mode UI key handling, capture pipelines, and MLV2_TARGET_A7C_203 on FW 2.03"
 state = "open"
 entities = ["qemu.a7c-board", "mod.loader-v2-a7c"]
-next = "Trace why shooting-mode UI keys are ignored after ch51 liveview starts (blocking MENU -> Shooting -> Drive Mode, Format, Playback, PC Remote), investigate still/XAVC S blanking, and wire MLV2_TARGET_A7C_203 (0x801688) in mlv2."
-evidence = ["E0828:ilce-7c"]
+next = "Investigate Fn (f) and still/movie capture file output (PRIVATE/M4ROOT DB created, no JPG/ARW/MP4 yet), verify post-wizard liveview past 80 s guest time, wire MLV2_TARGET_A7C_203 (0x801688) in mlv2, and locate pa_to_va_va/pp_*/cc_out*."
+evidence = ["E0828:ilce-7c", "E0829:ilce-7c"]

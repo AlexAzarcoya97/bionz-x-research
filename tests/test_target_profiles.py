@@ -359,5 +359,31 @@ class TestIlce7cUsbIdentity(unittest.TestCase):
         self.assertTrue((ROOT / receipt).is_file())
 
 
+class TestA7cIspStudioProfiles(unittest.TestCase):
+    def test_a7c_203_and_fail_closed_a7c_toml(self):
+        import tomllib
+
+        profiles_dir = ROOT / "apps/isp-studio/crates/bionz-target/profiles"
+        p203 = tomllib.loads((profiles_dir / "a7c_203.toml").read_text(encoding="utf-8"))
+        self.assertEqual(p203["key"], "a7c_203")
+        self.assertTrue(p203["addresses_known"])
+        self.assertEqual(
+            p203["avcam_sha256"],
+            "0c77df5708ce672306a431ec26f4bce41765598b487402fe32eb887f3169c3b9",
+        )
+        self.assertEqual(p203["ec_gamma_pa"], 0x03EC0E84)
+        self.assertEqual(p203["fc_gamma_pa"], 0x03EFF90A)
+        self.assertEqual(p203["color_a0_pa"], 0x044DECDE)
+        self.assertEqual(p203["color_b8_pa"], 0x044DFC6E)
+        self.assertEqual(p203["record31_ec_pa"], 0x03EBF190)
+        self.assertEqual(p203["movie_cc_dispatch_va"], 0x63DFD1D8)
+        self.assertEqual(p203["pa_to_va_va"], 0)
+
+        p200 = tomllib.loads((profiles_dir / "a7c.toml").read_text(encoding="utf-8"))
+        self.assertEqual(p200["key"], "a7c")
+        self.assertFalse(p200["addresses_known"])
+        self.assertNotIn("avcam_sha256", p200)
+
+
 if __name__ == "__main__":
     unittest.main()

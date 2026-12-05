@@ -558,8 +558,11 @@ fn main() -> anyhow::Result<()> {
             let mut per_target: Vec<(String, Vec<(String, bionz_preset::CompiledTables)>)> = Vec::with_capacity(target_list.len());
             let mut primary_cfgs: Vec<[u8; 4]> = Vec::new();
             let mut movie_looks: Vec<(String, bionz_preset::CompiledTables)> = Vec::new();
-            let has_8257_movie = target_list.iter().any(|t| t == "a6400_8257");
-            let mut movie_ok = has_8257_movie;
+            let movie_target = target_list
+                .iter()
+                .find(|t| matches!(t.as_str(), "a6400_8257" | "a7c_203"))
+                .cloned();
+            let mut movie_ok = movie_target.is_some();
             for tgt in &target_list {
                 let is_primary = tgt == &target_list[0];
                 let mut looks = Vec::new();
@@ -599,8 +602,8 @@ fn main() -> anyhow::Result<()> {
                     }
                     if is_primary {
                         primary_cfgs.push(bionz_preset::film_post_cfg_for_recipe(&look.recipe_toml));
-                        if movie_ok {
-                            if let Ok(mt) = bionz_fit::prepare_pp8_movie_table(look, "a6400_8257") {
+                        if let Some(ref mtgt) = movie_target.as_ref().filter(|_| movie_ok) {
+                            if let Ok(mt) = bionz_fit::prepare_pp8_movie_table(look, mtgt) {
                                 movie_looks.push((look.meta.name.clone(), mt));
                             } else {
                                 movie_ok = false;

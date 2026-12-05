@@ -94,8 +94,8 @@
     "qemu-a7c": {
       "title": "QEMU sony-a7c machine",
       "doc": "docs/map/qemu-a7c.md",
-      "reviewed": "2026-12-04",
-      "evidence_span": "E0828, E9317-E9318"
+      "reviewed": "2026-12-05",
+      "evidence_span": "E0828-E0829, E9317-E9318"
     },
     "storage-sd-backup": {
       "title": "Storage, SD card and backup service",
@@ -6933,6 +6933,23 @@
       "anchor": "qemu-a7c.md#mod-loader-v2-a7c",
       "active_claims": [
         "C5"
+      ],
+      "inactive_claims": []
+    },
+    "a7c.film-sim-203": {
+      "area": "qemu-a7c",
+      "name": "ILCE-7C FW 2.03 FilmSimulations & FilmPost target",
+      "kind": "module",
+      "address": null,
+      "aliases": [
+        "a7c_203",
+        "stock_a7c_203",
+        "ilce_7c_203",
+        "0x63DFD1D8"
+      ],
+      "anchor": "qemu-a7c.md#a7c-film-sim-203",
+      "active_claims": [
+        "C8"
       ],
       "inactive_claims": []
     },
@@ -18710,16 +18727,31 @@
       },
       {
         "area": "qemu-a7c",
+        "kind": "frontier",
+        "id": "F2",
+        "file": "0828-ilce-7c-203-sony-a7c-bringup-and-phase3-boundaries.md"
+      }
+    ],
+    "E0829": [
+      {
+        "area": "qemu-a7c",
         "kind": "claim",
         "id": "C7",
-        "file": "0828-ilce-7c-203-sony-a7c-bringup-and-phase3-boundaries.md",
-        "status": "open"
+        "file": "0829-ilce-7c-203-interactive-capture-and-film-sim-target-wiring.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a7c",
+        "kind": "claim",
+        "id": "C8",
+        "file": "0829-ilce-7c-203-interactive-capture-and-film-sim-target-wiring.md",
+        "status": "verified-offline"
       },
       {
         "area": "qemu-a7c",
         "kind": "frontier",
         "id": "F2",
-        "file": "0828-ilce-7c-203-sony-a7c-bringup-and-phase3-boundaries.md"
+        "file": "0829-ilce-7c-203-interactive-capture-and-film-sim-target-wiring.md"
       }
     ],
     "E1777": [
@@ -49142,6 +49174,9 @@
     "0828-ilce-7rm4a-one-switch-recipe-and-mod-loader-v2.md": [
       "mods",
       "qemu-a6400"
+    ],
+    "0829-ilce-7c-203-interactive-capture-and-film-sim-target-wiring.md": [
+      "qemu-a7c"
     ],
     "1777-avcam-compound-imaging-and-lens-correction.md": [
       "qemu-a6400"
