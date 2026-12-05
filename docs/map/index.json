@@ -861,7 +861,8 @@
         "C8587",
         "C8546",
         "C8568",
-        "C8569"
+        "C8569",
+        "C8571"
       ],
       "inactive_claims": [
         "R01",
@@ -45935,6 +45936,15 @@
         "status": "verified-offline"
       }
     ],
+    "E9559": [
+      {
+        "area": "l3-userspace",
+        "kind": "claim",
+        "id": "C8571",
+        "file": "9559-libobj-o2b-movie-bridges.md",
+        "status": "verified-offline"
+      }
+    ],
     "README": [
       {
         "area": "a6000-emulator",
@@ -54400,8 +54410,13 @@
     "9558-viewunified2-v2b-hlg-moviereview-decompile.md": [
       "menu-touch-ui"
     ],
+<<<<<<< HEAD
     "9559-a6700-cp-static-census-local-model-batch-4-pipe-single-field-setter-functions-unicorn-verified.md": [
       "qemu-a6700"
+=======
+    "9559-libobj-o2b-movie-bridges.md": [
+      "l3-userspace"
+>>>>>>> 27f4ae4d (docs(libobj-map): O2B movie-path slice - promote six MprIf Enc*/Rec* bridges to DECOMPILED (E9559))
     ],
     "cross_model/a6400-scalarwebapi-2026-11-20-transcript.jsonl": [
       "wifi-and-remote"
