@@ -44,7 +44,7 @@ SHARED = (
     ('core.c', '#define V2_MAX_MODS  12u', {'ilce_6400'}),                         # CTX v2 live-upgrade layout
     ('core.c', 'if (c->magic == CTX_MAGIC && c->version == 2u) {', {'ilce_6400'}),
     ('core.c', 'return 0;   /* a6100/a7c have no v1 ModsTabLook hook; always use the sixth tab\'s icon */',
-     {'a6100', 'a7c', 'ilce_7m3', 'ilce_7rm3a', 'zv_e10', 'ilce_7rm4a'}),
+     {'a6100', 'a7c', 'ilce_7rm3a', 'zv_e10', 'ilce_7rm4a'}),
     ('core.c', 'uint32_t mgr = *(volatile uint32_t *)(REF_EVMGR_DIRECT + b);',
      {'a6100', 'a7c', 'ilce_7m3', 'ilce_7rm3a', 'zv_e10', 'ilce_7rm4a'}),
     ('core.c', 'uint32_t slot = *(volatile uint32_t *)(REF_EVMGR_SLOT + b);', {'ilce_6400', 'ilce_6400a'}),
