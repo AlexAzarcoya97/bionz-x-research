@@ -146,6 +146,14 @@ class TestPagesSiteBuild(unittest.TestCase):
             self.assertTrue((ROOT / ms["proof"]).is_file(), f"missing proof file: {ms['proof']}")
         self.assertEqual(len(cfg.get("paths", [])), 4)
 
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp)
+            build_pages_site.build_site(out_dir=out, root=ROOT)
+            home_html = (out / "index.html").read_text(encoding="utf-8")
+        self.assertIn("feature-flagship", home_html)
+        self.assertIn("Flagship", home_html)
+        self.assertIn("taylptrsn", home_html)
+
     def test_tracked_site_sources_under_size_limit(self):
         total = 0
         for p in SITE_DIR.iterdir():

@@ -13,6 +13,7 @@ Status labels ([definitions](docs/STATUS_LABELS.md)): **Verified on camera** · 
 
 | Mod | What it does | Status |
 | :--- | :--- | :--- |
+| **[Fujifilm Film Simulations & FilmPost](mods/film_sims/README.md)** *(Flagship · by [taylptrsn](https://github.com/taylptrsn))* | 13 Fujifilm & film looks across Photo & Movie (`PP Off` + `S-Log3 PP8`) with Live View ribbon, plus companion in-camera JPEG grain, halation & Color Chrome (`FilmPost`), built in [BIONZ Look Lab](docs/BIONZ_LOOK_LAB.md) | **Verified on camera (device tested):** `ILCE-6400` 2.00 (`8.2.5.7` — all 13 looks, `KEY_POWER_OFF` auto-restore, `FilmPost` Follow mode, and Movie `PP8`; [E0822](docs/evidence/0822-a6400-8257-physical-hardware-filmsims-and-mlv2-post-menu-fix.md), [E0823](docs/evidence/0823-a6400-8257-physical-hardware-movie-film-sims.md)); **Emulator only:** `ILCE-6400` `8.2.6.0` ([E9316](docs/evidence/9316-m4-filmsims-round4-hardening-and-qemu-follow-ipc.md)), `ILCE-7C` 2.03 & `ILCE-7M3` 4.04 ([E0833](docs/evidence/0833-a7c-203-and-a7m3-404-filmsim-filmpost-and-video-mod-ports.md), [E0840](docs/evidence/0840-a7c-203-a7m3-404-lvm2-filmsim-and-movienr-packages.md)) |
 | [MenuTouchFull](mods/menu_touch_full/README.md) | Tap tabs, swipe pages and use dropdowns in Sony's menu with the touchscreen | **Verified on camera:** `ILCE-6400` ([E0520](docs/evidence/0520-mtf2-full-menu-touch-verified-on-a6400.md)), `ZV-E10` by direct RAM injection ([guide](tools/native_camera/zve10/README.md)) |
 | [SilentShutterUnlock](mods/silent_shutter_unlock/README.md) | Picture Profile, Picture Effect, Auto HDR/DRO, Multi Frame NR and Auto/SCN while **Silent Shooting** is on | **Verified on camera:** `ILCE-6400` 2.00, RAM-only |
 | [Arrivederci](mods/arri_isp/arrivederci/README.md) | ARRI LogC3 Classic tone curve and fitted color matrix for PP S-Log3 / S-Gamut3.Cine | **Verified on camera:** `ILCE-6400` RAM stage ([E0556](docs/evidence/0556-arrivederci-classic-fitted-matrix.md)). **Turn it OFF before power-off** (see below) |
@@ -20,7 +21,6 @@ Status labels ([definitions](docs/STATUS_LABELS.md)): **Verified on camera** · 
 | [Rear LCD 60 fps](docs/evidence/0740-rear-lcd-60fps-high-quality-mod.md) | 59.94 fps live view on the rear LCD with Display Quality High | **Emulator only** ([E0740](docs/evidence/0740-rear-lcd-60fps-high-quality-mod.md)); tried once on a real `ILCE-6400` `8.2.5.7` (owner's observation, 2026-12-04, no log collected, so not Verified on camera) |
 | [Remote Keypad](mods/remote_keypad/README.md) | Press MENU, Fn, C1, Enter, Play and the four arrows from a computer over PC Remote (PTP) | **Emulator only** (QEMU, [E0820](docs/evidence/0820-qemu-pc-remote-0x9207-controls-and-remote-keypad.md)); never run on a camera |
 | [WiFiSync](mods/wifisync/README.md) | Background `.JPG`/`.ARW` transfer over 5 GHz Wi-Fi | **Not run on a camera yet:** camera half verified offline ([E0698](docs/evidence/0698-wifisync-camera-side-mod.md)); the 5 GHz AP gate is open |
-| Film Simulations | Picture Profile film looks built in [BIONZ Look Lab](docs/BIONZ_LOOK_LAB.md) | **Emulator only** (Unicorn + packaged QEMU Follow-mode IPC, [E9316](docs/evidence/9316-m4-filmsims-round4-hardening-and-qemu-follow-ipc.md)); looks fitted offline ([E0682](docs/evidence/0682-still-jpeg-film-look-domain-and-recipe-recalibration.md)) |
 | [Open Gate 3:2](mods/open_gate/README.md) | Full-sensor 3:2 movie recording | **Emulator only:** Unicorn + QEMU ([E0741](docs/evidence/0741-open-gate-32-mode10-smod-v2.md)). Live RAM tests on `ILCE-6400` restore cleanly but no 3:2 clip is recorded yet ([E0752](docs/evidence/0752-a6400-open-gate-a12-to-a19-dual-pipe-live.md)). Guarded [test kit](mods/opengate_a1/kit/README.md) ran once on `ILCE-6400`: OpenGateA1 applies and restores cleanly but the **output stays 16:9** and its MP4 hooks are not on the recording path ([E0757](docs/evidence/0757-opengate-a1-captured-libmpr-hooks-and-fast-loop-kit.md)) |
 
 More mods, formats and per-build notes: [mods/README.md](mods/README.md).
@@ -91,7 +91,7 @@ python -m unittest discover -s tests -q
 
 The last recorded full offline suite had 4616 tests (2026-11-30, [`docs/TOOLCHAIN.md`](docs/TOOLCHAIN.md)); skips are never counted as passes.
 
-![Research status: demonstrated results and remaining boundaries](docs/images/research-status.svg?v=fa0060057410)
+![Research status: demonstrated results and remaining boundaries](docs/images/research-status.svg?v=78f36727fb0e)
 
 [Test suite growth over time](docs/images/test-growth.svg) · [av-cam.bin deep-analysis progress](docs/images/avcam-status.svg) · [DFE output-path progress](docs/DFEOUT_RESEARCH_MAP.md) · [Current technical state](docs/CURRENT_STATE.md) · [Knowledge map](docs/map/README.md)
 
@@ -115,6 +115,7 @@ Layout details: [docs/REPOSITORY.md](docs/REPOSITORY.md).
 
 ## Credits
 
+- [taylptrsn](https://github.com/taylptrsn): flagship [Fujifilm Film Simulations & FilmPost](mods/film_sims/README.md) mods and BIONZ Look Lab hardware calibration.
 - [ma1co/Sony-PMCA-RE](https://github.com/ma1co/Sony-PMCA-RE): the USB service-mode switch the Mod Manager builds on.
 - [ma1co/fwtool.py](https://github.com/ma1co/fwtool.py) and [DavidBuchanan314/fwtool.py](https://github.com/DavidBuchanan314/fwtool.py): firmware unpacking.
 - [Oein/a5000-emulator](https://github.com/Oein/a5000-emulator) by Park SungHyun (Oein): clean-room reference for DMP SMAPH/P3D GPU commands, interrupt pre-routing and `im.elf` UI bring-up.
