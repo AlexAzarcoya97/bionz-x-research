@@ -52612,6 +52612,9 @@
     "2865-avcam-9r-cmd-dfe-ec-out-sa-tag-consumers.md": [
       "qemu-a6400"
     ],
+    "2870-avcam-scanless-zpd-af-gates-and-config-mutability.md": [
+      "imaging-pipeline"
+    ],
     "3000-avcam-dma-coherency-abi-closure.md": [
       "qemu-a6400"
     ],

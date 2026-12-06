@@ -11,6 +11,7 @@ evidence_span = "see record index"
 reviewed = "2026-12-01"
 records = [
   "E0505",
+  "E2870",
   "E1788",
   "E1803",
   "E1805",
