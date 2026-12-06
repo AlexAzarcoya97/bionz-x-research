@@ -792,6 +792,7 @@
         "C1252",
         "C1254",
         "C1255",
+        "C1256",
         "C8503",
         "C8501",
         "C8502",
@@ -3178,7 +3179,8 @@
         "C1249",
         "C1251",
         "C1252",
-        "C1253"
+        "C1253",
+        "C1256"
       ],
       "inactive_claims": []
     },
@@ -31869,6 +31871,13 @@
         "id": "C1242",
         "file": "2742-libmpr-libobj-tag-string-xrefs.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "l3-userspace",
+        "kind": "claim",
+        "id": "C1256",
+        "file": "2742-libmpr-libobj-tag-string-xrefs.md",
+        "status": "verified-offline"
       }
     ],
     "E2743": [
@@ -32046,6 +32055,15 @@
         "kind": "claim",
         "id": "C1255",
         "file": "2755-viewunified2-im-elf-process-scope-import-providers.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2756": [
+      {
+        "area": "l3-userspace",
+        "kind": "claim",
+        "id": "C1256",
+        "file": "2756-libmpr-libobj-tag-strings-in-code-loaded-tables.md",
         "status": "verified-offline"
       }
     ],
@@ -36375,6 +36393,13 @@
       }
     ],
     "E8504": [
+      {
+        "area": "l3-userspace",
+        "kind": "claim",
+        "id": "C1256",
+        "file": "8504-libobj-o2c-getstillremain.md",
+        "status": "verified-offline"
+      },
       {
         "area": "l3-userspace",
         "kind": "claim",
@@ -52714,6 +52739,9 @@
       "l3-userspace"
     ],
     "2755-viewunified2-im-elf-process-scope-import-providers.md": [
+      "l3-userspace"
+    ],
+    "2756-libmpr-libobj-tag-strings-in-code-loaded-tables.md": [
       "l3-userspace"
     ],
     "2760-wifisync-power-save-suspend-dead-wifi-chip-and-pre-suspend-teardown.md": [

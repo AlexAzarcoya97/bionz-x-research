@@ -4536,29 +4536,37 @@
       "tag": "-c",
       "occurrences": 1,
       "sample_vaddr": "0x00a13d90",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2756"
+      ]
     },
     {
       "tag": "-f",
       "occurrences": 1,
       "sample_vaddr": "0x00a13d90",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2756"
+      ]
     },
     {
       "tag": "-options",
       "occurrences": 2,
       "sample_vaddr": "0x00a148f4",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2756"
+      ]
     },
     {
       "tag": "-r",
       "occurrences": 1,
       "sample_vaddr": "0x00a13d90",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2756"
+      ]
     },
     {
       "tag": "0-2",
@@ -4978,8 +4986,10 @@
       "tag": "AccessPath",
       "occurrences": 2,
       "sample_vaddr": "0x00973fbd",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2756"
+      ]
     },
     {
       "tag": "ActualSound",
@@ -5062,8 +5072,10 @@
       "tag": "AudioCh",
       "occurrences": 1,
       "sample_vaddr": "0x00a7ba78",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2756"
+      ]
     },
     {
       "tag": "AudioPlayerIf",
@@ -5240,15 +5252,19 @@
       "tag": "BgmNo01",
       "occurrences": 1,
       "sample_vaddr": "0x009751cc",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2756"
+      ]
     },
     {
       "tag": "BgmNo08",
       "occurrences": 1,
       "sample_vaddr": "0x009751cc",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2756"
+      ]
     },
     {
       "tag": "BgmReaderFilter",
@@ -5263,8 +5279,10 @@
       "tag": "BgmSetCount",
       "occurrences": 1,
       "sample_vaddr": "0x009751cc",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2756"
+      ]
     },
     {
       "tag": "BgmSound",
@@ -5464,8 +5482,10 @@
       "tag": "CNT",
       "occurrences": 1,
       "sample_vaddr": "0x00a7bcb1",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2756"
+      ]
     },
     {
       "tag": "CNTWT",
@@ -5498,8 +5518,10 @@
       "tag": "COMMON",
       "occurrences": 1,
       "sample_vaddr": "0x00976b77",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2756"
+      ]
     },
     {
       "tag": "COMMONDCFMSV",
@@ -5532,8 +5554,10 @@
       "tag": "COUNT",
       "occurrences": 1,
       "sample_vaddr": "0x00a7c0ca",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2756"
+      ]
     },
     {
       "tag": "CS_FLSH",
@@ -5566,8 +5590,10 @@
       "tag": "CUR",
       "occurrences": 1,
       "sample_vaddr": "0x00a7b26b",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2756"
+      ]
     },
     {
       "tag": "CURRENT",
@@ -5924,8 +5950,10 @@
       "tag": "DUB",
       "occurrences": 2,
       "sample_vaddr": "0x00976b83",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2756"
+      ]
     },
     {
       "tag": "DUBCNT",
@@ -5994,8 +6022,10 @@
       "tag": "DeletNum",
       "occurrences": 1,
       "sample_vaddr": "0x0097630d",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2756"
+      ]
     },
     {
       "tag": "Delete",
@@ -6181,8 +6211,10 @@
       "tag": "EDIT",
       "occurrences": 1,
       "sample_vaddr": "0x00976b8f",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2756"
+      ]
     },
     {
       "tag": "EF",
@@ -6332,8 +6364,10 @@
       "tag": "E_PTM",
       "occurrences": 2,
       "sample_vaddr": "0x00a7bb44",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2756"
+      ]
     },
     {
       "tag": "Edit",
@@ -6411,8 +6445,10 @@
       "tag": "EntryOrder",
       "occurrences": 1,
       "sample_vaddr": "0x00973f65",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2756"
+      ]
     },
     {
       "tag": "ErrCd",
@@ -6490,8 +6526,10 @@
       "tag": "FACE_COUNT",
       "occurrences": 1,
       "sample_vaddr": "0x00a7c115",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2756"
+      ]
     },
     {
       "tag": "FACE_NO",
@@ -6542,8 +6580,10 @@
       "tag": "FILEHANDLE",
       "occurrences": 2,
       "sample_vaddr": "0x00b590cd",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2756"
+      ]
     },
     {
       "tag": "FILENAME",
@@ -6639,8 +6679,10 @@
       "tag": "FLUSH",
       "occurrences": 1,
       "sample_vaddr": "0x00976bef",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2756"
+      ]
     },
     {
       "tag": "FOLDER",
@@ -6871,8 +6913,10 @@
       "tag": "Filenum",
       "occurrences": 1,
       "sample_vaddr": "0x00976413",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2756"
+      ]
     },
     {
       "tag": "Flag",
@@ -6896,8 +6940,10 @@
       "tag": "FlushSize",
       "occurrences": 1,
       "sample_vaddr": "0x00a14b2b",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2756"
+      ]
     },
     {
       "tag": "FolderId",
@@ -7209,8 +7255,10 @@
       "tag": "HIGHLIGHT",
       "occurrences": 1,
       "sample_vaddr": "0x00976bd7",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2756"
+      ]
     },
     {
       "tag": "HIGH_PROFILE",
@@ -7342,8 +7390,10 @@
       "tag": "IMPORT",
       "occurrences": 1,
       "sample_vaddr": "0x00976be3",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2756"
+      ]
     },
     {
       "tag": "IN",
@@ -7430,15 +7480,19 @@
       "tag": "I_END",
       "occurrences": 2,
       "sample_vaddr": "0x00a7bb44",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2756"
+      ]
     },
     {
       "tag": "I_PTM",
       "occurrences": 2,
       "sample_vaddr": "0x00a7bb44",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2756"
+      ]
     },
     {
       "tag": "ImageType",
@@ -7525,8 +7579,10 @@
       "tag": "IsInterrupt",
       "occurrences": 1,
       "sample_vaddr": "0x00975b0d",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2756"
+      ]
     },
     {
       "tag": "IsWide",
@@ -7541,8 +7597,10 @@
       "tag": "Item",
       "occurrences": 1,
       "sample_vaddr": "0x00a7b0e0",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2756"
+      ]
     },
     {
       "tag": "JpgInfo",
@@ -7557,8 +7615,10 @@
       "tag": "KB",
       "occurrences": 1,
       "sample_vaddr": "0x00b55230",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2756"
+      ]
     },
     {
       "tag": "KKAB",
@@ -7643,8 +7703,10 @@
       "tag": "LOCATION",
       "occurrences": 1,
       "sample_vaddr": "0x0098742b",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2756"
+      ]
     },
     {
       "tag": "LRU",
@@ -7686,8 +7748,10 @@
       "tag": "List",
       "occurrences": 1,
       "sample_vaddr": "0x00a7b0e0",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2756"
+      ]
     },
     {
       "tag": "ListNo",
@@ -7792,8 +7856,10 @@
       "tag": "MEDIA",
       "occurrences": 1,
       "sample_vaddr": "0x00976b9b",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2756"
+      ]
     },
     {
       "tag": "MEDIAID",
@@ -8276,8 +8342,10 @@
       "tag": "MajorVer",
       "occurrences": 1,
       "sample_vaddr": "0x00a7c568",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2756"
+      ]
     },
     {
       "tag": "MakeWavContents",
@@ -8346,22 +8414,28 @@
       "tag": "MenuType",
       "occurrences": 1,
       "sample_vaddr": "0x00a7b2dd",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2756"
+      ]
     },
     {
       "tag": "MetaData",
       "occurrences": 2,
       "sample_vaddr": "0x00976026",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2756"
+      ]
     },
     {
       "tag": "MinDuration",
       "occurrences": 1,
       "sample_vaddr": "0x00a7b460",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2756"
+      ]
     },
     {
       "tag": "Minor",
@@ -8376,8 +8450,10 @@
       "tag": "MinorVer",
       "occurrences": 1,
       "sample_vaddr": "0x00a7c568",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2756"
+      ]
     },
     {
       "tag": "MovMulti",
@@ -8401,29 +8477,37 @@
       "tag": "MprDebug",
       "occurrences": 4,
       "sample_vaddr": "0x00b34669",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2756"
+      ]
     },
     {
       "tag": "MprFileIf",
       "occurrences": 25,
       "sample_vaddr": "0x00b31dcb",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2756"
+      ]
     },
     {
       "tag": "MprLibParseExif",
       "occurrences": 2,
       "sample_vaddr": "0x00b3c2cf",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2756"
+      ]
     },
     {
       "tag": "MprLibStill",
       "occurrences": 5,
       "sample_vaddr": "0x00b3c311",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2756"
+      ]
     },
     {
       "tag": "MsgID",
@@ -8555,8 +8639,10 @@
       "tag": "NUM",
       "occurrences": 1,
       "sample_vaddr": "0x00b59392",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2756"
+      ]
     },
     {
       "tag": "NextRestartInfo",
@@ -8598,8 +8684,10 @@
       "tag": "NumOfScenes",
       "occurrences": 1,
       "sample_vaddr": "0x00a7b460",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2756"
+      ]
     },
     {
       "tag": "Number",
@@ -8920,8 +9008,10 @@
       "tag": "Pattern",
       "occurrences": 15,
       "sample_vaddr": "0x00974355",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2756"
+      ]
     },
     {
       "tag": "PbRuvSize",
@@ -9224,8 +9314,10 @@
       "tag": "ProductName",
       "occurrences": 1,
       "sample_vaddr": "0x00b86787",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2756"
+      ]
     },
     {
       "tag": "ProtectInfo",
@@ -9303,8 +9395,10 @@
       "tag": "REC",
       "occurrences": 1,
       "sample_vaddr": "0x00976ba7",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2756"
+      ]
     },
     {
       "tag": "RECBUF",
@@ -9607,8 +9701,10 @@
       "tag": "SAL",
       "occurrences": 1,
       "sample_vaddr": "0x00976bcb",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2756"
+      ]
     },
     {
       "tag": "SAVE_CACHE",
@@ -9749,8 +9845,10 @@
       "tag": "STA",
       "occurrences": 1,
       "sample_vaddr": "0x00a7b26b",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2756"
+      ]
     },
     {
       "tag": "START",
@@ -9882,8 +9980,10 @@
       "tag": "S_PTM",
       "occurrences": 2,
       "sample_vaddr": "0x00a7bb44",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2756"
+      ]
     },
     {
       "tag": "ScenarioNo",
@@ -9898,8 +9998,10 @@
       "tag": "SceneDuration",
       "occurrences": 1,
       "sample_vaddr": "0x00a7b460",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2756"
+      ]
     },
     {
       "tag": "SectorNo",
@@ -10004,8 +10106,10 @@
       "tag": "Start",
       "occurrences": 13,
       "sample_vaddr": "0x00974355",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2756"
+      ]
     },
     {
       "tag": "StartPos",
@@ -10281,8 +10385,10 @@
       "tag": "TimePattern",
       "occurrences": 2,
       "sample_vaddr": "0x00976223",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2756"
+      ]
     },
     {
       "tag": "Type",
@@ -10549,8 +10655,10 @@
       "tag": "V_OFF",
       "occurrences": 1,
       "sample_vaddr": "0x00a7be84",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2756"
+      ]
     },
     {
       "tag": "Value",
@@ -10925,8 +11033,10 @@
       "tag": "bytes",
       "occurrences": 1,
       "sample_vaddr": "0x00a141c2",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2756"
+      ]
     },
     {
       "tag": "cache",
@@ -10957,8 +11067,10 @@
       "tag": "case",
       "occurrences": 1,
       "sample_vaddr": "0x00974507",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2756"
+      ]
     },
     {
       "tag": "category",
@@ -11000,8 +11112,10 @@
       "tag": "code",
       "occurrences": 2,
       "sample_vaddr": "0x00a7bd2e",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2756"
+      ]
     },
     {
       "tag": "cont",
@@ -11070,8 +11184,10 @@
       "tag": "data",
       "occurrences": 1,
       "sample_vaddr": "0x00a7c4cb",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2756"
+      ]
     },
     {
       "tag": "data2",
@@ -11086,8 +11202,10 @@
       "tag": "dataID",
       "occurrences": 1,
       "sample_vaddr": "0x00a7c4af",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2756"
+      ]
     },
     {
       "tag": "dataSize",
@@ -11120,8 +11238,10 @@
       "tag": "day",
       "occurrences": 2,
       "sample_vaddr": "0x0097408e",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2756"
+      ]
     },
     {
       "tag": "delGroupId",
@@ -11163,8 +11283,10 @@
       "tag": "dirNum",
       "occurrences": 1,
       "sample_vaddr": "0x00a0e096",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2756"
+      ]
     },
     {
       "tag": "dst",
@@ -11233,29 +11355,37 @@
       "tag": "emType",
       "occurrences": 1,
       "sample_vaddr": "0x00974f36",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2756"
+      ]
     },
     {
       "tag": "end",
       "occurrences": 1,
       "sample_vaddr": "0x0097453c",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2756"
+      ]
     },
     {
       "tag": "entryId.contentId",
       "occurrences": 2,
       "sample_vaddr": "0x00974577",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2756"
+      ]
     },
     {
       "tag": "entryId.groupId",
       "occurrences": 2,
       "sample_vaddr": "0x00974577",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2756"
+      ]
     },
     {
       "tag": "entryIdTblIdx",
@@ -11270,8 +11400,10 @@
       "tag": "ep",
       "occurrences": 2,
       "sample_vaddr": "0x00a7b8a0",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2756"
+      ]
     },
     {
       "tag": "error",
@@ -11331,8 +11463,10 @@
       "tag": "file",
       "occurrences": 1,
       "sample_vaddr": "0x00a7c41d",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2756"
+      ]
     },
     {
       "tag": "fileHandle",
@@ -11428,15 +11562,19 @@
       "tag": "func",
       "occurrences": 1,
       "sample_vaddr": "0x009a3fe4",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2756"
+      ]
     },
     {
       "tag": "funcID",
       "occurrences": 1,
       "sample_vaddr": "0x009a3fff",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2756"
+      ]
     },
     {
       "tag": "functionName",
@@ -11532,8 +11670,10 @@
       "tag": "hour",
       "occurrences": 2,
       "sample_vaddr": "0x0097408e",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2756"
+      ]
     },
     {
       "tag": "id",
@@ -11548,15 +11688,19 @@
       "tag": "id1",
       "occurrences": 1,
       "sample_vaddr": "0x00a7c531",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2756"
+      ]
     },
     {
       "tag": "id2",
       "occurrences": 1,
       "sample_vaddr": "0x00a7c531",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2756"
+      ]
     },
     {
       "tag": "includeStartContent",
@@ -11598,8 +11742,10 @@
       "tag": "item",
       "occurrences": 3,
       "sample_vaddr": "0x00a7b8a0",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2756"
+      ]
     },
     {
       "tag": "lastFlag",
@@ -11686,8 +11832,10 @@
       "tag": "list",
       "occurrences": 3,
       "sample_vaddr": "0x00a7b8a0",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2756"
+      ]
     },
     {
       "tag": "loopcount",
@@ -11720,8 +11868,10 @@
       "tag": "mark",
       "occurrences": 2,
       "sample_vaddr": "0x00a7b8a0",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2756"
+      ]
     },
     {
       "tag": "maxLength",
@@ -11779,8 +11929,10 @@
       "tag": "month",
       "occurrences": 2,
       "sample_vaddr": "0x0097408e",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2756"
+      ]
     },
     {
       "tag": "ms",
@@ -11804,50 +11956,64 @@
       "tag": "nEndHoldDuration",
       "occurrences": 1,
       "sample_vaddr": "0x00974f36",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2756"
+      ]
     },
     {
       "tag": "nEndTimeOffsetInContent",
       "occurrences": 1,
       "sample_vaddr": "0x00974f36",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2756"
+      ]
     },
     {
       "tag": "nGetCount",
       "occurrences": 2,
       "sample_vaddr": "0x00973d6f",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2756"
+      ]
     },
     {
       "tag": "nMarkingSetMaxCount",
       "occurrences": 1,
       "sample_vaddr": "0x00974c3c",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2756"
+      ]
     },
     {
       "tag": "nMixRateBgm",
       "occurrences": 1,
       "sample_vaddr": "0x00974e59",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2756"
+      ]
     },
     {
       "tag": "nSceneDuration",
       "occurrences": 1,
       "sample_vaddr": "0x00974f36",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2756"
+      ]
     },
     {
       "tag": "nTimescale",
       "occurrences": 3,
       "sample_vaddr": "0x00974c3c",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2756"
+      ]
     },
     {
       "tag": "name",
@@ -11907,22 +12073,28 @@
       "tag": "no",
       "occurrences": 1,
       "sample_vaddr": "0x00a1f741",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2756"
+      ]
     },
     {
       "tag": "non",
       "occurrences": 2,
       "sample_vaddr": "0x009767bd",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2756"
+      ]
     },
     {
       "tag": "none",
       "occurrences": 21,
       "sample_vaddr": "0x00973e9d",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2756"
+      ]
     },
     {
       "tag": "num",
@@ -11955,8 +12127,10 @@
       "tag": "off",
       "occurrences": 2,
       "sample_vaddr": "0x00a7b94d",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2756"
+      ]
     },
     {
       "tag": "offset",
@@ -11971,15 +12145,19 @@
       "tag": "offset31-0",
       "occurrences": 1,
       "sample_vaddr": "0x00a7b94d",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2756"
+      ]
     },
     {
       "tag": "offset33",
       "occurrences": 1,
       "sample_vaddr": "0x00a7b94d",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2756"
+      ]
     },
     {
       "tag": "old",
@@ -12048,8 +12226,10 @@
       "tag": "param",
       "occurrences": 2,
       "sample_vaddr": "0x009a3fe4",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2756"
+      ]
     },
     {
       "tag": "parameter...",
@@ -12100,8 +12280,10 @@
       "tag": "pattern",
       "occurrences": 2,
       "sample_vaddr": "0x00976223",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2756"
+      ]
     },
     {
       "tag": "pictureType",
@@ -12134,8 +12316,10 @@
       "tag": "pointer",
       "occurrences": 6,
       "sample_vaddr": "0x009eab6e",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2756"
+      ]
     },
     {
       "tag": "pos",
@@ -12186,8 +12370,10 @@
       "tag": "printNum",
       "occurrences": 1,
       "sample_vaddr": "0x00a1f345",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2756"
+      ]
     },
     {
       "tag": "productName",
@@ -12211,8 +12397,10 @@
       "tag": "ptr",
       "occurrences": 2,
       "sample_vaddr": "0x00a0e096",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2756"
+      ]
     },
     {
       "tag": "recDate",
@@ -12281,8 +12469,10 @@
       "tag": "root_directory_path",
       "occurrences": 2,
       "sample_vaddr": "0x00a7ad46",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2756"
+      ]
     },
     {
       "tag": "ruvSize",
@@ -12333,8 +12523,10 @@
       "tag": "skip",
       "occurrences": 4,
       "sample_vaddr": "0x00a7b84f",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2756"
+      ]
     },
     {
       "tag": "skipDuration",
@@ -12475,8 +12667,10 @@
       "tag": "start",
       "occurrences": 2,
       "sample_vaddr": "0x0097453c",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2756"
+      ]
     },
     {
       "tag": "startNo",
@@ -12626,8 +12820,10 @@
       "tag": "ttl",
       "occurrences": 4,
       "sample_vaddr": "0x00a7b8a0",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2756"
+      ]
     },
     {
       "tag": "type",
@@ -12705,8 +12901,10 @@
       "tag": "year",
       "occurrences": 2,
       "sample_vaddr": "0x0097408e",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2756"
+      ]
     },
     {
       "tag": "yy",

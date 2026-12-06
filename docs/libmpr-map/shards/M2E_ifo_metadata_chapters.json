@@ -1527,8 +1527,10 @@
       "tag": "chp",
       "occurrences": 4,
       "sample_vaddr": "0x00a7b8a0",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2756"
+      ]
     }
   ],
   "functions": {
