@@ -3577,7 +3577,8 @@
         "C9108",
         "C42",
         "C46",
-        "C9110"
+        "C9110",
+        "C9111"
       ],
       "inactive_claims": [
         "C18"
@@ -3919,6 +3920,22 @@
       "anchor": "mods.md#mod-menu-touch-full-a7c203",
       "active_claims": [
         "C9110"
+      ],
+      "inactive_claims": []
+    },
+    "mod.ilce-7m3-catalog": {
+      "area": "mods",
+      "name": "ILCE-7M3 FW 4.04 Mod Loader v2 & Mod Manager catalog",
+      "kind": "module",
+      "address": null,
+      "aliases": [
+        "mods/ilce_7m3/",
+        "TARGET_ILCE7M3",
+        "MLV2_TARGET_ILCE7M3"
+      ],
+      "anchor": "mods.md#mod-ilce-7m3-catalog",
+      "active_claims": [
+        "C9111"
       ],
       "inactive_claims": []
     },
@@ -18811,6 +18828,15 @@
         "kind": "claim",
         "id": "C9110",
         "file": "0831-ilce-7c-203-mlv2-unicorn-mtf-and-mod-manager.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E0832": [
+      {
+        "area": "mods",
+        "kind": "claim",
+        "id": "C9111",
+        "file": "0832-ilce-7m3-404-macos-builds-unicorn-ci-and-mod-manager.md",
         "status": "verified-offline"
       }
     ],
@@ -49242,6 +49268,9 @@
       "qemu-a6400"
     ],
     "0831-ilce-7c-203-mlv2-unicorn-mtf-and-mod-manager.md": [
+      "mods"
+    ],
+    "0832-ilce-7m3-404-macos-builds-unicorn-ci-and-mod-manager.md": [
       "mods"
     ],
     "1777-avcam-compound-imaging-and-lens-correction.md": [

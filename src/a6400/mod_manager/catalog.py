@@ -262,7 +262,7 @@ BUILTIN_RUNTIME_MODS: tuple[BuiltinModSpec, ...] = (
     ),
 )
 
-SUPPORTED_CATALOG_TARGETS: tuple[str, ...] = ("ilce_6400", "ilce_6400a", "ilce_6100", "ilce_7c", "ilce_7c_203")
+SUPPORTED_CATALOG_TARGETS: tuple[str, ...] = ("ilce_6400", "ilce_6400a", "ilce_6100", "ilce_7c", "ilce_7c_203", "ilce_7m3")
 
 BUILTIN_RUNTIME_MODS_ILCE6400A: tuple[BuiltinModSpec, ...] = (
     BuiltinModSpec(
@@ -712,6 +712,107 @@ BUILTIN_RUNTIME_MODS_ILCE7C_203: tuple[BuiltinModSpec, ...] = (
     ),
 )
 
+BUILTIN_RUNTIME_MODS_ILCE7M3: tuple[BuiltinModSpec, ...] = (
+    BuiltinModSpec(
+        id="menu_touch_full",
+        title="Menu Touch Full (MTF2)",
+        filename="MenuTouchFull.mod",
+        summary="Full touch navigation across Sony's menu tabs, page dots, popups, and swipe paging.",
+        details=(
+            "SMOD v2 + RLC1 port for ILCE-7M3 FW 4.04 (-mfpu=vfpv3-d16, zero NEON, E0832): "
+            "Unicorn-verified across libObj.so, viewUnified2.so, and CautionConfig.so."
+        ),
+        status="experimental",
+        target_note="ILCE-7M3 (FW 4.04) · Unicorn-verified",
+        candidate_paths=(
+            "bundled_mods/ilce_7m3/MenuTouchFull.mod",
+            "mods/ilce_7m3/MenuTouchFull.mod",
+        ),
+        unavailable_reason=(
+            "MenuTouchFull.mod for ILCE-7M3 (FW 4.04) is not built yet "
+            "(build via mods/menu_touch_full/build_mtf_v2_macos.sh <out> --target ilce_7m3)."
+        ),
+    ),
+    BuiltinModSpec(
+        id="mods_tab_look",
+        title="Mods Tab Artwork",
+        filename="ModsTabLook.mod",
+        summary="Replaces the recycled tab 7 icon with a dedicated teal MODS icon.",
+        details=(
+            "SMOD v2 + RLC1 auto-ON artwork mod for ILCE-7M3 FW 4.04 (-mfpu=vfpv3-d16, zero NEON)."
+        ),
+        status="experimental",
+        target_note="ILCE-7M3 (FW 4.04)",
+        default_enabled=True,
+        candidate_paths=(
+            "bundled_mods/ilce_7m3/ModsTabLook.mod",
+            "mods/ilce_7m3/ModsTabLook.mod",
+        ),
+        unavailable_reason=(
+            "ModsTabLook.mod for ILCE-7M3 (FW 4.04) is not built yet "
+            "(build via mods/mods_tab_look/build_mtl_v2_macos.sh <out> --target ilce_7m3)."
+        ),
+    ),
+    BuiltinModSpec(
+        id="arrivederci",
+        title="Arrivederci (ARRI Classic)",
+        filename="Arrivederci.mod",
+        summary="Applies ARRI Classic S-Log3 u16 EC tone curve in LIRO RAM.",
+        details=(
+            "RAM-only SMOD v2 mod for ILCE-7M3 FW 4.04 (-mfpu=vfpv3-d16, zero NEON): "
+            "patches S-Log3 u16[96] EC gamma in LIRO RAM without touching Backup.bin."
+        ),
+        status="experimental",
+        target_note="ILCE-7M3 (FW 4.04) · Gamma only",
+        candidate_paths=(
+            "bundled_mods/ilce_7m3/Arrivederci.mod",
+            "mods/ilce_7m3/Arrivederci.mod",
+        ),
+        unavailable_reason=(
+            "Arrivederci.mod for ILCE-7M3 (FW 4.04) is not built yet "
+            "(build via mods/arri_isp/arrivederci/build_v3_macos.sh <out> --from-v5-mod --target ilce_7m3)."
+        ),
+    ),
+    BuiltinModSpec(
+        id="rear_lcd_60fps",
+        title="Rear LCD 60fps",
+        filename="RearLcd60fps.mod",
+        summary="Selects the 60fps rear LCD refresh backup setting (Backup_read hook).",
+        details=(
+            "SMOD v2 Backup_read hook port for ILCE-7M3 FW 4.04 (-mfpu=vfpv3-d16, zero NEON, E0808)."
+        ),
+        status="experimental",
+        target_note="ILCE-7M3 (FW 4.04)",
+        candidate_paths=(
+            "bundled_mods/ilce_7m3/RearLcd60fps.mod",
+            "mods/ilce_7m3/RearLcd60fps.mod",
+        ),
+        unavailable_reason=(
+            "RearLcd60fps.mod for ILCE-7M3 (FW 4.04) is not built yet "
+            "(build via mods/rear_lcd_60fps/build_v2_macos.sh <out> --target ilce_7m3)."
+        ),
+    ),
+    BuiltinModSpec(
+        id="hello_a7m3",
+        title="Hello A7M3 (Canary)",
+        filename="HelloA7M3.mod",
+        summary="Hookless RAM-only canary toggle for verifying Mod Loader v2 on ILCE-7M3.",
+        details=(
+            "Hookless SMOD v2 diagnostic toggle built with -mfpu=vfpv3-d16 (zero NEON, E0807)."
+        ),
+        status="experimental",
+        target_note="ILCE-7M3 (FW 4.04) · Diagnostic",
+        candidate_paths=(
+            "bundled_mods/ilce_7m3/HelloA7M3.mod",
+            "mods/ilce_7m3/HelloA7M3.mod",
+        ),
+        unavailable_reason=(
+            "HelloA7M3.mod for ILCE-7M3 (FW 4.04) is not built yet "
+            "(build via tools/native_camera/mlv2/build_macos.sh <out> --target ilce_7m3)."
+        ),
+    ),
+)
+
 BUILTIN_MOD_FILENAMES: frozenset[str] = frozenset(
     spec.filename.lower()
     for spec in (
@@ -720,6 +821,7 @@ BUILTIN_MOD_FILENAMES: frozenset[str] = frozenset(
         *BUILTIN_RUNTIME_MODS_ILCE6100,
         *BUILTIN_RUNTIME_MODS_ILCE7C,
         *BUILTIN_RUNTIME_MODS_ILCE7C_203,
+        *BUILTIN_RUNTIME_MODS_ILCE7M3,
     )
 )
 
@@ -770,6 +872,8 @@ def _specs_for_target(target_id: str) -> tuple[BuiltinModSpec, ...]:
         return BUILTIN_RUNTIME_MODS_ILCE7C
     if target_id == "ilce_7c_203":
         return BUILTIN_RUNTIME_MODS_ILCE7C_203
+    if target_id == "ilce_7m3":
+        return BUILTIN_RUNTIME_MODS_ILCE7M3
     return BUILTIN_RUNTIME_MODS
 
 
@@ -1025,12 +1129,14 @@ def build_catalog(
         "ilce_6100": "ILCE-6100",
         "ilce_7c": "ILCE-7C",
         "ilce_7c_203": "ILCE-7C",
+        "ilce_7m3": "ILCE-7M3",
     }.get(target_id, "ILCE-6400")
     firmware_version = {
         "ilce_6400a": "1.01",
         "ilce_6100": "1.00",
         "ilce_7c": "2.00",
         "ilce_7c_203": "2.03",
+        "ilce_7m3": "4.04",
     }.get(target_id, "2.00")
     return {
         "target_id": target_id,

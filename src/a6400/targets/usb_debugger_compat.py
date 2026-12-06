@@ -175,6 +175,26 @@ USB_DEBUGGER_TARGETS: Mapping[str, DebuggerTargetSpec] = {
             "SD-boot (MLV2.TAR) and Mod Loader v2 (MLV2_TARGET=a7c_203) are used for runtime mods."
         ),
     ),
+    "ilce_7m3": DebuggerTargetSpec(
+        target_id="ilce_7m3",
+        model_name="ILCE-7M3",
+        firmware_versions=("4.04",),
+        qualification="reference",
+        usb_extcmd_size=14796,
+        usb_extcmd_normalized_sha256="unverified",
+        usb_extcmd_exact_sha256s=(
+            "e9ab051a9214879f6450f87775497564e73ab43c73090cc6003cd27e59191829",
+        ),
+        usb_extcmd_reference_paths=(),
+        libusbcmd_size=15996,
+        libusbcmd_sha256="23b94deb094d31f160cfe1d46330f2425e94d4801dfccb66720c4cf4b81cfb7e",
+        bootstrap_mode="jiritsu_ram_only",
+        notes=(
+            "E0789/E0807/E0808/E0811/E0832 ILCE-7M3 (FW 4.04) reference profile. "
+            "Normalized usb_extcmd.ko equivalence is unverified for Senser deployment; "
+            "volatile libJit.so RAM launch + SD-boot (MLV2.TAR, MLV2_TARGET=ilce_7m3) are used for runtime mods."
+        ),
+    ),
     "ilce_6400a": DebuggerTargetSpec(
         target_id="ilce_6400a",
         model_name="ILCE-6400A",
@@ -255,6 +275,8 @@ def get_debugger_target(target_id: str) -> DebuggerTargetSpec:
         key = "ilce_7c"
     elif key == "a7c_203":
         key = "ilce_7c_203"
+    elif key in ("a7m3", "a7iii"):
+        key = "ilce_7m3"
     if key not in USB_DEBUGGER_TARGETS:
         known = ", ".join(list_debugger_targets())
         raise KeyError(

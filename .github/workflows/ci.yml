@@ -220,6 +220,11 @@ jobs:
           python mods/menu_touch_full/test_mtf_v2_unicorn.py $T/ci-mtf
           bash mods/menu_touch_full/build_mtf_v2_wsl.sh $T/ci-mtf-a7c203 --target ilce_7c_203
           python mods/menu_touch_full/test_mtf_v2_unicorn.py $T/ci-mtf-a7c203
+          bash mods/menu_touch_full/build_mtf_v2_wsl.sh $T/ci-mtf-a7m3 --target ilce_7m3
+          python mods/menu_touch_full/test_mtf_v2_unicorn.py $T/ci-mtf-a7m3
+          bash mods/rear_lcd_60fps/build_v2_wsl.sh $T/ci-rlcd-a7m3 --target ilce_7m3
+          bash mods/mods_tab_look/build_mtl_v2_wsl.sh $T/ci-mtl-a7m3 --target ilce_7m3
+          bash mods/arri_isp/arrivederci/build_v3_wsl.sh $T/ci-arri-a7m3 --from-v5-mod --target ilce_7m3
 
       - name: Build and verify Film Simulation SMOD v2 mods (a6100 & a6400 ARMv7)
         run: |

@@ -2650,5 +2650,69 @@ class TestIlce7cTargets(unittest.TestCase):
             self.assertEqual(cam["mlv2_hook_state"], "v2")
 
 
+class TestIlce7m3Target(unittest.TestCase):
+    def test_ilce_7m3_catalog_and_built_mods(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            cat = build_catalog(root=PROJECT_ROOT, data_dir=Path(tmp), target_id="ilce_7m3")
+            self.assertEqual(cat["target_model"], "ILCE-7M3")
+            self.assertEqual(cat["firmware_version"], "4.04")
+            self.assertFalse(cat["pmca_supported"])
+            by_id = {m["id"]: m for m in cat["runtime_mods"]}
+            self.assertEqual(
+                set(by_id),
+                {"menu_touch_full", "mods_tab_look", "arrivederci", "rear_lcd_60fps", "hello_a7m3"},
+            )
+            for mod_id, entry in by_id.items():
+                self.assertTrue(entry["available"], f"{mod_id} should be available")
+                self.assertEqual(entry["smod"]["version"], 2, mod_id)
+            self.assertEqual(by_id["menu_touch_full"]["smod"]["hook_count"], 2)
+            self.assertEqual(by_id["rear_lcd_60fps"]["smod"]["hook_count"], 1)
+            self.assertTrue(by_id["mods_tab_look"]["default_enabled"])
+
+    def test_validate_and_resolve_mlv2_build_for_a7m3(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            bdir = Path(tmp) / "mlv2_ilce_7m3"
+            _create_fake_mlv2_dir(bdir)
+            info = json.loads((bdir / "build.json").read_text(encoding="utf-8"))
+            info["target"] = "ilce_7m3"
+            (bdir / "build.json").write_text(json.dumps(info), encoding="utf-8")
+
+            verified = validate_mlv2_build(bdir)
+            self.assertEqual(verified["target_id"], "ilce_7m3")
+
+            res = resolve_mlv2_build(
+                override_dir=bdir, root=Path(tmp), data_dir=Path(tmp), bundle_dir=Path(tmp), target_id="ilce_7m3"
+            )
+            self.assertTrue(res["available"])
+            self.assertEqual(res["target_id"], "ilce_7m3")
+
+            mismatch = resolve_mlv2_build(
+                override_dir=bdir, root=Path(tmp), data_dir=Path(tmp), bundle_dir=Path(tmp), target_id="ilce_6400"
+            )
+            self.assertFalse(mismatch["available"])
+
+    def test_camera_service_detects_ilce_7m3_as_jiritsu_ram_only(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            data_dir = Path(tmp) / "data"
+            dbg = _FakeDebugger(target_id="ilce_7m3", hook_state="v2")
+            transport = _FakeTransport(
+                debugger=dbg,
+                msc_identity={"model_name": "ILCE-7M3", "firmware_version": "4.04", "model_code": "ILCE-7M3"},
+            )
+            svc = CameraService(root=PROJECT_ROOT, data_dir=data_dir, transport=transport)
+            cam = svc.detect_camera(
+                mlv2_status={
+                    "target_id": "ilce_7m3",
+                    "available": True,
+                    "entry_ints": [0x05662A19, 0x05662A69, 0x05662A79],
+                }
+            )
+            self.assertEqual(cam["model_name"], "ILCE-7M3")
+            self.assertEqual(cam["firmware_version"], "4.04")
+            self.assertEqual(cam["qualification"], "reference")
+            self.assertEqual(cam["bootstrap_mode"], "jiritsu_ram_only")
+            self.assertEqual(cam["mlv2_hook_state"], "v2")
+
+
 if __name__ == "__main__":
     unittest.main()

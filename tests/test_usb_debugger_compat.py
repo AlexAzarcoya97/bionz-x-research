@@ -147,6 +147,21 @@ class TestUsbDebuggerCompat(unittest.TestCase):
         self.assertFalse(res["compatible"])
         self.assertTrue(res["exact_usb_extcmd_match"])
 
+    def test_ilce_7m3_registry_and_model_firmware_dispatch(self):
+        targets = list_debugger_targets()
+        self.assertIn("ilce_7m3", targets)
+        self.assertEqual(get_debugger_target("a7m3").target_id, "ilce_7m3")
+        self.assertEqual(get_debugger_target("a7iii").target_id, "ilce_7m3")
+        self.assertEqual(find_debugger_target_by_model("ILCE-7M3", "4.04").target_id, "ilce_7m3")
+        spec = get_debugger_target("ilce_7m3")
+        self.assertEqual(spec.qualification, "reference")
+        self.assertEqual(spec.bootstrap_mode, "jiritsu_ram_only")
+        self.assertEqual(spec.usb_extcmd_normalized_sha256, "unverified")
+        self.assertIn(
+            "e9ab051a9214879f6450f87775497564e73ab43c73090cc6003cd27e59191829",
+            spec.usb_extcmd_exact_sha256s,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
