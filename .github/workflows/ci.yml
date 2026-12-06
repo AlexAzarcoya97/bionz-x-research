@@ -225,6 +225,10 @@ jobs:
           bash mods/rear_lcd_60fps/build_v2_wsl.sh $T/ci-rlcd-a7m3 --target ilce_7m3
           bash mods/mods_tab_look/build_mtl_v2_wsl.sh $T/ci-mtl-a7m3 --target ilce_7m3
           bash mods/arri_isp/arrivederci/build_v3_wsl.sh $T/ci-arri-a7m3 --from-v5-mod --target ilce_7m3
+          bash mods/slog3_ext/build_wsl.sh $T/ci-slog3-a7c203 -DTARGET_ILCE7C_203=1
+          bash mods/slog3_ext/build_wsl.sh $T/ci-slog3-a7m3 -DTARGET_ILCE7M3_404=1
+          bash mods/bitrate_boost/build_wsl.sh $T/ci-bb-a7c203 -DTARGET_ILCE7C_203=1
+          bash mods/bitrate_boost/build_wsl.sh $T/ci-bb-a7m3 -DTARGET_ILCE7M3_404=1
 
       - name: Build and verify Film Simulation SMOD v2 mods (a6100 & a6400 ARMv7)
         run: |

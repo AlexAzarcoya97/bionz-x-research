@@ -106,3 +106,12 @@ Port the shared `av-cam.bin` video mods and PC Remote mods for **both** bodies (
 - **Workstream U3 (`FilmPost.mod`):** **COMPLETE.** Standalone `ilce_7c_203` (`841f685b...`) and `ilce_7m3_404` (`02c0e465...`) built in WSL (43,320 B, zero NEON) and verified in Unicorn; `fp_orig_ws_w2` (`0x60794608` vs `0x603a4608`) wired into `build_macos.sh` `TARGET_UNIVERSAL`.
 - **Workstream U2 (`pa_to_va_va` & `PP8`):** **FAIL-CLOSED.** `pa_to_va_va = 0` and `pp_*_pa = 0` retained on both profiles (`libObj.so` `a6400` reference absent on host; QEMU `-icount` dropped rapid `MENU` keystrokes before reaching `12/14`).
 - **Workstream U5 (Video & Remote mods):** **PARTIAL (2/5 ported & built; 3/5 fail-closed).** `slog3_ext` (`0x04620B0C` / `0x0472949C` `u16`) and `bitrate_boost` (`0x03EA59A8` / `0x03E34054`) ported, built in WSL with zero NEON. `remote_keypad` (`a7m3_404` `CtrlCode2InputKey` is 268 B vs `c2k3.bin` 274 B), `movie_nr`, and `liveview_quality` remain fail-closed pending size/runtime resolution.
+
+---
+
+## 8. Follow-Up Completed in [E0834](../evidence/0834-a7c-203-and-a7m3-404-pa-to-va-universal-mods-and-ctrl2key-shrink.md) (2026-12-06)
+
+- **`pa_to_va_va` (`a7c_203`):** Resolved `0x0649F221` via [find_pa_to_va.py](../../tools/research/find_pa_to_va.py) (`--unicorn` PASS) and wired into `a7c_203.toml` + `bionz-preset`.
+- **`cargo test --workspace` & `FilmSimulations.mod` / `FilmPost.mod`:** Fixed `#[serde(default)]` on `avcam_sha256` in `bionz-target`; all workspace crates pass `cargo test`. Added IMX410 `resolve_live_table_for_target` derivation in `bionz-cli`, rebuilt `FilmSimulations.mod` for `a6400,a6400_8257`, `a7c_203`, and `a7m3_404` (`60/60` `live_picker` Unicorn PASS), and verified universal `FilmPost.mod` across all 5 targets in Unicorn.
+- **`SLog3Ext.mod` & `BitrateBoost.mod`:** Added `build_macos.sh` scripts, built into `mods/ilce_7c_203/` and `mods/ilce_7m3/`, wired into CI, and exposed `film_simulations`, `film_post`, `slog3_ext`, and `bitrate_boost` in Mod Manager `catalog.py`.
+- **`remote_keypad` (`ctrl2key3.S`):** Inlined `post` to shrink `c2k3.bin` from `274 B` to **`264 B`** (fitting `a7m3_404`'s `268 B` budget); `verify_c2k3.py` `VERDICT PASS`.

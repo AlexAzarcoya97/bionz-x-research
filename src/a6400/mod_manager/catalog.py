@@ -691,6 +691,68 @@ BUILTIN_RUNTIME_MODS_ILCE7C: tuple[BuiltinModSpec, ...] = (
 
 BUILTIN_RUNTIME_MODS_ILCE7C_203: tuple[BuiltinModSpec, ...] = (
     BuiltinModSpec(
+        id="film_simulations",
+        title="Film Simulations (Live Picker)",
+        filename="FilmSimulations.mod",
+        summary="Switch 13 Fujifilm & Kodak film looks live in Photo & Movie Live View.",
+        details=(
+            "SMOD v2 + LVT1 Live Picker built for ILCE-7C FW 2.03 (E0833/E0834) with verified "
+            "IMX410 matrices and pa_to_va_va = 0x0649F221."
+        ),
+        status="experimental",
+        target_note="ILCE-7C (FW 2.03) · Offline-verified",
+        candidate_paths=(
+            "bundled_mods/ilce_7c_203/FilmSimulations.mod",
+            "mods/ilce_7c_203/FilmSimulations.mod",
+        ),
+    ),
+    BuiltinModSpec(
+        id="film_post",
+        title="Film Post (Grain & Halation)",
+        filename="FilmPost.mod",
+        summary="Real-time 35mm/16mm halation and Fuji-style film grain on recorded JPEGs.",
+        details=(
+            "Universal SMOD v2 + TGT1 build covering ILCE-7C FW 2.03 (WriteStill+10 0x60794608, "
+            "Unicorn-verified, zero NEON)."
+        ),
+        status="experimental",
+        target_note="ILCE-7C (FW 2.03) · Unicorn-verified",
+        candidate_paths=(
+            "bundled_mods/FilmPost.mod",
+            "mods/film_sims/film_post_mod/FilmPost.mod",
+        ),
+    ),
+    BuiltinModSpec(
+        id="slog3_ext",
+        title="S-Log3 Extended Range (15-stop)",
+        filename="SLog3Ext.mod",
+        summary="Extends S-Log3 Movie tone curve headroom in LIRO RAM.",
+        details=(
+            "RAM-only SMOD v2 build for ILCE-7C FW 2.03 (SLOT63_PA = 0x04620B0C, u32[96], zero NEON)."
+        ),
+        status="experimental",
+        target_note="ILCE-7C (FW 2.03) · Zero-NEON build",
+        candidate_paths=(
+            "bundled_mods/ilce_7c_203/SLog3Ext.mod",
+            "mods/ilce_7c_203/SLog3Ext.mod",
+        ),
+    ),
+    BuiltinModSpec(
+        id="bitrate_boost",
+        title="Bitrate Boost (XAVC S 4K/HD)",
+        filename="BitrateBoost.mod",
+        summary="Raises XAVC S 4K (up to 240 Mbps) and HD (100 Mbps) recording bitrates.",
+        details=(
+            "RAM-only SMOD v2 + SMNU build for ILCE-7C FW 2.03 (BB_ROW_BASE_PA = 0x03EA59A8, zero NEON)."
+        ),
+        status="experimental",
+        target_note="ILCE-7C (FW 2.03) · Zero-NEON build",
+        candidate_paths=(
+            "bundled_mods/ilce_7c_203/BitrateBoost.mod",
+            "mods/ilce_7c_203/BitrateBoost.mod",
+        ),
+    ),
+    BuiltinModSpec(
         id="menu_touch_full",
         title="Menu Touch Full (MTF2)",
         filename="MenuTouchFull.mod",
@@ -713,6 +775,68 @@ BUILTIN_RUNTIME_MODS_ILCE7C_203: tuple[BuiltinModSpec, ...] = (
 )
 
 BUILTIN_RUNTIME_MODS_ILCE7M3: tuple[BuiltinModSpec, ...] = (
+    BuiltinModSpec(
+        id="film_simulations",
+        title="Film Simulations (Live Picker)",
+        filename="FilmSimulations.mod",
+        summary="Switch 13 Fujifilm & Kodak film looks live in Photo & Movie Live View.",
+        details=(
+            "SMOD v2 + LVT1 Live Picker built for ILCE-7M3 FW 4.04 (E0833/E0834) with u16[96] "
+            "EC stride and verified IMX410 matrices."
+        ),
+        status="experimental",
+        target_note="ILCE-7M3 (FW 4.04) · u16 EC Unicorn-verified",
+        candidate_paths=(
+            "bundled_mods/ilce_7m3/FilmSimulations.mod",
+            "mods/ilce_7m3/FilmSimulations.mod",
+        ),
+    ),
+    BuiltinModSpec(
+        id="film_post",
+        title="Film Post (Grain & Halation)",
+        filename="FilmPost.mod",
+        summary="Real-time 35mm/16mm halation and Fuji-style film grain on recorded JPEGs.",
+        details=(
+            "Universal SMOD v2 + TGT1 build covering ILCE-7M3 FW 4.04 (-mfpu=vfpv3-d16, zero NEON, "
+            "Unicorn-verified)."
+        ),
+        status="experimental",
+        target_note="ILCE-7M3 (FW 4.04) · Unicorn-verified",
+        candidate_paths=(
+            "bundled_mods/FilmPost.mod",
+            "mods/film_sims/film_post_mod/FilmPost.mod",
+        ),
+    ),
+    BuiltinModSpec(
+        id="slog3_ext",
+        title="S-Log3 Extended Range (15-stop)",
+        filename="SLog3Ext.mod",
+        summary="Extends S-Log3 Movie tone curve headroom in LIRO RAM.",
+        details=(
+            "RAM-only SMOD v2 build for ILCE-7M3 FW 4.04 (SLOT63_PA = 0x0472949C, u16[96], zero NEON)."
+        ),
+        status="experimental",
+        target_note="ILCE-7M3 (FW 4.04) · Zero-NEON build",
+        candidate_paths=(
+            "bundled_mods/ilce_7m3/SLog3Ext.mod",
+            "mods/ilce_7m3/SLog3Ext.mod",
+        ),
+    ),
+    BuiltinModSpec(
+        id="bitrate_boost",
+        title="Bitrate Boost (XAVC S 4K/HD)",
+        filename="BitrateBoost.mod",
+        summary="Raises XAVC S 4K (up to 240 Mbps) and HD (100 Mbps) recording bitrates.",
+        details=(
+            "RAM-only SMOD v2 + SMNU build for ILCE-7M3 FW 4.04 (BB_ROW_BASE_PA = 0x03E34054, zero NEON)."
+        ),
+        status="experimental",
+        target_note="ILCE-7M3 (FW 4.04) · Zero-NEON build",
+        candidate_paths=(
+            "bundled_mods/ilce_7m3/BitrateBoost.mod",
+            "mods/ilce_7m3/BitrateBoost.mod",
+        ),
+    ),
     BuiltinModSpec(
         id="menu_touch_full",
         title="Menu Touch Full (MTF2)",

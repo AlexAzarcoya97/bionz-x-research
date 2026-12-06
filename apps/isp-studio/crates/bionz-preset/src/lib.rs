@@ -871,7 +871,7 @@ pub fn known_target(key: &str) -> Option<TargetAddrs> {
             ppf_submit_va: 0x0648CFF0,
             ppf_submit_orig_bytes: "2de9f04184b0054604af036b",
             ppf_submit_resume_va: 0x0648CFFD,
-            pa_to_va_va: 0,
+            pa_to_va_va: 0x0649_F221,
             view_mgr_va: 0x071A534C,
             id_gen_get_va: 0x05E6993B,
             oril_b8: 0x64588400,

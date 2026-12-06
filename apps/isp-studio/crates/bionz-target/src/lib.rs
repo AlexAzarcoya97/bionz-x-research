@@ -12,6 +12,7 @@ pub struct TargetFile {
     pub addresses_known: bool,
     #[serde(default)]
     pub ec_is_u16: bool,
+    #[serde(default)]
     pub avcam_sha256: String,
     #[serde(default)]
     pub ec_gamma_pa: u32,
@@ -260,7 +261,7 @@ mod tests {
         assert_eq!(t.color_b8_pa, 0x044D_FC6E);
         assert_eq!(t.record31_ec_pa, 0x03EB_F190);
         assert_eq!(t.movie_cc_dispatch_va, 0x63DF_D1D8);
-        assert_eq!(t.pa_to_va_va, 0);
+        assert_eq!(t.pa_to_va_va, 0x0649_F221);
 
         let stub = get("a7c").unwrap();
         assert!(!stub.addresses_known);

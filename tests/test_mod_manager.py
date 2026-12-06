@@ -2604,7 +2604,9 @@ class TestIlce7cTargets(unittest.TestCase):
             self.assertEqual(cat_203["firmware_version"], "2.03")
             self.assertFalse(cat_203["pmca_supported"])
             by_id_203 = {m["id"]: m for m in cat_203["runtime_mods"]}
-            self.assertTrue(by_id_203["menu_touch_full"]["available"])
+            for mod_id in ("film_simulations", "film_post", "slog3_ext", "bitrate_boost", "menu_touch_full"):
+                self.assertTrue(by_id_203[mod_id]["available"], f"a7c_203 {mod_id} should be available")
+                self.assertEqual(by_id_203[mod_id]["smod"]["version"], 2, mod_id)
             self.assertEqual(by_id_203["menu_touch_full"]["smod"]["hook_count"], 2)
 
     def test_validate_and_resolve_mlv2_build_for_a7c_targets(self) -> None:
@@ -2660,7 +2662,17 @@ class TestIlce7m3Target(unittest.TestCase):
             by_id = {m["id"]: m for m in cat["runtime_mods"]}
             self.assertEqual(
                 set(by_id),
-                {"menu_touch_full", "mods_tab_look", "arrivederci", "rear_lcd_60fps", "hello_a7m3"},
+                {
+                    "film_simulations",
+                    "film_post",
+                    "slog3_ext",
+                    "bitrate_boost",
+                    "menu_touch_full",
+                    "mods_tab_look",
+                    "arrivederci",
+                    "rear_lcd_60fps",
+                    "hello_a7m3",
+                },
             )
             for mod_id, entry in by_id.items():
                 self.assertTrue(entry["available"], f"{mod_id} should be available")

@@ -377,7 +377,7 @@ class TestA7cIspStudioProfiles(unittest.TestCase):
         self.assertEqual(p203["color_b8_pa"], 0x044DFC6E)
         self.assertEqual(p203["record31_ec_pa"], 0x03EBF190)
         self.assertEqual(p203["movie_cc_dispatch_va"], 0x63DFD1D8)
-        self.assertEqual(p203["pa_to_va_va"], 0)
+        self.assertEqual(p203["pa_to_va_va"], 0x0649F221)
 
         p200 = tomllib.loads((profiles_dir / "a7c.toml").read_text(encoding="utf-8"))
         self.assertEqual(p200["key"], "a7c")

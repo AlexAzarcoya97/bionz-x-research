@@ -2,12 +2,9 @@
 # Every address below is verified against the extracted FW 4.04 binaries (`~/a7m3-404-bins/`)
 # and live `-M sony-a7m3` LIRO `pmemsave` dumps (`liro_dump_a.bin` / `liro_dump_b.bin`).
 #
-# FAIL-CLOSED (`addresses_known = false`): On ILCE-7M3 FW 4.04, `EC_REC28_V1` (0x03E7F7E2)
-# and `RECORD31_EC_SLOG3` (0x03E7D90C) are `u16[96]` (192 bytes, followed immediately by the
-# exponent table), whereas `film_sim_live_template.c` (`write_table(..., 96, 4, ...)`) and the
-# prebuilt `film_sim_live_template.mod` write `u32[96]` (384 bytes). Keeping `addresses_known`
-# false prevents emitting a 32-bit EC patch until `ec_stride = 2` support is built into the
-# Live Picker template. Unverified `pa_to_va_va`, `pp_*`, and `cc_out*` also stay unset/0.
+# `addresses_known = true` + `ec_is_u16 = true` (E0833): `EC_REC28_V1` (0x03E7F7E2) and
+# `RECORD31_EC_SLOG3` (0x03E7D90C) are `u16[96]` (192 bytes, followed immediately by the
+# exponent table). Unverified `pa_to_va_va`, `pp_*`, and `cc_out*` stay unset/0 (fail-closed).
 
 key = "a7m3_404"
 label = "ILCE-7M3 Ver.4.04"

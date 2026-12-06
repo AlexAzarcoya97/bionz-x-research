@@ -4,7 +4,7 @@
 
 - **Scope:** Mod Loader v2 in QEMU and on cameras, command items, nested SMNU submenus, standalone SD auto-boot, the ILCE-6100 Picture Profile unlock and Mod Loader port, mod qualification, candidate 36-exposure film-roll tracking, the external ZV-E10 adapted menu, the external ILCE-6000 (CXD90014) Mods menu rows (Look, PhotonBin 6MP), and the external RAM-only app runtime that runs ARC1 packages from the SD card inside im.elf.
 - **Evidence span:** see record index; last reviewed 2026-12-02.
-- **Deep review:** 0 of 49 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 0 of 50 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -74,6 +74,7 @@ Current knowledge:
 - **C46** `OFFLINE` On 8.2.5.7 the runtime's input hook is Mod Loader v2's 12-byte jump at libObj.so 0x842598, the E0802 site (dynsym _ZN12EventManager4pushEP5Eventb 0x00842599, size 180; original bytes 2de9f04184b0044602af0846, which also occur at file offset 0x9c0808, so the site is identified by symbol and address). core.c calls a mod's on(1) after writing its hook, calls off before reverting, reverts only while the bytes still hold its own jump, keeps the mod's code mapped after OFF, and refuses a second mod on the same target (tgl_err 2): the runtime cannot be ON together with FilmSimulations or another EventManager::push mod. The sleep hook's words are im.elf GOT 0x14c20 (open) and 0x14cac (close), R_ARM_JUMP_SLOT, file value 0x8e58. ([README](../evidence/external-ram-app-runtime-retail-200/README.md), [E0822](../evidence/0822-a6400-8257-physical-hardware-filmsims-and-mlv2-post-menu-fix.md), [E0802](../evidence/0802-bm-blockers-phase-a-8257-profile-live-picker-hardening.md))
 - **C9110** `OFFLINE` MLV2_TARGET_A7C_203 passes Unicorn guard verification (including cross-target refusal of a7c FW 2.00 and ilce_6400 guards) and Unicorn shim+core verification against unpacked ILCE-7C FW 2.03 libraries; MenuTouchFull.mod (TARGET_A7C_203, 40 RLC1 relocations across libObj.so, viewUnified2.so, and CautionConfig.so) passes Unicorn hook and .live_touch_cb verification at two bases, and Mod Manager exposes ilce_7c (FW 2.00, FocusBracket.mod) and ilce_7c_203 (FW 2.03, sd_boot_only, MenuTouchFull.mod). ([E0831](../evidence/0831-ilce-7c-203-mlv2-unicorn-mtf-and-mod-manager.md))
 - **C9111** `OFFLINE` ILCE-7M3 FW 4.04 mlv2 (shim 1364 B, core 18796 B), HelloA7M3.mod (552 B), MenuTouchFull.mod (4072 B, Unicorn ALL MTF v2 CHECKS PASSED), ModsTabLook.mod (1992 B), Arrivederci.mod (1156 B), and RearLcd60fps.mod (948 B) build on macOS with -mfpu=vfpv3-d16 and zero NEON instructions, are wired into CI, and are integrated into Mod Manager (ilce_7m3, jiritsu_ram_only). ([E0832](../evidence/0832-ilce-7m3-404-macos-builds-unicorn-ci-and-mod-manager.md))
+- **C9112** `OFFLINE` ILCE-7C FW 2.03 pa_to_va_va (0x0649F221) is Unicorn-verified; apps/isp-studio passes cargo test --workspace; FilmSimulations.mod (a6400/a6400_8257, a7c_203, a7m3_404 u16 EC), universal FilmPost.mod (5 targets, zero NEON), SLog3Ext.mod, and BitrateBoost.mod pass Unicorn/build checks and are exposed in Mod Manager; ctrl2key3.S shrinks to 264 B (fitting ILCE-7M3 FW 4.04's 268 B CtrlCode2InputKey) and passes verify_c2k3.py. ([E0834](../evidence/0834-a7c-203-and-a7m3-404-pa-to-va-universal-mods-and-ctrl2key-shrink.md))
 
 Do not rely on:
 
@@ -369,8 +370,9 @@ Aliases: `mods/ilce_7m3/`, `TARGET_ILCE7M3`, `MLV2_TARGET_ILCE7M3`
 Current knowledge:
 
 - **C9111** `OFFLINE` ILCE-7M3 FW 4.04 mlv2 (shim 1364 B, core 18796 B), HelloA7M3.mod (552 B), MenuTouchFull.mod (4072 B, Unicorn ALL MTF v2 CHECKS PASSED), ModsTabLook.mod (1992 B), Arrivederci.mod (1156 B), and RearLcd60fps.mod (948 B) build on macOS with -mfpu=vfpv3-d16 and zero NEON instructions, are wired into CI, and are integrated into Mod Manager (ilce_7m3, jiritsu_ram_only). ([E0832](../evidence/0832-ilce-7m3-404-macos-builds-unicorn-ci-and-mod-manager.md))
+- **C9112** `OFFLINE` ILCE-7C FW 2.03 pa_to_va_va (0x0649F221) is Unicorn-verified; apps/isp-studio passes cargo test --workspace; FilmSimulations.mod (a6400/a6400_8257, a7c_203, a7m3_404 u16 EC), universal FilmPost.mod (5 targets, zero NEON), SLog3Ext.mod, and BitrateBoost.mod pass Unicorn/build checks and are exposed in Mod Manager; ctrl2key3.S shrinks to 264 B (fitting ILCE-7M3 FW 4.04's 268 B CtrlCode2InputKey) and passes verify_c2k3.py. ([E0834](../evidence/0834-a7c-203-and-a7m3-404-pa-to-va-universal-mods-and-ctrl2key-shrink.md))
 
-## Record index (56 files)
+## Record index (57 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -398,6 +400,7 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E0828](../evidence/0828-ilce-7rm4a-one-switch-recipe-and-mod-loader-v2.md) | 2026-12-04 | ILCE-7RM4A 1.13 in QEMU: one-switch `RECIPE=ilce_7rm4a`, Mod Loader v2 target `ilce_7rm4a` with a Mods tab in the emulator, and its SD boot companion on cold boot |  |  |
 | [E0831](../evidence/0831-ilce-7c-203-mlv2-unicorn-mtf-and-mod-manager.md) | 2026-12-05 | ILCE-7C (a7C) FW 2.03 Mod Loader v2 Unicorn Verification, MenuTouchFull Port, and Mod Manager Integration |  |  |
 | [E0832](../evidence/0832-ilce-7m3-404-macos-builds-unicorn-ci-and-mod-manager.md) | 2026-12-06 | ILCE-7M3 Ver. 4.04 macOS Builds, Unicorn/CI Verification, and Mod Manager Integration |  |  |
+| [E0834](../evidence/0834-a7c-203-and-a7m3-404-pa-to-va-universal-mods-and-ctrl2key-shrink.md) | 2026-12-06 | `pa_to_va_va` (`a7c_203`), Cargo Workspace Verification, Universal `FilmPost.mod` + `FilmSimulations.mod`, `SLog3Ext`/`BitrateBoost` Builds, and 264-Byte `ctrl2key3.S` |  |  |
 | [E2766](../evidence/2766-mlv2-a7c-settextdirect-and-setmode-plt-offsets.md) | 2026-11-30 | Mod Loader v2 `a7c` target: the `setTextDirect` and `setMode` PLT offsets were 0x40 too low |  | Corrects the two `SET_TEXT` / `SET_MODE` rows of [E9203](../evidence/9203-ilce-7c-qemu-and-mlv2-port.md) section 2; E9203 itself is not rewritten. |
 | [E2768](../evidence/2768-ilce-7rm3a-mod-loader-v2-port.md) | 2026-12-01 | ILCE-7RM3A 8.2.6.0: Mod Loader v2 `ilce_7rm3a` target; the five sites `tools/fw_profiles` left to a person, proved from the 7RM3A files; guard, shim, core and WiFiSync load checked in Unicorn |  |  |
 | [E2770](../evidence/2770-zve10-202-mod-loader-v2-target-and-two-hand-resolved-sites.md) | 2026-12-01 | ZV-E10 2.02 Mod Loader v2 target `zv_e10`: the two sites the profile tool left to a person, resolved offline |  |  |

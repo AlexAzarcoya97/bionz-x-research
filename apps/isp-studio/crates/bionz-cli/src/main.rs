@@ -469,6 +469,50 @@ fn resolve_live_table_for_target(
             return Ok(derived);
         }
     }
+    if target == "a7c_203" || target == "a7m3_404" {
+        if let Some((_, base)) = look.compiled.iter().find(|(k, _)| k == "a6400") {
+            let (t_ec, t_fc, t_a0, t_a1, t_b2): (Vec<u32>, &[u16; 96], [i16; 9], [i16; 9], [i16; 9]) =
+                if target == "a7c_203" {
+                    (
+                        bionz_preset::stock_a7c_203::EC_REC28_V1.to_vec(),
+                        &bionz_preset::stock_a7c_203::FC_TBL0,
+                        bionz_preset::stock_a7c_203::STOCK_A0,
+                        bionz_preset::stock_a7c_203::STOCK_A1,
+                        bionz_preset::stock_a7c_203::STOCK_B2,
+                    )
+                } else {
+                    (
+                        bionz_preset::stock_a7m3_404::EC_REC28_V1.iter().copied().map(u32::from).collect(),
+                        &bionz_preset::stock_a7m3_404::FC_TBL0,
+                        bionz_preset::stock_a7m3_404::STOCK_A0,
+                        bionz_preset::stock_a7m3_404::STOCK_A1,
+                        bionz_preset::stock_a7m3_404::STOCK_B2,
+                    )
+                };
+            if base.stock_ec != t_ec || base.stock_fc.as_slice() != t_fc.as_slice() {
+                return Err(format!("a6400 EC/FC stock tables do not match {target}"));
+            }
+            let rel_i16 = |sim: &[i16], stk: &[i16]| -> [i16; 9] {
+                let q = bionz_preset::relative_q10_matrix(sim, stk);
+                std::array::from_fn(|i| q[i].clamp(i16::MIN as i32, i16::MAX as i32) as i16)
+            };
+            let mut derived = base.clone();
+            derived.a0 = bionz_preset::compose_stock_matrix(&t_a0, &rel_i16(&base.a0, &base.stock_a0), 1024).to_vec();
+            derived.a1 = bionz_preset::compose_stock_matrix(&t_a1, &rel_i16(&base.a1, &base.stock_a1), 1024).to_vec();
+            derived.b2 = bionz_preset::compose_stock_matrix(&t_b2, &rel_i16(&base.b2, &base.stock_b2), 1024).to_vec();
+            derived.stock_ec = t_ec;
+            derived.stock_fc = t_fc.to_vec();
+            derived.stock_a0 = t_a0.to_vec();
+            derived.stock_a1 = t_a1.to_vec();
+            derived.stock_b2 = t_b2.to_vec();
+            let profile = bionz_preset::known_target(target)
+                .ok_or_else(|| format!("unknown target {target}"))?;
+            derived.avcam_sha256 = profile
+                .avcam_sha256_bytes()
+                .ok_or_else(|| format!("missing avcam_sha256 for {target}"))?;
+            return Ok(derived);
+        }
+    }
     Err(format!("no {target} table"))
 }
 
@@ -1830,6 +1874,19 @@ mod tests {
         }
         let err = resolve_live_table_for_target(&bad_look, "a6400_8257").unwrap_err();
         assert!(err.contains("do not match a6400_8257"), "{err}");
+
+        let path_acros = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
+            .join("../../../../mods/film_sims/presets/classic-chrome.bzlook");
+        let look = load_bzlook(&path_acros).unwrap();
+        for tgt in ["a7c_203", "a7m3_404"] {
+            let derived = resolve_live_table_for_target(&look, tgt).unwrap();
+            assert_eq!(derived.stock_a0, bionz_preset::stock_a7m3_404::STOCK_A0);
+            assert_eq!(
+                derived.avcam_sha256,
+                bionz_preset::known_target(tgt).unwrap().avcam_sha256_bytes().unwrap()
+            );
+            assert!(derived.ec.iter().all(|&v| v <= 0xFFFF));
+        }
     }
 
     #[test]
