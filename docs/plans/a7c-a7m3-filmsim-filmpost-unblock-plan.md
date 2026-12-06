@@ -11,14 +11,14 @@
 | **Profile state** | [a7c_203.toml](../../apps/isp-studio/crates/bionz-target/profiles/a7c_203.toml) (`addresses_known = true`) | [a7m3_404.toml](../../apps/isp-studio/crates/bionz-target/profiles/a7m3_404.toml) (**`addresses_known = false`**) |
 | **EC table format** | `u32[96]` (384 B) — already compatible | **`u16[96]` (192 B) — BLOCKED** (`write_table(..., 96, 4)` would overrun 192 B) |
 | **Live OSD (`pa_to_va_va`)** | `0` (unverified — disables OSD banner/picker overlay) | `0` (unverified — disables OSD banner/picker overlay) |
-| **PP8 auto-switch (`pp_*`)** | Unset (`0`) | Unset (`0`) |
-| **Runtime `cc_out*` (`movie_cc_dispatch_va`)** | `0x63DFD1D8` verified | `0x63D9348A` verified |
+| **PP8 auto-switch (`pp_*`)** | Wired (`0x044B62E8`/`0x044B62EC`/`0x044B630D`, [E0839](../evidence/0839-a7c-203-and-a7m3-404-pp8-ccout-movienr-lvq.md)) | Wired (`0x045FF904`/`0x045FF908`/`0x045FF929`, [E0839](../evidence/0839-a7c-203-and-a7m3-404-pp8-ccout-movienr-lvq.md)) |
+| **Runtime `cc_out*` (`movie_cc_dispatch_va`)** | `0x63DFD1D8` + static `cc_out0/1` (`0x04457EA0`..`0x04459722`) verified | `0x63D9348A` + static `cc_out0/1` (`0x043AB8A0`..`0x043ACF12`) verified |
 | **`FilmPost.mod` standalone** | Wired (`ilce_7c_203`), unbuilt/untested in Unicorn | Wired (`ilce_7m3_404`), unbuilt/untested in Unicorn |
 | **`FilmPost.mod` universal (`TGT1`)** | **BLOCKED** (`WriteStill+10` is `0x6079`, template hardcodes `0x603a`) | Compatible (`WriteStill+10` is `0x603a`) |
 | **`slog3_ext`** | `RECORD31_EC_SLOG3_PA = 0x03EBF190` (`u32[96]`) mapped; mod unported | `RECORD31_EC_SLOG3_PA = 0x03E7D90C` (`u16[96]`) mapped; mod needs `u16` stride |
 | **`bitrate_boost`** | `config_start_param_avc` unmapped on `0c77df57...` | `config_start_param_avc` mapped ([E0823](../evidence/0823-ilce-7m3-config-start-param-avc-bitrate-table-full-map.md)); 50M→100M & mod wiring open |
-| **`movie_nr`** | `CAMNRMOV`/`CAMNRSTL` offsets unmapped | `CAMNRMOV`/`CAMNRSTL` offsets unmapped |
-| **`liveview_quality` (`LVQ+`)** | PC Remote JPEG ratio/cap PAs unmapped | PC Remote JPEG ratio/cap PAs unmapped |
+| **`movie_nr`** | Ported (`TARGET_ILCE7C_203`), zero NEON, Unicorn ON+OFF pass ([E0839](../evidence/0839-a7c-203-and-a7m3-404-pp8-ccout-movienr-lvq.md)) | Ported (`TARGET_ILCE7M3_404`), zero NEON, Unicorn ON+OFF pass ([E0839](../evidence/0839-a7c-203-and-a7m3-404-pp8-ccout-movienr-lvq.md)) |
+| **`liveview_quality` (`LVQ+`)** | Ported (`OBJ_PA=0x0444FF58`), zero NEON, Unicorn pass ([E0839](../evidence/0839-a7c-203-and-a7m3-404-pp8-ccout-movienr-lvq.md)) | Ported (`OBJ_PA=0x043A43DC`), zero NEON, Unicorn pass ([E0839](../evidence/0839-a7c-203-and-a7m3-404-pp8-ccout-movienr-lvq.md)) |
 | **`remote_keypad` (`kpguard3`)** | `libInfraRemote.so` offsets unextracted | `libInfraRemote.so` offsets unextracted |
 
 ---
@@ -109,7 +109,7 @@ Port the shared `av-cam.bin` video mods and PC Remote mods for **both** bodies (
 
 ---
 
-## 8. Follow-Up Completed in [E0834](../evidence/0834-a7c-203-and-a7m3-404-pa-to-va-universal-mods-and-ctrl2key-shrink.md) (2026-12-06)
+## 8. Follow-Up Completed in [E0839](../evidence/0834-a7c-203-and-a7m3-404-pa-to-va-universal-mods-and-ctrl2key-shrink.md) (2026-12-06)
 
 - **`pa_to_va_va` (`a7c_203`):** Resolved `0x0649F221` via [find_pa_to_va.py](../../tools/research/find_pa_to_va.py) (`--unicorn` PASS) and wired into `a7c_203.toml` + `bionz-preset`.
 - **`cargo test --workspace` & `FilmSimulations.mod` / `FilmPost.mod`:** Fixed `#[serde(default)]` on `avcam_sha256` in `bionz-target`; all workspace crates pass `cargo test`. Added IMX410 `resolve_live_table_for_target` derivation in `bionz-cli`, rebuilt `FilmSimulations.mod` for `a6400,a6400_8257`, `a7c_203`, and `a7m3_404` (`60/60` `live_picker` Unicorn PASS), and verified universal `FilmPost.mod` across all 5 targets in Unicorn.

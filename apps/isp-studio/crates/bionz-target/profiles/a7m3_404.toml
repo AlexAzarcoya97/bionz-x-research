@@ -2,9 +2,8 @@
 # Every address below is verified against the extracted FW 4.04 binaries (`~/a7m3-404-bins/`)
 # and live `-M sony-a7m3` LIRO `pmemsave` dumps (`liro_dump_a.bin` / `liro_dump_b.bin`).
 #
-# `addresses_known = true` + `ec_is_u16 = true` (E0833): `EC_REC28_V1` (0x03E7F7E2) and
-# `RECORD31_EC_SLOG3` (0x03E7D90C) are `u16[96]` (192 bytes, followed immediately by the
-# exponent table). Unverified `pa_to_va_va`, `pp_*`, and `cc_out*` stay unset/0 (fail-closed).
+# Verified `u16[96]` EC (`ec_is_u16 = true`) plus live QEMU `pmemsave` PP8 (`pp_*`) and
+# double-buffered `cc_out*` PAs (E0839). Unverified `pa_to_va_va` and `cc_buf_idx_pa` stay 0 (fail-closed).
 
 key = "a7m3_404"
 label = "ILCE-7M3 Ver.4.04"
@@ -48,3 +47,15 @@ color_b8_pa = 0x04628356
 movie_cc_pa = 0x04627316
 movie_cc_dispatch_va = 0x63D9348A
 movie_cc_dispatch_orig_bytes = "70b505460c4659f5fefa2846"
+
+# Picture Profile 8 (S-Log3 / S-Gamut3.Cine) live state bytes (`-M sony-a7m3` `pmemsave` diff)
+pp_mode_pa = 0x045FF904
+pp_color_mode_pa = 0x045FF908
+pp_gamma_type_pa = 0x045FF929
+
+# Double-buffered `cc_out*` PAs (`0x00 -> 0x17` at `idx_pa`; `STOCK_A0 -> STOCK_B8` at Copy 1/2)
+cc_out0_idx_pa = 0x043AB8A0
+cc_out0_copy2_pa = 0x043ABDCE
+cc_out1_idx_pa = 0x043AC9E4
+cc_out1_copy2_pa = 0x043ACF12
+cc_buf_idx_pa = 0

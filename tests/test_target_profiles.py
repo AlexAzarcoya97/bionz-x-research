@@ -378,6 +378,14 @@ class TestA7cIspStudioProfiles(unittest.TestCase):
         self.assertEqual(p203["record31_ec_pa"], 0x03EBF190)
         self.assertEqual(p203["movie_cc_dispatch_va"], 0x63DFD1D8)
         self.assertEqual(p203["pa_to_va_va"], 0x0649F221)
+        self.assertEqual(p203["pp_mode_pa"], 0x044B62E8)
+        self.assertEqual(p203["pp_color_mode_pa"], 0x044B62EC)
+        self.assertEqual(p203["pp_gamma_type_pa"], 0x044B630D)
+        self.assertEqual(p203["cc_out0_idx_pa"], 0x04457EA0)
+        self.assertEqual(p203["cc_out0_copy2_pa"], 0x044584A2)
+        self.assertEqual(p203["cc_out1_idx_pa"], 0x04459120)
+        self.assertEqual(p203["cc_out1_copy2_pa"], 0x04459722)
+        self.assertEqual(p203["cc_buf_idx_pa"], 0)
 
         p200 = tomllib.loads((profiles_dir / "a7c.toml").read_text(encoding="utf-8"))
         self.assertEqual(p200["key"], "a7c")
@@ -405,6 +413,14 @@ class TestA7m3IspStudioProfiles(unittest.TestCase):
         self.assertEqual(p404["record31_ec_pa"], 0x03E7D90C)
         self.assertEqual(p404["movie_cc_dispatch_va"], 0x63D9348A)
         self.assertEqual(p404["pa_to_va_va"], 0)
+        self.assertEqual(p404["pp_mode_pa"], 0x045FF904)
+        self.assertEqual(p404["pp_color_mode_pa"], 0x045FF908)
+        self.assertEqual(p404["pp_gamma_type_pa"], 0x045FF929)
+        self.assertEqual(p404["cc_out0_idx_pa"], 0x043AB8A0)
+        self.assertEqual(p404["cc_out0_copy2_pa"], 0x043ABDCE)
+        self.assertEqual(p404["cc_out1_idx_pa"], 0x043AC9E4)
+        self.assertEqual(p404["cc_out1_copy2_pa"], 0x043ACF12)
+        self.assertEqual(p404["cc_buf_idx_pa"], 0)
 
 
 if __name__ == "__main__":

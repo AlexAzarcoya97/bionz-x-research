@@ -94,8 +94,8 @@
     "qemu-a7c": {
       "title": "QEMU sony-a7c machine",
       "doc": "docs/map/qemu-a7c.md",
-      "reviewed": "2026-12-05",
-      "evidence_span": "E0828-E0833, E9317-E9318"
+      "reviewed": "2026-12-06",
+      "evidence_span": "E0828-E0839, E9317-E9318"
     },
     "storage-sd-backup": {
       "title": "Storage, SD card and backup service",
@@ -7011,7 +7011,8 @@
       "anchor": "qemu-a7c.md#a7c-film-sim-203",
       "active_claims": [
         "C8",
-        "C9"
+        "C9",
+        "C_A7C_0839"
       ],
       "inactive_claims": []
     },
@@ -18901,6 +18902,15 @@
         "kind": "claim",
         "id": "C9116",
         "file": "0838-silent-shutter-unlock-port-a6400-8257.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E0839": [
+      {
+        "area": "qemu-a7c",
+        "kind": "claim",
+        "id": "C_A7C_0839",
+        "file": "0839-a7c-203-and-a7m3-404-pp8-ccout-movienr-lvq.md",
         "status": "verified-offline"
       }
     ],
@@ -49354,6 +49364,9 @@
     ],
     "0838-silent-shutter-unlock-port-a6400-8257.md": [
       "mods"
+    ],
+    "0839-a7c-203-and-a7m3-404-pp8-ccout-movienr-lvq.md": [
+      "qemu-a7c"
     ],
     "1777-avcam-compound-imaging-and-lens-correction.md": [
       "qemu-a6400"

@@ -11,13 +11,14 @@ emulators/qemu-a6400 (sony-a7c profile): live-view CamCore sequencing and ParamS
 the S-Ele Refresh limit and its forced exception, the 0xF3040110 DRO/RCRAW stop-and-wait,
 IIF0 SGC3 (0xF3120410), VPH and front-end AIF busy bits, the SG raster clock, FW 2.03 bringup
 (fe_xram, PCIe SD card-detect, cakey_latch), and Mod Loader v2 core loading on this machine."""
-evidence_span = "E0828-E0833, E9317-E9318"
-reviewed = "2026-12-05"
-deep_reviewed = ["E0828:ilce-7c", "E0829:ilce-7c", "E0833", "E9317:ilce-7c", "E9318:ilce-7c"]
+evidence_span = "E0828-E0839, E9317-E9318"
+reviewed = "2026-12-06"
+deep_reviewed = ["E0828:ilce-7c", "E0829:ilce-7c", "E0833", "E0839", "E9317:ilce-7c", "E9318:ilce-7c"]
 records = [
   "E0828:ilce-7c",
   "E0829:ilce-7c",
   "E0833",
+  "E0839",
   "E9317:ilce-7c",
   "E9318:ilce-7c",
   "notes/ilce-7c-fw200-serviceshell-telemetry.md",
@@ -149,7 +150,7 @@ id = "F2"
 title = "Post-ch51 shooting-mode UI key handling, capture pipelines, and MLV2_TARGET_A7C_203 on FW 2.03"
 state = "open"
 entities = ["qemu.a7c-board", "mod.loader-v2-a7c"]
-next = "Investigate Fn (f) and still/movie capture file output (PRIVATE/M4ROOT DB created, no JPG/ARW/MP4 yet), verify post-wizard liveview past 80 s guest time, wire MLV2_TARGET_A7C_203 (0x801688) in mlv2, and locate pa_to_va_va/pp_*/cc_out*."
+next = "Investigate Fn (f) and still/movie capture file output (PRIVATE/M4ROOT DB created, no JPG/ARW/MP4 yet), verify post-wizard liveview past 80 s guest time, wire MLV2_TARGET_A7C_203 (0x801688) in mlv2, and locate pa_to_va_va + cc_buf_idx_pa (pp_* and cc_out* now wired per E0839)."
 evidence = ["E0828:ilce-7c", "E0829:ilce-7c"]
 
 [[claim]]
@@ -158,3 +159,10 @@ entities = ["a7c.film-sim-203"]
 status = "verified-offline"
 text = "ILCE-7C 2.03 and ILCE-7M3 4.04 FilmPost standalone .mod builds (43,320 B, zero NEON) pass Unicorn JPEG pipeline + WriteStill+10 prologue checks (0x6079 vs 0x603a), fp_orig_ws_w2 unifies ilce_7c_203 into TARGET_UNIVERSAL, ILCE-7M3 4.04 u16[96] EC support unblocks a7m3_404.toml (addresses_known = true, ec_is_u16 = true, Unicorn 192 B write verified), and slog3_ext + bitrate_boost port cleanly for both bodies with zero NEON; pa_to_va_va, pp_*, remote_keypad, movie_nr, and liveview_quality stay fail-closed."
 evidence = ["E0833"]
+
+[[claim]]
+id = "C_A7C_0839"
+entities = ["a7c.film-sim-203"]
+status = "verified-offline"
+text = "QEMU pmemsave diffs on -M sony-a7m3 (PP8 active) and -M sony-a7c resolve pp_mode_pa / pp_color_mode_pa / pp_gamma_type_pa (0x045FF904/0x045FF908/0x045FF929 on a7m3_404; 0x044B62E8/0x044B62EC/0x044B630D on a7c_203) and double-buffered cc_out* PAs (0x043AB8A0/0x043ABDCE/0x043AC9E4/0x043ACF12 on a7m3_404; 0x04457EA0/0x044584A2/0x04459120/0x04459722 on a7c_203; cc_buf_idx_pa and pa_to_va_va kept 0). MovieNR.mod (TARGET_ILCE7C_203, TARGET_ILCE7M3_404; phys_read_u8 for unaligned CS_IS_PAL_PA) and lvqguard (ScalarInfraSequenceJpeg 0x0444FF58 / 0x043A43DC) build in WSL with zero NEON and pass Unicorn install/ON+remove/OFF byte-for-byte restore tests."
+evidence = ["E0839"]

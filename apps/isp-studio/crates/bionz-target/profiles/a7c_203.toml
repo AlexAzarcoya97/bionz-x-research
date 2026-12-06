@@ -1,8 +1,8 @@
 # ILCE-7C Ver.2.03 (CXD90045, full-frame).
 # Every address is verified against the extracted FW 2.03 binaries (`~/a7c-203-bins/`)
 # and live `-M sony-a7c` LIRO `pmemsave` dumps (`liro_dump_a.bin` / `liro_dump_b.bin`).
-# Unverified fields (`pp_*`, `cc_out*`, `cc_buf_idx_pa`) stay unset/0
-# (fail-closed) rather than borrowing ILCE-6400 addresses.
+# Verified `pa_to_va_va` (E0835), `pp_*`, and double-buffered `cc_out*` PAs (E0839).
+# Unverified `cc_buf_idx_pa` stays 0 (fail-closed).
 
 key = "a7c_203"
 label = "ILCE-7C Ver.2.03"
@@ -45,3 +45,15 @@ color_b8_pa = 0x044DFC6E
 movie_cc_pa = 0x044DEC2E
 movie_cc_dispatch_va = 0x63DFD1D8
 movie_cc_dispatch_orig_bytes = "70b505460c461bf599fa2846"
+
+# Picture Profile state bytes (unique 56-byte `.bss` struct match in `pp_off.bin` vs QEMU `a7m3_404`)
+pp_mode_pa = 0x044B62E8
+pp_color_mode_pa = 0x044B62EC
+pp_gamma_type_pa = 0x044B630D
+
+# Double-buffered `cc_out*` PAs (`STOCK_A0` live copies at `idx_pa + 0x50` / `+0x5B2`, stride `0x1280`)
+cc_out0_idx_pa = 0x04457EA0
+cc_out0_copy2_pa = 0x044584A2
+cc_out1_idx_pa = 0x04459120
+cc_out1_copy2_pa = 0x04459722
+cc_buf_idx_pa = 0
