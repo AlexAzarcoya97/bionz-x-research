@@ -2478,6 +2478,12 @@ class TestFujiModsAndCrossPlatformFixes(unittest.TestCase):
             self.assertTrue(by_id["cine422"]["available"])
             self.assertEqual(by_id["cine422"]["smod"]["version"], 2)
             self.assertTrue(by_id["cine422"]["smod"]["flags"] & 32)
+            self.assertIn("silent_shutter_unlock", by_id)
+            self.assertEqual(by_id["silent_shutter_unlock"]["filename"], "SilentShutterUnlock.mod")
+            self.assertTrue(by_id["silent_shutter_unlock"]["available"])
+            self.assertEqual(by_id["silent_shutter_unlock"]["smod"]["version"], 2)
+            self.assertEqual(by_id["silent_shutter_unlock"]["smod"]["hook_count"], 1)
+            self.assertTrue(by_id["silent_shutter_unlock"]["smod"]["flags"] & 4)
 
     def test_webview_runtime_allows_non_windows_native_backend(self) -> None:
         from src.a6400.mod_manager import webview_runtime
@@ -2566,6 +2572,12 @@ class TestFujiModsAndCrossPlatformFixes(unittest.TestCase):
             self.assertTrue(by_id["cine422"]["available"])
             self.assertEqual(by_id["cine422"]["smod"]["version"], 2)
             self.assertTrue(by_id["cine422"]["smod"]["flags"] & 32)
+            self.assertIn("silent_shutter_unlock", by_id)
+            self.assertEqual(by_id["silent_shutter_unlock"]["filename"], "SilentShutterUnlock.mod")
+            self.assertTrue(by_id["silent_shutter_unlock"]["available"])
+            self.assertEqual(by_id["silent_shutter_unlock"]["smod"]["version"], 2)
+            self.assertEqual(by_id["silent_shutter_unlock"]["smod"]["hook_count"], 1)
+            self.assertTrue(by_id["silent_shutter_unlock"]["smod"]["flags"] & 4)
 
     def test_webview_runtime_allows_non_windows_native_backend(self) -> None:
         from src.a6400.mod_manager import webview_runtime

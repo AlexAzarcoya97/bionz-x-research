@@ -301,6 +301,34 @@ BUILTIN_RUNTIME_MODS: tuple[BuiltinModSpec, ...] = (
         ),
         default_enabled=False,
     ),
+    BuiltinModSpec(
+        id="silent_shutter_unlock",
+        title="Silent Shutter Unlock (PP / Flash / HDR / MFNR / Auto)",
+        filename="SilentShutterUnlock.mod",
+        summary=(
+            "Unlocks Picture Profile, Picture Effect, Auto HDR/DRO, Multi Frame NR, P/A/S/M, "
+            "and Flash/Strobe (up to 1/20 s sync) while Silent Shooting is active."
+        ),
+        details=(
+            "RAM-only SMOD v2 port for retail ILCE-6400 2.00 (8.2.5.7, ExcMgr libObj.so + 0x00c70920, "
+            "strobe gate + 0x00abce76, DefInh::sm_refTbl + 0x000208b8, Unicorn-verified): bypasses ExcMgr "
+            "exclusion checks, clears 461 DefInh grey-out bits, and opens the libObj.so strobe-OFF gate. "
+            "Restores all 461 DefInh bits and the strobe gate on OFF."
+        ),
+        status="experimental",
+        target_note="ILCE-6400 (FW 2.00, 8.2.5.7) · Unicorn-verified",
+        candidate_paths=(
+            "bundled_mods/ilce_6400_8257/SilentShutterUnlock.mod",
+            "mods/ilce_6400_8257/SilentShutterUnlock.mod",
+        ),
+        requires_ack=True,
+        warning=(
+            "Retail 8.2.5.7 Unicorn-verified (not yet tested on physical hardware). "
+            "Flash sync in Silent Shooting is physically limited to 1/20 s or slower; "
+            "do not load together with SilentFlashUnlock."
+        ),
+        default_enabled=False,
+    ),
 )
 
 SUPPORTED_CATALOG_TARGETS: tuple[str, ...] = ("ilce_6400", "ilce_6400a", "ilce_6100", "ilce_7c", "ilce_7c_203", "ilce_7m3")

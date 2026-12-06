@@ -24,6 +24,7 @@ records = [
   "E0835",
   "E0836",
   "E0837",
+  "E0838",
   "E0575-E0577",
   "E0592",
   "E9101-E9104",
@@ -710,3 +711,10 @@ entities = ["mod.loader-v2"]
 status = "verified-offline"
 text = "Cine422.mod (4K 10-bit 4:2:0/4:2:2 All-I, 6K-1080p 10-bit, up to 240 Mbps, DCV Soft 50%, Movie NR Off) is ported to retail ILCE-6400 8.2.5.7 (mods/ilce_6400_8257/Cine422.mod, 8160 B), passes Unicorn replay across all modes with bit-exact OFF restore against real 8.2.5.7 av-cam.bin (90d515cf...), and is wired into CI and Mod Manager."
 evidence = ["E0837"]
+
+[[claim]]
+id = "C9116"
+entities = ["mod.loader-v2"]
+status = "verified-offline"
+text = "SilentShutterUnlock.mod (SMOD v2, 2092 B) is ported to retail ILCE-6400 8.2.5.7 (ExcMgr libObj.so + 0x00c70920, strobe gate + 0x00abce76, DefInh::sm_refTbl + 0x000208b8, mods/ilce_6400_8257/SilentShutterUnlock.mod), passes Unicorn replay (24 unlocked / 4 stock-preserved / 461 DefInh bits cleared and restored byte-for-byte against real 8.2.5.7 libSysDef.so), and is wired into CI and Mod Manager."
+evidence = ["E0838"]
