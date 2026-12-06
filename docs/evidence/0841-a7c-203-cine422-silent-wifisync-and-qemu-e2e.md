@@ -1,0 +1,25 @@
+# E0841: `ILCE-7C` FW 2.03 `SilentShutterUnlock`, `Cine422`, `WiFiSync` Profile, Mod Manager/CI Wiring, and `-M sony-a7c` QEMU `mlv2` E2E
+
+- **Date:** 2026-12-06
+- **Status:** Verified offline (Unicorn ARMv7 emulation, `tools/wifisync_hook_profile.py`, live `-M sony-a7c` QEMU `11.1.3`)
+- **Targets:** `ILCE-7C` FW 2.03 (`ilce_7c_203` / `a7c_203`), `ILCE-7M3` FW 4.04 (`ilce_7m3` / `a7m3_404`)
+
+## Summary
+
+Completed offline mod parity and live QEMU E2E verification for `ILCE-7C` FW 2.03, plus Mod Manager wiring for already-built `ILCE-7M3` FW 4.04 mods:
+
+1. **`SilentShutterUnlock.mod` (`ilce_7c_203`):** Ported to `ILCE-7C` FW 2.03 (`2,100 B`, SHA-256 `58214a50f094309a8c33e847b96c91323dab68235a8f19263225284a3101f3fc`). Added `libSysDef.so` to `tools/native_camera/mlv2/reference_layout_ilce7c_203.txt` (`05671000-0568b000` RX, `05692000-05994000` RW), gated `DEF_INH_WORDS_PER_FEAT = 200u` (`GetFactorTblMax = 0xc8`, `GetFeatureIdMax = 0xf60`) under `TARGET_A7C_203`, wired `ExcMgr` (`libObj.so + 0x00c8bd80`, ref VA `0x069a3d80`, `movw r0, #0xc03a`), strobe gate (`+0x00b4de34`, ref VA `0x06865e34`), and `_ZN6DefInh9sm_refTblE` (`+0x00021e98`, ref VA `0x05692e98`), and verified all 3 targets in Unicorn against both real `libSysDef.so` (`inh_cleared=341` on `ilce_7c_203`) and `SILENT_TEST_SYNTHETIC=1` (`inh_cleared=470`).
+2. **`Cine422.mod` (`ilce_7c_203`):** Ported to `ILCE-7C` FW 2.03 (`8,156 B`, SHA-256 `6e17c0c28fb7c7472fc67b3232905ee9e6df51e95c4dd5e9a71292be5d4d5bc3`). Verified `ORIL` (`0x64588400`, `0x000CA5C4`), `CINE_ROW_BASE_PA = 0x03EA59A8`, `CINE_CH_4K_BASE_PA = 0x03EAA348`, `CINE_CH_HD_BASE_PA = 0x03EAA4D8`, `MovieNR`/`CamShadow` (`NR_GOT_SLOT_PA = 0x046574EC`, `NR_WORK_VA = 0x643EC99C`, `CS_PTR_NR_PA = 0x045FB0F0`), live `SSYC` (`0x043E3AF4`, `0x043E3B3C`, `0x043E3B60`), `APL0` bypass (`0x0393C3AA`), `IMOLA input_image_chroma` (`0x03691ACE`), `IMOLA InputBufferWidth x2` (`0x03A11488`), and `dcv_psf_table_movie*.bin` FNV-1a hashes (`0x05db01e5`/`0x156f910c`, `0x60f4c3ea`/`0x5d72d40e`, `0x4c57e1cf`/`0x37046986`) extracted from `emmc.img` `nflasha15`. Added `TestCine422ModA7c203` in `tests/test_cine422_mod.py` (`3/3` PASS).
+3. **`WiFiSync.mod` (`ilce7c-fw203-8276.json`, 10 profiles):** Generated and verified `mods/wifisync/camera_profiles/ilce7c-fw203-8276.json` (`libInfraFsys.so` Family B, byte-identical to `zve10-fw202-8276`, `2_4GHz_high_5GHz_high/bcm4339_H_H_14.txt`, `wl_reg_on = 7,5`, `system_version = 39119_08.2026013101`), regenerated `mods/wifisync/wifisync_camera_profiles.h` (`10` profiles), added `mods/wifisync/build_macos.sh` (`-fno-jump-tables` + `-Wno-unknown-attributes`), and rebuilt `mods/wifisync/WiFiSync.mod` (`200,152 B`, SHA-256 `1c615421da94a7c268a33d72e293ce244e2edbff2f47dde253bd26c7aba79a79`, `reloc_words = 20` in `libmpr.so` only).
+4. **Mod Manager & CI:** Wired `cine422`, `silent_shutter_unlock`, and `wifisync` into `BUILTIN_RUNTIME_MODS_ILCE7C_203` (13/13 ready on disk) and `cine422` (`mods/cine422/ilce_7m3/Cine422.mod`) + `wifisync` into `BUILTIN_RUNTIME_MODS_ILCE7M3` (12/12 ready on disk) in `src/a6400/mod_manager/catalog.py`, updated `tests/test_mod_manager.py`, and added `ilce_7c_203` `Cine422` and `SilentShutterUnlock` builds + Unicorn checks to `.github/workflows/ci.yml`.
+5. **Live `-M sony-a7c` QEMU `mlv2` E2E & Capture Diagnosis:**
+   - Staged `MLV2_TARGET_A7C_203` (`mlv2_guard_arm`, `mlv2.req`, `core.bin`) + 6 `ilce_7c_203` mods onto `/tmp_bt` inside `-M sony-a7c` (`RECIPE=ilce_7c`, `WATCHDOG=0`).
+   - `mlv2_guard install` succeeded (`TARGET /proc/157 view_bias=ff326000 testcmd_bias=037e7000`, `FREEZE threads=188`, `INSTALLED shim=08e49800..08e49d58 hooks=08e49c69,08e49cb9,08e49cc9`, `RESUME count=188 result=0`, `MLV2_RESULT=0 changed=1`).
+   - `core.bin` initialized cleanly (`core_init 00000006`, `core_view_bias ff9fc000`, `tab_icon_tab6 00416000`, `core_load 8f091d0f`) and auto-enabled `ModsTabLook.mod` (`mod_on 04199000`, `auto_on 04199000`) with zero faults or crashes.
+   - **Capture diagnosis (`/proc/udm/input`):** Unlike `ILCE-6400` (GPIO `P0.1` / `P1.5`), `ILCE-7C` FW 2.03 `/proc/udm/input` has no `P0.1`/`P1.5` entries in `GPIO KeyConfig`; instead `S1` (`key: 0x002-1`) is on `FRONT(CA) port:6000-0` (`L1`), `PLAY` (`0x1f7-1`) on `port:6000-1`, `MENU` (`0x1ab-1`) on `port:6000-2`, and `MOVIE` (`0x1f0-1`) on `GPIO P0.10` (`L2`). Because `sony_a6400_shutter_key` in QEMU only toggles `P0.1`/`P1.5`, `s -> spc` still shutter does not trigger capture on `sony-a7c`, and movie `r` (`P0.10`) blanks `VPH` with zero `.MP4` files in `/PRIVATE/M4ROOT/CLIP`.
+
+## Open Boundaries
+
+- Physical hardware testing on `ILCE-7C` FW 2.03 and `ILCE-7M3` FW 4.04 (`Cine422`, `FilmSimulations`, `MovieNR`, `WiFiSync`, `SilentShutterUnlock`) remains unverified.
+- `ILCE-7M3` `ModsUI.mod` and `SilentShutterUnlock.mod` remain pending `ILCE-7M3` `libObj.so`/`libSysDef.so` extraction on the Windows host; `OpenGate*` on full-frame IMX410 remains gated on sensor-register/FE/DMM/VPI/ZIMA RE (`E0825`).
+- `-M sony-a7c` QEMU still/movie file capture remains open pending `FRONT(CA)` S1/S2 (`port:6000-0`) and movie pipeline wiring.

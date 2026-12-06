@@ -26,6 +26,7 @@ records = [
   "E0837",
   "E0838",
   "E0840",
+  "E0841",
   "E0575-E0577",
   "E0592",
   "E9101-E9104",
@@ -742,3 +743,17 @@ entities = ["mod.loader-v2", "mod.ilce-7m3-catalog"]
 status = "verified-offline"
 text = "ILCE-7C FW 2.03 cc_buf_idx_pa (0x0454EA77, av-cam.bin 0x63b13fdc stride 0x1280) is verified; mods/ilce_7c_203/FilmSimulations.mod and mods/ilce_7m3/FilmSimulations.mod (93196 B each) are rebuilt with full LVM2 pp_* and cc_out* support and pass Unicorn auto-PP8/STD + cc_out Copy-1/Copy-2 verification (62/62); MovieNR.mod (5184 B, zero NEON) is packaged for ilce_7c_203 and ilce_7m3 and wired into CI and Mod Manager."
 evidence = ["E0840"]
+
+[[claim]]
+id = "C9123"
+entities = ["mod.loader-v2", "mod.ilce-7m3-catalog"]
+status = "verified-offline"
+text = "ILCE-7C FW 2.03 adds SilentShutterUnlock.mod (2100 B, ExcMgr 0x069a3d80 r0=#0xc03a, strobe 0x06865e34, DefInh::sm_refTbl 0x05692e98 stride 200, inh_cleared=341 real / 470 synthetic), Cine422.mod (8156 B, SSYC 0x043E3AF4, APL0 0x0393C3AA, IMOLA 0x03691ACE/0x03A11488, DCV FNV-1a verified from nflasha15), and WiFiSync.mod profile ilce7c-fw203-8276.json (10 profiles, macOS build_macos.sh); Mod Manager exposes 13/13 mods for ilce_7c_203 and 12/12 mods for ilce_7m3 (adding Cine422 and WiFiSync)."
+evidence = ["E0841"]
+
+[[claim]]
+id = "C9124"
+entities = ["mod.loader-v2"]
+status = "verified-offline"
+text = "In live -M sony-a7c QEMU (ILCE-7C FW 2.03, RECIPE=ilce_7c), mlv2_guard (MLV2_TARGET_A7C_203) installs cleanly into im.elf (188 threads, MLV2_RESULT=0 changed=1), core.bin loads (core_load 8f091d0f, core_init 00000006), and ModsTabLook.mod auto-enables (mod_on/auto_on 04199000) with zero faults; /proc/udm/input reveals S1 (0x002) sits on FRONT(CA) port:6000-0 rather than GPIO P0.1/P1.5, explaining why sony_a6400_shutter_key does not trigger still capture on sony-a7c."
+evidence = ["E0841"]

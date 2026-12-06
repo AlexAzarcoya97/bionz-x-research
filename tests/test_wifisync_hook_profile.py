@@ -35,6 +35,7 @@ PROFILE_6400A = PROFILES / "ilce6400a-fw101-8276.json"
 PROFILE_7M3 = PROFILES / "ilce7m3-fw404-8276.json"
 # Fsys family B bodies: offline proof only (docs/WIFISYNC_PORTING.md, "Fsys family B").
 PROFILE_7C = PROFILES / "ilce7c-fw200-8260.json"
+PROFILE_7C_203 = PROFILES / "ilce7c-fw203-8276.json"
 PROFILE_ZVE10 = PROFILES / "zve10-fw202-8276.json"
 
 
@@ -680,7 +681,7 @@ class TestFsysFamilyBProfiles(unittest.TestCase):
                 self.assertEqual(self._load(path)["identity"], ident)
 
     def test_both_bodies_have_the_family_b_entry_identities(self):
-        for path in (PROFILE_7C, PROFILE_ZVE10):
+        for path in (PROFILE_7C, PROFILE_7C_203, PROFILE_ZVE10):
             p = self._load(path)
             with self.subTest(profile=path.name):
                 got = {k: (p["sites"][site]["identity"]["len"], p["sites"][site]["identity"]["fnv1a32"])
@@ -695,9 +696,9 @@ class TestFsysFamilyBProfiles(unittest.TestCase):
 
     def test_no_family_a_library_is_taken_for_family_b(self):
         b_libs = {(self._load(p)["files"]["libInfraFsys.so"]["size"],
-                   self._load(p)["files"]["libInfraFsys.so"]["fnv1a32_first_4096"]) for p in (PROFILE_7C, PROFILE_ZVE10)}
+                   self._load(p)["files"]["libInfraFsys.so"]["fnv1a32_first_4096"]) for p in (PROFILE_7C, PROFILE_7C_203, PROFILE_ZVE10)}
         for f in sorted(PROFILES.glob("*.json")):
-            if f in (PROFILE_7C, PROFILE_ZVE10):
+            if f in (PROFILE_7C, PROFILE_7C_203, PROFILE_ZVE10):
                 continue
             lf = self._load(f)["files"]["libInfraFsys.so"]
             with self.subTest(profile=f.name):
@@ -716,7 +717,7 @@ class TestFsysFamilyBProfiles(unittest.TestCase):
             radio = self._load(path).get("radio", {"nvram": hh.DEFAULT_NVRAM})["nvram"]
             with self.subTest(profile=path.name):
                 self.assertEqual(radio, "2_4GHz_high_5GHz_high/bcm4339_H_H_14.txt"
-                                 if path in (PROFILE_7C, PROFILE_ZVE10) else hh.DEFAULT_NVRAM)
+                                 if path in (PROFILE_7C, PROFILE_7C_203, PROFILE_ZVE10) else hh.DEFAULT_NVRAM)
 
 
 class TestRadioFileOnItsBody(unittest.TestCase):
@@ -1097,11 +1098,12 @@ class TestHeaderGenerator(unittest.TestCase):
         # or updater presets).
         got = {v["id"]: v["wl_reg"] for v in hh.load_profiles()}
         self.assertEqual(got.pop("ilce7c-fw200-8260"), (7, 5))
+        self.assertEqual(got.pop("ilce7c-fw203-8276"), (7, 5))
         self.assertEqual(got.pop("zve10-fw202-8276"), (0xFF, 0xFF))
         self.assertEqual(len(got), 7)
         self.assertEqual(set(got.values()), {(9, 18)})
         for f in sorted(PROFILES.glob("*.json")):
-            if f not in (PROFILE_7C, PROFILE_ZVE10):
+            if f not in (PROFILE_7C, PROFILE_7C_203, PROFILE_ZVE10):
                 self.assertEqual(json.loads(f.read_text(encoding="utf-8"))["wl_reg_on"], {"group": 9, "bit": 18},
                                  f.name)
 
