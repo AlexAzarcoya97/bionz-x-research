@@ -295,18 +295,21 @@ class TestCine422Mod(unittest.TestCase):
         m = Cine422Machine(mod_blob, bytearray(raw), sabin_files)
         stock_snapshot = bytes(m.avcam)
 
-        # 1. Default ON: 4K 10b 422, 100M, Short no-B GOP, DCV Soft 50%, NR Off
-        m.set_cfg(0, 0, 0, 0, 0)
+        # 1. Default ON: 4K 10b 420 (mode=0, PredMode=1, EbcMode=(4,6), Short no-B)
+        #    with tier=3 (240M requested) -> 240M allowed (0x003780FB), M=1 N=6 Nd=12
+        m.set_cfg(0, 3, 0, 0, 0)
         m.call(m.smod.on_off, 1)
         log = m.files["/tmp_bt/mods/cine422.log"].decode("ascii")
-        self.assertIn("CINE_ON rsn=1 cfg=00000 st=ok dcv=mmm nr=o", log)
+        self.assertIn("CINE_ON rsn=1 cfg=03000 st=ok dcv=mmm nr=o", log)
 
-        # 4K rows 0..5 & HD rows 10..14 -> High 4:2:2 10-bit
+        # 4K rows 0..5 -> High 10 10-bit 4:2:0, PredMode=1, EbcMode=(4,6)
         for r in range(6):
-            self.assertEqual(m.read_avcam_bytes(0x03E36BD0 + r * 0x64 + 0x25, 6), b"\x7a\x33\x02\x01\x04\x06")
-            self.assertEqual(m.read_avcam_bytes(0x03E3B570 + r * 0x28, 6), b"\x01\x02\x01\x03\x04\x06")
-        self.assertEqual(m.read_avcam_u32(0x03E36BD0 + 0x1C), 0x00060001)  # M=1, N=6 (Short no-B)
+            self.assertEqual(m.read_avcam_bytes(0x03E36BD0 + r * 0x64 + 0x25, 6), b"\x6e\x33\x01\x01\x04\x06")
+            self.assertEqual(m.read_avcam_bytes(0x03E3B570 + r * 0x28, 6), b"\x01\x01\x01\x01\x04\x06")
+        self.assertEqual(m.read_avcam_u32(0x03E36BD0 + 0x38), 0x003780FB)  # 240M allowed
+        self.assertEqual(m.read_avcam_u32(0x03E36BD0 + 0x1C), 0x00060001)  # M=1, N=6
         self.assertEqual(m.read_avcam_u32(0x03E36BD0 + 0x20), 0x0800000C)  # Nd=12, 8 slices
+        # HD rows 10..14 -> High 4:2:2 10-bit @ 100M
         for k in range(5):
             self.assertEqual(m.read_avcam_bytes(0x03E36FB8 + k * 0x64 + 0x25, 6), b"\x7a\x33\x02\x01\x04\x06")
             self.assertEqual(m.read_avcam_bytes(0x03E3B700 + k * 0x28, 6), b"\x01\x02\x01\x03\x04\x06")
@@ -326,15 +329,44 @@ class TestCine422Mod(unittest.TestCase):
         self.assertEqual(m.read_avcam_bytes(NR_WORK_PA, 6), b"\x00\x00\x00\x00\x00\x00")
         self.assertEqual(m.read_avcam_u32(CS_PTR_NR_PA), BK_LIVE_NTSC_PA + 0x60000000)
 
-        # 2. Switch via submenu: 6K->1080p 10b, 200 Mbps, Stock GOP, DCV Stock, NR Stock
-        m.set_cfg(1, 2, 2, 1, 1)
+        # 2. Switch via submenu: 4K 10b 422 I (mode=1, PredMode=0, EbcMode=(6,6), All-Intra)
+        #    with tier=3 (240M requested) -> capped at 100M (0x00172068), MN=0x00010001, IDR=0x08000001
+        m.set_cfg(1, 3, 2, 0, 0)
         m.call(m.smod.cfg_off, 2)
-        log2 = m.files["/tmp_bt/mods/cine422.log"].decode("ascii").splitlines()[-1]
-        self.assertIn("CINE_ON rsn=2 cfg=12211 st=ok dcv=uuu nr=s", log2)
+        log_m1 = m.files["/tmp_bt/mods/cine422.log"].decode("ascii").splitlines()[-1]
+        self.assertIn("CINE_ON rsn=2 cfg=13200 st=ok dcv=aaa nr=a", log_m1)
+        for r in range(6):
+            self.assertEqual(m.read_avcam_bytes(0x03E36BD0 + r * 0x64 + 0x25, 6), b"\x7a\x33\x02\x01\x06\x06")
+            self.assertEqual(m.read_avcam_bytes(0x03E3B570 + r * 0x28, 6), b"\x01\x02\x01\x00\x06\x06")
+        self.assertEqual(m.read_avcam_u32(0x03E36BD0 + 0x38), 0x00172068)  # capped at 100M
+        self.assertEqual(m.read_avcam_u32(0x03E36BD0 + 0x1C), 0x00010001)  # M=1, N=1 (All-Intra)
+        self.assertEqual(m.read_avcam_u32(0x03E36BD0 + 0x20), 0x08000001)  # Nd=1, 8 slices
+
+        # 3. Switch via submenu: 4K 8b 422 (mode=2) with 200M requested (tier=2) + GOP=Stock (2)
+        #    -> caps bitrate at 100M (0x00172068), forces M=1 on 4K rows, keeps M=3 on HD rows
+        m.set_cfg(2, 2, 2, 0, 0)
+        m.call(m.smod.cfg_off, 2)
+        log_m2 = m.files["/tmp_bt/mods/cine422.log"].decode("ascii").splitlines()[-1]
+        self.assertIn("CINE_ON rsn=2 cfg=22200 st=ok dcv=aaa nr=a", log_m2)
+        for r in range(6):
+            self.assertEqual(m.read_avcam_bytes(0x03E36BD0 + r * 0x64 + 0x25, 6), b"\x7a\x33\x02\x00\x05\x07")
+            self.assertEqual(m.read_avcam_bytes(0x03E3B570 + r * 0x28, 6), b"\x00\x02\x01\x01\x05\x07")
+        self.assertEqual(m.read_avcam_u32(0x03E36BD0 + 0x38), 0x00172068)  # 4K 8b 422 capped at 100M
+        self.assertEqual(m.read_avcam_u32(0x03E36BD0 + 0 * 0x64 + 0x1C), 0x000F0001)  # row 0: M=1, N=15
+        self.assertEqual(m.read_avcam_u32(0x03E36BD0 + 1 * 0x64 + 0x1C), 0x000C0001)  # row 1: M=1, N=12
+        self.assertEqual(m.read_avcam_u32(0x03E36BD0 + 2 * 0x64 + 0x1C), 0x000F0001)  # row 2: M=1, N=15
+        self.assertEqual(m.read_avcam_u32(0x03E36FB8 + 0x1C), 0x001E0003)  # HD row 10 keeps M=3
+
+        # 4. Switch via submenu: 6K->1080p 10b (mode=3), 200 Mbps, Stock GOP, DCV Stock, NR Stock
+        m.set_cfg(3, 2, 2, 1, 1)
+        m.call(m.smod.cfg_off, 2)
+        log3 = m.files["/tmp_bt/mods/cine422.log"].decode("ascii").splitlines()[-1]
+        self.assertIn("CINE_ON rsn=2 cfg=32211 st=ok dcv=uuu nr=s", log3)
 
         self.assertEqual(m.read_avcam_u32(0x0434D304), 0x000002D9)
         self.assertEqual(m.read_avcam_u32(0x0434D308), 0x00000000)
         self.assertEqual(m.read_avcam_bytes(0x03682D2E, 2), b"\x01\x23")
+        self.assertEqual(m.read_avcam_bytes(0x03E36BD0 + 0x25, 6), b"\x7a\x33\x02\x01\x04\x06")
         self.assertEqual(m.read_avcam_u32(0x03E36BD0 + 0x38), 0x002E40D1)  # 200M target
         self.assertEqual(m.read_avcam_u32(0x03E36BD0 + 0x1C), 0x000F0003)  # M=3, N=15 (Stock)
         self.assertEqual(m.read_avcam_u32(0x03E36BD0 + 0x20), 0x0800001E)  # Nd=30, 8 slices
@@ -342,7 +374,12 @@ class TestCine422Mod(unittest.TestCase):
         self.assertEqual(m.read_avcam_bytes(NR_WORK_PA, 6), b"\x01\x01\x01\x01\x01\x00")
         self.assertEqual(m.read_avcam_u32(CS_PTR_NR_PA), NR_WORK_PA + 0x60000000)
 
-        # 3. OFF -> 100% bit-exact restore to stock
+        # 5. Switch to Stock 420 (mode=4, 100M, Stock GOP, DCV Stock, NR Stock) and then OFF -> 100% bit-exact restore
+        m.set_cfg(4, 0, 2, 1, 1)
+        m.call(m.smod.cfg_off, 2)
+        self.assertEqual(bytes(m.avcam), stock_snapshot)
+        self.assertEqual(len(m.mounts), 0)
+
         m.call(m.smod.off_off, 1)
         self.assertEqual(bytes(m.avcam), stock_snapshot)
         self.assertEqual(len(m.mounts), 0)
