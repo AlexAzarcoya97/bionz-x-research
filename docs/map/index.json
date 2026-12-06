@@ -3590,7 +3590,8 @@
         "C9123",
         "C9124",
         "C9125",
-        "C9126"
+        "C9126",
+        "C9127"
       ],
       "inactive_claims": [
         "C18"
@@ -3936,7 +3937,8 @@
       "active_claims": [
         "C9110",
         "C9113",
-        "C9114"
+        "C9114",
+        "C9127"
       ],
       "inactive_claims": []
     },
@@ -18989,6 +18991,15 @@
         "id": "C9126",
         "file": "0843-ilce-7m3-404-real-body-mlv2-and-mods-validation.md",
         "status": "verified-physical"
+      }
+    ],
+    "E0844": [
+      {
+        "area": "mods",
+        "kind": "claim",
+        "id": "C9127",
+        "file": "0844-ilce-7c-203-usb-senser-boundary-and-mtf-key-fix.md",
+        "status": "verified-offline"
       }
     ],
     "E1777": [
@@ -49519,6 +49530,9 @@
       "mods"
     ],
     "0843-ilce-7m3-404-real-body-mlv2-and-mods-validation.md": [
+      "mods"
+    ],
+    "0844-ilce-7c-203-usb-senser-boundary-and-mtf-key-fix.md": [
       "mods"
     ],
     "1777-avcam-compound-imaging-and-lens-correction.md": [

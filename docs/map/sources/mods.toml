@@ -29,6 +29,7 @@ records = [
   "E0841",
   "E0842",
   "E0843",
+  "E0844",
   "E0575-E0577",
   "E0592",
   "E9101-E9104",
@@ -773,3 +774,10 @@ entities = ["mod.loader-v2", "mod.ilce-7m3-catalog"]
 status = "verified-physical"
 text = "On a physical ILCE-7M3 (FW 4.04) via Jiritsu SET_FILE2 RAM-only USB launch (A7M3_RAM_PERSISTENT_UNCHANGED), mlv2 (KEY_MENU_EVENT=0x15010112), HelloA7M3, HelloAction, RearLcd60fps, SLog3Ext, MovieNR, BitrateBoost (hd=100), and MenuTouchFull (Stills mode; stock Sony Video-mode touch gate blocks Video menu touch) are verified with camera logs; film_sim_live_template.c is updated with target-aware key IDs for a7m3_404 (0x64696C80) and a7c_203 (0x64588400)."
 evidence = ["E0843"]
+
+[[claim]]
+id = "C9127"
+entities = ["mod.loader-v2", "mod.menu-touch-full-a7c203"]
+status = "verified-offline"
+text = "On physical ILCE-7C FW 2.03, Mass Storage (054C:0D29, SonyUpdaterCamera ver 2.03) and PC Remote (054C:0D2B) both stall StartSenser (0x43, 1, 0x37ff, 0xd7aa -> Pipe error), confirming no normal-mode Senser RAM-only USB entry (matching sd_boot_only); TARGET_A7C_203 in menu_touch_full.c is updated with FW 2.03 key IDs (0x0042..0x00f2) and MT_POPUP_BY_KEYS/MT_NAV_BY_KEYS, rebuilt as mods/ilce_7c_203/MenuTouchFull.mod (3876 B, 03683c54...), and passes Unicorn ALL MTF v2 CHECKS PASSED."
+evidence = ["E0844"]
