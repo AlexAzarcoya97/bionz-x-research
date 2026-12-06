@@ -1,0 +1,52 @@
+# ILCE-7M3 Ver.4.04 (CXD90045, full-frame IMX410).
+# Every address below is verified against the extracted FW 4.04 binaries (`~/a7m3-404-bins/`)
+# and live `-M sony-a7m3` LIRO `pmemsave` dumps (`liro_dump_a.bin` / `liro_dump_b.bin`).
+#
+# FAIL-CLOSED (`addresses_known = false`): On ILCE-7M3 FW 4.04, `EC_REC28_V1` (0x03E7F7E2)
+# and `RECORD31_EC_SLOG3` (0x03E7D90C) are `u16[96]` (192 bytes, followed immediately by the
+# exponent table), whereas `film_sim_live_template.c` (`write_table(..., 96, 4, ...)`) and the
+# prebuilt `film_sim_live_template.mod` write `u32[96]` (384 bytes). Keeping `addresses_known`
+# false prevents emitting a 32-bit EC patch until `ec_stride = 2` support is built into the
+# Live Picker template. Unverified `pa_to_va_va`, `pp_*`, and `cc_out*` also stay unset/0.
+
+key = "a7m3_404"
+label = "ILCE-7M3 Ver.4.04 (u16 EC fail-closed)"
+avcam_sha256 = "e1b0f84e8323005a34b43de6dd0083fca712d2c654f0d9716512e0a54631bbe7"
+addresses_known = false
+
+# Photo ISP tables (`av-cam.bin` + live LIRO .bss; EC is u16[96])
+ec_gamma_pa = 0x03E7F7E2
+fc_gamma_pa = 0x03E80C28
+color_a0_pa = 0x046273C6
+color_a1_pa = 0x046273D8
+color_b2_pa = 0x046282EA
+cc_tuning_pa = 0x04627320
+refadr0_pa = 0x04686235
+
+# `libObj.so` (SHA-256 1117453a..., reference base 0x05D18000)
+event_push_va = 0x0657BF88
+event_push_orig_bytes = "2de9f04184b0044602af0846"
+event_push_resume_va = 0x0657BF95
+render_end_va = 0x063D2DFE
+render_end_orig_bytes = "2de9f04700f1080800af0446"
+render_end_resume_va = 0x063D2E0B
+ppf_submit_va = 0x06452100
+ppf_submit_orig_bytes = "2de9f04184b0054604af036b"
+ppf_submit_resume_va = 0x0645210D
+pa_to_va_va = 0
+view_mgr_va = 0x070409F4
+id_gen_get_va = 0x05E5D18D
+
+oril_b8 = 0x64696C80
+oril_bc = 0x000BCC34
+
+# VPH ch53 OSD scanout bases (QEMU `-M sony-a7m3`)
+osd_a_pa = 0x22A80000
+osd_b_pa = 0x22B16000
+
+# Movie ISP tables (`av-cam.bin` + live LIRO .bss; EC is u16[96])
+record31_ec_pa = 0x03E7D90C
+color_b8_pa = 0x04628356
+movie_cc_pa = 0x04627316
+movie_cc_dispatch_va = 0x63D9348A
+movie_cc_dispatch_orig_bytes = "70b505460c4659f5fefa2846"

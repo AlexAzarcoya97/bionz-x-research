@@ -32,6 +32,9 @@ pub mod stock_a6400_8257;
 /// Stock tables extracted from the ILCE-7C Ver.2.03 `av-cam.bin` and live LIRO dumps
 /// (`tools/research/emit_stock_rs_a7c_203.py`).
 pub mod stock_a7c_203;
+/// Stock tables extracted from the ILCE-7M3 Ver.4.04 `av-cam.bin` and live LIRO dumps
+/// (`tools/research/emit_stock_rs_a7m3_404.py`). Note: EC tables are `u16[96]`.
+pub mod stock_a7m3_404;
 const FLAG_PERM_VERIFIED: u32 = 1;
 const FLAG_SYNTHETIC_STOCK: u32 = 1;
 /// In-memory flag indicating `CompiledTables` has already been fitted directly in hardware `PP8`
@@ -884,6 +887,52 @@ pub fn known_target(key: &str) -> Option<TargetAddrs> {
             cc_out1_copy2_pa: 0,
             cc_buf_idx_pa: 0,
         }),
+        // ILCE-7M3 Ver.4.04: verified FW 4.04 addresses, kept `addresses_known: false`
+        // because EC_REC28_V1 and RECORD31_EC_SLOG3 are `u16[96]` (192 B), whereas
+        // `film_sim_live_template.mod` currently writes `u32[96]` (384 B).
+        "a7m3_404" => Some(TargetAddrs {
+            key: "a7m3_404",
+            label: "ILCE-7M3 Ver.4.04 (u16 EC fail-closed)",
+            avcam_sha256: "e1b0f84e8323005a34b43de6dd0083fca712d2c654f0d9716512e0a54631bbe7",
+            addresses_known: false,
+            ec_gamma_pa: 0x03E7F7E2,
+            fc_gamma_pa: 0x03E80C28,
+            color_a0_pa: 0x046273C6,
+            color_a1_pa: 0x046273D8,
+            color_b2_pa: 0x046282EA,
+            cc_tuning_pa: 0x04627320,
+            refadr0_pa: 0x04686235,
+            event_push_va: 0x0657BF88,
+            event_push_orig_bytes: "2de9f04184b0044602af0846",
+            event_push_resume_va: 0x0657BF95,
+            render_end_va: 0x063D2DFE,
+            render_end_orig_bytes: "2de9f04700f1080800af0446",
+            render_end_resume_va: 0x063D2E0B,
+            ppf_submit_va: 0x06452100,
+            ppf_submit_orig_bytes: "2de9f04184b0054604af036b",
+            ppf_submit_resume_va: 0x0645210D,
+            pa_to_va_va: 0,
+            view_mgr_va: 0x070409F4,
+            id_gen_get_va: 0x05E5D18D,
+            oril_b8: 0x64696C80,
+            oril_bc: 0x000BCC34,
+            osd_a_pa: 0x22A80000,
+            osd_b_pa: 0x22B16000,
+            record31_ec_pa: 0x03E7D90C,
+            color_b8_pa: 0x04628356,
+            movie_cc_pa: 0x04627316,
+            cc_out_pa: 0,
+            movie_cc_dispatch_va: 0x63D9348A,
+            movie_cc_dispatch_orig_bytes: "70b505460c4659f5fefa2846",
+            pp_mode_pa: 0,
+            pp_color_mode_pa: 0,
+            pp_gamma_type_pa: 0,
+            cc_out0_idx_pa: 0,
+            cc_out0_copy2_pa: 0,
+            cc_out1_idx_pa: 0,
+            cc_out1_copy2_pa: 0,
+            cc_buf_idx_pa: 0,
+        }),
         _ => None,
     }
 }
@@ -970,6 +1019,7 @@ pub fn bake_camera_b8(target: &str, table: &mut CompiledTables) -> Result<()> {
     let stock: Option<[i16; 9]> = match target {
         "a6400_8257" => Some(crate::stock_a6400_8257::STOCK_B8),
         "a7c_203" => Some(crate::stock_a7c_203::STOCK_B8),
+        "a7m3_404" => Some(crate::stock_a7m3_404::STOCK_B8),
         _ => None,
     };
     let Some(stock) = stock else {
@@ -2274,5 +2324,17 @@ mod tests {
         assert_eq!(stock_a7c_203::STOCK_A0, [1141, -205, 88, -52, 1229, -154, 70, -225, 1179]);
         assert_eq!(stock_a7c_203::STOCK_B8, [1063, -5, -34, -55, 1048, 31, 0, -190, 1214]);
         assert!(!known_target("a7c").unwrap().addresses_known);
+    }
+
+    #[test]
+    fn stock_tables_for_a7m3_404_are_verified_and_target_stays_fail_closed() {
+        let sha = stock_a7m3_404::avcam_sha256_bytes();
+        assert_eq!(sha, known_target("a7m3_404").unwrap().avcam_sha256_bytes().unwrap());
+        assert_eq!(stock_a7m3_404::EC_REC28_V1_PA, 0x03E7_F7E2);
+        assert_eq!(stock_a7m3_404::FC_TBL0_PA, 0x03E8_0C28);
+        assert_eq!(stock_a7m3_404::RECORD31_EC_SLOG3_PA, 0x03E7_D90C);
+        assert_eq!(stock_a7m3_404::STOCK_A0, [1141, -205, 88, -52, 1229, -154, 70, -225, 1179]);
+        assert_eq!(stock_a7m3_404::STOCK_B8, [1181, -188, 31, 51, 1024, -51, 118, -356, 1263]);
+        assert!(!known_target("a7m3_404").unwrap().addresses_known);
     }
 }

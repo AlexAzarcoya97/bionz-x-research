@@ -385,5 +385,26 @@ class TestA7cIspStudioProfiles(unittest.TestCase):
         self.assertNotIn("avcam_sha256", p200)
 
 
+class TestA7m3IspStudioProfiles(unittest.TestCase):
+    def test_a7m3_404_toml_fail_closed_with_verified_addresses(self):
+        import tomllib
+
+        profiles_dir = ROOT / "apps/isp-studio/crates/bionz-target/profiles"
+        p404 = tomllib.loads((profiles_dir / "a7m3_404.toml").read_text(encoding="utf-8"))
+        self.assertEqual(p404["key"], "a7m3_404")
+        self.assertFalse(p404["addresses_known"])
+        self.assertEqual(
+            p404["avcam_sha256"],
+            "e1b0f84e8323005a34b43de6dd0083fca712d2c654f0d9716512e0a54631bbe7",
+        )
+        self.assertEqual(p404["ec_gamma_pa"], 0x03E7F7E2)
+        self.assertEqual(p404["fc_gamma_pa"], 0x03E80C28)
+        self.assertEqual(p404["color_a0_pa"], 0x046273C6)
+        self.assertEqual(p404["color_b8_pa"], 0x04628356)
+        self.assertEqual(p404["record31_ec_pa"], 0x03E7D90C)
+        self.assertEqual(p404["movie_cc_dispatch_va"], 0x63D9348A)
+        self.assertEqual(p404["pa_to_va_va"], 0)
+
+
 if __name__ == "__main__":
     unittest.main()

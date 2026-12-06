@@ -4144,7 +4144,8 @@
         "C931",
         "C2761",
         "C984",
-        "C8862"
+        "C8862",
+        "C2670"
       ],
       "inactive_claims": []
     },
@@ -5434,6 +5435,23 @@
         "C8868",
         "C8869",
         "C8870"
+      ],
+      "inactive_claims": []
+    },
+    "a7m3.film-sim-404": {
+      "area": "qemu-a6400",
+      "name": "ILCE-7M3 FW 4.04 FilmPost & u16-EC fail-closed target",
+      "kind": "module",
+      "address": null,
+      "aliases": [
+        "a7m3_404",
+        "stock_a7m3_404",
+        "ilce_7m3_404",
+        "0x63D9348A"
+      ],
+      "anchor": "qemu-a6400.md#a7m3-film-sim-404",
+      "active_claims": [
+        "C2671"
       ],
       "inactive_claims": []
     },
@@ -18752,6 +18770,22 @@
         "kind": "frontier",
         "id": "F2",
         "file": "0829-ilce-7c-203-interactive-capture-and-film-sim-target-wiring.md"
+      }
+    ],
+    "E0830": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C2670",
+        "file": "0830-ilce-7m3-404-interactive-capture-and-film-sim-target-wiring.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C2671",
+        "file": "0830-ilce-7m3-404-interactive-capture-and-film-sim-target-wiring.md",
+        "status": "verified-offline"
       }
     ],
     "E1777": [
@@ -49177,6 +49211,9 @@
     ],
     "0829-ilce-7c-203-interactive-capture-and-film-sim-target-wiring.md": [
       "qemu-a7c"
+    ],
+    "0830-ilce-7m3-404-interactive-capture-and-film-sim-target-wiring.md": [
+      "qemu-a6400"
     ],
     "1777-avcam-compound-imaging-and-lens-correction.md": [
       "qemu-a6400"

@@ -156,6 +156,7 @@ pub fn bundled() -> Vec<TargetFile> {
         include_str!("../profiles/ilce_6400a.toml"),
         include_str!("../profiles/a7c_203.toml"),
         include_str!("../profiles/a7c.toml"),
+        include_str!("../profiles/a7m3_404.toml"),
     ];
     texts.into_iter().map(|text| toml::from_str(text).expect("target profile")).collect()
 }
@@ -262,5 +263,18 @@ mod tests {
         let stub = get("a7c").unwrap();
         assert!(!stub.addresses_known);
         assert_eq!(stub.avcam_sha256_bytes(), None);
+    }
+
+    #[test]
+    fn a7m3_404_carries_verified_addresses_but_stays_fail_closed_for_u16_ec() {
+        let t = get("a7m3_404").unwrap();
+        assert!(!t.addresses_known);
+        assert!(t.avcam_sha256_bytes().is_some());
+        assert_eq!(t.ec_gamma_pa, 0x03E7_F7E2);
+        assert_eq!(t.fc_gamma_pa, 0x03E8_0C28);
+        assert_eq!(t.color_a0_pa, 0x0462_73C6);
+        assert_eq!(t.color_b8_pa, 0x0462_8356);
+        assert_eq!(t.record31_ec_pa, 0x03E7_D90C);
+        assert_eq!(t.movie_cc_dispatch_va, 0x63D9_348A);
     }
 }
