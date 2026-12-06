@@ -3583,7 +3583,8 @@
         "C9113",
         "C9114",
         "C9115",
-        "C9116"
+        "C9116",
+        "C9117"
       ],
       "inactive_claims": [
         "C18"
@@ -3944,7 +3945,8 @@
       "active_claims": [
         "C9111",
         "C9112",
-        "C9113"
+        "C9113",
+        "C9117"
       ],
       "inactive_claims": []
     },
@@ -18911,6 +18913,15 @@
         "kind": "claim",
         "id": "C_A7C_0839",
         "file": "0839-a7c-203-and-a7m3-404-pp8-ccout-movienr-lvq.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E0840": [
+      {
+        "area": "mods",
+        "kind": "claim",
+        "id": "C9117",
+        "file": "0840-a7c-203-a7m3-404-lvm2-filmsim-and-movienr-packages.md",
         "status": "verified-offline"
       }
     ],
@@ -49367,6 +49378,9 @@
     ],
     "0839-a7c-203-and-a7m3-404-pp8-ccout-movienr-lvq.md": [
       "qemu-a7c"
+    ],
+    "0840-a7c-203-a7m3-404-lvm2-filmsim-and-movienr-packages.md": [
+      "mods"
     ],
     "1777-avcam-compound-imaging-and-lens-correction.md": [
       "qemu-a6400"

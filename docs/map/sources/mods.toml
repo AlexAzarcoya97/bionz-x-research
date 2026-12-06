@@ -25,6 +25,7 @@ records = [
   "E0836",
   "E0837",
   "E0838",
+  "E0840",
   "E0575-E0577",
   "E0592",
   "E9101-E9104",
@@ -718,3 +719,10 @@ entities = ["mod.loader-v2"]
 status = "verified-offline"
 text = "SilentShutterUnlock.mod (SMOD v2, 2092 B) is ported to retail ILCE-6400 8.2.5.7 (ExcMgr libObj.so + 0x00c70920, strobe gate + 0x00abce76, DefInh::sm_refTbl + 0x000208b8, mods/ilce_6400_8257/SilentShutterUnlock.mod), passes Unicorn replay (24 unlocked / 4 stock-preserved / 461 DefInh bits cleared and restored byte-for-byte against real 8.2.5.7 libSysDef.so), and is wired into CI and Mod Manager."
 evidence = ["E0838"]
+
+[[claim]]
+id = "C9117"
+entities = ["mod.loader-v2", "mod.ilce-7m3-catalog"]
+status = "verified-offline"
+text = "ILCE-7C FW 2.03 cc_buf_idx_pa (0x0454EA77, av-cam.bin 0x63b13fdc stride 0x1280) is verified; mods/ilce_7c_203/FilmSimulations.mod and mods/ilce_7m3/FilmSimulations.mod (93196 B each) are rebuilt with full LVM2 pp_* and cc_out* support and pass Unicorn auto-PP8/STD + cc_out Copy-1/Copy-2 verification (62/62); MovieNR.mod (5184 B, zero NEON) is packaged for ilce_7c_203 and ilce_7m3 and wired into CI and Mod Manager."
+evidence = ["E0840"]

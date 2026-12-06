@@ -891,7 +891,7 @@ pub fn known_target(key: &str) -> Option<TargetAddrs> {
             cc_out0_copy2_pa: 0x044584A2,
             cc_out1_idx_pa: 0x04459120,
             cc_out1_copy2_pa: 0x04459722,
-            cc_buf_idx_pa: 0,
+            cc_buf_idx_pa: 0x0454EA77,
         }),
         // ILCE-7M3 Ver.4.04: verified FW 4.04 addresses (`ec_is_u16: true`)
         // because EC_REC28_V1 and RECORD31_EC_SLOG3 are `u16[96]` (192 B), whereas

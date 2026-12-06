@@ -262,6 +262,14 @@ mod tests {
         assert_eq!(t.record31_ec_pa, 0x03EB_F190);
         assert_eq!(t.movie_cc_dispatch_va, 0x63DF_D1D8);
         assert_eq!(t.pa_to_va_va, 0x0649_F221);
+        assert_eq!(t.pp_mode_pa, Some(0x044B_62E8));
+        assert_eq!(t.pp_color_mode_pa, Some(0x044B_62EC));
+        assert_eq!(t.pp_gamma_type_pa, Some(0x044B_630D));
+        assert_eq!(t.cc_out0_idx_pa, 0x0445_7EA0);
+        assert_eq!(t.cc_out0_copy2_pa, 0x0445_84A2);
+        assert_eq!(t.cc_out1_idx_pa, 0x0445_9120);
+        assert_eq!(t.cc_out1_copy2_pa, 0x0445_9722);
+        assert_eq!(t.cc_buf_idx_pa, 0x0454_EA77);
 
         let stub = get("a7c").unwrap();
         assert!(!stub.addresses_known);

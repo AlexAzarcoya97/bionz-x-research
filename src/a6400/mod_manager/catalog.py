@@ -905,6 +905,25 @@ BUILTIN_RUNTIME_MODS_ILCE7C_203: tuple[BuiltinModSpec, ...] = (
         ),
         default_enabled=False,
     ),
+    BuiltinModSpec(
+        id="movie_nr",
+        title="Movie NR Off (+ 2nd NR Block)",
+        filename="MovieNR.mod",
+        summary="Disables Movie Noise Reduction (CAMNRMOV) and optionally the 2nd NR block via /dev/mem.",
+        details=(
+            "Hookless SMOD v2 + SMNU submenu mod for ILCE-7C FW 2.03 (E0839/E0840, Unicorn-verified "
+            "against live LIRO dump + Backup.bin; zero NEON). Turn OFF in MENU -> Mods before power-off."
+        ),
+        status="experimental",
+        target_note="ILCE-7C (FW 2.03) · Unicorn-verified",
+        candidate_paths=(
+            "bundled_mods/ilce_7c_203/MovieNR.mod",
+            "mods/ilce_7c_203/MovieNR.mod",
+        ),
+        requires_ack=True,
+        warning="Turn MovieNR OFF in MENU -> Mods before power-off (modifies live CamShadow/work memory).",
+        default_enabled=False,
+    ),
 )
 
 BUILTIN_RUNTIME_MODS_ILCE7M3: tuple[BuiltinModSpec, ...] = (
@@ -1067,6 +1086,25 @@ BUILTIN_RUNTIME_MODS_ILCE7M3: tuple[BuiltinModSpec, ...] = (
             "HelloA7M3.mod for ILCE-7M3 (FW 4.04) is not built yet "
             "(build via tools/native_camera/mlv2/build_macos.sh <out> --target ilce_7m3)."
         ),
+    ),
+    BuiltinModSpec(
+        id="movie_nr",
+        title="Movie NR Off (+ 2nd NR Block)",
+        filename="MovieNR.mod",
+        summary="Disables Movie Noise Reduction (CAMNRMOV) and optionally the 2nd NR block via /dev/mem.",
+        details=(
+            "Hookless SMOD v2 + SMNU submenu mod for ILCE-7M3 FW 4.04 (E0839/E0840, zero NEON). "
+            "Turn OFF in MENU -> Mods before power-off."
+        ),
+        status="experimental",
+        target_note="ILCE-7M3 (FW 4.04) · Unicorn-verified",
+        candidate_paths=(
+            "bundled_mods/ilce_7m3/MovieNR.mod",
+            "mods/ilce_7m3/MovieNR.mod",
+        ),
+        requires_ack=True,
+        warning="Turn MovieNR OFF in MENU -> Mods before power-off (modifies live CamShadow/work memory).",
+        default_enabled=False,
     ),
 )
 

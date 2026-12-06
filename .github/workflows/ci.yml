@@ -241,6 +241,11 @@ jobs:
           bash mods/silent_shutter_unlock/build_v2_wsl.sh $T/ci-silent --target ilce_6400
           bash mods/silent_shutter_unlock/build_v2_wsl.sh $T/ci-silent-8257 --target ilce_6400_8257
           python mods/silent_shutter_unlock/test_mod_v2_unicorn.py $T/ci-silent $T/ci-silent-8257
+          bash mods/movie_nr/build_wsl.sh $T/ci-movienr
+          bash mods/movie_nr/build_wsl.sh $T/ci-movienr-a7c203 -DTARGET_ILCE7C_203=1
+          bash mods/movie_nr/build_wsl.sh $T/ci-movienr-a7m3 -DTARGET_ILCE7M3_404=1
+          bash mods/liveview_quality/build_wsl.sh $T/ci-lvq-a7c203 -DTARGET_ILCE7C_203=1
+          bash mods/liveview_quality/build_wsl.sh $T/ci-lvq-a7m3 -DTARGET_ILCE7M3_404=1
 
       - name: Build and verify Film Simulation SMOD v2 mods (a6100 & a6400 ARMv7)
         run: |

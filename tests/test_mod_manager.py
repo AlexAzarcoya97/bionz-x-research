@@ -2636,6 +2636,7 @@ class TestIlce7cTargets(unittest.TestCase):
                 "arrivederci",
                 "rear_lcd_60fps",
                 "mods_ui",
+                "movie_nr",
             ):
                 self.assertTrue(by_id_203[mod_id]["available"], f"a7c_203 {mod_id} should be available")
                 self.assertEqual(by_id_203[mod_id]["smod"]["version"], 2, mod_id)
@@ -2706,6 +2707,7 @@ class TestIlce7m3Target(unittest.TestCase):
                     "arrivederci",
                     "rear_lcd_60fps",
                     "hello_a7m3",
+                    "movie_nr",
                 },
             )
             for mod_id, entry in by_id.items():
