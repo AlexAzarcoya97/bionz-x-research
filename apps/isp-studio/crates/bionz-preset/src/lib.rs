@@ -918,7 +918,7 @@ pub fn known_target(key: &str) -> Option<TargetAddrs> {
             ppf_submit_va: 0x06452100,
             ppf_submit_orig_bytes: "2de9f04184b0054604af036b",
             ppf_submit_resume_va: 0x0645210D,
-            pa_to_va_va: 0,
+            pa_to_va_va: 0x06462761,
             view_mgr_va: 0x070409F4,
             id_gen_get_va: 0x05E5D18D,
             oril_b8: 0x64696C80,
@@ -938,7 +938,7 @@ pub fn known_target(key: &str) -> Option<TargetAddrs> {
             cc_out0_copy2_pa: 0x043ABDCE,
             cc_out1_idx_pa: 0x043AC9E4,
             cc_out1_copy2_pa: 0x043ACF12,
-            cc_buf_idx_pa: 0,
+            cc_buf_idx_pa: 0x0468D498,
         }),
         _ => None,
     }

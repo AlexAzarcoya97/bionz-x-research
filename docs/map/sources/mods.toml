@@ -8,7 +8,7 @@ title = "Mod Loader and firmware mods"
 scope = """
 Mod Loader v2 in QEMU and on cameras, command items, nested SMNU submenus, standalone SD auto-boot, the ILCE-6100 Picture Profile unlock and Mod Loader port, mod qualification, candidate 36-exposure film-roll tracking, the external ZV-E10 adapted menu, the external ILCE-6000 (CXD90014) Mods menu rows (Look, PhotonBin 6MP), and the external RAM-only app runtime that runs ARC1 packages from the SD card inside im.elf."""
 evidence_span = "see record index"
-reviewed = "2026-12-02"
+reviewed = "2026-12-06"
 records = [
   "E9245:bm74",
   "E9257:bm74",
@@ -26,6 +26,7 @@ records = [
   "E0837",
   "E0838",
   "E0840",
+  "E0841",
   "E0575-E0577",
   "E0592",
   "E9101-E9104",
@@ -742,3 +743,10 @@ entities = ["mod.loader-v2", "mod.ilce-7m3-catalog"]
 status = "verified-offline"
 text = "ILCE-7C FW 2.03 cc_buf_idx_pa (0x0454EA77, av-cam.bin 0x63b13fdc stride 0x1280) is verified; mods/ilce_7c_203/FilmSimulations.mod and mods/ilce_7m3/FilmSimulations.mod (93196 B each) are rebuilt with full LVM2 pp_* and cc_out* support and pass Unicorn auto-PP8/STD + cc_out Copy-1/Copy-2 verification (62/62); MovieNR.mod (5184 B, zero NEON) is packaged for ilce_7c_203 and ilce_7m3 and wired into CI and Mod Manager."
 evidence = ["E0840"]
+
+[[claim]]
+id = "C9123"
+entities = ["mod.loader-v2", "mod.ilce-7m3-catalog"]
+status = "verified-offline"
+text = "ILCE-7M3 FW 4.04 (a7m3_404) pa_to_va_va (0x06462761, find_pa_to_va --unicorn PASS) and cc_buf_idx_pa (0x0468D498, av-cam.bin 0x63ae887c stride 0x1144 + live -M sony-a7m3 pmemsave 0<->1 ping-pong) are verified and wired into ISP Studio profiles, unit tests, and shipped mods/ilce_7m3/FilmSimulations.mod (Unicorn active-bank toggle PASS)."
+evidence = ["E0841"]

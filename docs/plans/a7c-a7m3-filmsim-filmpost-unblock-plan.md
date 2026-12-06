@@ -10,9 +10,9 @@
 | :--- | :--- | :--- |
 | **Profile state** | [a7c_203.toml](../../apps/isp-studio/crates/bionz-target/profiles/a7c_203.toml) (`addresses_known = true`) | [a7m3_404.toml](../../apps/isp-studio/crates/bionz-target/profiles/a7m3_404.toml) (**`addresses_known = false`**) |
 | **EC table format** | `u32[96]` (384 B) — already compatible | **`u16[96]` (192 B) — BLOCKED** (`write_table(..., 96, 4)` would overrun 192 B) |
-| **Live OSD (`pa_to_va_va`)** | `0` (unverified — disables OSD banner/picker overlay) | `0` (unverified — disables OSD banner/picker overlay) |
+| **Live OSD (`pa_to_va_va`)** | `0x0649F221` ([E0834](../evidence/0834-a7c-203-and-a7m3-404-pa-to-va-universal-mods-and-ctrl2key-shrink.md)) | `0x06462761` ([E0841](../evidence/0841-a7m3-404-pa-to-va-and-cc-buf-idx.md)) |
 | **PP8 auto-switch (`pp_*`)** | Wired (`0x044B62E8`/`0x044B62EC`/`0x044B630D`, [E0839](../evidence/0839-a7c-203-and-a7m3-404-pp8-ccout-movienr-lvq.md)) | Wired (`0x045FF904`/`0x045FF908`/`0x045FF929`, [E0839](../evidence/0839-a7c-203-and-a7m3-404-pp8-ccout-movienr-lvq.md)) |
-| **Runtime `cc_out*` (`movie_cc_dispatch_va`)** | `0x63DFD1D8` + static `cc_out0/1` (`0x04457EA0`..`0x04459722`) verified | `0x63D9348A` + static `cc_out0/1` (`0x043AB8A0`..`0x043ACF12`) verified |
+| **Runtime `cc_out*` (`movie_cc_dispatch_va`)** | `0x63DFD1D8` + `cc_out0/1` + `cc_buf_idx_pa = 0x0454EA77` ([E0840](../evidence/0840-a7c-203-a7m3-404-lvm2-filmsim-and-movienr-packages.md)) | `0x63D9348A` + `cc_out0/1` + `cc_buf_idx_pa = 0x0468D498` ([E0841](../evidence/0841-a7m3-404-pa-to-va-and-cc-buf-idx.md)) |
 | **`FilmPost.mod` standalone** | Wired (`ilce_7c_203`), unbuilt/untested in Unicorn | Wired (`ilce_7m3_404`), unbuilt/untested in Unicorn |
 | **`FilmPost.mod` universal (`TGT1`)** | **BLOCKED** (`WriteStill+10` is `0x6079`, template hardcodes `0x603a`) | Compatible (`WriteStill+10` is `0x603a`) |
 | **`slog3_ext`** | `RECORD31_EC_SLOG3_PA = 0x03EBF190` (`u32[96]`) mapped; mod unported | `RECORD31_EC_SLOG3_PA = 0x03E7D90C` (`u16[96]`) mapped; mod needs `u16` stride |
