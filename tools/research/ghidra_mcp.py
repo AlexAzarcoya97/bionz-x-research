@@ -245,10 +245,11 @@ def _windows_task_listed(pid: int) -> bool:
     """True when ``tasklist`` lists ``pid``; a failed query counts as alive (fail closed)."""
     try:
         out = subprocess.run(["tasklist", "/FI", f"PID eq {pid}", "/NH", "/FO", "CSV"],
-                             capture_output=True, text=True, timeout=15, check=False).stdout
+                             capture_output=True, timeout=15, check=False).stdout
     except (OSError, subprocess.SubprocessError):
         return True
-    return f'"{pid}"' in out
+    # Decode leniently: tasklist output follows the console code page and may not be UTF-8.
+    return f'"{pid}"' in (out or b"").decode("utf-8", errors="replace")
 
 
 def process_alive(pid: int) -> bool:
