@@ -28,6 +28,7 @@ records = [
   "E0840",
   "E0841",
   "E0842",
+  "E0843",
   "E0575-E0577",
   "E0592",
   "E9101-E9104",
@@ -765,3 +766,10 @@ entities = ["mod.loader-v2", "mod.ilce-7m3-catalog"]
 status = "verified-offline"
 text = "ILCE-7M3 FW 4.04 (a7m3_404) pa_to_va_va (0x06462761, find_pa_to_va --unicorn PASS) and cc_buf_idx_pa (0x0468D498, av-cam.bin 0x63ae887c stride 0x1144 + live -M sony-a7m3 pmemsave 0<->1 ping-pong) are verified and wired into ISP Studio profiles, unit tests, and shipped mods/ilce_7m3/FilmSimulations.mod (Unicorn active-bank toggle PASS)."
 evidence = ["E0842"]
+
+[[claim]]
+id = "C9126"
+entities = ["mod.loader-v2", "mod.ilce-7m3-catalog"]
+status = "verified-physical"
+text = "On a physical ILCE-7M3 (FW 4.04) via Jiritsu SET_FILE2 RAM-only USB launch (A7M3_RAM_PERSISTENT_UNCHANGED), mlv2 (KEY_MENU_EVENT=0x15010112), HelloA7M3, HelloAction, RearLcd60fps, SLog3Ext, MovieNR, BitrateBoost (hd=100), and MenuTouchFull (Stills mode; stock Sony Video-mode touch gate blocks Video menu touch) are verified with camera logs; film_sim_live_template.c is updated with target-aware key IDs for a7m3_404 (0x64696C80) and a7c_203 (0x64588400)."
+evidence = ["E0843"]

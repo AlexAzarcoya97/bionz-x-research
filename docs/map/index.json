@@ -3589,7 +3589,8 @@
         "C9117",
         "C9123",
         "C9124",
-        "C9125"
+        "C9125",
+        "C9126"
       ],
       "inactive_claims": [
         "C18"
@@ -3956,7 +3957,8 @@
         "C9113",
         "C9117",
         "C9123",
-        "C9125"
+        "C9125",
+        "C9126"
       ],
       "inactive_claims": []
     },
@@ -18978,6 +18980,15 @@
         "id": "C9125",
         "file": "0842-a7m3-404-pa-to-va-and-cc-buf-idx.md",
         "status": "verified-offline"
+      }
+    ],
+    "E0843": [
+      {
+        "area": "mods",
+        "kind": "claim",
+        "id": "C9126",
+        "file": "0843-ilce-7m3-404-real-body-mlv2-and-mods-validation.md",
+        "status": "verified-physical"
       }
     ],
     "E1777": [
@@ -49505,6 +49516,9 @@
       "mods"
     ],
     "0842-a7m3-404-pa-to-va-and-cc-buf-idx.md": [
+      "mods"
+    ],
+    "0843-ilce-7m3-404-real-body-mlv2-and-mods-validation.md": [
       "mods"
     ],
     "1777-avcam-compound-imaging-and-lens-correction.md": [
