@@ -219,23 +219,24 @@ class StatusSnapshot:
 
 STATUS_SNAPSHOT = StatusSnapshot(
     schema_version=1,
-    as_of="2026-12-04",
+    as_of="2026-12-06",
     latest=EvidenceRef(
-        evidence_id="E9565",
-        path="docs/evidence/9565-a6700-cp-static-census-local-model-batch-10-read-only-field-accessor-unicorn-verified.md",
-        date="2026-12-04",
-        title="ILCE-6700 CP static census: local-model batch 10 decodes 55 read-only field accessor functions, verified by an independent Unicorn trace",
+        evidence_id="E9567",
+        path="docs/evidence/9567-a6700-ap-ui-stall-is-a-queue-0-sequence-blocked-in-a-cp-request.md",
+        date="2026-12-06",
+        title="ILCE-6700 co-sim: the process_power_on stall is sequence_boot queued behind a queue-0 sequence that waits forever for a CP reply",
         demonstrated=(
             "In AP+CP co-sim with an assumed map-A overlay (the camera's own map-B value for Backup item 0x00FA006C) the real CP capsrv and "
             "mpr::Init pass (E9513). The AP blocked in init_hdmi because the CP ADF readiness callbacks need a SYS_EVENT class-5 tick (E9516-E9519); "
             "CP INTID 0xFB is the MTG RECV sync tick (E9550), and the opt-in cp-mtg-recv-tick model, derived from the guest-written period register, "
             "lets the CP reply so that the AP leaves init_hdmi, reaches the first screen request, the boot presenter, the redraw and the OSD present "
-            "(E9551). Also recorded: AP-only firmware-rendered OSD, hardware-key input and MENU navigation with stand-in CP replies (E9452), the "
+            "(E9551); six gated runs then show that the UI thread waits for the sequence_boot promise because sequence_boot is queued behind a queue-0 sequence blocked in a CP request (E9567). Also recorded: AP-only firmware-rendered OSD, hardware-key input and MENU navigation with stand-in CP replies (E9452), the "
             "cold-boot determinism fix (E9498) and the Windows/WSL host (E9478, E9490-E9505); the CP static census reached 41.31 % (E9520-E9526, E9556-E9565)."
         ),
         boundary=(
             "Offline QEMU contract with opt-in models and an assumed (not retail) Backup value, not firmware compatibility. The AP UI thread then "
-            "stalls inside process_power_on for event 0x01000081 on a blocking primitive that is not yet gated (E9553 open); the AP Icdt PCIe DMA "
+            "stalls in process_power_on for event 0x01000081 because sequence_boot::run is never dequeued: a queue-0 sequence waits forever for a CP "
+            "reply to AP request #104 (E9567; its owner and message id are open); the AP Icdt PCIe DMA "
             "refusal is a side effect (E9552). No playback decode runs on the CP JPEG model (built, not run by firmware), no VPH/VFXMIX model "
             "exists, and AP-only runs use stand-in CP replies. No camera, USB, SD or /dev/mem access."
         ),
