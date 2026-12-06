@@ -376,7 +376,34 @@
         "C10",
         "C11",
         "C12",
-        "C13"
+        "C13",
+        "C9123"
+      ],
+      "inactive_claims": []
+    },
+    "source.a6700-live-state": {
+      "area": "firmware-dumps",
+      "name": "ILCE-6700 live state snapshots (a6700_jiritsu_dump --state)",
+      "kind": "source",
+      "address": null,
+      "aliases": [
+        "a6700-live-2026-12-06-state-2",
+        "a6700-live-2026-12-06-state-3",
+        "--state",
+        "state mode",
+        "/proc/udm",
+        "/proc/udm/input",
+        "/proc/udm/gpio",
+        "live camera state",
+        "E9566"
+      ],
+      "anchor": "firmware-dumps.md#source-a6700-live-state",
+      "active_claims": [
+        "C9124",
+        "C9125",
+        "C9126",
+        "C9127",
+        "C9129"
       ],
       "inactive_claims": []
     },
@@ -5895,7 +5922,9 @@
         "C8871",
         "C8872",
         "C8873",
-        "C8874"
+        "C8874",
+        "C9130",
+        "C9131"
       ],
       "inactive_claims": [
         "C49",
@@ -6036,6 +6065,7 @@
         "C16",
         "C1988",
         "C1989",
+        "C9128",
         "C1994"
       ],
       "inactive_claims": [
@@ -6078,7 +6108,8 @@
         "C28",
         "C1151",
         "C1988",
-        "C1989"
+        "C1989",
+        "C9128"
       ],
       "inactive_claims": []
     },
@@ -6189,6 +6220,7 @@
         "C1983",
         "C1986",
         "C1989",
+        "C9128",
         "C1990",
         "C1992",
         "C1993",
@@ -16280,6 +16312,13 @@
       }
     ],
     "E0647": [
+      {
+        "area": "firmware-dumps",
+        "kind": "claim",
+        "id": "C9126",
+        "file": "0647-ilce6400-devmem-reboot-root-cause-and-policy.md",
+        "status": "verified-physical"
+      },
       {
         "area": "hardware-live",
         "kind": "claim",
@@ -39876,6 +39915,13 @@
     ],
     "E9311": [
       {
+        "area": "firmware-dumps",
+        "kind": "claim",
+        "id": "C9123",
+        "file": "9311-a6700-bk4-retail-7b-values.md",
+        "status": "verified-offline"
+      },
+      {
         "area": "qemu-a6700",
         "kind": "claim",
         "id": "C127",
@@ -40218,8 +40264,21 @@
       },
       {
         "area": "firmware-dumps",
+        "kind": "claim",
+        "id": "C9123",
+        "file": "9324-a6700-live-full-dump-2026-11-29.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "firmware-dumps",
         "kind": "frontier",
         "id": "F03",
+        "file": "9324-a6700-live-full-dump-2026-11-29.md"
+      },
+      {
+        "area": "firmware-dumps",
+        "kind": "hazard",
+        "id": "H27",
         "file": "9324-a6700-live-full-dump-2026-11-29.md"
       }
     ],
@@ -43111,6 +43170,13 @@
         "id": "C8859",
         "file": "9420-a6700-m0-process-power-on-condvar-predicate-and-notifier.md",
         "status": "open"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "claim",
+        "id": "C9130",
+        "file": "9420-a6700-m0-process-power-on-condvar-predicate-and-notifier.md",
+        "status": "open"
       }
     ],
     "E9421": [
@@ -43452,6 +43518,13 @@
         "id": "C1172",
         "file": "9426-a6700-m0-probe-hdmi-0329-0327-sequence-boot-completion-run-i-passes-hdmi-and-stops-at-0x905a0048.md",
         "status": "inference"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "claim",
+        "id": "C9131",
+        "file": "9426-a6700-m0-probe-hdmi-0329-0327-sequence-boot-completion-run-i-passes-hdmi-and-stops-at-0x905a0048.md",
+        "status": "open"
       }
     ],
     "E9427": [
@@ -44016,6 +44089,13 @@
     ],
     "E9448": [
       {
+        "area": "firmware-dumps",
+        "kind": "claim",
+        "id": "C9125",
+        "file": "9448-a6700-m0-input-ap-keys-adc-gpio-levels-reach-infrainput-and-the-app-ui-frame-loop-parks-on-the-ninth-osd-present.md",
+        "status": "verified-physical"
+      },
+      {
         "area": "qemu-a6700",
         "kind": "claim",
         "id": "C1988",
@@ -44028,6 +44108,13 @@
         "id": "C1989",
         "file": "9448-a6700-m0-input-ap-keys-adc-gpio-levels-reach-infrainput-and-the-app-ui-frame-loop-parks-on-the-ninth-osd-present.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "claim",
+        "id": "C9128",
+        "file": "9448-a6700-m0-input-ap-keys-adc-gpio-levels-reach-infrainput-and-the-app-ui-frame-loop-parks-on-the-ninth-osd-present.md",
+        "status": "verified-physical"
       },
       {
         "area": "qemu-a6700",
@@ -44077,6 +44164,13 @@
       }
     ],
     "E9451": [
+      {
+        "area": "qemu-a6700",
+        "kind": "claim",
+        "id": "C9128",
+        "file": "9451-a6700-m0-input-front-key-0x90280132-sync-query-contract-backup-key-overlay-and-cp-front-key-stand-in-menu-opens-then-a-wrapped-texture-sprite-is-refused.md",
+        "status": "verified-physical"
+      },
       {
         "area": "qemu-a6700",
         "kind": "claim",
@@ -45462,6 +45556,13 @@
         "id": "C8850",
         "file": "9516-a6700-cosim-init-hdmi-adf-set-hdmi-format-0x032f-reply-never-arrives.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "claim",
+        "id": "C9131",
+        "file": "9516-a6700-cosim-init-hdmi-adf-set-hdmi-format-0x032f-reply-never-arrives.md",
+        "status": "open"
       }
     ],
     "E9517": [
@@ -46104,6 +46205,13 @@
         "id": "C8861",
         "file": "9553-a6700-cosim-ap-ui-thread-stall-is-the-process-event-std-function-handler-scr0039-boot-controller-process-power-on-for-type-3-event-0x01000081-not-model-future-wait-last-ungated-wait-open.md",
         "status": "open"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "claim",
+        "id": "C9130",
+        "file": "9553-a6700-cosim-ap-ui-thread-stall-is-the-process-event-std-function-handler-scr0039-boot-controller-process-power-on-for-type-3-event-0x01000081-not-model-future-wait-last-ungated-wait-open.md",
+        "status": "open"
       }
     ],
     "E9554": [
@@ -46240,6 +46348,91 @@
         "id": "C8874",
         "file": "9565-a6700-cp-static-census-local-model-batch-10-read-only-field-accessor-unicorn-verified.md",
         "status": "verified-offline"
+      }
+    ],
+    "E9566": [
+      {
+        "area": "firmware-dumps",
+        "kind": "claim",
+        "id": "C9123",
+        "file": "9566-a6700-live-state-snapshots-and-backup-generation-check.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "firmware-dumps",
+        "kind": "claim",
+        "id": "C9124",
+        "file": "9566-a6700-live-state-snapshots-and-backup-generation-check.md",
+        "status": "verified-physical"
+      },
+      {
+        "area": "firmware-dumps",
+        "kind": "claim",
+        "id": "C9125",
+        "file": "9566-a6700-live-state-snapshots-and-backup-generation-check.md",
+        "status": "verified-physical"
+      },
+      {
+        "area": "firmware-dumps",
+        "kind": "claim",
+        "id": "C9126",
+        "file": "9566-a6700-live-state-snapshots-and-backup-generation-check.md",
+        "status": "verified-physical"
+      },
+      {
+        "area": "firmware-dumps",
+        "kind": "claim",
+        "id": "C9127",
+        "file": "9566-a6700-live-state-snapshots-and-backup-generation-check.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "firmware-dumps",
+        "kind": "claim",
+        "id": "C9129",
+        "file": "9566-a6700-live-state-snapshots-and-backup-generation-check.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "firmware-dumps",
+        "kind": "frontier",
+        "id": "F03",
+        "file": "9566-a6700-live-state-snapshots-and-backup-generation-check.md"
+      },
+      {
+        "area": "firmware-dumps",
+        "kind": "frontier",
+        "id": "F04",
+        "file": "9566-a6700-live-state-snapshots-and-backup-generation-check.md"
+      },
+      {
+        "area": "firmware-dumps",
+        "kind": "hazard",
+        "id": "H27",
+        "file": "9566-a6700-live-state-snapshots-and-backup-generation-check.md"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "claim",
+        "id": "C9128",
+        "file": "9566-a6700-live-state-snapshots-and-backup-generation-check.md",
+        "status": "verified-physical"
+      }
+    ],
+    "E9567": [
+      {
+        "area": "qemu-a6700",
+        "kind": "claim",
+        "id": "C9130",
+        "file": "9567-a6700-ap-ui-stall-is-a-queue-0-sequence-blocked-in-a-cp-request.md",
+        "status": "open"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "claim",
+        "id": "C9131",
+        "file": "9567-a6700-ap-ui-stall-is-a-queue-0-sequence-blocked-in-a-cp-request.md",
+        "status": "open"
       }
     ],
     "README": [
@@ -54777,6 +54970,12 @@
       "qemu-a6700"
     ],
     "9565-a6700-cp-static-census-local-model-batch-10-read-only-field-accessor-unicorn-verified.md": [
+      "qemu-a6700"
+    ],
+    "9566-a6700-live-state-snapshots-and-backup-generation-check.md": [
+      "firmware-dumps"
+    ],
+    "9567-a6700-ap-ui-stall-is-a-queue-0-sequence-blocked-in-a-cp-request.md": [
       "qemu-a6700"
     ],
     "cross_model/a6400-scalarwebapi-2026-11-20-transcript.jsonl": [
