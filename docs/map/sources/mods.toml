@@ -22,6 +22,7 @@ records = [
   "E0832",
   "E0834",
   "E0835",
+  "E0836",
   "E0575-E0577",
   "E0592",
   "E9101-E9104",
@@ -694,3 +695,10 @@ entities = ["mod.loader-v2", "mod.ilce-7m3-catalog", "mod.menu-touch-full-a7c203
 status = "verified-offline"
 text = "Shipped mods/ilce_7c_203/FilmSimulations.mod (photo + movie) and mods/ilce_7m3/FilmSimulations.mod (u16 EC + movie) pass end-to-end Unicorn verification (62/62); ILCE-7C FW 2.03 ModsTabLook.mod (1992 B), Arrivederci.mod (1740 B), and RearLcd60fps.mod (816 B, Unicorn-verified against real FW 2.03 libbackup.so) build on macOS and are wired into CI and Mod Manager (8 built mods); BIONZ Look Lab (bionz-app) supports a7c_203 and a7m3_404 via shared bionz_preset::derive_target_table (32/32); and package_mlv2_sd.py supports ilce_7c, ilce_7c_203, and ilce_7m3 (13/13)."
 evidence = ["E0835"]
+
+[[claim]]
+id = "C9114"
+entities = ["mod.loader-v2", "mod.menu-touch-full-a7c203"]
+status = "verified-offline"
+text = "ModsUI.mod (60 FPS MlUiApi v1 touch card UI) is ported to retail ILCE-6400 8.2.5.7 (libObj.so + 0x8604b4, mods/ilce_6400_8257/ModsUI.mod) and ILCE-7C FW 2.03 (libObj.so + 0x8c2490, OSD 0x22AB2000/0x22B48000, mods/ilce_7c_203/ModsUI.mod), passes Unicorn hook and RLC1 relocation verification across all 3 targets, and is wired into CI and Mod Manager."
+evidence = ["E0836"]

@@ -2613,6 +2613,7 @@ class TestIlce7cTargets(unittest.TestCase):
                 "mods_tab_look",
                 "arrivederci",
                 "rear_lcd_60fps",
+                "mods_ui",
             ):
                 self.assertTrue(by_id_203[mod_id]["available"], f"a7c_203 {mod_id} should be available")
                 self.assertEqual(by_id_203[mod_id]["smod"]["version"], 2, mod_id)

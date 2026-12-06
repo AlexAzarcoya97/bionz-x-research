@@ -3580,7 +3580,8 @@
         "C9110",
         "C9111",
         "C9112",
-        "C9113"
+        "C9113",
+        "C9114"
       ],
       "inactive_claims": [
         "C18"
@@ -3922,7 +3923,8 @@
       "anchor": "mods.md#mod-menu-touch-full-a7c203",
       "active_claims": [
         "C9110",
-        "C9113"
+        "C9113",
+        "C9114"
       ],
       "inactive_claims": []
     },
@@ -18870,6 +18872,15 @@
         "kind": "claim",
         "id": "C9113",
         "file": "0835-a7c-203-mod-parity-look-lab-and-sd-packaging.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E0836": [
+      {
+        "area": "mods",
+        "kind": "claim",
+        "id": "C9114",
+        "file": "0836-modsui-port-a6400-8257-and-a7c-203.md",
         "status": "verified-offline"
       }
     ],
@@ -49313,6 +49324,9 @@
       "mods"
     ],
     "0835-a7c-203-mod-parity-look-lab-and-sd-packaging.md": [
+      "mods"
+    ],
+    "0836-modsui-port-a6400-8257-and-a7c-203.md": [
       "mods"
     ],
     "1777-avcam-compound-imaging-and-lens-correction.md": [

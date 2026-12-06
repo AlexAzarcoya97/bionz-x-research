@@ -260,6 +260,24 @@ BUILTIN_RUNTIME_MODS: tuple[BuiltinModSpec, ...] = (
             "Follow-mode single shots, RAW+JPEG bursts, and fp_off detach (E0822)."
         ),
     ),
+    BuiltinModSpec(
+        id="mods_ui",
+        title="Mods UI (60 FPS Touch Card Menu)",
+        filename="ModsUI.mod",
+        summary="60 FPS animated dark card UI & touch controls for the Mods tab (preserves Sony top tab bar).",
+        details=(
+            "SMOD v2 InfraInput::SendAttachEvent hook port for ILCE-6400 2.00 (8.2.5.7, libObj.so + 0x8604b4, "
+            "Unicorn-verified): replaces the Tab 7 Mods list below y=66 with a 60 FPS animated card menu "
+            "using MlUiApi v1."
+        ),
+        status="experimental",
+        target_note="ILCE-6400 (FW 2.00, 8.2.5.7) · Unicorn-verified",
+        candidate_paths=(
+            "bundled_mods/ilce_6400_8257/ModsUI.mod",
+            "mods/ilce_6400_8257/ModsUI.mod",
+        ),
+        default_enabled=False,
+    ),
 )
 
 SUPPORTED_CATALOG_TARGETS: tuple[str, ...] = ("ilce_6400", "ilce_6400a", "ilce_6100", "ilce_7c", "ilce_7c_203", "ilce_7m3")
@@ -818,6 +836,23 @@ BUILTIN_RUNTIME_MODS_ILCE7C_203: tuple[BuiltinModSpec, ...] = (
             "bundled_mods/ilce_7c_203/RearLcd60fps.mod",
             "mods/ilce_7c_203/RearLcd60fps.mod",
         ),
+    ),
+    BuiltinModSpec(
+        id="mods_ui",
+        title="Mods UI (60 FPS Touch Card Menu)",
+        filename="ModsUI.mod",
+        summary="60 FPS animated dark card UI & touch controls for the Mods tab (preserves Sony top tab bar).",
+        details=(
+            "SMOD v2 InfraInput::SendAttachEvent hook port for ILCE-7C FW 2.03 (libObj.so + 0x8c2490, "
+            "OSD 0x22AB2000/0x22B48000, Unicorn-verified)."
+        ),
+        status="experimental",
+        target_note="ILCE-7C (FW 2.03) · Unicorn-verified",
+        candidate_paths=(
+            "bundled_mods/ilce_7c_203/ModsUI.mod",
+            "mods/ilce_7c_203/ModsUI.mod",
+        ),
+        default_enabled=False,
     ),
 )
 
