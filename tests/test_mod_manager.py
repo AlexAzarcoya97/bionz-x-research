@@ -2604,10 +2604,21 @@ class TestIlce7cTargets(unittest.TestCase):
             self.assertEqual(cat_203["firmware_version"], "2.03")
             self.assertFalse(cat_203["pmca_supported"])
             by_id_203 = {m["id"]: m for m in cat_203["runtime_mods"]}
-            for mod_id in ("film_simulations", "film_post", "slog3_ext", "bitrate_boost", "menu_touch_full"):
+            for mod_id in (
+                "film_simulations",
+                "film_post",
+                "slog3_ext",
+                "bitrate_boost",
+                "menu_touch_full",
+                "mods_tab_look",
+                "arrivederci",
+                "rear_lcd_60fps",
+            ):
                 self.assertTrue(by_id_203[mod_id]["available"], f"a7c_203 {mod_id} should be available")
                 self.assertEqual(by_id_203[mod_id]["smod"]["version"], 2, mod_id)
             self.assertEqual(by_id_203["menu_touch_full"]["smod"]["hook_count"], 2)
+            self.assertEqual(by_id_203["rear_lcd_60fps"]["smod"]["hook_count"], 1)
+            self.assertTrue(by_id_203["mods_tab_look"]["default_enabled"])
 
     def test_validate_and_resolve_mlv2_build_for_a7c_targets(self) -> None:
         for tid in ("ilce_7c", "ilce_7c_203"):

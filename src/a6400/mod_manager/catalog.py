@@ -772,6 +772,53 @@ BUILTIN_RUNTIME_MODS_ILCE7C_203: tuple[BuiltinModSpec, ...] = (
             "(build via mods/menu_touch_full/build_mtf_v2_wsl.sh <out> --target ilce_7c_203)."
         ),
     ),
+    BuiltinModSpec(
+        id="mods_tab_look",
+        title="Mods Tab Artwork",
+        filename="ModsTabLook.mod",
+        summary="Replaces the recycled tab 7 icon with a dedicated teal MODS icon.",
+        details=(
+            "SMOD v2 + RLC1 auto-ON artwork mod for ILCE-7C FW 2.03 (libObj.so + 0x85321e)."
+        ),
+        status="experimental",
+        target_note="ILCE-7C (FW 2.03)",
+        default_enabled=True,
+        candidate_paths=(
+            "bundled_mods/ilce_7c_203/ModsTabLook.mod",
+            "mods/ilce_7c_203/ModsTabLook.mod",
+        ),
+    ),
+    BuiltinModSpec(
+        id="arrivederci",
+        title="Arrivederci (ARRI Classic)",
+        filename="Arrivederci.mod",
+        summary="Applies ARRI Classic S-Log3 EC tone curve in LIRO RAM.",
+        details=(
+            "RAM-only SMOD v2 mod for ILCE-7C FW 2.03: patches S-Log3 u32[96] EC gamma at "
+            "0x03EBF190 in LIRO RAM without touching Backup.bin."
+        ),
+        status="experimental",
+        target_note="ILCE-7C (FW 2.03) · Gamma only",
+        candidate_paths=(
+            "bundled_mods/ilce_7c_203/Arrivederci.mod",
+            "mods/ilce_7c_203/Arrivederci.mod",
+        ),
+    ),
+    BuiltinModSpec(
+        id="rear_lcd_60fps",
+        title="Rear LCD 60fps",
+        filename="RearLcd60fps.mod",
+        summary="Selects the 60fps rear LCD refresh backup setting (Backup_read hook).",
+        details=(
+            "SMOD v2 Backup_read hook port for ILCE-7C FW 2.03 (libbackup.so + 0x1204, Unicorn-verified)."
+        ),
+        status="experimental",
+        target_note="ILCE-7C (FW 2.03) · Unicorn-verified",
+        candidate_paths=(
+            "bundled_mods/ilce_7c_203/RearLcd60fps.mod",
+            "mods/ilce_7c_203/RearLcd60fps.mod",
+        ),
+    ),
 )
 
 BUILTIN_RUNTIME_MODS_ILCE7M3: tuple[BuiltinModSpec, ...] = (

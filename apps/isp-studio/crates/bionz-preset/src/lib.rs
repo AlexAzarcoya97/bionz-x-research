@@ -1129,6 +1129,82 @@ pub fn movie_addresses(addrs: &TargetAddrs) -> Result<MovieAddresses> {
 /// B2/RefAdr tables and the S-Log3 stock set are target-portable; only the `av-cam.bin` identity
 /// changes. The derivation is verified against the bundled 8.2.5.7 S-Log3 EC table and refuses
 /// any donor whose stock set is not that S-Log3 one.
+/// Resolve or derive a Photo [`CompiledTables`] for `target` from `look`.
+///
+/// Stored tables (`compiled/<target>.bin`) win. When absent, `a6400_8257`, `a7c_203`, and
+/// `a7m3_404` are derived from a stored `a6400` table after verifying that `stock_ec`/`stock_fc`
+/// match the target's verified `av-cam.bin` constants, composing relative `A0`/`A1`/`B2` matrices
+/// onto the target's verified stock sensor matrices.
+pub fn derive_target_table(look: &Bzlook, target: &str) -> Result<CompiledTables> {
+    if let Some(table) = look.table_for(target, false) {
+        return Ok(table.clone());
+    }
+    if target == "a6400_8257" {
+        if let Some(base) = look.table_for("a6400", false) {
+            let matches_stock = base.stock_ec.as_slice() == crate::stock_a6400_8257::EC_REC28_V1.as_slice()
+                && base.stock_fc.as_slice() == crate::stock_a6400_8257::FC_TBL0.as_slice()
+                && base.stock_a0.as_slice() == crate::stock_a6400_8257::STOCK_A0.as_slice()
+                && base.stock_a1.as_slice() == crate::stock_a6400_8257::STOCK_A1.as_slice()
+                && base.stock_b2.as_slice() == crate::stock_a6400_8257::STOCK_B2.as_slice();
+            if !matches_stock {
+                return Err(err("a6400 stock tables do not match a6400_8257"));
+            }
+            let mut derived = base.clone();
+            let profile = known_target("a6400_8257")
+                .ok_or_else(|| err("unknown target a6400_8257"))?;
+            derived.avcam_sha256 = profile
+                .avcam_sha256_bytes()
+                .ok_or_else(|| err("missing avcam_sha256 for a6400_8257"))?;
+            return Ok(derived);
+        }
+    }
+    if target == "a7c_203" || target == "a7m3_404" {
+        if let Some(base) = look.table_for("a6400", false) {
+            let (t_ec, t_fc, t_a0, t_a1, t_b2): (Vec<u32>, &[u16; 96], [i16; 9], [i16; 9], [i16; 9]) =
+                if target == "a7c_203" {
+                    (
+                        crate::stock_a7c_203::EC_REC28_V1.to_vec(),
+                        &crate::stock_a7c_203::FC_TBL0,
+                        crate::stock_a7c_203::STOCK_A0,
+                        crate::stock_a7c_203::STOCK_A1,
+                        crate::stock_a7c_203::STOCK_B2,
+                    )
+                } else {
+                    (
+                        crate::stock_a7m3_404::EC_REC28_V1.iter().copied().map(u32::from).collect(),
+                        &crate::stock_a7m3_404::FC_TBL0,
+                        crate::stock_a7m3_404::STOCK_A0,
+                        crate::stock_a7m3_404::STOCK_A1,
+                        crate::stock_a7m3_404::STOCK_B2,
+                    )
+                };
+            if base.stock_ec != t_ec || base.stock_fc.as_slice() != t_fc.as_slice() {
+                return Err(err(format!("a6400 EC/FC stock tables do not match {target}")));
+            }
+            let rel_i16 = |sim: &[i16], stk: &[i16]| -> [i16; 9] {
+                let q = relative_q10_matrix(sim, stk);
+                std::array::from_fn(|i| q[i].clamp(i16::MIN as i32, i16::MAX as i32) as i16)
+            };
+            let mut derived = base.clone();
+            derived.a0 = compose_stock_matrix(&t_a0, &rel_i16(&base.a0, &base.stock_a0), 1024).to_vec();
+            derived.a1 = compose_stock_matrix(&t_a1, &rel_i16(&base.a1, &base.stock_a1), 1024).to_vec();
+            derived.b2 = compose_stock_matrix(&t_b2, &rel_i16(&base.b2, &base.stock_b2), 1024).to_vec();
+            derived.stock_ec = t_ec;
+            derived.stock_fc = t_fc.to_vec();
+            derived.stock_a0 = t_a0.to_vec();
+            derived.stock_a1 = t_a1.to_vec();
+            derived.stock_b2 = t_b2.to_vec();
+            let profile = known_target(target)
+                .ok_or_else(|| err(format!("unknown target {target}")))?;
+            derived.avcam_sha256 = profile
+                .avcam_sha256_bytes()
+                .ok_or_else(|| err(format!("missing avcam_sha256 for {target}")))?;
+            return Ok(derived);
+        }
+    }
+    Err(err(format!("no {target} table")))
+}
+
 pub fn movie_variant_for(target: &str, look: &Bzlook) -> Result<CompiledTables> {
     if let Some(table) = look.table_for(target, true) {
         return Ok(table.clone());

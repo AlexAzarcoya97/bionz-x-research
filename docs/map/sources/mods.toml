@@ -21,6 +21,7 @@ records = [
   "E0831",
   "E0832",
   "E0834",
+  "E0835",
   "E0575-E0577",
   "E0592",
   "E9101-E9104",
@@ -686,3 +687,10 @@ entities = ["mod.loader-v2", "mod.ilce-7m3-catalog"]
 status = "verified-offline"
 text = "ILCE-7C FW 2.03 pa_to_va_va (0x0649F221) is Unicorn-verified; apps/isp-studio passes cargo test --workspace; FilmSimulations.mod (a6400/a6400_8257, a7c_203, a7m3_404 u16 EC), universal FilmPost.mod (5 targets, zero NEON), SLog3Ext.mod, and BitrateBoost.mod pass Unicorn/build checks and are exposed in Mod Manager; ctrl2key3.S shrinks to 264 B (fitting ILCE-7M3 FW 4.04's 268 B CtrlCode2InputKey) and passes verify_c2k3.py."
 evidence = ["E0834"]
+
+[[claim]]
+id = "C9113"
+entities = ["mod.loader-v2", "mod.ilce-7m3-catalog", "mod.menu-touch-full-a7c203"]
+status = "verified-offline"
+text = "Shipped mods/ilce_7c_203/FilmSimulations.mod (photo + movie) and mods/ilce_7m3/FilmSimulations.mod (u16 EC + movie) pass end-to-end Unicorn verification (62/62); ILCE-7C FW 2.03 ModsTabLook.mod (1992 B), Arrivederci.mod (1740 B), and RearLcd60fps.mod (816 B, Unicorn-verified against real FW 2.03 libbackup.so) build on macOS and are wired into CI and Mod Manager (8 built mods); BIONZ Look Lab (bionz-app) supports a7c_203 and a7m3_404 via shared bionz_preset::derive_target_table (32/32); and package_mlv2_sd.py supports ilce_7c, ilce_7c_203, and ilce_7m3 (13/13)."
+evidence = ["E0835"]

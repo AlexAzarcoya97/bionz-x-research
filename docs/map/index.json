@@ -3579,7 +3579,8 @@
         "C46",
         "C9110",
         "C9111",
-        "C9112"
+        "C9112",
+        "C9113"
       ],
       "inactive_claims": [
         "C18"
@@ -3920,7 +3921,8 @@
       ],
       "anchor": "mods.md#mod-menu-touch-full-a7c203",
       "active_claims": [
-        "C9110"
+        "C9110",
+        "C9113"
       ],
       "inactive_claims": []
     },
@@ -3937,7 +3939,8 @@
       "anchor": "mods.md#mod-ilce-7m3-catalog",
       "active_claims": [
         "C9111",
-        "C9112"
+        "C9112",
+        "C9113"
       ],
       "inactive_claims": []
     },
@@ -18858,6 +18861,15 @@
         "kind": "claim",
         "id": "C9112",
         "file": "0834-a7c-203-and-a7m3-404-pa-to-va-universal-mods-and-ctrl2key-shrink.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E0835": [
+      {
+        "area": "mods",
+        "kind": "claim",
+        "id": "C9113",
+        "file": "0835-a7c-203-mod-parity-look-lab-and-sd-packaging.md",
         "status": "verified-offline"
       }
     ],
@@ -49298,6 +49310,9 @@
       "qemu-a7c"
     ],
     "0834-a7c-203-and-a7m3-404-pa-to-va-universal-mods-and-ctrl2key-shrink.md": [
+      "mods"
+    ],
+    "0835-a7c-203-mod-parity-look-lab-and-sd-packaging.md": [
       "mods"
     ],
     "1777-avcam-compound-imaging-and-lens-correction.md": [
