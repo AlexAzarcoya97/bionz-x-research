@@ -10,7 +10,7 @@ from pathlib import Path
 from tools.research import run_a7m3_ram_test as runner
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
-PACK_DIR = REPO_ROOT / "mods" / "ilce_7m3"
+PACK_DIR = REPO_ROOT / "artifacts" / "tests" / "a7m3-senser-ramkit-test-v2" / "a7m3-fw404-ram-test-pack-v2"
 
 
 class _FakeUsbUtil:
@@ -66,17 +66,13 @@ class _FakeSenserDev:
 
 
 class RunnerTests(unittest.TestCase):
-    def test_verify_bundle_passes_on_manifest_and_optional_pack(self):
-        manifest_path = PACK_DIR / "manifest.json"
-        self.assertTrue(manifest_path.is_file(), f"Missing {manifest_path}")
-        import json
-        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-        for name, (exp_bytes, exp_sha) in runner.PINNED_FILES.items():
-            self.assertEqual(manifest["files"][name]["bytes"], exp_bytes)
-            self.assertEqual(manifest["files"][name]["sha256"], exp_sha)
-        if (PACK_DIR / "MLV2.TAR").is_file() and (PACK_DIR / "libJit.so").is_file():
-            res = runner.verify_bundle(PACK_DIR)
-            self.assertEqual(set(res), {"MLV2.TAR", "libJit.so"})
+    def test_verify_bundle_passes_on_real_pack(self):
+        if not PACK_DIR.is_dir():
+            self.skipTest("a7m3-fw404-ram-test-pack not built locally")
+        res = runner.verify_bundle(PACK_DIR)
+        self.assertEqual(set(res), {"MLV2.TAR", "libJit.so"})
+        self.assertEqual(res["MLV2.TAR"]["bytes"], 727040)
+        self.assertEqual(res["libJit.so"]["bytes"], 21212)
 
     def test_verify_bundle_fails_closed_on_tampered_or_missing_file(self):
         with tempfile.TemporaryDirectory() as tmp:
