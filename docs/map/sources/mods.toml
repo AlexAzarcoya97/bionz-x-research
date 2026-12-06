@@ -8,7 +8,7 @@ title = "Mod Loader and firmware mods"
 scope = """
 Mod Loader v2 in QEMU and on cameras, command items, nested SMNU submenus, standalone SD auto-boot, the ILCE-6100 Picture Profile unlock and Mod Loader port, mod qualification, candidate 36-exposure film-roll tracking, the external ZV-E10 adapted menu, the external ILCE-6000 (CXD90014) Mods menu rows (Look, PhotonBin 6MP), and the external RAM-only app runtime that runs ARC1 packages from the SD card inside im.elf."""
 evidence_span = "see record index"
-reviewed = "2026-12-02"
+reviewed = "2026-12-06"
 records = [
   "E9245:bm74",
   "E9257:bm74",
@@ -27,6 +27,7 @@ records = [
   "E0838",
   "E0840",
   "E0841",
+  "E0842",
   "E0575-E0577",
   "E0592",
   "E9101-E9104",
@@ -757,3 +758,10 @@ entities = ["mod.loader-v2"]
 status = "verified-offline"
 text = "In live -M sony-a7c QEMU (ILCE-7C FW 2.03, RECIPE=ilce_7c), mlv2_guard (MLV2_TARGET_A7C_203) installs cleanly into im.elf (188 threads, MLV2_RESULT=0 changed=1), core.bin loads (core_load 8f091d0f, core_init 00000006), and ModsTabLook.mod auto-enables (mod_on/auto_on 04199000) with zero faults; /proc/udm/input reveals S1 (0x002) sits on FRONT(CA) port:6000-0 rather than GPIO P0.1/P1.5, explaining why sony_a6400_shutter_key does not trigger still capture on sony-a7c."
 evidence = ["E0841"]
+
+[[claim]]
+id = "C9125"
+entities = ["mod.loader-v2", "mod.ilce-7m3-catalog"]
+status = "verified-offline"
+text = "ILCE-7M3 FW 4.04 (a7m3_404) pa_to_va_va (0x06462761, find_pa_to_va --unicorn PASS) and cc_buf_idx_pa (0x0468D498, av-cam.bin 0x63ae887c stride 0x1144 + live -M sony-a7m3 pmemsave 0<->1 ping-pong) are verified and wired into ISP Studio profiles, unit tests, and shipped mods/ilce_7m3/FilmSimulations.mod (Unicorn active-bank toggle PASS)."
+evidence = ["E0842"]
