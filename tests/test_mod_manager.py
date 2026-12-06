@@ -2473,6 +2473,11 @@ class TestFujiModsAndCrossPlatformFixes(unittest.TestCase):
                 self.assertTrue(entry["available"], f"{mod_id} should be available on disk")
                 self.assertTrue(entry["requires_ack"])
                 self.assertEqual(entry["status"], expected_status)
+            self.assertIn("cine422", by_id)
+            self.assertEqual(by_id["cine422"]["filename"], "Cine422.mod")
+            self.assertTrue(by_id["cine422"]["available"])
+            self.assertEqual(by_id["cine422"]["smod"]["version"], 2)
+            self.assertTrue(by_id["cine422"]["smod"]["flags"] & 32)
 
     def test_webview_runtime_allows_non_windows_native_backend(self) -> None:
         from src.a6400.mod_manager import webview_runtime
@@ -2556,6 +2561,11 @@ class TestFujiModsAndCrossPlatformFixes(unittest.TestCase):
                 self.assertTrue(entry["available"], f"{mod_id} should be available on disk")
                 self.assertTrue(entry["requires_ack"])
                 self.assertEqual(entry["status"], expected_status)
+            self.assertIn("cine422", by_id)
+            self.assertEqual(by_id["cine422"]["filename"], "Cine422.mod")
+            self.assertTrue(by_id["cine422"]["available"])
+            self.assertEqual(by_id["cine422"]["smod"]["version"], 2)
+            self.assertTrue(by_id["cine422"]["smod"]["flags"] & 32)
 
     def test_webview_runtime_allows_non_windows_native_backend(self) -> None:
         from src.a6400.mod_manager import webview_runtime

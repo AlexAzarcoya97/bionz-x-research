@@ -236,6 +236,8 @@ jobs:
           bash mods/mods_ui/build_v2_wsl.sh $T/ci-modsui-8257 --target ilce_6400_8257
           bash mods/mods_ui/build_v2_wsl.sh $T/ci-modsui-a7c203 --target ilce_7c_203
           python mods/mods_ui/test_mod_v2_unicorn.py $T/ci-modsui $T/ci-modsui-8257 $T/ci-modsui-a7c203
+          bash mods/cine422/build_wsl.sh $T/ci-cine422
+          bash mods/cine422/build_wsl.sh $T/ci-cine422-8257 -DTARGET_ILCE6400_8257=1
 
       - name: Build and verify Film Simulation SMOD v2 mods (a6100 & a6400 ARMv7)
         run: |

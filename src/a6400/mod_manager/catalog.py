@@ -278,6 +278,29 @@ BUILTIN_RUNTIME_MODS: tuple[BuiltinModSpec, ...] = (
         ),
         default_enabled=False,
     ),
+    BuiltinModSpec(
+        id="cine422",
+        title="Cine422 (4K 10-bit / 6K-1080p / DCV / NR)",
+        filename="Cine422.mod",
+        summary="All-in-one cinema video suite: 4K 10b 4:2:0/4:2:2 All-I, 6K->1080p 10b, up to 240 Mbps, DCV Soft 50%, Movie NR Off.",
+        details=(
+            "SMOD v2 + 5-row SMNU submenu mod for retail ILCE-6400 2.00 (8.2.5.7, av-cam.bin 90d515cf..., "
+            "Unicorn-verified): patches config_start_param_avc, create_ch, SSYC/APL0/IMOLA (6K-1080p), "
+            "DCV Soft 50% bind-mounts, and CAMNRMOV with CamShadow Backup-redirect guard."
+        ),
+        status="experimental",
+        target_note="ILCE-6400 (FW 2.00, 8.2.5.7) · Unicorn-verified",
+        candidate_paths=(
+            "bundled_mods/ilce_6400_8257/Cine422.mod",
+            "mods/ilce_6400_8257/Cine422.mod",
+        ),
+        requires_ack=True,
+        warning=(
+            "Retail 8.2.5.7 Unicorn-verified (not yet tested on physical hardware). "
+            "Turn Cine422 OFF in MENU -> Mods before power-off."
+        ),
+        default_enabled=False,
+    ),
 )
 
 SUPPORTED_CATALOG_TARGETS: tuple[str, ...] = ("ilce_6400", "ilce_6400a", "ilce_6100", "ilce_7c", "ilce_7c_203", "ilce_7m3")

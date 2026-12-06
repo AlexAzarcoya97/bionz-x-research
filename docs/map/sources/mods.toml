@@ -23,6 +23,7 @@ records = [
   "E0834",
   "E0835",
   "E0836",
+  "E0837",
   "E0575-E0577",
   "E0592",
   "E9101-E9104",
@@ -702,3 +703,10 @@ entities = ["mod.loader-v2", "mod.menu-touch-full-a7c203"]
 status = "verified-offline"
 text = "ModsUI.mod (60 FPS MlUiApi v1 touch card UI) is ported to retail ILCE-6400 8.2.5.7 (libObj.so + 0x8604b4, mods/ilce_6400_8257/ModsUI.mod) and ILCE-7C FW 2.03 (libObj.so + 0x8c2490, OSD 0x22AB2000/0x22B48000, mods/ilce_7c_203/ModsUI.mod), passes Unicorn hook and RLC1 relocation verification across all 3 targets, and is wired into CI and Mod Manager."
 evidence = ["E0836"]
+
+[[claim]]
+id = "C9115"
+entities = ["mod.loader-v2"]
+status = "verified-offline"
+text = "Cine422.mod (4K 10-bit 4:2:0/4:2:2 All-I, 6K-1080p 10-bit, up to 240 Mbps, DCV Soft 50%, Movie NR Off) is ported to retail ILCE-6400 8.2.5.7 (mods/ilce_6400_8257/Cine422.mod, 8160 B), passes Unicorn replay across all modes with bit-exact OFF restore against real 8.2.5.7 av-cam.bin (90d515cf...), and is wired into CI and Mod Manager."
+evidence = ["E0837"]
