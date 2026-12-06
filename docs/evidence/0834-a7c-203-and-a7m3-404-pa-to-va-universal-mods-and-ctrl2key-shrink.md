@@ -43,7 +43,16 @@
   - `part 2: keypad codes x 256 values, bad cases 0 []`
   - `part 3: adv_hook at 0xb5ba ... OK` -> `VERDICT PASS`.
 
-## 5. Remaining Boundaries
+## 5. `ILCE-7C` FW 2.03 `libInfraRemote.so` Extraction & Architectural Boundary
+
+- Extracted `lib/libInfraRemote.so` from `Update_ILCE7CV203.dmg` into git-ignored `artifacts/ilce7c-203/libInfraRemote.so` (`8,692,096 B`, sha256 `86f9ef5109233102b5e574412007b04aebfdad6e3e0e6cf9f256bc04a2bad858`) via `fwtool.py` (`uv run --with pyyaml --with pycryptodomex`).
+- Static ELF/Capstone inspection shows `ILCE-7C` FW 2.03 uses the `8.69 MB` `MrpwDeviceManager` architecture rather than `ILCE-6400`/`ILCE-7M3`'s `InfraRemoteUsb::CtrlCode2InputKey` + `blx memcpy` layout:
+  - `InfraRemote::actionControlDevice`: `0x67F549` (`404 B`, dispatches via `0x67C58C`).
+  - `MrpwDeviceManager::MakeSupportedCodeList`: `0x68EB31` (`32 B`), `MrpwDeviceManager::MakeSupportedCodeListFromBoard`: `0x693025` (`224 B`, `std::vector` push_back via PLT `0x669E3C`).
+  - `InfraRemoteUtil::SendEvtToInput`: `0x68287D` (`284 B`, queue `0x7A0020`, `osal_valloc_msg_wait` PLT `0x65FEEC`, `osal_snd_msg` PLT `0x67412C`).
+- Therefore `ctrl2key3.S` / `kpguard3` is not a drop-in patch on `a7c_203` and stays fail-closed pending a dedicated `MrpwDeviceManager` port.
+
+## 6. Remaining Boundaries
 
 - `a7m3_404` `pa_to_va_va`, `pp_*_pa` (`PP8` auto-switch), `movie_nr`, `liveview_quality`, and `a7m3_404` `kpguard3` / `libInfraRemote.so` build+verify stay open for a host with private FW `4.04` binaries / QEMU.
 - Physical camera hardware qualification for `ILCE-7C` FW `2.03` and `ILCE-7M3` FW `4.04` remains gated on camera availability and go-ahead.
