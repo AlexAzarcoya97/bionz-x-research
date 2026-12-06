@@ -106,7 +106,7 @@ records = [
   "E8566",
   "E8568",
   "E9559:libobj",
-  "E9560",
+  "E9560:viewunified2",
   "E8580",
   "E8581",
   "E8582",
@@ -1397,4 +1397,4 @@ id = "C8588"
 entities = ["lib.viewunified2"]
 status = "verified-offline"
 text = "Shard V2C (`docs/viewunified2-map/shards/V2C_still_drive_wb_iso.json`) reads eight viewUnified2.so still/drive/WB/ISO exports in full from the updater 2.00 image (`1e2867b6...`, 11,530,552 B, load base 0) and moves them `UNMAPPED -> DECOMPILED` (E9560): `CmnViewIsoDataMgr::isMfNR` 0x002c65b4 (18 B), `CmnViewStillAFSlectionStateMgr::setStateAFSelection` 0x003f50c8 (14 B), `setStateNormal` 0x003f50d6 (14 B), `isStateAFSelection` 0x003f5118 (20 B), `CmnViewBigModelUtil::isSimultaneousStillOn` 0x00419540 (40 B), `CmnViewIsoUtil::isAutoAct` 0x00438f40 (22 B), `CmnForUseMultipleViewStatus::getStillShootingStatus` 0x00411c4c (24 B) and `setViewIntervalShoot` 0x004120fc (24 B), 176 B total; all eight are Thumb (`dynsym` `st_value` odd) and decode exactly to their `dynsym` size. The shard function block moves `unmapped 57 -> 49`, `decompiled 0 -> 8`; V2C maturity 0.00 -> 7.87 % and overall 6.74 -> 6.79 %. No tag, ABI item, import or function outside V2C moves, and nothing is `SPEC_READY`: no original byte was executed."
-evidence = ["E9560"]
+evidence = ["E9560:viewunified2"]

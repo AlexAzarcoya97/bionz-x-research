@@ -538,11 +538,11 @@ text = "Mod Loader v2 has a target ilce_7rm4a for the ILCE-7RM4A 1.13 (39103_07.
 evidence = ["E0828:ilce-7rm4a"]
 
 [[claim]]
-id = "C52"
+id = "C9119"
 entities = ["mod.loader-v2", "mod.rear-lcd-60fps", "mod.dcv-soft"]
 status = "verified-offline"
 text = "ModsTabLook, RearLcd60fps and MenuTouchFull build for Mod Loader v2 target ilce_7rm4a (ILCE-7RM4A 1.13) at 39 sites read from the 1.13 libraries (tools/native_camera/mlv2/ilce7rm4a_mods.py verifies each by symbol, PLT stub, RTTI vtable, unique bytes or bl target), with a reference layout from QEMU im.elf maps; DcvSoft is the ILCE-6400 8.2.5.7 package unchanged because the 1.13 /usr/sabin dcv_psf tables are byte-identical. The ModsTabLook lookup moved from libObj.so +0x79d526 to +0x85fbde (same 12 bytes); RearLcd60fps hooks libbackup.so Backup_read +0x1204 and calls setCameraDispResolutionEEFrameRateNoAdapter at viewUnified2.so +0x446ab8, instruction-identical to 8.2.5.7 with the same 13 BK4 keys. In QEMU (sony-a7rm4a, RECIPE=ilce_7rm4a) all four ran in one session with 0 Oops: the MODS tab artwork replaced the star icon, DcvSoft bind-mounted three tables on /usr/sabin, and RearLcd60fps applied ON/OFF live with its hook in place, but no Backup_read of 0x01071489 reached it, so the override itself is unconfirmed. The other targets' 17 loader and mod builds are byte-identical. Not run on an ILCE-7RM4A; SilentShutterUnlock, BitrateBoost, MovieNR and SLog3Ext are not ported."
-evidence = ["E0829"]
+evidence = ["E0829:ilce-7rm4a"]
 
 [[frontier]]
 id = "F02"
@@ -581,7 +581,7 @@ text = "On one ILCE-6100 1.00, RAM-only via the Mod Manager, OpenGate32.mod 1129
 evidence = ["E9106"]
 
 [[claim]]
-id = "C9110"
+id = "C9120"
 entities = ["mod.open-gate-32"]
 status = "verified-offline"
 text = "ILCE-6100 1.00 libmpr.so B3 write set for 4K at 3200x2160 (E9107): two id-map rows (0x96AC34/0x96AC40, 3840 -> 3200), five cmp.w #0xF00 -> #0xC80 immediates in CreateNewMovieResource, AddVideoSampleDes and MakeVideoSampleDesInfo, and one GetAspectRatio branch (0x7BF392) so every h=2160 width writes aspect 1. In Unicorn on the original library, 100 attribute inputs: stock+3840 and B3+3200 run the same instructions except the skipped 0x7BF3AA, the record object, profile and box-writer inputs differ only in the width, the avcC matches a real stock clip except level, every site is asserted executed and each per-site ablation is asserted; the repair path keeps a stock 4K clip byte-identical. Offline only: no camera run; residual risks R1-R26 (encoder, av-cam request, vtable callers, real SPS and attribute values) are listed in E9107. No firmware is committed."
