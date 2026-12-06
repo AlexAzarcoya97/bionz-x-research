@@ -557,6 +557,7 @@ pub struct TargetAddrs {
     /// False while any address below is still unverified: the emitters then refuse to write it.
     pub addresses_known: bool,
     pub ec_gamma_pa: u32,
+    pub ec_is_u16: bool,
     pub fc_gamma_pa: u32,
     pub color_a0_pa: u32,
     pub color_a1_pa: u32,
@@ -659,6 +660,7 @@ pub fn known_target(key: &str) -> Option<TargetAddrs> {
             avcam_sha256: "dd8f8d0cc74ad4b70100e5728cf8b159b5155e7fb50eaf1147b99c9054740209",
             addresses_known: true,
             ec_gamma_pa: 0x03E55330,
+            ec_is_u16: false,
             fc_gamma_pa: 0x03E8F154,
             color_a0_pa: 0x0444A244,
             color_a1_pa: 0x0444A256,
@@ -704,6 +706,7 @@ pub fn known_target(key: &str) -> Option<TargetAddrs> {
             avcam_sha256: "58b2118db858f3eb1594ae6cef3f628b7fa3cc6db9173b094565535d48e6ff9e",
             addresses_known: true,
             ec_gamma_pa: 0x03E553B0,
+            ec_is_u16: false,
             fc_gamma_pa: 0x03E8F1D4,
             color_a0_pa: 0x0444A254,
             color_a1_pa: 0x0444A266,
@@ -750,6 +753,7 @@ pub fn known_target(key: &str) -> Option<TargetAddrs> {
             avcam_sha256: "90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e",
             addresses_known: true,
             ec_gamma_pa: 0x03E3E6CC,
+            ec_is_u16: false,
             fc_gamma_pa: 0x03E784F0,
             // Live 8.2.5.7 LIRO RAM, single content hits at the recorded PAs (E0802).
             color_a0_pa: 0x0442D968,
@@ -805,6 +809,7 @@ pub fn known_target(key: &str) -> Option<TargetAddrs> {
             avcam_sha256: "",
             addresses_known: false,
             ec_gamma_pa: 0,
+            ec_is_u16: false,
             fc_gamma_pa: 0,
             color_a0_pa: 0,
             color_a1_pa: 0,
@@ -850,6 +855,7 @@ pub fn known_target(key: &str) -> Option<TargetAddrs> {
             avcam_sha256: "0c77df5708ce672306a431ec26f4bce41765598b487402fe32eb887f3169c3b9",
             addresses_known: true,
             ec_gamma_pa: 0x03EC0E84,
+            ec_is_u16: false,
             fc_gamma_pa: 0x03EFF90A,
             color_a0_pa: 0x044DECDE,
             color_a1_pa: 0x044DECF0,
@@ -892,10 +898,11 @@ pub fn known_target(key: &str) -> Option<TargetAddrs> {
         // `film_sim_live_template.mod` currently writes `u32[96]` (384 B).
         "a7m3_404" => Some(TargetAddrs {
             key: "a7m3_404",
-            label: "ILCE-7M3 Ver.4.04 (u16 EC fail-closed)",
+            label: "ILCE-7M3 Ver.4.04",
             avcam_sha256: "e1b0f84e8323005a34b43de6dd0083fca712d2c654f0d9716512e0a54631bbe7",
-            addresses_known: false,
+            addresses_known: true,
             ec_gamma_pa: 0x03E7F7E2,
+            ec_is_u16: true,
             fc_gamma_pa: 0x03E80C28,
             color_a0_pa: 0x046273C6,
             color_a1_pa: 0x046273D8,
@@ -986,6 +993,9 @@ fn c_safe_comment(s: &str) -> String {
 pub fn emit_film_sim_data(name: &str, target: &str, table: &CompiledTables) -> Result<String> {
     let prof = known_target(target).ok_or_else(|| err(format!("unknown target {target}")))?;
     prof.require_known()?;
+    if prof.ec_is_u16 {
+        return Err(err(format!("{target}: single-look C emitter writes u32[96] EC; use Live Picker smod_v2 for u16[96] EC")));
+    }
     let tag = slug(name);
     let safe_name = c_safe_comment(name);
     Ok(format!(
@@ -1126,6 +1136,7 @@ pub fn movie_variant_for(target: &str, look: &Bzlook) -> Result<CompiledTables> 
     let slog3_ec: Vec<u32> = match target {
         "a6400_8257" => crate::stock_a6400_8257::RECORD31_EC_SLOG3.to_vec(),
         "a7c_203" => crate::stock_a7c_203::RECORD31_EC_SLOG3.to_vec(),
+        "a7m3_404" => crate::stock_a7m3_404::RECORD31_EC_SLOG3.iter().copied().map(u32::from).collect(),
         _ => {
             return Err(err(format!(
                 "{} has no {target} Movie variant (compiled/{target}_movie.bin); a Photo table cannot \
@@ -2327,14 +2338,16 @@ mod tests {
     }
 
     #[test]
-    fn stock_tables_for_a7m3_404_are_verified_and_target_stays_fail_closed() {
+    fn stock_tables_for_a7m3_404_are_verified_with_u16_ec() {
         let sha = stock_a7m3_404::avcam_sha256_bytes();
-        assert_eq!(sha, known_target("a7m3_404").unwrap().avcam_sha256_bytes().unwrap());
+        let tgt = known_target("a7m3_404").unwrap();
+        assert_eq!(sha, tgt.avcam_sha256_bytes().unwrap());
         assert_eq!(stock_a7m3_404::EC_REC28_V1_PA, 0x03E7_F7E2);
         assert_eq!(stock_a7m3_404::FC_TBL0_PA, 0x03E8_0C28);
         assert_eq!(stock_a7m3_404::RECORD31_EC_SLOG3_PA, 0x03E7_D90C);
         assert_eq!(stock_a7m3_404::STOCK_A0, [1141, -205, 88, -52, 1229, -154, 70, -225, 1179]);
         assert_eq!(stock_a7m3_404::STOCK_B8, [1181, -188, 31, 51, 1024, -51, 118, -356, 1263]);
-        assert!(!known_target("a7m3_404").unwrap().addresses_known);
+        assert!(tgt.addresses_known);
+        assert!(tgt.ec_is_u16);
     }
 }

@@ -10,6 +10,8 @@ pub struct TargetFile {
     pub key: String,
     pub label: String,
     pub addresses_known: bool,
+    #[serde(default)]
+    pub ec_is_u16: bool,
     pub avcam_sha256: String,
     #[serde(default)]
     pub ec_gamma_pa: u32,
@@ -266,9 +268,11 @@ mod tests {
     }
 
     #[test]
-    fn a7m3_404_carries_verified_addresses_but_stays_fail_closed_for_u16_ec() {
+    fn a7m3_404_is_verified_with_u16_ec() {
         let t = get("a7m3_404").unwrap();
-        assert!(!t.addresses_known);
+        assert!(t.addresses_known);
+        assert!(t.ec_is_u16);
+        assert!(!get("a7c_203").unwrap().ec_is_u16);
         assert!(t.avcam_sha256_bytes().is_some());
         assert_eq!(t.ec_gamma_pa, 0x03E7_F7E2);
         assert_eq!(t.fc_gamma_pa, 0x03E8_0C28);

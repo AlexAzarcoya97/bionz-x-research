@@ -95,7 +95,7 @@
       "title": "QEMU sony-a7c machine",
       "doc": "docs/map/qemu-a7c.md",
       "reviewed": "2026-12-05",
-      "evidence_span": "E0828-E0829, E9317-E9318"
+      "evidence_span": "E0828-E0833, E9317-E9318"
     },
     "storage-sd-backup": {
       "title": "Storage, SD card and backup service",
@@ -7001,7 +7001,8 @@
       ],
       "anchor": "qemu-a7c.md#a7c-film-sim-203",
       "active_claims": [
-        "C8"
+        "C8",
+        "C9"
       ],
       "inactive_claims": []
     },
@@ -18837,6 +18838,15 @@
         "kind": "claim",
         "id": "C9111",
         "file": "0832-ilce-7m3-404-macos-builds-unicorn-ci-and-mod-manager.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E0833": [
+      {
+        "area": "qemu-a7c",
+        "kind": "claim",
+        "id": "C9",
+        "file": "0833-a7c-203-and-a7m3-404-filmsim-filmpost-and-video-mod-ports.md",
         "status": "verified-offline"
       }
     ],
@@ -49272,6 +49282,9 @@
     ],
     "0832-ilce-7m3-404-macos-builds-unicorn-ci-and-mod-manager.md": [
       "mods"
+    ],
+    "0833-a7c-203-and-a7m3-404-filmsim-filmpost-and-video-mod-ports.md": [
+      "qemu-a7c"
     ],
     "1777-avcam-compound-imaging-and-lens-correction.md": [
       "qemu-a6400"

@@ -386,13 +386,14 @@ class TestA7cIspStudioProfiles(unittest.TestCase):
 
 
 class TestA7m3IspStudioProfiles(unittest.TestCase):
-    def test_a7m3_404_toml_fail_closed_with_verified_addresses(self):
+    def test_a7m3_404_toml_verified_with_u16_ec(self):
         import tomllib
 
         profiles_dir = ROOT / "apps/isp-studio/crates/bionz-target/profiles"
         p404 = tomllib.loads((profiles_dir / "a7m3_404.toml").read_text(encoding="utf-8"))
         self.assertEqual(p404["key"], "a7m3_404")
-        self.assertFalse(p404["addresses_known"])
+        self.assertTrue(p404["addresses_known"])
+        self.assertTrue(p404["ec_is_u16"])
         self.assertEqual(
             p404["avcam_sha256"],
             "e1b0f84e8323005a34b43de6dd0083fca712d2c654f0d9716512e0a54631bbe7",

@@ -10,9 +10,10 @@
 # Live Picker template. Unverified `pa_to_va_va`, `pp_*`, and `cc_out*` also stay unset/0.
 
 key = "a7m3_404"
-label = "ILCE-7M3 Ver.4.04 (u16 EC fail-closed)"
+label = "ILCE-7M3 Ver.4.04"
 avcam_sha256 = "e1b0f84e8323005a34b43de6dd0083fca712d2c654f0d9716512e0a54631bbe7"
-addresses_known = false
+addresses_known = true
+ec_is_u16 = true
 
 # Photo ISP tables (`av-cam.bin` + live LIRO .bss; EC is u16[96])
 ec_gamma_pa = 0x03E7F7E2

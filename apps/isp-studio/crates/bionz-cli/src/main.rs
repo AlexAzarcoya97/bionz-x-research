@@ -560,7 +560,7 @@ fn main() -> anyhow::Result<()> {
             let mut movie_looks: Vec<(String, bionz_preset::CompiledTables)> = Vec::new();
             let movie_target = target_list
                 .iter()
-                .find(|t| matches!(t.as_str(), "a6400_8257" | "a7c_203"))
+                .find(|t| matches!(t.as_str(), "a6400_8257" | "a7c_203" | "a7m3_404"))
                 .cloned();
             let mut movie_ok = movie_target.is_some();
             for tgt in &target_list {
