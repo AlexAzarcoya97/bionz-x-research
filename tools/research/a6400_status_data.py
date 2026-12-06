@@ -219,27 +219,25 @@ class StatusSnapshot:
 
 STATUS_SNAPSHOT = StatusSnapshot(
     schema_version=1,
-    as_of="2026-12-04",
+    as_of="2026-12-05",
     latest=EvidenceRef(
-        evidence_id="E9559",
-        path="docs/evidence/9559-a6700-cp-static-census-local-model-batch-4-pipe-single-field-setter-functions-unicorn-verified.md",
-        date="2026-12-04",
-        title="ILCE-6700 CP static census: local-model batch 4 decodes 48 PIPE single-field setter functions, verified by an independent Unicorn trace",
+        evidence_id="E9560",
+        path="docs/evidence/9560-viewunified2-v2c-still-drive-wb-iso-decompile.md",
+        date="2026-12-05",
+        title="viewUnified2.so V2C: eight still/drive/WB/ISO predicates and accessors read in full",
         demonstrated=(
-            "In AP+CP co-sim with an assumed map-A overlay (the camera's own map-B value for Backup item 0x00FA006C) the real CP capsrv and "
-            "mpr::Init pass (E9513). The AP blocked in init_hdmi because the CP ADF readiness callbacks need a SYS_EVENT class-5 tick (E9516-E9519); "
-            "CP INTID 0xFB is the MTG RECV sync tick (E9550), and the opt-in cp-mtg-recv-tick model, derived from the guest-written period register, "
-            "lets the CP reply so that the AP leaves init_hdmi, reaches the first screen request, the boot presenter, the redraw and the OSD present "
-            "(E9551). Also recorded: AP-only firmware-rendered OSD, hardware-key input and MENU navigation with stand-in CP replies (E9452), the "
-            "cold-boot determinism fix (E9498) and the Windows/WSL host (E9478, E9490-E9505); the CP static census reached 41.06 % (E9520-E9526, E9556-E9559)."
+            "The V2C shard decodes eight viewUnified2.so still/drive/WB/ISO exports from the packaged ILCE-6400 2.00 image (SHA-256 1e2867b6...): "
+            "isMfNR 0x002c65b4, setStateAFSelection 0x003f50c8, setStateNormal 0x003f50d6, isStateAFSelection 0x003f5118, isSimultaneousStillOn "
+            "0x00419540, isAutoAct 0x00438f40, getStillShootingStatus 0x00411c4c and setViewIntervalShoot 0x004120fc, 176 B of Thumb code over eight "
+            "bodies, and raises them UNMAPPED -> DECOMPILED (E9560). The shard function block moves unmapped 57 -> 49 and decompiled 0 -> 8; V2C "
+            "maturity 0.00 -> 7.87 % and overall 6.74 -> 6.79 %."
         ),
         boundary=(
-            "Offline QEMU contract with opt-in models and an assumed (not retail) Backup value, not firmware compatibility. The AP UI thread then "
-            "stalls inside process_power_on for event 0x01000081 on a blocking primitive that is not yet gated (E9553 open); the AP Icdt PCIe DMA "
-            "refusal is a side effect (E9552). No playback decode runs on the CP JPEG model (built, not run by firmware), no VPH/VFXMIX model "
-            "exists, and AP-only runs use stand-in CP replies. No camera, USB, SD or /dev/mem access."
+            "Offline static analysis only for E9560: no firmware byte was executed, so nothing rises above DECOMPILED, no UI or camera behaviour is "
+            "claimed, and the two .bss globals reached through the GOT are reported by address only. The remaining 49 V2C exports stay UNMAPPED. "
+            "No camera, USB, SD, network or /dev/mem access."
         ),
-        tier="PACKAGED QEMU (TECHNICAL CONTRACT)",
+        tier="OFFLINE STATIC ANALYSIS (PACKAGED IMAGE)",
     ),
     headline="ILCE-6700 kernel boot & partitions | ILCE-6400A SD boot & 10 mods | ILCE-6100 MLCR & Film Sims",
     cards=(
