@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "shard": "P2B_yc_pin_handoff",
+  "title": "4K 3:2 Open Gate YC_PIN handoff",
+  "phase": 2,
+  "summary": "The named but unlocated YC_PIN handoff that the mass-research backlog calls the unlock for 4K 3:2 Open Gate. No record yet names the symbol, a direction, or a register.",
+  "owner": "unassigned",
+  "status": "UNMAPPED",
+  "questions": [
+    "Where in av-cam.bin (or in the YC descriptors) does the name YC_PIN occur, and what produces and consumes it?",
+    "Which producer ISR chain and which descriptor rings carry the YC pin, and what is the exact trigger that advances ENC_WAIT_ENCODE out of \"state yc pin waiting\"?",
+    "Is the QEMU-only ENC_WAIT_ENCODE stall a missing model, a missing ring, or a genuinely unprogrammed SPICA/CCNR handoff?"
+  ],
+  "deliverable": "A located YC_PIN producer/consumer chain with the advance trigger, or a reviewed statement that the handoff is not in this image.",
+  "scope": {
+    "mmio": 0,
+    "tags": 0,
+    "anchors": 1,
+    "functions": 0
+  },
+  "items": {
+    "mmio": [],
+    "tags": [],
+    "anchors": [
+      {
+        "id": "yc-pin",
+        "address": null,
+        "kind": "question",
+        "title": "YC_PIN producer/consumer handoff",
+        "state": "UNMAPPED",
+        "evidence": [
+          "map:spica#F03",
+          "handoff:open-gate#2"
+        ],
+        "goal": "Find the YC_PIN name or an equivalent producer in this image: which descriptor rings and producer ISR chain carry it, and what trigger advances ENC_WAIT_ENCODE out of \"state yc pin waiting\"?",
+        "note": "No evidence record names YC_PIN, a direction, or a carrying register (map:spica#F03). The QEMU-only stall is a model boundary, not a located site."
+      }
+    ]
+  },
+  "functions": {
+    "total": 0,
+    "unmapped": 0,
+    "located": 0,
+    "decompiled": 0,
+    "spec_ready": 0,
+    "entry_points": [],
+    "credit": []
+  },
+  "notes": []
+}

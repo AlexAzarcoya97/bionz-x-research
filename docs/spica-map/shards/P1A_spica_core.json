@@ -1,0 +1,223 @@
+{
+  "schema_version": 1,
+  "shard": "P1A_spica_core",
+  "title": "SPICA core: units 0 and 1 register block",
+  "phase": 1,
+  "summary": "The 0xF3810000/0xF3910000 polynomial engine: control, kick and IRQ layout, the Q11 monomial inputs, and the Open Gate height limits.",
+  "owner": "unassigned",
+  "status": "UNMAPPED",
+  "questions": [
+    "Which addresses inside 0xF3810000..0xF3811FFF carry the control word, the kick/start bit and the completion or IRQ source, and in what order may they be written?",
+    "What are the 3:2 Open Gate height limits of the engine: does it constrain the tile height, the number of tiles, or only the output frame?",
+    "What do +0x34 (pbl_clkctl) and +0x38 (SYSV slot) select, and what breaks when they disagree with the SYSV frame clock?"
+  ],
+  "deliverable": "Register map with write order, completion condition and the height limit for a 3:2 dual-stripe frame.",
+  "scope": {
+    "mmio": 4,
+    "tags": 0,
+    "anchors": 9,
+    "functions": 3
+  },
+  "items": {
+    "mmio": [
+      {
+        "page": "0xf3810000",
+        "window": "spica-unit0",
+        "literal_loads": 1,
+        "consumers": [
+          "0x63a1b9f4"
+        ],
+        "state": "LOCATED",
+        "evidence": [
+          "map:spica#SPC01"
+        ],
+        "goal": "Name the registers on 0xf3810000 and the write order the block needs.",
+        "note": ""
+      },
+      {
+        "page": "0xf3811000",
+        "window": "spica-unit0",
+        "literal_loads": 1,
+        "consumers": [
+          "0x63a1b210"
+        ],
+        "state": "LOCATED",
+        "evidence": [
+          "map:spica#SPC01"
+        ],
+        "goal": "Name the registers on 0xf3811000 and the write order the block needs.",
+        "note": ""
+      },
+      {
+        "page": "0xf3910000",
+        "window": "spica-unit1",
+        "literal_loads": 1,
+        "consumers": [
+          "0x63a1b9f4"
+        ],
+        "state": "LOCATED",
+        "evidence": [
+          "map:spica#SPC01"
+        ],
+        "goal": "Name the registers on 0xf3910000 and the write order the block needs.",
+        "note": ""
+      },
+      {
+        "page": "0xf3911000",
+        "window": "spica-unit1",
+        "literal_loads": 1,
+        "consumers": [
+          "0x63a1b210"
+        ],
+        "state": "LOCATED",
+        "evidence": [
+          "map:spica#SPC01"
+        ],
+        "goal": "Name the registers on 0xf3911000 and the write order the block needs.",
+        "note": ""
+      }
+    ],
+    "tags": [],
+    "anchors": [
+      {
+        "id": "spica.unit0.pbl_clkctl",
+        "address": "0xf3810034",
+        "kind": "register",
+        "title": "SPICA unit 0 pbl_clkctl selector",
+        "state": "LOCATED",
+        "evidence": [
+          "map:spica#SPC01"
+        ],
+        "goal": "What does pbl_clkctl gate, and must it be set before a kick?",
+        "note": "+0x34 selects pbl_clkctl (SPC01); the value is not decoded."
+      },
+      {
+        "id": "spica.unit0.sysv_slot",
+        "address": "0xf3810038",
+        "kind": "register",
+        "title": "SPICA unit 0 SYSV slot selector",
+        "state": "LOCATED",
+        "evidence": [
+          "map:spica#SPC01"
+        ],
+        "goal": "Which SYSV slot does +0x38 select, and how does it relate to the VPH frame?",
+        "note": "+0x38 selects a SYSV slot (SPC01)."
+      },
+      {
+        "id": "spica.unit0.monomials.start",
+        "address": "0xf3810100",
+        "kind": "register",
+        "title": "SPICA unit 0 monomial block start",
+        "state": "LOCATED",
+        "evidence": [
+          "map:spica#SPC01"
+        ],
+        "goal": "Which monomial lives at each word of +0x100..+0x148, and who reads them?",
+        "note": "0x63d709c4 writes Q11 monomials to +0x100..+0x148 (SPC01)."
+      },
+      {
+        "id": "spica.unit0.monomials.end",
+        "address": "0xf3810148",
+        "kind": "register",
+        "title": "SPICA unit 0 monomial block end",
+        "state": "LOCATED",
+        "evidence": [
+          "map:spica#SPC01"
+        ],
+        "goal": "Is +0x148 the last monomial or the first control word after the block?",
+        "note": "last address of the +0x100..+0x148 block (SPC01)."
+      },
+      {
+        "id": "spica.unit1.pbl_clkctl",
+        "address": "0xf3910034",
+        "kind": "register",
+        "title": "SPICA unit 1 pbl_clkctl selector",
+        "state": "LOCATED",
+        "evidence": [
+          "map:spica#SPC01"
+        ],
+        "goal": "Does unit 1 clock independently of unit 0?",
+        "note": "same offset as unit 0 (SPC01)."
+      },
+      {
+        "id": "spica.unit1.sysv_slot",
+        "address": "0xf3910038",
+        "kind": "register",
+        "title": "SPICA unit 1 SYSV slot selector",
+        "state": "LOCATED",
+        "evidence": [
+          "map:spica#SPC01"
+        ],
+        "goal": "Which slot does unit 1 use, and can it share one with unit 0?",
+        "note": "same offset as unit 0 (SPC01)."
+      },
+      {
+        "id": "spica.unit1.monomials.start",
+        "address": "0xf3910100",
+        "kind": "register",
+        "title": "SPICA unit 1 monomial block start",
+        "state": "LOCATED",
+        "evidence": [
+          "map:spica#SPC01"
+        ],
+        "goal": "Is the unit 1 layout byte-identical to unit 0?",
+        "note": "+0x100 monomial block (SPC01)."
+      },
+      {
+        "id": "spica.unit1.monomials.end",
+        "address": "0xf3910148",
+        "kind": "register",
+        "title": "SPICA unit 1 monomial block end",
+        "state": "LOCATED",
+        "evidence": [
+          "map:spica#SPC01"
+        ],
+        "goal": "Is +0x148 shared with unit 1 control words?",
+        "note": "last address of the +0x100..+0x148 block (SPC01)."
+      },
+      {
+        "id": "spica.base_table",
+        "address": "0x63e2374c",
+        "kind": "table",
+        "title": "SPICA/aif_drv base-address table",
+        "state": "LOCATED",
+        "evidence": [
+          "map:spica#SPC02"
+        ],
+        "goal": "Which entry feeds channels 0x33..0x38, and is the table indexed per unit?",
+        "note": "aif_drv channels 0x33..0x38 reach the units through this table (SPC02)."
+      }
+    ]
+  },
+  "functions": {
+    "total": 3,
+    "unmapped": 1,
+    "located": 0,
+    "decompiled": 1,
+    "spec_ready": 1,
+    "entry_points": [
+      "0x63a1b210",
+      "0x63a1b9f4",
+      "0x63d709c4"
+    ],
+    "credit": [
+      {
+        "va": "0x63a1b9f4",
+        "state": "SPEC_READY",
+        "evidence": [
+          "map:spica#SPC01"
+        ],
+        "note": "SpicaHwAccess init replayed across unit 0, unit 1 and invalid unit 2 with original instructions (SPC01)."
+      },
+      {
+        "va": "0x63d709c4",
+        "state": "DECOMPILED",
+        "evidence": [
+          "map:spica#SPC01"
+        ],
+        "note": "Q11 monomial computation documented; register consumers open."
+      }
+    ]
+  },
+  "notes": []
+}

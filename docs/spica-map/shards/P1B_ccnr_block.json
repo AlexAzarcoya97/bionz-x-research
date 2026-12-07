@@ -1,0 +1,285 @@
+{
+  "schema_version": 1,
+  "shard": "P1B_ccnr_block",
+  "title": "CCNR engine and APL register banks",
+  "phase": 1,
+  "summary": "The 0xF3850000 engine the QEMU models call CCNR and the 2F APL banks at 0xF3850000/0xF3950000/0xF3A50000, including the stripe overlap geometry and the 2160 versus 3:2 height checks.",
+  "owner": "unassigned",
+  "status": "UNMAPPED",
+  "questions": [
+    "How do the stripe overlap rows combine when two tiles are written into one output: by discard, by blend, or by a programmed overlap height?",
+    "What is the 2160 check (3840x2160 canvas) versus the 3:2 Open Gate height, and which register carries the limit?",
+    "Is the engine at 0xF3850000 one block named CCNR and APL, or two roles over one window (SPC07)? Which offsets belong to which role?",
+    "What do +0x418/+0x428 and +0x420/+0x42C/+0x450 address (input strips and two alternating frames), and where does chroma live?"
+  ],
+  "deliverable": "Stripe geometry contract: overlap rule, height checks and the input/output frame addresses.",
+  "scope": {
+    "mmio": 6,
+    "tags": 0,
+    "anchors": 11,
+    "functions": 9
+  },
+  "items": {
+    "mmio": [
+      {
+        "page": "0xf3850000",
+        "window": "ccnr-apl0",
+        "literal_loads": 14,
+        "consumers": [
+          "0x6374f870",
+          "0x63751296",
+          "0x6375144a",
+          "0x63751492",
+          "0x637514de",
+          "0x6375160a"
+        ],
+        "state": "LOCATED",
+        "evidence": [
+          "map:spica#SPC03",
+          "map:spica#SPC05"
+        ],
+        "goal": "Name the registers on 0xf3850000 and the write order the block needs.",
+        "note": ""
+      },
+      {
+        "page": "0xf3851000",
+        "window": "ccnr-apl0",
+        "literal_loads": 13,
+        "consumers": [
+          "0x6374f870",
+          "0x63751296",
+          "0x6375152a",
+          "0x63751572",
+          "0x637515be",
+          "0x6375160a"
+        ],
+        "state": "LOCATED",
+        "evidence": [
+          "map:spica#SPC03",
+          "map:spica#SPC05"
+        ],
+        "goal": "Name the registers on 0xf3851000 and the write order the block needs.",
+        "note": ""
+      },
+      {
+        "page": "0xf3950000",
+        "window": "apl1",
+        "literal_loads": 10,
+        "consumers": [
+          "0x6374f870",
+          "0x63751296",
+          "0x6375160a"
+        ],
+        "state": "LOCATED",
+        "evidence": [
+          "map:spica#SPC03"
+        ],
+        "goal": "Name the registers on 0xf3950000 and the write order the block needs.",
+        "note": ""
+      },
+      {
+        "page": "0xf3951000",
+        "window": "apl1",
+        "literal_loads": 10,
+        "consumers": [
+          "0x6374f870",
+          "0x63751296",
+          "0x6375160a"
+        ],
+        "state": "LOCATED",
+        "evidence": [
+          "map:spica#SPC03"
+        ],
+        "goal": "Name the registers on 0xf3951000 and the write order the block needs.",
+        "note": ""
+      },
+      {
+        "page": "0xf3a50000",
+        "window": "apl2",
+        "literal_loads": 10,
+        "consumers": [
+          "0x6374f870",
+          "0x63751296",
+          "0x6375160a"
+        ],
+        "state": "LOCATED",
+        "evidence": [
+          "map:spica#SPC03"
+        ],
+        "goal": "Name the registers on 0xf3a50000 and the write order the block needs.",
+        "note": ""
+      },
+      {
+        "page": "0xf3a51000",
+        "window": "apl2",
+        "literal_loads": 10,
+        "consumers": [
+          "0x6374f870",
+          "0x63751296",
+          "0x6375160a"
+        ],
+        "state": "LOCATED",
+        "evidence": [
+          "map:spica#SPC03"
+        ],
+        "goal": "Name the registers on 0xf3a51000 and the write order the block needs.",
+        "note": ""
+      }
+    ],
+    "tags": [],
+    "anchors": [
+      {
+        "id": "ccnr.out_width",
+        "address": "0xf3850024",
+        "kind": "register",
+        "title": "CCNR output width",
+        "state": "LOCATED",
+        "evidence": [
+          "map:spica#SPC05"
+        ],
+        "goal": "Confirm width in a stock recording; 0x780 read on ILCE-7RM4A 1.13.",
+        "note": "+0x24 read 0x780 (1920) during movie recording; semantics are SPC06 inference."
+      },
+      {
+        "id": "ccnr.out_height",
+        "address": "0xf3850028",
+        "kind": "register",
+        "title": "CCNR output height",
+        "state": "LOCATED",
+        "evidence": [
+          "map:spica#SPC05"
+        ],
+        "goal": "Confirm height; 0x438 read on ILCE-7RM4A 1.13.",
+        "note": "+0x28 read 0x438 (1080); semantics are SPC06 inference."
+      },
+      {
+        "id": "ccnr.out_pitch",
+        "address": "0xf385002c",
+        "kind": "register",
+        "title": "CCNR output pitch",
+        "state": "LOCATED",
+        "evidence": [
+          "map:spica#SPC05"
+        ],
+        "goal": "Confirm pitch; 0x780 and a still-capture pitch of 0 both appear.",
+        "note": "+0x2C read 0x780; still capture programs pitch 0 (SPC05/SPC06)."
+      },
+      {
+        "id": "ccnr.luma_plane",
+        "address": "0xf38504a4",
+        "kind": "register",
+        "title": "CCNR panel luma plane",
+        "state": "LOCATED",
+        "evidence": [
+          "map:spica#SPC05"
+        ],
+        "goal": "Does +0x4A4 rotate through the six VPH ch51 planes one per frame?",
+        "note": "+0x4A4 cycled through the six VPH ch51 luma planes (SPC05)."
+      },
+      {
+        "id": "ccnr.sram_in0",
+        "address": "0xf3850418",
+        "kind": "register",
+        "title": "CCNR SRAM input strip A",
+        "state": "LOCATED",
+        "evidence": [
+          "map:spica#SPC05"
+        ],
+        "goal": "Which frame feeds +0x418, and is it 0xFE060000 or a moving address?",
+        "note": "+0x418/+0x428 = 0xFE060000/0xFE073B00 swapping (SPC05)."
+      },
+      {
+        "id": "ccnr.sram_in1",
+        "address": "0xf3850428",
+        "kind": "register",
+        "title": "CCNR SRAM input strip B",
+        "state": "LOCATED",
+        "evidence": [
+          "map:spica#SPC05"
+        ],
+        "goal": "Which frame feeds +0x428, and what is the strip stride?",
+        "note": "pairs with +0x418; values above (SPC05)."
+      },
+      {
+        "id": "ccnr.frame0",
+        "address": "0xf3850420",
+        "kind": "register",
+        "title": "CCNR alternating frame 0",
+        "state": "LOCATED",
+        "evidence": [
+          "map:spica#SPC05"
+        ],
+        "goal": "Is +0x420 an input or the noise-reduction reference?",
+        "note": "+0x420 alternated between 0x1F1B6800 and 0x1F33AC00 (SPC05)."
+      },
+      {
+        "id": "ccnr.frame1",
+        "address": "0xf385042c",
+        "kind": "register",
+        "title": "CCNR alternating frame 1",
+        "state": "LOCATED",
+        "evidence": [
+          "map:spica#SPC05"
+        ],
+        "goal": "Is +0x42C the other member of the alternating pair?",
+        "note": "alternates with +0x420 (SPC05)."
+      },
+      {
+        "id": "ccnr.aux",
+        "address": "0xf3850450",
+        "kind": "register",
+        "title": "CCNR auxiliary frame word",
+        "state": "LOCATED",
+        "evidence": [
+          "map:spica#SPC05"
+        ],
+        "goal": "What third address does +0x450 hold, and why three?",
+        "note": "+0x450 alternates with the pair (SPC05); semantics open (F04)."
+      },
+      {
+        "id": "apl.subfn_range",
+        "address": "0x6374f904",
+        "kind": "function-range",
+        "title": "APL sub-function 0x6374f904",
+        "state": "LOCATED",
+        "evidence": [
+          "map:spica#SPC03"
+        ],
+        "goal": "What does this sub-function compute, and which bank does it pick?",
+        "note": "SPC03 lists it with the 64 sub-functions in 0x63751294..0x63751ff4."
+      },
+      {
+        "id": "apl.subfn_block",
+        "address": "0x63751294",
+        "kind": "function-range",
+        "title": "APL sub-function block 0x63751294..0x63751ff4",
+        "state": "LOCATED",
+        "evidence": [
+          "map:spica#SPC03"
+        ],
+        "goal": "Which coefficient-table branch does each selector branch take?",
+        "note": "64 replayed sub-functions across four selector branches (SPC03)."
+      }
+    ]
+  },
+  "functions": {
+    "total": 9,
+    "unmapped": 9,
+    "located": 0,
+    "decompiled": 0,
+    "spec_ready": 0,
+    "entry_points": [
+      "0x6374f870",
+      "0x63751296",
+      "0x6375144a",
+      "0x63751492",
+      "0x637514de",
+      "0x6375152a",
+      "0x63751572",
+      "0x637515be",
+      "0x6375160a"
+    ],
+    "credit": []
+  },
+  "notes": []
+}

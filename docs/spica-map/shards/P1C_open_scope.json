@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "shard": "P1C_open_scope",
+  "title": "SPICA/CCNR ingest and loader path (scope open)",
+  "phase": 1,
+  "summary": "Tap-table ingest, the shared loader state and the arithmetic between a /usr/sabin file and a window. Scope is explicitly open: no item is assigned here until a record pins an address and a owner is named.",
+  "owner": "unassigned",
+  "status": "UNMAPPED",
+  "questions": [
+    "Does the 4K tap loader write the four /usr/sabin sizes into spica_4k_sizes before or after the engine is armed, and who reads the table afterwards?",
+    "Which shard owns the shared dcv_psf/spica loader global at 0x6435cc38: this one or the imaging pipeline?",
+    "Is the polynomial input on 0xF3810100..0xF3810148 fed from the tap tables at all (SPC14 says the connection is unproven)?"
+  ],
+  "deliverable": "A scoped ingest/loader note, or a reviewed decision that this shard has no items and should be merged into another.",
+  "scope": {
+    "mmio": 0,
+    "tags": 0,
+    "anchors": 0,
+    "functions": 0
+  },
+  "items": {
+    "mmio": [],
+    "tags": [],
+    "anchors": []
+  },
+  "functions": {
+    "total": 0,
+    "unmapped": 0,
+    "located": 0,
+    "decompiled": 0,
+    "spec_ready": 0,
+    "entry_points": [],
+    "credit": []
+  },
+  "notes": []
+}

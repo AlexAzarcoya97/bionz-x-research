@@ -1,0 +1,125 @@
+{
+  "schema_version": 1,
+  "shard": "P9R_residue",
+  "title": "Residue: SPICA-adjacent items without an owner yet",
+  "phase": 2,
+  "summary": "Items a record pins but whose owning shard is not decided: the shared loader state, the tap-file loader and the two report windows with their formats and tags.",
+  "owner": "unassigned",
+  "status": "UNMAPPED",
+  "questions": [
+    "Which shard owns the shared 0x6435cc38 global once the imaging pipeline also claims it?",
+    "Does the tap loader belong to P1C, the sensor readout, or the encoder path?"
+  ],
+  "deliverable": "Each residue item moved to an owner in a reviewed change, or kept here with a reason.",
+  "scope": {
+    "mmio": 0,
+    "tags": 2,
+    "anchors": 5,
+    "functions": 3
+  },
+  "items": {
+    "mmio": [],
+    "tags": [
+      {
+        "tag": "Vol",
+        "strings": 1,
+        "state": "SPEC_READY",
+        "evidence": [
+          "E2128"
+        ],
+        "goal": "",
+        "note": "one tag; SPEC_READY for the local reporting contract (E2128)."
+      },
+      {
+        "tag": "Zoom",
+        "strings": 2,
+        "state": "SPEC_READY",
+        "evidence": [
+          "E2128"
+        ],
+        "goal": "",
+        "note": "SPEC_READY only for the local finite-value reporting contract (two tags, E2128); no function credit."
+      }
+    ],
+    "anchors": [
+      {
+        "id": "loader.global",
+        "address": "0x6435cc38",
+        "kind": "field",
+        "title": "shared dcv_psf/spica loader global",
+        "state": "LOCATED",
+        "evidence": [
+          "E0604"
+        ],
+        "goal": "Which fields of this global are SPICA's, and who frees them?",
+        "note": "GOT[0x3eb0] -> 0x645a6094 resolves to 0x6435cc38, PA 0x0435cc38 (E0604)."
+      },
+      {
+        "id": "loader.spica_4k_sizes",
+        "address": "0x6435fe90",
+        "kind": "field",
+        "title": "spica_4k_sizes (four uint16 file sizes)",
+        "state": "LOCATED",
+        "evidence": [
+          "E0604",
+          "E0605"
+        ],
+        "goal": "Read this PA in 4K movie mode and confirm the tuple changes from the MSC idle values to 48000/40000/48000/40000.",
+        "note": "VA 0x6435fe90, PA 0x0435fe90; MSC reads 65129/64973/65213/521 (E0605)."
+      },
+      {
+        "id": "report.tap.format",
+        "address": "0x63f296fe",
+        "kind": "format",
+        "title": "TapStep/Zoom/ZoomTH report format",
+        "state": "DECOMPILED",
+        "evidence": [
+          "E1816",
+          "E2128"
+        ],
+        "goal": "Confirm the consumer that receives the formatted line at 0x6393f794.",
+        "note": "exact text and arguments verified; native buffer compared (E2128)."
+      },
+      {
+        "id": "report.noise.format",
+        "address": "0x63f297af",
+        "kind": "format",
+        "title": "zoom/noiseY/noiseC report format",
+        "state": "DECOMPILED",
+        "evidence": [
+          "E1816",
+          "E2128"
+        ],
+        "goal": "Where do the staged zoom, noiseY and count values come from?",
+        "note": "binary32 count*scale then binary64 widening, six decimals (E1816/E2128)."
+      },
+      {
+        "id": "report.logger",
+        "address": "0x6393ff0c",
+        "kind": "function",
+        "title": "logger entry used by both report windows",
+        "state": "LOCATED",
+        "evidence": [
+          "E1816",
+          "E2128"
+        ],
+        "goal": "Which message class reaches the consumer, and is the line rate limited?",
+        "note": "both windows BL here; the tag reporting contract is SPEC_READY, not this function (E2128 gives no function credit)."
+      }
+    ]
+  },
+  "functions": {
+    "total": 3,
+    "unmapped": 3,
+    "located": 0,
+    "decompiled": 0,
+    "spec_ready": 0,
+    "entry_points": [
+      "0x6398e8a8",
+      "0x63992540",
+      "0x63993c14"
+    ],
+    "credit": []
+  },
+  "notes": []
+}
