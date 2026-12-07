@@ -17,22 +17,24 @@
   "items": [
     {
       "id": "avcam-allocnew-0xe0b00-negative",
-      "state": "SPEC_READY",
+      "state": "DECOMPILED",
       "kind": "call_site",
       "evidence": [
         "E0847",
         "E0871",
-        "E0878"
+        "E0878",
+        "E0886"
       ],
       "goal": "Test whether the av-cam AllocNew call sites pass unit 0xE0B00 directly: a Thumb-2 scan finds 33 BL sites to AllocNew 0x63940284 in 28 ILCE-6400 2.00 functions and 37 BL sites to 0x63986B44 in ILCE-7C 2.03, and no site passes 0xE0B00.",
-      "note": "E0871 completes the ILCE-6400 census by decoding the 47-caller C++ AllocNew wrapper 0x63940be4 (calling 0x63940284 at 0x63940bfa) alongside all 33 direct callers, resolving 35 distinct unit IDs (25 in D2B, promoting 23 units to DECOMPILED)."
+      "note": "E0871 completes the ILCE-6400 census by decoding the 47-caller C++ AllocNew wrapper 0x63940be4 (calling 0x63940284 at 0x63940bfa) alongside all 33 direct callers, resolving 35 distinct unit IDs (25 in D2B, promoting 23 units to DECOMPILED). E0886 strict-bar recalibration: static ARM disassembly complete; replayable runtime contract open."
     }
   ],
   "summary": {
     "total": 1,
     "unmapped": 0,
     "located": 0,
-    "decompiled": 0,
-    "spec_ready": 1
+    "decompiled": 1,
+    "spec_ready": 0,
+    "items": 1
   }
 }

@@ -963,13 +963,14 @@
         "DMM37",
         "DMM38",
         "DMM39",
+        "DMM44"
+      ],
+      "inactive_claims": [
+        "DMM05",
         "DMM40",
         "DMM41",
         "DMM42",
         "DMM43"
-      ],
-      "inactive_claims": [
-        "DMM05"
       ]
     },
     "dmm.config": {
@@ -1000,13 +1001,14 @@
         "DMM31",
         "DMM37",
         "DMM39",
+        "DMM44"
+      ],
+      "inactive_claims": [
+        "DMM05",
         "DMM40",
         "DMM41",
         "DMM42",
         "DMM43"
-      ],
-      "inactive_claims": [
-        "DMM05"
       ]
     },
     "dmm.pool": {
@@ -1058,11 +1060,11 @@
         "DMM27",
         "DMM30",
         "DMM33",
-        "DMM37",
-        "DMM43"
+        "DMM37"
       ],
       "inactive_claims": [
-        "DMM05"
+        "DMM05",
+        "DMM43"
       ]
     },
     "dmm.unit": {
@@ -1104,12 +1106,14 @@
         "DMM34",
         "DMM38",
         "DMM39",
+        "DMM44"
+      ],
+      "inactive_claims": [
         "DMM40",
         "DMM41",
         "DMM42",
         "DMM43"
-      ],
-      "inactive_claims": []
+      ]
     },
     "dmm.uipc": {
       "area": "dmm-idt",
@@ -1169,10 +1173,12 @@
         "DMM29",
         "DMM35",
         "DMM36",
+        "DMM44"
+      ],
+      "inactive_claims": [
         "DMM40",
         "DMM41"
-      ],
-      "inactive_claims": []
+      ]
     },
     "dmm.idt-f303": {
       "area": "dmm-idt",
@@ -1191,9 +1197,11 @@
         "DMM13",
         "DMM25",
         "DMM35",
-        "DMM40"
+        "DMM44"
       ],
-      "inactive_claims": []
+      "inactive_claims": [
+        "DMM40"
+      ]
     },
     "dmm.err-dmm": {
       "area": "dmm-idt",
@@ -4310,11 +4318,13 @@
         "MPR33",
         "MPR34",
         "MPR35",
+        "MPR41"
+      ],
+      "inactive_claims": [
         "MPR36",
         "MPR37",
         "MPR38"
-      ],
-      "inactive_claims": []
+      ]
     },
     "libmpr.camera-build": {
       "area": "libmpr",
@@ -4348,13 +4358,15 @@
         "MPR33",
         "MPR34",
         "MPR35",
+        "MPR39",
+        "MPR41"
+      ],
+      "inactive_claims": [
         "MPR36",
         "MPR37",
         "MPR38",
-        "MPR39",
         "MPR40"
-      ],
-      "inactive_claims": []
+      ]
     },
     "libmpr.m9r": {
       "area": "libmpr",
@@ -4369,11 +4381,13 @@
       "active_claims": [
         "MPR05",
         "MPR06",
-        "MPR38",
         "MPR39",
-        "MPR40"
+        "MPR41"
       ],
-      "inactive_claims": []
+      "inactive_claims": [
+        "MPR38",
+        "MPR40"
+      ]
     },
     "libmpr.m2b": {
       "area": "libmpr",
@@ -8617,10 +8631,11 @@
         "SPC26",
         "SPC28",
         "SPC30",
-        "SPC32"
+        "SPC34"
       ],
       "inactive_claims": [
-        "SPC14"
+        "SPC14",
+        "SPC32"
       ]
     },
     "spica.ccnr": {
@@ -8642,9 +8657,11 @@
         "SPC20",
         "SPC21",
         "SPC22",
-        "SPC32"
+        "SPC34"
       ],
-      "inactive_claims": []
+      "inactive_claims": [
+        "SPC32"
+      ]
     },
     "spica.apl": {
       "area": "spica",
@@ -8669,9 +8686,11 @@
         "SPC21",
         "SPC22",
         "SPC29",
-        "SPC32"
+        "SPC34"
       ],
-      "inactive_claims": []
+      "inactive_claims": [
+        "SPC32"
+      ]
     },
     "spica.tap-tables": {
       "area": "spica",
@@ -8734,9 +8753,11 @@
         "SPC12",
         "SPC13",
         "SPC31",
-        "SPC33"
+        "SPC34"
       ],
-      "inactive_claims": []
+      "inactive_claims": [
+        "SPC33"
+      ]
     },
     "spica.yc-pin": {
       "area": "spica",
@@ -8751,9 +8772,11 @@
         "SPC17",
         "SPC24",
         "SPC25",
-        "SPC33"
+        "SPC34"
       ],
-      "inactive_claims": []
+      "inactive_claims": [
+        "SPC33"
+      ]
     },
     "spica.4k-tap-record": {
       "area": "spica",
@@ -8769,9 +8792,11 @@
         "SPC16",
         "SPC23",
         "SPC27",
-        "SPC33"
+        "SPC34"
       ],
-      "inactive_claims": []
+      "inactive_claims": [
+        "SPC33"
+      ]
     },
     "proc.storage-ringbuffer": {
       "area": "storage-sd-backup",
@@ -9467,13 +9492,15 @@
         "VCD32",
         "VCD33",
         "VCD34",
-        "VCD35",
-        "VCD36",
         "VCD37",
         "VCD38",
-        "VCD39"
+        "VCD40"
       ],
-      "inactive_claims": []
+      "inactive_claims": [
+        "VCD35",
+        "VCD36",
+        "VCD39"
+      ]
     },
     "vcdcodec.z90-bin": {
       "area": "vcdcodec",
@@ -9509,10 +9536,12 @@
         "VCD30",
         "VCD33",
         "VCD34",
+        "VCD40"
+      ],
+      "inactive_claims": [
         "VCD35",
         "VCD39"
-      ],
-      "inactive_claims": []
+      ]
     },
     "vcdcodec.vbb-rx": {
       "area": "vcdcodec",
@@ -9528,9 +9557,11 @@
         "VCD03",
         "VCD19",
         "VCD27",
-        "VCD36"
+        "VCD40"
       ],
-      "inactive_claims": []
+      "inactive_claims": [
+        "VCD36"
+      ]
     },
     "vcdcodec.reg-input-format": {
       "area": "vcdcodec",
@@ -9547,9 +9578,11 @@
         "VCD05",
         "VCD07",
         "VCD27",
-        "VCD36"
+        "VCD40"
       ],
-      "inactive_claims": []
+      "inactive_claims": [
+        "VCD36"
+      ]
     },
     "vcdcodec.reg-output-format": {
       "area": "vcdcodec",
@@ -9564,9 +9597,11 @@
       "active_claims": [
         "VCD03",
         "VCD27",
-        "VCD36"
+        "VCD40"
       ],
-      "inactive_claims": []
+      "inactive_claims": [
+        "VCD36"
+      ]
     },
     "vcdcodec.reg-downcon": {
       "area": "vcdcodec",
@@ -9580,9 +9615,11 @@
       "anchor": "vcdcodec.md#vcdcodec-reg-downcon",
       "active_claims": [
         "VCD03",
-        "VCD36"
+        "VCD40"
       ],
-      "inactive_claims": []
+      "inactive_claims": [
+        "VCD36"
+      ]
     },
     "vcdcodec.width-align": {
       "area": "vcdcodec",
@@ -9598,9 +9635,11 @@
         "VCD18",
         "VCD23",
         "VCD26",
-        "VCD36"
+        "VCD40"
       ],
-      "inactive_claims": []
+      "inactive_claims": [
+        "VCD36"
+      ]
     },
     "vcdcodec.dead-bitdepth-helper": {
       "area": "vcdcodec",
@@ -9613,9 +9652,11 @@
       "anchor": "vcdcodec.md#vcdcodec-dead-bitdepth-helper",
       "active_claims": [
         "VCD04",
-        "VCD36"
+        "VCD40"
       ],
-      "inactive_claims": []
+      "inactive_claims": [
+        "VCD36"
+      ]
     },
     "vcdcodec.start-param": {
       "area": "vcdcodec",
@@ -9636,9 +9677,11 @@
         "VCD28",
         "VCD30",
         "VCD32",
-        "VCD36"
+        "VCD40"
       ],
-      "inactive_claims": []
+      "inactive_claims": [
+        "VCD36"
+      ]
     },
     "vcdcodec.inputformat-contract": {
       "area": "vcdcodec",
@@ -22924,6 +22967,13 @@
         "kind": "claim",
         "id": "DMM40",
         "file": "0878-dmm-idt-spec-ready-contract-consolidation.md",
+        "status": "retracted"
+      },
+      {
+        "area": "dmm-idt",
+        "kind": "claim",
+        "id": "DMM44",
+        "file": "0878-dmm-idt-spec-ready-contract-consolidation.md",
         "status": "verified-offline"
       }
     ],
@@ -22933,12 +22983,19 @@
         "kind": "claim",
         "id": "VCD35",
         "file": "0879-vcdcodec-full-mips32-function-string-decode-and-spec-contracts.md",
-        "status": "verified-offline"
+        "status": "retracted"
       },
       {
         "area": "vcdcodec",
         "kind": "claim",
         "id": "VCD36",
+        "file": "0879-vcdcodec-full-mips32-function-string-decode-and-spec-contracts.md",
+        "status": "retracted"
+      },
+      {
+        "area": "vcdcodec",
+        "kind": "claim",
+        "id": "VCD40",
         "file": "0879-vcdcodec-full-mips32-function-string-decode-and-spec-contracts.md",
         "status": "verified-offline"
       }
@@ -22949,12 +23006,19 @@
         "kind": "claim",
         "id": "SPC32",
         "file": "0880-spica-spec-ready-register-and-function-contracts.md",
-        "status": "verified-offline"
+        "status": "retracted"
       },
       {
         "area": "spica",
         "kind": "claim",
         "id": "SPC33",
+        "file": "0880-spica-spec-ready-register-and-function-contracts.md",
+        "status": "retracted"
+      },
+      {
+        "area": "spica",
+        "kind": "claim",
+        "id": "SPC34",
         "file": "0880-spica-spec-ready-register-and-function-contracts.md",
         "status": "verified-offline"
       }
@@ -22979,6 +23043,13 @@
         "kind": "claim",
         "id": "VCD39",
         "file": "0881-vcdcodec-bk4-sabin-58-container-table-and-spec-consolidation.md",
+        "status": "retracted"
+      },
+      {
+        "area": "vcdcodec",
+        "kind": "claim",
+        "id": "VCD40",
+        "file": "0881-vcdcodec-bk4-sabin-58-container-table-and-spec-consolidation.md",
         "status": "verified-offline"
       }
     ],
@@ -22988,19 +23059,26 @@
         "kind": "claim",
         "id": "MPR36",
         "file": "0882-libmpr-spec-ready-consolidation-and-m9r-guardrail-ceiling.md",
-        "status": "verified-offline"
+        "status": "retracted"
       },
       {
         "area": "libmpr",
         "kind": "claim",
         "id": "MPR37",
         "file": "0882-libmpr-spec-ready-consolidation-and-m9r-guardrail-ceiling.md",
-        "status": "verified-offline"
+        "status": "retracted"
       },
       {
         "area": "libmpr",
         "kind": "claim",
         "id": "MPR38",
+        "file": "0882-libmpr-spec-ready-consolidation-and-m9r-guardrail-ceiling.md",
+        "status": "retracted"
+      },
+      {
+        "area": "libmpr",
+        "kind": "claim",
+        "id": "MPR41",
         "file": "0882-libmpr-spec-ready-consolidation-and-m9r-guardrail-ceiling.md",
         "status": "verified-offline"
       }
@@ -23011,6 +23089,13 @@
         "kind": "claim",
         "id": "DMM41",
         "file": "0883-dmm-deep-consumer-bk4-userspace-and-multibody-census.md",
+        "status": "retracted"
+      },
+      {
+        "area": "dmm-idt",
+        "kind": "claim",
+        "id": "DMM44",
+        "file": "0883-dmm-deep-consumer-bk4-userspace-and-multibody-census.md",
         "status": "verified-offline"
       }
     ],
@@ -23020,12 +23105,19 @@
         "kind": "claim",
         "id": "DMM42",
         "file": "0884-dmm-4body-unicorn-budget-matrix-and-cross-body-consumer-census.md",
-        "status": "verified-offline"
+        "status": "retracted"
       },
       {
         "area": "dmm-idt",
         "kind": "claim",
         "id": "DMM43",
+        "file": "0884-dmm-4body-unicorn-budget-matrix-and-cross-body-consumer-census.md",
+        "status": "retracted"
+      },
+      {
+        "area": "dmm-idt",
+        "kind": "claim",
+        "id": "DMM44",
         "file": "0884-dmm-4body-unicorn-budget-matrix-and-cross-body-consumer-census.md",
         "status": "verified-offline"
       }
@@ -23043,6 +23135,43 @@
         "kind": "claim",
         "id": "MPR40",
         "file": "0885-libmpr-unicorn-object-replay-and-capstone-m9r-ledger.md",
+        "status": "retracted"
+      },
+      {
+        "area": "libmpr",
+        "kind": "claim",
+        "id": "MPR41",
+        "file": "0885-libmpr-unicorn-object-replay-and-capstone-m9r-ledger.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E0886": [
+      {
+        "area": "dmm-idt",
+        "kind": "claim",
+        "id": "DMM44",
+        "file": "0886-tier1-strict-bar-grade-recalibration.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "libmpr",
+        "kind": "claim",
+        "id": "MPR41",
+        "file": "0886-tier1-strict-bar-grade-recalibration.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "spica",
+        "kind": "claim",
+        "id": "SPC34",
+        "file": "0886-tier1-strict-bar-grade-recalibration.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "vcdcodec",
+        "kind": "claim",
+        "id": "VCD40",
+        "file": "0886-tier1-strict-bar-grade-recalibration.md",
         "status": "verified-offline"
       }
     ],
@@ -55518,6 +55647,12 @@
     ],
     "0885-libmpr-unicorn-object-replay-and-capstone-m9r-ledger.md": [
       "libmpr"
+    ],
+    "0886-tier1-strict-bar-grade-recalibration.md": [
+      "dmm-idt",
+      "libmpr",
+      "spica",
+      "vcdcodec"
     ],
     "1777-avcam-compound-imaging-and-lens-correction.md": [
       "qemu-a6400"

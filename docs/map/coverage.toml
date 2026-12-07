@@ -27,7 +27,7 @@ verdict = "partial"
 evidence = ["E0815", "E9566:f01-bitrate-vbv-gop", "E0862", "E0868", "E0873", "E0877", "E0879", "E0881"]
 claims = ["VCD03", "VCD06", "VCD07", "VCD10", "VCD11", "VCD12", "VCD13", "VCD14", "VCD15", "VCD16", "VCD17", "VCD22", "VCD25", "VCD27", "VCD28", "VCD30", "VCD32", "VCD33", "VCD34", "VCD35", "VCD36", "VCD37", "VCD38", "VCD39"]
 frontiers = ["F01"]
-gap = "E9566, E0862, E0868, E0873, E0877, E0879, and E0881 decode the rate ladder, HRD 90 kHz units, enc_start_param, VBB_RX, 58/58 SABIN containers (BK4 0x00bd), and 9,693 fns + 1,499 strings SPEC_READY (vcdcodec 90.20%), leaving the +5 selector range (F01) and 10-bit InputFormat producer (VCD10) open."
+gap = "E9566, E0862, E0868, E0873, E0877, E0879, E0881, and E0886 decode the rate ladder, HRD 90 kHz units, enc_start_param, VBB_RX, 58/58 SABIN containers (BK4 0x00bd, LOCATED), 42 DECOMPILED + 9,651 LOCATED fns, and 1,499 LOCATED strings (vcdcodec 33.09% strict-bar), leaving the +5 selector range (F01) and 10-bit InputFormat producer (VCD10) open."
 
 [[outcome]]
 id = "U-02"
@@ -38,7 +38,7 @@ verdict = "partial"
 evidence = ["E0850", "E0862", "E0868", "E0873", "E0877", "E0879", "E0881"]
 claims = ["VCD06", "VCD18", "VCD23", "VCD26", "VCD28", "VCD32", "VCD33", "VCD35", "VCD37", "VCD38", "VCD39"]
 frontiers = ["F03"]
-gap = "E0850, E0862, E0868, E0873, E0877, E0879, and E0881 prove VBB/start-param stride, SPS/VUI framing, 58/58 SABIN containers (BK4 0x00bd), and 9,693/11,764 SPEC_READY fns (90.20%), leaving ARM stride on ILCE-6100 dump open (F03)."
+gap = "E0850, E0862, E0868, E0873, E0877, E0879, E0881, and E0886 prove VBB/start-param stride, SPS/VUI framing, 58/58 SABIN containers (BK4 0x00bd, LOCATED), and 42 DECOMPILED + 9,651 LOCATED fns (vcdcodec 33.09% strict-bar), leaving ARM stride on ILCE-6100 dump open (F03)."
 
 [[outcome]]
 id = "U-03"
@@ -49,7 +49,7 @@ verdict = "partial"
 evidence = ["E0853", "E0862", "E0868", "E0873", "E0877", "E0879", "E0881"]
 claims = ["VCD20", "VCD21", "VCD24", "VCD25", "VCD27", "VCD28", "VCD29", "VCD30", "VCD31", "VCD32", "VCD33", "VCD34", "VCD35", "VCD36", "VCD37", "VCD38", "VCD39"]
 frontiers = ["F04"]
-gap = "E0853, E0862, E0868, E0873, E0877, E0879, and E0881 verify 7/7 anchors, 12/12 questions, 58/58 SABIN containers (BK4 0x00bd), and 9,693/11,764 fns + 1,499/1,937 strings SPEC_READY (90.20%), while live MIPS32 execution remains unmodelled in QEMU (F04)."
+gap = "E0853, E0862, E0868, E0873, E0877, E0879, E0881, and E0886 decode 7/7 anchors and 12/12 questions (DECOMPILED), 58/58 SABIN containers (BK4 0x00bd, LOCATED), and 42 DECOMPILED + 9,651 LOCATED fns + 1,499 LOCATED strings (vcdcodec 33.09% strict-bar), while live MIPS32 execution and ZIMA DSP microcode remain unmodelled (F04)."
 
 [[outcome]]
 id = "U-04"
@@ -60,7 +60,7 @@ verdict = "partial"
 evidence = ["E0845", "E0863", "E0869", "E0874", "E0880"]
 claims = ["SPC17", "SPC24", "SPC25", "SPC26", "SPC28", "SPC30", "SPC32", "SPC33"]
 frontiers = ["F03"]
-gap = "E0845, E0863, E0869, E0874, and E0880 consolidate P1A/P2A/P2B contracts to SPEC_READY (spica 97.76%), while the ENC_WAIT_ENCODE hardware release trigger remains open (F03)."
+gap = "E0845, E0863, E0869, E0874, E0880, and E0886 decode P1A/P2A/P2B Thumb-2 handlers (spica 60.75% strict-bar: 3 SPEC_READY, 62 DECOMPILED, 2 LOCATED), while the ENC_WAIT_ENCODE hardware release trigger and 21 open hardware questions remain open (F03)."
 
 [[outcome]]
 id = "U-05"
@@ -71,7 +71,7 @@ verdict = "partial"
 evidence = ["E0602:sabin", "E0604", "E0846", "E0863", "E0869", "E0880"]
 claims = ["SPC08", "SPC16", "SPC23", "SPC27", "SPC32"]
 frontiers = ["F01"]
-gap = "E0863, E0869, and E0880 promote P1C/P9R 4K tap contracts (0x64351e44 -> [r4+0x5ac]) to SPEC_READY (97.76%), while the downstream DSP/DMA 4K consumer of [r4+0x5ac] remains open (F01)."
+gap = "E0863, E0869, E0880, and E0886 decode P1C/P9R 4K tap paths (0x64351e44 -> [r4+0x5ac]; spica 60.75% strict-bar), while the downstream DSP/DMA 4K consumer of [r4+0x5ac] remains open (F01)."
 
 [[outcome]]
 id = "U-06"
@@ -82,7 +82,7 @@ verdict = "partial"
 evidence = ["E0825:7rm4a", "E0851", "E0856", "E0863", "E0874", "E0880"]
 claims = ["SPC05", "SPC06", "SPC07", "SPC19", "SPC20", "SPC21", "SPC22", "SPC29", "SPC31", "SPC32", "SPC33"]
 frontiers = ["F04"]
-gap = "E0856, E0863, E0874, and E0880 consolidate 65/67 spica objects (P1A/P1B/P1C/P2B/P9R 100% SPEC_READY, 97.76% overall), leaving live visual sharpening/NR output quality (HLE) open (F04)."
+gap = "E0856, E0863, E0874, E0880, and E0886 decode 65/67 spica objects (3 SPEC_READY, 62 DECOMPILED, 2 LOCATED; 60.75% strict-bar), leaving live visual sharpening/NR output quality (HLE) and 21 open hardware questions open (F04)."
 
 [[outcome]]
 id = "U-07"
@@ -93,7 +93,7 @@ verdict = "partial"
 evidence = ["E0146", "E0147", "E0148", "E0847", "E0852", "E0864", "E0866", "E0870", "E0871", "E0872", "E0876", "E0878", "E0883", "E0884"]
 claims = ["DMM04", "DMM06", "DMM17", "DMM18", "DMM19", "DMM23", "DMM26", "DMM27", "DMM31", "DMM32", "DMM34", "DMM36", "DMM37", "DMM38", "DMM39", "DMM40", "DMM41", "DMM42", "DMM43"]
 frontiers = ["F03"]
-gap = "All 592 D2B units (379 SPEC_READY + 213 DECOMPILED via 4-body dmm.ko Unicorn budget/rules in E0884), D1B/D1C/D2A/D2C/D9R (100% SPEC_READY), QEMU /proc/udm/dmm_extents (E0866), and 55 live dmm_units handles (E0870) are verified (86.11% maturity), while physical active Open Gate / 10-bit pool allocation stays open (F03, candidate-only)."
+gap = "All 592 D2B units (37 live-QEMU SPEC_READY + 462 DECOMPILED + 93 LOCATED via 4-body dmm.ko Unicorn budget/rules in E0884 and E0886 strict-bar), D2A/D2C (100% SPEC_READY), QEMU /proc/udm/dmm_extents (E0866), and 55 live dmm_units handles (E0870) are verified (58.58% strict-bar maturity), while physical active Open Gate / 10-bit pool allocation stays open (F03, candidate-only)."
 
 [[outcome]]
 id = "U-08"
@@ -104,7 +104,7 @@ verdict = "partial"
 evidence = ["E0852", "E0864", "E0866", "E0870", "E0871", "E0872", "E0876", "E0878", "E0883", "E0884"]
 claims = ["DMM23", "DMM26", "DMM27", "DMM31", "DMM32", "DMM34", "DMM37", "DMM38", "DMM39", "DMM40", "DMM41", "DMM42", "DMM43"]
 frontiers = ["F03"]
-gap = "E0852, E0866, E0870-E0872, E0876, E0878, E0883, and E0884 verify 379 D2B + 30 non-D2B items to SPEC_READY and 213 D2B units to DECOMPILED via 4-body dmm.ko Unicorn replay (86.11% overall), while physical camera /proc/udm headroom and live RAM-app allocation remain open (F03)."
+gap = "E0852, E0866, E0870-E0872, E0876, E0878, E0883, E0884, and E0886 verify 61 SPEC_READY (D2A/D2C + 37 live-QEMU D2B), 468 DECOMPILED, and 95 LOCATED items across 624 idtdmm items (58.58% strict-bar), while physical camera /proc/udm headroom and live RAM-app allocation remain open (F03)."
 
 [[outcome]]
 id = "U-09"
@@ -115,7 +115,7 @@ verdict = "partial"
 evidence = ["E0852", "E0864", "E0866", "E0870", "E0871", "E0872", "E0876", "E0878", "E0883", "E0884"]
 claims = ["DMM23", "DMM26", "DMM27", "DMM31", "DMM32", "DMM34", "DMM37", "DMM38", "DMM39", "DMM40", "DMM41", "DMM42", "DMM43"]
 frontiers = ["F03"]
-gap = "E0852, E0866, E0870-E0872, E0876, E0878, E0883, and E0884 classify all 592 Rule-0 units (379 SPEC_READY, 213 DECOMPILED, 86.11% overall) and measure live QEMU /proc/udm/dmm_extents + dmm_units occupancy, while physical camera Rule-0 headroom under active UVC streaming remains open (F03)."
+gap = "E0852, E0866, E0870-E0872, E0876, E0878, E0883, E0884, and E0886 classify all 592 Rule-0 units (37 SPEC_READY, 462 DECOMPILED, 93 LOCATED; 58.58% strict-bar) and measure live QEMU /proc/udm/dmm_extents + dmm_units occupancy, while physical camera Rule-0 headroom under active UVC streaming remains open (F03)."
 
 [[outcome]]
 id = "U-10"
@@ -148,7 +148,7 @@ verdict = "partial"
 evidence = ["E0852", "E0864", "E0866", "E0870", "E0872", "E0876", "E0878", "E0883", "E0884"]
 claims = ["DMM23", "DMM26", "DMM27", "DMM31", "DMM32", "DMM37", "DMM38", "DMM39", "DMM40", "DMM41", "DMM42", "DMM43"]
 frontiers = ["F03"]
-gap = "E0852, E0864, E0866, E0870, E0872, E0876, E0878, E0883, and E0884 verify all 592 unit configs (379 SPEC_READY, 213 DECOMPILED, 86.11%), D2A 20/20 table parsers/closures (100% SPEC_READY), and live QEMU /proc/udm occupancy, while physical /proc/udm/dmm_extents occupancy under active Open Gate remains open (F03)."
+gap = "E0852, E0864, E0866, E0870, E0872, E0876, E0878, E0883, E0884, and E0886 verify all 592 unit configs (37 live-QEMU SPEC_READY, 462 DECOMPILED, 93 LOCATED; 58.58% strict-bar), D2A 20/20 table parsers/closures (100% SPEC_READY), and live QEMU /proc/udm occupancy, while physical /proc/udm/dmm_extents occupancy under active Open Gate remains open (F03)."
 
 [[outcome]]
 id = "U-13"
@@ -159,7 +159,7 @@ verdict = "partial"
 evidence = ["E0795:a6400-libmpr", "E0803", "E0813:a6400", "E0814", "E9568", "E0854", "E0865", "E0867", "E0875", "E0882", "E0885"]
 claims = ["MPR11", "MPR12", "MPR17", "MPR18", "MPR19", "MPR26", "MPR30", "MPR32", "MPR33", "MPR34", "MPR35", "MPR36", "MPR37", "MPR38", "MPR39", "MPR40"]
 frontiers = ["F02"]
-gap = "E0865, E0867, E0875, E0882, and E0885 trace mp4libIf.cpp:916 (+0x851758) -> +0x858256 -> +0x87072c, verify 100% ABI/exports/imports/TAGs + 5,647 DECOMPILED + 21,494 LOCATED M9R object-replay rows (libmpr 85.33%), and verify 1920x1080 tkhd/avc1 in QEMU, while non-16:9 runtime tkhd patching remains open (F02)."
+gap = "E0865, E0867, E0875, E0882, E0885, and E0886 trace mp4libIf.cpp:916 (+0x851758) -> +0x858256 -> +0x87072c, preserve E2743/E2745/E2749/E2751 strict SPEC_READY + 5,647 DECOMPILED + 21,494 LOCATED M9R object-replay rows (libmpr 52.62% strict-bar), and verify 1920x1080 tkhd/avc1 in QEMU, while non-16:9 runtime tkhd patching remains open (F02)."
 
 [[outcome]]
 id = "U-14"
@@ -170,4 +170,4 @@ verdict = "partial"
 evidence = ["E9570", "E0848", "E0855", "E0865", "E0867", "E0875", "E0882", "E0885"]
 claims = ["MPR22", "MPR24", "MPR25", "MPR27", "MPR29", "MPR31", "MPR33", "MPR34", "MPR35", "MPR36", "MPR37", "MPR38", "MPR39", "MPR40"]
 frontiers = ["F05"]
-gap = "E0848, E0855, E0865, E0867, E0875, E0882, and E0885 extend M2D + EncOpen Gates 1-6 to 5 bodies, consolidate libmpr to 85.33% (100% ABI/exports/imports/TAGs, 37,576/37,576 fns mapped via object replay), and prove QEMU bitrate propagation, while remaining CXD90045 bodies stay open (F05)."
+gap = "E0848, E0855, E0865, E0867, E0875, E0882, E0885, and E0886 extend M2D + EncOpen Gates 1-6 to 5 bodies, recalibrate libmpr to 52.62% strict-bar (1,423 SPEC_READY + 14,659 DECOMPILED + 21,494 LOCATED across 37,576 fns, 0 UNMAPPED), and prove QEMU bitrate propagation, while remaining CXD90045 bodies stay open (F05)."

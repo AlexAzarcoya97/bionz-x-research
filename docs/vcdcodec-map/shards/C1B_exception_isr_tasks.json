@@ -20,9 +20,9 @@
         "header_name": "SA_AESSH0x01",
         "size": 54020,
         "address": "0x62f2c8c4",
-        "state": "SPEC_READY",
+        "state": "LOCATED",
         "goal": "Determine what this SABIN container implements and its command/data contract.",
-        "note": "SABIN v5 container (tag SA_AESSH0x01, hdr 0x200, 1 sub-image(s): AES_SHA20x01@0x200(53508B,ISA=0x3442)). BK4 RAM VA 0x62f2c8c4 (PA 0x02f2c8c4, CX62600_ALLLANG.bin 0x0ac8c4 in unit 0x00bd0000 slot 54, arch_phys_to_cache 0x02e80000+0x60000000); /usr/sabin/ prefix in 0x00bd0001; av-cam.bin validator 0x63a71be8.",
+        "note": "SABIN v5 container (tag SA_AESSH0x01, hdr 0x200, 1 sub-image(s): AES_SHA20x01@0x200(53508B,ISA=0x3442)). BK4 RAM VA 0x62f2c8c4 (PA 0x02f2c8c4, CX62600_ALLLANG.bin 0x0ac8c4 in unit 0x00bd0000 slot 54, arch_phys_to_cache 0x02e80000+0x60000000); /usr/sabin/ prefix in 0x00bd0001; av-cam.bin validator 0x63a71be8. E0886 strict-bar recalibration: BK4 0x00bd RAM address & SABIN v5 header decoded (E0881); inner ZIMA DSP (0x3442/0x3453) microcode & command/data contract still open.",
         "source": [
           "index/vcdcodec-scan",
           "E0881"
@@ -30,7 +30,10 @@
         "auto": {
           "shard": "C1B",
           "magic": "0x91130aaa"
-        }
+        },
+        "evidence": [
+          "E0886"
+        ]
       }
     ],
     "questions": [
@@ -38,9 +41,9 @@
         "id": "Q-C1B-1",
         "kind": "question",
         "address": "0x80004aec",
-        "state": "SPEC_READY",
+        "state": "DECOMPILED",
         "goal": "Scope exception/SPU-ISR dispatch, task and IPC primitives (including sa_aes_sha2) and which handlers serve VBB/IMOLA commands.",
-        "note": "E0873 decodes unified exception/ISR dispatcher 0x80004aec (trampoline installed by 0x80004480): saves context (0x80004964), handles CP0 IP7 timer (0x0032a8c0 ticks -> 0x800f046c), indexes exception table 0x8019e618 (ExcCode=0 -> 0x8000400c scanning IP0..IP7 table 0x8019e570, IP4 -> 0x80007e5c(4)); RTOS init 0x800f2348 sets up 22 tasks at 0x8019da98.",
+        "note": "E0873 decodes unified exception/ISR dispatcher 0x80004aec (trampoline installed by 0x80004480): saves context (0x80004964), handles CP0 IP7 timer (0x0032a8c0 ticks -> 0x800f046c), indexes exception table 0x8019e618 (ExcCode=0 -> 0x8000400c scanning IP0..IP7 table 0x8019e570, IP4 -> 0x80007e5c(4)); RTOS init 0x800f2348 sets up 22 tasks at 0x8019da98. E0886 strict-bar recalibration: static answer verified; full runtime replay proof open.",
         "source": [
           "recipe/vcdcodec-phase0",
           "E0873",
@@ -48,7 +51,10 @@
         ],
         "auto": {
           "shard": "C1B"
-        }
+        },
+        "evidence": [
+          "E0886"
+        ]
       }
     ]
   },
@@ -56,16 +62,16 @@
     "functions": {
       "total": 65,
       "unmapped": 0,
-      "located": 0,
-      "decompiled": 0,
-      "spec_ready": 65
+      "located": 63,
+      "decompiled": 2,
+      "spec_ready": 0
     },
     "strings": {
       "total": 79,
       "unmapped": 25,
-      "located": 0,
+      "located": 54,
       "decompiled": 0,
-      "spec_ready": 54
+      "spec_ready": 0
     }
   },
   "notes": [

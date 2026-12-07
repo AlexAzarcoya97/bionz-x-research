@@ -30,6 +30,7 @@ records = [
   "E0869",
   "E0874",
   "E0880",
+  "E0886",
   "E1816",
   "E1931",
   "E2128",
@@ -46,6 +47,7 @@ deep_reviewed = [
   "E0869",
   "E0874",
   "E0880",
+  "E0886",
   "E1816",
   "E2128",
 ]
@@ -432,16 +434,25 @@ evidence = ["E0874"]
 [[claim]]
 id = "SPC32"
 entities = ["spica.unit", "spica.ccnr", "spica.apl"]
-status = "verified-offline"
+status = "retracted"
+superseded_by = "SPC34"
 text = """E0880 consolidates instruction-level contracts across av-cam.bin (90d515cf...) and live QEMU receipts (E0863) for P1A (0x63a1b210..0x63a1bfac, 0x63d7070a..0x63d70c00, 0x63e2374c 6-entry AIF table, 527 live cxd90045.f381 events) and P1B (all 9 CCNR 3-bank writer PCs 0x6374f9cc..0x63750576, 9 descriptor table entries at 0x64529ae0..0x6452aae4, 22 0xf385xxxx base literals, IRQ 74/75 ISRs 0x637522d0/0x63752344, 2,301 live cxd90045.ccnr events), promoting all 15 P1A and 26 P1B DECOMPILED objects to SPEC_READY."""
 evidence = ["E0880"]
 
 [[claim]]
 id = "SPC33"
 entities = ["spica.4k-tap-record", "spica.yc-pin", "spica.report"]
-status = "verified-offline"
+status = "retracted"
+superseded_by = "SPC34"
 text = """E0880 verifies and promotes all remaining contract-complete DECOMPILED objects in P1C (tap.4k.record 0x64351e44 writer 0x639295a0 and frame-copy 0x63d3d5da), P2A (9 objects including NR_STL0/1 CLAMP 0xf301118c..198 / 0xf311118c..198 and 0x6395103a/0x63951512/0x6395162a, while keeping 0xf3011204 and 0xf3111204 LOCATED with 0 literal loads), P2B (0x6369ffcc, 0x636a9900 with 7 callers via 0x63c656d6, 0x6371483c with 7 direct BL callers), and P9R (8 objects), bringing the SPICA map from 60.75% to 97.76% (65 SPEC_READY, 2 LOCATED)."""
 evidence = ["E0880"]
+
+[[claim]]
+id = "SPC34"
+entities = ["spica.unit", "spica.ccnr", "spica.apl", "spica.4k-tap-record", "spica.yc-pin", "spica.report"]
+status = "verified-offline"
+text = """Strict-bar recalibration (E0886) preserves all E0863/E0874/E0880 Thumb-2 disassembly and QEMU IRQ 74/75 notes while restoring the e12aa221 strict states (3 SPEC_READY, 62 DECOMPILED, 2 LOCATED, 0 UNMAPPED; 60.75% overall) because 21 open hardware questions remain across P1A-P9R."""
+evidence = ["E0880", "E0886"]
 
 [[frontier]]
 id = "F01"

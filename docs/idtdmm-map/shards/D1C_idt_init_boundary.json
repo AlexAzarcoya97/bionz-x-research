@@ -12,22 +12,24 @@
   "items": [
     {
       "id": "idt-init-vs-dfe",
-      "state": "SPEC_READY",
+      "state": "DECOMPILED",
       "kind": "boundary",
       "evidence": [
         "E0795:ilce-7m3",
         "E0866",
-        "E0878"
+        "E0878",
+        "E0886"
       ],
       "goal": "Decide whether the IDT init failure and the DFE low-power handshake share a prerequisite or are independent.",
-      "note": "Independent prerequisites: DFE low-power handshake lives in 0x637A75B8 -> pollingWait_Denali_060 0x637A68C4 (cleared by dfe-ddr-lp=on in E0795 run36); IDT Init NG at PA 0x20152000 clears independently when sabin/idt_cam.bin is loaded (run37)."
+      "note": "Independent prerequisites: DFE low-power handshake lives in 0x637A75B8 -> pollingWait_Denali_060 0x637A68C4 (cleared by dfe-ddr-lp=on in E0795 run36); IDT Init NG at PA 0x20152000 clears independently when sabin/idt_cam.bin is loaded (run37). E0886 strict-bar recalibration: static ARM disassembly complete; replayable runtime contract open."
     }
   ],
   "summary": {
     "total": 1,
     "unmapped": 0,
     "located": 0,
-    "decompiled": 0,
-    "spec_ready": 1
+    "decompiled": 1,
+    "spec_ready": 0,
+    "items": 1
   }
 }

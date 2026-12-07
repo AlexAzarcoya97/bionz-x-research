@@ -293,6 +293,7 @@
     "unmapped": 0,
     "located": 0,
     "decompiled": 0,
-    "spec_ready": 20
+    "spec_ready": 20,
+    "items": 20
   }
 }

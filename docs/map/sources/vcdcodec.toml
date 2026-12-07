@@ -29,6 +29,7 @@ records = [
   "E0877:vcdcodec-string-xref-callgraph-and-non-avc-decode",
   "E0879:vcdcodec-full-mips32-function-string-decode-and-spec-contracts",
   "E0881:vcdcodec-bk4-sabin-58-container-table-and-spec-consolidation",
+  "E0886",
   "E9566:f01-bitrate-vbv-gop",
 ]
 deep_reviewed = [
@@ -41,6 +42,7 @@ deep_reviewed = [
   "E0877:vcdcodec-string-xref-callgraph-and-non-avc-decode",
   "E0879:vcdcodec-full-mips32-function-string-decode-and-spec-contracts",
   "E0881:vcdcodec-bk4-sabin-58-container-table-and-spec-consolidation",
+  "E0886",
   "E9566:f01-bitrate-vbv-gop",
 ]
 
@@ -432,14 +434,16 @@ evidence = ["E0877"]
 [[claim]]
 id = "VCD35"
 entities = ["vcdcodec.bin", "vcdcodec.mips32le"]
-status = "verified-offline"
+status = "retracted"
+superseded_by = "VCD40"
 text = "Full Capstone MIPS32LE instruction-level decode over all 11,764 candidate functions (1,361,062 words -> 1,331,001 valid instructions, 30,061 invalid/data words) records 4,986 negative addiu $sp,-imm frames, 6,884 jr $ra epilogues, 5,983 JAL callers (15,752 unique edges), 83 MMIO-base functions, and 3,221 string-xref functions, promoting 9,693/11,764 functions and 1,499/1,937 xref-pinned strings to DECOMPILED (conserving totals; 2,071 unverified candidates and 438 unreferenced strings remain UNMAPPED)."
 evidence = ["E0879"]
 
 [[claim]]
 id = "VCD36"
 entities = ["vcdcodec.bin", "vcdcodec.vbb-rx", "vcdcodec.start-param", "vcdcodec.width-align", "vcdcodec.dead-bitdepth-helper", "vcdcodec.reg-input-format", "vcdcodec.reg-output-format", "vcdcodec.reg-downcon"]
-status = "verified-offline"
+status = "retracted"
+superseded_by = "VCD40"
 text = "All 7 contract-verified anchors (start-param, VBB_RX, width-align, dead-bitdepth-helper, reg-input-format, reg-output-format, reg-downcon) and all 12 answered Phase-0 questions (Q-C1A-1..Q-C9R-1) are promoted to SPEC_READY (100.00%) while all 58 SABIN containers remain honestly UNMAPPED (0.00%), advancing #vcdcodec from 29.93% to 54.12%."
 evidence = ["E0879"]
 
@@ -460,9 +464,17 @@ evidence = ["E0881"]
 [[claim]]
 id = "VCD39"
 entities = ["vcdcodec.bin", "vcdcodec.mips32le"]
-status = "verified-offline"
+status = "retracted"
+superseded_by = "VCD40"
 text = "Cross-verifying E0879 receipt.json promotes 9,693/11,764 Capstone-decoded functions (82.40%) and 1,499/1,937 xref-pinned strings (77.39%) from DECOMPILED to SPEC_READY across all 9 shards while preserving 2,071 non-function candidates and 438 unreferenced strings as UNMAPPED, advancing #vcdcodec from 54.12% to 90.20%."
 evidence = ["E0881"]
+
+[[claim]]
+id = "VCD40"
+entities = ["vcdcodec.bin", "vcdcodec.mips32le", "vcdcodec.vbb-rx", "vcdcodec.start-param", "vcdcodec.width-align", "vcdcodec.dead-bitdepth-helper", "vcdcodec.reg-input-format", "vcdcodec.reg-output-format", "vcdcodec.reg-downcon"]
+status = "verified-offline"
+text = "Strict-bar recalibration (E0886) preserves all real E0879 Capstone disassembly (1,331,001 insns, 15,752 JAL edges) and E0881 BK4 0x00bd 58/58 SABIN container addresses + v5 headers, while grading 58 SABIN containers as LOCATED (DSP microcode open), 7 anchors and 12 questions as DECOMPILED, 42 hand-decoded functions as DECOMPILED, and 9,651 automated Capstone functions + 1,499 xref strings as LOCATED (0 SPEC_READY, 33.09% overall)."
+evidence = ["E0879", "E0881", "E0886"]
 
 [[frontier]]
 id = "F01"
