@@ -1,0 +1,168 @@
+{
+  "schema_version": 1,
+  "shard": "X1C_image_icon_atlases",
+  "title": "`uxd\\x07` image and icon atlases",
+  "phase": 1,
+  "summary": "All 8 `uxd\\x07` (`0x07647875`) image/icon atlas containers (`0x1a` namespace) carrying 20-byte image descriptors and `/dev/ldec`-decompressed UI assets.",
+  "owner": "unassigned",
+  "status": "UNMAPPED",
+  "questions": [
+    "How are `flags` (`0xe0000000` / `0xe8000000` / `0x80000000`) and `/dev/ldec` LZ77 vs raw pixel payloads dispatched inside `ResourceManager`?",
+    "Which pixel formats (RGBA4444, indexed LUT, alpha-only) map to each `flags` value?"
+  ],
+  "deliverable": "Verified `uxd\\x07` 20-byte descriptor + pixel/LZ77 payload decoder.",
+  "scope": {
+    "containers": 8,
+    "anchors": 0
+  },
+  "items": {
+    "containers": [
+      {
+        "name": "image_DSC_Entry_Only_169.uxc",
+        "size": 521036,
+        "sha256": "31b1770b43cec18267ee386aa2eac38a274b9189dba07368a7f836c91a262e3b",
+        "magic": "uxd\\x07",
+        "table_mode": 0,
+        "resource_file_id": "0x0065",
+        "entry_count": 264,
+        "valid_entries": 264,
+        "first_res_id": "0x1a0ca000",
+        "state": "LOCATED",
+        "evidence": [
+          "E0857",
+          "map:uxcscn#UXC04",
+          "index:uxcscn_map"
+        ],
+        "note": "20-byte uxd\\x07 image descriptor header decoded; pixel/LZ77 payload pending."
+      },
+      {
+        "name": "image_DSC_Only_169.uxc",
+        "size": 12142684,
+        "sha256": "35897e0409b8deaf9a4ed6a904256840df3da3d078d9e2dcab285a0818e8d98b",
+        "magic": "uxd\\x07",
+        "table_mode": 0,
+        "resource_file_id": "0x0067",
+        "entry_count": 2521,
+        "valid_entries": 2207,
+        "first_res_id": "0x1a0ce000",
+        "state": "LOCATED",
+        "evidence": [
+          "E0857",
+          "map:uxcscn#UXC04",
+          "index:uxcscn_map"
+        ],
+        "note": "20-byte uxd\\x07 image descriptor header decoded; pixel/LZ77 payload pending."
+      },
+      {
+        "name": "image_DSLR_Only_169.uxc",
+        "size": 2743984,
+        "sha256": "ebe8caa9880294296701fe8f12798122bf80e09f40badd799643130d3016fd21",
+        "magic": "uxd\\x07",
+        "table_mode": 0,
+        "resource_file_id": "0x0066",
+        "entry_count": 750,
+        "valid_entries": 676,
+        "first_res_id": "0x1a0cc000",
+        "state": "LOCATED",
+        "evidence": [
+          "E0857",
+          "map:uxcscn#UXC04",
+          "index:uxcscn_map"
+        ],
+        "note": "20-byte uxd\\x07 image descriptor header decoded; pixel/LZ77 payload pending."
+      },
+      {
+        "name": "image_EVF.uxc",
+        "size": 2929504,
+        "sha256": "76e1df60cf627a29926fb4d162643df7227686fba796ab8ceae953f7a32ca4b9",
+        "magic": "uxd\\x07",
+        "table_mode": 0,
+        "resource_file_id": "0x0074",
+        "entry_count": 2145,
+        "valid_entries": 1746,
+        "first_res_id": "0x1a0e8000",
+        "state": "LOCATED",
+        "evidence": [
+          "E0857",
+          "map:uxcscn#UXC04",
+          "index:uxcscn_map"
+        ],
+        "note": "20-byte uxd\\x07 image descriptor header decoded; pixel/LZ77 payload pending."
+      },
+      {
+        "name": "image_Fn_Menu_169.uxc",
+        "size": 148160,
+        "sha256": "3f44e17e3bec9e63a5a5a1bc538fd6e8af06528a818c84be56ffd71932f3d7f0",
+        "magic": "uxd\\x07",
+        "table_mode": 0,
+        "resource_file_id": "0x0031",
+        "entry_count": 37,
+        "valid_entries": 37,
+        "first_res_id": "0x1a062000",
+        "state": "LOCATED",
+        "evidence": [
+          "E0857",
+          "map:uxcscn#UXC04",
+          "index:uxcscn_map"
+        ],
+        "note": "20-byte uxd\\x07 image descriptor header decoded; pixel/LZ77 payload pending."
+      },
+      {
+        "name": "image_Rich_Help_Guide_169.uxc",
+        "size": 4708728,
+        "sha256": "871772efc0cfcf5e48a8bd9585f1f3090dcc6171b50aa384ff468769952e7e2d",
+        "magic": "uxd\\x07",
+        "table_mode": 0,
+        "resource_file_id": "0x006a",
+        "entry_count": 183,
+        "valid_entries": 168,
+        "first_res_id": "0x1a0d4000",
+        "state": "LOCATED",
+        "evidence": [
+          "E0857",
+          "map:uxcscn#UXC04",
+          "index:uxcscn_map"
+        ],
+        "note": "20-byte uxd\\x07 image descriptor header decoded; pixel/LZ77 payload pending."
+      },
+      {
+        "name": "image_cmn_169.uxc",
+        "size": 26227968,
+        "sha256": "1a8f14c7b30ed0878aca2b50047dc5106e8712844c6e2fc3402a7fb50302972c",
+        "magic": "uxd\\x07",
+        "table_mode": 0,
+        "resource_file_id": "0x002e",
+        "entry_count": 7016,
+        "valid_entries": 6550,
+        "first_res_id": "0x1a05c000",
+        "state": "LOCATED",
+        "evidence": [
+          "E0857",
+          "map:uxcscn#UXC04",
+          "index:uxcscn_map"
+        ],
+        "note": "20-byte uxd\\x07 image descriptor header decoded; pixel/LZ77 payload pending."
+      },
+      {
+        "name": "image_cmn_o_direct_169.uxc",
+        "size": 1229312,
+        "sha256": "770e377d7ce5721126d992e1fbbcbaa1eda74e032655d570acfc8db81b232fa8",
+        "magic": "uxd\\x07",
+        "table_mode": 0,
+        "resource_file_id": "0x0082",
+        "entry_count": 2,
+        "valid_entries": 2,
+        "first_res_id": "0x1a104000",
+        "state": "LOCATED",
+        "evidence": [
+          "E0857",
+          "map:uxcscn#UXC04",
+          "index:uxcscn_map"
+        ],
+        "note": "20-byte uxd\\x07 image descriptor header decoded; pixel/LZ77 payload pending."
+      }
+    ],
+    "anchors": []
+  },
+  "notes": []
+}
