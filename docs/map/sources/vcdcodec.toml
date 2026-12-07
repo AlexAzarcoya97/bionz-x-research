@@ -13,7 +13,7 @@ Phase 2B Unicorn replay of that contract. This is a separate MIPS32LE codec CPU,
 ARM av-cam image and not an ARM claim; the only body with a captured image here is the
 ILCE-6400 (CXD90045), with the PXW-Z90 as its CXD90045 sibling."""
 not_covered = """
-Any shard/function map of the 5,445,340-byte image (none exists; 0.00% mapped), bitrate,
+Any shard/function map of the 5,445,340-byte image, bitrate,
 VBV and GOP parameter paths, the IMOLA decoder playback path, the ARM side of the encoder
 start message beyond the shared format values, the QEMU IMOLA model layers, and any
 physical capture. No camera byte was read for this area."""
@@ -31,7 +31,7 @@ id = "vcdcodec.bin"
 kind = "source"
 name = "ILCE-6400 vcd_firmware.bin (codec partition)"
 aliases = ["vcd_firmware.bin", "/usr/codec/vcd_firmware.bin", "IMOLA VCD", "nflasha15 codec", "SW_VER_12_21_31_0"]
-summary = "5,445,340-byte MIPS32LE codec CPU image at 0700_part_image/dev/nflasha15_unpacked/codec/vcd_firmware.bin in the ILCE-6400 (CXD90045) 2.00 extraction, SHA-256 18b06ba8..., the baseline IMOLA VCD; 0.00% of it is mapped."
+summary = "5,445,340-byte MIPS32LE codec CPU image at 0700_part_image/dev/nflasha15_unpacked/codec/vcd_firmware.bin in the ILCE-6400 (CXD90045) 2.00 extraction, SHA-256 18b06ba8..., the baseline IMOLA VCD."
 
 [[entity]]
 id = "vcdcodec.z90-bin"
@@ -193,7 +193,7 @@ title = "Functional shard map of vcd_firmware.bin"
 state = "open"
 entities = ["vcdcodec.bin", "vcdcodec.vbb-rx", "vcdcodec.start-param"]
 evidence = ["E0815:pre-imola-donor-audit"]
-next = "The image is 5,445,340 bytes with no shard map (0.00% mapped) and only the VBB/InputFormat contract statically verified. Import it as MIPS32LE in Ghidra, seed the map with the verified anchors VBB_RX 0x8000e6c0, width align 0x8000e7f8 and the start-parameter path 0x80118c98, then locate the bitrate, VBV and GOP limit setters. The research backlog lists this target's candidate unlocks as 10-bit/4:2:2/bitrate/VBV/GOP limits, the ILCE-6100 3240x2160 abort root cause and non-stub movie encoding; those are candidate work, not verified results."
+next = "The image is 5,445,340 bytes and only the VBB/InputFormat contract is statically verified. Import it as MIPS32LE in Ghidra, seed the map with the verified anchors VBB_RX 0x8000e6c0, width align 0x8000e7f8 and the start-parameter path 0x80118c98, then locate the bitrate, VBV and GOP limit setters."
 
 [[frontier]]
 id = "F02"
