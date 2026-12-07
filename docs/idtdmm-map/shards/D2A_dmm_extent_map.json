@@ -70,12 +70,155 @@
       ],
       "goal": "Confirm the VPH channel 51 buffer extents and their owning root.",
       "note": "Both under root 0005, 0x12C000 each (E0796)."
+    },
+    {
+      "id": "dmm-parse-ilce-6400",
+      "state": "LOCATED",
+      "kind": "parse_matrix",
+      "body": "ILCE-6400 2.00",
+      "evidence": [
+        "E0847"
+      ],
+      "goal": "Record the ILCE-6400 2.00 extent and unit parse matrix: 368 extent headers (1 root + 367 extents), 592 unit rows and 25 root children, with every parser call returning 0 at a full input cursor.",
+      "note": "Original dmm.ko parser run (E0847). Rule bytes take 16 values and ILCE-6400 shares {0x00,0x01,0x02,0x03,0x04,0x05,0x06,0x07,0x08,0x0a,0x0c,0x12,0x18,0x30,0x60,0xc0} with ZV-E10; the root header's own bytes are 00 01 01 01 01 01 00..., so the root does not admit rule 0. Counts are configuration, not allocator state."
+    },
+    {
+      "id": "dmm-parse-zv-1",
+      "state": "LOCATED",
+      "kind": "parse_matrix",
+      "body": "ZV-1 2.01",
+      "evidence": [
+        "E0847"
+      ],
+      "goal": "Record the ZV-1 2.01 extent and unit parse matrix: 363 extent headers (1 root + 362 extents), 605 unit rows and 26 root children, with every parser call returning 0 at a full input cursor.",
+      "note": "Original dmm.ko parser run (E0847). Rule bytes take 16 values; ZV-1 substitutes 0x16 for 0x12 and no body uses both. The root header's own bytes are 00 01 01 01 01 01 00..., so the root does not admit rule 0."
+    },
+    {
+      "id": "dmm-parse-zv-e10",
+      "state": "LOCATED",
+      "kind": "parse_matrix",
+      "body": "ZV-E10 2.03",
+      "evidence": [
+        "E0847"
+      ],
+      "goal": "Record the ZV-E10 2.03 extent and unit parse matrix: 368 extent headers (1 root + 367 extents), 610 unit rows and 25 root children, with every parser call returning 0 at a full input cursor.",
+      "note": "Original dmm.ko parser run (E0847). Rule bytes take 16 values and ZV-E10 shares the ILCE-6400 set; the root header's own bytes are 00 01 01 01 01 01 00..., so the root does not admit rule 0."
+    },
+    {
+      "id": "dmm-parents-ilce-6400",
+      "state": "LOCATED",
+      "kind": "parent_links",
+      "body": "ILCE-6400 2.00",
+      "evidence": [
+        "E0847"
+      ],
+      "goal": "Classify the ILCE-6400 2.00 parent links: 212 header parents and 155 leaf parents, zero unresolved, with root id 0 self-parenting.",
+      "note": "Every extent header is 80 bytes and stores its own id at word[3] and its parent at word[2] (E0847). word[2] = 0xffffffff is the loader's table-end sentinel, not a root marker. An id that names both a header and a leaf keeps the header reading; the 212 such ids are not an ambiguity."
+    },
+    {
+      "id": "dmm-parents-zv-1",
+      "state": "LOCATED",
+      "kind": "parent_links",
+      "body": "ZV-1 2.01",
+      "evidence": [
+        "E0847"
+      ],
+      "goal": "Classify the ZV-1 2.01 parent links: 216 header parents and 146 leaf parents, zero unresolved, with root id 0 self-parenting.",
+      "note": "Word[2]-is-parent reading and the 0xffffffff table-end sentinel are shared with the other bodies (E0847); the 216 ids that name both a header and a leaf keep the header reading."
+    },
+    {
+      "id": "dmm-parents-zv-e10",
+      "state": "LOCATED",
+      "kind": "parent_links",
+      "body": "ZV-E10 2.03",
+      "evidence": [
+        "E0847"
+      ],
+      "goal": "Classify the ZV-E10 2.03 parent links: 212 header parents and 155 leaf parents, zero unresolved, with root id 0 self-parenting.",
+      "note": "Word[2]-is-parent reading and the 0xffffffff table-end sentinel are shared with the other bodies (E0847); the 212 ids that name both a header and a leaf keep the header reading."
+    },
+    {
+      "id": "dmm-closure-ilce-6400",
+      "state": "LOCATED",
+      "kind": "closure",
+      "body": "ILCE-6400 2.00",
+      "evidence": [
+        "E0847"
+      ],
+      "goal": "Close the ILCE-6400 2.00 unit extent references over the parsed filter table: 793 refs yield 1,810 root-terminating chains and 29,258 chain-rule paths at depth 10.",
+      "note": "19 unresolved refs (one each on 19 units) name extent ids absent from the filter table, a config fact rather than a resolver failure; 0 cycles (E0847). These are configured chains, not live allocations."
+    },
+    {
+      "id": "dmm-closure-zv-1",
+      "state": "LOCATED",
+      "kind": "closure",
+      "body": "ZV-1 2.01",
+      "evidence": [
+        "E0847"
+      ],
+      "goal": "Close the ZV-1 2.01 unit extent references over the parsed filter table: 885 refs yield 1,251 root-terminating chains and 26,632 chain-rule paths at depth 13.",
+      "note": "91 unresolved refs over 35 units name extent ids absent from the filter table, and 108 cycle branches keep the resolver fail-closed (E0847). These are configured chains, not live allocations."
+    },
+    {
+      "id": "dmm-closure-zv-e10",
+      "state": "LOCATED",
+      "kind": "closure",
+      "body": "ZV-E10 2.03",
+      "evidence": [
+        "E0847"
+      ],
+      "goal": "Close the ZV-E10 2.03 unit extent references over the parsed filter table: 832 refs yield 1,120 root-terminating chains and 23,853 chain-rule paths at depth 10.",
+      "note": "22 unresolved refs name extent ids absent from the filter table, a config fact rather than a resolver failure; 0 cycles (E0847). These are configured chains, not live allocations."
+    },
+    {
+      "id": "dmm-cycle-zv-1",
+      "state": "LOCATED",
+      "kind": "parent_cycle",
+      "body": "ZV-1 2.01",
+      "evidence": [
+        "E0847"
+      ],
+      "goal": "Establish that the ZV-1 2.01 parent cycles are config data: header 0x22 names parent 0x2AD, leaf 0x2AD is owned by header 0x15 (parent 0x2B2), and leaf 0x2B2 is owned by header 0x14 (parent 0x22).",
+      "note": "All three headers have all 64 rule bytes active (64 active, zero inactive), so the loop is a complete live branch; the resolver fails closed and yields no chain for the affected units, including ZV-1 units 0x280/0x276/0x274 (E0847). The same numeric ids do not cycle on ILCE-6400 or ZV-E10, and no cross-body id equivalence is assumed."
+    },
+    {
+      "id": "dmm-e0b00-shape-ilce-6400",
+      "state": "LOCATED",
+      "kind": "unit_extent",
+      "body": "ILCE-6400 2.00",
+      "evidence": [
+        "E0847"
+      ],
+      "goal": "Map the ILCE-6400 2.00 shape of unit 0xE0B00 (extent 0xE4): header 0xE4 has parent 0x263, one 2 MiB leaf 0x24A and 8 child rows of 0xE4 in header 0x005 (size 0x1000).",
+      "note": "Four chains via 0x263[row 0xC0] -> 0x44C[row 0x8F] under rules 0..5, or 0x44C[row 0x5A] under rules 12 and 13 (E0847). No chain crosses bodies."
+    },
+    {
+      "id": "dmm-e0b00-shape-zv-e10",
+      "state": "LOCATED",
+      "kind": "unit_extent",
+      "body": "ZV-E10 2.03",
+      "evidence": [
+        "E0847"
+      ],
+      "goal": "Map the ZV-E10 2.03 shape of unit 0xE0B00 (extent 0xE4): header 0xE4 has parent 0x263, one 2 MiB leaf 0x24C and 8 child rows of 0xE4 in header 0x006.",
+      "note": "Two chains via 0x44C rows 0x91 and 0x5C under rules 0..5 and 12/13 respectively (E0847). No chain crosses bodies."
+    },
+    {
+      "id": "dmm-e0b00-shape-zv-1",
+      "state": "LOCATED",
+      "kind": "unit_extent",
+      "body": "ZV-1 2.01",
+      "evidence": [
+        "E0847"
+      ],
+      "goal": "Map the ZV-1 2.01 shape of unit 0xE0B00 (extent 0xE4): header 0xE4 has parent 0x266, two 0x20000 leaves 0x41F and 10 child rows of 0xE4 (8 in header 0x006, 2 in header 0x007, size 0x1400).",
+      "note": "Three chains via the 0x266 -> 0x265 -> 0x264 -> 0x263 -> 0x262 climb (E0847). No chain crosses bodies."
     }
   ],
   "summary": {
-    "total": 4,
+    "total": 17,
     "unmapped": 0,
-    "located": 4,
+    "located": 17,
     "decompiled": 0,
     "spec_ready": 0
   }

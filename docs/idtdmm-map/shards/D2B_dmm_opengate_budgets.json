@@ -1216,17 +1216,18 @@
     },
     {
       "id": "dmm-unit-0xe0b00",
-      "state": "UNMAPPED",
+      "state": "LOCATED",
       "kind": "unit",
       "unit": "0xe0b00",
       "extents": [
         "0xe4"
       ],
       "evidence": [
-        "E0035"
+        "E0035",
+        "E0847"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0xe0b00 (extent id(s) 0xe4).",
-      "note": "Unit row measured from DmmConfig.bin; no record pins its address yet."
+      "note": "Unit row measured from DmmConfig.bin; no record pins its address yet. E0847 maps the configured shape per body: ILCE-6400 header 0xE4 has parent 0x263, one 2 MiB leaf 0x24A and 8 child rows in header 0x005 (size 0x1000); ZV-E10 parent 0x263, one 2 MiB leaf 0x24C, 8 rows in header 0x006; ZV-1 parent 0x266, two 0x20000 leaves 0x41F, 10 rows (8 in 0x006, 2 in 0x007, size 0x1400). Chains: four on ILCE-6400 via 0x263[row 0xC0] -> 0x44C[row 0x8F] under rules 0..5 or 0x44C[row 0x5A] under rules 12,13; two on ZV-E10 via 0x44C rows 0x91/0x5C; three on ZV-1 via the 0x266 -> 0x265 -> 0x264 -> 0x263 -> 0x262 climb. No chain crosses bodies."
     },
     {
       "id": "dmm-unit-0x72317",
@@ -4316,10 +4317,11 @@
         "0x32e"
       ],
       "evidence": [
-        "E0146"
+        "E0146",
+        "E0847"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x274 (extent id(s) 0x32e).",
-      "note": "Extent 0x32e, 12 slots of 0x40000; rule 5 (E0146)."
+      "note": "Extent 0x32e, 12 slots of 0x40000; rule 5 (E0146). E0847 closes the chains: ILCE-6400 0x32e[row 0x1e] -> 0x32f[row 0x1c] -> 0x41d[row 0xc] -> 0x4ec[row 0], ZV-E10 0x32e[row 0x20] -> 0x32f[row 0x1e] -> 0x41d[row 0xd] -> 0x4ec[row 0], both under all 64 rules; ZV-1 yields no chain because the extent is inside the 0x22/0x2AD/0x2B2 config cycle."
     },
     {
       "id": "dmm-unit-0x275",
@@ -4344,10 +4346,11 @@
         "0x333"
       ],
       "evidence": [
-        "E0148"
+        "E0148",
+        "E0847"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x276 (extent id(s) 0x333).",
-      "note": "Extent 0x333; rule 5 allocation verified over QUEUE_DMM 0x0061003c (E0148)."
+      "note": "Extent 0x333; rule 5 allocation verified over QUEUE_DMM 0x0061003c (E0148). E0847 closes the chains: ILCE-6400 0x333[row 0x1e] -> 0x32f[row 0x1c] -> 0x41d[row 0xc] -> 0x4ec[row 0], ZV-E10 0x333[row 0x20] -> 0x32f[row 0x1e] -> 0x41d[row 0xd] -> 0x4ec[row 0], both under all 64 rules; ZV-1 yields no chain because the extent is inside the 0x22/0x2AD/0x2B2 config cycle."
     },
     {
       "id": "dmm-unit-0x277",
@@ -4415,10 +4418,11 @@
       ],
       "evidence": [
         "E0035",
-        "E0047"
+        "E0047",
+        "E0847"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x280 (extent id(s) 0x35d).",
-      "note": "Extent 0x35d, 32 MiB under parent 0x21; handle 0x0417 (E0035, E0047)."
+      "note": "Extent 0x35d, 32 MiB under parent 0x21; handle 0x0417 (E0035, E0047). E0847 closes the chains: ILCE-6400 0x35d[row 0xf] -> 0x21 -> 0x2ad[row 0x13] -> 0x2b2[row 0x12] -> 0x22 -> 0x2ae[row 0xc] -> 0x4ec[row 0], ZV-E10 0x35d[row 0xe] -> 0x21 -> 0x32f[row 0x1e] -> 0x41d[row 0xd] -> 0x4ec[row 0], both under all 64 rules; ZV-1 yields no chain because the extent is inside the 0x22/0x2AD/0x2B2 config cycle."
     },
     {
       "id": "dmm-unit-0x284",
@@ -8509,8 +8513,8 @@
   ],
   "summary": {
     "total": 592,
-    "unmapped": 588,
-    "located": 4,
+    "unmapped": 587,
+    "located": 5,
     "decompiled": 0,
     "spec_ready": 0
   }

@@ -90,10 +90,10 @@ map_area = "dmm-idt"
 backlog_area = "#dmm-ko"
 backlog_phrase = "larger Open Gate / 10-bit pools"
 verdict = "partial"
-evidence = ["E0146", "E0147", "E0148"]
-claims = ["DMM04", "DMM06"]
+evidence = ["E0146", "E0147", "E0148", "E0847"]
+claims = ["DMM04", "DMM06", "DMM17", "DMM18", "DMM19"]
 frontiers = ["F03"]
-gap = "The stock rule-5 pool and its 2 MiB/256 KiB allocations are measured, but no larger Open Gate/10-bit pool exists; F03 is candidate-only work."
+gap = "The stock rule-5 pool and its 2 MiB/256 KiB allocations are measured, and E0847 maps and closes three bodies' extent and unit tables with no rule byte outside the 16-value set, but E0847 sizes no larger Open Gate or 10-bit pool and demonstrates no live allocation, so the pool question is not answered (F03, candidate-only)."
 
 [[outcome]]
 id = "U-08"
