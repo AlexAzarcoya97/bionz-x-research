@@ -12,7 +12,7 @@ across the two bodies. The ILCE-6700 (CXD90057) partition sets, their origin (of
 decrypt and the one approved camera read) and their placement for the emulator are summarised
 in docs/A6700_DUMPING_GUIDE.md; that guide is procedure, not evidence."""
 evidence_span = "see record index"
-reviewed = "2026-11-26"
+reviewed = "2026-12-07"
 records = [
   "E0707",
   "E9101",
@@ -26,6 +26,14 @@ records = [
 ]
 deep_reviewed = [
   "E0707",
+  "E0414",
+  "E0415",
+  "E0477",
+  "E0524:reproducible",
+  "E9101",
+  "E9201",
+  "E9202",
+  "E9324",
 ]
 
 [[entity]]
@@ -184,3 +192,24 @@ title = "Refreshing a stored hash to silence a mismatch"
 effect = "A regenerated checksum would hide whether an image or a metadata file changed and destroy the capture's identity."
 rule = "Investigate the mismatch and record it; never rewrite SHA256SUMS, manifest.json or manifest-final.json to make a check pass."
 evidence = ["E0707", "E0524:reproducible"]
+
+[[claim]]
+id = "FWD01"
+entities = ["source.a6400-dump"]
+status = "verified-offline"
+text = "nflashaB0 (4 MiB, 3db81064...) is the EXBL first-stage loader (DGU5 V85.00.03, six 0x40-byte segment records loading at 0xFE040000 + start*512, entry 0xFE047000; 0xCDE0 is part of segment 0 rather than a second header); nflashaB1 is all-zero (bb9f8df6...); nflasha3 (50,331,648 B, cd4178d4...) unpacks to 13 files where 10 match the 8.2.5.7 package and vmlinux.bin, initrd.img, av-cam.bin differ (8.2.6.0)."
+evidence = ["E0414", "E0415"]
+
+[[claim]]
+id = "FWD02"
+entities = ["proc.dump-integrity"]
+status = "verified-offline"
+text = "Thirteen official CXD90045 updaters map to nine distinct kernel symbol sets: ZV-E10/ILCE-7C share one code object (24,356 symbols, 24,347 identical addresses), ILCE-6400/ILCE-6600 share 24,421 symbol names with all 14,401 function addresses identical, and ILCE-6100A/ILCE-7M3/ILCE-7RM4A share a symbol set across three builds; the av-cam.bin command table is a monotone ladder from 285 records (ILCE-6400, ILCE-6100A) to 337 (ZV-E10, ILCE-7C)."
+evidence = ["E0477"]
+
+[[claim]]
+id = "FWD03"
+entities = ["source.a6100-dump"]
+status = "verified-offline"
+text = "In a6100-dump-20261120, /lib/CautionConfig.so has a late mtime (2026-11-19) but is byte-identical to the 2026-11-10 stock pull (md5 a19110bd...); Picture Profile data is present across all six layers and gated at runtime via setPictureProfileValidInfo(bool), and opt-in PP_UNLOCK=1 redirects cmnViewSettingNodeRootSoftSkin (0xc5b5c8 -> 0xc5d530) in nflasha15 to expose Picture Profile in the Soft Skin menu slot in QEMU."
+evidence = ["E9101"]
