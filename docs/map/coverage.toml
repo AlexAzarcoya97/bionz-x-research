@@ -156,10 +156,10 @@ map_area = "libmpr"
 backlog_area = "#libmpr"
 backlog_phrase = "arbitrary-aspect MP4 muxing (`tkhd`/`stsd`)"
 verdict = "partial"
-evidence = ["E0795:a6400-libmpr", "E0803", "E0813:a6400", "E0814", "E9568"]
-claims = ["MPR11", "MPR12", "MPR17", "MPR18", "MPR19"]
+evidence = ["E0795:a6400-libmpr", "E0803", "E0813:a6400", "E0814", "E9568", "E0854"]
+claims = ["MPR11", "MPR12", "MPR17", "MPR18", "MPR19", "MPR26"]
 frontiers = ["F02"]
-gap = "E9568 decodes the +0x7F9580 moov -> mvhd/trak/tkhd box-writer chain, the wire-order fourcc matrix and three reachability negatives, complementing the E0795/E0813/E0814 tkhd/stsd writers and closed-set geometry gates, but no store to the tkhd width/height slots at clip close is identified, so arbitrary-aspect muxing is not achieved (F02)."
+gap = "E9568 decodes the +0x7F9580 box-writer chain and E0854 statically eliminates +0x7F4FF4, +0x82F258, +0x813d9c, and [+0x5c/+0x60/+0x64] stores in 0x7F0000..0x840000, but no clip-close writer populating the tkhd width/height slots is observed without a live qemu-a6400 store-watch, so arbitrary-aspect muxing is not achieved (F02)."
 
 [[outcome]]
 id = "U-14"

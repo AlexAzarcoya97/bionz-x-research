@@ -27,6 +27,7 @@ records = [
   "E9570",
   "E9571",
   "E0848",
+  "E0854",
 ]
 deep_reviewed = [
   "E0795:a6400-libmpr",
@@ -45,6 +46,7 @@ deep_reviewed = [
   "E9570",
   "E9571",
   "E0848",
+  "E0854",
 ]
 
 [[entity]]
@@ -362,12 +364,19 @@ status = "verified-offline"
 text = "MprLibCore::EncOpen runs the same 6-gate order across ILCE-6400 2.00 (+0x87FAB0), ILCE-7M3 4.04 (+0x85DB9C) and ZV-1 2.01 (+0x8A3990), returning 0 on pass or 5 on any failure. Gates 2..4 are identical across all three bodies (Gate 2: {0:0, 1:1, 2:3, 3:2}; Gate 3: 15-entry tbb 0..14; Gate 4: 0->2, 1->3, else 0), while Gate 5 validates 21 discrete u32 selectors where ILCE-6400 2.00 and ZV-1 2.01 accept {0x6..0x400000} and ILCE-7M3 4.04 replaces 0x400000 with 0x1."
 evidence = ["E0848"]
 
+[[claim]]
+id = "MPR26"
+entities = ["libmpr.m2b", "libmpr.tkhd-serializer"]
+status = "verified-offline"
+text = "Static trace of libmpr.so rules out +0x7F4FF4, +0x82F258, and +0x813d9c as tkhd width/height writers: +0x7F4FF4 is a box parser/dispatcher (+0x81be74 -> +0x82f258 -> +0x81be50/+0x81bee8 -> +0x82f410), +0x82F258 is a 'tkhd'/'MTHD' fourcc classifier, and +0x813d9c is a container box allocator (+0x7ffb64, +0x812674). None of the 45 non-stack [+0x5c/+0x60/+0x64] stores in 0x7F0000..0x840000 writes a 16.16 width/height pair, and R_ARM_RELATIVE carries zero pointers to +0x7F4FF4/+0x82F258/+0x837238/+0x836FA4/+0x7F9580."
+evidence = ["E0854"]
+
 [[frontier]]
 id = "F01"
 title = "Tier 1 shard advancement: M2D, M1C, M2B and M2C"
 state = "open"
 entities = ["libmpr.m2d", "libmpr.m1c", "libmpr.m2b", "libmpr.m2c", "libmpr.shard-map"]
-evidence = ["E2747", "E0795:a6400-libmpr", "E0803", "E0813:a6400", "E0814", "E9568", "E9569", "E9570", "E9571", "E0848"]
+evidence = ["E2747", "E0795:a6400-libmpr", "E0803", "E0813:a6400", "E0814", "E9568", "E9569", "E9570", "E9571", "E0848", "E0854"]
 next = "Take the next ungraded item in each Tier 1 shard under the same fail-closed discipline: M2D's remaining encoder-parameter tags and MprLibCore callers, M1C's DFB/CPR buffer and Fsys leaves, M2B's avc1 writer and the remaining tkhd literal sites, and M2C's AVCHD/M2PS strings. Promote an item only with a complete row decode and an original-code replay, and update the shard ledger and dashboard in the same change."
 read_in_result = "Per-item state moves in docs/libmpr-map/shards with the evidence list naming the new record; no maturity change without a complete decode, and no row lowered."
 
@@ -376,8 +385,8 @@ id = "F02"
 title = "Where the tkhd width and height are populated at clip close"
 state = "open"
 entities = ["libmpr.tkhd-serializer", "libmpr.mp4-trak-writer", "libmpr.m2b"]
-evidence = ["E0803", "E0813:a6400", "E0814", "E9568"]
-next = "Store-watch the tkhd payload, the descriptor words +0x5C/+0x60 and the node slots +0x60/+0x64 in qemu-a6400 during a stock XAVC S clip close, then with a 1620x1080 start parameter; identify the populating writer among +0x7F4FF4, +0x82F258 and the +0x837238 callers before proposing any Open Gate table edit."
+evidence = ["E0803", "E0813:a6400", "E0814", "E9568", "E0854"]
+next = "E0854 eliminates +0x7F4FF4, +0x82F258, +0x813d9c, and static [+0x5c/+0x60] stores in 0x7F0000..0x840000. Next: store-watch the tkhd payload, descriptor words +0x5C/+0x60, and node slots +0x60/+0x64 in qemu-a6400 during a stock XAVC S clip close, then with a 1620x1080 start parameter, before proposing any Open Gate table edit."
 hypotheses = [
   "H1: a table keyed by size_id or by the record setting supplies the pair at file close, and a gate B hit alone never reaches it.",
   "H2: the pair is written by the av-cam.bin encoder start reply, so no libmpr.so-only change can widen the container.",

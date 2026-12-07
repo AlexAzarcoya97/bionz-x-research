@@ -3727,7 +3727,8 @@
         "MPR13",
         "MPR17",
         "MPR18",
-        "MPR19"
+        "MPR19",
+        "MPR26"
       ],
       "inactive_claims": []
     },
@@ -3953,7 +3954,8 @@
         "MPR12",
         "MPR13",
         "MPR17",
-        "MPR18"
+        "MPR18",
+        "MPR26"
       ],
       "inactive_claims": []
     },
@@ -20833,6 +20835,27 @@
         "kind": "frontier",
         "id": "F04",
         "file": "0853-vcdcodec-c2c-avc-sps-pps-vui-and-venc-ctrl.md"
+      }
+    ],
+    "E0854": [
+      {
+        "area": "libmpr",
+        "kind": "claim",
+        "id": "MPR26",
+        "file": "0854-libmpr-m2b-tkhd-candidate-trace-and-fixed16-scan.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "libmpr",
+        "kind": "frontier",
+        "id": "F01",
+        "file": "0854-libmpr-m2b-tkhd-candidate-trace-and-fixed16-scan.md"
+      },
+      {
+        "area": "libmpr",
+        "kind": "frontier",
+        "id": "F02",
+        "file": "0854-libmpr-m2b-tkhd-candidate-trace-and-fixed16-scan.md"
       }
     ],
     "E1777": [
@@ -51820,6 +51843,9 @@
     ],
     "0853-vcdcodec-c2c-avc-sps-pps-vui-and-venc-ctrl.md": [
       "vcdcodec"
+    ],
+    "0854-libmpr-m2b-tkhd-candidate-trace-and-fixed16-scan.md": [
+      "libmpr"
     ],
     "1777-avcam-compound-imaging-and-lens-correction.md": [
       "qemu-a6400"
