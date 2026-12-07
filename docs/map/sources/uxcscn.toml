@@ -1,0 +1,133 @@
+# Knowledge-map source: #uxcscn (.uxc / .uxd UI container & scene subsystem).
+# See docs/map/README.md for the schema.
+
+[meta]
+area = "uxcscn"
+title = "BIONZ X .uxc/.uxd UI containers, offset-table parser, and scene records"
+scope = """
+The 228 compiled .uxc/.uxd UI resource and layout containers under
+nflasha15_unpacked/share/app/ (/usr/share/app/), the libObj.so container header and
+offset-table parser (0x0079d4b4..0x0079de00), WidgetLayouter/LayoutConverter entry
+points, and ViewSettingMenu layout bindings. Not covered: CmnViewSettingNode trees
+inside CautionConfig.so (separate menu-logic layer) or full Sugilite P3D/PPF GPU
+shader execution."""
+evidence_span = "see record index"
+reviewed = "2026-12-07"
+records = [
+  "E0511",
+  "E0513",
+  "E0657",
+  "E0857",
+  "E8534",
+  "E8536",
+]
+deep_reviewed = [
+  "E0511",
+  "E0513",
+  "E0657",
+  "E0857",
+  "E8534",
+  "E8536",
+]
+
+[[entity]]
+id = "uxcscn.container-format"
+kind = "source"
+name = "uxc\\x07 and uxd\\x07 binary container format"
+aliases = ["uxc\\x07", "uxd\\x07", "0x07637875", "0x07647875"]
+summary = """Compiled UI resource and scene containers in /usr/share/app/*.uxc.
+ILCE-6400 ships 228 files: 220 'uxc\\x07' (183 scenes, 34 string tables, color_cmn,
+lang_cmn, style_cmn) and 8 'uxd\\x07' (image_* atlases)."""
+
+[[entity]]
+id = "uxcscn.libobj-parser"
+kind = "module"
+name = "libObj.so .uxc/.uxd header and offset-table parser"
+address = "0x0079d4b4"
+aliases = ["0x0079d4b4..0x0079d5c2", "0x0079dd38", "ux::resmgr::ResourceManager"]
+summary = """Thumb-2 container reader in libObj.so (SHA-256 60ffd2b0...) that
+validates 'c' (0x63) vs 'd' (0x64) magic at 0x0079dd38, shifts r0 = file + 8 at
+0x0079ddde, and resolves mode-0, mode-1, and mode-3 offset tables."""
+
+[[entity]]
+id = "uxcscn.resource-tables"
+kind = "source"
+name = "String, color, font-language, and style .uxc tables"
+aliases = ["string_english.uxc", "color_cmn.uxc", "lang_cmn.uxc", "style_cmn.uxc"]
+summary = """Non-scene 'uxc\\x07' resource tables: 34 string_*.uxc (0x1e, UTF-8),
+color_cmn.uxc (0x3a, 8-byte RGBA8888), lang_cmn.uxc (0x36, font names), and
+style_cmn.uxc (0x26, 36-byte style records)."""
+
+[[entity]]
+id = "uxcscn.image-atlases"
+kind = "source"
+name = "uxd\\x07 image and icon atlases"
+aliases = ["image_cmn_169.uxc", "image_EVF.uxc", "image_cmn_o_direct_169.uxc"]
+summary = """8 'uxd\\x07' containers (0x1a namespace) whose valid entries start with
+a 20-byte descriptor (res_id, flags, width, height, uncompressed_size, data_offset)
+backing /dev/ldec decompression and GPU textures."""
+
+[[entity]]
+id = "uxcscn.scene-records"
+kind = "source"
+name = "0x7e scene and layout records"
+aliases = ["viewRootPowerSw.uxc", "LayoutMaster_Menu.uxc", "viewSettingMenu.uxc", "viewmovierecpatch.uxc"]
+summary = """183 'uxc\\x07' scene/layout containers (0x7e namespace) whose entries
+begin with a 64-byte header followed by a variable-length tag/bytecode payload."""
+
+[[claim]]
+id = "UXC01"
+entities = ["uxcscn.container-format"]
+status = "verified-offline"
+text = """ILCE-6400 2.00 nflasha15_unpacked/share/app/ contains 228 .uxc files: 220
+with magic 'uxc\\x07' (0x07637875) and 8 with magic 'uxd\\x07' (0x07647875); 195
+use r0[0]=0x08 (header_size=8, table_mode=0) and 33 use r0[0]=0x0f
+(header_size=12, table_mode=3). Cross-body counts: extracted_a7m3_404 has 251
+(243 uxc + 8 uxd) and extracted_zv1 has 290 (283 uxc + 7 uxd)."""
+evidence = ["E0857"]
+
+[[claim]]
+id = "UXC02"
+entities = ["uxcscn.libobj-parser"]
+status = "verified-offline"
+text = """libObj.so 0x0079dd38 branches on ldrb r3, [r0, #2] between 0x63 ('c' ->
+0x0079dc40 'uxc\\x07') and 0x64 ('d' -> 0x0079dc9c 'uxd\\x07'), then sets r6 = r0 + 8
+at 0x0079ddde. Functions 0x0079d4b4..0x0079d5c2 decode header_size = u8[0] & 0x7c,
+table_mode = u8[0] & 3, data_offset = (u32[1] >> 11) & 0x7ffc, and entry_count =
+u32[1] & 0x1fff across mode 0 (16-bit << 2), mode 1 (32-bit), and mode 3 (mixed
+16/32-bit with u16[r0+8] threshold and 0x8000 extension)."""
+evidence = ["E0513", "E0857"]
+
+[[claim]]
+id = "UXC03"
+entities = ["uxcscn.resource-tables"]
+status = "verified-offline"
+text = """string_english.uxc (375,160 B, mode 3, 5,742 valid / 7,778 slots) stores
+(u32 res_id 0x1e04xxxx, UTF-8 NUL-terminated string) records that resolve 1,365 of
+1,548 CautionConfig.so prop_id=0 setting labels via lower-24-bit ID masking.
+string_canadianfrench.uxc uses table_mode=0 while the other 33 string_*.uxc files
+use table_mode=3."""
+evidence = ["E0513", "E0857"]
+
+[[claim]]
+id = "UXC04"
+entities = ["uxcscn.resource-tables", "uxcscn.image-atlases"]
+status = "verified-offline"
+text = """color_cmn.uxc (312 B, 28/35 valid) stores 8-byte (u32 res_id
+0x3a094000|idx, u32 rgba8888) records; lang_cmn.uxc (1,048 B, 47/47) stores
+(u32 res_id 0x36066000|idx, NUL-terminated font name); style_cmn.uxc (1,864 B,
+59/59) stores 36-byte style records with 0x2607a000|idx. All 8 'uxd\\x07'
+image_*.uxc atlases use mode 0 and start each valid entry with a 20-byte
+descriptor (u32 res_id 0x1a..., u32 flags, u16 w, u16 h, u32 size, u32 data_off)."""
+evidence = ["E0857"]
+
+[[claim]]
+id = "UXC05"
+entities = ["uxcscn.scene-records"]
+status = "verified-offline"
+text = """Scene/layout entries in viewRootPowerSw.uxc (8/13 valid, loaded by
+DefRootView in E0657), LayoutMaster_Menu.uxc (15/15 valid, 640x480 bounds and
+PAS_MenuListTab/PAS_MenuListCategorizedItem IDs), and viewmovierecpatch.uxc (34/109
+valid) begin with a 64-byte header (u32 res_id 0x7e..., 0x02 at +0xc, 0x09 at +0x14,
+0x38 body offset at +0x1c) followed by variable-length tag/bytecode payloads."""
+evidence = ["E0511", "E0657", "E0857"]
