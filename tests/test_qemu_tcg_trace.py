@@ -131,9 +131,9 @@ class QemuTcgTraceUnitTests(unittest.TestCase):
             with patch("tools.research.symbol_index.sys.platform", "darwin"):
                 self.assertEqual(default_index_dir().parts[-3:], ("artifacts", "cache", "symbol-index"))
             with patch("tools.research.symbol_index.sys.platform", "linux"):
-                self.assertEqual(str(default_index_dir()), "/home/administrator/a6400-ghidra-index")
+                self.assertEqual(default_index_dir().as_posix(), "/home/administrator/a6400-ghidra-index")
             with patch.dict(os.environ, {"A6400_SYMBOL_INDEX_DIR": "/tmp/custom-idx"}):
-                self.assertEqual(str(default_index_dir()), "/tmp/custom-idx")
+                self.assertEqual(default_index_dir().as_posix(), "/tmp/custom-idx")
 
 
 @unittest.skipUnless(NATIVE_TCG_AVAILABLE, "Requires WSL/Linux gcc and sony-a6400 QEMU build")
