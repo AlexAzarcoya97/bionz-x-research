@@ -49,7 +49,7 @@ verdict = "partial"
 evidence = ["E0853"]
 claims = ["VCD20", "VCD21"]
 frontiers = ["F04"]
-gap = "E0853 maps header_creator_avc/header_ctrl_avc Annex-B SPS/PPS/SEI framing (0x80070ea8..0x80074aec, NAL type 7 via 0x80074250) and venc_ctrl_avc/venc_hrd_avc encode-control sites (0x8007d7a4 -> 0x80049ba4), while the virtual slot +0x1c SPS/VUI field serializer and slice/macroblock encode loop remain open (F04)."
+gap = "E0853 maps header_creator_avc/header_ctrl_avc Annex-B SPS/PPS/AUD framing (0x80070ea8..0x80074aec, NAL type 7 via 0x80074250) and venc_ctrl_avc/venc_hrd_avc encode-control sites (0x8007d7a4 -> 0x80049ba4), while the virtual slot +0x1c SPS/VUI field serializer and slice/macroblock encode loop remain open (F04)."
 
 [[outcome]]
 id = "U-04"

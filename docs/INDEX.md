@@ -2,7 +2,7 @@
 
 Central navigation map for the Sony BIONZ X (`CXD90045`) universal emulator and reverse-engineering platform.
 
-For subject lookups (an address, symbol, device, or "is E0xxx still valid?") use the [knowledge map](map/README.md) first: `python -m tools.research.knowledge_map query <term>`. All evidence records are indexed across 15 areas; see the area table in the map README.
+For subject lookups (an address, symbol, device, or "is E0xxx still valid?") use the [knowledge map](map/README.md) first: `python -m tools.research.knowledge_map query <term>`. All evidence records are indexed across 31 areas; see the area table in the map README.
 
 ## 1. Architecture & Multi-Device Platform
 
@@ -27,6 +27,10 @@ For subject lookups (an address, symbol, device, or "is E0xxx still valid?") use
 | [VCDCODEC_RESEARCH_MAP.md](VCDCODEC_RESEARCH_MAP.md) | VCD codec CPU (IMOLA, MIPS32LE) static mass research: shards over boot/runtime, exception and ISR tasks, the Imola mailbox IPC, AVCE encoder limits, VBB input format, SPS/PPS/VUI framing and codec containers, with a fail-closed dashboard |
 | [SPICA_RESEARCH_MAP.md](SPICA_RESEARCH_MAP.md) | SPICA/CCNR imaging and display block static mass research: core and CCNR block shards, the dual-stripe split and the YC pin handoff, with a fail-closed dashboard |
 | [IDTDMM_RESEARCH_MAP.md](IDTDMM_RESEARCH_MAP.md) | IDT_CAM and DMM pool static mass research: IDT header/directory, mode geometry and init boundary, DMM extent map, open-gate budgets and handle ABI, with a fail-closed dashboard |
+| [LIBMPR_RESEARCH_MAP.md](LIBMPR_RESEARCH_MAP.md) | `libmpr.so` (`ILCE-6400` 2.00) static mass research: 10 domain shards (`M1A`–`M9R`), ELF ABI/imports/exports/tags/functions, with a fail-closed dashboard |
+| [LIBOBJ_RESEARCH_MAP.md](LIBOBJ_RESEARCH_MAP.md) | `libObj.so` (`ILCE-6400` 2.00) static mass research: 10 domain shards (`O1A`–`O9R`), `DefRootView`, `WidgetLayouter`, `InfMovieEncoder`, with a fail-closed dashboard |
+| [UXCSCN_RESEARCH_MAP.md](UXCSCN_RESEARCH_MAP.md) | `.uxc` / `.uxd` UI scene & resource containers (`#uxcscn`): 7 domain shards (`X1A`–`X9R`) over 228 containers and 12 `libObj.so`/`viewUnified2.so` anchors, with a fail-closed dashboard |
+| [VIEWUNIFIED2_RESEARCH_MAP.md](VIEWUNIFIED2_RESEARCH_MAP.md) | `viewUnified2.so` (`ILCE-6400` 2.00) static mass research: 10 domain shards (`V1A`–`V9R`), panel aspect, Movie REC, and external UI, with a fail-closed dashboard |
 | [DEVELOPERS.md](DEVELOPERS.md) | Developer entry point: quick start, the two emulators, what does not work yet, and where to go next |
 | [REPOSITORY.md](REPOSITORY.md) | Repository layout, module launch paths, and structural CI checks |
 | [LAYOUT_MIGRATION.md](LAYOUT_MIGRATION.md) | 2026-11-28 move to `apps/`, `emulators/`, `research/`: old path to new path, local untracked files |

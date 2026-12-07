@@ -9,10 +9,10 @@
 
 | Metric | Current Count | Source |
 | :--- | :---: | :--- |
-| **Knowledge-Map Areas** | `21` areas (`270` entities, `2,879` active claims, `71` hazards) | [docs/map/README.md](map/README.md) |
+| **Knowledge-Map Areas** | `31` areas (`389` entities, `3,047` active claims, `84` hazards) | [docs/map/README.md](map/README.md) |
 | **Evidence Corpus** | `2,470` total (`2,287` cited, `372` deep-reviewed, **`2,098` waiting deep-review**) | `knowledge_map todo` |
-| **Knowledge-Map Frontiers** | `60` total: **`44` non-done** (`32` open, `8` not-started, `3` blocked-on-user-go, `1` in-progress) | `build_pages_site.collect_site_data()` |
-| **Binary RE Shard Maps** | `7` tracked maps (`5` BIONZ X `a6400` + `1` `ILCE-7M3` `av-cam.bin` + `1` `ILCE-6700` CP, `72` domain shards total) + **`5` greenfield Discord targets at `0%`** | [docs/INDEX.md](INDEX.md) |
+| **Knowledge-Map Frontiers** | `86` total: **`70` non-done** (`70` non-done across 31 areas) | `knowledge_map` |
+| **Binary RE Shard Maps** | `8` tracked maps (`6` BIONZ X `a6400` incl. `#uxcscn` + `1` `ILCE-7M3` `av-cam.bin` + `1` `ILCE-6700` CP, `79` domain shards total) | [docs/INDEX.md](INDEX.md) |
 | **Mapped Camera Bodies** | `11` bodies (`6` in Mod Manager catalog; `13` official updaters profiled) | [src/a6400/mod_manager/catalog.py](../src/a6400/mod_manager/catalog.py) |
 | **Active Design Plans** | `14` plan documents in `docs/plans/` | [docs/plans/](plans/) |
 
@@ -30,11 +30,11 @@ These campaigns are the **highest-volume offline, massively parallelizable work*
 | **`#spica`** (`SPICA`/`CCNR` `0xF3810000`/`0xF3850000`) | **39.18%** | `7` | **Tier 1:** Only spot-checked (`E0602`–`E0605`, `E1816`, `E2128`). Unlocks **4K 3:2 Open Gate `YC_PIN` handoff**, 6K→4K oversampling taps, and video sharpening/CCNR control | [docs/spica-map/](spica-map/) |
 | **`#dmm-ko`** (`dmm.ko`, `DmmConfig.bin` 592 units) | **1.49%** | `7` | **Tier 1:** Only spot-checked (`E0148` Rule 5) or linked in `avcam-map`. Unlocks larger Open Gate / 10-bit pools, RAM-app memory (`mods:F03`), and native UVC buffers | [docs/idtdmm-map/](idtdmm-map/) |
 | **`#idtdmm`** (`IDT_CAM ↔ DMM` pool/rule coupling) | **1.49%** | `7` | **Tier 1:** Unlocks `ERR_DMM 0xe0b00` live-view/capture errors on **`sony-a7m3`** (`E0796`) and **`sony-a7c`**, plus Open Gate pool sizing | [docs/idtdmm-map/](idtdmm-map/) |
-| **`#uxcscn`** (`.uxc` UI scene/screen containers) | **0.00%** | `0` *(greenfield)* | **Tier 3:** Decodes Sony `.uxc` layouts (`viewRootPowerSw.uxc`) for auto-discovered touch rects across bodies (`MenuTouchFull`, `ModsUI`, `AspectGuides`, `LiveColorPad`) | *(no shard map yet)* |
+| **`#uxcscn`** (`.uxc` UI scene/screen containers) | **8.52%** | `7` | **Tier 3:** `228` `.uxc`/`.uxd` containers + `12` parser/layouter anchors (`E0857`); `176` `0x7e` scene payloads remain `UNMAPPED`. Unlocks auto-discovered touch rects across bodies (`MenuTouchFull`, `ModsUI`, `AspectGuides`, `LiveColorPad`) | [docs/uxcscn-map/](uxcscn-map/) |
 | **`#libmpr`** (`libmpr.so`, `ILCE-6400` 2.00) | **30.91%** | `10` | **Tier 1:** `M9R` (`34,848` fns @ `14.62%`), `M2D` (`28.88%`), `M1C` (`33.71%`), `M2C` (`36.23%`); open upstream PR `#1267` adds `[TAG]` data tables | [docs/libmpr-map/](libmpr-map/) |
-| **`#libobj`** (`libObj.so`, `ILCE-6400` 2.00) | **37.94%** | `10` | **Tier 2:** `O9R` (`58,992` fns @ `20.19%`), `O2B` (`28.43%`), `O1A` (`37.18%`), `O2A` (`38.27%`) | [docs/libobj-map/](libobj-map/) |
+| **`#libobj`** (`libObj.so`, `ILCE-6400` 2.00) | **39.90%** | `10` | **Tier 2:** `O9R` (`58,992` fns @ `20.19%`), `O1A` (`61.04%`), `O2B` (`60.00%`), `O2A` (`38.27%`) | [docs/libobj-map/](libobj-map/) |
 | **`cpapp-b.bin`** (`ILCE-6700` CP, BIONZ XR) | **41.31%** | `13` | **Tier 2:** `1,202` `LOCATED` regs (~470 `PIPE` writers), `801` `LOCATED` fns, `260` `LOCATED` tasks, `2,591` unverified regs *(upstream PR `#1262` advances live-state snapshots)* | [docs/A6700_CP_RESEARCH_MAP.md](A6700_CP_RESEARCH_MAP.md) |
-| **`#av-cam`** (`ILCE-7M3` FW 4.04 `av-cam.bin`) | **64.40%** | `10` | **Tier 2:** `57,567` fns (`22,732` LOCATED, `7,703` UNMAPPED), `759` tags (`224` UNMAPPED), `177` MMIO pages *(not wired to Pages/Discord yet)* | [docs/avcam-map-a7m3/](avcam-map-a7m3/) |
+| **`#av-cam`** (`ILCE-7M3` FW 4.04 `av-cam.bin`) | **64.50%** | `10` | **Tier 2:** `57,567` fns (`S1C` `58.75%`, `S2A` `53.56%` via `E0859`), `759` tags, `177` MMIO pages *(not wired to Pages/Discord yet)* | [docs/avcam-map-a7m3/](avcam-map-a7m3/) |
 | **`#viewunified2`** (`viewUnified2.so`, `ILCE-6400`) | **85.31%** | `10` | **Tier 4:** `V9R` (`29,712` fns @ `67.68%`), `V2F` (`66.49%`), `V2A` (`68.39%`), `V1A` (`69.66%`) | [docs/VIEWUNIFIED2_RESEARCH_MAP.md](VIEWUNIFIED2_RESEARCH_MAP.md) |
 | **`#av-cam`** (`ILCE-6400` 2.00 `ORIL` RTOS) | **96.07%** | `10` | **Tier 2/4 (targeted):** `1C` DMM/DMA (`79.48%`), `2B` IMX284/P2S (`83.93%`), `2A` sequencer (`84.44%`), `9R` (`88.77%`) | [docs/AVCAM_RESEARCH_MAP.md](AVCAM_RESEARCH_MAP.md) |
 | **`#def-output`** (DFE Output Path, `av-cam.bin`) | **96.07%** | `9` | **Tier 4:** `O1A` (`94.70%`), `O2D` (`96.82%`), `O9R` (`0.00%` residue) | [docs/DFEOUT_RESEARCH_MAP.md](DFEOUT_RESEARCH_MAP.md) |
@@ -63,15 +63,15 @@ These campaigns are the **highest-volume offline, massively parallelizable work*
 </details>
 
 <details>
-<summary><strong>2. <code>libObj.so</code> (37.94% overall — <code>im.elf</code> controller/encoder/USB/UI bridge)</strong></summary>
+<summary><strong>2. <code>libObj.so</code> (39.90% overall — <code>im.elf</code> controller/encoder/USB/UI bridge)</strong></summary>
 
 | Shard | Title | Maturity | Functions | Exports / Imports / Tags |
 | :--- | :--- | :---: | :---: | :--- |
-| `O1A` | ELF ABI, `.init_array`, OSAL/UIPC & `DefRootView` | 37.18% | 22 | 22 / 95 / 10 |
+| `O1A` | ELF ABI, `.init_array`, OSAL/UIPC & `DefRootView` | 61.04% | 22 | 22 / 95 / 10 |
 | `O1B` | `ux`, `ViewBase`, `InputService` & Layout core | 60.38% | 407 | 409 / 0 / 13 |
 | `O1C` | `GEN_*` widgets & `CmnViewMenuData` | 58.20% | 472 | 472 / 0 / 36 |
 | `O2A` | `ModelCamera`, `M_MEDIA`, `M_REPAIR` & `InfBase` | 38.27% | 188 | 188 / 0 / 19 |
-| `O2B` | `InfMovieEncoder`, `MprAcsr` & Movie/Open Gate | 28.43% | 14 | 14 / 442 / 9 |
+| `O2B` | `InfMovieEncoder`, `MprAcsr` & Movie/Open Gate | 60.00% | 14 | 14 / 442 / 9 |
 | `O2C` | `ObjEffect`, `InfAVEFCT`, `InfDecoder` & Still | 43.74% | 21 | 21 / 0 / 61 |
 | `O2D` | `ObjRenderer`, `ObjDisplay` & `HighlightManager` | 46.06% | 35 | 35 / 59 / 7 |
 | `O2E` | `ObjSpeaker`, `AudioProcessor` & `ObjMixer` | 55.00% | 14 | 14 / 2 / 12 |
@@ -108,17 +108,17 @@ These campaigns are the **highest-volume offline, massively parallelizable work*
 </details>
 
 <details>
-<summary><strong>4. <code>ILCE-7M3</code> <code>av-cam.bin</code> (FW 4.04, 64.40% overall — full-frame <code>IMX410</code> map)</strong></summary>
+<summary><strong>4. <code>ILCE-7M3</code> <code>av-cam.bin</code> (FW 4.04, 64.50% overall — full-frame <code>IMX410</code> map)</strong></summary>
 
 - **Image:** `av-cam.bin` SHA-256 `e1b0f84e...`, ORIL base `0x635c6000`, `322` commands at `0x1173ca0` ([docs/avcam-map-a7m3/avcam_progress.md](avcam-map-a7m3/avcam_progress.md)).
-- **Weighted Metrics:** ABI & boot `74.12%` (`17`), commands `96.02%` (`322`), `[TAG]` subsystems `41.77%` (`759`: `224` UNMAPPED, `16` LOCATED), candidate functions `51.36%` (`57,567`: `7,703` UNMAPPED, `22,732` LOCATED, `8,116` DECOMPILED, `19,016` SPEC_READY), MMIO pages `62.03%` (`177`).
+- **Weighted Metrics:** ABI & boot `74.12%` (`17`), commands `96.02%` (`322`), `[TAG]` subsystems `42.40%` (`759`), candidate functions `51.38%` (`57,567`), MMIO pages `62.03%` (`177`).
 
 | Domain | Title | Maturity | Functions | Commands | Tags | MMIO |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: |
 | `1A` | ORIL boot, RTOS kernel and task scheduler | 52.11% | 59 | 0 | 4 | 36 |
 | `1B` | Linux-LIRO boundary, UIPC/ADF/SDF and command dispatcher | 68.48% | 209 | 322 | 11 | 0 |
-| `1C` | DMM memory map, cache and DMA coherency | 34.38% | 8 | 0 | 3 | 5 |
-| `2A` | Mode sequencer, camera state machine and diagnostics | 30.48% | 27 | 0 | 25 | 0 |
+| `1C` | DMM memory map, cache and DMA coherency | 58.75% | 8 | 0 | 3 | 5 |
+| `2A` | Mode sequencer, camera state machine and diagnostics | 53.56% | 27 | 0 | 25 | 0 |
 | `2B` | Sensor readout timing and P2S | 43.82% | 193 | 0 | 5 | 51 |
 | `2C` | ISP, imaging pipeline and AE/AF/AWB front end | 32.24% | 161 | 0 | 30 | 19 |
 | `2D` | Still/video encoders, RAW develop and AIF DMA | 41.79% | 100 | 0 | 17 | 3 |
@@ -216,12 +216,12 @@ From `./venv/bin/python -m tools.research.knowledge_map todo`, only `l2-kernel-b
 | `storage-sd-backup` | `0 / 22` | `22` | `170 KiB` | Low |
 | `hardware-live` | `15 / 33` | `18` | `194 KiB` | Medium |
 | `wifi-and-remote` | `0 / 18` | `18` | `212 KiB` | Medium |
-| `ghidra-a6700` | `0 / 10` | `10` | `148 KiB` | Low |
-| `firmware-dumps` | `1 / 9` | `8` | `117 KiB` | Low |
-| `usb-emulated` | `44 / 48` | `4` | `43 KiB` | Quick win |
-| `qemu-a7c` | `6 / 8` | `2` | `48 KiB` | Quick win |
-| `a6000-emulator` | `0 / 2` | `2` | `38 KiB` | Quick win |
-| `bionz-xr` | `0 / 1` | `1` | `8 KiB` | Quick win |
+| `ghidra-a6700` | `10 / 10` | `0` | `0 KiB` | Complete (`2026-12-07`) |
+| `firmware-dumps` | `9 / 9` | `0` | `0 KiB` | Complete (`2026-12-07`) |
+| `usb-emulated` | `48 / 48` | `0` | `0 KiB` | Complete (`2026-12-07`) |
+| `qemu-a7c` | `8 / 8` | `0` | `0 KiB` | Complete (`2026-12-07`) |
+| `a6000-emulator` | `2 / 2` | `0` | `0 KiB` | Complete (`2026-12-07`) |
+| `bionz-xr` | `1 / 1` | `0` | `0 KiB` | Complete (`2026-12-07`) |
 
 ---
 

@@ -39,6 +39,12 @@ unassigned file. Each page ends with a record index extracted from the files the
 | SPICA and CCNR imaging/display blocks | [spica.md](spica.md) |
 | DMM pools and the IDT_CAM/DMM coupling | [dmm-idt.md](dmm-idt.md) |
 | libmpr.so: the ILCE-6400 2.00 media-processing library | [libmpr.md](libmpr.md) |
+| libObj.so: the ILCE-6400 2.00 controller/UI/encoder bridge | [libobj.md](libobj.md) |
+| cpapp-b.bin: ILCE-6700 CP static census | [a6700-cp.md](a6700-cp.md) |
+| av-cam.bin: ILCE-6400 2.00 and ILCE-7M3 4.04 ORIL RTOS maps | [avcam.md](avcam.md) |
+| .uxc / .uxd UI scene and resource containers (`#uxcscn`) | [uxcscn.md](uxcscn.md) |
+| viewUnified2.so: ILCE-6400 2.00 UI/aspect/playback library | [viewunified2.md](viewunified2.md) |
+| DFE output path (`Ofmt` / `Mwrap` / `RdcW0` / `IIF` / `MIF`) | [dfeout.md](dfeout.md) |
 
 ## Use
 
