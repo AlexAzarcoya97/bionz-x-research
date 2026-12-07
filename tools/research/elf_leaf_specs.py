@@ -688,6 +688,18 @@ ENTRY_WITNESS_SHA256 = {
     "libmpr": "6cc4b69d3e30e0acb261eef92ee067ee464c66c5b5c1bd18404836b362659ba0",
     "libobj": "8e7df8b14ef6f56414a8f40c6b543da642242cd40ae90032b730b1caf55bc9b9",
 }
+#: Ledger of the E2758 rows: E2757's rule with the cited set narrowed to repository text
+#: that names the library. Counted into ``located`` after the E2757 rows.
+ENTRY_WITNESS_CITED_LEDGER = "entry-witness-located-cited.jsonl"
+ENTRY_WITNESS_CITED_SHA256 = {
+    "libmpr": "a8550f042890107678a57684d6c2be3de02d2a4f73cf7e042a7821df156ea74e",
+    "libobj": "5417a02cc214c37527190d6588b3d181639f75875fb18452820f6700bbe9b811",
+}
+#: ``record -> (ledger file, pinned SHA-256 by library)`` of the entry-witness records.
+ENTRY_WITNESS_LEDGERS = {
+    "E2757": (ENTRY_WITNESS_LEDGER, ENTRY_WITNESS_SHA256),
+    "E2758": (ENTRY_WITNESS_CITED_LEDGER, ENTRY_WITNESS_CITED_SHA256),
+}
 #: Short on purpose: it is repeated on every ledger line (tracked files stay under 2 MiB).
 INTERNAL_METHOD = "E1966 leaf method from the row entry, Unicorn replay of the original bytes"
 #: Code addresses written in repository text: ``0x`` and 1-8 hex digits, a bare
@@ -1015,25 +1027,37 @@ def tail_witness_rows(map_dir: Path, pins: dict[str, str] | None = None) -> Coun
     return rows
 
 
-def entry_witness_rows(map_dir: Path, pins: dict[str, str] | None = None) -> Counter:
-    """Rows per shard that E2757 counts out of ``unmapped`` into ``located``.
+def entry_witness_record_rows(map_dir: Path, record: str,
+                              pins: dict[str, str] | None = None) -> Counter:
+    """Rows per shard that one entry-witness record (E2757 or E2758) counts into ``located``.
 
-    Read from ``ENTRY_WITNESS_LEDGER``; empty when the map has none. The ledger must hash
-    (LF line ends) to a pinned SHA-256 (``ENTRY_WITNESS_SHA256``, or ``pins``); any other
-    file is refused. Its first line is a header; each later line is ``[va, witness, shard]``.
+    Read from the record's ledger (``ENTRY_WITNESS_LEDGERS``); empty when the map has none.
+    The ledger must hash (LF line ends) to one of the record's pinned SHA-256 values (or
+    ``pins``); any other file is refused. Its first line is a header; each later line is
+    ``[va, witness, shard]``.
     """
+    name, pinned = ENTRY_WITNESS_LEDGERS[record]
     rows: Counter = Counter()
-    path = Path(map_dir) / ENTRY_WITNESS_LEDGER
+    path = Path(map_dir) / name
     if not path.is_file():
         return rows
     raw = path.read_bytes()
     digest = hashlib.sha256(raw.replace(b"\r\n", b"\n")).hexdigest()
-    if digest not in set((ENTRY_WITNESS_SHA256 if pins is None else pins).values()):
-        raise SystemExit(f"{path}: SHA-256 {digest} is not a pinned E2757 ledger")
+    if digest not in set((pinned if pins is None else pins).values()):
+        raise SystemExit(f"{path}: SHA-256 {digest} is not a pinned {record} ledger")
     for text in raw.decode("utf-8").splitlines()[1:]:
         if text.strip():
             rows[json.loads(text)[2]] += 1
     return rows
+
+
+def entry_witness_rows(map_dir: Path, pins: dict[str, str] | None = None) -> Counter:
+    """Rows per shard that E2757 and E2758 count out of ``unmapped`` into ``located``.
+
+    ``pins`` replaces the E2757 pins only (tests); E2758's ledger keeps its own.
+    """
+    return (entry_witness_record_rows(map_dir, "E2757", pins)
+            + entry_witness_record_rows(map_dir, "E2758"))
 
 
 def apply_internal(map_dir: Path, database: Path,
