@@ -226,13 +226,13 @@ STATUS_SNAPSHOT = StatusSnapshot(
         date="2026-12-06",
         title="libmpr.so M1C handle list, MprFileIf dispatch, 22-slot forwarder table, and Tier 1 RE shards",
         demonstrated=(
-            "Tier 1 offline RE mapping expanded across four areas: libmpr.so M2B/M2C/M2D/M1C shards (E9568-E9571, plus 3-body M2D encoder matrix E0848), "
-            "vcdcodec C2E rate/HRD-VBV/GOP setters (E9566) & VBB width-align/avce audit (E0850), spica YC_PIN callers, 4K tap boundary & P1A/P1B APL consumers "
-            "(E0845-E0846, E0851), and DMM/IDT_CAM per-body matrix, 68-slot idt_cam.bin decode & Rule-0/Rule-5 budgets (E0847, E0849, E0852), plus ILCE-6700 co-sim OSD (E9551)."
+            "Tier 1 offline RE mapping expanded across four areas: libmpr.so M2B/M2C/M2D/M1C shards (E9568-E9571, plus 3-body M2D/Gate-6 matrix E0848/E0855 & tkhd trace E0854), "
+            "vcdcodec C2E rate/HRD-VBV/GOP setters (E9566), VBB width-align (E0850) & C2C AVC SPS/PPS/SEI framing (E0853), spica YC_PIN/4K tap boundary & P1A/P1B APL/CCNR "
+            "tables (E0845-E0846, E0851, E0856), and DMM/IDT_CAM matrix, 68-slot idt_cam.bin & Rule-0/Rule-5 budgets (E0847, E0849, E0852), plus ILCE-6700 co-sim OSD (E9551)."
         ),
         boundary=(
             "Offline static disassembly, Unicorn table parses, and QEMU contracts; no camera, USB, SD, or /dev/mem access. Claim coverage is tracked fail-closed in "
-            "docs/map/coverage.toml (0 delivered, 12 partial, 2 untouched across 14 Tier 1 outcomes); ILCE-6700 AP UI still stalls in process_power_on (E9553)."
+            "docs/map/coverage.toml (0 delivered, 13 partial, 1 untouched across 14 Tier 1 outcomes); ILCE-6700 AP UI still stalls in process_power_on (E9553)."
         ),
         tier="OFFLINE RE + PACKAGED QEMU (TECHNICAL CONTRACT)",
     ),
