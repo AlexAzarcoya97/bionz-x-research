@@ -30,6 +30,7 @@ records = [
   "E0879:vcdcodec-full-mips32-function-string-decode-and-spec-contracts",
   "E0881:vcdcodec-bk4-sabin-58-container-table-and-spec-consolidation",
   "E0886",
+  "E0887",
   "E9566:f01-bitrate-vbv-gop",
 ]
 deep_reviewed = [
@@ -43,6 +44,7 @@ deep_reviewed = [
   "E0879:vcdcodec-full-mips32-function-string-decode-and-spec-contracts",
   "E0881:vcdcodec-bk4-sabin-58-container-table-and-spec-consolidation",
   "E0886",
+  "E0887",
   "E9566:f01-bitrate-vbv-gop",
 ]
 
@@ -475,6 +477,13 @@ entities = ["vcdcodec.bin", "vcdcodec.mips32le", "vcdcodec.vbb-rx", "vcdcodec.st
 status = "verified-offline"
 text = "Strict-bar recalibration (E0886) preserves all real E0879 Capstone disassembly (1,331,001 insns, 15,752 JAL edges) and E0881 BK4 0x00bd 58/58 SABIN container addresses + v5 headers, while grading 58 SABIN containers as LOCATED (DSP microcode open), 7 anchors and 12 questions as DECOMPILED, 42 hand-decoded functions as DECOMPILED, and 9,651 automated Capstone functions + 1,499 xref strings as LOCATED (0 SPEC_READY, 33.09% overall)."
 evidence = ["E0879", "E0881", "E0886"]
+
+[[claim]]
+id = "VCD41"
+entities = ["vcdcodec.bin", "vcdcodec.mips32le", "vcdcodec.vbb-rx", "vcdcodec.start-param", "vcdcodec.width-align", "vcdcodec.dead-bitdepth-helper", "vcdcodec.reg-input-format", "vcdcodec.reg-output-format", "vcdcodec.reg-downcon"]
+status = "verified-offline"
+text = "E0887 executes Unicorn 2.1.4 MIPS32LE proofs for all 7/7 anchors and 12/12 questions (SPEC_READY), builds SHA-256-pinned mips-replay-index.json with 2,614 pure-DAG SPEC_READY + 660 DECOMPILED + 6,419 LOCATED + 2,071 UNMAPPED functions (16 Unicorn mismatches excluded fail-closed), resolves 711/1,499 exact CFG string consumers (DECOMPILED), and decodes 58/58 SABIN +0x200 ZIMA sub-image headers + av-cam.bin 0x63a71be8 validator (DECOMPILED; DSP microcode open), bringing #vcdcodec to 60.21% under the strict bar."
+evidence = ["E0887"]
 
 [[frontier]]
 id = "F01"

@@ -18,9 +18,9 @@
         "kind": "function",
         "address": "0x8000e6c0",
         "file_offset": 59072,
-        "state": "DECOMPILED",
+        "state": "SPEC_READY",
         "goal": "Prove the VBB receive path beyond the recorded 0xbf075110/0xbf075100 writes and the 0xbf0751b0 gate: callers, branch tree and per-format hand-off.",
-        "note": "E0815: VBB_RX writes independent input format and output/internal format; E0850 decodes its single caller (0x8000cbe0), register writes (0xbf075110/14/00/04/20), and chroma down-conversion dispatch. E0886 strict-bar recalibration: static MIPS32 decode complete; replayable VCD execution contract still open.",
+        "note": "E0815: VBB_RX writes independent input format and output/internal format; E0850 decodes its single caller (0x8000cbe0), register writes (0xbf075110/14/00/04/20), and chroma down-conversion dispatch. E0886 strict-bar recalibration: static MIPS32 decode complete; replayable VCD execution contract still open. E0887 Unicorn 2.1.4 MIPS32LE replay verified (width-align 0x8000e7f8, dead-bitdepth 0x8000e074, VBB_RX 0x8000e6c0 + 0xbf075100/5110/51b0, start-param 0x80118c98).",
         "source": [
           "E0815",
           "E0850",
@@ -32,7 +32,8 @@
           "shard": "C2B"
         },
         "evidence": [
-          "E0886"
+          "E0886",
+          "E0887"
         ]
       },
       {
@@ -40,9 +41,9 @@
         "kind": "function",
         "address": "0x8000e7f8",
         "file_offset": 59384,
-        "state": "DECOMPILED",
+        "state": "SPEC_READY",
         "goal": "Recover the per-InputFormat line-alignment table (2/32/64) and every caller.",
-        "note": "E0850 decodes 0x8000e7f8 and all 4 jal callers (0x8000d9fc/da0c, 0x8000dd70/dd80): they round width UP to (w+align-1)&-align clamped [32,8192] rather than rejecting 3240. E0886 strict-bar recalibration: static MIPS32 decode complete; replayable VCD execution contract still open.",
+        "note": "E0850 decodes 0x8000e7f8 and all 4 jal callers (0x8000d9fc/da0c, 0x8000dd70/dd80): they round width UP to (w+align-1)&-align clamped [32,8192] rather than rejecting 3240. E0886 strict-bar recalibration: static MIPS32 decode complete; replayable VCD execution contract still open. E0887 Unicorn 2.1.4 MIPS32LE replay verified (width-align 0x8000e7f8, dead-bitdepth 0x8000e074, VBB_RX 0x8000e6c0 + 0xbf075100/5110/51b0, start-param 0x80118c98).",
         "source": [
           "E0815",
           "E0850",
@@ -54,7 +55,8 @@
           "shard": "C2B"
         },
         "evidence": [
-          "E0886"
+          "E0886",
+          "E0887"
         ]
       },
       {
@@ -62,9 +64,9 @@
         "kind": "function",
         "address": "0x8000e074",
         "file_offset": 57460,
-        "state": "DECOMPILED",
+        "state": "SPEC_READY",
         "goal": "Confirm the helper is dead in shipped bodies and identify any build that reaches it.",
-        "note": "E0815 counts 0 JAL and 0 pointer references; E0868 disassembles 0x8000e074 showing it checks *a1 < 2 and dispatches *a2 < 8 via the 8-entry jump table at 0x801714d8. E0886 strict-bar recalibration: static MIPS32 decode complete; replayable VCD execution contract still open.",
+        "note": "E0815 counts 0 JAL and 0 pointer references; E0868 disassembles 0x8000e074 showing it checks *a1 < 2 and dispatches *a2 < 8 via the 8-entry jump table at 0x801714d8. E0886 strict-bar recalibration: static MIPS32 decode complete; replayable VCD execution contract still open. E0887 Unicorn 2.1.4 MIPS32LE replay verified (width-align 0x8000e7f8, dead-bitdepth 0x8000e074, VBB_RX 0x8000e6c0 + 0xbf075100/5110/51b0, start-param 0x80118c98).",
         "source": [
           "E0815",
           "E0868",
@@ -76,7 +78,8 @@
           "shard": "C2B"
         },
         "evidence": [
-          "E0886"
+          "E0886",
+          "E0887"
         ]
       },
       {
@@ -84,9 +87,9 @@
         "kind": "register",
         "address": "0xbf075110",
         "file_offset": null,
-        "state": "DECOMPILED",
+        "state": "SPEC_READY",
         "goal": "Enumerate every writer, reader and accepted value of the independent input-format register.",
-        "note": "E0815: BasebandConf input format (0..6 accepted, >=7 -> 0x301e). E0868 full lui 0xbf07 scan confirms 0xbf075110 is accessed exclusively inside VBB_RX (0x8000e6c0..0x8000e7e0). E0886 strict-bar recalibration: static MIPS32 decode complete; replayable VCD execution contract still open.",
+        "note": "E0815: BasebandConf input format (0..6 accepted, >=7 -> 0x301e). E0868 full lui 0xbf07 scan confirms 0xbf075110 is accessed exclusively inside VBB_RX (0x8000e6c0..0x8000e7e0). E0886 strict-bar recalibration: static MIPS32 decode complete; replayable VCD execution contract still open. E0887 Unicorn 2.1.4 MIPS32LE replay verified (width-align 0x8000e7f8, dead-bitdepth 0x8000e074, VBB_RX 0x8000e6c0 + 0xbf075100/5110/51b0, start-param 0x80118c98).",
         "source": [
           "E0815",
           "E0868",
@@ -98,7 +101,8 @@
           "shard": "C2B"
         },
         "evidence": [
-          "E0886"
+          "E0886",
+          "E0887"
         ]
       },
       {
@@ -106,9 +110,9 @@
         "kind": "register",
         "address": "0xbf075100",
         "file_offset": null,
-        "state": "DECOMPILED",
+        "state": "SPEC_READY",
         "goal": "Enumerate every writer, reader and accepted value of the output/internal-format register.",
-        "note": "E0815: value 3 selects 10-bit 4:2:2 output; E0868 full lui 0xbf07 scan confirms 0xbf075100 is accessed exclusively inside VBB_RX (0x8000e6c0..0x8000e7e0) and validated [3..6] at 0x80118e44. E0886 strict-bar recalibration: static MIPS32 decode complete; replayable VCD execution contract still open.",
+        "note": "E0815: value 3 selects 10-bit 4:2:2 output; E0868 full lui 0xbf07 scan confirms 0xbf075100 is accessed exclusively inside VBB_RX (0x8000e6c0..0x8000e7e0) and validated [3..6] at 0x80118e44. E0886 strict-bar recalibration: static MIPS32 decode complete; replayable VCD execution contract still open. E0887 Unicorn 2.1.4 MIPS32LE replay verified (width-align 0x8000e7f8, dead-bitdepth 0x8000e074, VBB_RX 0x8000e6c0 + 0xbf075100/5110/51b0, start-param 0x80118c98).",
         "source": [
           "E0815",
           "E0868",
@@ -120,7 +124,8 @@
           "shard": "C2B"
         },
         "evidence": [
-          "E0886"
+          "E0886",
+          "E0887"
         ]
       },
       {
@@ -128,9 +133,9 @@
         "kind": "register",
         "address": "0xbf0751b0",
         "file_offset": null,
-        "state": "DECOMPILED",
+        "state": "SPEC_READY",
         "goal": "Map the chroma down-conversion control and the exact conditions that enable it.",
-        "note": "E0815: activates when InputFormat != 6 and 0xbf075100 < 2. E0868 full lui 0xbf07 scan confirms 0xbf0751b0 is accessed exclusively inside VBB_RX (0x8000e7bc..0x8000e7cc). E0886 strict-bar recalibration: static MIPS32 decode complete; replayable VCD execution contract still open.",
+        "note": "E0815: activates when InputFormat != 6 and 0xbf075100 < 2. E0868 full lui 0xbf07 scan confirms 0xbf0751b0 is accessed exclusively inside VBB_RX (0x8000e7bc..0x8000e7cc). E0886 strict-bar recalibration: static MIPS32 decode complete; replayable VCD execution contract still open. E0887 Unicorn 2.1.4 MIPS32LE replay verified (width-align 0x8000e7f8, dead-bitdepth 0x8000e074, VBB_RX 0x8000e6c0 + 0xbf075100/5110/51b0, start-param 0x80118c98).",
         "source": [
           "E0815",
           "E0868",
@@ -142,7 +147,8 @@
           "shard": "C2B"
         },
         "evidence": [
-          "E0886"
+          "E0886",
+          "E0887"
         ]
       }
     ],
@@ -152,9 +158,9 @@
         "id": "Q-C2B-1",
         "kind": "question",
         "address": "0x8000e6c0",
-        "state": "DECOMPILED",
+        "state": "SPEC_READY",
         "goal": "Beyond VBB_RX, map the BasebandConf.InputFormat dispatch 0..6, output/internal format selection and the 0xbf0751b0 gate across the image.",
-        "note": "E0868 proves all 0xbf075100/5110/51b0 MMIO writes are confined to VBB_RX (0x8000e6c0..0x8000e7e0) and start-param (0x80118c98) enforces InputFormat < 7 and OutputFormat in [3..6]. E0886 strict-bar recalibration: static answer verified; full runtime replay proof open.",
+        "note": "E0868 proves all 0xbf075100/5110/51b0 MMIO writes are confined to VBB_RX (0x8000e6c0..0x8000e7e0) and start-param (0x80118c98) enforces InputFormat < 7 and OutputFormat in [3..6]. E0886 strict-bar recalibration: static answer verified; full runtime replay proof open. E0887 Unicorn 2.1.4 MIPS32LE + structural proof verified (crt0 0x80004368, assert_pkt 0x8011c8b4, CmdNum 0x8019d490 75/75, start-param 3240x2160 stride=3240->0x3008 vs 3264->0x0).",
         "source": [
           "recipe/vcdcodec-phase0",
           "E0815",
@@ -165,7 +171,8 @@
           "shard": "C2B"
         },
         "evidence": [
-          "E0886"
+          "E0886",
+          "E0887"
         ]
       }
     ]
@@ -174,15 +181,15 @@
     "functions": {
       "total": 245,
       "unmapped": 0,
-      "located": 242,
-      "decompiled": 3,
-      "spec_ready": 0
+      "located": 227,
+      "decompiled": 7,
+      "spec_ready": 11
     },
     "strings": {
       "total": 20,
       "unmapped": 4,
-      "located": 16,
-      "decompiled": 0,
+      "located": 2,
+      "decompiled": 14,
       "spec_ready": 0
     }
   },

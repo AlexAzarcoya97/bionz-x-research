@@ -27,7 +27,7 @@ verdict = "partial"
 evidence = ["E0815", "E9566:f01-bitrate-vbv-gop", "E0862", "E0868", "E0873", "E0877", "E0879", "E0881"]
 claims = ["VCD03", "VCD06", "VCD07", "VCD10", "VCD11", "VCD12", "VCD13", "VCD14", "VCD15", "VCD16", "VCD17", "VCD22", "VCD25", "VCD27", "VCD28", "VCD30", "VCD32", "VCD33", "VCD34", "VCD35", "VCD36", "VCD37", "VCD38", "VCD39"]
 frontiers = ["F01"]
-gap = "E9566, E0862, E0868, E0873, E0877, E0879, E0881, and E0886 decode the rate ladder, HRD 90 kHz units, enc_start_param, VBB_RX, 58/58 SABIN containers (BK4 0x00bd, LOCATED), 42 DECOMPILED + 9,651 LOCATED fns, and 1,499 LOCATED strings (vcdcodec 33.09% strict-bar), leaving the +5 selector range (F01) and 10-bit InputFormat producer (VCD10) open."
+gap = "E9566, E0862, E0868, E0873, E0877, E0879, E0881, E0886, and E0887 prove 7/7 anchors + 12/12 questions + 2,614 pure-DAG fns in Unicorn 2.1.4 MIPS32LE, 660 DECOMPILED fns, 711 DECOMPILED string consumers, and 58/58 SABIN sub-image headers (vcdcodec 60.21% strict-bar), leaving the +5 selector range (F01) and 10-bit InputFormat producer (VCD10) open."
 
 [[outcome]]
 id = "U-02"
@@ -38,7 +38,7 @@ verdict = "partial"
 evidence = ["E0850", "E0862", "E0868", "E0873", "E0877", "E0879", "E0881"]
 claims = ["VCD06", "VCD18", "VCD23", "VCD26", "VCD28", "VCD32", "VCD33", "VCD35", "VCD37", "VCD38", "VCD39"]
 frontiers = ["F03"]
-gap = "E0850, E0862, E0868, E0873, E0877, E0879, E0881, and E0886 prove VBB/start-param stride, SPS/VUI framing, 58/58 SABIN containers (BK4 0x00bd, LOCATED), and 42 DECOMPILED + 9,651 LOCATED fns (vcdcodec 33.09% strict-bar), leaving ARM stride on ILCE-6100 dump open (F03)."
+gap = "E0850, E0862, E0868, E0873, E0877, E0879, E0881, E0886, and E0887 prove start-param 0x80118c98 (3240x2160 stride 3240->0x3008 vs 3264->0x0) in Unicorn 2.1.4 MIPS32LE, 58/58 SABIN sub-image headers, and 2,614 SPEC_READY + 660 DECOMPILED fns (vcdcodec 60.21% strict-bar), leaving ARM stride on ILCE-6100 dump open (F03)."
 
 [[outcome]]
 id = "U-03"
@@ -49,7 +49,7 @@ verdict = "partial"
 evidence = ["E0853", "E0862", "E0868", "E0873", "E0877", "E0879", "E0881"]
 claims = ["VCD20", "VCD21", "VCD24", "VCD25", "VCD27", "VCD28", "VCD29", "VCD30", "VCD31", "VCD32", "VCD33", "VCD34", "VCD35", "VCD36", "VCD37", "VCD38", "VCD39"]
 frontiers = ["F04"]
-gap = "E0853, E0862, E0868, E0873, E0877, E0879, E0881, and E0886 decode 7/7 anchors and 12/12 questions (DECOMPILED), 58/58 SABIN containers (BK4 0x00bd, LOCATED), and 42 DECOMPILED + 9,651 LOCATED fns + 1,499 LOCATED strings (vcdcodec 33.09% strict-bar), while live MIPS32 execution and ZIMA DSP microcode remain unmodelled (F04)."
+gap = "E0853, E0862, E0868, E0873, E0877, E0879, E0881, E0886, and E0887 prove 7/7 anchors, 12/12 questions, 2,614 SPEC_READY + 660 DECOMPILED fns in Unicorn 2.1.4 MIPS32LE, 711 DECOMPILED strings, and 58/58 SABIN sub-image headers (vcdcodec 60.21% strict-bar), while live QEMU MIPS32 execution and ZIMA DSP microcode remain unmodelled (F04)."
 
 [[outcome]]
 id = "U-04"

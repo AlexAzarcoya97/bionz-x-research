@@ -9494,7 +9494,8 @@
         "VCD34",
         "VCD37",
         "VCD38",
-        "VCD40"
+        "VCD40",
+        "VCD41"
       ],
       "inactive_claims": [
         "VCD35",
@@ -9536,7 +9537,8 @@
         "VCD30",
         "VCD33",
         "VCD34",
-        "VCD40"
+        "VCD40",
+        "VCD41"
       ],
       "inactive_claims": [
         "VCD35",
@@ -9557,7 +9559,8 @@
         "VCD03",
         "VCD19",
         "VCD27",
-        "VCD40"
+        "VCD40",
+        "VCD41"
       ],
       "inactive_claims": [
         "VCD36"
@@ -9578,7 +9581,8 @@
         "VCD05",
         "VCD07",
         "VCD27",
-        "VCD40"
+        "VCD40",
+        "VCD41"
       ],
       "inactive_claims": [
         "VCD36"
@@ -9597,7 +9601,8 @@
       "active_claims": [
         "VCD03",
         "VCD27",
-        "VCD40"
+        "VCD40",
+        "VCD41"
       ],
       "inactive_claims": [
         "VCD36"
@@ -9615,7 +9620,8 @@
       "anchor": "vcdcodec.md#vcdcodec-reg-downcon",
       "active_claims": [
         "VCD03",
-        "VCD40"
+        "VCD40",
+        "VCD41"
       ],
       "inactive_claims": [
         "VCD36"
@@ -9635,7 +9641,8 @@
         "VCD18",
         "VCD23",
         "VCD26",
-        "VCD40"
+        "VCD40",
+        "VCD41"
       ],
       "inactive_claims": [
         "VCD36"
@@ -9652,7 +9659,8 @@
       "anchor": "vcdcodec.md#vcdcodec-dead-bitdepth-helper",
       "active_claims": [
         "VCD04",
-        "VCD40"
+        "VCD40",
+        "VCD41"
       ],
       "inactive_claims": [
         "VCD36"
@@ -9677,7 +9685,8 @@
         "VCD28",
         "VCD30",
         "VCD32",
-        "VCD40"
+        "VCD40",
+        "VCD41"
       ],
       "inactive_claims": [
         "VCD36"
@@ -23172,6 +23181,15 @@
         "kind": "claim",
         "id": "VCD40",
         "file": "0886-tier1-strict-bar-grade-recalibration.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E0887": [
+      {
+        "area": "vcdcodec",
+        "kind": "claim",
+        "id": "VCD41",
+        "file": "0887-vcdcodec-mips32-unicorn-replay-ledger-and-sabin-subimage-decode.md",
         "status": "verified-offline"
       }
     ],
@@ -55652,6 +55670,9 @@
       "dmm-idt",
       "libmpr",
       "spica",
+      "vcdcodec"
+    ],
+    "0887-vcdcodec-mips32-unicorn-replay-ledger-and-sabin-subimage-decode.md": [
       "vcdcodec"
     ],
     "1777-avcam-compound-imaging-and-lens-correction.md": [

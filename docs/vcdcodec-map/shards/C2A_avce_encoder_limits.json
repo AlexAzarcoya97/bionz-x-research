@@ -20,9 +20,9 @@
         "header_name": "ZMAVCEPP0x00",
         "size": 228228,
         "address": "0x62f2c284",
-        "state": "LOCATED",
+        "state": "DECOMPILED",
         "goal": "Determine what this SABIN container implements and its command/data contract.",
-        "note": "SABIN v5 container (tag ZMAVCEPP0x00, hdr 0x200, 2 sub-image(s): ZAVCEPP00x00@0x200(176384B,ISA=0x3442), ZAVCEPP10x00@0x2b300(51332B,ISA=0x3453)). BK4 RAM VA 0x62f2c284 (PA 0x02f2c284, CX62600_ALLLANG.bin 0x0ac284 in unit 0x00bd0000 slot 4, arch_phys_to_cache 0x02e80000+0x60000000); /usr/sabin/ prefix in 0x00bd0001; av-cam.bin validator 0x63a71be8. E0886 strict-bar recalibration: BK4 0x00bd RAM address & SABIN v5 header decoded (E0881); inner ZIMA DSP (0x3442/0x3453) microcode & command/data contract still open.",
+        "note": "SABIN v5 container (tag ZMAVCEPP0x00, hdr 0x200, 2 sub-image(s): ZAVCEPP00x00@0x200(176384B,ISA=0x3442), ZAVCEPP10x00@0x2b300(51332B,ISA=0x3453)). BK4 RAM VA 0x62f2c284 (PA 0x02f2c284, CX62600_ALLLANG.bin 0x0ac284 in unit 0x00bd0000 slot 4, arch_phys_to_cache 0x02e80000+0x60000000); /usr/sabin/ prefix in 0x00bd0001; av-cam.bin validator 0x63a71be8. E0886 strict-bar recalibration: BK4 0x00bd RAM address & SABIN v5 header decoded (E0881); inner ZIMA DSP (0x3442/0x3453) microcode & command/data contract still open. E0887 decoded +0x200 ZIMA sub-image headers (core_mask/text/data/bss) + av-cam.bin 0x63a71be8 SABIN v5 validator; inner ZIMA DSP microcode remains open (not SPEC_READY).",
         "source": [
           "index/vcdcodec-scan",
           "E0881"
@@ -32,7 +32,8 @@
           "magic": "0x91130aaa"
         },
         "evidence": [
-          "E0886"
+          "E0886",
+          "E0887"
         ]
       },
       {
@@ -41,9 +42,9 @@
         "header_name": "ZM_AVCEP0x00",
         "size": 227332,
         "address": "0x62f2c204",
-        "state": "LOCATED",
+        "state": "DECOMPILED",
         "goal": "Determine what this SABIN container implements and its command/data contract.",
-        "note": "SABIN v5 container (tag ZM_AVCEP0x00, hdr 0x200, 2 sub-image(s): Z_AVCEP00x00@0x200(172160B,ISA=0x3442), Z_AVCEP10x00@0x2a280(54660B,ISA=0x3453)). BK4 RAM VA 0x62f2c204 (PA 0x02f2c204, CX62600_ALLLANG.bin 0x0ac204 in unit 0x00bd0000 slot 0, arch_phys_to_cache 0x02e80000+0x60000000); /usr/sabin/ prefix in 0x00bd0001; av-cam.bin validator 0x63a71be8. E0886 strict-bar recalibration: BK4 0x00bd RAM address & SABIN v5 header decoded (E0881); inner ZIMA DSP (0x3442/0x3453) microcode & command/data contract still open.",
+        "note": "SABIN v5 container (tag ZM_AVCEP0x00, hdr 0x200, 2 sub-image(s): Z_AVCEP00x00@0x200(172160B,ISA=0x3442), Z_AVCEP10x00@0x2a280(54660B,ISA=0x3453)). BK4 RAM VA 0x62f2c204 (PA 0x02f2c204, CX62600_ALLLANG.bin 0x0ac204 in unit 0x00bd0000 slot 0, arch_phys_to_cache 0x02e80000+0x60000000); /usr/sabin/ prefix in 0x00bd0001; av-cam.bin validator 0x63a71be8. E0886 strict-bar recalibration: BK4 0x00bd RAM address & SABIN v5 header decoded (E0881); inner ZIMA DSP (0x3442/0x3453) microcode & command/data contract still open. E0887 decoded +0x200 ZIMA sub-image headers (core_mask/text/data/bss) + av-cam.bin 0x63a71be8 SABIN v5 validator; inner ZIMA DSP microcode remains open (not SPEC_READY).",
         "source": [
           "index/vcdcodec-scan",
           "E0881"
@@ -53,7 +54,8 @@
           "magic": "0x91130aaa"
         },
         "evidence": [
-          "E0886"
+          "E0886",
+          "E0887"
         ]
       },
       {
@@ -62,9 +64,9 @@
         "header_name": "ZM_AVCEQ0x00",
         "size": 231044,
         "address": "0x62f2c224",
-        "state": "LOCATED",
+        "state": "DECOMPILED",
         "goal": "Determine what this SABIN container implements and its command/data contract.",
-        "note": "SABIN v5 container (tag ZM_AVCEQ0x00, hdr 0x200, 2 sub-image(s): Z_AVCEQ00x00@0x200(172160B,ISA=0x3442), Z_AVCEQ10x00@0x2a280(58372B,ISA=0x3453)). BK4 RAM VA 0x62f2c224 (PA 0x02f2c224, CX62600_ALLLANG.bin 0x0ac224 in unit 0x00bd0000 slot 1, arch_phys_to_cache 0x02e80000+0x60000000); /usr/sabin/ prefix in 0x00bd0001; av-cam.bin validator 0x63a71be8. E0886 strict-bar recalibration: BK4 0x00bd RAM address & SABIN v5 header decoded (E0881); inner ZIMA DSP (0x3442/0x3453) microcode & command/data contract still open.",
+        "note": "SABIN v5 container (tag ZM_AVCEQ0x00, hdr 0x200, 2 sub-image(s): Z_AVCEQ00x00@0x200(172160B,ISA=0x3442), Z_AVCEQ10x00@0x2a280(58372B,ISA=0x3453)). BK4 RAM VA 0x62f2c224 (PA 0x02f2c224, CX62600_ALLLANG.bin 0x0ac224 in unit 0x00bd0000 slot 1, arch_phys_to_cache 0x02e80000+0x60000000); /usr/sabin/ prefix in 0x00bd0001; av-cam.bin validator 0x63a71be8. E0886 strict-bar recalibration: BK4 0x00bd RAM address & SABIN v5 header decoded (E0881); inner ZIMA DSP (0x3442/0x3453) microcode & command/data contract still open. E0887 decoded +0x200 ZIMA sub-image headers (core_mask/text/data/bss) + av-cam.bin 0x63a71be8 SABIN v5 validator; inner ZIMA DSP microcode remains open (not SPEC_READY).",
         "source": [
           "index/vcdcodec-scan",
           "E0881"
@@ -74,7 +76,8 @@
           "magic": "0x91130aaa"
         },
         "evidence": [
-          "E0886"
+          "E0886",
+          "E0887"
         ]
       }
     ],
@@ -83,9 +86,9 @@
         "id": "Q-C2A-1",
         "kind": "question",
         "address": "0x80118c98",
-        "state": "DECOMPILED",
+        "state": "SPEC_READY",
         "goal": "Determine the sa_avce_* encoder macroblock and maximum-height limits (slice/MB row bounds, level constraints) and where they are enforced.",
-        "note": "E0868 decodes 0x80118c98: width [0x20..0x1000] even (err 0x3006), height [0x10..0x1000] even (err 0x3007), stride >= align_up(width+xoff, align) & %16==0 (err 0x3008). E0886 strict-bar recalibration: static answer verified; full runtime replay proof open.",
+        "note": "E0868 decodes 0x80118c98: width [0x20..0x1000] even (err 0x3006), height [0x10..0x1000] even (err 0x3007), stride >= align_up(width+xoff, align) & %16==0 (err 0x3008). E0886 strict-bar recalibration: static answer verified; full runtime replay proof open. E0887 Unicorn 2.1.4 MIPS32LE + structural proof verified (crt0 0x80004368, assert_pkt 0x8011c8b4, CmdNum 0x8019d490 75/75, start-param 3240x2160 stride=3240->0x3008 vs 3264->0x0).",
         "source": [
           "recipe/vcdcodec-phase0",
           "E0868",
@@ -95,16 +98,17 @@
           "shard": "C2A"
         },
         "evidence": [
-          "E0886"
+          "E0886",
+          "E0887"
         ]
       },
       {
         "id": "Q-C2A-2",
         "kind": "question",
         "address": "0x80118c98",
-        "state": "DECOMPILED",
+        "state": "SPEC_READY",
         "goal": "Establish whether a 3:2 Open Gate frame (HD 1996x1332 or 6000x4000 -> 3840x2160) is accepted by the sa_avce_* limits or clamped/rejected.",
-        "note": "E0868 proves 1996x1332 (with InputFormat=3 stride >= 2048) and 3840x2160 pass start-param [32..4096]x[16..4096]; 3240x2160 requires stride >= 3264 (else 0x3008); 6000x4000 exceeds 4096 (err 0x3006). E0886 strict-bar recalibration: static answer verified; full runtime replay proof open.",
+        "note": "E0868 proves 1996x1332 (with InputFormat=3 stride >= 2048) and 3840x2160 pass start-param [32..4096]x[16..4096]; 3240x2160 requires stride >= 3264 (else 0x3008); 6000x4000 exceeds 4096 (err 0x3006). E0886 strict-bar recalibration: static answer verified; full runtime replay proof open. E0887 Unicorn 2.1.4 MIPS32LE + structural proof verified (crt0 0x80004368, assert_pkt 0x8011c8b4, CmdNum 0x8019d490 75/75, start-param 3240x2160 stride=3240->0x3008 vs 3264->0x0).",
         "source": [
           "recipe/vcdcodec-phase0",
           "handoff/OPEN_GATE",
@@ -115,7 +119,8 @@
           "shard": "C2A"
         },
         "evidence": [
-          "E0886"
+          "E0886",
+          "E0887"
         ]
       }
     ]
@@ -124,15 +129,15 @@
     "functions": {
       "total": 98,
       "unmapped": 0,
-      "located": 98,
-      "decompiled": 0,
-      "spec_ready": 0
+      "located": 93,
+      "decompiled": 1,
+      "spec_ready": 4
     },
     "strings": {
       "total": 20,
       "unmapped": 0,
-      "located": 20,
-      "decompiled": 0,
+      "located": 6,
+      "decompiled": 14,
       "spec_ready": 0
     }
   },
