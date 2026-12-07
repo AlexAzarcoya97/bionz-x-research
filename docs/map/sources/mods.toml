@@ -31,6 +31,7 @@ records = [
   "E0843",
   "E0844",
   "E0845",
+    "E0846",
   "E0575-E0577",
   "E0592",
   "E9101-E9104",
@@ -779,9 +780,11 @@ evidence = ["E0843"]
 [[claim]]
 id = "C9127"
 entities = ["mod.loader-v2", "mod.menu-touch-full-a7c203"]
-status = "verified-offline"
+status = "retracted"
 text = "On physical ILCE-7C FW 2.03, Mass Storage (054C:0D29, SonyUpdaterCamera ver 2.03) and PC Remote (054C:0D2B) both stall StartSenser (0x43, 1, 0x37ff, 0xd7aa -> Pipe error), confirming no normal-mode Senser RAM-only USB entry (matching sd_boot_only); TARGET_A7C_203 in menu_touch_full.c is updated with FW 2.03 key IDs (0x0042..0x00f2) and MT_POPUP_BY_KEYS/MT_NAV_BY_KEYS, rebuilt as mods/ilce_7c_203/MenuTouchFull.mod (3876 B, 03683c54...), and passes Unicorn ALL MTF v2 CHECKS PASSED."
 evidence = ["E0844"]
+superseded_by = "C9129"
+note = "E0846 proved explicit Mass Storage (054C:0D29) + native Windows WinUSB enters 054C:0336 cleanly (StartSenser EP0 STALL is ignored as on ILCE-6400A E0668) and fixed the +8 vptr offset in TARGET_A7C_203 MenuTouchFull.mod."
 
 [[claim]]
 id = "C9128"
@@ -789,3 +792,10 @@ entities = ["mod.loader-v2", "mod.ilce-7m3-catalog", "mod.menu-touch-full-a7c203
 status = "verified-physical"
 text = "MenuTouchFull adds a 3rd hook on libObj.so ModelTouchPanel::setTouch (0x069f0a44 on ILCE-7M3 4.04, 0x06481544 on ILCE-7C 2.03; MWF::ObjMsg 0x3400/0x2032), Mods/My Menu tab row touch (MT_TAB_ROWS + MT_TAB_ROW + UP/DOWN/ENTER), and async tab-bar key jumps with a y<=64 tab-bar hitbox (removing the cross-thread sync_refresh fallback on My Menu/Mods; experimental left-edge back-swipe removed); verified physically on ILCE-7M3 FW 4.04 in Video mode and in Unicorn for both ilce_7m3 (3872 B) and ilce_7c_203 (3940 B)."
 evidence = ["E0845"]
+
+[[claim]]
+id = "C9129"
+entities = ["mod.loader-v2", "mod.menu-touch-full-a7c203"]
+status = "verified-physical"
+text = "On a physical ILCE-7C FW 2.03 in explicit Mass Storage mode (054C:0D29) over native Windows WinUSB, StartSenser + authenticate re-enumerates 054C:0336 cleanly and installs Mod Loader v2 RAM-only (im_pid=162, view_bias=0x00cba000, testcmd_bias=0xfe9ac000, FREEZE threads=193, INSTALLED shim=0400e800..0400ec4c, STATE hooks=v2, preload=absent). Fixing the +8 vptr offsets in TARGET_A7C_203 (MT_VT_MENU_TAB=0x16158540, MT_VT_VIEW_SETTING=0x160fb570) and enabling CmnViewSettingNode subclass popup checks (mods/ilce_7c_203/MenuTouchFull.mod, 3868 B, 28d61a19...) makes live menu touch work on physical ILCE-7C FW 2.03, and 8 companion mods (ModsTabLook, ActionTest, RearLcd60fps, MovieNR, SLog3Ext, BitrateBoost, SilentShutterUnlock, Cine422) toggle with zero ERR states. Single-packet SET_FILE2 caps at <93 KiB (0x1000001c on FilmSimulations.mod 93416 B; load via SD /mods/)."
+evidence = ["E0846"]

@@ -3591,11 +3591,12 @@
         "C9124",
         "C9125",
         "C9126",
-        "C9127",
-        "C9128"
+        "C9128",
+        "C9129"
       ],
       "inactive_claims": [
-        "C18"
+        "C18",
+        "C9127"
       ]
     },
     "mod.movie-film-sims": {
@@ -3939,10 +3940,12 @@
         "C9110",
         "C9113",
         "C9114",
-        "C9127",
-        "C9128"
+        "C9128",
+        "C9129"
       ],
-      "inactive_claims": []
+      "inactive_claims": [
+        "C9127"
+      ]
     },
     "mod.ilce-7m3-catalog": {
       "area": "mods",
@@ -19002,7 +19005,7 @@
         "kind": "claim",
         "id": "C9127",
         "file": "0844-ilce-7c-203-usb-senser-boundary-and-mtf-key-fix.md",
-        "status": "verified-offline"
+        "status": "retracted"
       }
     ],
     "E0845": [
@@ -19011,6 +19014,15 @@
         "kind": "claim",
         "id": "C9128",
         "file": "0845-menu-touch-full-video-mode-mods-tab-and-back-swipe.md",
+        "status": "verified-physical"
+      }
+    ],
+    "E0846": [
+      {
+        "area": "mods",
+        "kind": "claim",
+        "id": "C9129",
+        "file": "0846-ilce-7c-203-live-mlv2-mtf-and-mods.md",
         "status": "verified-physical"
       }
     ],
@@ -49548,6 +49560,9 @@
       "mods"
     ],
     "0845-menu-touch-full-video-mode-mods-tab-and-back-swipe.md": [
+      "mods"
+    ],
+    "0846-ilce-7c-203-live-mlv2-mtf-and-mods.md": [
       "mods"
     ],
     "1777-avcam-compound-imaging-and-lens-correction.md": [
