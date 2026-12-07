@@ -14,46 +14,49 @@
   "items": [
     {
       "id": "root-extent-0005",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "extent",
       "extent": "0x5",
       "parent": null,
       "address": "0x14000000",
       "size": "0x06000000",
       "evidence": [
-        "E0146"
+        "E0146",
+        "E0870"
       ],
       "goal": "Map every child of root extent 0005 and the rule that activates it.",
-      "note": "Root extent type 0x000004ec at PA 0x14000000, 96 MiB (E0146)."
+      "note": "Root extent type 0x000004ec at PA 0x14000000, 96 MiB (E0146); dmm.ko dmm_ext_ctrl_SetAllocRule (0xb25c) & AllocExtent (0xb6fc) decoded and live /proc/udm/dmm_units shows 5+ child allocations under root 0005 (E0870)."
     },
     {
       "id": "parent-20200000",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "extent",
       "address": "0x20200000",
       "size": "0x03C00000",
       "evidence": [
-        "E9006"
+        "E9006",
+        "E0870"
       ],
       "goal": "Establish the second parent extent and which units it serves.",
-      "note": "Holds unit 0x280 and the OSD surfaces; 60 MiB is a map claim (dmm-idt.toml)."
+      "note": "Live QEMU /proc/udm/dmm_units confirms root 0008 (0x20200000, 60 MiB) actively serves units 0x277, 0x395, 0x280, 0x4092e, 0x40803, 0x4087b, and 0x256 (E9006, E0870)."
     },
     {
       "id": "osd-extent-0062",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "extent",
       "extent": "0x62",
       "address": "0x23A80000",
       "size": "0x96000",
       "evidence": [
-        "E9006"
+        "E9006",
+        "E0870"
       ],
       "goal": "Confirm the OSD A/B surface pair and its two handles.",
-      "note": "Parent 0x20200000 + 0x3880000; handles 0x041C/0x0420 (E9006)."
+      "note": "Live QEMU /proc/udm/dmm_units confirms both 0x4092e handles: h=0x041c at PA 0x23a80000 (0x96000 B, extent 002b < 0008) and h=0x0420 at PA 0x23b16000 (0x96000 B, extent 002c < 0008) (E9006, E0870)."
     },
     {
       "id": "vph-extents-0038-0039",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "extent",
       "extents": [
         "0x38",
@@ -66,10 +69,11 @@
       "size": "0x12C000",
       "type": "0x3A",
       "evidence": [
-        "E0796"
+        "E0796",
+        "E0870"
       ],
       "goal": "Confirm the VPH channel 51 buffer extents and their owning root.",
-      "note": "Both under root 0005, 0x12C000 each (E0796)."
+      "note": "Both under root 0005, 0x12C000 each (E0796); live QEMU /proc/udm/dmm_units shows h=0x0479 unit 0x296 at PA 0x14e90000 (0x10a400 B, 01b2 < 0038 < 0005) (E0870)."
     },
     {
       "id": "dmm-parse-ilce-6400",
@@ -213,13 +217,46 @@
       ],
       "goal": "Map the ZV-1 2.01 shape of unit 0xE0B00 (extent 0xE4): header 0xE4 has parent 0x266, two 0x20000 leaves 0x41F and 10 child rows of 0xE4 (8 in header 0x006, 2 in header 0x007, size 0x1400).",
       "note": "Three chains via the 0x266 -> 0x265 -> 0x264 -> 0x263 -> 0x262 climb (E0847). No chain crosses bodies."
+    },
+    {
+      "id": "dmm-parse-ilce-7m3",
+      "state": "LOCATED",
+      "kind": "parse_matrix",
+      "body": "ILCE-7M3 4.04",
+      "evidence": [
+        "E0870"
+      ],
+      "goal": "Record the ILCE-7M3 4.04 extent and unit parse matrix: 364 extent headers (1 root + 363 extents), 588 unit rows, full cursors 66,260 and 76,524.",
+      "note": "Original dmm.ko (f0df6a0e...) over DmmConfig.bin (3de50aea...): dmm_ext_tbl_Init=0 (1,015,372 insns), dmm_unit_tbl_Init=0 (209,952 insns), 16 rule values matching ILCE-6400 (E0870)."
+    },
+    {
+      "id": "dmm-parents-ilce-7m3",
+      "state": "LOCATED",
+      "kind": "parent_links",
+      "body": "ILCE-7M3 4.04",
+      "evidence": [
+        "E0870"
+      ],
+      "goal": "Classify the ILCE-7M3 4.04 parent links: 204 header parents and 159 leaf parents, zero unresolved.",
+      "note": "All 204 header parents also appear as leaf ids; 0 unresolved parent links (E0870)."
+    },
+    {
+      "id": "dmm-closure-ilce-7m3",
+      "state": "LOCATED",
+      "kind": "closure",
+      "body": "ILCE-7M3 4.04",
+      "evidence": [
+        "E0870"
+      ],
+      "goal": "Close the ILCE-7M3 4.04 unit extent references: 789 refs yield 1,806 root-terminating chains and 28,733 chain-rule paths at depth 10.",
+      "note": "21 unresolved config refs, 0 cycles, 0 depth exceeded (E0870)."
     }
   ],
   "summary": {
-    "total": 17,
+    "total": 20,
     "unmapped": 0,
-    "located": 17,
-    "decompiled": 0,
+    "located": 16,
+    "decompiled": 4,
     "spec_ready": 0
   }
 }
