@@ -105,6 +105,9 @@ jobs:
           python -m tools.research.knowledge_map check
           python -m tools.research.ci_check --summary
 
+      - name: Check claim-coverage ledger
+        run: python -m tools.research.claim_coverage --check
+
   emulator-suite:
     name: Emulator Suite (${{ matrix.os }})
     needs: [changes, select-runners]

@@ -97,6 +97,17 @@ The kallsyms and ELF sources are local and not tracked in Git. Their totals are 
 `inventories.toml` and re-verified, together with the source SHA-256 and every symbol that
 an entity names, whenever the source file is present.
 
+## Delivery claims
+
+The map says what is known about a binary. It does not say that a backlog unlock was
+reached. [coverage.toml](coverage.toml) is the delivery ledger: one row per Tier 1
+outcome in [docs/mass_research_backlog.md](../mass_research_backlog.md), with a verdict of
+`delivered`, `partial`, `untouched` or `blocked`, the evidence records and map claims or
+frontiers that support it, and its remaining gap. "Mapped", "covered" and "spot-checked"
+are not delivery. The rules and a worked example are in [CLAIM_DISCIPLINE.md](CLAIM_DISCIPLINE.md);
+`python -m tools.research.claim_coverage --check` validates the ledger and fails a row
+that claims more than its evidence, claims or gap allow.
+
 ## Deep curation
 
 Most claims outside the pilot were written from titles, lead paragraphs and consolidated
