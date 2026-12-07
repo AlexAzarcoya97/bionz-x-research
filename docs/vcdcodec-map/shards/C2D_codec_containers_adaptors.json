@@ -1,0 +1,360 @@
+{
+  "schema_version": 1,
+  "shard": "C2D",
+  "title": "Non-AVC codec containers and decode/encode adaptors",
+  "phase": "C2",
+  "milestone": "IMOLA-2",
+  "owner": "unassigned",
+  "status": "UNMAPPED",
+  "scope": {
+    "anchors": 0,
+    "containers": 18,
+    "questions": 1
+  },
+  "items": {
+    "anchors": [],
+    "containers": [
+      {
+        "id": "sa_aaclcdec.bin",
+        "kind": "container",
+        "header_name": "ZM_AACD_0x00",
+        "size": 286468,
+        "address": null,
+        "state": "UNMAPPED",
+        "goal": "Determine what this SABIN container implements and its command/data contract.",
+        "note": "Measured ZIMA SABIN container, header name ZM_AACD_0x00.",
+        "source": [
+          "index/vcdcodec-scan"
+        ],
+        "auto": {
+          "shard": "C2D",
+          "magic": "0x91130aaa"
+        }
+      },
+      {
+        "id": "sa_aaclcenc.bin",
+        "kind": "container",
+        "header_name": "ZM_AACE_0x00",
+        "size": 220932,
+        "address": null,
+        "state": "UNMAPPED",
+        "goal": "Determine what this SABIN container implements and its command/data contract.",
+        "note": "Measured ZIMA SABIN container, header name ZM_AACE_0x00.",
+        "source": [
+          "index/vcdcodec-scan"
+        ],
+        "auto": {
+          "shard": "C2D",
+          "magic": "0x91130aaa"
+        }
+      },
+      {
+        "id": "sa_aaclcenc_aaclcdec.bin",
+        "kind": "container",
+        "header_name": "ZM_AACED0x00",
+        "size": 500740,
+        "address": null,
+        "state": "UNMAPPED",
+        "goal": "Determine what this SABIN container implements and its command/data contract.",
+        "note": "Measured ZIMA SABIN container, header name ZM_AACED0x00.",
+        "source": [
+          "index/vcdcodec-scan"
+        ],
+        "auto": {
+          "shard": "C2D",
+          "magic": "0x91130aaa"
+        }
+      },
+      {
+        "id": "sa_ac3dec.bin",
+        "kind": "container",
+        "header_name": "ZM_AC3D_0x00",
+        "size": 380804,
+        "address": null,
+        "state": "UNMAPPED",
+        "goal": "Determine what this SABIN container implements and its command/data contract.",
+        "note": "Measured ZIMA SABIN container, header name ZM_AC3D_0x00.",
+        "source": [
+          "index/vcdcodec-scan"
+        ],
+        "auto": {
+          "shard": "C2D",
+          "magic": "0x91130aaa"
+        }
+      },
+      {
+        "id": "sa_ac3enc_ac3dec.bin",
+        "kind": "container",
+        "header_name": "ZM_ACE&D0x00",
+        "size": 474884,
+        "address": null,
+        "state": "UNMAPPED",
+        "goal": "Determine what this SABIN container implements and its command/data contract.",
+        "note": "Measured ZIMA SABIN container, header name ZM_ACE&D0x00.",
+        "source": [
+          "index/vcdcodec-scan"
+        ],
+        "auto": {
+          "shard": "C2D",
+          "magic": "0x91130aaa"
+        }
+      },
+      {
+        "id": "sa_avcd_compatible_zma.bin",
+        "kind": "container",
+        "header_name": "ZM_AVCDC0x00",
+        "size": 86532,
+        "address": null,
+        "state": "UNMAPPED",
+        "goal": "Determine what this SABIN container implements and its command/data contract.",
+        "note": "Measured ZIMA SABIN container, header name ZM_AVCDC0x00.",
+        "source": [
+          "index/vcdcodec-scan"
+        ],
+        "auto": {
+          "shard": "C2D",
+          "magic": "0x91130aaa"
+        }
+      },
+      {
+        "id": "sa_avcd_performance_zma.bin",
+        "kind": "container",
+        "header_name": "ZM_AVCDP0x00",
+        "size": 68100,
+        "address": null,
+        "state": "UNMAPPED",
+        "goal": "Determine what this SABIN container implements and its command/data contract.",
+        "note": "Measured ZIMA SABIN container, header name ZM_AVCDP0x00.",
+        "source": [
+          "index/vcdcodec-scan"
+        ],
+        "auto": {
+          "shard": "C2D",
+          "magic": "0x91130aaa"
+        }
+      },
+      {
+        "id": "sa_bd_lpcmenc.bin",
+        "kind": "container",
+        "header_name": "ZM_LPCME0x00",
+        "size": 65284,
+        "address": null,
+        "state": "UNMAPPED",
+        "goal": "Determine what this SABIN container implements and its command/data contract.",
+        "note": "Measured ZIMA SABIN container, header name ZM_LPCME0x00.",
+        "source": [
+          "index/vcdcodec-scan"
+        ],
+        "auto": {
+          "shard": "C2D",
+          "magic": "0x91130aaa"
+        }
+      },
+      {
+        "id": "sa_dd51enc.bin",
+        "kind": "container",
+        "header_name": "ZM_DD51E0x00",
+        "size": 302852,
+        "address": null,
+        "state": "UNMAPPED",
+        "goal": "Determine what this SABIN container implements and its command/data contract.",
+        "note": "Measured ZIMA SABIN container, header name ZM_DD51E0x00.",
+        "source": [
+          "index/vcdcodec-scan"
+        ],
+        "auto": {
+          "shard": "C2D",
+          "magic": "0x91130aaa"
+        }
+      },
+      {
+        "id": "sa_integdec.bin",
+        "kind": "container",
+        "header_name": "ZM_A3D__0x00",
+        "size": 350724,
+        "address": null,
+        "state": "UNMAPPED",
+        "goal": "Determine what this SABIN container implements and its command/data contract.",
+        "note": "Measured ZIMA SABIN container, header name ZM_A3D__0x00.",
+        "source": [
+          "index/vcdcodec-scan"
+        ],
+        "auto": {
+          "shard": "C2D",
+          "magic": "0x91130aaa"
+        }
+      },
+      {
+        "id": "sa_integenc.bin",
+        "kind": "container",
+        "header_name": "ZM_A3E__0x00",
+        "size": 380804,
+        "address": null,
+        "state": "UNMAPPED",
+        "goal": "Determine what this SABIN container implements and its command/data contract.",
+        "note": "Measured ZIMA SABIN container, header name ZM_A3E__0x00.",
+        "source": [
+          "index/vcdcodec-scan"
+        ],
+        "auto": {
+          "shard": "C2D",
+          "magic": "0x91130aaa"
+        }
+      },
+      {
+        "id": "sa_jpeg_dec_1core.bin",
+        "kind": "container",
+        "header_name": "SAJPGD_C0x02",
+        "size": 10756,
+        "address": null,
+        "state": "UNMAPPED",
+        "goal": "Determine what this SABIN container implements and its command/data contract.",
+        "note": "Measured ZIMA SABIN container, header name SAJPGD_C0x02.",
+        "source": [
+          "index/vcdcodec-scan"
+        ],
+        "auto": {
+          "shard": "C2D",
+          "magic": "0x91130aaa"
+        }
+      },
+      {
+        "id": "sa_jpeg_dec_1unit.bin",
+        "kind": "container",
+        "header_name": "SAJPGD_U0x01",
+        "size": 11012,
+        "address": null,
+        "state": "UNMAPPED",
+        "goal": "Determine what this SABIN container implements and its command/data contract.",
+        "note": "Measured ZIMA SABIN container, header name SAJPGD_U0x01.",
+        "source": [
+          "index/vcdcodec-scan"
+        ],
+        "auto": {
+          "shard": "C2D",
+          "magic": "0x91130aaa"
+        }
+      },
+      {
+        "id": "sa_jpeg_enc_1core.bin",
+        "kind": "container",
+        "header_name": "SAJPGE_C0x02",
+        "size": 13956,
+        "address": null,
+        "state": "UNMAPPED",
+        "goal": "Determine what this SABIN container implements and its command/data contract.",
+        "note": "Measured ZIMA SABIN container, header name SAJPGE_C0x02.",
+        "source": [
+          "index/vcdcodec-scan"
+        ],
+        "auto": {
+          "shard": "C2D",
+          "magic": "0x91130aaa"
+        }
+      },
+      {
+        "id": "sa_jpeg_enc_1unit.bin",
+        "kind": "container",
+        "header_name": "SAJPGE_U0x04",
+        "size": 22532,
+        "address": null,
+        "state": "UNMAPPED",
+        "goal": "Determine what this SABIN container implements and its command/data contract.",
+        "note": "Measured ZIMA SABIN container, header name SAJPGE_U0x04.",
+        "source": [
+          "index/vcdcodec-scan"
+        ],
+        "auto": {
+          "shard": "C2D",
+          "magic": "0x91130aaa"
+        }
+      },
+      {
+        "id": "sa_pcmcc.bin",
+        "kind": "container",
+        "header_name": "SA_PCMCC0x02",
+        "size": 17028,
+        "address": null,
+        "state": "UNMAPPED",
+        "goal": "Determine what this SABIN container implements and its command/data contract.",
+        "note": "Measured ZIMA SABIN container, header name SA_PCMCC0x02.",
+        "source": [
+          "index/vcdcodec-scan"
+        ],
+        "auto": {
+          "shard": "C2D",
+          "magic": "0x91130aaa"
+        }
+      },
+      {
+        "id": "sa_seg.bin",
+        "kind": "container",
+        "header_name": "SA_SEG__0x01",
+        "size": 53252,
+        "address": null,
+        "state": "UNMAPPED",
+        "goal": "Determine what this SABIN container implements and its command/data contract.",
+        "note": "Measured ZIMA SABIN container, header name SA_SEG__0x01.",
+        "source": [
+          "index/vcdcodec-scan"
+        ],
+        "auto": {
+          "shard": "C2D",
+          "magic": "0x91130aaa"
+        }
+      },
+      {
+        "id": "sa_zma_lpcmdec.bin",
+        "kind": "container",
+        "header_name": "ZM_LPCMD0x00",
+        "size": 153860,
+        "address": null,
+        "state": "UNMAPPED",
+        "goal": "Determine what this SABIN container implements and its command/data contract.",
+        "note": "Measured ZIMA SABIN container, header name ZM_LPCMD0x00.",
+        "source": [
+          "index/vcdcodec-scan"
+        ],
+        "auto": {
+          "shard": "C2D",
+          "magic": "0x91130aaa"
+        }
+      }
+    ],
+    "questions": [
+      {
+        "id": "Q-C2D-1",
+        "kind": "question",
+        "address": null,
+        "state": "UNMAPPED",
+        "goal": "Scope the non-AVC codec containers (JPEG, AAC/AC3/LPCM/DD51 audio, A3D/A3E, SEG) and their decode/encode adaptor command paths.",
+        "note": "Research question seeded from the Phase-0 recipe; not a result.",
+        "source": [
+          "recipe/vcdcodec-phase0"
+        ],
+        "auto": {
+          "shard": "C2D"
+        }
+      }
+    ]
+  },
+  "coverage": {
+    "functions": {
+      "total": 0,
+      "unmapped": 0,
+      "located": 0,
+      "decompiled": 0,
+      "spec_ready": 0
+    },
+    "strings": {
+      "total": 0,
+      "unmapped": 0,
+      "located": 0,
+      "decompiled": 0,
+      "spec_ready": 0
+    }
+  },
+  "notes": [
+    "Generated by tools.research.vcdcodec_indexer; seeded from E0815, the committed vcdcodec map source and the Phase-0 recipe."
+  ]
+}
