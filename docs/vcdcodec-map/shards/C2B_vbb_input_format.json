@@ -144,17 +144,17 @@
   },
   "coverage": {
     "functions": {
-      "total": 3,
+      "total": 245,
       "unmapped": 0,
-      "located": 0,
+      "located": 242,
       "decompiled": 3,
       "spec_ready": 0
     },
     "strings": {
-      "total": 0,
-      "unmapped": 0,
-      "located": 0,
-      "decompiled": 0,
+      "total": 20,
+      "unmapped": 4,
+      "located": 4,
+      "decompiled": 12,
       "spec_ready": 0
     }
   },

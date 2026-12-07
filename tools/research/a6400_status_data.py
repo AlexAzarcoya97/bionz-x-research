@@ -226,7 +226,7 @@ STATUS_SNAPSHOT = StatusSnapshot(
         date="2026-12-06",
         title="libmpr.so M1C handle list, MprFileIf dispatch, 22-slot forwarder table, and Tier 1 E0862-E0865 traces",
         demonstrated=(
-            "Tier 1 execution across four tracks (E0862-E0873, plus E9566-E9571): vcdcodec C2E 12/12, C1A/C1B/C1C boot/ISR/mailbox/0x8019d490 CmdNum, C2C 2/2 SPS/VUI, and SABIN v5 decode (16.56%, E0862, E0868, E0873); "
+            "Tier 1 execution across four tracks (E0862-E0877, plus E9566-E9571): vcdcodec 12/12 questions, 9,693/11,764 fns, 1,499/1,937 strings, 0x8019d490 CmdNum, C2C SPS/VUI, SABIN v5 (29.93%, E0862, E0868, E0873, E0877); "
             "spica live QEMU IRQ 74/75 CCNR ISRs, 3-body YC_PIN, P1A/P1B/P2A/P9R register/function decode, P2B 3/3 (60.75%, F02 done, E0863, E0869, E0874); "
             "dmm/idt 592/592 units (222 DECOMPILED, 0 UNMAPPED), D2A 20/20 table parsers, exhaustive av-cam/userspace .so table census, and D1B/D1C/D2C/D9R decode (39.13%, E0864, E0866, E0870-E0872, E0876); and "
             "libmpr CODEC_LIMITS=1 C0001.MP4 bitrate, ILCE-7C + 5th-body ZV-E10 M2D/Gate-6 parity, mp4libIf tkhd chain, and full UND/TAG/export/fn census (50.09%, E0865, E0867, E0875)."

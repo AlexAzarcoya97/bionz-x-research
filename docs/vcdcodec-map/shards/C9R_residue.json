@@ -5,7 +5,7 @@
   "phase": "C9",
   "milestone": "none",
   "owner": "unassigned",
-  "status": "UNMAPPED",
+  "status": "LOCATED",
   "scope": {
     "anchors": 0,
     "containers": 30,
@@ -529,12 +529,13 @@
       {
         "id": "Q-C9R-1",
         "kind": "question",
-        "address": null,
-        "state": "UNMAPPED",
+        "address": "0x80006cec",
+        "state": "DECOMPILED",
         "goal": "Triage the residue: image-processing SABIN containers and unattributed MIPS functions/strings not claimed by C1/C2 shards.",
-        "note": "Research question seeded from the Phase-0 recipe; not a result.",
+        "note": "E0877: Triaged 11,764 candidate functions (9,693 callgraph/epilogue/xref-verified, 2,071 unverified) and 1,937 strings (1,499 xref-pinned across SPU/MBP/VDC/VLD modules, 438 unreferenced/unpinned) with central SPU assertion/fatal handler decoded at 0x80006cec (4,435 JAL sites) and 0x80006d38; 30 C9R SABIN containers have 0 static loader references.",
         "source": [
-          "recipe/vcdcodec-phase0"
+          "recipe/vcdcodec-phase0",
+          "E0877"
         ],
         "auto": {
           "shard": "C9R"
@@ -544,17 +545,17 @@
   },
   "coverage": {
     "functions": {
-      "total": 11728,
-      "unmapped": 11728,
-      "located": 0,
-      "decompiled": 0,
+      "total": 10177,
+      "unmapped": 2071,
+      "located": 8104,
+      "decompiled": 2,
       "spec_ready": 0
     },
     "strings": {
-      "total": 1937,
-      "unmapped": 1937,
-      "located": 0,
-      "decompiled": 0,
+      "total": 1541,
+      "unmapped": 356,
+      "located": 943,
+      "decompiled": 242,
       "spec_ready": 0
     }
   },

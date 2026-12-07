@@ -172,7 +172,7 @@
     "vcdcodec": {
       "title": "vcd_firmware.bin: IMOLA codec CPU firmware (MIPS32LE)",
       "doc": "docs/map/vcdcodec.md",
-      "reviewed": "2026-12-06",
+      "reviewed": "2026-12-07",
       "evidence_span": "see record index"
     },
     "viewunified2": {
@@ -9430,7 +9430,10 @@
         "VCD11",
         "VCD19",
         "VCD29",
-        "VCD31"
+        "VCD31",
+        "VCD32",
+        "VCD33",
+        "VCD34"
       ],
       "inactive_claims": []
     },
@@ -9465,7 +9468,9 @@
       "active_claims": [
         "VCD01",
         "VCD29",
-        "VCD30"
+        "VCD30",
+        "VCD33",
+        "VCD34"
       ],
       "inactive_claims": []
     },
@@ -9583,7 +9588,8 @@
         "VCD25",
         "VCD26",
         "VCD28",
-        "VCD30"
+        "VCD30",
+        "VCD32"
       ],
       "inactive_claims": []
     },
@@ -22840,6 +22846,29 @@
         "kind": "frontier",
         "id": "F03",
         "file": "0876-dmm-exhaustive-avcam-and-userspace-unit-table-census.md"
+      }
+    ],
+    "E0877": [
+      {
+        "area": "vcdcodec",
+        "kind": "claim",
+        "id": "VCD32",
+        "file": "0877-vcdcodec-string-xref-callgraph-and-non-avc-decode.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "vcdcodec",
+        "kind": "claim",
+        "id": "VCD33",
+        "file": "0877-vcdcodec-string-xref-callgraph-and-non-avc-decode.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "vcdcodec",
+        "kind": "claim",
+        "id": "VCD34",
+        "file": "0877-vcdcodec-string-xref-callgraph-and-non-avc-decode.md",
+        "status": "verified-offline"
       }
     ],
     "E1777": [
@@ -55287,6 +55316,9 @@
     ],
     "0876-dmm-exhaustive-avcam-and-userspace-unit-table-census.md": [
       "dmm-idt"
+    ],
+    "0877-vcdcodec-string-xref-callgraph-and-non-avc-decode.md": [
+      "vcdcodec"
     ],
     "1777-avcam-compound-imaging-and-lens-correction.md": [
       "qemu-a6400"

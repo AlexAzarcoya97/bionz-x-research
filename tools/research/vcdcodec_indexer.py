@@ -83,7 +83,7 @@ SHARDS: tuple[Shard, ...] = (
 SHARD_BY_ID = {shard.id: shard for shard in SHARDS}
 SHARD_IDS = tuple(shard.id for shard in SHARDS)
 
-EVIDENCE_TAGS = ("E0815", "E9566", "map/vcdcodec", "handoff/OPEN_GATE",
+EVIDENCE_TAGS = ("E0815", "E0877", "E9566", "map/vcdcodec", "handoff/OPEN_GATE",
                  "recipe/vcdcodec-phase0", "index/vcdcodec-scan")
 
 

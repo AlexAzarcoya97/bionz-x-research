@@ -18,7 +18,7 @@ Any shard/function map of the 5,445,340-byte image, the IMOLA decoder playback p
 side of the encoder start message beyond the shared format values, the QEMU IMOLA model
 layers, and any physical capture. No camera byte was read for this area."""
 evidence_span = "see record index"
-reviewed = "2026-12-06"
+reviewed = "2026-12-07"
 records = [
   "E0815:pre-imola-donor-audit",
   "E0850",
@@ -26,6 +26,7 @@ records = [
   "E0862",
   "E0868",
   "E0873",
+  "E0877:vcdcodec-string-xref-callgraph-and-non-avc-decode",
   "E9566:f01-bitrate-vbv-gop",
 ]
 deep_reviewed = [
@@ -35,6 +36,7 @@ deep_reviewed = [
   "E0862",
   "E0868",
   "E0873",
+  "E0877:vcdcodec-string-xref-callgraph-and-non-avc-decode",
   "E9566:f01-bitrate-vbv-gop",
 ]
 
@@ -401,6 +403,27 @@ entities = ["vcdcodec.bin"]
 status = "verified-offline"
 text = "All 58 magic-bearing 0x91130AAA SABIN files in nflasha15_unpacked/sabin/ are format v5 containers (header_size 0x200..0xe80 in word[1]>>16, sub_count in word[2]>>24, 12B ASCII tag at +0x14, 16B sub-image directory from +0x44) carrying ZIMA/SA DSP microcode (0x3442/0x3453, not MIPS32) with relative offsets and no 32-bit KSEG0/ARM load addresses; ARM parser 0x63a71be8 in av-cam.bin validates magic/version/0x60 header check."
 evidence = ["E0873"]
+
+[[claim]]
+id = "VCD32"
+entities = ["vcdcodec.bin", "vcdcodec.start-param"]
+status = "verified-offline"
+text = "cmd_adaptor_venc.cxx dispatcher 0x800ee244 reads StreamConf.CodecType at +0x00 of KSEG0(enc_conf+0xc) and routes CodecType 0->0x800ef5d4, 1->0x800eedc4 (line 0x29d), 2->0x800ee664 (line 0x1ae) via shared helper 0x800ee5bc, asserting (false) at line 0x12d otherwise; vcd_firmware.bin has 0 references to the 18 C2D non-AVC SABIN containers and guards VDEC channels via MaxDecodeChannel check 0x80107930."
+evidence = ["E0877"]
+
+[[claim]]
+id = "VCD33"
+entities = ["vcdcodec.bin", "vcdcodec.mips32le"]
+status = "verified-offline"
+text = "Central SPU assertion/fatal handler 0x80006cec (4,435 JAL sites) formats ($a0=expr, $a1=file, $a2=line, $a3=$ra) via 0x8011c8b4, logs via 0x800f77a8, and halts via 0x80119878(1) (companion 0x80006d38 type 2); 572 source-file strings reveal three bundled processor domains: SPU (0x8016fe00..0x80196000, 0x802ea920..0x802ec400), MBP (0x8052bd40..0x8052da00), and VDC/VLD/MPE (0x80530c00..0x805316dc)."
+evidence = ["E0877"]
+
+[[claim]]
+id = "VCD34"
+entities = ["vcdcodec.bin", "vcdcodec.mips32le"]
+status = "verified-offline"
+text = "Static lui/addiu/ori, $gp (0x802f2920), and CFG xref + callgraph/epilogue/MMIO analysis across vcd_firmware.bin maps 1,499/1,937 strings (509 DECOMPILED, 990 LOCATED, 438 UNMAPPED) and verifies 9,693/11,764 candidate functions (42 DECOMPILED, 9,651 LOCATED, 2,071 UNMAPPED), advancing #vcdcodec from 16.56% to 29.93% (questions 12/12 DECOMPILED 60.00%, containers 0/58 UNMAPPED due to 0 static loader tables)."
+evidence = ["E0877"]
 
 [[frontier]]
 id = "F01"

@@ -5,7 +5,7 @@
   "phase": "C2",
   "milestone": "IMOLA-2",
   "owner": "unassigned",
-  "status": "UNMAPPED",
+  "status": "DECOMPILED",
   "scope": {
     "anchors": 0,
     "containers": 18,
@@ -325,12 +325,13 @@
       {
         "id": "Q-C2D-1",
         "kind": "question",
-        "address": null,
-        "state": "UNMAPPED",
+        "address": "0x800ee244",
+        "state": "DECOMPILED",
         "goal": "Scope the non-AVC codec containers (JPEG, AAC/AC3/LPCM/DD51 audio, A3D/A3E, SEG) and their decode/encode adaptor command paths.",
-        "note": "Research question seeded from the Phase-0 recipe; not a result.",
+        "note": "E0877: cmd_adaptor_venc.cxx StreamConf.CodecType dispatcher at 0x800ee244 routes CodecType 0->0x800ef5d4, 1->0x800eedc4, 2->0x800ee664 (shared helper 0x800ee5bc); vcd_firmware.bin implements AVC/MPEG2/HEVC adaptors (cmd_adaptor_vbb/mbpdrv/util) and VDEC MaxDecodeChannel (0x80107930), with 0 references to the 18 non-AVC SABIN containers (external ZIMA/SPU overlays).",
         "source": [
-          "recipe/vcdcodec-phase0"
+          "recipe/vcdcodec-phase0",
+          "E0877"
         ],
         "auto": {
           "shard": "C2D"
@@ -340,17 +341,17 @@
   },
   "coverage": {
     "functions": {
-      "total": 0,
+      "total": 331,
       "unmapped": 0,
-      "located": 0,
-      "decompiled": 0,
+      "located": 327,
+      "decompiled": 4,
       "spec_ready": 0
     },
     "strings": {
-      "total": 0,
-      "unmapped": 0,
-      "located": 0,
-      "decompiled": 0,
+      "total": 62,
+      "unmapped": 5,
+      "located": 5,
+      "decompiled": 52,
       "spec_ready": 0
     }
   },
