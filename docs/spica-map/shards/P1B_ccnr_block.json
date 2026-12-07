@@ -132,13 +132,14 @@
         "id": "ccnr.out_width",
         "address": "0xf3850024",
         "kind": "register",
-        "title": "CCNR output width",
+        "title": "CCNR word @0xf3850024",
         "state": "LOCATED",
         "evidence": [
-          "map:spica#SPC05"
+          "map:spica#SPC05",
+          "map:spica#SPC06"
         ],
-        "goal": "Confirm width in a stock recording; 0x780 read on ILCE-7RM4A 1.13.",
-        "note": "+0x24 read 0x780 (1920) during movie recording; semantics are SPC06 inference."
+        "goal": "Read this word in a stock recording and test the hypothesis that it is the output width; 0x780 was read on ILCE-7RM4A 1.13.",
+        "note": "+0x24 read 0x780 (1920) during movie recording (SPC05). The width role is SPC06 inference, not established."
       },
       {
         "id": "ccnr.out_height",
@@ -180,13 +181,14 @@
         "id": "ccnr.sram_in0",
         "address": "0xf3850418",
         "kind": "register",
-        "title": "CCNR SRAM input strip A",
+        "title": "CCNR word @0xf3850418",
         "state": "LOCATED",
         "evidence": [
-          "map:spica#SPC05"
+          "map:spica#SPC05",
+          "map:spica#SPC06"
         ],
-        "goal": "Which frame feeds +0x418, and is it 0xFE060000 or a moving address?",
-        "note": "+0x418/+0x428 = 0xFE060000/0xFE073B00 swapping (SPC05)."
+        "goal": "Read +0x418 in a stock recording and test the hypothesis that it feeds a SRAM input strip; is it 0xFE060000 or a moving address?",
+        "note": "+0x418/+0x428 read 0xFE060000/0xFE073B00 swapping (SPC05). The input-strip role is SPC06 inference, not established."
       },
       {
         "id": "ccnr.sram_in1",

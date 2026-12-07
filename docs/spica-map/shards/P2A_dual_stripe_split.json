@@ -58,27 +58,25 @@
         "id": "stripe.left.in_h",
         "address": "0xf301118c",
         "kind": "register",
-        "title": "left stripe height word",
+        "title": "dual-stripe word @0xf301118c",
         "state": "LOCATED",
         "evidence": [
-          "index:avcam_map",
-          "handoff:open-gate#2"
+          "index:avcam_map"
         ],
-        "goal": "Is this in_h, and does a 3:2 Open Gate tile change it?",
-        "note": "loaded by 0x63951512/0x6395162a; handoff measures in_h=4016 and v_step=6888."
+        "goal": "Read this word and test whether it is in_h; does a 3:2 Open Gate tile change it?",
+        "note": "loaded by 0x63951512/0x6395162a (index). The handoff names in_h/v_step only for 0xF3011204..10, so the role at this offset is an open question."
       },
       {
         "id": "stripe.left.v_step",
         "address": "0xf3011198",
         "kind": "register",
-        "title": "left stripe v_step word",
+        "title": "dual-stripe word @0xf3011198",
         "state": "LOCATED",
         "evidence": [
-          "index:avcam_map",
-          "handoff:open-gate#2"
+          "index:avcam_map"
         ],
-        "goal": "Is 0x1198 v_step_q12 (6888 for 4016 lines), and what is the 3:2 value?",
-        "note": "measured literal; handoff pair for mode 16."
+        "goal": "Read this word and test whether it is v_step_q12 (6888 for 4016 lines) and what the 3:2 value would be.",
+        "note": "measured literal (index). The handoff's mode-16 v_step pair is at 0xF3011204..10, not at this offset."
       },
       {
         "id": "stripe.left.mode_word",
