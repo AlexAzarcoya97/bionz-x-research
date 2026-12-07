@@ -14,31 +14,33 @@
   "items": [
     {
       "id": "rcraw-page",
-      "state": "DECOMPILED",
+      "state": "SPEC_READY",
       "kind": "mmio_page",
       "address": "0xF3030000",
       "evidence": [
         "E0796",
-        "E0871"
+        "E0871",
+        "E0878"
       ],
       "goal": "Model the RCRAW/IDT page rule and its readable registers.",
       "note": "E0871 locates 9 0xF3030000 literal sites in both ILCE-6400 (0x63778e20..9278) and ILCE-7M3 (0x6379d6a0..dc04); page rule must allow read-back (E0796)."
     },
     {
       "id": "rcraw-idt-register",
-      "state": "DECOMPILED",
+      "state": "SPEC_READY",
       "kind": "mmio_register",
       "address": "0xF30317C4",
       "evidence": [
         "E0796",
-        "E0871"
+        "E0871",
+        "E0878"
       ],
       "goal": "Define the write/read contract of the IDT buffer-address register.",
       "note": "E0871 decodes 5 0xF30317C4 sites on both ILCE-6400 and ILCE-7M3, including str r0,[r3] write (0x63b3aa3e / 0x63b52d46) and ldr r3,[r3] read-back (0x63b37f46)."
     },
     {
       "id": "vph-ch51-buffers",
-      "state": "DECOMPILED",
+      "state": "SPEC_READY",
       "kind": "buffer_geometry",
       "addresses": [
         "0x14E90000",
@@ -49,7 +51,8 @@
         "E0796",
         "E0864",
         "E0870",
-        "E0871"
+        "E0871",
+        "E0878"
       ],
       "goal": "Derive the YUV layer geometry and buffer layout behind VPH channel 51.",
       "note": "Extents 0038/0039 under root 0005, 0x12C000 each (E0796); live QEMU /proc/udm/dmm_units confirms h=0x0479 unit 0x296 at PA 0x14e90000 (0x10a400 B, 01b2 < 0038 < 0005) (E0870)."
@@ -59,7 +62,7 @@
     "total": 3,
     "unmapped": 0,
     "located": 0,
-    "decompiled": 3,
-    "spec_ready": 0
+    "decompiled": 0,
+    "spec_ready": 3
   }
 }

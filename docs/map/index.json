@@ -40,7 +40,7 @@
     "dmm-idt": {
       "title": "DMM pools and the IDT_CAM/DMM coupling (Discord #dmm-ko + #idtdmm)",
       "doc": "docs/map/dmm-idt.md",
-      "reviewed": "2026-12-06",
+      "reviewed": "2026-12-07",
       "evidence_span": "see record index"
     },
     "firmware-dumps": {
@@ -962,7 +962,8 @@
         "DMM33",
         "DMM37",
         "DMM38",
-        "DMM39"
+        "DMM39",
+        "DMM40"
       ],
       "inactive_claims": [
         "DMM05"
@@ -995,7 +996,8 @@
         "DMM30",
         "DMM31",
         "DMM37",
-        "DMM39"
+        "DMM39",
+        "DMM40"
       ],
       "inactive_claims": [
         "DMM05"
@@ -1094,7 +1096,8 @@
         "DMM32",
         "DMM34",
         "DMM38",
-        "DMM39"
+        "DMM39",
+        "DMM40"
       ],
       "inactive_claims": []
     },
@@ -1155,7 +1158,8 @@
         "DMM22",
         "DMM29",
         "DMM35",
-        "DMM36"
+        "DMM36",
+        "DMM40"
       ],
       "inactive_claims": []
     },
@@ -1175,7 +1179,8 @@
         "DMM12",
         "DMM13",
         "DMM25",
-        "DMM35"
+        "DMM35",
+        "DMM40"
       ],
       "inactive_claims": []
     },
@@ -22868,6 +22873,15 @@
         "kind": "claim",
         "id": "VCD34",
         "file": "0877-vcdcodec-string-xref-callgraph-and-non-avc-decode.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E0878": [
+      {
+        "area": "dmm-idt",
+        "kind": "claim",
+        "id": "DMM40",
+        "file": "0878-dmm-idt-spec-ready-contract-consolidation.md",
         "status": "verified-offline"
       }
     ],
@@ -55319,6 +55333,9 @@
     ],
     "0877-vcdcodec-string-xref-callgraph-and-non-avc-decode.md": [
       "vcdcodec"
+    ],
+    "0878-dmm-idt-spec-ready-contract-consolidation.md": [
+      "dmm-idt"
     ],
     "1777-avcam-compound-imaging-and-lens-correction.md": [
       "qemu-a6400"

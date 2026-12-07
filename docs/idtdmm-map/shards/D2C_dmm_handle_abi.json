@@ -14,46 +14,49 @@
   "items": [
     {
       "id": "handle-0x280",
-      "state": "DECOMPILED",
+      "state": "SPEC_READY",
       "kind": "handle",
       "unit": "0x280",
       "handle": "0x0417",
       "evidence": [
         "E0047",
-        "E0866"
+        "E0866",
+        "E0878"
       ],
       "goal": "Confirm the MakeHandle generation bits and record selection for 0x280.",
       "note": "dmm.ko dmm_unit_ctrl_MakeHandle (0x94c8) packs bits[9:0]=idx[9:0], bit[15]=idx[10], bits[14:10]=gen[4:0]: 0x0417 -> idx=23, gen=1; dmm_unit_ctrl_Open (0x88e8) validates gen at [unit+0xb23] and emits (base+off, size) extent pairs (E0866)."
     },
     {
       "id": "handle-0x274",
-      "state": "DECOMPILED",
+      "state": "SPEC_READY",
       "kind": "handle",
       "unit": "0x274",
       "handle": "0x08cd",
       "evidence": [
         "E0148",
-        "E0866"
+        "E0866",
+        "E0878"
       ],
       "goal": "Confirm the 0x274 handle and its rule-5 lifetime.",
       "note": "MakeHandle (0x94c8) decodes 0x08cd -> idx=205, gen=2; observed live in QEMU /proc/udm/dmm_extents row 00cc under parent 0004 (Rule 5, 0x10b1b900, size 0x240) (E0148, E0866)."
     },
     {
       "id": "handle-0x276",
-      "state": "DECOMPILED",
+      "state": "SPEC_READY",
       "kind": "handle",
       "unit": "0x276",
       "handle": "0x08d0",
       "evidence": [
         "E0148",
-        "E0866"
+        "E0866",
+        "E0878"
       ],
       "goal": "Confirm the 0x276 handle and its rule-5 lifetime.",
       "note": "MakeHandle (0x94c8) decodes 0x08d0 -> idx=208, gen=2; allocated under Rule 5 PA 0x14300000, 2 MiB (E0148, E0866)."
     },
     {
       "id": "handle-0x4092e",
-      "state": "DECOMPILED",
+      "state": "SPEC_READY",
       "kind": "handle",
       "unit": "0x4092e",
       "handles": [
@@ -62,7 +65,8 @@
       ],
       "evidence": [
         "E9006",
-        "E0866"
+        "E0866",
+        "E0878"
       ],
       "goal": "Confirm the OSD A/B handle pair and the open reply fields.",
       "note": "MakeHandle (0x94c8) decodes 0x041C -> idx=28, gen=1 and 0x0420 -> idx=32, gen=1; dmm_unit_ctrl_Open (0x88e8) outputs (extent_base+off, extent_size) pairs (0x23A80000, 0x96000) (E9006, E0866)."
@@ -72,7 +76,7 @@
     "total": 4,
     "unmapped": 0,
     "located": 0,
-    "decompiled": 4,
-    "spec_ready": 0
+    "decompiled": 0,
+    "spec_ready": 4
   }
 }
