@@ -227,7 +227,7 @@ STATUS_SNAPSHOT = StatusSnapshot(
         title="libmpr.so M1C handle list, MprFileIf dispatch, 22-slot forwarder table, and Tier 1 E0862-E0865 traces",
         demonstrated=(
             "Tier 1 execution across four tracks (E0862-E0879, plus E9566-E9571): vcdcodec 7/7 anchors + 12/12 questions SPEC_READY, 9,693/11,764 fns + 1,499/1,937 strings DECOMPILED (54.12%, E0862, E0868, E0873, E0877, E0879); "
-            "spica live QEMU IRQ 74/75 CCNR ISRs, 3-body YC_PIN, P1A/P1B/P2A/P9R register/function decode, P2B 3/3 (60.75%, F02 done, E0863, E0869, E0874); "
+            "spica 65/67 SPEC_READY across P1A/P1B/P1C/P2A/P2B/P9R, live QEMU IRQ 74/75, 3-body YC_PIN (97.76%, F02 done, E0863, E0869, E0874, E0880); "
             "dmm/idt 592/592 units (252 SPEC_READY, 0 UNMAPPED), D1B/D1C/D2A/D2C/D9R 100% SPEC_READY, av-cam/userspace .so census (55.29%, E0864, E0866, E0870-E0872, E0876, E0878); and "
             "libmpr CODEC_LIMITS=1 C0001.MP4 bitrate, ILCE-7C + 5th-body ZV-E10 M2D/Gate-6 parity, mp4libIf tkhd chain, and full UND/TAG/export/fn census (50.09%, E0865, E0867, E0875)."
         ),

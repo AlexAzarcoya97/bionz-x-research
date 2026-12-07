@@ -8594,7 +8594,8 @@
         "SPC25",
         "SPC26",
         "SPC28",
-        "SPC30"
+        "SPC30",
+        "SPC32"
       ],
       "inactive_claims": [
         "SPC14"
@@ -8618,7 +8619,8 @@
         "SPC19",
         "SPC20",
         "SPC21",
-        "SPC22"
+        "SPC22",
+        "SPC32"
       ],
       "inactive_claims": []
     },
@@ -8644,7 +8646,8 @@
         "SPC20",
         "SPC21",
         "SPC22",
-        "SPC29"
+        "SPC29",
+        "SPC32"
       ],
       "inactive_claims": []
     },
@@ -8708,7 +8711,8 @@
         "SPC11",
         "SPC12",
         "SPC13",
-        "SPC31"
+        "SPC31",
+        "SPC33"
       ],
       "inactive_claims": []
     },
@@ -8724,7 +8728,8 @@
       "active_claims": [
         "SPC17",
         "SPC24",
-        "SPC25"
+        "SPC25",
+        "SPC33"
       ],
       "inactive_claims": []
     },
@@ -8741,7 +8746,8 @@
       "active_claims": [
         "SPC16",
         "SPC23",
-        "SPC27"
+        "SPC27",
+        "SPC33"
       ],
       "inactive_claims": []
     },
@@ -22908,6 +22914,22 @@
         "kind": "claim",
         "id": "VCD36",
         "file": "0879-vcdcodec-full-mips32-function-string-decode-and-spec-contracts.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E0880": [
+      {
+        "area": "spica",
+        "kind": "claim",
+        "id": "SPC32",
+        "file": "0880-spica-spec-ready-register-and-function-contracts.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "spica",
+        "kind": "claim",
+        "id": "SPC33",
+        "file": "0880-spica-spec-ready-register-and-function-contracts.md",
         "status": "verified-offline"
       }
     ],
@@ -55365,6 +55387,9 @@
     ],
     "0879-vcdcodec-full-mips32-function-string-decode-and-spec-contracts.md": [
       "vcdcodec"
+    ],
+    "0880-spica-spec-ready-register-and-function-contracts.md": [
+      "spica"
     ],
     "1777-avcam-compound-imaging-and-lens-correction.md": [
       "qemu-a6400"
