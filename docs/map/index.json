@@ -3698,7 +3698,9 @@
         "MPR11",
         "MPR12",
         "MPR13",
-        "MPR17"
+        "MPR17",
+        "MPR18",
+        "MPR19"
       ],
       "inactive_claims": []
     },
@@ -3894,7 +3896,9 @@
         "MPR12",
         "MPR14",
         "MPR16",
-        "MPR17"
+        "MPR17",
+        "MPR18",
+        "MPR19"
       ],
       "inactive_claims": []
     },
@@ -3913,7 +3917,8 @@
         "MPR11",
         "MPR12",
         "MPR13",
-        "MPR17"
+        "MPR17",
+        "MPR18"
       ],
       "inactive_claims": []
     },
@@ -47923,6 +47928,28 @@
         "status": "verified-offline"
       }
     ],
+    "E9568": [
+      {
+        "area": "libmpr",
+        "kind": "claim",
+        "id": "MPR18",
+        "file": "9568-libmpr-mp4-box-writer-chain.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "libmpr",
+        "kind": "claim",
+        "id": "MPR19",
+        "file": "9568-libmpr-mp4-box-writer-chain.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "libmpr",
+        "kind": "frontier",
+        "id": "F02",
+        "file": "9568-libmpr-mp4-box-writer-chain.md"
+      }
+    ],
     "README": [
       {
         "area": "a6000-emulator",
@@ -56508,6 +56535,9 @@
     ],
     "9565-a6700-cp-static-census-local-model-batch-10-read-only-field-accessor-unicorn-verified.md": [
       "qemu-a6700"
+    ],
+    "9568-libmpr-mp4-box-writer-chain.md": [
+      "libmpr"
     ],
     "cross_model/a6400-scalarwebapi-2026-11-20-transcript.jsonl": [
       "wifi-and-remote"

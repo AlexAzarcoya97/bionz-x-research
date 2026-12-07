@@ -12,8 +12,10 @@
       "state": "DECOMPILED",
       "description": "MP4 tkhd/stsd/avc1 width/height and sample-entry writer contract",
       "evidence": [
-        "E0795:M2B:writer-chain"
-      ]
+        "E0795:M2B:writer-chain",
+        "E9568"
+      ],
+      "notes": "E9568 decodes the writer chain above the serializer: +0x7F9580 (moov), +0x835AB0 (mvhd), +0x8307E4 and +0x83069C (trak), +0x837238 (tkhd) and +0x836FA4, plus the virtual frame emitter +0x818FF2 and +0x819146. That chain has no direct caller, no .dynsym FUNC export within 0x400 and no R_ARM_RELATIVE pointer to any writer, so how +0x7F9580 is entered is not established. (E9568)"
     },
     {
       "id": "xavc-multiplex-abi",

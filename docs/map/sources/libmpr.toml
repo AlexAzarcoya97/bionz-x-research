@@ -22,6 +22,7 @@ records = [
   "E2751",
   "E2752",
   "E2753",
+  "E9568",
 ]
 deep_reviewed = [
   "E0795:a6400-libmpr",
@@ -35,6 +36,7 @@ deep_reviewed = [
   "E2751",
   "E2752",
   "E2753",
+  "E9568",
 ]
 
 [[entity]]
@@ -296,6 +298,20 @@ status = "open"
 text = "At clip close the writer that populates [r5+0x5C] width and [r5+0x60] height is not identified. No store to the trak node's +0x60/+0x64 slots exists anywhere in the muxer, the E0795 emitter +0x86F4D4 did not run in any recording that closed a clip, and the serializer was executed only with synthetic descriptors; the active tkhd-literal writers +0x7F4FF4 and +0x82F258 are candidates, not proof."
 evidence = ["E0803", "E0813:a6400", "E0814"]
 
+[[claim]]
+id = "MPR18"
+entities = ["libmpr.m2b", "libmpr.mp4-trak-writer", "libmpr.tkhd-serializer"]
+status = "verified-offline"
+text = "The user-space mp4lib box writers form one chain below a single movie writer. +0x7F9580 allocates 0x90 bytes and builds the moov frame, then calls +0x835AB0 (mvhd), +0x81F19C (ainf), +0x81F6A0 (iods), +0x81CDC0 (meta) and a per-trak loop +0x8307E4; +0x8307E4 emits the trak frame and body +0x83069C, whose six builders are +0x837238 (tkhd), +0x818A78, +0x8305E4, +0x81A67C, +0x833A94 and +0x8333B0 in that order. +0x837238 selects a 0x60 or 0x54 tkhd payload from the descriptor version byte and serializes through +0x836FA4, while +0x835AB0 selects a 0x70 or 0x64 mvhd payload the same way. Every frame routes through the virtual emitter +0x818FF2, which selects a 32-bit, 64-bit or 1-byte size field from its size selector, returns 1 for null arguments, 1 for a selector above 2 and 2 for a null size pair, and +0x819146 adds the 8-byte frame header and writes the pair back to its out word."
+evidence = ["E9568"]
+
+[[claim]]
+id = "MPR19"
+entities = ["libmpr.m2b", "libmpr.mp4-trak-writer"]
+status = "verified-offline"
+text = "In the updater build each box-type literal is stored as the four wire-order ASCII bytes, so the little-endian word at the literal address is the byte-reversed name: moov at +0x7F97A0, trak at +0x7F97A4 and +0x830898, tkhd at +0x837304 with the selector constant +0x82F2A4, mvhd at +0x835B7C, ainf at +0x81F240, iods at +0x81F744, meta at +0x81CE74, senc at +0x818B1C, tref at +0x830698, edts at +0x81A730, mdia at +0x833B40, uuid at +0x833464 and MTHD at +0x82F2A0. Three reachability negatives bound the chain: no aligned BL, B or B.W in .text targets +0x7F9580, no .dynsym FUNC symbol lies within 0x400 of any writer, and none of the 166,652 R_ARM_RELATIVE relocated words equals a writer address or a writer address with bit 0 set."
+evidence = ["E9568"]
+
 [[frontier]]
 id = "F01"
 title = "Tier 1 shard advancement: M2D, M1C, M2B and M2C"
@@ -310,7 +326,7 @@ id = "F02"
 title = "Where the tkhd width and height are populated at clip close"
 state = "open"
 entities = ["libmpr.tkhd-serializer", "libmpr.mp4-trak-writer", "libmpr.m2b"]
-evidence = ["E0803", "E0813:a6400", "E0814"]
+evidence = ["E0803", "E0813:a6400", "E0814", "E9568"]
 next = "Store-watch the tkhd payload, the descriptor words +0x5C/+0x60 and the node slots +0x60/+0x64 in qemu-a6400 during a stock XAVC S clip close, then with a 1620x1080 start parameter; identify the populating writer among +0x7F4FF4, +0x82F258 and the +0x837238 callers before proposing any Open Gate table edit."
 hypotheses = [
   "H1: a table keyed by size_id or by the record setting supplies the pair at file close, and a gate B hit alone never reaches it.",
