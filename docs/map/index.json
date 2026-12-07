@@ -6905,7 +6905,11 @@
         "C2666",
         "C2667",
         "C2668",
-        "C2669"
+        "C2669",
+        "C7055",
+        "C7056",
+        "C7057",
+        "C7058"
       ],
       "inactive_claims": [
         "R06",
@@ -40260,6 +40264,13 @@
         "id": "C7950",
         "file": "7048-avcam-s9r-7bin-tags-batch4.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C7056",
+        "file": "7048-avcam-s9r-7bin-tags-batch4.md",
+        "status": "verified-offline"
       }
     ],
     "E7049": [
@@ -40267,6 +40278,13 @@
         "area": "qemu-a6400",
         "kind": "claim",
         "id": "C7949",
+        "file": "7049-avcam-linked-scale-engine-v11-s5-band.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C7055",
         "file": "7049-avcam-linked-scale-engine-v11-s5-band.md",
         "status": "verified-offline"
       }
@@ -40277,6 +40295,56 @@
         "kind": "claim",
         "id": "C7950",
         "file": "7050-avcam-s9r-7bin-tags-batch5.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E7055": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C7055",
+        "file": "7055-avcam-linked-scale-engine-v12-full-image.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C7057",
+        "file": "7055-avcam-linked-scale-engine-v12-full-image.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E7056": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C7056",
+        "file": "7056-avcam-s2a-7bin-tags-closure.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E7057": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C7057",
+        "file": "7057-avcam-linked-scale-engine-v13-unmapped-and-booted-upgrades.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C7058",
+        "file": "7057-avcam-linked-scale-engine-v13-unmapped-and-booted-upgrades.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E7058": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C7058",
+        "file": "7058-avcam-linked-v14-blx-vfp-and-litpool-audit.md",
         "status": "verified-offline"
       }
     ],
@@ -59558,6 +59626,18 @@
       "qemu-a6400"
     ],
     "7050-avcam-s9r-7bin-tags-batch5.md": [
+      "qemu-a6400"
+    ],
+    "7055-avcam-linked-scale-engine-v12-full-image.md": [
+      "qemu-a6400"
+    ],
+    "7056-avcam-s2a-7bin-tags-closure.md": [
+      "qemu-a6400"
+    ],
+    "7057-avcam-linked-scale-engine-v13-unmapped-and-booted-upgrades.md": [
+      "qemu-a6400"
+    ],
+    "7058-avcam-linked-v14-blx-vfp-and-litpool-audit.md": [
       "qemu-a6400"
     ],
     "8100-dfeout-o2b-outsgc-mwrap-object-base-census.md": [

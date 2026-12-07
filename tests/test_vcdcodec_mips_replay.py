@@ -1,6 +1,7 @@
 """Tests for the E0887 MIPS32LE Unicorn replay ledger, anchor proofs, and shard agreement."""
 from __future__ import annotations
 
+import importlib.util
 import json
 from pathlib import Path
 import shutil
@@ -55,7 +56,10 @@ class MipsReplayLedgerTests(unittest.TestCase):
                 vr.read_ledger(tmp_map)
 
 
-@unittest.skipUnless(vr.DEFAULT_VCD.exists(), "vcd_firmware.bin not staged")
+@unittest.skipUnless(
+    vr.DEFAULT_VCD.exists() and importlib.util.find_spec("unicorn") is not None,
+    "vcd_firmware.bin not staged or unicorn unavailable",
+)
 class LiveUnicornMipsTests(unittest.TestCase):
     def test_anchors_and_spot_sample_match_unicorn(self) -> None:
         raw = vr.DEFAULT_VCD.read_bytes()
