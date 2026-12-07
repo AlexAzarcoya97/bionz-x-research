@@ -156,10 +156,10 @@ map_area = "libmpr"
 backlog_area = "#libmpr"
 backlog_phrase = "arbitrary-aspect MP4 muxing (`tkhd`/`stsd`)"
 verdict = "partial"
-evidence = ["E0795:a6400-libmpr", "E0803", "E0813:a6400", "E0814"]
-claims = ["MPR11", "MPR12", "MPR17"]
+evidence = ["E0795:a6400-libmpr", "E0803", "E0813:a6400", "E0814", "E9568"]
+claims = ["MPR11", "MPR12", "MPR17", "MPR18", "MPR19"]
 frontiers = ["F02"]
-gap = "The tkhd/stsd writers and the closed-set geometry gates are located, but no store to the tkhd width/height slots at clip close is identified, so arbitrary-aspect muxing is not achieved (F02)."
+gap = "E9568 decodes the +0x7F9580 moov -> mvhd/trak/tkhd box-writer chain, the wire-order fourcc matrix and three reachability negatives, complementing the E0795/E0813/E0814 tkhd/stsd writers and closed-set geometry gates, but no store to the tkhd width/height slots at clip close is identified, so arbitrary-aspect muxing is not achieved (F02)."
 
 [[outcome]]
 id = "U-14"
