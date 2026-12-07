@@ -354,18 +354,24 @@
         "QUEUE_DMM 0x0061003c",
         "c5cb6257",
         "f0df6a0e",
-        "4560112c"
+        "4560112c",
+        "845bad66",
+        "7c5e7a64"
       ],
       "anchor": "dmm-idt.md#dmm-ko",
       "active_claims": [
         "DMM01",
         "DMM02",
-        "DMM05",
         "DMM07",
         "DMM08",
-        "DMM11"
+        "DMM11",
+        "DMM16",
+        "DMM17",
+        "DMM18"
       ],
-      "inactive_claims": []
+      "inactive_claims": [
+        "DMM05"
+      ]
     },
     "dmm.config": {
       "area": "dmm-idt",
@@ -376,16 +382,24 @@
         "DmmConfig.bin",
         "ilc8g-astra",
         "3e68b4f4",
-        "3de50aea"
+        "3de50aea",
+        "9e9e53a7",
+        "7dbc9e7b"
       ],
       "anchor": "dmm-idt.md#dmm-config",
       "active_claims": [
         "DMM01",
-        "DMM05",
         "DMM11",
-        "DMM15"
+        "DMM15",
+        "DMM16",
+        "DMM17",
+        "DMM18",
+        "DMM19",
+        "DMM20"
       ],
-      "inactive_claims": []
+      "inactive_claims": [
+        "DMM05"
+      ]
     },
     "dmm.pool": {
       "area": "dmm-idt",
@@ -404,7 +418,8 @@
         "DMM04",
         "DMM06",
         "DMM10",
-        "DMM12"
+        "DMM12",
+        "DMM19"
       ],
       "inactive_claims": []
     },
@@ -422,11 +437,14 @@
       "anchor": "dmm-idt.md#dmm-rule",
       "active_claims": [
         "DMM04",
-        "DMM05",
         "DMM06",
-        "DMM12"
+        "DMM12",
+        "DMM16",
+        "DMM17"
       ],
-      "inactive_claims": []
+      "inactive_claims": [
+        "DMM05"
+      ]
     },
     "dmm.unit": {
       "area": "dmm-idt",
@@ -453,7 +471,10 @@
         "DMM10",
         "DMM11",
         "DMM12",
-        "DMM13"
+        "DMM13",
+        "DMM19",
+        "DMM20",
+        "DMM21"
       ],
       "inactive_claims": []
     },
@@ -490,7 +511,8 @@
       "active_claims": [
         "DMM04",
         "DMM06",
-        "DMM12"
+        "DMM12",
+        "DMM18"
       ],
       "inactive_claims": []
     },
@@ -542,7 +564,8 @@
       ],
       "anchor": "dmm-idt.md#dmm-err-dmm",
       "active_claims": [
-        "DMM13"
+        "DMM13",
+        "DMM21"
       ],
       "inactive_claims": []
     },
@@ -10695,7 +10718,7 @@
         "kind": "claim",
         "id": "DMM05",
         "file": "0147-dmm-allocrule-and-shooting-transition-contract.md",
-        "status": "verified-offline"
+        "status": "retracted"
       },
       {
         "area": "dmm-idt",
@@ -20554,6 +20577,62 @@
         "kind": "frontier",
         "id": "F03",
         "file": "0846-avcam-spica-4k-tap-descriptor-boundary.md"
+      }
+    ],
+    "E0847": [
+      {
+        "area": "dmm-idt",
+        "kind": "claim",
+        "id": "DMM16",
+        "file": "0847-per-body-dmm-matrix-and-av-cam-allocnew-consumer-negative.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "dmm-idt",
+        "kind": "claim",
+        "id": "DMM17",
+        "file": "0847-per-body-dmm-matrix-and-av-cam-allocnew-consumer-negative.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "dmm-idt",
+        "kind": "claim",
+        "id": "DMM18",
+        "file": "0847-per-body-dmm-matrix-and-av-cam-allocnew-consumer-negative.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "dmm-idt",
+        "kind": "claim",
+        "id": "DMM19",
+        "file": "0847-per-body-dmm-matrix-and-av-cam-allocnew-consumer-negative.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "dmm-idt",
+        "kind": "claim",
+        "id": "DMM20",
+        "file": "0847-per-body-dmm-matrix-and-av-cam-allocnew-consumer-negative.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "dmm-idt",
+        "kind": "claim",
+        "id": "DMM21",
+        "file": "0847-per-body-dmm-matrix-and-av-cam-allocnew-consumer-negative.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "dmm-idt",
+        "kind": "frontier",
+        "id": "F01",
+        "file": "0847-per-body-dmm-matrix-and-av-cam-allocnew-consumer-negative.md"
+      },
+      {
+        "area": "dmm-idt",
+        "kind": "frontier",
+        "id": "F02",
+        "file": "0847-per-body-dmm-matrix-and-av-cam-allocnew-consumer-negative.md"
       }
     ],
     "E1777": [
@@ -51428,6 +51507,9 @@
     ],
     "0846-avcam-spica-4k-tap-descriptor-boundary.md": [
       "spica"
+    ],
+    "0847-per-body-dmm-matrix-and-av-cam-allocnew-consumer-negative.md": [
+      "dmm-idt"
     ],
     "1777-avcam-compound-imaging-and-lens-correction.md": [
       "qemu-a6400"
