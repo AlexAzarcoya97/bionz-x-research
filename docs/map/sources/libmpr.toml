@@ -23,6 +23,7 @@ records = [
   "E2752",
   "E2753",
   "E9568",
+  "E9569",
 ]
 deep_reviewed = [
   "E0795:a6400-libmpr",
@@ -37,6 +38,7 @@ deep_reviewed = [
   "E2752",
   "E2753",
   "E9568",
+  "E9569",
 ]
 
 [[entity]]
@@ -312,6 +314,20 @@ status = "verified-offline"
 text = "In the updater build each box-type literal is stored as the four wire-order ASCII bytes, so the little-endian word at the literal address is the byte-reversed name: moov at +0x7F97A0, trak at +0x7F97A4 and +0x830898, tkhd at +0x837304 with the selector constant +0x82F2A4, mvhd at +0x835B7C, ainf at +0x81F240, iods at +0x81F744, meta at +0x81CE74, senc at +0x818B1C, tref at +0x830698, edts at +0x81A730, mdia at +0x833B40, uuid at +0x833464 and MTHD at +0x82F2A0. Three reachability negatives bound the chain: no aligned BL, B or B.W in .text targets +0x7F9580, no .dynsym FUNC symbol lies within 0x400 of any writer, and none of the 166,652 R_ARM_RELATIVE relocated words equals a writer address or a writer address with bit 0 set."
 evidence = ["E9568"]
 
+[[claim]]
+id = "MPR20"
+entities = ["libmpr.m2c"]
+status = "verified-offline"
+text = "M2C's GetVideoResolutionSub +0x7B1698 writes 0xFF to the out word, then calls +0x6820B8([obj+0x3C], ctx, category) for categories 0..3 into four slots; it maps all-zero to 0, category 0 alone to 1, category 1 alone to 2 and every other combination to 3, while any non-zero getter result leaves 0xFF. GetVideoResolution +0x7B174C also starts at 0xFF: it reads a resolution through the object's virtual slot [[[obj+0xC]]+0x170] and calls +0x7B1698 only when that result is non-zero; a null [obj+0x3C] or a zero virtual result logs through +0x7871F2 and leaves 0xFF. Both functions log through +0x7B7C36 with r1 0x1A5 or 0x195 and line ids 0x0CA2, 0x04CA and 0x04D3."
+evidence = ["E9569"]
+
+[[claim]]
+id = "MPR21"
+entities = ["libmpr.m2c"]
+status = "verified-offline"
+text = "SetM2psNumberingMode +0x768CA4 validates in a fixed order: +0x799500(obj, 0xC) must succeed, the mode must be at most 1, +0x79980C(obj, 0) must succeed, then it stores the mode to [obj+0xC08] and requires +0x799854(obj) to succeed. Each failure logs a distinct line (0x0C1E, 0x0C29, 0x0C34, 0x0C44) and returns through +0x784634; success logs 0x0C4A and returns 0. The store happens before the last gate, so a mode can be stored and the call still fail."
+evidence = ["E9569"]
+
 [[frontier]]
 id = "F01"
 title = "Tier 1 shard advancement: M2D, M1C, M2B and M2C"
@@ -342,6 +358,15 @@ entities = ["libmpr.m9r", "libmpr.function-rows", "libmpr.import-providers"]
 evidence = ["E2741", "E2751", "E2752", "E2753"]
 next = "Add entry witnesses for rows reached only through registers, tables or A32 code (2,041 of 12,188 were recovered by tail branches), and resolve the remaining imports: 288 names are defined by no ELF of the three trees, so record their absence or find the runtime provider, then re-run the 18 process-scope bindings over the linked set to confirm no graded row changes."
 read_in_result = "M9R unmapped/decompiled counts and the import list shrinking, with every newly graded row carrying a decode and replay receipt."
+
+[[frontier]]
+id = "F04"
+title = "M2C resolution categories and the numbering-mode field"
+state = "open"
+entities = ["libmpr.m2c"]
+evidence = ["E9569"]
+next = "Decode +0x6820B8 to name the four categories GetVideoResolutionSub consumes, then find the callers that select resolution codes 0..3 and the consumer of the [obj+0xC08] numbering-mode field, so the AVCHD and M2PS record paths can be tied to the same four-category contract or separated."
+read_in_result = "The category meanings behind the four 0x6820B8 calls and the reader of [obj+0xC08], with the record path that uses each resolution code."
 
 [[hazard]]
 id = "H01"

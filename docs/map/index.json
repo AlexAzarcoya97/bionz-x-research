@@ -3743,7 +3743,9 @@
       ],
       "anchor": "libmpr.md#libmpr-m2c",
       "active_claims": [
-        "MPR15"
+        "MPR15",
+        "MPR20",
+        "MPR21"
       ],
       "inactive_claims": []
     },
@@ -47950,6 +47952,28 @@
         "file": "9568-libmpr-mp4-box-writer-chain.md"
       }
     ],
+    "E9569": [
+      {
+        "area": "libmpr",
+        "kind": "claim",
+        "id": "MPR20",
+        "file": "9569-libmpr-m2ps-resolution-numbering.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "libmpr",
+        "kind": "claim",
+        "id": "MPR21",
+        "file": "9569-libmpr-m2ps-resolution-numbering.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "libmpr",
+        "kind": "frontier",
+        "id": "F04",
+        "file": "9569-libmpr-m2ps-resolution-numbering.md"
+      }
+    ],
     "README": [
       {
         "area": "a6000-emulator",
@@ -56537,6 +56561,9 @@
       "qemu-a6700"
     ],
     "9568-libmpr-mp4-box-writer-chain.md": [
+      "libmpr"
+    ],
+    "9569-libmpr-m2ps-resolution-numbering.md": [
       "libmpr"
     ],
     "cross_model/a6400-scalarwebapi-2026-11-20-transcript.jsonl": [

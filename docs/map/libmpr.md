@@ -4,7 +4,7 @@
 
 - **Scope:** The ILCE-6400 firmware 2.00 libmpr.so shared library as a subject: its build identity and ELF shape, the tracked ten-shard map and its maturity, the dynamic-linking tables and import providers, the OSAL/UIPC, FeaIf/FeaCore and WFS/MprFileIf contracts, the internal function-row grading, the im.elf process lookup scope, and the user-space MP4/tkhd geometry gates and writers. Covers the updater nflasha15 build (40a86215...) and, where a cited record translates it, the captured camera build (bb31351c...). Not covered: libObj.so analysis (see l3-userspace), av-cam.bin or kernel-side behaviour, physical recording outcomes, the encoder implementation itself, and any libmpr.so build other than those two.
 - **Evidence span:** see record index; last reviewed 2026-12-06.
-- **Deep review:** 12 of 12 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 13 of 13 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -33,6 +33,13 @@ The evidence records are authoritative; follow the links before acting on a clai
 - **Next:** Add entry witnesses for rows reached only through registers, tables or A32 code (2,041 of 12,188 were recovered by tail branches), and resolve the remaining imports: 288 names are defined by no ELF of the three trees, so record their absence or find the runtime provider, then re-run the 18 process-scope bindings over the linked set to confirm no graded row changes.
 - **Read in the result:** M9R unmapped/decompiled counts and the import list shrinking, with every newly graded row carrying a decode and replay receipt.
 - **Evidence:** [E2741](../evidence/2741-libmpr-libobj-import-providers.md), [E2751](../evidence/2751-libmpr-libobj-linked-internal-row-replay.md), [E2752](../evidence/2752-libmpr-im-elf-process-scope-import-providers.md), [E2753](../evidence/2753-libmpr-tail-branch-entry-witnesses.md)
+
+### <a id="f04"></a>F04 - M2C resolution categories and the numbering-mode field
+
+- **State:** `open`
+- **Next:** Decode +0x6820B8 to name the four categories GetVideoResolutionSub consumes, then find the callers that select resolution codes 0..3 and the consumer of the [obj+0xC08] numbering-mode field, so the AVCHD and M2PS record paths can be tied to the same four-category contract or separated.
+- **Read in the result:** The category meanings behind the four 0x6820B8 calls and the reader of [obj+0xC08], with the record path that uses each resolution code.
+- **Evidence:** [E9569](../evidence/9569-libmpr-m2ps-resolution-numbering.md)
 
 ## Hazards (read before any camera run)
 
@@ -145,6 +152,8 @@ Aliases: `M2C`, `avchd_m2ps_codec`
 Current knowledge:
 
 - **MPR15** `OFFLINE` The AviSeqCommon size table has exactly three callers, identified by their own strings: RecStartAvcHdContent (+0x2B4F6C), RecStartMp4Content (+0x2B95A0) and RecStartXavcContent (+0x2BCDD0), all in sources/avi_if/AviSeqRec.cpp. RecStartXavcContent passes u16 width, u16 height and u8 flag straight from its parameter block at +8, +0x0A and +0x0C, so the AVCHD, MP4 and XAVC S record starts share the 18-row gate. ([E0795](../evidence/0795-a6400-libmpr-libobj-opengate-swarm.md), [E0803](../evidence/0803-a6400-frame-size-gates-capability-gate-sgc0-timing.md))
+- **MPR20** `OFFLINE` M2C's GetVideoResolutionSub +0x7B1698 writes 0xFF to the out word, then calls +0x6820B8([obj+0x3C], ctx, category) for categories 0..3 into four slots; it maps all-zero to 0, category 0 alone to 1, category 1 alone to 2 and every other combination to 3, while any non-zero getter result leaves 0xFF. GetVideoResolution +0x7B174C also starts at 0xFF: it reads a resolution through the object's virtual slot [[[obj+0xC]]+0x170] and calls +0x7B1698 only when that result is non-zero; a null [obj+0x3C] or a zero virtual result logs through +0x7871F2 and leaves 0xFF. Both functions log through +0x7B7C36 with r1 0x1A5 or 0x195 and line ids 0x0CA2, 0x04CA and 0x04D3. ([E9569](../evidence/9569-libmpr-m2ps-resolution-numbering.md))
+- **MPR21** `OFFLINE` SetM2psNumberingMode +0x768CA4 validates in a fixed order: +0x799500(obj, 0xC) must succeed, the mode must be at most 1, +0x79980C(obj, 0) must succeed, then it stores the mode to [obj+0xC08] and requires +0x799854(obj) to succeed. Each failure logs a distinct line (0x0C1E, 0x0C29, 0x0C34, 0x0C44) and returns through +0x784634; success logs 0x0C4A and returns 0. The store happens before the last gate, so a mode can be stored and the call still fail. ([E9569](../evidence/9569-libmpr-m2ps-resolution-numbering.md))
 
 ### <a id="libmpr-abi-tables"></a>Init/fini and PLT/GOT tables
 
@@ -304,7 +313,7 @@ Current knowledge:
 - **MPR11** `OFFLINE` Two closed-set user-space geometry gates precede the muxer. MprLibCore::GetPictureSize (+0x87F6AC) is a tbb over 13 MPR::VResolution values returning fixed pairs (enum 3 = 3840x2160; enums 4, 10 and 11 log without writing). The AviSeqCommon lookup (+0x272570) copies an 18 x 12-byte (u16 width, u16 height, u8 flag) table from +0x97A0AC and maps it to a size_id: 3840x2160 gives 13 or 14, while 3200x2160, 3240x2160, 3264x2160 and 3840x2560 all return 0x32000002. The real container writer is internal mp4lib: +0x8705D4 (344 B) builds the 0x2D8-byte trak tree down to tkhd/stsd/stbl, the tkhd width and height slots are node+0x60 and node+0x64 as 16.16, and the emitter +0x86F4D4 reads them in order; no store to either slot exists anywhere in the muxer. ([E0795](../evidence/0795-a6400-libmpr-libobj-opengate-swarm.md))
 - **MPR16** `OFFLINE` The enum range checks of the movie path live in MprLibCore, not in the MprIf facade: GetPictureSize compares r0 with 0xc (13 values), GetPictureQuality with 0xe, GetPictureType with 3, GetPictureAspect with 0/1 and GetCodecInfo with 0x1000/0x40, while the facade only rejects a null parameter block. The resolution crosses MprIf only through SetRecDefinition(VResolutionParam,...) at +0x8A5268 and the aspect through SetRecAspect(VAspectParam,...) at +0x8A52B4, so a raw width/height pair never crosses that boundary. ([E0795](../evidence/0795-a6400-libmpr-libobj-opengate-swarm.md))
 
-## Record index (12 files)
+## Record index (13 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -322,3 +331,4 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E2752](../evidence/2752-libmpr-im-elf-process-scope-import-providers.md) | 2026-12-03 | libmpr.so in the im.elf process: lookup scope, 18 more import providers, and `plt-rel-plt-abi` to SPEC_READY | yes |  |
 | [E2753](../evidence/2753-libmpr-tail-branch-entry-witnesses.md) | 2026-12-03 | Tail-branch entry witnesses for the unwitnessed internal rows of libmpr.so | yes |  |
 | [E9568](../evidence/9568-libmpr-mp4-box-writer-chain.md) | 2026-12-06 | libmpr.so mp4lib box-writer chain, fourcc literals and relocation negatives | yes |  |
+| [E9569](../evidence/9569-libmpr-m2ps-resolution-numbering.md) | 2026-12-06 | libmpr.so M2C resolution category mapping and M2PS numbering mode | yes |  |
