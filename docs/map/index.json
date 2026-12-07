@@ -3715,7 +3715,8 @@
       ],
       "anchor": "libmpr.md#libmpr-m2d",
       "active_claims": [
-        "MPR16"
+        "MPR16",
+        "MPR22"
       ],
       "inactive_claims": []
     },
@@ -3955,7 +3956,8 @@
       "anchor": "libmpr.md#libmpr-get-picture-size",
       "active_claims": [
         "MPR11",
-        "MPR16"
+        "MPR16",
+        "MPR22"
       ],
       "inactive_claims": []
     },
@@ -47974,6 +47976,15 @@
         "file": "9569-libmpr-m2ps-resolution-numbering.md"
       }
     ],
+    "E9570": [
+      {
+        "area": "libmpr",
+        "kind": "claim",
+        "id": "MPR22",
+        "file": "9570-libmpr-encoder-picture-size-quality-encopen.md",
+        "status": "verified-offline"
+      }
+    ],
     "README": [
       {
         "area": "a6000-emulator",
@@ -56564,6 +56575,9 @@
       "libmpr"
     ],
     "9569-libmpr-m2ps-resolution-numbering.md": [
+      "libmpr"
+    ],
+    "9570-libmpr-encoder-picture-size-quality-encopen.md": [
       "libmpr"
     ],
     "cross_model/a6400-scalarwebapi-2026-11-20-transcript.jsonl": [
