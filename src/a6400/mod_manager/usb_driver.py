@@ -404,6 +404,21 @@ def _write_receipt(data_dir: Path, payload: dict[str, Any]) -> Path:
     return candidate
 
 
+def keeps_stock_storage_driver(data_dir: Path) -> bool:
+    """True when the selected body boots from SD and never needs WinUSB on its mass-storage device.
+
+    Its native debugger talks through USBSTOR, so the memory card stays browsable.
+    """
+    from ..targets.usb_debugger_compat import get_debugger_target
+    from .tools_bundle import load_settings
+
+    target_id = str(load_settings(Path(data_dir)).get("target_id") or "")
+    try:
+        return get_debugger_target(target_id).bootstrap_mode == "sd_boot_only"
+    except KeyError:
+        return False
+
+
 def install_winusb(
     pid: int,
     *,
@@ -426,6 +441,12 @@ def install_winusb(
         raise ValueError(f"Refusing to install a driver for non-Sony VID {vid:04X}")
     if not 0 < int(pid) <= 0xFFFF:
         raise ValueError(f"Invalid USB product id {pid!r}")
+
+    if int(pid) not in SENSER_PIDS and keeps_stock_storage_driver(data_dir):
+        raise ValueError(
+            f"This camera model keeps the Windows mass-storage driver; refusing to replace it on "
+            f"{vid:04X}:{pid:04X}. The memory card stays available in File Explorer."
+        )
 
     before = scan()
     if not is_installable_pid(pid, before):
