@@ -8578,7 +8578,9 @@
         "SPC16",
         "SPC18",
         "SPC25",
-        "SPC26"
+        "SPC26",
+        "SPC28",
+        "SPC30"
       ],
       "inactive_claims": [
         "SPC14"
@@ -8627,7 +8629,8 @@
         "SPC19",
         "SPC20",
         "SPC21",
-        "SPC22"
+        "SPC22",
+        "SPC29"
       ],
       "inactive_claims": []
     },
@@ -8646,7 +8649,8 @@
         "SPC08",
         "SPC09",
         "SPC15",
-        "SPC16"
+        "SPC16",
+        "SPC31"
       ],
       "inactive_claims": [
         "SPC14"
@@ -8668,7 +8672,8 @@
         "SPC09",
         "SPC10",
         "SPC23",
-        "SPC27"
+        "SPC27",
+        "SPC31"
       ],
       "inactive_claims": []
     },
@@ -8688,7 +8693,8 @@
       "active_claims": [
         "SPC11",
         "SPC12",
-        "SPC13"
+        "SPC13",
+        "SPC31"
       ],
       "inactive_claims": []
     },
@@ -22757,6 +22763,36 @@
         "kind": "frontier",
         "id": "F04",
         "file": "0873-vcdcodec-boot-mailbox-vui-and-sabin-container-decode.md"
+      }
+    ],
+    "E0874": [
+      {
+        "area": "spica",
+        "kind": "claim",
+        "id": "SPC28",
+        "file": "0874-spica-p1a-p1b-p2a-register-and-function-decode.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "spica",
+        "kind": "claim",
+        "id": "SPC29",
+        "file": "0874-spica-p1a-p1b-p2a-register-and-function-decode.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "spica",
+        "kind": "claim",
+        "id": "SPC30",
+        "file": "0874-spica-p1a-p1b-p2a-register-and-function-decode.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "spica",
+        "kind": "claim",
+        "id": "SPC31",
+        "file": "0874-spica-p1a-p1b-p2a-register-and-function-decode.md",
+        "status": "verified-offline"
       }
     ],
     "E1777": [
@@ -55188,6 +55224,9 @@
     ],
     "0873-vcdcodec-boot-mailbox-vui-and-sabin-container-decode.md": [
       "vcdcodec"
+    ],
+    "0874-spica-p1a-p1b-p2a-register-and-function-decode.md": [
+      "spica"
     ],
     "1777-avcam-compound-imaging-and-lens-correction.md": [
       "qemu-a6400"

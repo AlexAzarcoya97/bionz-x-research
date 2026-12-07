@@ -33,13 +33,16 @@
           "0x637514de",
           "0x6375160a"
         ],
-        "state": "LOCATED",
+        "state": "DECOMPILED",
         "evidence": [
           "map:spica#SPC03",
-          "map:spica#SPC05"
+          "map:spica#SPC05",
+          "E0851",
+          "E0856",
+          "E0874"
         ],
         "goal": "Name the registers on 0xf3850000 and the write order the block needs.",
-        "note": ""
+        "note": "E0851/E0856/E0874 decode 3-bank APL programmers over 0xf3850000 (+0x0000/+0x0200/+0x0700/+0x0d00/+0x0e00/+0x1000..+0x1f00); CCNR geometry (+0x24..+0x4a4) lives on 0xf3850000."
       },
       {
         "page": "0xf3851000",
@@ -53,13 +56,16 @@
           "0x637515be",
           "0x6375160a"
         ],
-        "state": "LOCATED",
+        "state": "DECOMPILED",
         "evidence": [
           "map:spica#SPC03",
-          "map:spica#SPC05"
+          "map:spica#SPC05",
+          "E0851",
+          "E0856",
+          "E0874"
         ],
         "goal": "Name the registers on 0xf3851000 and the write order the block needs.",
-        "note": ""
+        "note": "E0851/E0856/E0874 decode 3-bank APL programmers over 0xf3851000 (+0x0000/+0x0200/+0x0700/+0x0d00/+0x0e00/+0x1000..+0x1f00); CCNR geometry (+0x24..+0x4a4) lives on 0xf3850000."
       },
       {
         "page": "0xf3950000",
@@ -70,12 +76,15 @@
           "0x63751296",
           "0x6375160a"
         ],
-        "state": "LOCATED",
+        "state": "DECOMPILED",
         "evidence": [
-          "map:spica#SPC03"
+          "map:spica#SPC03",
+          "E0851",
+          "E0856",
+          "E0874"
         ],
         "goal": "Name the registers on 0xf3950000 and the write order the block needs.",
-        "note": ""
+        "note": "E0851/E0856/E0874 decode 3-bank APL programmers over 0xf3950000 (+0x0000/+0x0200/+0x0700/+0x0d00/+0x0e00/+0x1000..+0x1f00); CCNR geometry (+0x24..+0x4a4) lives on 0xf3850000."
       },
       {
         "page": "0xf3951000",
@@ -86,12 +95,15 @@
           "0x63751296",
           "0x6375160a"
         ],
-        "state": "LOCATED",
+        "state": "DECOMPILED",
         "evidence": [
-          "map:spica#SPC03"
+          "map:spica#SPC03",
+          "E0851",
+          "E0856",
+          "E0874"
         ],
         "goal": "Name the registers on 0xf3951000 and the write order the block needs.",
-        "note": ""
+        "note": "E0851/E0856/E0874 decode 3-bank APL programmers over 0xf3951000 (+0x0000/+0x0200/+0x0700/+0x0d00/+0x0e00/+0x1000..+0x1f00); CCNR geometry (+0x24..+0x4a4) lives on 0xf3850000."
       },
       {
         "page": "0xf3a50000",
@@ -102,12 +114,15 @@
           "0x63751296",
           "0x6375160a"
         ],
-        "state": "LOCATED",
+        "state": "DECOMPILED",
         "evidence": [
-          "map:spica#SPC03"
+          "map:spica#SPC03",
+          "E0851",
+          "E0856",
+          "E0874"
         ],
         "goal": "Name the registers on 0xf3a50000 and the write order the block needs.",
-        "note": ""
+        "note": "E0851/E0856/E0874 decode 3-bank APL programmers over 0xf3a50000 (+0x0000/+0x0200/+0x0700/+0x0d00/+0x0e00/+0x1000..+0x1f00); CCNR geometry (+0x24..+0x4a4) lives on 0xf3850000."
       },
       {
         "page": "0xf3a51000",
@@ -118,12 +133,15 @@
           "0x63751296",
           "0x6375160a"
         ],
-        "state": "LOCATED",
+        "state": "DECOMPILED",
         "evidence": [
-          "map:spica#SPC03"
+          "map:spica#SPC03",
+          "E0851",
+          "E0856",
+          "E0874"
         ],
         "goal": "Name the registers on 0xf3a51000 and the write order the block needs.",
-        "note": ""
+        "note": "E0851/E0856/E0874 decode 3-bank APL programmers over 0xf3a51000 (+0x0000/+0x0200/+0x0700/+0x0d00/+0x0e00/+0x1000..+0x1f00); CCNR geometry (+0x24..+0x4a4) lives on 0xf3850000."
       }
     ],
     "tags": [],
@@ -265,12 +283,13 @@
         "address": "0x63751294",
         "kind": "function-range",
         "title": "APL sub-function block 0x63751294..0x63751ff4",
-        "state": "LOCATED",
+        "state": "DECOMPILED",
         "evidence": [
-          "map:spica#SPC03"
+          "map:spica#SPC03",
+          "E0874"
         ],
         "goal": "Which coefficient-table branch does each selector branch take?",
-        "note": "64 replayed sub-functions across four selector branches (SPC03)."
+        "note": "E0851/E0874 decode 0x63751294..0x63751ff4: 3-bank wrappers (+0x1100..+0x1400), bfi 10-pair writers (+0x0200/+0x1000), 5-block LUT memcpy (+0x1800..+0x1f00), +0x0000/+0x1800 writer (0x637516bc), +0x0d00 single-word setters (0x63751724..0x63751dea), four 16-word +0x0e00 writers (0x63751dec..0x63751f96), and +0x0700 status OR-reader (0x63751f98)."
       }
     ]
   },
@@ -292,15 +311,78 @@
       "0x6375160a"
     ],
     "credit": [
-      {"va": "0x6374f870", "state": "DECOMPILED", "evidence": ["E0851"], "note": "0x24-byte callback table dispatcher (0x6374c9d8 -> 0x635dd6a4); no direct F385/F395/F3A5 literals."},
-      {"va": "0x63751296", "state": "DECOMPILED", "evidence": ["E0851"], "note": "3-bank APL wrapper programming +0x1100/+0x1200/+0x1300/+0x1400 across 0xf385/0xf395/0xf3a5."},
-      {"va": "0x6375144a", "state": "DECOMPILED", "evidence": ["E0851"], "note": "Thumb entry 0x63751448: 3-bank bfi 10-pair byte writer to +0x0200 (+0x00 word offset)."},
-      {"va": "0x63751492", "state": "DECOMPILED", "evidence": ["E0851"], "note": "Thumb entry 0x63751490: 3-bank bfi 10-pair byte writer to +0x0200 (+0x0C word offset)."},
-      {"va": "0x637514de", "state": "DECOMPILED", "evidence": ["E0851"], "note": "Thumb entry 0x637514dc: 3-bank bfi 10-pair byte writer to +0x0200 (+0x18 word offset)."},
-      {"va": "0x6375152a", "state": "DECOMPILED", "evidence": ["E0851"], "note": "Thumb entry 0x63751528: 3-bank bfi 10-pair byte writer to +0x1000 (+0x00 word offset)."},
-      {"va": "0x63751572", "state": "DECOMPILED", "evidence": ["E0851"], "note": "Thumb entry 0x63751570: 3-bank bfi 10-pair byte writer to +0x1000 (+0x0C word offset)."},
-      {"va": "0x637515be", "state": "DECOMPILED", "evidence": ["E0851"], "note": "Thumb entry 0x637515bc: 3-bank bfi 10-pair byte writer to +0x1000 (+0x18 word offset)."},
-      {"va": "0x6375160a", "state": "DECOMPILED", "evidence": ["E0851"], "note": "3-bank 5-block LUT memcpy (0x3E0 B total into +0x1800/+0x1900/+0x1A00/+0x1B00/+0x1F00)."}
+      {
+        "va": "0x6374f870",
+        "state": "DECOMPILED",
+        "evidence": [
+          "E0851"
+        ],
+        "note": "0x24-byte callback table dispatcher (0x6374c9d8 -> 0x635dd6a4); no direct F385/F395/F3A5 literals."
+      },
+      {
+        "va": "0x63751296",
+        "state": "DECOMPILED",
+        "evidence": [
+          "E0851"
+        ],
+        "note": "3-bank APL wrapper programming +0x1100/+0x1200/+0x1300/+0x1400 across 0xf385/0xf395/0xf3a5."
+      },
+      {
+        "va": "0x6375144a",
+        "state": "DECOMPILED",
+        "evidence": [
+          "E0851"
+        ],
+        "note": "Thumb entry 0x63751448: 3-bank bfi 10-pair byte writer to +0x0200 (+0x00 word offset)."
+      },
+      {
+        "va": "0x63751492",
+        "state": "DECOMPILED",
+        "evidence": [
+          "E0851"
+        ],
+        "note": "Thumb entry 0x63751490: 3-bank bfi 10-pair byte writer to +0x0200 (+0x0C word offset)."
+      },
+      {
+        "va": "0x637514de",
+        "state": "DECOMPILED",
+        "evidence": [
+          "E0851"
+        ],
+        "note": "Thumb entry 0x637514dc: 3-bank bfi 10-pair byte writer to +0x0200 (+0x18 word offset)."
+      },
+      {
+        "va": "0x6375152a",
+        "state": "DECOMPILED",
+        "evidence": [
+          "E0851"
+        ],
+        "note": "Thumb entry 0x63751528: 3-bank bfi 10-pair byte writer to +0x1000 (+0x00 word offset)."
+      },
+      {
+        "va": "0x63751572",
+        "state": "DECOMPILED",
+        "evidence": [
+          "E0851"
+        ],
+        "note": "Thumb entry 0x63751570: 3-bank bfi 10-pair byte writer to +0x1000 (+0x0C word offset)."
+      },
+      {
+        "va": "0x637515be",
+        "state": "DECOMPILED",
+        "evidence": [
+          "E0851"
+        ],
+        "note": "Thumb entry 0x637515bc: 3-bank bfi 10-pair byte writer to +0x1000 (+0x18 word offset)."
+      },
+      {
+        "va": "0x6375160a",
+        "state": "DECOMPILED",
+        "evidence": [
+          "E0851"
+        ],
+        "note": "3-bank 5-block LUT memcpy (0x3E0 B total into +0x1800/+0x1900/+0x1A00/+0x1B00/+0x1F00)."
+      }
     ]
   },
   "notes": []

@@ -28,6 +28,7 @@ records = [
   "E0856",
   "E0863",
   "E0869",
+  "E0874",
   "E1816",
   "E1931",
   "E2128",
@@ -42,6 +43,7 @@ deep_reviewed = [
   "E0856",
   "E0863",
   "E0869",
+  "E0874",
   "E1816",
   "E2128",
 ]
@@ -396,6 +398,34 @@ entities = ["spica.4k-tap-record", "spica.ram-state"]
 status = "verified-offline"
 text = """Disassembly of 0x63d3d2c2..0x63d3d63c proves 0x63d3d5da (ldm r3, {r0..r3}; stm.w r6, {r0..r3}) is a field-by-field copy (+0x560..+0x6b0+) from source struct r5=0x64351898 (where 0x64351e44 = +0x5ac) into [r4+0x5ac]."""
 evidence = ["E0869"]
+
+[[claim]]
+id = "SPC28"
+entities = ["spica.unit"]
+status = "verified-offline"
+text = """Disassembly of SpicaHwAccess (0x63a1b284..0x63a1bfac, 0x63d7070a..0x63d70c00) decodes 0xf3810000/0xf3910000 (+0x00 reset, +0x04/+0x08/+0x0c mask/enable, +0x10/+0x14 IRQ status/W1C ack bit 0x100000, +0x18 config, +0x20 kick 0/1, +0x24 mode, +0x34/[obj+0x44] vs [obj+0x34] pbl_clkctl 0x1e/0x1f, +0x38/(cfg[1]&1)|((cfg[2]&1)<<8) vs [obj+0x38] SYSV slot 0x27/0x28, +0x100..+0x148 cfg[0]+two 9-term Q11 monomials, +0x200..+0x27c 32-word LUT) and 0xf3811200/1280/1300 / 0xf3911200/1280/1300 AIF DMA channel blocks."""
+evidence = ["E0874"]
+
+[[claim]]
+id = "SPC29"
+entities = ["spica.apl"]
+status = "verified-offline"
+text = """Disassembly of 0x63751294..0x63751ff4 completes the 3-bank (0xf385/0xf395/0xf3a5) APL programmer map: +0x0000/+0x1800 writer (0x637516bc), +0x0d00 single-word setters (0x63751724..0x63751dea), four 16-word +0x0e00 block writers (0x63751dec..0x63751f96), and +0x0700 status OR-reader (0x63751f98)."""
+evidence = ["E0874"]
+
+[[claim]]
+id = "SPC30"
+entities = ["spica.unit"]
+status = "verified-offline"
+text = """Disassembly of 0x6395103a identifies it as the dual-stripe 'YC: HEAD' diagnostic dumper (SNR_0/1, OPB_0/1, DCL_0/1 Clamp, ZDL_0/1 Offset, CHO_0/1) logging via 0x6393ff0c. A full 32-bit literal scan of av-cam.bin finds zero literal loads of 0xf3011204 or 0xf3111204; only 0xf301118c/1198 and 0xf311118c/1198 (NR_STL0/1 CLAMP) appear."""
+evidence = ["E0874"]
+
+[[claim]]
+id = "SPC31"
+entities = ["spica.tap-tables", "spica.ram-state", "spica.report"]
+status = "verified-offline"
+text = """Disassembly of P9R anchors decodes 0x6393ff0c (vsnprintf<=0x80 B, unconditional class 1 to 0x6393f794, budget-limited class 3 while [0x6435c268]<0x9ff0-len), 0x6398e8a8 (selects mov_4k/mov_interlace/mov tap files with 48000/40000 sizes and updates spica_4k_sizes at 0x6435cc38+0x3258=0x6435fe90), 0x63992540 (TapStep/Zoom/ZoomTH vs 0.015625f threshold and dualrec tap paths), and 0x63993c14 (zoom/noiseY/noiseC blend and reporter)."""
+evidence = ["E0874"]
 
 [[frontier]]
 id = "F01"
