@@ -4,7 +4,7 @@
 
 - **Scope:** The ILCE-6400 firmware 2.00 libmpr.so shared library as a subject: its build identity and ELF shape, the tracked ten-shard map and its maturity, the dynamic-linking tables and import providers, the OSAL/UIPC, FeaIf/FeaCore and WFS/MprFileIf contracts, the internal function-row grading, the im.elf process lookup scope, and the user-space MP4/tkhd geometry gates and writers. Covers the updater nflasha15 build (40a86215...) and, where a cited record translates it, the captured camera build (bb31351c...). Not covered: libObj.so analysis (see l3-userspace), av-cam.bin or kernel-side behaviour, physical recording outcomes, the encoder implementation itself, and any libmpr.so build other than those two.
 - **Evidence span:** see record index; last reviewed 2026-12-06.
-- **Deep review:** 14 of 14 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 15 of 15 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -16,7 +16,7 @@ The evidence records are authoritative; follow the links before acting on a clai
 - **State:** `open`
 - **Next:** Take the next ungraded item in each Tier 1 shard under the same fail-closed discipline: M2D's remaining encoder-parameter tags and MprLibCore callers, M1C's DFB/CPR buffer and Fsys leaves, M2B's avc1 writer and the remaining tkhd literal sites, and M2C's AVCHD/M2PS strings. Promote an item only with a complete row decode and an original-code replay, and update the shard ledger and dashboard in the same change.
 - **Read in the result:** Per-item state moves in docs/libmpr-map/shards with the evidence list naming the new record; no maturity change without a complete decode, and no row lowered.
-- **Evidence:** [E2747](../evidence/2747-libmpr-osal-uipc-feacore-lifecycle-wfs-fileif-abi.md), [E0795](../evidence/0795-a6400-libmpr-libobj-opengate-swarm.md), [E0803](../evidence/0803-a6400-frame-size-gates-capability-gate-sgc0-timing.md), [E0813](../evidence/0813-a6400-camera-lab-opengate-hd-m10-and-tkhd-writers.md), [E0814](../evidence/0814-a6400-opengate-longterm-hd32-10bit-and-tkhd-unicorn.md)
+- **Evidence:** [E2747](../evidence/2747-libmpr-osal-uipc-feacore-lifecycle-wfs-fileif-abi.md), [E0795](../evidence/0795-a6400-libmpr-libobj-opengate-swarm.md), [E0803](../evidence/0803-a6400-frame-size-gates-capability-gate-sgc0-timing.md), [E0813](../evidence/0813-a6400-camera-lab-opengate-hd-m10-and-tkhd-writers.md), [E0814](../evidence/0814-a6400-opengate-longterm-hd32-10bit-and-tkhd-unicorn.md), [E9568](../evidence/9568-libmpr-mp4-box-writer-chain.md), [E9569](../evidence/9569-libmpr-m2ps-resolution-numbering.md), [E9570](../evidence/9570-libmpr-encoder-picture-size-quality-encopen.md), [E9571](../evidence/9571-libmpr-m1c-handle-list-fileif-dispatch.md)
 
 ### <a id="f02"></a>F02 - Where the tkhd width and height are populated at clip close
 
@@ -142,6 +142,10 @@ The storage shard: 120 function rows, 124 exports, 178 imports and the wfs-fsys-
 
 Aliases: `M1C`, `storage_wfs_buffers`
 
+Current knowledge:
+
+- **MPR23** `OFFLINE` M1C's MMgr handle list is a 0xC-byte node {+0 key, +4 next, +8 prev} allocated by +0x880948 (failure 8), unlinked by +0x8809B8 (always returns 0) and searched by +0x8809FC (walks next, returns 1 on a key match). Close +0x880A4C takes the registry lock +0x72102C(0xCEEFC0, 1, 0x2710) (failure 8), walks the 0xC-stride rows at 0xCEEF60 up to 0xCEEFAC, dispatches virtual slot +0x2C8, unlinks on result 0 and on 0x3100000B only when its close argument is non-null, and returns 5 when the table is exhausted. Sub_FindMMgrIf +0x880B74 matches a path prefix through +0x799454, +0x271590 and +0x725EAE, requires the byte after the prefix to be 0x5C or 0x2F, and writes the row object and row+4 to its out words. Stat +0x880C5C resolves the interface through +0x880B74 and calls virtual slot +0x2F4. The MprFileIf block at +0x882478 holds 22 forwarders, 12 bytes each except the 14-byte +0x882490 to +0x880A4C stub that presets r1 to 0. ([E9571](../evidence/9571-libmpr-m1c-handle-list-fileif-dispatch.md))
+
 ### <a id="libmpr-m2c"></a>M2C AVCHD, M2PS and MPEG-2 recording shard
 
 `libmpr.m2c` | problem
@@ -216,6 +220,7 @@ Aliases: `wfs-fsys-io-contract`, `MprFileIfCore`, `MMgrWfsFileAccessCtrl`, `CanA
 Current knowledge:
 
 - **MPR09** `OFFLINE` CreateFileAccessCtrl builds MMgrWfsFileAccessCtrl only for /dev/sxs_blk0, /dev/sxs_blk1, /dev/mssdadp0 and /dev/mssdadp1, and the CanAccess tables hold one Sony private-root row each. MprFileIfCore routes a path by case-insensitive mount prefix to MMgr virtual slots +0x2b8..+0x300 over 18 file operations, through the registry Init, RegisterMMgrIf and ClearRegisteredMMgrIf. ([E2747](../evidence/2747-libmpr-osal-uipc-feacore-lifecycle-wfs-fileif-abi.md))
+- **MPR23** `OFFLINE` M1C's MMgr handle list is a 0xC-byte node {+0 key, +4 next, +8 prev} allocated by +0x880948 (failure 8), unlinked by +0x8809B8 (always returns 0) and searched by +0x8809FC (walks next, returns 1 on a key match). Close +0x880A4C takes the registry lock +0x72102C(0xCEEFC0, 1, 0x2710) (failure 8), walks the 0xC-stride rows at 0xCEEF60 up to 0xCEEFAC, dispatches virtual slot +0x2C8, unlinks on result 0 and on 0x3100000B only when its close argument is non-null, and returns 5 when the table is exhausted. Sub_FindMMgrIf +0x880B74 matches a path prefix through +0x799454, +0x271590 and +0x725EAE, requires the byte after the prefix to be 0x5C or 0x2F, and writes the row object and row+4 to its out words. Stat +0x880C5C resolves the interface through +0x880B74 and calls virtual slot +0x2F4. The MprFileIf block at +0x882478 holds 22 forwarders, 12 bytes each except the 14-byte +0x882490 to +0x880A4C stub that presets r1 to 0. ([E9571](../evidence/9571-libmpr-m1c-handle-list-fileif-dispatch.md))
 
 ### <a id="libmpr-function-rows"></a>.ARM.exidx function rows
 
@@ -315,7 +320,7 @@ Current knowledge:
 - **MPR16** `OFFLINE` The enum range checks of the movie path live in MprLibCore, not in the MprIf facade: GetPictureSize compares r0 with 0xc (13 values), GetPictureQuality with 0xe, GetPictureType with 3, GetPictureAspect with 0/1 and GetCodecInfo with 0x1000/0x40, while the facade only rejects a null parameter block. The resolution crosses MprIf only through SetRecDefinition(VResolutionParam,...) at +0x8A5268 and the aspect through SetRecAspect(VAspectParam,...) at +0x8A52B4, so a raw width/height pair never crosses that boundary. ([E0795](../evidence/0795-a6400-libmpr-libobj-opengate-swarm.md))
 - **MPR22** `OFFLINE` M2D's GetPictureSize +0x87F6AC is a 13-entry tbb: enums 0..12 map to 1280x720, 1440x1080, 1920x1080, 3840x2160, error, 720x480, 720x576, 640x480, 800x480, 640x360, error, error and 480x270; success returns 1 after writing both u16 outputs, and an enum above 12 logs and returns 0 without writing either. CnvRecQualityMBtoMPR +0x8B7B38 maps modes 1..12 through a 12-byte table to 0x36, 0x38, no store, 0x34, no store, no store, 0xC2, 0xC3, 0xBD, 0xBE, 0xC5 and 0xC5, with overrides (r4,mode)=(8,8) to 0xC4, a quality source in {0xE,0xF} with mode 4 or 7 to 0x33 or 0x31, and (r4,source,mode,r8)=(7,0xF,9,7) to 0xC1; modes 3, 5 and 6 clear the flag and leave the out word unwritten. EncOpen +0x87FAB0 runs six gates in order - GetPictureSize, +0x87F5F4, +0x87F64C, +0x87F5D8, +0x87F474 and +0x35F450 - writes [param+0x28] and [param+0x38] to the .bss globals 0xCEEBF4 and 0xCEEFE8, and returns 0 on success or 5 on any gate failure. ([E9570](../evidence/9570-libmpr-encoder-picture-size-quality-encopen.md))
 
-## Record index (14 files)
+## Record index (15 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -335,3 +340,4 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E9568](../evidence/9568-libmpr-mp4-box-writer-chain.md) | 2026-12-06 | libmpr.so mp4lib box-writer chain, fourcc literals and relocation negatives | yes |  |
 | [E9569](../evidence/9569-libmpr-m2ps-resolution-numbering.md) | 2026-12-06 | libmpr.so M2C resolution category mapping and M2PS numbering mode | yes |  |
 | [E9570](../evidence/9570-libmpr-encoder-picture-size-quality-encopen.md) | 2026-12-06 | libmpr.so M2D picture-size table, quality conversion table and EncOpen gates | yes |  |
+| [E9571](../evidence/9571-libmpr-m1c-handle-list-fileif-dispatch.md) | 2026-12-06 | libmpr.so M1C handle list, MprFileIf dispatch and 22-slot forwarder table | yes |  |

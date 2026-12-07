@@ -3730,7 +3730,9 @@
         "storage_wfs_buffers"
       ],
       "anchor": "libmpr.md#libmpr-m1c",
-      "active_claims": [],
+      "active_claims": [
+        "MPR23"
+      ],
       "inactive_claims": []
     },
     "libmpr.m2c": {
@@ -3829,7 +3831,8 @@
       ],
       "anchor": "libmpr.md#libmpr-wfs-fileif",
       "active_claims": [
-        "MPR09"
+        "MPR09",
+        "MPR23"
       ],
       "inactive_claims": []
     },
@@ -47950,6 +47953,12 @@
       {
         "area": "libmpr",
         "kind": "frontier",
+        "id": "F01",
+        "file": "9568-libmpr-mp4-box-writer-chain.md"
+      },
+      {
+        "area": "libmpr",
+        "kind": "frontier",
         "id": "F02",
         "file": "9568-libmpr-mp4-box-writer-chain.md"
       }
@@ -47972,6 +47981,12 @@
       {
         "area": "libmpr",
         "kind": "frontier",
+        "id": "F01",
+        "file": "9569-libmpr-m2ps-resolution-numbering.md"
+      },
+      {
+        "area": "libmpr",
+        "kind": "frontier",
         "id": "F04",
         "file": "9569-libmpr-m2ps-resolution-numbering.md"
       }
@@ -47983,6 +47998,27 @@
         "id": "MPR22",
         "file": "9570-libmpr-encoder-picture-size-quality-encopen.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "libmpr",
+        "kind": "frontier",
+        "id": "F01",
+        "file": "9570-libmpr-encoder-picture-size-quality-encopen.md"
+      }
+    ],
+    "E9571": [
+      {
+        "area": "libmpr",
+        "kind": "claim",
+        "id": "MPR23",
+        "file": "9571-libmpr-m1c-handle-list-fileif-dispatch.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "libmpr",
+        "kind": "frontier",
+        "id": "F01",
+        "file": "9571-libmpr-m1c-handle-list-fileif-dispatch.md"
       }
     ],
     "README": [
@@ -56578,6 +56614,9 @@
       "libmpr"
     ],
     "9570-libmpr-encoder-picture-size-quality-encopen.md": [
+      "libmpr"
+    ],
+    "9571-libmpr-m1c-handle-list-fileif-dispatch.md": [
       "libmpr"
     ],
     "cross_model/a6400-scalarwebapi-2026-11-20-transcript.jsonl": [
