@@ -2612,7 +2612,7 @@ class TestIlce7cTargets(unittest.TestCase):
             ):
                 self.assertTrue(by_id_203[mod_id]["available"], f"a7c_203 {mod_id} should be available")
                 self.assertEqual(by_id_203[mod_id]["smod"]["version"], 2, mod_id)
-            self.assertEqual(by_id_203["menu_touch_full"]["smod"]["hook_count"], 2)
+            self.assertEqual(by_id_203["menu_touch_full"]["smod"]["hook_count"], 3)
             self.assertEqual(by_id_203["rear_lcd_60fps"]["smod"]["hook_count"], 1)
             self.assertTrue(by_id_203["mods_tab_look"]["default_enabled"])
             for fuji_id in ("film_simulations", "film_post"):
@@ -2637,7 +2637,7 @@ class TestIlce7cTargets(unittest.TestCase):
                 self.assertEqual(res["target_id"], tid)
 
                 other_tid = "ilce_7c_203" if tid == "ilce_7c" else "ilce_7c"
-                mismatch = resolve_mlv2_build(override_dir=bdir, target_id=other_tid)
+                mismatch = resolve_mlv2_build(override_dir=bdir, root=Path(tmp), target_id=other_tid)
                 self.assertFalse(mismatch["available"])
 
     def test_camera_service_detects_ilce_7c_203_as_sd_boot_only(self) -> None:
@@ -2691,7 +2691,7 @@ class TestIlce7m3Target(unittest.TestCase):
             for mod_id, entry in by_id.items():
                 self.assertTrue(entry["available"], f"{mod_id} should be available")
                 self.assertEqual(entry["smod"]["version"], 2, mod_id)
-            self.assertEqual(by_id["menu_touch_full"]["smod"]["hook_count"], 2)
+            self.assertEqual(by_id["menu_touch_full"]["smod"]["hook_count"], 3)
             self.assertEqual(by_id["rear_lcd_60fps"]["smod"]["hook_count"], 1)
             self.assertTrue(by_id["mods_tab_look"]["default_enabled"])
             for fuji_id in ("film_simulations", "film_post"):
