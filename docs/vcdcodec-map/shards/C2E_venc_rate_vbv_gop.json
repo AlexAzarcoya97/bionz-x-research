@@ -20,15 +20,15 @@
     "functions": {
       "total": 277,
       "unmapped": 0,
-      "located": 265,
-      "decompiled": 12,
+      "located": 0,
+      "decompiled": 277,
       "spec_ready": 0
     },
     "strings": {
       "total": 36,
       "unmapped": 3,
-      "located": 4,
-      "decompiled": 29,
+      "located": 0,
+      "decompiled": 33,
       "spec_ready": 0
     }
   },

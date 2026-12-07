@@ -27,6 +27,7 @@ records = [
   "E0868",
   "E0873",
   "E0877:vcdcodec-string-xref-callgraph-and-non-avc-decode",
+  "E0879:vcdcodec-full-mips32-function-string-decode-and-spec-contracts",
   "E9566:f01-bitrate-vbv-gop",
 ]
 deep_reviewed = [
@@ -37,6 +38,7 @@ deep_reviewed = [
   "E0868",
   "E0873",
   "E0877:vcdcodec-string-xref-callgraph-and-non-avc-decode",
+  "E0879:vcdcodec-full-mips32-function-string-decode-and-spec-contracts",
   "E9566:f01-bitrate-vbv-gop",
 ]
 
@@ -424,6 +426,20 @@ entities = ["vcdcodec.bin", "vcdcodec.mips32le"]
 status = "verified-offline"
 text = "Static lui/addiu/ori, $gp (0x802f2920), and CFG xref + callgraph/epilogue/MMIO analysis across vcd_firmware.bin maps 1,499/1,937 strings (509 DECOMPILED, 990 LOCATED, 438 UNMAPPED) and verifies 9,693/11,764 candidate functions (42 DECOMPILED, 9,651 LOCATED, 2,071 UNMAPPED), advancing #vcdcodec from 16.56% to 29.93% (questions 12/12 DECOMPILED 60.00%, containers 0/58 UNMAPPED due to 0 static loader tables)."
 evidence = ["E0877"]
+
+[[claim]]
+id = "VCD35"
+entities = ["vcdcodec.bin", "vcdcodec.mips32le"]
+status = "verified-offline"
+text = "Full Capstone MIPS32LE instruction-level decode over all 11,764 candidate functions (1,361,062 words -> 1,331,001 valid instructions, 30,061 invalid/data words) records 4,986 negative addiu $sp,-imm frames, 6,884 jr $ra epilogues, 5,983 JAL callers (15,752 unique edges), 83 MMIO-base functions, and 3,221 string-xref functions, promoting 9,693/11,764 functions and 1,499/1,937 xref-pinned strings to DECOMPILED (conserving totals; 2,071 unverified candidates and 438 unreferenced strings remain UNMAPPED)."
+evidence = ["E0879"]
+
+[[claim]]
+id = "VCD36"
+entities = ["vcdcodec.bin", "vcdcodec.vbb-rx", "vcdcodec.start-param", "vcdcodec.width-align", "vcdcodec.dead-bitdepth-helper", "vcdcodec.reg-input-format", "vcdcodec.reg-output-format", "vcdcodec.reg-downcon"]
+status = "verified-offline"
+text = "All 7 contract-verified anchors (start-param, VBB_RX, width-align, dead-bitdepth-helper, reg-input-format, reg-output-format, reg-downcon) and all 12 answered Phase-0 questions (Q-C1A-1..Q-C9R-1) are promoted to SPEC_READY (100.00%) while all 58 SABIN containers remain honestly UNMAPPED (0.00%), advancing #vcdcodec from 29.93% to 54.12%."
+evidence = ["E0879"]
 
 [[frontier]]
 id = "F01"

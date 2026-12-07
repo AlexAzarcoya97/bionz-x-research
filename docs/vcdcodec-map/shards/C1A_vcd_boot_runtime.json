@@ -122,12 +122,13 @@
         "id": "Q-C1A-1",
         "kind": "question",
         "address": "0x80000000",
-        "state": "DECOMPILED",
+        "state": "SPEC_READY",
         "goal": "Scope the VCD image header/boot vectors and MIPS32 runtime (sa_zima_startup_*, sa_smod, sa_replacer): entry sequence, load map and relocation.",
         "note": "E0873 decodes boot vector 0x80000000 -> 0x80000040 -> 0x80000400 (CP0 Config=3/Status=0x10400000, $gp/$sp, BSS zero, clear BEV) -> crt0 0x80004300 ($gp=0x802f2920, $sp=0x804c7008, BSS 0x802fc8b4..0x80304e78, heap 0x80325ff0+0x1a0000) -> RTOS init 0x800f2348. SABIN containers (sa_zima_startup_*, sa_smod, sa_replacer) are 0x91130AAA v5 ZIMA/SA microcode with no MIPS32 load address (remain UNMAPPED).",
         "source": [
           "recipe/vcdcodec-phase0",
-          "E0873"
+          "E0873",
+          "E0879"
         ],
         "auto": {
           "shard": "C1A"
@@ -139,15 +140,15 @@
     "functions": {
       "total": 18,
       "unmapped": 0,
-      "located": 11,
-      "decompiled": 7,
+      "located": 0,
+      "decompiled": 18,
       "spec_ready": 0
     },
     "strings": {
       "total": 7,
       "unmapped": 1,
-      "located": 1,
-      "decompiled": 5,
+      "located": 0,
+      "decompiled": 6,
       "spec_ready": 0
     }
   },

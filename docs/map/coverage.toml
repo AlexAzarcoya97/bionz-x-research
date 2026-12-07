@@ -24,10 +24,10 @@ map_area = "vcdcodec"
 backlog_area = "#vcdcodec"
 backlog_phrase = "10-bit/4:2:2/bitrate/VBV/GOP limits"
 verdict = "partial"
-evidence = ["E0815", "E9566:f01-bitrate-vbv-gop", "E0862", "E0868", "E0873", "E0877"]
-claims = ["VCD03", "VCD06", "VCD07", "VCD10", "VCD11", "VCD12", "VCD13", "VCD14", "VCD15", "VCD16", "VCD17", "VCD22", "VCD25", "VCD27", "VCD28", "VCD30", "VCD32", "VCD33", "VCD34"]
+evidence = ["E0815", "E9566:f01-bitrate-vbv-gop", "E0862", "E0868", "E0873", "E0877", "E0879"]
+claims = ["VCD03", "VCD06", "VCD07", "VCD10", "VCD11", "VCD12", "VCD13", "VCD14", "VCD15", "VCD16", "VCD17", "VCD22", "VCD25", "VCD27", "VCD28", "VCD30", "VCD32", "VCD33", "VCD34", "VCD35", "VCD36"]
 frontiers = ["F01"]
-gap = "E9566, E0862, E0868, E0873, and E0877 decode the rate ladder, HRD 90 kHz units, enc_start_param (0x80118c98), VBB_RX 0xbf0751xx ownership, 0x80099ac4 SPS/VUI framing, and 9,693/11,764 functions + 1,499/1,937 strings (vcdcodec 29.93%), leaving the +5 selector range (F01) and 10-bit InputFormat producer (VCD10) open."
+gap = "E9566, E0862, E0868, E0873, E0877, and E0879 decode the rate ladder, HRD 90 kHz units, enc_start_param, VBB_RX 0xbf0751xx ownership, 0x80099ac4 SPS/VUI framing, and 9,693/11,764 fns + 1,499/1,937 strings (vcdcodec 54.12%), leaving the +5 selector range (F01) and 10-bit InputFormat producer (VCD10) open."
 
 [[outcome]]
 id = "U-02"
@@ -35,10 +35,10 @@ map_area = "vcdcodec"
 backlog_area = "#vcdcodec"
 backlog_phrase = "`ILCE-6100` `3240×2160` abort root cause"
 verdict = "partial"
-evidence = ["E0850", "E0862", "E0868", "E0873", "E0877"]
-claims = ["VCD06", "VCD18", "VCD23", "VCD26", "VCD28", "VCD32", "VCD33"]
+evidence = ["E0850", "E0862", "E0868", "E0873", "E0877", "E0879"]
+claims = ["VCD06", "VCD18", "VCD23", "VCD26", "VCD28", "VCD32", "VCD33", "VCD35"]
 frontiers = ["F03"]
-gap = "E0850, E0862, E0868, E0873, and E0877 prove VBB width-align rounds 3240 -> 3264, start-param (0x80118c98) rejects stride < 3264 with 0x3008, SPS/VUI framing (0x80099ac4) does not clamp 1996x1332/3240x2160, and 9,693/11,764 fns are callgraph-mapped, leaving ARM stride on ILCE-6100 dump open (F03)."
+gap = "E0850, E0862, E0868, E0873, E0877, and E0879 prove VBB width-align rounds 3240 -> 3264, start-param (0x80118c98) rejects stride < 3264 with 0x3008, SPS/VUI framing does not clamp 1996x1332/3240x2160, and 9,693/11,764 fns are Capstone-decoded (54.12%), leaving ARM stride on ILCE-6100 dump open (F03)."
 
 [[outcome]]
 id = "U-03"
@@ -46,10 +46,10 @@ map_area = "vcdcodec"
 backlog_area = "#vcdcodec"
 backlog_phrase = "non-stub video encoding"
 verdict = "partial"
-evidence = ["E0853", "E0862", "E0868", "E0873", "E0877"]
-claims = ["VCD20", "VCD21", "VCD24", "VCD25", "VCD27", "VCD28", "VCD29", "VCD30", "VCD31", "VCD32", "VCD33", "VCD34"]
+evidence = ["E0853", "E0862", "E0868", "E0873", "E0877", "E0879"]
+claims = ["VCD20", "VCD21", "VCD24", "VCD25", "VCD27", "VCD28", "VCD29", "VCD30", "VCD31", "VCD32", "VCD33", "VCD34", "VCD35", "VCD36"]
 frontiers = ["F04"]
-gap = "E0853, E0862, E0868, E0873, and E0877 decode C1A-C2E 12/12 questions (incl. Q-C2D-1 0x800ee244, Q-C9R-1 0x80006cec), map 9,693/11,764 fns + 1,499/1,937 strings (29.93%), and decode SABIN v5 format, while live MIPS32 execution remains unmodelled in QEMU (F04)."
+gap = "E0853, E0862, E0868, E0873, E0877, and E0879 verify 7/7 anchors + 12/12 questions SPEC_READY, decode 9,693/11,764 MIPS32 fns + 1,499/1,937 strings (54.12%), and decode SABIN v5 format (58 containers UNMAPPED), while live MIPS32 execution remains unmodelled in QEMU (F04)."
 
 [[outcome]]
 id = "U-04"

@@ -9438,7 +9438,9 @@
         "VCD31",
         "VCD32",
         "VCD33",
-        "VCD34"
+        "VCD34",
+        "VCD35",
+        "VCD36"
       ],
       "inactive_claims": []
     },
@@ -9475,7 +9477,8 @@
         "VCD29",
         "VCD30",
         "VCD33",
-        "VCD34"
+        "VCD34",
+        "VCD35"
       ],
       "inactive_claims": []
     },
@@ -9492,7 +9495,8 @@
       "active_claims": [
         "VCD03",
         "VCD19",
-        "VCD27"
+        "VCD27",
+        "VCD36"
       ],
       "inactive_claims": []
     },
@@ -9510,7 +9514,8 @@
         "VCD03",
         "VCD05",
         "VCD07",
-        "VCD27"
+        "VCD27",
+        "VCD36"
       ],
       "inactive_claims": []
     },
@@ -9526,7 +9531,8 @@
       "anchor": "vcdcodec.md#vcdcodec-reg-output-format",
       "active_claims": [
         "VCD03",
-        "VCD27"
+        "VCD27",
+        "VCD36"
       ],
       "inactive_claims": []
     },
@@ -9541,7 +9547,8 @@
       ],
       "anchor": "vcdcodec.md#vcdcodec-reg-downcon",
       "active_claims": [
-        "VCD03"
+        "VCD03",
+        "VCD36"
       ],
       "inactive_claims": []
     },
@@ -9558,7 +9565,8 @@
         "VCD06",
         "VCD18",
         "VCD23",
-        "VCD26"
+        "VCD26",
+        "VCD36"
       ],
       "inactive_claims": []
     },
@@ -9572,7 +9580,8 @@
       ],
       "anchor": "vcdcodec.md#vcdcodec-dead-bitdepth-helper",
       "active_claims": [
-        "VCD04"
+        "VCD04",
+        "VCD36"
       ],
       "inactive_claims": []
     },
@@ -9594,7 +9603,8 @@
         "VCD26",
         "VCD28",
         "VCD30",
-        "VCD32"
+        "VCD32",
+        "VCD36"
       ],
       "inactive_claims": []
     },
@@ -22882,6 +22892,22 @@
         "kind": "claim",
         "id": "DMM40",
         "file": "0878-dmm-idt-spec-ready-contract-consolidation.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E0879": [
+      {
+        "area": "vcdcodec",
+        "kind": "claim",
+        "id": "VCD35",
+        "file": "0879-vcdcodec-full-mips32-function-string-decode-and-spec-contracts.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "vcdcodec",
+        "kind": "claim",
+        "id": "VCD36",
+        "file": "0879-vcdcodec-full-mips32-function-string-decode-and-spec-contracts.md",
         "status": "verified-offline"
       }
     ],
@@ -55336,6 +55362,9 @@
     ],
     "0878-dmm-idt-spec-ready-contract-consolidation.md": [
       "dmm-idt"
+    ],
+    "0879-vcdcodec-full-mips32-function-string-decode-and-spec-contracts.md": [
+      "vcdcodec"
     ],
     "1777-avcam-compound-imaging-and-lens-correction.md": [
       "qemu-a6400"

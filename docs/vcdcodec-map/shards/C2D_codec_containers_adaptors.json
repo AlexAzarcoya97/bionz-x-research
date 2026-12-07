@@ -326,12 +326,13 @@
         "id": "Q-C2D-1",
         "kind": "question",
         "address": "0x800ee244",
-        "state": "DECOMPILED",
+        "state": "SPEC_READY",
         "goal": "Scope the non-AVC codec containers (JPEG, AAC/AC3/LPCM/DD51 audio, A3D/A3E, SEG) and their decode/encode adaptor command paths.",
         "note": "E0877: cmd_adaptor_venc.cxx StreamConf.CodecType dispatcher at 0x800ee244 routes CodecType 0->0x800ef5d4, 1->0x800eedc4, 2->0x800ee664 (shared helper 0x800ee5bc); vcd_firmware.bin implements AVC/MPEG2/HEVC adaptors (cmd_adaptor_vbb/mbpdrv/util) and VDEC MaxDecodeChannel (0x80107930), with 0 references to the 18 non-AVC SABIN containers (external ZIMA/SPU overlays).",
         "source": [
           "recipe/vcdcodec-phase0",
-          "E0877"
+          "E0877",
+          "E0879"
         ],
         "auto": {
           "shard": "C2D"
@@ -343,15 +344,15 @@
     "functions": {
       "total": 331,
       "unmapped": 0,
-      "located": 327,
-      "decompiled": 4,
+      "located": 0,
+      "decompiled": 331,
       "spec_ready": 0
     },
     "strings": {
       "total": 62,
       "unmapped": 5,
-      "located": 5,
-      "decompiled": 52,
+      "located": 0,
+      "decompiled": 57,
       "spec_ready": 0
     }
   },

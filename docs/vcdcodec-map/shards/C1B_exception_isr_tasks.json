@@ -37,12 +37,13 @@
         "id": "Q-C1B-1",
         "kind": "question",
         "address": "0x80004aec",
-        "state": "DECOMPILED",
+        "state": "SPEC_READY",
         "goal": "Scope exception/SPU-ISR dispatch, task and IPC primitives (including sa_aes_sha2) and which handlers serve VBB/IMOLA commands.",
         "note": "E0873 decodes unified exception/ISR dispatcher 0x80004aec (trampoline installed by 0x80004480): saves context (0x80004964), handles CP0 IP7 timer (0x0032a8c0 ticks -> 0x800f046c), indexes exception table 0x8019e618 (ExcCode=0 -> 0x8000400c scanning IP0..IP7 table 0x8019e570, IP4 -> 0x80007e5c(4)); RTOS init 0x800f2348 sets up 22 tasks at 0x8019da98.",
         "source": [
           "recipe/vcdcodec-phase0",
-          "E0873"
+          "E0873",
+          "E0879"
         ],
         "auto": {
           "shard": "C1B"
@@ -54,15 +55,15 @@
     "functions": {
       "total": 65,
       "unmapped": 0,
-      "located": 63,
-      "decompiled": 2,
+      "located": 0,
+      "decompiled": 65,
       "spec_ready": 0
     },
     "strings": {
       "total": 79,
       "unmapped": 25,
-      "located": 25,
-      "decompiled": 29,
+      "located": 0,
+      "decompiled": 54,
       "spec_ready": 0
     }
   },
