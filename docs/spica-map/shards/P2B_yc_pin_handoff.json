@@ -3,11 +3,11 @@
   "shard": "P2B_yc_pin_handoff",
   "title": "4K 3:2 Open Gate YC_PIN handoff",
   "phase": 2,
-  "summary": "The named but unlocated YC_PIN handoff that the mass-research backlog calls the unlock for 4K 3:2 Open Gate. No record yet names the symbol, a direction, or a register.",
+  "summary": "The YC_PIN symbol is located in every distinct stock av-cam image in two clusters (encoder/stream control and the VDF display path) and its indexed callers are pinned (E0845). The handoff direction, the register that may carry it and the trigger that advances ENC_WAIT_ENCODE out of \"state yc pin waiting\" remain open.",
   "owner": "unassigned",
   "status": "UNMAPPED",
   "questions": [
-    "Where in av-cam.bin (or in the YC descriptors) does the name YC_PIN occur, and what produces and consumes it?",
+    "Where in av-cam.bin (or in the YC descriptors) does the name YC_PIN occur, and what produces and consumes it? E0845 answers the occurrence half; the producer/consumer direction is still open.",
     "Which producer ISR chain and which descriptor rings carry the YC pin, and what is the exact trigger that advances ENC_WAIT_ENCODE out of \"state yc pin waiting\"?",
     "Is the QEMU-only ENC_WAIT_ENCODE stall a missing model, a missing ring, or a genuinely unprogrammed SPICA/CCNR handoff?"
   ],
@@ -15,7 +15,7 @@
   "scope": {
     "mmio": 0,
     "tags": 0,
-    "anchors": 1,
+    "anchors": 3,
     "functions": 0
   },
   "items": {
@@ -24,16 +24,39 @@
     "anchors": [
       {
         "id": "yc-pin",
-        "address": null,
-        "kind": "question",
-        "title": "YC_PIN producer/consumer handoff",
-        "state": "UNMAPPED",
+        "address": "0x6369ffcc",
+        "kind": "function",
+        "title": "YC_PIN encoder-side wait function (0x6369ffcc)",
+        "state": "LOCATED",
         "evidence": [
-          "map:spica#F03",
-          "handoff:open-gate#2"
+          "E0845"
         ],
-        "goal": "Find the YC_PIN name or an equivalent producer in this image: which descriptor rings and producer ISR chain carry it, and what trigger advances ENC_WAIT_ENCODE out of \"state yc pin waiting\"?",
-        "note": "No evidence record names YC_PIN, a direction, or a carrying register (map:spica#F03). The QEMU-only stall is a model boundary, not a located site."
+        "goal": "Determine the direction of the YC_PIN handoff, whether any register carries it, and the trigger that advances ENC_WAIT_ENCODE out of \"state yc pin waiting\".",
+        "note": "Function 0x6369ffcc (1,272 B) references STATE_YC_PIN_WAITING (string VA 0x63eb9557); callers are 0x636a04c4 and 0x636a1224 (E0845). The direction of the handoff, the meaning of any register that may carry it, and the ENC_WAIT_ENCODE advance trigger are still open."
+      },
+      {
+        "id": "yc-pin.vdf-update",
+        "address": "0x6371483c",
+        "kind": "function",
+        "title": "VDF display-path VphUpdateYuvCall (0x6371483c)",
+        "state": "LOCATED",
+        "evidence": [
+          "E0845"
+        ],
+        "goal": "Determine whether VphUpdateYuvCall carries the YC_PIN handoff, which register or message field would name it, and what trigger it contributes to the ENC_WAIT_ENCODE advance.",
+        "note": "VphUpdateYuvCall -> 0x6371483c (1,334 B); six caller addresses (seven call sites) 0x6370c2fa, 0x6370c86a, 0x6370f0f2, 0x6370f8c6, 0x6370fe76, 0x63710392, with VphUpdateYuvCallParallax 0x63714630 and vph_update_yuv_prm_gen 0x63714040 beside it (E0845). VDF-path membership does not show that it is the producer; the direction and any carrying register remain open."
+      },
+      {
+        "id": "yc-pin.api-wrapper",
+        "address": "0x636a9900",
+        "kind": "function",
+        "title": "ApiYcPin wrapper (0x636a9900 via 0x63c656d6)",
+        "state": "LOCATED",
+        "evidence": [
+          "E0845"
+        ],
+        "goal": "Determine what the ApiYcPin wrapper sends and to whom, whether a register carries the pin, and what trigger by which it could advance ENC_WAIT_ENCODE.",
+        "note": "ApiYcPinNoBase.cpp -> 0x636a9900 (240 B), reached through 0x63c656d6 (82 B) whose seven callers are 0x636a5d4c, 0x63c58cd0, 0x63c59564, 0x63c5b378, 0x63c5bac8, 0x63c62bfa, 0x63c63730 (E0845). The wrapper's direction and the yc-pin handoff register are still open."
       }
     ]
   },

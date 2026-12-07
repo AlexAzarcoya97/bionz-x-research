@@ -14,8 +14,8 @@ scope = ["#vcdcodec", "#spica", "#dmm-ko", "#idtdmm", "#libmpr"]
 
 [summary]
 delivered = 0
-partial = 6
-untouched = 8
+partial = 7
+untouched = 7
 blocked = 0
 
 [[outcome]]
@@ -56,11 +56,11 @@ id = "U-04"
 map_area = "spica"
 backlog_area = "#spica"
 backlog_phrase = "4K 3:2 Open Gate `YC_PIN` handoff"
-verdict = "untouched"
-evidence = []
-claims = []
+verdict = "partial"
+evidence = ["E0845"]
+claims = ["SPC17"]
 frontiers = ["F03"]
-gap = "spica F03 only names the YC_PIN handoff as a candidate: no record names YC_PIN, its direction, or a SPICA/CCNR register that carries it."
+gap = "E0845 answers the token occurrence and the indexed caller clusters (encoder/stream control 0x6369ffcc, ApiYcPin wrapper 0x636a9900, VDF VphUpdateYuvCall 0x6371483c), but the YC_PIN handoff direction, the meaning of any register that carries it, and the trigger that advances ENC_WAIT_ENCODE out of the yc-pin wait remain open (F03)."
 
 [[outcome]]
 id = "U-05"
@@ -68,10 +68,10 @@ map_area = "spica"
 backlog_area = "#spica"
 backlog_phrase = "6K→4K oversampling taps"
 verdict = "partial"
-evidence = ["E0602:sabin", "E0604"]
-claims = ["SPC08", "SPC14"]
+evidence = ["E0602:sabin", "E0604", "E0846"]
+claims = ["SPC08", "SPC16"]
 frontiers = ["F01"]
-gap = "The four tap files, their 15-bit values and the 48000/40000 loader sizes are decoded, but SPC14 and F01 record that no evidence connects them to an engine input."
+gap = "The four tap files, their 15-bit values and the 48000/40000 loader sizes are decoded, and E0846 follows the loader to the 16-byte record stored at 0x64351e44, which no encoded instruction in 0x635c6000..0x63d66000 reads: a proven static boundary. The connection to an engine input (DMA or another CXD90045 module) remains open (F01)."
 
 [[outcome]]
 id = "U-06"

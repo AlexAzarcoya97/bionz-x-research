@@ -5,7 +5,7 @@ This page is the working map of the SPICA 2D polynomial engine at `0xF3810000` /
 models call CCNR at `0xF3850000` / `0xF3950000` / `0xF3A50000`. It is a **Phase 0
 scaffold**: it records what is already measured or cited, assigns every item to
 one shard, and states the questions a worker must answer. It does not claim that
-any block has been decompiled, reimplemented or verified. The page around the
+any block has been reimplemented or verified. The page around the
 generated status block is hand-written; the block is regenerated from
 `docs/spica-map/` and must not be edited by hand.
 
@@ -58,7 +58,7 @@ what the declared windows and the cited records establish:
 - a **function** is in scope when it loads a measured page, or when a record
   names its entry address exactly;
 - an **anchor** is an address, offset, format or function range that a cited
-  source pins exactly; `yc-pin` is the only anchor with no address;
+  source pins exactly; every anchor carries an address pinned by a record;
 - a **tag** is a string tag an evidence record interprets (`Zoom`, `Vol`).
 
 The indexer writes to `artifacts/analysis/spica-map/` only. The reviewed copies
@@ -102,7 +102,7 @@ record pins their address; the questions below remain open.
 | --- | --- | --- |
 | `P1A_spica_core` | 1 | Control, kick and IRQ layout of `0xF3810000..0xF3811FFF`, the Q11 monomial inputs, and the 3:2 Open Gate height limits. |
 | `P1B_ccnr_block` | 1 | Stripe overlap maths on `0xF3850000..0xF3851FFF`, the 2160 versus 3:2 height checks, and whether CCNR and APL are one block or two roles. |
-| `P1C_open_scope` | 1 | Tap-table ingest and the shared loader state; scope is open until a record pins an owner. |
+| `P1C_open_scope` | 1 | Tap-table ingest and the shared loader state; the 4K tap descriptor record is pinned at `0x64351e44` (`E0846`) but scope stays open until a record names an owner. |
 | `P2A_dual_stripe_split` | 2 | How a 4K frame splits into the `0xF3011000` / `0xF3111000` tiles and hands off to SPICA/CCNR. |
 | `P2B_yc_pin_handoff` | 2 | The located `YC_PIN` symbol cluster, the still-unlocated descriptor rings, producer ISR chain and the trigger that advances `ENC_WAIT_ENCODE` out of "state yc pin waiting". |
 | `P2C_open_scope` | 2 | The two YC report windows; scope is open until a reviewed move names their owner. |
@@ -113,16 +113,16 @@ record pins their address; the questions below remain open.
 ## Generated status (Phase 0)
 
 - image sha256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e` (16,674,456 B), ORIL base `0x635c6000`
-- scope: 7 windows, 12 measured MMIO pages, 2 tags, 32 anchors, 18 functions
-- **overall maturity 23.52 %** over 64 tracked objects; states: UNMAPPED: 17, LOCATED: 41, DECOMPILED: 3, SPEC_READY: 3
+- scope: 7 windows, 12 measured MMIO pages, 2 tags, 35 anchors, 18 functions
+- **overall maturity 24.48 %** over 67 tracked objects; states: UNMAPPED: 16, LOCATED: 44, DECOMPILED: 4, SPEC_READY: 3
 
 | Shard | Phase | Owner | Status | Items | Functions | Maturity |
 | --- | ---: | --- | --- | ---: | ---: | ---: |
 | `P1A_spica_core` | 1 | unassigned | UNMAPPED | 13 | 3 | 30.31 % |
 | `P1B_ccnr_block` | 1 | unassigned | UNMAPPED | 17 | 9 | 16.35 % |
-| `P1C_open_scope` | 1 | unassigned | UNMAPPED | 0 | 0 | 0.00 % |
+| `P1C_open_scope` | 1 | unassigned | UNMAPPED | 1 | 0 | 60.00 % |
 | `P2A_dual_stripe_split` | 2 | unassigned | UNMAPPED | 8 | 3 | 18.18 % |
-| `P2B_yc_pin_handoff` | 2 | unassigned | UNMAPPED | 1 | 0 | 0.00 % |
+| `P2B_yc_pin_handoff` | 2 | unassigned | UNMAPPED | 3 | 0 | 25.00 % |
 | `P2C_open_scope` | 2 | unassigned | UNMAPPED | 0 | 0 | 0.00 % |
 | `P9R_residue` | 2 | unassigned | UNMAPPED | 7 | 3 | 39.50 % |
 

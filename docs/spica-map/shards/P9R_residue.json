@@ -62,10 +62,11 @@
         "state": "LOCATED",
         "evidence": [
           "E0604",
-          "E0605"
+          "E0605",
+          "E0846"
         ],
         "goal": "Read this PA in 4K movie mode and confirm the tuple changes from the MSC idle values to 48000/40000/48000/40000.",
-        "note": "VA 0x6435fe90, PA 0x0435fe90; MSC reads 65129/64973/65213/521 (E0605)."
+        "note": "VA 0x6435fe90, PA 0x0435fe90; MSC reads 65129/64973/65213/521 (E0605). E0846 follows the loaded four-file record from this loader to the stm.w store at 0x64351e44, where no statically encoded instruction reads it; the separate halfword update of spica_4k_sizes is gated on [0x6435cc38+0x1c] & 0x10 or [0x6435cc38+0x1f] == 0xd."
       },
       {
         "id": "report.tap.format",

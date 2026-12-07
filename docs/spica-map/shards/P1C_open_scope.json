@@ -3,25 +3,38 @@
   "shard": "P1C_open_scope",
   "title": "SPICA/CCNR ingest and loader path (scope open)",
   "phase": 1,
-  "summary": "Tap-table ingest, the shared loader state and the arithmetic between a /usr/sabin file and a window. Scope is explicitly open: no item is assigned here until a record pins an address and a owner is named.",
+  "summary": "Tap-table ingest, the shared loader state and the arithmetic between a /usr/sabin file and a window. E0846 pins the 4K tap descriptor record at 0x64351e44: the loader writes it and no statically encoded instruction reads it, so the ingest-to-engine connection is an open boundary rather than an untested gap.",
   "owner": "unassigned",
   "status": "UNMAPPED",
   "questions": [
     "Does the 4K tap loader write the four /usr/sabin sizes into spica_4k_sizes before or after the engine is armed, and who reads the table afterwards?",
     "Which shard owns the shared dcv_psf/spica loader global at 0x6435cc38: this one or the imaging pipeline?",
-    "Is the polynomial input on 0xF3810100..0xF3810148 fed from the tap tables at all (SPC14 says the connection is unproven)?"
+    "Is the polynomial input on 0xF3810100..0xF3810148 fed from the tap tables at all (SPC16 shows the record is stored at 0x64351e44 and has no statically encoded reader)?"
   ],
   "deliverable": "A scoped ingest/loader note, or a reviewed decision that this shard has no items and should be merged into another.",
   "scope": {
     "mmio": 0,
     "tags": 0,
-    "anchors": 0,
+    "anchors": 1,
     "functions": 0
   },
   "items": {
     "mmio": [],
     "tags": [],
-    "anchors": []
+    "anchors": [
+      {
+        "id": "tap.4k.record",
+        "address": "0x64351e44",
+        "kind": "field",
+        "title": "16-byte 4K SPICA tap descriptor record (0x64350f04 + 0xf40)",
+        "state": "DECOMPILED",
+        "evidence": [
+          "E0846"
+        ],
+        "goal": "Who reads the 16-byte 4K SPICA tap descriptor record at 0x64351e44, and how does the loaded four-file record reach an engine input?",
+        "note": "stm.w at 0x639295a0 stores the 16 bytes; the [0x64350eb4] == 4/5 branch and the fallback both execute the store, converging at 0x63929594 with r8 = sp+0xb8. A 3,137,308-instruction census over 0x635c6000..0x63d66000 found zero readers under direct displacement +0xf40..+0xf4f, immediate add, absolute 32-bit pointer, PC-relative ldr + add pc, adr and movw/movt. Limits: DMA, another CXD90045 module reading shared memory and runtime relocation are not excluded, so the consumer question stays open (E0846)."
+      }
+    ]
   },
   "functions": {
     "total": 0,
