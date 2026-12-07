@@ -18,7 +18,7 @@
   "items": [
     {
       "id": "dmm-unit-0x1a3917",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x1a3917",
       "extents": [
@@ -26,10 +26,11 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x1a3917 (extent id(s) 0x4d).",
-      "note": "Config E0870: 0x4d->0x30->0x3be->0x1ef->... (R0=1,R5=0,nRules=1)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (2097152B, mask=0x0000000000000001, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x173762",
@@ -167,7 +168,7 @@
     },
     {
       "id": "dmm-unit-0x41716",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x41716",
       "extents": [
@@ -175,10 +176,11 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x41716 (extent id(s) 0x61).",
-      "note": "Config E0870: 0x61->0x3f2->0x33->0x1f1 (R0=1,R5=0,nRules=1)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (1232896B, mask=0x0000000000000001, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x4092e",
@@ -316,7 +318,7 @@
     },
     {
       "id": "dmm-unit-0x6101c",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x6101c",
       "extents": [
@@ -324,14 +326,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x6101c (extent id(s) 0x7a).",
-      "note": "Config E0870: 0x7a->0x33->0x1f1 (R0=1,R5=0,nRules=1)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (0B, mask=0x0000000000000001, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x6101d",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x6101d",
       "extents": [
@@ -339,10 +342,11 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x6101d (extent id(s) 0x7c).",
-      "note": "Config E0870: 0x7c->0x3ea->0x33->0x1f1 (R0=1,R5=1,nRules=64)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (0B, mask=0xffffffffffffffff, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x6190f",
@@ -465,7 +469,7 @@
     },
     {
       "id": "dmm-unit-0x60b2e",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x60b2e",
       "extents": [
@@ -473,10 +477,11 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x60b2e (extent id(s) 0x96).",
-      "note": "Config E0870: 0x96->0x2f->0x1ef->0x2cf (R0=1,R5=0,nRules=1)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (614400B, mask=0x0000000000000001, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x8105c",
@@ -650,7 +655,7 @@
     },
     {
       "id": "dmm-unit-0x81228",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x81228",
       "extents": [
@@ -658,14 +663,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x81228 (extent id(s) 0xa2).",
-      "note": "Config E0870: 0xa2->0x2->0x1c->0x41d->... (R0=1,R5=0,nRules=1)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (1048576B, mask=0x0000000000000001, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x81229",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x81229",
       "extents": [
@@ -673,10 +679,11 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x81229 (extent id(s) 0xa3).",
-      "note": "Config E0870: 0xa3->0x2->0x1c->0x41d->... (R0=1,R5=0,nRules=1)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (1572864B, mask=0x0000000000000001, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x8122a",
@@ -714,7 +721,7 @@
     },
     {
       "id": "dmm-unit-0x8122c",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x8122c",
       "extents": [
@@ -722,10 +729,11 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x8122c (extent id(s) 0xa6).",
-      "note": "Config E0870: 0xa6->0x2->0x1c->0x41d->... (R0=1,R5=0,nRules=1)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (3145728B, mask=0x0000000000000001, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x8125b",
@@ -1573,7 +1581,7 @@
     },
     {
       "id": "dmm-unit-0x50b58",
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "kind": "unit",
       "unit": "0x50b58",
       "extents": [
@@ -1581,14 +1589,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x50b58 (extent id(s) 0xf0).",
-      "note": "Config E0870: 0xf0->0x266->0x265->0x264->... (R0=1,R5=1,nRules=64)."
+      "note": "E0884 budget 48834560B mask=0xffffffffffffffff; consumer: ILCE-6400-2.00 libObj.so@0x9644e8->0x9640c8(r1)."
     },
     {
       "id": "dmm-unit-0x50b5f",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x50b5f",
       "extents": [
@@ -1596,10 +1605,11 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x50b5f (extent id(s) 0xf1).",
-      "note": "Config E0870: 0xf1->0x266->0x265->0x264->... (R0=1,R5=1,nRules=64)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (46088192B, mask=0xffffffffffffffff, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x50b0b",
@@ -1735,7 +1745,7 @@
     },
     {
       "id": "dmm-unit-0x13280d",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x13280d",
       "extents": [
@@ -1743,14 +1753,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x13280d (extent id(s) 0x101).",
-      "note": "Config E0870: 0x101->0x30->0x3be->0x1ef->... (R0=1,R5=1,nRules=64)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (0B, mask=0xffffffffffffffff, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x132847",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x132847",
       "extents": [
@@ -1758,14 +1769,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x132847 (extent id(s) 0x102).",
-      "note": "Config E0870: 0x102->0x30->0x3be->0x1ef->... (R0=1,R5=1,nRules=64)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (0B, mask=0xffffffffffffffff, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x91532",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x91532",
       "extents": [
@@ -1773,14 +1785,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x91532 (extent id(s) 0x112).",
-      "note": "Config E0870: 0x112->0x33->0x1f1 (R0=1,R5=1,nRules=64)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (147456B, mask=0xffffffffffffffff, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x91531",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x91531",
       "extents": [
@@ -1788,14 +1801,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x91531 (extent id(s) 0x113).",
-      "note": "Config E0870: 0x113->0x33->0x1f1 (R0=1,R5=1,nRules=64)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (1105920B, mask=0xffffffffffffffff, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x94c69",
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "kind": "unit",
       "unit": "0x94c69",
       "extents": [
@@ -1803,10 +1817,11 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x94c69 (extent id(s) 0x11a).",
-      "note": "Config E0870: 0x11a->0x33->0x1f1 (R0=1,R5=1,nRules=64)."
+      "note": "E0884 budget 7680000B mask=0xffffffffffffffff; consumer: ILCE-6400-2.00 av-cam.bin@0x6383e94a->0x63940284(r0)."
     },
     {
       "id": "dmm-unit-0x5056e",
@@ -1945,7 +1960,7 @@
     },
     {
       "id": "dmm-unit-0x50d73",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x50d73",
       "extents": [
@@ -1953,10 +1968,11 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x50d73 (extent id(s) 0x12e).",
-      "note": "Config E0870: 0x12e->0x33->0x1f1 (R0=1,R5=0,nRules=1)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (524288B, mask=0x0000000000000001, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x174f60",
@@ -1993,7 +2009,7 @@
     },
     {
       "id": "dmm-unit-0x210b78",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x210b78",
       "extents": [
@@ -2001,10 +2017,11 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x210b78 (extent id(s) 0x136).",
-      "note": "Config E0870: 0x136->0x25->0x2a1->0x4ec (R0=1,R5=1,nRules=64)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (614400B, mask=0xffffffffffffffff, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x155316",
@@ -2024,7 +2041,7 @@
     },
     {
       "id": "dmm-unit-0x50b79",
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "kind": "unit",
       "unit": "0x50b79",
       "extents": [
@@ -2032,10 +2049,11 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x50b79 (extent id(s) 0x139).",
-      "note": "Config E0870: 0x139->0x2b->0x2cf (R0=1,R5=1,nRules=64)."
+      "note": "E0884 budget 46088192B mask=0xffffffffffffffff; consumer: ILCE-6400-2.00 libObj.so@0x9644e8->0x9640c8(r1)."
     },
     {
       "id": "dmm-unit-0x152b02",
@@ -2203,7 +2221,7 @@
     },
     {
       "id": "dmm-unit-0x55416",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x55416",
       "extents": [
@@ -2211,10 +2229,11 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x55416 (extent id(s) 0x148).",
-      "note": "Config E0870: 0x148->0x54d->0x569->0x27->... (R0=1,R5=1,nRules=64)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (614400B, mask=0xffffffffffffffff, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x235983",
@@ -2283,7 +2302,7 @@
     },
     {
       "id": "dmm-unit-0x115",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x115",
       "extents": [
@@ -2291,14 +2310,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x115 (extent id(s) 0x153).",
-      "note": "Config E0870: 0x153->0x34->0x3a6 (R0=1,R5=1,nRules=64)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (1920000B, mask=0xffffffffffffffff, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x116",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x116",
       "extents": [
@@ -2306,10 +2326,11 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x116 (extent id(s) 0x154).",
-      "note": "Config E0870: 0x154->0x34->0x3a6 (R0=1,R5=1,nRules=64)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (196608B, mask=0xffffffffffffffff, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x121",
@@ -2347,7 +2368,7 @@
     },
     {
       "id": "dmm-unit-0x126",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x126",
       "extents": [
@@ -2355,14 +2376,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x126 (extent id(s) 0x164).",
-      "note": "Config E0870: 0x164->0x24->0x2b4->0x2b2->... (R0=1,R5=1,nRules=64)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (4608000B, mask=0xffffffffffffffff, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x127",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x127",
       "extents": [
@@ -2370,14 +2392,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x127 (extent id(s) 0x165).",
-      "note": "Config E0870: 0x165->0x38->0x3a5->0x21->... (R0=1,R5=1,nRules=64)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (4147200B, mask=0xffffffffffffffff, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x12d",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x12d",
       "extents": [
@@ -2385,10 +2408,11 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x12d (extent id(s) 0x16b).",
-      "note": "Config E0870: 0x16b->0x45a (R0=1,R5=1,nRules=64)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (4889600B, mask=0xffffffffffffffff, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x12e",
@@ -2443,7 +2467,7 @@
     },
     {
       "id": "dmm-unit-0x132",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x132",
       "extents": [
@@ -2451,14 +2475,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x132 (extent id(s) 0x170).",
-      "note": "Config E0870: 0x170->0x539->0x11->0x3bd->... (R0=1,R5=0,nRules=1)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (46088192B, mask=0x0000000000000001, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x133",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x133",
       "extents": [
@@ -2466,14 +2491,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x133 (extent id(s) 0x171).",
-      "note": "Config E0870: 0x171->0x2f->0x1ef->0x2cf (R0=1,R5=0,nRules=1)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (18436096B, mask=0x0000000000000001, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x13f",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x13f",
       "extents": [
@@ -2481,14 +2507,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x13f (extent id(s) 0x17d).",
-      "note": "Config E0870: 0x17d->0x33->0x1f1 (R0=1,R5=1,nRules=64)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (215040B, mask=0xffffffffffffffff, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x144",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x144",
       "extents": [
@@ -2496,14 +2523,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x144 (extent id(s) 0x182).",
-      "note": "Config E0870: 0x182->0x2f->0x1ef->0x2cf (R0=1,R5=0,nRules=1)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (18435328B, mask=0x0000000000000001, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x145",
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "kind": "unit",
       "unit": "0x145",
       "extents": [
@@ -2511,10 +2539,11 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x145 (extent id(s) 0x183).",
-      "note": "Config E0870: 0x183->0x1c->0x41d->0x4ec (R0=1,R5=1,nRules=64)."
+      "note": "E0884 budget 4B mask=0xffffffffffffffff; consumer: ILCE-6400-2.00 libObj.so@0x9644e8->0x9640c8(r1)."
     },
     {
       "id": "dmm-unit-0x149",
@@ -2534,7 +2563,7 @@
     },
     {
       "id": "dmm-unit-0x14a",
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "kind": "unit",
       "unit": "0x14a",
       "extents": [
@@ -2542,10 +2571,11 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x14a (extent id(s) 0x188).",
-      "note": "Config E0870: 0x188->0x33->0x1f1 (R0=1,R5=0,nRules=1)."
+      "note": "E0884 budget 7884800B mask=0x0000000000000001; consumer: ILCE-6400-2.00 av-cam.bin@0x63cb8cb4->0x63733a54(r0)."
     },
     {
       "id": "dmm-unit-0x14b",
@@ -2566,7 +2596,7 @@
     },
     {
       "id": "dmm-unit-0x14c",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x14c",
       "extents": [
@@ -2574,10 +2604,11 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x14c (extent id(s) 0x18a).",
-      "note": "Config E0870: 0x18a->0x39->0x3a6 (R0=1,R5=1,nRules=64)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (6289408B, mask=0xffffffffffffffff, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x14f",
@@ -2614,7 +2645,7 @@
     },
     {
       "id": "dmm-unit-0x156",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x156",
       "extents": [
@@ -2622,14 +2653,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x156 (extent id(s) 0x194).",
-      "note": "Config E0870: 0x194->0x21->0x2ad->0x2b2->... (R0=1,R5=1,nRules=64)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (18432B, mask=0xffffffffffffffff, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x157",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x157",
       "extents": [
@@ -2637,10 +2669,11 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x157 (extent id(s) 0x195).",
-      "note": "Config E0870: 0x195->0x3a6 (R0=1,R5=1,nRules=64)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (5242880B, mask=0xffffffffffffffff, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x158",
@@ -2661,7 +2694,7 @@
     },
     {
       "id": "dmm-unit-0x159",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x159",
       "extents": [
@@ -2669,10 +2702,11 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x159 (extent id(s) 0x197).",
-      "note": "Config E0870: 0x197->0x2f->0x1ef->0x2cf (R0=1,R5=1,nRules=64)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (65536B, mask=0xffffffffffffffff, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x15a",
@@ -2709,7 +2743,7 @@
     },
     {
       "id": "dmm-unit-0x160",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x160",
       "extents": [
@@ -2717,10 +2751,11 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x160 (extent id(s) 0x19e).",
-      "note": "Config E0870: 0x19e->0x2f->0x1ef->0x2cf (R0=1,R5=1,nRules=64)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (67108864B, mask=0xffffffffffffffff, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x164",
@@ -2774,7 +2809,7 @@
     },
     {
       "id": "dmm-unit-0x17b",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x17b",
       "extents": [
@@ -2782,10 +2817,11 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x17b (extent id(s) 0x1b9).",
-      "note": "Config E0870: 0x1b9->0x1b->0x3a->0x335->... (R0=1,R5=1,nRules=64)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (256B, mask=0xffffffffffffffff, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x17c",
@@ -2822,7 +2858,7 @@
     },
     {
       "id": "dmm-unit-0x17e",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x17e",
       "extents": [
@@ -2830,14 +2866,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x17e (extent id(s) 0x1bc).",
-      "note": "Config E0870: 0x1bc->0x33->0x1f1 (R0=1,R5=1,nRules=8)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (4194304B, mask=0x000000000000303f, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x183",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x183",
       "extents": [
@@ -2845,10 +2882,11 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x183 (extent id(s) 0x1c1).",
-      "note": "Config E0870: 0x1c1->0x30->0x3be->0x1ef->... (R0=1,R5=1,nRules=64)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (204800B, mask=0xffffffffffffffff, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x184",
@@ -2884,7 +2922,7 @@
     },
     {
       "id": "dmm-unit-0x187",
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "kind": "unit",
       "unit": "0x187",
       "extents": [
@@ -2892,10 +2930,11 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x187 (extent id(s) 0x1c5).",
-      "note": "Config E0870: 0x1c5->0x1f3->0x33->0x1f1 (R0=1,R5=0,nRules=1)."
+      "note": "E0884 budget 442368B mask=0x0000000000000001; consumer: ILCE-6400-2.00 av-cam.bin table 0x64525f80..0x64527260@."
     },
     {
       "id": "dmm-unit-0x189",
@@ -2919,7 +2958,7 @@
     },
     {
       "id": "dmm-unit-0x18a",
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "kind": "unit",
       "unit": "0x18a",
       "extents": [
@@ -2927,14 +2966,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x18a (extent id(s) 0x1c8).",
-      "note": "Config E0870: 0x1c8->0x33->0x1f1 (R0=1,R5=0,nRules=1)."
+      "note": "E0884 budget 1728000B mask=0x0000000000000001; consumer: ILCE-6400-2.00 av-cam.bin table 0x64525f80..0x64527260@."
     },
     {
       "id": "dmm-unit-0x192",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x192",
       "extents": [
@@ -2942,10 +2982,11 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x192 (extent id(s) 0x1d0).",
-      "note": "Config E0870: 0x1d0->0x33->0x1f1 (R0=1,R5=1,nRules=64)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (20971520B, mask=0xffffffffffffffff, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x195",
@@ -2966,7 +3007,7 @@
     },
     {
       "id": "dmm-unit-0x196",
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "kind": "unit",
       "unit": "0x196",
       "extents": [
@@ -2974,10 +3015,11 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x196 (extent id(s) 0x1d4).",
-      "note": "Config E0870: 0x1d4->0x33->0x1f1 (R0=0,R5=1,nRules=7)."
+      "note": "E0884 budget 11461728B mask=0x000000000000303e; consumer: ILCE-6400-2.00 av-cam.bin@0x638af7b0->0x63d3681a(r0)."
     },
     {
       "id": "dmm-unit-0x1a3",
@@ -3031,7 +3073,7 @@
     },
     {
       "id": "dmm-unit-0x1af",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x1af",
       "extents": [
@@ -3039,14 +3081,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x1af (extent id(s) 0x1ed).",
-      "note": "Config E0870: 0x1ed->0x33->0x1f1 (R0=1,R5=0,nRules=1)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (48834560B, mask=0x0000000000000001, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x1b0",
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "kind": "unit",
       "unit": "0x1b0",
       "extents": [
@@ -3054,10 +3097,11 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x1b0 (extent id(s) 0x1f2).",
-      "note": "Config E0870: 0x1f2->0x1f3->0x33->0x1f1 (R0=1,R5=0,nRules=1)."
+      "note": "E0884 budget 884736B mask=0x0000000000000001; consumer: ILCE-6400-2.00 av-cam.bin table 0x64525f80..0x64527260@."
     },
     {
       "id": "dmm-unit-0x1b2",
@@ -3241,7 +3285,7 @@
     },
     {
       "id": "dmm-unit-0x1c2",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x1c2",
       "extents": [
@@ -3249,10 +3293,11 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x1c2 (extent id(s) 0x20c).",
-      "note": "Config E0870: 0x20c->0x1d->0x41d->0x4ec (R0=1,R5=1,nRules=64)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (13376B, mask=0xffffffffffffffff, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x1c3",
@@ -3321,7 +3366,7 @@
     },
     {
       "id": "dmm-unit-0x1dc",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x1dc",
       "extents": [
@@ -3329,14 +3374,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x1dc (extent id(s) 0x226).",
-      "note": "Config E0870: 0x226->0x1d->0x41d->0x4ec (R0=1,R5=1,nRules=64)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (57888B, mask=0xffffffffffffffff, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x1dd",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x1dd",
       "extents": [
@@ -3344,10 +3390,11 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x1dd (extent id(s) 0x227).",
-      "note": "Config E0870: 0x227->0x4ec (R0=1,R5=1,nRules=64)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (614400B, mask=0xffffffffffffffff, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x1de",
@@ -3453,7 +3500,7 @@
     },
     {
       "id": "dmm-unit-0x1e7",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x1e7",
       "extents": [
@@ -3461,14 +3508,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x1e7 (extent id(s) 0x23e).",
-      "note": "Config E0870: 0x23e->0x266->0x265->0x264->... (R0=1,R5=1,nRules=64)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (69632B, mask=0xffffffffffffffff, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x1e8",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x1e8",
       "extents": [
@@ -3476,14 +3524,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x1e8 (extent id(s) 0x23f).",
-      "note": "Config E0870: 0x23f->0x266->0x265->0x264->... (R0=1,R5=1,nRules=64)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (262144B, mask=0xffffffffffffffff, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x1e9",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x1e9",
       "extents": [
@@ -3491,14 +3540,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x1e9 (extent id(s) 0x240).",
-      "note": "Config E0870: 0x240->0x265->0x264->0x263->... (R0=1,R5=1,nRules=64)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (524288B, mask=0xffffffffffffffff, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x1ea",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x1ea",
       "extents": [
@@ -3506,14 +3556,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x1ea (extent id(s) 0x241).",
-      "note": "Config E0870: 0x241->0x264->0x263->0x44c->... (R0=1,R5=1,nRules=8)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (1048576B, mask=0x000000000000303f, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x1eb",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x1eb",
       "extents": [
@@ -3522,14 +3573,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x1eb (extent id(s) 0x242, 0x242).",
-      "note": "Config E0870: 0x242->0x264->0x263->0x44c->... (R0=1,R5=1,nRules=8)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (2097152B, mask=0x000000000000303f, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x1ec",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x1ec",
       "extents": [
@@ -3539,14 +3591,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x1ec (extent id(s) 0x243, 0x243, 0x243).",
-      "note": "Config E0870: 0x243->0x264->0x263->0x44c->... (R0=1,R5=1,nRules=8)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (3145728B, mask=0x000000000000303f, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x1ed",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x1ed",
       "extents": [
@@ -3557,14 +3610,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x1ed (extent id(s) 0x244, 0x244, 0x244, 0x244).",
-      "note": "Config E0870: 0x244->0x264->0x263->0x44c->... (R0=1,R5=1,nRules=8)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (4194304B, mask=0x000000000000303f, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x1ee",
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "kind": "unit",
       "unit": "0x1ee",
       "extents": [
@@ -3576,14 +3630,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x1ee (extent id(s) 0x245, 0x245, 0x245, 0x245, 0x245).",
-      "note": "Config E0870: 0x245->0x264->0x263->0x44c->... (R0=1,R5=1,nRules=8)."
+      "note": "E0884 budget 5242880B mask=0x000000000000303f; consumer: ZV-1-2.01 av-cam.bin@0x63de590c->0x63aca7bc(r1)."
     },
     {
       "id": "dmm-unit-0x1ef",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x1ef",
       "extents": [
@@ -3596,14 +3651,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x1ef (extent id(s) 0x246, 0x246, 0x246, 0x246, 0x246, 0x246).",
-      "note": "Config E0870: 0x246->0x264->0x263->0x44c->... (R0=1,R5=1,nRules=8)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (6291456B, mask=0x000000000000303f, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x1f0",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x1f0",
       "extents": [
@@ -3617,14 +3673,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x1f0 (extent id(s) 0x247, 0x247, 0x247, 0x247, 0x247, 0x247, 0x247).",
-      "note": "Config E0870: 0x247->0x264->0x263->0x44c->... (R0=1,R5=1,nRules=8)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (7340032B, mask=0x000000000000303f, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x1f1",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x1f1",
       "extents": [
@@ -3639,14 +3696,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x1f1 (extent id(s) 0x248, 0x248, 0x248, 0x248, 0x248, 0x248, 0x248, 0x248).",
-      "note": "Config E0870: 0x248->0x264->0x263->0x44c->... (R0=1,R5=1,nRules=8)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (8388608B, mask=0x000000000000303f, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x1f2",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x1f2",
       "extents": [
@@ -3658,14 +3716,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x1f2 (extent id(s) 0x249, 0x249, 0x249, 0x249, 0x249).",
-      "note": "Config E0870: 0x249->0x263->0x44c->0x33->... (R0=1,R5=1,nRules=8)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (10485760B, mask=0x000000000000303f, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x1f3",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x1f3",
       "extents": [
@@ -3677,14 +3736,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x1f3 (extent id(s) 0x24a, 0x24a, 0x24a, 0x24a, 0x24a).",
-      "note": "Config E0870: 0x24a->0x263->0x44c->0x33->... (R0=1,R5=1,nRules=8)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (10485760B, mask=0x000000000000303f, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x1f4",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x1f4",
       "extents": [
@@ -3697,14 +3757,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x1f4 (extent id(s) 0x24b, 0x24b, 0x24b, 0x24b, 0x24b, 0x24b).",
-      "note": "Config E0870: 0x24b->0x263->0x44c->0x33->... (R0=1,R5=1,nRules=8)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (12582912B, mask=0x000000000000303f, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x1f5",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x1f5",
       "extents": [
@@ -3717,14 +3778,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x1f5 (extent id(s) 0x24c, 0x24c, 0x24c, 0x24c, 0x24c, 0x24c).",
-      "note": "Config E0870: 0x24c->0x263->0x44c->0x33->... (R0=1,R5=1,nRules=8)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (12582912B, mask=0x000000000000303f, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x1f6",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x1f6",
       "extents": [
@@ -3738,14 +3800,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x1f6 (extent id(s) 0x24d, 0x24d, 0x24d, 0x24d, 0x24d, 0x24d, 0x24d).",
-      "note": "Config E0870: 0x24d->0x263->0x44c->0x33->... (R0=1,R5=1,nRules=8)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (14680064B, mask=0x000000000000303f, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x1f7",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x1f7",
       "extents": [
@@ -3759,14 +3822,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x1f7 (extent id(s) 0x24e, 0x24e, 0x24e, 0x24e, 0x24e, 0x24e, 0x24e).",
-      "note": "Config E0870: 0x24e->0x263->0x44c->0x33->... (R0=1,R5=1,nRules=8)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (14680064B, mask=0x000000000000303f, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x1f8",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x1f8",
       "extents": [
@@ -3781,14 +3845,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x1f8 (extent id(s) 0x24f, 0x24f, 0x24f, 0x24f, 0x24f, 0x24f, 0x24f, 0x24f).",
-      "note": "Config E0870: 0x24f->0x263->0x44c->0x33->... (R0=1,R5=1,nRules=8)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (16777216B, mask=0x000000000000303f, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x1f9",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x1f9",
       "extents": [
@@ -3803,14 +3868,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x1f9 (extent id(s) 0x250, 0x250, 0x250, 0x250, 0x250, 0x250, 0x250, 0x250).",
-      "note": "Config E0870: 0x250->0x263->0x44c->0x33->... (R0=1,R5=1,nRules=8)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (16777216B, mask=0x000000000000303f, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x1fa",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x1fa",
       "extents": [
@@ -3820,14 +3886,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x1fa (extent id(s) 0x251, 0x251, 0x251).",
-      "note": "Config E0870: 0x251->0x44c->0x33->0x1f1 (R0=1,R5=1,nRules=8)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (18874368B, mask=0x000000000000303f, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x1fb",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x1fb",
       "extents": [
@@ -3837,14 +3904,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x1fb (extent id(s) 0x252, 0x252, 0x252).",
-      "note": "Config E0870: 0x252->0x44c->0x33->0x1f1 (R0=1,R5=1,nRules=8)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (18874368B, mask=0x000000000000303f, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x1fc",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x1fc",
       "extents": [
@@ -3855,14 +3923,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x1fc (extent id(s) 0x253, 0x253, 0x253, 0x253).",
-      "note": "Config E0870: 0x253->0x44c->0x33->0x1f1 (R0=1,R5=1,nRules=8)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (25165824B, mask=0x000000000000303f, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x1fd",
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "kind": "unit",
       "unit": "0x1fd",
       "extents": [
@@ -3873,14 +3942,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x1fd (extent id(s) 0x254, 0x254, 0x254, 0x254).",
-      "note": "Config E0870: 0x254->0x44c->0x33->0x1f1 (R0=1,R5=1,nRules=8)."
+      "note": "E0884 budget 25165824B mask=0x000000000000303f; consumer: ZV-1-2.01 av-cam.bin@0x63de5942->0x63aca7bc(r1)."
     },
     {
       "id": "dmm-unit-0x1fe",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x1fe",
       "extents": [
@@ -3891,14 +3961,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x1fe (extent id(s) 0x255, 0x255, 0x255, 0x255).",
-      "note": "Config E0870: 0x255->0x44c->0x33->0x1f1 (R0=1,R5=1,nRules=8)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (25165824B, mask=0x000000000000303f, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x1ff",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x1ff",
       "extents": [
@@ -3909,14 +3980,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x1ff (extent id(s) 0x256, 0x256, 0x256, 0x256).",
-      "note": "Config E0870: 0x256->0x44c->0x33->0x1f1 (R0=1,R5=1,nRules=8)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (25165824B, mask=0x000000000000303f, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x200",
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "kind": "unit",
       "unit": "0x200",
       "extents": [
@@ -3927,14 +3999,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x200 (extent id(s) 0x257, 0x257, 0x257, 0x257).",
-      "note": "Config E0870: 0x257->0x44c->0x33->0x1f1 (R0=1,R5=1,nRules=8)."
+      "note": "E0884 budget 25165824B mask=0x000000000000303f; consumer: ILCE-6400-2.00 libObj.so@0x2d5706->0x50d2e0(r1)."
     },
     {
       "id": "dmm-unit-0x201",
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "kind": "unit",
       "unit": "0x201",
       "extents": [
@@ -3945,14 +4018,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x201 (extent id(s) 0x258, 0x258, 0x258, 0x258).",
-      "note": "Config E0870: 0x258->0x44c->0x33->0x1f1 (R0=1,R5=1,nRules=8)."
+      "note": "E0884 budget 25165824B mask=0x000000000000303f; consumer: ILCE-6400-2.00 av-cam.bin@0x639ae0a6->0x63940720(r0)."
     },
     {
       "id": "dmm-unit-0x202",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x202",
       "extents": [
@@ -3960,14 +4034,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x202 (extent id(s) 0x270).",
-      "note": "Config E0870: 0x270->0x33->0x1f1 (R0=1,R5=1,nRules=64)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (2048B, mask=0xffffffffffffffff, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x203",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x203",
       "extents": [
@@ -3975,10 +4050,11 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x203 (extent id(s) 0x271).",
-      "note": "Config E0870: 0x271->0x33->0x1f1 (R0=1,R5=1,nRules=64)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (20480B, mask=0xffffffffffffffff, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x204",
@@ -4016,7 +4092,7 @@
     },
     {
       "id": "dmm-unit-0x206",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x206",
       "extents": [
@@ -4024,14 +4100,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x206 (extent id(s) 0x274).",
-      "note": "Config E0870: 0x274->0x1d->0x41d->0x4ec (R0=1,R5=1,nRules=64)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (576B, mask=0xffffffffffffffff, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x207",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x207",
       "extents": [
@@ -4039,14 +4116,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x207 (extent id(s) 0x275).",
-      "note": "Config E0870: 0x275->0x1b->0x3a->0x335->... (R0=1,R5=1,nRules=64)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (98304B, mask=0xffffffffffffffff, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x209",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x209",
       "extents": [
@@ -4054,10 +4132,11 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x209 (extent id(s) 0x277).",
-      "note": "Config E0870: 0x277->0x22->0x2ae->0x4ec (R0=1,R5=1,nRules=64)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (655360B, mask=0xffffffffffffffff, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x20f",
@@ -4197,7 +4276,7 @@
     },
     {
       "id": "dmm-unit-0x217",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x217",
       "extents": [
@@ -4205,10 +4284,11 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x217 (extent id(s) 0x293).",
-      "note": "Config E0870: 0x293->0x33->0x1f1 (R0=1,R5=1,nRules=64)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (33554432B, mask=0xffffffffffffffff, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x218",
@@ -4229,7 +4309,7 @@
     },
     {
       "id": "dmm-unit-0x219",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x219",
       "extents": [
@@ -4237,14 +4317,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x219 (extent id(s) 0x295).",
-      "note": "Config E0870: 0x295->0x33->0x1f1 (R0=1,R5=1,nRules=64)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (8388608B, mask=0xffffffffffffffff, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x21a",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x21a",
       "extents": [
@@ -4252,14 +4333,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x21a (extent id(s) 0x296).",
-      "note": "Config E0870: 0x296->0x33->0x1f1 (R0=1,R5=1,nRules=64)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (4194304B, mask=0xffffffffffffffff, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x220",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x220",
       "extents": [
@@ -4267,14 +4349,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x220 (extent id(s) 0x29c).",
-      "note": "Config E0870: 0x29c->0x33->0x1f1 (R0=1,R5=0,nRules=1)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (819200B, mask=0x0000000000000001, 3/4 bodies)."
     },
     {
       "id": "dmm-unit-0x223",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x223",
       "extents": [
@@ -4282,14 +4365,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x223 (extent id(s) 0x29f).",
-      "note": "Config E0870: 0x29f->0x200->0x33->0x1f1 (R0=1,R5=1,nRules=8)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (25165824B, mask=0x000000000000303f, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x224",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x224",
       "extents": [
@@ -4297,10 +4381,11 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x224 (extent id(s) 0x2a0).",
-      "note": "Config E0870: 0x2a0->0x201->0x33->0x1f1 (R0=1,R5=1,nRules=8)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (25165824B, mask=0x000000000000303f, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x229",
@@ -4338,7 +4423,7 @@
     },
     {
       "id": "dmm-unit-0x22d",
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "kind": "unit",
       "unit": "0x22d",
       "extents": [
@@ -4346,10 +4431,11 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x22d (extent id(s) 0x2b9).",
-      "note": "Config E0870: 0x2b9->0x26e->0x31->0x3be->... (R0=1,R5=1,nRules=64)."
+      "note": "E0884 budget 4177920B mask=0xffffffffffffffff; consumer: ILCE-6400-2.00 libObj.so@0x9644e8->0x9640c8(r1)."
     },
     {
       "id": "dmm-unit-0x22e",
@@ -4437,7 +4523,7 @@
     },
     {
       "id": "dmm-unit-0x236",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x236",
       "extents": [
@@ -4445,10 +4531,11 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x236 (extent id(s) 0x2c8).",
-      "note": "Config E0870: 0x2c8->0x1ff->0x33->0x1f1 (R0=0,R5=1,nRules=7)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (25165824B, mask=0x000000000000303e, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x238",
@@ -4536,7 +4623,7 @@
     },
     {
       "id": "dmm-unit-0x23e",
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "kind": "unit",
       "unit": "0x23e",
       "extents": [
@@ -4544,14 +4631,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x23e (extent id(s) 0x2d4).",
-      "note": "Config E0870: 0x2d4->0x1ff->0x33->0x1f1 (R0=0,R5=1,nRules=7)."
+      "note": "E0884 budget 6291456B mask=0x000000000000303e; consumer: 5-body av-cam.bin table 0x63e29e68..0x63e2aa48@0x63e2a480."
     },
     {
       "id": "dmm-unit-0x23f",
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "kind": "unit",
       "unit": "0x23f",
       "extents": [
@@ -4559,14 +4647,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x23f (extent id(s) 0x2d6).",
-      "note": "Config E0870: 0x2d6->0x30->0x3be->0x1ef->... (R0=1,R5=1,nRules=64)."
+      "note": "E0884 budget 3145728B mask=0xffffffffffffffff; consumer: 5-body av-cam.bin table 0x63e29e68..0x63e2aa48@0x63e2a4a8."
     },
     {
       "id": "dmm-unit-0x240",
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "kind": "unit",
       "unit": "0x240",
       "extents": [
@@ -4574,10 +4663,11 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x240 (extent id(s) 0x2d7).",
-      "note": "Config E0870: 0x2d7->0x33->0x1f1 (R0=1,R5=0,nRules=1)."
+      "note": "E0884 budget 7917952B mask=0x0000000000000001; consumer: ILCE-7M3-4.04 av-cam.bin@0x6380d718->0x6396ae2c(r0)."
     },
     {
       "id": "dmm-unit-0x243",
@@ -4598,7 +4688,7 @@
     },
     {
       "id": "dmm-unit-0x252",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x252",
       "extents": [
@@ -4606,10 +4696,11 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x252 (extent id(s) 0x2ed).",
-      "note": "Config E0870: 0x2ed->0x33->0x1f1 (R0=1,R5=0,nRules=1)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (4194304B, mask=0x0000000000000001, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x254",
@@ -4662,7 +4753,7 @@
     },
     {
       "id": "dmm-unit-0x258",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x258",
       "extents": [
@@ -4670,14 +4761,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x258 (extent id(s) 0x2f6).",
-      "note": "Config E0870: 0x2f6->0x21->0x2ad->0x2b2->... (R0=1,R5=1,nRules=64)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (16777216B, mask=0xffffffffffffffff, 3/4 bodies)."
     },
     {
       "id": "dmm-unit-0x25b",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x25b",
       "extents": [
@@ -4685,10 +4777,11 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x25b (extent id(s) 0x30e).",
-      "note": "Config E0870: 0x30e->0x3fb->0x2a2->0x1c->... (R0=1,R5=1,nRules=64)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (1024B, mask=0xffffffffffffffff, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x25c",
@@ -4788,7 +4881,7 @@
     },
     {
       "id": "dmm-unit-0x262",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x262",
       "extents": [
@@ -4796,14 +4889,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x262 (extent id(s) 0x31a).",
-      "note": "Config E0870: 0x31a->0x1d->0x41d->0x4ec (R0=1,R5=1,nRules=64)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (10240B, mask=0xffffffffffffffff, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x265",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x265",
       "extents": [
@@ -4811,14 +4905,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x265 (extent id(s) 0x31f).",
-      "note": "Config E0870: unresolved:{'extent': 799, 'missing': 799} (R0=0,R5=0,nRules=0)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (0B, mask=0x0000000000000000, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x266",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x266",
       "extents": [
@@ -4826,14 +4921,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x266 (extent id(s) 0x320).",
-      "note": "Config E0870: 0x320->0x30->0x3be->0x1ef->... (R0=1,R5=0,nRules=1)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (524288B, mask=0x0000000000000001, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x26c",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x26c",
       "extents": [
@@ -4841,10 +4937,11 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x26c (extent id(s) 0x326).",
-      "note": "Config E0870: unresolved:{'extent': 806, 'missing': 806} (R0=0,R5=0,nRules=0)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (0B, mask=0x0000000000000000, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x26d",
@@ -4881,7 +4978,7 @@
     },
     {
       "id": "dmm-unit-0x270",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x270",
       "extents": [
@@ -4889,10 +4986,11 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x270 (extent id(s) 0x32a).",
-      "note": "Config E0870: 0x32a->0x30->0x3be->0x1ef->... (R0=1,R5=1,nRules=64)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (3502080B, mask=0xffffffffffffffff, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x272",
@@ -4912,7 +5010,7 @@
     },
     {
       "id": "dmm-unit-0x273",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x273",
       "extents": [
@@ -4920,10 +5018,11 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x273 (extent id(s) 0x32d).",
-      "note": "Config E0870: 0x32d->0x32f->0x41d->0x4ec (R0=1,R5=1,nRules=64)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (1740800B, mask=0xffffffffffffffff, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x274",
@@ -5011,7 +5110,7 @@
     },
     {
       "id": "dmm-unit-0x27e",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x27e",
       "extents": [
@@ -5019,10 +5118,11 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x27e (extent id(s) 0x35b).",
-      "note": "Config E0870: 0x35b->0x4ec (R0=1,R5=1,nRules=64)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (65536B, mask=0xffffffffffffffff, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x27f",
@@ -5061,7 +5161,7 @@
     },
     {
       "id": "dmm-unit-0x284",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x284",
       "extents": [
@@ -5069,14 +5169,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x284 (extent id(s) 0x364).",
-      "note": "Config E0870: 0x364->0x33->0x1f1 (R0=1,R5=0,nRules=1)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (1843456B, mask=0x0000000000000001, 3/4 bodies)."
     },
     {
       "id": "dmm-unit-0x285",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x285",
       "extents": [
@@ -5084,14 +5185,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x285 (extent id(s) 0x365).",
-      "note": "Config E0870: 0x365->0x392 (R0=1,R5=1,nRules=64)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (262144B, mask=0xffffffffffffffff, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x286",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x286",
       "extents": [
@@ -5099,14 +5201,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x286 (extent id(s) 0x37a).",
-      "note": "Config E0870: unresolved:{'extent': 890, 'missing': 890} (R0=0,R5=0,nRules=0)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (0B, mask=0x0000000000000000, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x288",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x288",
       "extents": [
@@ -5114,14 +5217,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x288 (extent id(s) 0x37c).",
-      "note": "Config E0870: 0x37c->0x2f->0x1ef->0x2cf (R0=1,R5=1,nRules=64)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (52428800B, mask=0xffffffffffffffff, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x289",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x289",
       "extents": [
@@ -5129,10 +5233,11 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x289 (extent id(s) 0x37d).",
-      "note": "Config E0870: 0x37d->0x1a->0x3a->0x335->... (R0=1,R5=1,nRules=64)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (2097152B, mask=0xffffffffffffffff, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x28a",
@@ -5153,7 +5258,7 @@
     },
     {
       "id": "dmm-unit-0x28b",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x28b",
       "extents": [
@@ -5161,14 +5266,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x28b (extent id(s) 0x380).",
-      "note": "Config E0870: 0x380->0x33->0x1f1 (R0=1,R5=0,nRules=1)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (819200B, mask=0x0000000000000001, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x28c",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x28c",
       "extents": [
@@ -5176,14 +5282,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x28c (extent id(s) 0x381).",
-      "note": "Config E0870: 0x381->0x33->0x1f1 (R0=1,R5=0,nRules=1)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (819200B, mask=0x0000000000000001, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x28d",
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "kind": "unit",
       "unit": "0x28d",
       "extents": [
@@ -5191,10 +5298,11 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x28d (extent id(s) 0x382).",
-      "note": "Config E0870: 0x382->0x30->0x3be->0x1ef->... (R0=1,R5=0,nRules=1)."
+      "note": "E0884 budget 8192B mask=0x0000000000000001; consumer: ILCE-6400-2.00 av-cam.bin@0x63b12670->0x63dac56c(r1)."
     },
     {
       "id": "dmm-unit-0x28e",
@@ -5344,7 +5452,7 @@
     },
     {
       "id": "dmm-unit-0x297",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x297",
       "extents": [
@@ -5352,10 +5460,11 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x297 (extent id(s) 0x390).",
-      "note": "Config E0870: 0x390->0x3e6->0x4ec (R0=1,R5=1,nRules=64)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (2937856B, mask=0xffffffffffffffff, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x298",
@@ -5459,7 +5568,7 @@
     },
     {
       "id": "dmm-unit-0x2a4",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x2a4",
       "extents": [
@@ -5467,10 +5576,11 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x2a4 (extent id(s) 0x39f).",
-      "note": "Config E0870: 0x39f->0x33->0x1f1 (R0=1,R5=0,nRules=1)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (4177920B, mask=0x0000000000000001, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x2a8",
@@ -5542,7 +5652,7 @@
     },
     {
       "id": "dmm-unit-0x2ac",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x2ac",
       "extents": [
@@ -5550,10 +5660,11 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x2ac (extent id(s) 0x3b4).",
-      "note": "Config E0870: 0x3b4->0x2c->0x2cf (R0=1,R5=1,nRules=64)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (272640B, mask=0xffffffffffffffff, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x2ad",
@@ -5574,7 +5685,7 @@
     },
     {
       "id": "dmm-unit-0x2ae",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x2ae",
       "extents": [
@@ -5582,10 +5693,11 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x2ae (extent id(s) 0x3b6).",
-      "note": "Config E0870: 0x3b6->0x1d->0x41d->0x4ec (R0=1,R5=1,nRules=64)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (88064B, mask=0xffffffffffffffff, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x2af",
@@ -5606,7 +5718,7 @@
     },
     {
       "id": "dmm-unit-0x2b0",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x2b0",
       "extents": [
@@ -5614,10 +5726,11 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x2b0 (extent id(s) 0x3bc).",
-      "note": "Config E0870: 0x3bc->0x3bd->0x21->0x2ad->... (R0=1,R5=1,nRules=64)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (7995392B, mask=0xffffffffffffffff, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x2b2",
@@ -5704,7 +5817,7 @@
     },
     {
       "id": "dmm-unit-0x2b9",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x2b9",
       "extents": [
@@ -5712,10 +5825,11 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x2b9 (extent id(s) 0x3c7).",
-      "note": "Config E0870: 0x3c7->0x1b->0x3a->0x335->... (R0=1,R5=1,nRules=64)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (4B, mask=0xffffffffffffffff, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x2ba",
@@ -5854,7 +5968,7 @@
     },
     {
       "id": "dmm-unit-0x2c3",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x2c3",
       "extents": [
@@ -5862,14 +5976,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x2c3 (extent id(s) 0x3d8).",
-      "note": "Config E0870: 0x3d8->0x1d->0x41d->0x4ec (R0=1,R5=1,nRules=64)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (1024B, mask=0xffffffffffffffff, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x2c5",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x2c5",
       "extents": [
@@ -5877,10 +5992,11 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x2c5 (extent id(s) 0x3da).",
-      "note": "Config E0870: 0x3da->0x4ec (R0=1,R5=1,nRules=64)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (614400B, mask=0xffffffffffffffff, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x2c6",
@@ -6048,7 +6164,7 @@
     },
     {
       "id": "dmm-unit-0x2d4",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x2d4",
       "extents": [
@@ -6056,10 +6172,11 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x2d4 (extent id(s) 0x3ec).",
-      "note": "Config E0870: 0x3ec->0x33->0x1f1 (R0=1,R5=1,nRules=64)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (8704B, mask=0xffffffffffffffff, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x2d5",
@@ -6095,7 +6212,7 @@
     },
     {
       "id": "dmm-unit-0x2d7",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x2d7",
       "extents": [
@@ -6103,14 +6220,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x2d7 (extent id(s) 0x3ef).",
-      "note": "Config E0870: 0x3ef->0x33->0x1f1 (R0=1,R5=0,nRules=1)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (9295872B, mask=0x0000000000000001, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x2d8",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x2d8",
       "extents": [
@@ -6118,14 +6236,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x2d8 (extent id(s) 0x3f0).",
-      "note": "Config E0870: 0x3f0->0x3f2->0x33->0x1f1 (R0=1,R5=0,nRules=1)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (2073600B, mask=0x0000000000000001, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x2d9",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x2d9",
       "extents": [
@@ -6133,14 +6252,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x2d9 (extent id(s) 0x3f1).",
-      "note": "Config E0870: 0x3f1->0x33->0x1f1 (R0=1,R5=0,nRules=1)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (8294400B, mask=0x0000000000000001, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x2db",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x2db",
       "extents": [
@@ -6148,10 +6268,11 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x2db (extent id(s) 0x3f4).",
-      "note": "Config E0870: unresolved:{'extent': 1012, 'missing': 1012} (R0=0,R5=0,nRules=0)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (0B, mask=0x0000000000000000, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x2de",
@@ -6171,7 +6292,7 @@
     },
     {
       "id": "dmm-unit-0x2df",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x2df",
       "extents": [
@@ -6179,14 +6300,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x2df (extent id(s) 0x3fa).",
-      "note": "Config E0870: 0x3fa->0x3fb->0x2a2->0x1c->... (R0=1,R5=1,nRules=64)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (2048B, mask=0xffffffffffffffff, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x2e0",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x2e0",
       "extents": [
@@ -6194,14 +6316,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x2e0 (extent id(s) 0x3ff).",
-      "note": "Config E0870: 0x3ff->0x22->0x2ae->0x4ec (R0=1,R5=1,nRules=64)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (262144B, mask=0xffffffffffffffff, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x2e1",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x2e1",
       "extents": [
@@ -6209,10 +6332,11 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x2e1 (extent id(s) 0x400).",
-      "note": "Config E0870: 0x400->0x3->0x1d->0x41d->... (R0=1,R5=1,nRules=64)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (73543680B, mask=0xffffffffffffffff, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x2e2",
@@ -6232,7 +6356,7 @@
     },
     {
       "id": "dmm-unit-0x2e3",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x2e3",
       "extents": [
@@ -6244,14 +6368,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x2e3 (extent id(s) 0x402, 0x402, 0x402, 0x402, 0x402).",
-      "note": "Config E0870: 0x402->0x44c->0x33->0x1f1 (R0=1,R5=1,nRules=8)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (31457280B, mask=0x000000000000303f, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x2e4",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x2e4",
       "extents": [
@@ -6263,14 +6388,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x2e4 (extent id(s) 0x403, 0x403, 0x403, 0x403, 0x403).",
-      "note": "Config E0870: 0x403->0x44c->0x33->0x1f1 (R0=1,R5=1,nRules=8)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (31457280B, mask=0x000000000000303f, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x2e5",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x2e5",
       "extents": [
@@ -6282,14 +6408,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x2e5 (extent id(s) 0x404, 0x404, 0x404, 0x404, 0x404).",
-      "note": "Config E0870: 0x404->0x44c->0x33->0x1f1 (R0=1,R5=1,nRules=8)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (31457280B, mask=0x000000000000303f, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x2e6",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x2e6",
       "extents": [
@@ -6301,14 +6428,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x2e6 (extent id(s) 0x405, 0x405, 0x405, 0x405, 0x405).",
-      "note": "Config E0870: 0x405->0x44c->0x33->0x1f1 (R0=1,R5=1,nRules=8)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (31457280B, mask=0x000000000000303f, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x2e7",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x2e7",
       "extents": [
@@ -6320,14 +6448,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x2e7 (extent id(s) 0x406, 0x406, 0x406, 0x406, 0x406).",
-      "note": "Config E0870: 0x406->0x44c->0x33->0x1f1 (R0=1,R5=1,nRules=8)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (31457280B, mask=0x000000000000303f, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x2e8",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x2e8",
       "extents": [
@@ -6339,14 +6468,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x2e8 (extent id(s) 0x407, 0x407, 0x407, 0x407, 0x407).",
-      "note": "Config E0870: 0x407->0x44c->0x33->0x1f1 (R0=1,R5=1,nRules=8)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (31457280B, mask=0x000000000000303f, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x2e9",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x2e9",
       "extents": [
@@ -6359,14 +6489,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x2e9 (extent id(s) 0x408, 0x408, 0x408, 0x408, 0x408, 0x408).",
-      "note": "Config E0870: 0x408->0x44c->0x33->0x1f1 (R0=1,R5=1,nRules=8)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (37748736B, mask=0x000000000000303f, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x2ea",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x2ea",
       "extents": [
@@ -6379,14 +6510,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x2ea (extent id(s) 0x409, 0x409, 0x409, 0x409, 0x409, 0x409).",
-      "note": "Config E0870: 0x409->0x44c->0x33->0x1f1 (R0=1,R5=1,nRules=8)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (37748736B, mask=0x000000000000303f, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x2eb",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x2eb",
       "extents": [
@@ -6399,14 +6531,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x2eb (extent id(s) 0x40a, 0x40a, 0x40a, 0x40a, 0x40a, 0x40a).",
-      "note": "Config E0870: 0x40a->0x44c->0x33->0x1f1 (R0=1,R5=1,nRules=8)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (37748736B, mask=0x000000000000303f, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x2ec",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x2ec",
       "extents": [
@@ -6419,14 +6552,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x2ec (extent id(s) 0x40b, 0x40b, 0x40b, 0x40b, 0x40b, 0x40b).",
-      "note": "Config E0870: 0x40b->0x44c->0x33->0x1f1 (R0=1,R5=1,nRules=8)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (37748736B, mask=0x000000000000303f, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x2ed",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x2ed",
       "extents": [
@@ -6439,14 +6573,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x2ed (extent id(s) 0x40c, 0x40c, 0x40c, 0x40c, 0x40c, 0x40c).",
-      "note": "Config E0870: 0x40c->0x44c->0x33->0x1f1 (R0=1,R5=1,nRules=8)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (37748736B, mask=0x000000000000303f, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x2ee",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x2ee",
       "extents": [
@@ -6459,14 +6594,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x2ee (extent id(s) 0x40d, 0x40d, 0x40d, 0x40d, 0x40d, 0x40d).",
-      "note": "Config E0870: 0x40d->0x44c->0x33->0x1f1 (R0=1,R5=1,nRules=8)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (37748736B, mask=0x000000000000303f, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x2ef",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x2ef",
       "extents": [
@@ -6474,14 +6610,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x2ef (extent id(s) 0x40e).",
-      "note": "Config E0870: 0x40e->0x33->0x1f1 (R0=1,R5=0,nRules=1)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (4177920B, mask=0x0000000000000001, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x2f0",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x2f0",
       "extents": [
@@ -6489,10 +6626,11 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x2f0 (extent id(s) 0x40f).",
-      "note": "Config E0870: 0x40f->0x33->0x1f1 (R0=1,R5=0,nRules=1)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (1589760B, mask=0x0000000000000001, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x2f1",
@@ -6528,7 +6666,7 @@
     },
     {
       "id": "dmm-unit-0x2f4",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x2f4",
       "extents": [
@@ -6536,14 +6674,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x2f4 (extent id(s) 0x41c).",
-      "note": "Config E0870: 0x41c->0x41d->0x4ec (R0=1,R5=1,nRules=64)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (15245312B, mask=0xffffffffffffffff, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x2f6",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x2f6",
       "extents": [
@@ -6551,10 +6690,11 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x2f6 (extent id(s) 0x41f).",
-      "note": "Config E0870: 0x41f->0x266->0x265->0x264->... (R0=1,R5=1,nRules=64)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (131072B, mask=0xffffffffffffffff, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x2f7",
@@ -6624,7 +6764,7 @@
     },
     {
       "id": "dmm-unit-0x303",
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "kind": "unit",
       "unit": "0x303",
       "extents": [
@@ -6632,14 +6772,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x303 (extent id(s) 0x42c).",
-      "note": "Config E0870: 0x42c->0x33->0x1f1 (R0=1,R5=0,nRules=1)."
+      "note": "E0884 budget 1048576B mask=0x0000000000000001; consumer: ILCE-6400-2.00 av-cam.bin table 0x63e2e880@."
     },
     {
       "id": "dmm-unit-0x304",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x304",
       "extents": [
@@ -6647,14 +6788,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x304 (extent id(s) 0x42d).",
-      "note": "Config E0870: 0x42d->0x2f->0x1ef->0x2cf (R0=1,R5=1,nRules=64)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (5242880B, mask=0xffffffffffffffff, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x305",
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "kind": "unit",
       "unit": "0x305",
       "extents": [
@@ -6662,14 +6804,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x305 (extent id(s) 0x42e).",
-      "note": "Config E0870: 0x42e->0x2f->0x1ef->0x2cf (R0=1,R5=1,nRules=64)."
+      "note": "E0884 budget 5242880B mask=0xffffffffffffffff; consumer: 5-body av-cam.bin table 0x63e29e68..0x63e2aa48@0x63e2a520."
     },
     {
       "id": "dmm-unit-0x306",
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "kind": "unit",
       "unit": "0x306",
       "extents": [
@@ -6677,14 +6820,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x306 (extent id(s) 0x42f).",
-      "note": "Config E0870: 0x42f->0x2f->0x1ef->0x2cf (R0=1,R5=1,nRules=64)."
+      "note": "E0884 budget 52428800B mask=0xffffffffffffffff; consumer: 5-body av-cam.bin table 0x63e29e68..0x63e2aa48@0x63e2a548."
     },
     {
       "id": "dmm-unit-0x307",
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "kind": "unit",
       "unit": "0x307",
       "extents": [
@@ -6692,14 +6836,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x307 (extent id(s) 0x430).",
-      "note": "Config E0870: 0x430->0x11->0x3bd->0x21->... (R0=1,R5=1,nRules=64)."
+      "note": "E0884 budget 104857600B mask=0xffffffffffffffff; consumer: 5-body av-cam.bin table 0x63e29e68..0x63e2aa48@0x63e2a570."
     },
     {
       "id": "dmm-unit-0x308",
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "kind": "unit",
       "unit": "0x308",
       "extents": [
@@ -6707,10 +6852,11 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x308 (extent id(s) 0x431).",
-      "note": "Config E0870: 0x431->0x11->0x3bd->0x21->... (R0=1,R5=1,nRules=64)."
+      "note": "E0884 budget 104857600B mask=0xffffffffffffffff; consumer: 5-body av-cam.bin table 0x63e29e68..0x63e2aa48@0x63e2a598."
     },
     {
       "id": "dmm-unit-0x30000003",
@@ -6765,7 +6911,7 @@
     },
     {
       "id": "dmm-unit-0x30f",
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "kind": "unit",
       "unit": "0x30f",
       "extents": [
@@ -6773,14 +6919,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x30f (extent id(s) 0x443).",
-      "note": "Config E0870: 0x443->0x33->0x1f1 (R0=1,R5=0,nRules=1)."
+      "note": "E0884 budget 2097152B mask=0x0000000000000001; consumer: 5-body av-cam.bin table 0x63e29e68..0x63e2aa48@0x63e2a728."
     },
     {
       "id": "dmm-unit-0x310",
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "kind": "unit",
       "unit": "0x310",
       "extents": [
@@ -6788,10 +6935,11 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x310 (extent id(s) 0x444).",
-      "note": "Config E0870: 0x444->0x33->0x1f1 (R0=1,R5=0,nRules=1)."
+      "note": "E0884 budget 2097152B mask=0x0000000000000001; consumer: 5-body av-cam.bin table 0x63e29e68..0x63e2aa48@0x63e2a750."
     },
     {
       "id": "dmm-unit-0x311",
@@ -6812,7 +6960,7 @@
     },
     {
       "id": "dmm-unit-0x312",
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "kind": "unit",
       "unit": "0x312",
       "extents": [
@@ -6826,14 +6974,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x312 (extent id(s) 0x446, 0x446, 0x446, 0x446, 0x446, 0x446, 0x446).",
-      "note": "Config E0870: 0x446->0x44c->0x33->0x1f1 (R0=1,R5=1,nRules=8)."
+      "note": "E0884 budget 44040192B mask=0x000000000000303f; consumer: 5-body av-cam.bin table 0x63e29e68..0x63e2aa48@0x63e2a7a0."
     },
     {
       "id": "dmm-unit-0x313",
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "kind": "unit",
       "unit": "0x313",
       "extents": [
@@ -6847,14 +6996,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x313 (extent id(s) 0x447, 0x447, 0x447, 0x447, 0x447, 0x447, 0x447).",
-      "note": "Config E0870: 0x447->0x44c->0x33->0x1f1 (R0=1,R5=1,nRules=8)."
+      "note": "E0884 budget 44040192B mask=0x000000000000303f; consumer: 5-body av-cam.bin table 0x63e29e68..0x63e2aa48@0x63e2a7c8."
     },
     {
       "id": "dmm-unit-0x314",
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "kind": "unit",
       "unit": "0x314",
       "extents": [
@@ -6868,14 +7018,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x314 (extent id(s) 0x448, 0x448, 0x448, 0x448, 0x448, 0x448, 0x448).",
-      "note": "Config E0870: 0x448->0x44c->0x33->0x1f1 (R0=1,R5=1,nRules=8)."
+      "note": "E0884 budget 44040192B mask=0x000000000000303f; consumer: 5-body av-cam.bin table 0x63e29e68..0x63e2aa48@0x63e2a7f0."
     },
     {
       "id": "dmm-unit-0x315",
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "kind": "unit",
       "unit": "0x315",
       "extents": [
@@ -6889,14 +7040,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x315 (extent id(s) 0x449, 0x449, 0x449, 0x449, 0x449, 0x449, 0x449).",
-      "note": "Config E0870: 0x449->0x44c->0x33->0x1f1 (R0=1,R5=1,nRules=8)."
+      "note": "E0884 budget 44040192B mask=0x000000000000303f; consumer: 5-body av-cam.bin table 0x63e29e68..0x63e2aa48@0x63e2a818."
     },
     {
       "id": "dmm-unit-0x316",
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "kind": "unit",
       "unit": "0x316",
       "extents": [
@@ -6910,14 +7062,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x316 (extent id(s) 0x44a, 0x44a, 0x44a, 0x44a, 0x44a, 0x44a, 0x44a).",
-      "note": "Config E0870: 0x44a->0x44c->0x33->0x1f1 (R0=1,R5=1,nRules=8)."
+      "note": "E0884 budget 44040192B mask=0x000000000000303f; consumer: 5-body av-cam.bin table 0x63e29e68..0x63e2aa48@0x63e2a8b8."
     },
     {
       "id": "dmm-unit-0x317",
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "kind": "unit",
       "unit": "0x317",
       "extents": [
@@ -6931,14 +7084,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x317 (extent id(s) 0x44b, 0x44b, 0x44b, 0x44b, 0x44b, 0x44b, 0x44b).",
-      "note": "Config E0870: 0x44b->0x44c->0x33->0x1f1 (R0=1,R5=1,nRules=8)."
+      "note": "E0884 budget 44040192B mask=0x000000000000303f; consumer: 5-body av-cam.bin table 0x63e29e68..0x63e2aa48@0x63e2a8e0."
     },
     {
       "id": "dmm-unit-0x318",
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "kind": "unit",
       "unit": "0x318",
       "extents": [
@@ -6946,10 +7100,11 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x318 (extent id(s) 0x44e).",
-      "note": "Config E0870: 0x44e->0x33->0x1f1 (R0=1,R5=0,nRules=1)."
+      "note": "E0884 budget 4194304B mask=0x0000000000000001; consumer: ILCE-6400-2.00 av-cam.bin table 0x64525f80..0x64527260@."
     },
     {
       "id": "dmm-unit-0x319",
@@ -7037,7 +7192,7 @@
     },
     {
       "id": "dmm-unit-0x31e",
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "kind": "unit",
       "unit": "0x31e",
       "extents": [
@@ -7045,14 +7200,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x31e (extent id(s) 0x457).",
-      "note": "Config E0870: 0x457->0x45b->0x45a (R0=1,R5=1,nRules=64)."
+      "note": "E0884 budget 24627456B mask=0xffffffffffffffff; consumer: 5-body av-cam.bin table 0x63e29e68..0x63e2aa48@0x63e2a9f8."
     },
     {
       "id": "dmm-unit-0x31f",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x31f",
       "extents": [
@@ -7060,10 +7216,11 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x31f (extent id(s) 0x458).",
-      "note": "Config E0870: 0x458->0x45b->0x45a (R0=1,R5=1,nRules=64)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (12313728B, mask=0xffffffffffffffff, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x320",
@@ -7101,7 +7258,7 @@
     },
     {
       "id": "dmm-unit-0x322",
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "kind": "unit",
       "unit": "0x322",
       "extents": [
@@ -7109,10 +7266,11 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x322 (extent id(s) 0x45e).",
-      "note": "Config E0870: 0x45e->0x2b->0x2cf (R0=1,R5=1,nRules=64)."
+      "note": "E0884 budget 2820096B mask=0xffffffffffffffff; consumer: 5-body av-cam.bin table 0x63e29e68..0x63e2aa48@0x63e2a0c0."
     },
     {
       "id": "dmm-unit-0x323",
@@ -7150,7 +7308,7 @@
     },
     {
       "id": "dmm-unit-0x325",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x325",
       "extents": [
@@ -7158,14 +7316,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x325 (extent id(s) 0x462).",
-      "note": "Config E0870: 0x462->0x2b->0x2cf (R0=1,R5=1,nRules=64)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (131072B, mask=0xffffffffffffffff, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x326",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x326",
       "extents": [
@@ -7173,10 +7332,11 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x326 (extent id(s) 0x463).",
-      "note": "Config E0870: 0x463->0x30->0x3be->0x1ef->... (R0=1,R5=1,nRules=64)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (451584B, mask=0xffffffffffffffff, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x328",
@@ -7220,7 +7380,7 @@
     },
     {
       "id": "dmm-unit-0x32a",
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "kind": "unit",
       "unit": "0x32a",
       "extents": [
@@ -7228,10 +7388,11 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x32a (extent id(s) 0x467).",
-      "note": "Config E0870: 0x467->0x2b->0x2cf (R0=1,R5=1,nRules=64)."
+      "note": "E0884 budget 1368576B mask=0xffffffffffffffff; consumer: 5-body av-cam.bin table 0x63e29e68..0x63e2aa48@0x63e2a160."
     },
     {
       "id": "dmm-unit-0x32b",
@@ -7252,7 +7413,7 @@
     },
     {
       "id": "dmm-unit-0x32e",
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "kind": "unit",
       "unit": "0x32e",
       "extents": [
@@ -7260,14 +7421,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x32e (extent id(s) 0x46b).",
-      "note": "Config E0870: 0x46b->0x4ec (R0=1,R5=1,nRules=64)."
+      "note": "E0884 budget 2412544B mask=0xffffffffffffffff; consumer: 5-body av-cam.bin table 0x63e29e68..0x63e2aa48@0x63e2a1b0."
     },
     {
       "id": "dmm-unit-0x32f",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x32f",
       "extents": [
@@ -7275,10 +7437,11 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x32f (extent id(s) 0x46c).",
-      "note": "Config E0870: 0x46c->0x26e->0x31->0x3be->... (R0=1,R5=1,nRules=64)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (4177920B, mask=0xffffffffffffffff, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x331",
@@ -7299,7 +7462,7 @@
     },
     {
       "id": "dmm-unit-0x333",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x333",
       "extents": [
@@ -7307,14 +7470,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x333 (extent id(s) 0x471).",
-      "note": "Config E0870: unresolved:{'extent': 1137, 'missing': 1137} (R0=0,R5=0,nRules=0)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (0B, mask=0x0000000000000000, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x334",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x334",
       "extents": [
@@ -7322,14 +7486,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x334 (extent id(s) 0x472).",
-      "note": "Config E0870: unresolved:{'extent': 1138, 'missing': 1138} (R0=0,R5=0,nRules=0)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (0B, mask=0x0000000000000000, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x335",
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "kind": "unit",
       "unit": "0x335",
       "extents": [
@@ -7337,10 +7502,11 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x335 (extent id(s) 0x473).",
-      "note": "Config E0870: 0x473->0x33->0x1f1 (R0=1,R5=1,nRules=64)."
+      "note": "E0884 budget 1799964B mask=0xffffffffffffffff; consumer: 5-body av-cam.bin table 0x63e29e68..0x63e2aa48@0x63e2a1d8."
     },
     {
       "id": "dmm-unit-0x336",
@@ -7444,7 +7610,7 @@
     },
     {
       "id": "dmm-unit-0x33d",
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "kind": "unit",
       "unit": "0x33d",
       "extents": [
@@ -7452,14 +7618,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x33d (extent id(s) 0x47b).",
-      "note": "Config E0870: 0x47b->0x2->0x1c->0x41d->... (R0=1,R5=1,nRules=64)."
+      "note": "E0884 budget 2709504B mask=0xffffffffffffffff; consumer: 5-body av-cam.bin table 0x63e29e68..0x63e2aa48@0x63e2a2a0."
     },
     {
       "id": "dmm-unit-0x33e",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x33e",
       "extents": [
@@ -7467,14 +7634,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x33e (extent id(s) 0x47c).",
-      "note": "Config E0870: 0x47c->0x2->0x1c->0x41d->... (R0=1,R5=1,nRules=64)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (2709504B, mask=0xffffffffffffffff, 3/4 bodies)."
     },
     {
       "id": "dmm-unit-0x341",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x341",
       "extents": [
@@ -7482,10 +7650,11 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x341 (extent id(s) 0x482).",
-      "note": "Config E0870: 0x482->0x3a->0x335->0x21->... (R0=1,R5=1,nRules=64)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (545280B, mask=0xffffffffffffffff, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x342",
@@ -7557,7 +7726,7 @@
     },
     {
       "id": "dmm-unit-0x347",
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "kind": "unit",
       "unit": "0x347",
       "extents": [
@@ -7565,10 +7734,11 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x347 (extent id(s) 0x489).",
-      "note": "Config E0870: 0x489->0x30->0x3be->0x1ef->... (R0=1,R5=1,nRules=64)."
+      "note": "E0884 budget 50331648B mask=0xffffffffffffffff; consumer: ILCE-6400-2.00 av-cam.bin@0x63ac5528->0x63940284(r0)."
     },
     {
       "id": "dmm-unit-0x348",
@@ -7622,7 +7792,7 @@
     },
     {
       "id": "dmm-unit-0x34b",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x34b",
       "extents": [
@@ -7630,14 +7800,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x34b (extent id(s) 0x48d).",
-      "note": "Config E0870: 0x48d->0x4ec (R0=1,R5=1,nRules=64)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (800B, mask=0xffffffffffffffff, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x34c",
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "kind": "unit",
       "unit": "0x34c",
       "extents": [
@@ -7645,14 +7816,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x34c (extent id(s) 0x48e).",
-      "note": "Config E0870: 0x48e->0x14->0x2b2->0x22->... (R0=1,R5=0,nRules=1)."
+      "note": "E0884 budget 147456B mask=0x0000000000000001; consumer: ILCE-6400-2.00 av-cam.bin@0x6364f9c2->0x63c16054(r1)."
     },
     {
       "id": "dmm-unit-0x34d",
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "kind": "unit",
       "unit": "0x34d",
       "extents": [
@@ -7660,14 +7832,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x34d (extent id(s) 0x48f).",
-      "note": "Config E0870: 0x48f->0x14->0x2b2->0x22->... (R0=1,R5=0,nRules=1)."
+      "note": "E0884 budget 147456B mask=0x0000000000000001; consumer: ILCE-6400-2.00 av-cam.bin@0x6364f9c2->0x63c16054(r1)."
     },
     {
       "id": "dmm-unit-0x34e",
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "kind": "unit",
       "unit": "0x34e",
       "extents": [
@@ -7675,14 +7848,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x34e (extent id(s) 0x490).",
-      "note": "Config E0870: 0x490->0x14->0x2b2->0x22->... (R0=1,R5=0,nRules=1)."
+      "note": "E0884 budget 14336B mask=0x0000000000000001; consumer: ILCE-6400-2.00 av-cam.bin@0x63c236be->0x63c16054(r1)."
     },
     {
       "id": "dmm-unit-0x34f",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x34f",
       "extents": [
@@ -7690,14 +7864,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x34f (extent id(s) 0x491).",
-      "note": "Config E0870: 0x491->0x33->0x1f1 (R0=1,R5=0,nRules=1)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (43008B, mask=0x0000000000000001, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x350",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x350",
       "extents": [
@@ -7705,14 +7880,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x350 (extent id(s) 0x492).",
-      "note": "Config E0870: 0x492->0x361->0x30->0x3be->... (R0=1,R5=0,nRules=1)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (5268992B, mask=0x0000000000000001, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x351",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x351",
       "extents": [
@@ -7720,14 +7896,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x351 (extent id(s) 0x493).",
-      "note": "Config E0870: 0x493->0x30->0x3be->0x1ef->... (R0=1,R5=0,nRules=1)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (102400B, mask=0x0000000000000001, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x352",
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "kind": "unit",
       "unit": "0x352",
       "extents": [
@@ -7735,14 +7912,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x352 (extent id(s) 0x494).",
-      "note": "Config E0870: 0x494->0x33->0x1f1 (R0=1,R5=0,nRules=1)."
+      "note": "E0884 budget 81920B mask=0x0000000000000001; consumer: 5-body av-cam.bin table 0x63e29e68..0x63e2aa48@0x63e2a5e8."
     },
     {
       "id": "dmm-unit-0x353",
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "kind": "unit",
       "unit": "0x353",
       "extents": [
@@ -7750,14 +7928,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x353 (extent id(s) 0x495).",
-      "note": "Config E0870: 0x495->0x33->0x1f1 (R0=1,R5=0,nRules=1)."
+      "note": "E0884 budget 20480B mask=0x0000000000000001; consumer: 5-body av-cam.bin table 0x63e29e68..0x63e2aa48@0x63e2a610."
     },
     {
       "id": "dmm-unit-0x354",
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "kind": "unit",
       "unit": "0x354",
       "extents": [
@@ -7765,14 +7944,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x354 (extent id(s) 0x496).",
-      "note": "Config E0870: 0x496->0x361->0x30->0x3be->... (R0=1,R5=0,nRules=1)."
+      "note": "E0884 budget 6312960B mask=0x0000000000000001; consumer: 5-body av-cam.bin table 0x63e29e68..0x63e2aa48@0x63e2a638."
     },
     {
       "id": "dmm-unit-0x355",
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "kind": "unit",
       "unit": "0x355",
       "extents": [
@@ -7780,14 +7960,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x355 (extent id(s) 0x497).",
-      "note": "Config E0870: 0x497->0x362->0x30->0x3be->... (R0=1,R5=0,nRules=1)."
+      "note": "E0884 budget 1415680B mask=0x0000000000000001; consumer: 5-body av-cam.bin table 0x63e29e68..0x63e2aa48@0x63e2a840."
     },
     {
       "id": "dmm-unit-0x356",
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "kind": "unit",
       "unit": "0x356",
       "extents": [
@@ -7795,14 +7976,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x356 (extent id(s) 0x498).",
-      "note": "Config E0870: 0x498->0x362->0x30->0x3be->... (R0=1,R5=0,nRules=1)."
+      "note": "E0884 budget 2831360B mask=0x0000000000000001; consumer: 5-body av-cam.bin table 0x63e29e68..0x63e2aa48@0x63e2a868."
     },
     {
       "id": "dmm-unit-0x357",
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "kind": "unit",
       "unit": "0x357",
       "extents": [
@@ -7810,14 +7992,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x357 (extent id(s) 0x499).",
-      "note": "Config E0870: 0x499->0x392 (R0=1,R5=1,nRules=64)."
+      "note": "E0884 budget 366976B mask=0xffffffffffffffff; consumer: 5-body av-cam.bin table 0x63e29e68..0x63e2aa48@0x63e2a890."
     },
     {
       "id": "dmm-unit-0x358",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x358",
       "extents": [
@@ -7825,14 +8008,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x358 (extent id(s) 0x49a).",
-      "note": "Config E0870: 0x49a->0x392 (R0=1,R5=1,nRules=64)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (415744B, mask=0xffffffffffffffff, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x359",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x359",
       "extents": [
@@ -7840,14 +8024,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x359 (extent id(s) 0x49b).",
-      "note": "Config E0870: 0x49b->0x33->0x1f1 (R0=1,R5=0,nRules=1)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (102400B, mask=0x0000000000000001, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x35b",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x35b",
       "extents": [
@@ -7855,14 +8040,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x35b (extent id(s) 0x49d).",
-      "note": "Config E0870: 0x49d->0x14->0x2b2->0x22->... (R0=1,R5=0,nRules=1)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (10240B, mask=0x0000000000000001, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x35c",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x35c",
       "extents": [
@@ -7870,14 +8056,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x35c (extent id(s) 0x49e).",
-      "note": "Config E0870: 0x49e->0x1f4->0x33->0x1f1 (R0=1,R5=0,nRules=1)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (10444800B, mask=0x0000000000000001, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x35d",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x35d",
       "extents": [
@@ -7885,14 +8072,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x35d (extent id(s) 0x49f).",
-      "note": "Config E0870: 0x49f->0x2c->0x2cf (R0=1,R5=1,nRules=64)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (1831936B, mask=0xffffffffffffffff, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x35e",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x35e",
       "extents": [
@@ -7900,14 +8088,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x35e (extent id(s) 0x4a0).",
-      "note": "Config E0870: 0x4a0->0x14->0x2b2->0x22->... (R0=1,R5=0,nRules=1)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (7598080B, mask=0x0000000000000001, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x35f",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x35f",
       "extents": [
@@ -7915,14 +8104,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x35f (extent id(s) 0x4a1).",
-      "note": "Config E0870: 0x4a1->0x30->0x3be->0x1ef->... (R0=1,R5=0,nRules=1)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (716800B, mask=0x0000000000000001, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x360",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x360",
       "extents": [
@@ -7930,14 +8120,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x360 (extent id(s) 0x4a2).",
-      "note": "Config E0870: 0x4a2->0x2c->0x2cf (R0=1,R5=1,nRules=64)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (1416192B, mask=0xffffffffffffffff, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x361",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x361",
       "extents": [
@@ -7945,14 +8136,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x361 (extent id(s) 0x4a3).",
-      "note": "Config E0870: 0x4a3->0x392 (R0=1,R5=1,nRules=64)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (415744B, mask=0xffffffffffffffff, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x362",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x362",
       "extents": [
@@ -7960,14 +8152,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x362 (extent id(s) 0x4a4).",
-      "note": "Config E0870: 0x4a4->0x1f4->0x33->0x1f1 (R0=1,R5=0,nRules=1)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (14622720B, mask=0x0000000000000001, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x363",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x363",
       "extents": [
@@ -7975,14 +8168,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x363 (extent id(s) 0x4a5).",
-      "note": "Config E0870: unresolved:{'extent': 1189, 'missing': 1189} (R0=0,R5=0,nRules=0)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (0B, mask=0x0000000000000000, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x364",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x364",
       "extents": [
@@ -7990,14 +8184,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x364 (extent id(s) 0x4a6).",
-      "note": "Config E0870: 0x4a6->0x392 (R0=1,R5=1,nRules=64)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (553984B, mask=0xffffffffffffffff, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x365",
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "kind": "unit",
       "unit": "0x365",
       "extents": [
@@ -8005,14 +8200,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x365 (extent id(s) 0x4a7).",
-      "note": "Config E0870: 0x4a7->0x1f4->0x33->0x1f1 (R0=1,R5=0,nRules=1)."
+      "note": "E0884 budget 21995520B mask=0x0000000000000001; consumer: ILCE-6400-2.00 av-cam.bin@0x63c13df4->0x63c13d48(r1)."
     },
     {
       "id": "dmm-unit-0x369",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x369",
       "extents": [
@@ -8020,14 +8216,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x369 (extent id(s) 0x4ab).",
-      "note": "Config E0870: 0x4ab->0x33->0x1f1 (R0=1,R5=0,nRules=1)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (16588800B, mask=0x0000000000000001, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x36a",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x36a",
       "extents": [
@@ -8035,14 +8232,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x36a (extent id(s) 0x4ac).",
-      "note": "Config E0870: 0x4ac->0x33->0x1f1 (R0=1,R5=0,nRules=1)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (2073600B, mask=0x0000000000000001, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x36b",
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "kind": "unit",
       "unit": "0x36b",
       "extents": [
@@ -8050,14 +8248,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x36b (extent id(s) 0x4ad).",
-      "note": "Config E0870: 0x4ad->0x4e4->0x12->0x22->... (R0=1,R5=1,nRules=64)."
+      "note": "E0884 budget 20971520B mask=0xffffffffffffffff; consumer: ILCE-6400-2.00 av-cam.bin@0x639bb13e->0x639bae00(r0)."
     },
     {
       "id": "dmm-unit-0x36c",
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "kind": "unit",
       "unit": "0x36c",
       "extents": [
@@ -8065,14 +8264,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x36c (extent id(s) 0x4ae).",
-      "note": "Config E0870: 0x4ae->0x1d->0x41d->0x4ec (R0=1,R5=1,nRules=64)."
+      "note": "E0884 budget 131072B mask=0xffffffffffffffff; consumer: ILCE-6400-2.00 av-cam.bin@0x639bb406->0x639bae00(r0)."
     },
     {
       "id": "dmm-unit-0x36d",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x36d",
       "extents": [
@@ -8080,14 +8280,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x36d (extent id(s) 0x4af).",
-      "note": "Config E0870: 0x4af->0x23->0x2b3->0x2b2->... (R0=1,R5=1,nRules=64)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (62914560B, mask=0xffffffffffffffff, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x36e",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x36e",
       "extents": [
@@ -8095,14 +8296,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x36e (extent id(s) 0x4b0).",
-      "note": "Config E0870: 0x4b0->0x23->0x2b3->0x2b2->... (R0=1,R5=1,nRules=64)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (209715200B, mask=0xffffffffffffffff, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x36f",
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "kind": "unit",
       "unit": "0x36f",
       "extents": [
@@ -8110,14 +8312,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x36f (extent id(s) 0x4b1).",
-      "note": "Config E0870: 0x4b1->0x24->0x2b4->0x2b2->... (R0=1,R5=1,nRules=64)."
+      "note": "E0884 budget 104857600B mask=0xffffffffffffffff; consumer: ILCE-6400-2.00 av-cam.bin@0x639be7d4->0x639bae00(r0)."
     },
     {
       "id": "dmm-unit-0x370",
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "kind": "unit",
       "unit": "0x370",
       "extents": [
@@ -8125,14 +8328,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x370 (extent id(s) 0x4b2).",
-      "note": "Config E0870: 0x4b2->0x4e4->0x12->0x22->... (R0=1,R5=1,nRules=64)."
+      "note": "E0884 budget 6291456B mask=0xffffffffffffffff; consumer: ILCE-6400-2.00 av-cam.bin@0x639be87e->0x639bae00(r0)."
     },
     {
       "id": "dmm-unit-0x371",
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "kind": "unit",
       "unit": "0x371",
       "extents": [
@@ -8140,14 +8344,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x371 (extent id(s) 0x4b3).",
-      "note": "Config E0870: 0x4b3->0x24->0x2b4->0x2b2->... (R0=1,R5=1,nRules=64)."
+      "note": "E0884 budget 104857600B mask=0xffffffffffffffff; consumer: ILCE-6400-2.00 av-cam.bin@0x639be818->0x639bae00(r0)."
     },
     {
       "id": "dmm-unit-0x372",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x372",
       "extents": [
@@ -8155,14 +8360,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x372 (extent id(s) 0x4b4).",
-      "note": "Config E0870: 0x4b4->0x24->0x2b4->0x2b2->... (R0=1,R5=1,nRules=64)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (157286400B, mask=0xffffffffffffffff, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x373",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x373",
       "extents": [
@@ -8170,14 +8376,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x373 (extent id(s) 0x4b5).",
-      "note": "Config E0870: 0x4b5->0x24->0x2b4->0x2b2->... (R0=1,R5=1,nRules=64)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (26214400B, mask=0xffffffffffffffff, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x374",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x374",
       "extents": [
@@ -8185,14 +8392,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x374 (extent id(s) 0x4b6).",
-      "note": "Config E0870: 0x4b6->0x14->0x2b2->0x22->... (R0=1,R5=0,nRules=1)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (8192B, mask=0x0000000000000001, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x375",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x375",
       "extents": [
@@ -8200,14 +8408,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x375 (extent id(s) 0x4b7).",
-      "note": "Config E0870: 0x4b7->0x569->0x27->0x3fb->... (R0=1,R5=1,nRules=64)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (34560B, mask=0xffffffffffffffff, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x376",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x376",
       "extents": [
@@ -8215,14 +8424,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x376 (extent id(s) 0x4b8).",
-      "note": "Config E0870: 0x4b8->0x33->0x1f1 (R0=1,R5=0,nRules=1)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (19200B, mask=0x0000000000000001, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x377",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x377",
       "extents": [
@@ -8230,14 +8440,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x377 (extent id(s) 0x4b9).",
-      "note": "Config E0870: 0x4b9->0x33->0x1f1 (R0=1,R5=0,nRules=1)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (5376B, mask=0x0000000000000001, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x378",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x378",
       "extents": [
@@ -8245,14 +8456,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x378 (extent id(s) 0x4ba).",
-      "note": "Config E0870: 0x4ba->0x14->0x2b2->0x22->... (R0=1,R5=0,nRules=1)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (19200B, mask=0x0000000000000001, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x379",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x379",
       "extents": [
@@ -8260,14 +8472,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x379 (extent id(s) 0x4bb).",
-      "note": "Config E0870: 0x4bb->0x14->0x2b2->0x22->... (R0=1,R5=0,nRules=1)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (5376B, mask=0x0000000000000001, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x37a",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x37a",
       "extents": [
@@ -8275,14 +8488,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x37a (extent id(s) 0x4bc).",
-      "note": "Config E0870: unresolved:{'extent': 1212, 'missing': 1212} (R0=0,R5=0,nRules=0)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (0B, mask=0x0000000000000000, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x37b",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x37b",
       "extents": [
@@ -8290,14 +8504,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x37b (extent id(s) 0x4bd).",
-      "note": "Config E0870: 0x4bd->0x33->0x1f1 (R0=1,R5=0,nRules=1)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (4096B, mask=0x0000000000000001, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x37c",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x37c",
       "extents": [
@@ -8305,14 +8520,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x37c (extent id(s) 0x4be).",
-      "note": "Config E0870: 0x4be->0x33->0x1f1 (R0=1,R5=0,nRules=1)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (2048B, mask=0x0000000000000001, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x37d",
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "kind": "unit",
       "unit": "0x37d",
       "extents": [
@@ -8320,14 +8536,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x37d (extent id(s) 0x4bf).",
-      "note": "Config E0870: 0x4bf->0x14->0x2b2->0x22->... (R0=1,R5=0,nRules=1)."
+      "note": "E0884 budget 4096B mask=0x0000000000000001; consumer: ILCE-6400-2.00 av-cam.bin@0x639d8cb8->0x63c16054(r1)."
     },
     {
       "id": "dmm-unit-0x37e",
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "kind": "unit",
       "unit": "0x37e",
       "extents": [
@@ -8335,14 +8552,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x37e (extent id(s) 0x4c0).",
-      "note": "Config E0870: 0x4c0->0x14->0x2b2->0x22->... (R0=1,R5=0,nRules=1)."
+      "note": "E0884 budget 147456B mask=0x0000000000000001; consumer: ILCE-6400-2.00 av-cam.bin@0x639d8bd0->0x63c16054(r1)."
     },
     {
       "id": "dmm-unit-0x37f",
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "kind": "unit",
       "unit": "0x37f",
       "extents": [
@@ -8350,14 +8568,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x37f (extent id(s) 0x4c1).",
-      "note": "Config E0870: 0x4c1->0x14->0x2b2->0x22->... (R0=1,R5=0,nRules=1)."
+      "note": "E0884 budget 2048B mask=0x0000000000000001; consumer: ILCE-6400-2.00 av-cam.bin@0x639d8aa0->0x63c16054(r1)."
     },
     {
       "id": "dmm-unit-0x380",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x380",
       "extents": [
@@ -8365,14 +8584,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x380 (extent id(s) 0x4c2).",
-      "note": "Config E0870: 0x4c2->0x33->0x1f1 (R0=1,R5=1,nRules=64)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (524288B, mask=0xffffffffffffffff, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x381",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x381",
       "extents": [
@@ -8380,14 +8600,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x381 (extent id(s) 0x4c3).",
-      "note": "Config E0870: 0x4c3->0x33->0x1f1 (R0=1,R5=1,nRules=64)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (524288B, mask=0xffffffffffffffff, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x382",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x382",
       "extents": [
@@ -8395,14 +8616,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x382 (extent id(s) 0x4c4).",
-      "note": "Config E0870: 0x4c4->0x33->0x1f1 (R0=1,R5=1,nRules=64)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (8388608B, mask=0xffffffffffffffff, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x383",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x383",
       "extents": [
@@ -8410,14 +8632,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x383 (extent id(s) 0x4c5).",
-      "note": "Config E0870: 0x4c5->0x33->0x1f1 (R0=1,R5=1,nRules=64)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (5242880B, mask=0xffffffffffffffff, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x384",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x384",
       "extents": [
@@ -8425,14 +8648,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x384 (extent id(s) 0x4c6).",
-      "note": "Config E0870: 0x4c6->0x34->0x3a6 (R0=1,R5=1,nRules=64)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (8388608B, mask=0xffffffffffffffff, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x385",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x385",
       "extents": [
@@ -8440,14 +8664,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x385 (extent id(s) 0x4c7).",
-      "note": "Config E0870: 0x4c7->0x34->0x3a6 (R0=1,R5=1,nRules=64)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (5242880B, mask=0xffffffffffffffff, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x386",
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "kind": "unit",
       "unit": "0x386",
       "extents": [
@@ -8455,14 +8680,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x386 (extent id(s) 0x4c8).",
-      "note": "Config E0870: 0x4c8->0x33->0x1f1 (R0=1,R5=1,nRules=64)."
+      "note": "E0884 budget 33554432B mask=0xffffffffffffffff; consumer: ILCE-6400-2.00 av-cam.bin@0x63c13dd8->0x63c13d48(r1)."
     },
     {
       "id": "dmm-unit-0x387",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x387",
       "extents": [
@@ -8470,14 +8696,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x387 (extent id(s) 0x4c9).",
-      "note": "Config E0870: 0x4c9->0x33->0x1f1 (R0=1,R5=1,nRules=64)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (16588800B, mask=0xffffffffffffffff, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x388",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x388",
       "extents": [
@@ -8485,14 +8712,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x388 (extent id(s) 0x4ca).",
-      "note": "Config E0870: 0x4ca->0x34->0x3a6 (R0=1,R5=1,nRules=64)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (33554432B, mask=0xffffffffffffffff, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x389",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x389",
       "extents": [
@@ -8500,14 +8728,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x389 (extent id(s) 0x4cb).",
-      "note": "Config E0870: 0x4cb->0x33->0x1f1 (R0=1,R5=1,nRules=64)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (4177920B, mask=0xffffffffffffffff, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x38a",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x38a",
       "extents": [
@@ -8515,14 +8744,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x38a (extent id(s) 0x4cc).",
-      "note": "Config E0870: 0x4cc->0x33->0x1f1 (R0=1,R5=1,nRules=64)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (202752B, mask=0xffffffffffffffff, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x38b",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x38b",
       "extents": [
@@ -8530,14 +8760,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x38b (extent id(s) 0x4cd).",
-      "note": "Config E0870: 0x4cd->0x33->0x1f1 (R0=1,R5=1,nRules=64)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (864000B, mask=0xffffffffffffffff, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x38c",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x38c",
       "extents": [
@@ -8545,14 +8776,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x38c (extent id(s) 0x4ce).",
-      "note": "Config E0870: 0x4ce->0x33->0x1f1 (R0=1,R5=1,nRules=64)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (40960B, mask=0xffffffffffffffff, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x38d",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x38d",
       "extents": [
@@ -8560,14 +8792,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x38d (extent id(s) 0x4cf).",
-      "note": "Config E0870: unresolved:{'extent': 1231, 'missing': 1231} (R0=0,R5=0,nRules=0)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (0B, mask=0x0000000000000000, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x38e",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x38e",
       "extents": [
@@ -8575,14 +8808,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x38e (extent id(s) 0x4d0).",
-      "note": "Config E0870: 0x4d0->0x33->0x1f1 (R0=1,R5=0,nRules=1)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (5242880B, mask=0x0000000000000001, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x38f",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x38f",
       "extents": [
@@ -8590,14 +8824,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x38f (extent id(s) 0x4d1).",
-      "note": "Config E0870: 0x4d1->0x33->0x1f1 (R0=1,R5=0,nRules=1)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (524288B, mask=0x0000000000000001, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x390",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x390",
       "extents": [
@@ -8605,14 +8840,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x390 (extent id(s) 0x4d2).",
-      "note": "Config E0870: 0x4d2->0x33->0x1f1 (R0=1,R5=0,nRules=1)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (15360B, mask=0x0000000000000001, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x391",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x391",
       "extents": [
@@ -8620,14 +8856,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x391 (extent id(s) 0x4d3).",
-      "note": "Config E0870: 0x4d3->0x33->0x1f1 (R0=1,R5=0,nRules=1)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (512B, mask=0x0000000000000001, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x392",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x392",
       "extents": [
@@ -8635,14 +8872,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x392 (extent id(s) 0x4d4).",
-      "note": "Config E0870: 0x4d4->0x33->0x1f1 (R0=1,R5=0,nRules=1)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (50331648B, mask=0x0000000000000001, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x393",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x393",
       "extents": [
@@ -8650,14 +8888,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x393 (extent id(s) 0x4d5).",
-      "note": "Config E0870: 0x4d5->0x4e4->0x12->0x22->... (R0=1,R5=1,nRules=64)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (16777216B, mask=0xffffffffffffffff, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x394",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x394",
       "extents": [
@@ -8665,10 +8904,11 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x394 (extent id(s) 0x4d6).",
-      "note": "Config E0870: 0x4d6->0x14->0x2b2->0x22->... (R0=1,R5=0,nRules=1)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (524288B, mask=0x0000000000000001, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x395",
@@ -8804,7 +9044,7 @@
     },
     {
       "id": "dmm-unit-0x39e",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x39e",
       "extents": [
@@ -8812,14 +9052,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x39e (extent id(s) 0x4e0).",
-      "note": "Config E0870: 0x4e0->0x33->0x1f1 (R0=1,R5=1,nRules=64)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (524288B, mask=0xffffffffffffffff, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x39f",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x39f",
       "extents": [
@@ -8827,14 +9068,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x39f (extent id(s) 0x4e1).",
-      "note": "Config E0870: 0x4e1->0x33->0x1f1 (R0=1,R5=1,nRules=64)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (524288B, mask=0xffffffffffffffff, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x3a0",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x3a0",
       "extents": [
@@ -8842,10 +9084,11 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x3a0 (extent id(s) 0x4e2).",
-      "note": "Config E0870: 0x4e2->0x33->0x1f1 (R0=1,R5=1,nRules=64)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (5242288B, mask=0xffffffffffffffff, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x3a1",
@@ -8865,7 +9108,7 @@
     },
     {
       "id": "dmm-unit-0x3a2",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x3a2",
       "extents": [
@@ -8873,14 +9116,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x3a2 (extent id(s) 0x4e7).",
-      "note": "Config E0870: 0x4e7->0x4ec (R0=1,R5=1,nRules=64)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (4096B, mask=0xffffffffffffffff, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x3a3",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x3a3",
       "extents": [
@@ -8888,14 +9132,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x3a3 (extent id(s) 0x4e9).",
-      "note": "Config E0870: 0x4e9->0x3d->0x30->0x3be->... (R0=1,R5=1,nRules=64)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (67108864B, mask=0xffffffffffffffff, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x3a4",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x3a4",
       "extents": [
@@ -8903,10 +9148,11 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x3a4 (extent id(s) 0x4ea).",
-      "note": "Config E0870: 0x4ea->0x24->0x2b4->0x2b2->... (R0=1,R5=1,nRules=64)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (67108864B, mask=0xffffffffffffffff, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x3a5",
@@ -8943,7 +9189,7 @@
     },
     {
       "id": "dmm-unit-0x3a7",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x3a7",
       "extents": [
@@ -8951,10 +9197,11 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x3a7 (extent id(s) 0x4ef).",
-      "note": "Config E0870: 0x4ef->0x30->0x3be->0x1ef->... (R0=1,R5=1,nRules=64)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (437760B, mask=0xffffffffffffffff, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x3a8",
@@ -8975,7 +9222,7 @@
     },
     {
       "id": "dmm-unit-0x3a9",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x3a9",
       "extents": [
@@ -8983,14 +9230,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x3a9 (extent id(s) 0x4f1).",
-      "note": "Config E0870: 0x4f1->0x4ec (R0=1,R5=1,nRules=64)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (512B, mask=0xffffffffffffffff, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x3aa",
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "kind": "unit",
       "unit": "0x3aa",
       "extents": [
@@ -8998,10 +9246,11 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x3aa (extent id(s) 0x4f2).",
-      "note": "Config E0870: 0x4f2->0x1d->0x41d->0x4ec (R0=1,R5=1,nRules=64)."
+      "note": "E0884 budget 30720B mask=0xffffffffffffffff; consumer: ILCE-6400-2.00 av-cam.bin@0x63b04cc4->0x63dac56c(r1)."
     },
     {
       "id": "dmm-unit-0x3ab",
@@ -9039,7 +9288,7 @@
     },
     {
       "id": "dmm-unit-0x3ad",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x3ad",
       "extents": [
@@ -9047,14 +9296,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x3ad (extent id(s) 0x4f5).",
-      "note": "Config E0870: 0x4f5->0x33->0x1f1 (R0=1,R5=1,nRules=64)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (524288B, mask=0xffffffffffffffff, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x3ae",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x3ae",
       "extents": [
@@ -9062,10 +9312,11 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x3ae (extent id(s) 0x4f6).",
-      "note": "Config E0870: 0x4f6->0x33->0x1f1 (R0=1,R5=1,nRules=64)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (262144B, mask=0xffffffffffffffff, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x3af",
@@ -9086,7 +9337,7 @@
     },
     {
       "id": "dmm-unit-0x3b0",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x3b0",
       "extents": [
@@ -9094,14 +9345,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x3b0 (extent id(s) 0x4f8).",
-      "note": "Config E0870: 0x4f8->0x33->0x1f1 (R0=1,R5=1,nRules=64)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (16777216B, mask=0xffffffffffffffff, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x3b1",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x3b1",
       "extents": [
@@ -9109,14 +9361,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x3b1 (extent id(s) 0x4f9).",
-      "note": "Config E0870: 0x4f9->0x33->0x1f1 (R0=1,R5=1,nRules=64)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (8388608B, mask=0xffffffffffffffff, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x3b2",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x3b2",
       "extents": [
@@ -9124,14 +9377,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x3b2 (extent id(s) 0x4fa).",
-      "note": "Config E0870: 0x4fa->0x33->0x1f1 (R0=1,R5=1,nRules=64)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (4194304B, mask=0xffffffffffffffff, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x3b3",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x3b3",
       "extents": [
@@ -9139,14 +9393,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x3b3 (extent id(s) 0x4fb).",
-      "note": "Config E0870: 0x4fb->0x33->0x1f1 (R0=1,R5=1,nRules=64)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (2097152B, mask=0xffffffffffffffff, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x3b4",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x3b4",
       "extents": [
@@ -9154,14 +9409,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x3b4 (extent id(s) 0x4fc).",
-      "note": "Config E0870: 0x4fc->0x33->0x1f1 (R0=1,R5=1,nRules=64)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (1048576B, mask=0xffffffffffffffff, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x3b5",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x3b5",
       "extents": [
@@ -9169,14 +9425,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x3b5 (extent id(s) 0x4fd).",
-      "note": "Config E0870: 0x4fd->0x33->0x1f1 (R0=1,R5=1,nRules=64)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (524288B, mask=0xffffffffffffffff, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x3b6",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x3b6",
       "extents": [
@@ -9184,10 +9441,11 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x3b6 (extent id(s) 0x4fe).",
-      "note": "Config E0870: 0x4fe->0x33->0x1f1 (R0=1,R5=1,nRules=64)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (262144B, mask=0xffffffffffffffff, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x3b7",
@@ -9276,7 +9534,7 @@
     },
     {
       "id": "dmm-unit-0x3c5",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x3c5",
       "extents": [
@@ -9284,10 +9542,11 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x3c5 (extent id(s) 0x513).",
-      "note": "Config E0870: 0x513->0x33->0x1f1 (R0=1,R5=0,nRules=1)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (6291456B, mask=0x0000000000000001, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x3c6",
@@ -9308,7 +9567,7 @@
     },
     {
       "id": "dmm-unit-0x3c8",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x3c8",
       "extents": [
@@ -9316,14 +9575,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x3c8 (extent id(s) 0x518).",
-      "note": "Config E0870: 0x518->0x2f->0x1ef->0x2cf (R0=1,R5=1,nRules=64)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (15728640B, mask=0xffffffffffffffff, 3/4 bodies)."
     },
     {
       "id": "dmm-unit-0x3c9",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x3c9",
       "extents": [
@@ -9331,14 +9591,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x3c9 (extent id(s) 0x519).",
-      "note": "Config E0870: 0x519->0x2f->0x1ef->0x2cf (R0=1,R5=1,nRules=64)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (15728640B, mask=0xffffffffffffffff, 3/4 bodies)."
     },
     {
       "id": "dmm-unit-0x3cc",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x3cc",
       "extents": [
@@ -9346,14 +9607,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x3cc (extent id(s) 0x51c).",
-      "note": "Config E0870: 0x51c->0x33->0x1f1 (R0=1,R5=1,nRules=64)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (1048576B, mask=0xffffffffffffffff, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x3cd",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x3cd",
       "extents": [
@@ -9361,10 +9623,11 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x3cd (extent id(s) 0x51d).",
-      "note": "Config E0870: 0x51d->0x22->0x2ae->0x4ec (R0=1,R5=1,nRules=64)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (16B, mask=0xffffffffffffffff, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x3ce",
@@ -9402,7 +9665,7 @@
     },
     {
       "id": "dmm-unit-0x3d2",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x3d2",
       "extents": [
@@ -9410,14 +9673,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x3d2 (extent id(s) 0x522).",
-      "note": "Config E0870: 0x522->0x22->0x2ae->0x4ec (R0=1,R5=1,nRules=64)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (1048576B, mask=0xffffffffffffffff, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x3d7",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x3d7",
       "extents": [
@@ -9425,14 +9689,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x3d7 (extent id(s) 0x527).",
-      "note": "Config E0870: 0x527->0x569->0x27->0x3fb->... (R0=1,R5=1,nRules=64)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (418816B, mask=0xffffffffffffffff, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x3d8",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x3d8",
       "extents": [
@@ -9440,14 +9705,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x3d8 (extent id(s) 0x528).",
-      "note": "Config E0870: 0x528->0x21->0x2ad->0x2b2->... (R0=1,R5=1,nRules=64)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (524288B, mask=0xffffffffffffffff, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x3de",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x3de",
       "extents": [
@@ -9455,10 +9721,11 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x3de (extent id(s) 0x52e).",
-      "note": "Config E0870: 0x52e->0x2d->0x1ef->0x2cf (R0=1,R5=1,nRules=64)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (614400B, mask=0xffffffffffffffff, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x3e0",
@@ -9545,7 +9812,7 @@
     },
     {
       "id": "dmm-unit-0x3ef",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x3ef",
       "extents": [
@@ -9553,14 +9820,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x3ef (extent id(s) 0x54c).",
-      "note": "Config E0870: 0x54c->0x54d->0x569->0x27->... (R0=1,R5=1,nRules=64)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (153600B, mask=0xffffffffffffffff, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x3f0",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x3f0",
       "extents": [
@@ -9568,14 +9836,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x3f0 (extent id(s) 0x54e).",
-      "note": "Config E0870: unresolved:{'extent': 1358, 'missing': 1358} (R0=0,R5=0,nRules=0)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (0B, mask=0x0000000000000000, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x3f3",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x3f3",
       "extents": [
@@ -9583,14 +9852,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x3f3 (extent id(s) 0x564).",
-      "note": "Config E0870: 0x564->0x4ec (R0=1,R5=1,nRules=64)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (512000B, mask=0xffffffffffffffff, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x3f4",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x3f4",
       "extents": [
@@ -9598,14 +9868,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x3f4 (extent id(s) 0x565).",
-      "note": "Config E0870: 0x565->0x27->0x3fb->0x2a2->... (R0=1,R5=1,nRules=64)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (128B, mask=0xffffffffffffffff, 4/4 bodies)."
     },
     {
       "id": "dmm-unit-0x3f5",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x3f5",
       "extents": [
@@ -9613,17 +9884,18 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0884"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x3f5 (extent id(s) 0x566).",
-      "note": "Config E0870: 0x566->0x27->0x3fb->0x2a2->... (R0=1,R5=1,nRules=64)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (1140352B, mask=0xffffffffffffffff, 4/4 bodies)."
     }
   ],
   "summary": {
     "total": 592,
     "unmapped": 0,
-    "located": 272,
-    "decompiled": 0,
-    "spec_ready": 320
+    "located": 0,
+    "decompiled": 213,
+    "spec_ready": 379
   }
 }

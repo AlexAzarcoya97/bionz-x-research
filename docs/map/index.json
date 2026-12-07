@@ -964,7 +964,9 @@
         "DMM38",
         "DMM39",
         "DMM40",
-        "DMM41"
+        "DMM41",
+        "DMM42",
+        "DMM43"
       ],
       "inactive_claims": [
         "DMM05"
@@ -999,7 +1001,9 @@
         "DMM37",
         "DMM39",
         "DMM40",
-        "DMM41"
+        "DMM41",
+        "DMM42",
+        "DMM43"
       ],
       "inactive_claims": [
         "DMM05"
@@ -1054,7 +1058,8 @@
         "DMM27",
         "DMM30",
         "DMM33",
-        "DMM37"
+        "DMM37",
+        "DMM43"
       ],
       "inactive_claims": [
         "DMM05"
@@ -1100,7 +1105,9 @@
         "DMM38",
         "DMM39",
         "DMM40",
-        "DMM41"
+        "DMM41",
+        "DMM42",
+        "DMM43"
       ],
       "inactive_claims": []
     },
@@ -23004,6 +23011,22 @@
         "kind": "claim",
         "id": "DMM41",
         "file": "0883-dmm-deep-consumer-bk4-userspace-and-multibody-census.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E0884": [
+      {
+        "area": "dmm-idt",
+        "kind": "claim",
+        "id": "DMM42",
+        "file": "0884-dmm-4body-unicorn-budget-matrix-and-cross-body-consumer-census.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "dmm-idt",
+        "kind": "claim",
+        "id": "DMM43",
+        "file": "0884-dmm-4body-unicorn-budget-matrix-and-cross-body-consumer-census.md",
         "status": "verified-offline"
       }
     ],
@@ -55488,6 +55511,9 @@
       "libmpr"
     ],
     "0883-dmm-deep-consumer-bk4-userspace-and-multibody-census.md": [
+      "dmm-idt"
+    ],
+    "0884-dmm-4body-unicorn-budget-matrix-and-cross-body-consumer-census.md": [
       "dmm-idt"
     ],
     "0885-libmpr-unicorn-object-replay-and-capstone-m9r-ledger.md": [

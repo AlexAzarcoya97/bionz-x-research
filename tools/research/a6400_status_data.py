@@ -226,9 +226,9 @@ STATUS_SNAPSHOT = StatusSnapshot(
         date="2026-12-06",
         title="libmpr.so M1C handle list, MprFileIf dispatch, 22-slot forwarder table, and Tier 1 E0862-E0865 traces",
         demonstrated=(
-            "Tier 1 execution across four tracks (E0862-E0883, plus E9566-E9571): vcdcodec 7/7 anchors, 12/12 questions, 58/58 SABIN (BK4 0x00bd), 9,693/11,764 fns + 1,499/1,937 strings SPEC_READY (90.20%, E0862, E0868, E0873, E0877, E0879, E0881); "
+            "Tier 1 execution across four tracks (E0862-E0885, plus E9566-E9571): vcdcodec 7/7 anchors, 12/12 questions, 58/58 SABIN (BK4 0x00bd), 9,693/11,764 fns + 1,499/1,937 strings SPEC_READY (90.20%, E0862, E0868, E0873, E0877, E0879, E0881); "
             "spica 65/67 SPEC_READY across P1A/P1B/P1C/P2A/P2B/P9R, live QEMU IRQ 74/75, 3-body YC_PIN (97.76%, F02 done, E0863, E0869, E0874, E0880); "
-            "dmm/idt 592/592 units (350 SPEC_READY, 274 LOCATED, 0 UNMAPPED), D1B/D1C/D2A/D2C/D9R 100% SPEC_READY, av-cam/BK4/userspace/7M3 census (67.07%, E0864, E0866, E0870-E0872, E0876, E0878, E0883); and "
+            "dmm/idt 592/592 units (409 SPEC_READY, 213 DECOMPILED, 2 LOCATED, 0 UNMAPPED) via 4-body dmm.ko Unicorn budgets & 5-body consumers (86.11%, E0864, E0866, E0870-E0872, E0876, E0878, E0883, E0884); and "
             "libmpr 100% ABI/exports/imports/TAGs, 37,576/37,576 fns mapped via object-replay ledger (85.33%, E0865, E0867, E0875, E0882, E0885)."
         ),
         boundary=(
