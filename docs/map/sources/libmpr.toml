@@ -1,0 +1,334 @@
+# Knowledge-map source: libmpr.so (ILCE-6400 firmware 2.00).
+# See docs/map/README.md for the schema. Claims cite evidence records; the record
+# index on the generated page is extracted from the files themselves.
+
+[meta]
+area = "libmpr"
+title = "libmpr.so: the ILCE-6400 2.00 media-processing library"
+scope = """
+The ILCE-6400 firmware 2.00 libmpr.so shared library as a subject: its build identity and ELF shape, the tracked ten-shard map and its maturity, the dynamic-linking tables and import providers, the OSAL/UIPC, FeaIf/FeaCore and WFS/MprFileIf contracts, the internal function-row grading, the im.elf process lookup scope, and the user-space MP4/tkhd geometry gates and writers. Covers the updater nflasha15 build (40a86215...) and, where a cited record translates it, the captured camera build (bb31351c...). Not covered: libObj.so analysis (see l3-userspace), av-cam.bin or kernel-side behaviour, physical recording outcomes, the encoder implementation itself, and any libmpr.so build other than those two."""
+evidence_span = "see record index"
+reviewed = "2026-12-06"
+records = [
+  "E0795:a6400-libmpr",
+  "E0803",
+  "E0813:a6400",
+  "E0814",
+  "E2741",
+  "E2742",
+  "E2746",
+  "E2747",
+  "E2751",
+  "E2752",
+  "E2753",
+]
+deep_reviewed = [
+  "E0795:a6400-libmpr",
+  "E0803",
+  "E0813:a6400",
+  "E0814",
+  "E2741",
+  "E2742",
+  "E2746",
+  "E2747",
+  "E2751",
+  "E2752",
+  "E2753",
+]
+
+[[entity]]
+id = "libmpr.so"
+kind = "module"
+name = "libmpr.so (ILCE-6400 firmware 2.00 updater)"
+aliases = ["libmpr", "40a86215a4a03d30be0f12a492739898c509a5eb221586e774478c545b09bb12"]
+summary = "The media-processing shared library of the packaged ILCE-6400 2.00 updater: 12,740,352 B, ELF32 little-endian ARM ET_DYN, Thumb-2, DT_TEXTREL and DT_SYMBOLIC. It carries the MprIf/MprIfMcmd facade, FeaIf/FeaCore, AviMMgr/AviSeqCommon, the mp4lib container writers and the MprLibCore encoder-parameter checks."
+
+[[entity]]
+id = "libmpr.camera-build"
+kind = "source"
+name = "Captured camera build of libmpr.so"
+aliases = ["bb31351c", "artifacts/dumps/a6400-live-lib/libmpr.so"]
+summary = "The libmpr.so read from the live ILCE-6400: 12,665,872 B, SHA-256 bb31351cbd546d88e8ff9bef006db75bd1dabfe3d2f67f359f04155cff9ab8af, 74,480 B smaller than the updater build. Its cross-build deltas are clustered (dominant -0xF480) and are not global, so an updater address does not transfer without translation."
+
+[[entity]]
+id = "libmpr.shard-map"
+kind = "source"
+name = "docs/libmpr-map shard map and dashboard"
+aliases = ["libmpr-map", "libmpr_dashboard", "libmpr_progress.json"]
+summary = "The Git-tracked ten-domain map (M1A-M1C, M2A-M2F, M9R) and its validated dashboard: 30.91 % overall, from 12 ABI items (76.67 %), 3,020 exports (42.43 %), 998 tags (22.29 %), 37,576 .ARM.exidx function rows (16.20 %) and 586 undefined imports (13.59 %)."
+
+[[entity]]
+id = "libmpr.m9r"
+kind = "problem"
+name = "M9R residue shard"
+aliases = ["M9R", "Residue: unclassified tags, exports, imports & functions"]
+summary = "The residue shard: unclassified tags, exports, imports and the bulk of the function rows (34,848 rows, 14.62 %). After the E2751 and E2753 passes it still holds 27,141 unmapped rows and 280 unmapped imports, the largest open block in the library."
+
+[[entity]]
+id = "libmpr.m2b"
+kind = "problem"
+name = "M2B XAVC S, MP4 muxer, tkhd/stsd and Open Gate shard"
+aliases = ["M2B", "xavcs_mp4_muxer"]
+summary = "The recording-container shard: 10 function rows, 11 exports, 13 tags and 2 ABI items (tkhd-stsd-writer-abi, xavc-multiplex-abi), 47.56 %. It holds the geometry gates, the mp4lib trak/tkhd writer and the dead XavcMultiplexFilter import."
+
+[[entity]]
+id = "libmpr.m2d"
+kind = "problem"
+name = "M2D MprLib, MprLibCore and encoder parameters shard"
+aliases = ["M2D", "mprlib_encoder_params"]
+summary = "The encoder-parameter shard: 45 function rows, 45 exports, 27 tags and the mprlib-encopen-abi item, 28.88 %. It holds MprLibCore::GetPictureSize (gate A) and the enum range checks behind the MprIf facade."
+
+[[entity]]
+id = "libmpr.m1c"
+kind = "problem"
+name = "M1C storage, WFS file access and DFB/CPR buffers shard"
+aliases = ["M1C", "storage_wfs_buffers"]
+summary = "The storage shard: 120 function rows, 124 exports, 178 imports and the wfs-fsys-io-contract item, 33.71 %. It is the largest import consumer in the library and the home of the MprFileIf/MMgr routing."
+
+[[entity]]
+id = "libmpr.m2c"
+kind = "problem"
+name = "M2C AVCHD, M2PS and MPEG-2 recording shard"
+aliases = ["M2C", "avchd_m2ps_codec"]
+summary = "The AVCHD/MPEG-2 recording shard: 36 function rows, 36 exports, 1 import and 4 tags, 36.23 %. Its record-start routines share the AviSeqCommon size gate with the XAVC S path."
+
+[[entity]]
+id = "libmpr.abi-tables"
+kind = "field"
+name = "Init/fini and PLT/GOT tables"
+aliases = ["init-array-ctors", "plt-rel-plt-abi", "DT_INIT_ARRAY", "DT_PLTGOT"]
+summary = "DT_INIT .init 0x1919b9, 711 DT_INIT_ARRAY words and one DT_FINI_ARRAY word, each with a single R_ARM_RELATIVE relocation to a Thumb start; 571 R_ARM_JUMP_SLOT slots at DT_PLTGOT 0xc08750 + 12 + 4n, PLT0 0x1919c4 and 48 Thumb bx-pc veneers."
+
+[[entity]]
+id = "libmpr.import-providers"
+kind = "field"
+name = "Import provider resolution"
+aliases = ["import-providers.json", "DT_NEEDED closure", "orphan imports"]
+summary = "Binding of the 586 undefined imports: 279 have a provider in libmpr.so's own breadth-first DT_NEEDED closure; 306 JUMP_SLOT symbols have none in closure, of which 18 bind in the im.elf process scope and 288 are defined by no ELF file of the three updater trees."
+
+[[entity]]
+id = "libmpr.osal-uipc"
+kind = "field"
+name = "OSAL/UIPC message bridge (libmpr side)"
+aliases = ["osal-uipc-bridge", "osal_snd_sync_direct", "MprIfMcmd"]
+summary = "The libmpr.so side of the OSAL/UIPC bridge: 14 osal_* imports, 128 call sites in 45 rows, seven wrapper families and 90 queue-id literal loads that carry no relocation. The av-cam.bin end is not established."
+
+[[entity]]
+id = "libmpr.fea-core"
+kind = "function"
+name = "FeaIf/FeaCore request lifecycle"
+aliases = ["fea-core-lifecycle", "FeaCore::PreRecStart", "0x51b698"]
+summary = "FeaCore construction 0x51b698 and destruction 0x51b374 around a utimer at 0x910040; a 32-slot ring queue built by 0x51aea8, core-thread step 0x51bf6c, dispatcher 0x51c54c and handlers such as FeaCore::PreRecStart 0x532a30."
+
+[[entity]]
+id = "libmpr.wfs-fileif"
+kind = "field"
+name = "WFS/MprFileIf I/O contract"
+aliases = ["wfs-fsys-io-contract", "MprFileIfCore", "MMgrWfsFileAccessCtrl", "CanAccess"]
+summary = "File-access factory, access tables and path routing: MMgrWfsFileAccessCtrl is built only for the two sxs_blk and two mssdadp devices, CanAccess holds one Sony private-root row each, and MprFileIfCore routes by mount prefix to MMgr virtual slots +0x2b8..+0x300 over 18 file operations."
+
+[[entity]]
+id = "libmpr.function-rows"
+kind = "field"
+name = ".ARM.exidx function rows"
+aliases = ["37,576 function rows", "linked-internal", "tail-branch witness"]
+summary = "The 37,576 row denominator, graded by the linked tiers: 1,144 SPEC_READY, 7,482 DECOMPILED, 1,809 LOCATED and 27,141 UNMAPPED. Internal rows have no export on them; entry witnesses are direct BL calls, relocated Thumb pointers and, since E2753, Thumb tail branches."
+
+[[entity]]
+id = "libmpr.tag-strings"
+kind = "field"
+name = "[TAG] subsystem tokens"
+aliases = ["998 tags", "elf_tag_xrefs", "[TAG]"]
+summary = "The 998 unique [TAG] tokens indexed from the .rodata strings: 890 LOCATED and 108 UNMAPPED in the dashboard. A verified code reference is a capstone flow-following hit on a Thumb literal load, not a decoded behaviour."
+
+[[entity]]
+id = "libmpr.im-elf-scope"
+kind = "process"
+name = "im.elf process lookup scope"
+aliases = ["im.elf", "866729eb", "dlopen 0x101"]
+summary = "The process that loads libmpr.so: im.elf (21,868 B, SHA-256 866729eb...) dlopens libObj.so at 0xb21c with mode 0x101 (RTLD_LAZY | RTLD_GLOBAL), and libmpr.so is only a DT_NEEDED entry of libObj.so. The global lookup scope has 45 objects."
+
+[[entity]]
+id = "libmpr.mp4-trak-writer"
+kind = "function"
+name = "mp4lib trak/tkhd/stsd node constructor and emitter"
+aliases = ["+0x8705D4", "+0x86F4D4", "trak node", "tkhd emitter"]
+summary = "The 344-byte trak node constructor +0x8705D4 builds the 0x2D8-byte trak -> tkhd/edts/elst/mdia/stsd/stbl tree; tkhd width and height sit at node+0x60 and node+0x64 as 16.16, and the emitter +0x86F4D4 reads them in that order. No store to either slot exists in the muxer."
+
+[[entity]]
+id = "libmpr.tkhd-serializer"
+kind = "function"
+name = "tkhd payload serializer"
+aliases = ["+0x836FA4", "+0x827B24", "tkhd box builder +0x837238"]
+summary = "The tkhd payload writer: the box builder +0x837238 calls +0x836FA4 (captured +0x827B24), which copies the 0x60-byte payload, writes 16.16 width from [r5+0x5C] and height from [r5+0x60] big-endian at payload +0x24 and +0x28, and has a unique 16-byte PIC prologue."
+
+[[entity]]
+id = "libmpr.size-gate"
+kind = "function"
+name = "AviSeqCommon size lookup (gate B)"
+aliases = ["+0x272570", "gate B", "size_id table", "0x32000002"]
+summary = "The closed 18-row, 12-byte (u16 width, u16 height, u8 flag) -> size_id table copied from +0x97A0AC: 1920x1080 gives 11/12, 3840x2160 gives 13/14 and a miss returns 0x32000002. Its only callers are the three AviSeqRec record-start routines."
+
+[[entity]]
+id = "libmpr.get-picture-size"
+kind = "function"
+name = "MprLibCore::GetPictureSize (gate A)"
+aliases = ["+0x87F6AC", "gate A", "VResolution"]
+summary = "A tbb over 13 MPR::VResolution values that returns fixed (width,height) pairs: enum 3 is 3840x2160, enums 4, 10 and 11 log and write nothing, and the comparison bound is 0xc."
+
+[[claim]]
+id = "MPR01"
+entities = ["libmpr.so", "libmpr.shard-map"]
+status = "verified-offline"
+text = "libmpr.so in the packaged ILCE-6400 2.00 updater is 12,740,352 B with SHA-256 40a86215a4a03d30be0f12a492739898c509a5eb221586e774478c545b09bb12, an ELF32 little-endian ARM ET_DYN object in Thumb-2 whose exported FUNC symbols all have st_value bit 0 set, and it carries DT_TEXTREL and DT_SYMBOLIC. The tracked map measures 12 ABI items, 3,020 exports, 998 tags, 37,576 .ARM.exidx function rows and 586 undefined imports."
+evidence = ["E2741", "E2742", "E2746", "E2747"]
+
+[[claim]]
+id = "MPR02"
+entities = ["libmpr.so", "libmpr.abi-tables"]
+status = "verified-offline"
+text = "Every init, fini and PLT/GOT table word of libmpr.so is enumerated: DT_INIT is .init 0x1919b9, DT_INIT_ARRAY has 711 words and DT_FINI_ARRAY one, every array word has exactly one R_ARM_RELATIVE relocation to a Thumb function start, and 59 init/fini entry points are not map-index rows. The .rel.plt table has 571 R_ARM_JUMP_SLOT slots (DT_PLTGOT 0xc08750, slot n at +12+4n, every slot loaded by PLT entry n and initially holding PLT0 0x1919c4) plus 48 Thumb bx-pc veneers, and the updater 2.00 loader's call_init order replays over both tables."
+evidence = ["E2746"]
+
+[[claim]]
+id = "MPR03"
+entities = ["libmpr.so", "libmpr.import-providers"]
+status = "verified-offline"
+text = "Walking libmpr.so's DT_NEEDED closure breadth-first identifies a provider for 279 of its 586 imports. The provider ledger has 307 null entries (the 3 XavcMultiplexFilter names are graded separately by E0795), 306 JUMP_SLOT symbols have no provider in the closure, and of those 288 are defined by no ELF file of the nflasha15, nflasha7 and nflasha3 trees while 18 are defined by one library outside the closure."
+evidence = ["E2741", "E2746", "E2752"]
+
+[[claim]]
+id = "MPR04"
+entities = ["libmpr.so", "libmpr.tag-strings"]
+status = "verified-offline"
+text = "998 [TAG] tokens are indexed for libmpr.so. A capstone flow-following pass finds verified code references for 876 of the 984 UNMAPPED tokens through 8,411 Thumb LDR loads of R_ARM_RELATIVE literal words, raising the tag metric from 0.35 % to 22.29 %; 102 tokens keep only relocated data pointers and 6 have code candidates that flow decoding does not reach. A located string is not a decoded behaviour."
+evidence = ["E2742"]
+
+[[claim]]
+id = "MPR05"
+entities = ["libmpr.function-rows", "libmpr.m9r"]
+status = "verified-offline"
+text = "E2751 examines every internal (.ARM.exidx-only) function row of shard M9R, 33,702 rows in address order, with the two linked tiers unchanged: 6 reach SPEC_READY, 6,093 are DECOMPILED and 27,603 stay unmapped (no entry witness, already cited, fewer than two clean runs, or a refused decode). The functions metric moves from 5.71 % to 15.46 %."
+evidence = ["E2751"]
+
+[[claim]]
+id = "MPR06"
+entities = ["libmpr.function-rows", "libmpr.m9r"]
+status = "verified-offline"
+text = "A Thumb B or B.W whose exact target is an .ARM.exidx row start is an entry witness, because a Thumb branch never changes the instruction set. Following it from Thumb-known rows witnesses 2,041 of the 12,188 rows E2751 left unwitnessed (1,128 tail, 913 call) and grades 462 DECOMPILED; M9R moves from unmapped 27,603 to 27,141 and decompiled 6,185 to 6,647, and the functions metric from 15.46 % to 16.20 % (M9R 13.86 % to 14.62 %)."
+evidence = ["E2753"]
+
+[[claim]]
+id = "MPR07"
+entities = ["libmpr.osal-uipc"]
+status = "verified-offline"
+text = "Fourteen osal_* imports (9 from libosal_uipc.so, 5 from libosal_utm.so) are called from 128 sites in 45 libmpr.so rows, all reached by recursive descent, in seven wrapper families: request/reply over a private reply queue, synchronous direct calls (osal_snd_sync_direct takes the queue and a block whose word +0 is the size), log records, queries, codec messages, queue callbacks and waitable threads. The 90 queue-id literal loads carry no relocation, and no other branch, relocation or data word refers to an osal_* PLT entry; the av-cam.bin end is not established."
+evidence = ["E2747"]
+
+[[claim]]
+id = "MPR08"
+entities = ["libmpr.fea-core"]
+status = "verified-offline"
+text = "FeaCore is constructed at 0x51b698 from FeaIf's constructor and destroyed at 0x51b374, which start and release a utimer.ko 0x910040 timer whose callback is 0x51b2b9. MprIf facades post API ids 0x4000000c/0d/98/99 through FeaIf into a 32-slot ring queue built by 0x51aea8, and the core-thread step 0x51bf6c dispatches through 0x51c54c to handlers such as FeaCore::PreRecStart 0x532a30, which stops at the codec-reply wait. The replayed 220-case accept matrix accepts everything when the ready byte is set and otherwise applies a six-API whitelist."
+evidence = ["E2747"]
+
+[[claim]]
+id = "MPR09"
+entities = ["libmpr.wfs-fileif"]
+status = "verified-offline"
+text = "CreateFileAccessCtrl builds MMgrWfsFileAccessCtrl only for /dev/sxs_blk0, /dev/sxs_blk1, /dev/mssdadp0 and /dev/mssdadp1, and the CanAccess tables hold one Sony private-root row each. MprFileIfCore routes a path by case-insensitive mount prefix to MMgr virtual slots +0x2b8..+0x300 over 18 file operations, through the registry Init, RegisterMMgrIf and ClearRegisteredMMgrIf."
+evidence = ["E2747"]
+
+[[claim]]
+id = "MPR10"
+entities = ["libmpr.so", "libmpr.import-providers", "libmpr.im-elf-scope"]
+status = "verified-offline"
+text = "libmpr.so (40a86215...) reaches the im.elf process (866729eb...) only as a DT_NEEDED entry of libObj.so, which im.elf opens with dlopen at 0xb21c and mode 0x101 (RTLD_LAZY | RTLD_GLOBAL); the global scope has 45 objects, im.elf's own list followed by libObj.so's breadth-first list. Looking up all 586 imports there leaves the 279 closure providers unchanged and binds 18 more: 9 osal_* from libosal_uipc.so and 5 from libosal_utm.so in the global scope, and the 3 DmmAccess methods from libmprctrl.so plus date_time_add_seconds from libutil_date.so in libObj.so's list. The updater loader's original _dl_fixup matches 571/571 .rel.plt slots, and plt-rel-plt-abi reaches SPEC_READY."
+evidence = ["E2752", "E2741"]
+
+[[claim]]
+id = "MPR11"
+entities = ["libmpr.m2b", "libmpr.mp4-trak-writer", "libmpr.tkhd-serializer", "libmpr.size-gate", "libmpr.get-picture-size"]
+status = "verified-offline"
+text = "Two closed-set user-space geometry gates precede the muxer. MprLibCore::GetPictureSize (+0x87F6AC) is a tbb over 13 MPR::VResolution values returning fixed pairs (enum 3 = 3840x2160; enums 4, 10 and 11 log without writing). The AviSeqCommon lookup (+0x272570) copies an 18 x 12-byte (u16 width, u16 height, u8 flag) table from +0x97A0AC and maps it to a size_id: 3840x2160 gives 13 or 14, while 3200x2160, 3240x2160, 3264x2160 and 3840x2560 all return 0x32000002. The real container writer is internal mp4lib: +0x8705D4 (344 B) builds the 0x2D8-byte trak tree down to tkhd/stsd/stbl, the tkhd width and height slots are node+0x60 and node+0x64 as 16.16, and the emitter +0x86F4D4 reads them in order; no store to either slot exists anywhere in the muxer."
+evidence = ["E0795:a6400-libmpr"]
+
+[[claim]]
+id = "MPR12"
+entities = ["libmpr.m2b", "libmpr.mp4-trak-writer", "libmpr.tkhd-serializer"]
+status = "verified-offline"
+text = "On the retail 2.00 bytes, gate B maps 1920x1080 to 11/12, 3840x2160 to 13/14, 1440x1080 to 9/10 and 1280x720 to a miss/8, and rejects 2560x1440 and 2880x1620 with 0x32000002. A stock HD 59.94p recording runs GetPictureSize(2) = 1920x1080, RecStartXavcContent with width 1920, height 1080 and flag 1, gate B row 4 to size_id 12, MarkDcfContentRecStart with width 0 and height 0, and a clip whose tkhd and avc1 say 1920x1080. Re-keying gate B row 4 to 2560x1440 starts a clip that still says 1920x1080, and the E0795 trak/tkhd emitter +0x86F4D4 did not execute; the active tkhd-literal writers were +0x7F4FF4 and +0x82F258."
+evidence = ["E0803"]
+
+[[claim]]
+id = "MPR13"
+entities = ["libmpr.camera-build", "libmpr.m2b", "libmpr.tkhd-serializer"]
+status = "verified-offline"
+text = "All seven tkhd (0x746b6864) literal sites in libmpr.so are located and cross-translated from the updater to the captured build (-0xF480): the box builder +0x837238 (+0x827DB8) calls +0x836FA4 (+0x827B24), which copies the 0x60-byte payload, writes 16.16 width from [r5+0x5C] and height from [r5+0x60] big-endian at payload +0x24 and +0x28, and has the unique 16-byte PIC prologue 2de9f04fb7b004af4ff000084ff00009. Unicorn execution of both builds with synthetic descriptors emits the 84-byte (0x54) payload with tails 0654000004380000 for 1620x1080 and 0ca8000008700000 for 3240x2160; the cross-translated callers are 0x7F9580 to 0x7EA100 and 0x83069C to 0x82121C, and the companion avc1 writer is 0x83FAF4 to 0x830674."
+evidence = ["E0813:a6400", "E0814"]
+
+[[claim]]
+id = "MPR14"
+entities = ["libmpr.so", "libmpr.camera-build", "libmpr.mp4-trak-writer"]
+status = "verified-offline"
+text = "Cross-build translation between the updater libmpr.so (40a86215..., 12,740,352 B) and the captured camera build (bb31351c..., 12,665,872 B) matches 3,124 dynamic symbols, 3,041 byte-identical (97.34 %), with a dominant -0xF480 delta (2,202 symbols) but no global delta: the AviSeqCommon lookup moves -0x1448 while its 216-byte table moves -0xF478, and libObj.so's deltas differ again. A captured address therefore needs per-site translation, and a hook pattern must be re-checked in the captured bytes."
+evidence = ["E0795:a6400-libmpr"]
+
+[[claim]]
+id = "MPR15"
+entities = ["libmpr.m2c", "libmpr.size-gate"]
+status = "verified-offline"
+text = "The AviSeqCommon size table has exactly three callers, identified by their own strings: RecStartAvcHdContent (+0x2B4F6C), RecStartMp4Content (+0x2B95A0) and RecStartXavcContent (+0x2BCDD0), all in sources/avi_if/AviSeqRec.cpp. RecStartXavcContent passes u16 width, u16 height and u8 flag straight from its parameter block at +8, +0x0A and +0x0C, so the AVCHD, MP4 and XAVC S record starts share the 18-row gate."
+evidence = ["E0795:a6400-libmpr", "E0803"]
+
+[[claim]]
+id = "MPR16"
+entities = ["libmpr.m2d", "libmpr.get-picture-size", "libmpr.mp4-trak-writer"]
+status = "verified-offline"
+text = "The enum range checks of the movie path live in MprLibCore, not in the MprIf facade: GetPictureSize compares r0 with 0xc (13 values), GetPictureQuality with 0xe, GetPictureType with 3, GetPictureAspect with 0/1 and GetCodecInfo with 0x1000/0x40, while the facade only rejects a null parameter block. The resolution crosses MprIf only through SetRecDefinition(VResolutionParam,...) at +0x8A5268 and the aspect through SetRecAspect(VAspectParam,...) at +0x8A52B4, so a raw width/height pair never crosses that boundary."
+evidence = ["E0795:a6400-libmpr"]
+
+[[claim]]
+id = "MPR17"
+entities = ["libmpr.m2b", "libmpr.mp4-trak-writer", "libmpr.tkhd-serializer"]
+status = "open"
+text = "At clip close the writer that populates [r5+0x5C] width and [r5+0x60] height is not identified. No store to the trak node's +0x60/+0x64 slots exists anywhere in the muxer, the E0795 emitter +0x86F4D4 did not run in any recording that closed a clip, and the serializer was executed only with synthetic descriptors; the active tkhd-literal writers +0x7F4FF4 and +0x82F258 are candidates, not proof."
+evidence = ["E0803", "E0813:a6400", "E0814"]
+
+[[frontier]]
+id = "F01"
+title = "Tier 1 shard advancement: M2D, M1C, M2B and M2C"
+state = "open"
+entities = ["libmpr.m2d", "libmpr.m1c", "libmpr.m2b", "libmpr.m2c", "libmpr.shard-map"]
+evidence = ["E2747", "E0795:a6400-libmpr", "E0803", "E0813:a6400", "E0814"]
+next = "Take the next ungraded item in each Tier 1 shard under the same fail-closed discipline: M2D's remaining encoder-parameter tags and MprLibCore callers, M1C's DFB/CPR buffer and Fsys leaves, M2B's avc1 writer and the remaining tkhd literal sites, and M2C's AVCHD/M2PS strings. Promote an item only with a complete row decode and an original-code replay, and update the shard ledger and dashboard in the same change."
+read_in_result = "Per-item state moves in docs/libmpr-map/shards with the evidence list naming the new record; no maturity change without a complete decode, and no row lowered."
+
+[[frontier]]
+id = "F02"
+title = "Where the tkhd width and height are populated at clip close"
+state = "open"
+entities = ["libmpr.tkhd-serializer", "libmpr.mp4-trak-writer", "libmpr.m2b"]
+evidence = ["E0803", "E0813:a6400", "E0814"]
+next = "Store-watch the tkhd payload, the descriptor words +0x5C/+0x60 and the node slots +0x60/+0x64 in qemu-a6400 during a stock XAVC S clip close, then with a 1620x1080 start parameter; identify the populating writer among +0x7F4FF4, +0x82F258 and the +0x837238 callers before proposing any Open Gate table edit."
+hypotheses = [
+  "H1: a table keyed by size_id or by the record setting supplies the pair at file close, and a gate B hit alone never reaches it.",
+  "H2: the pair is written by the av-cam.bin encoder start reply, so no libmpr.so-only change can widen the container.",
+]
+read_in_result = "The first store to the width/height slot with its writer PC, plus whether that store happens in a stock HD clip and in a re-keyed gate B clip."
+
+[[frontier]]
+id = "F03"
+title = "M9R residue: the last 27,141 function rows and 280 unmapped imports"
+state = "open"
+entities = ["libmpr.m9r", "libmpr.function-rows", "libmpr.import-providers"]
+evidence = ["E2741", "E2751", "E2752", "E2753"]
+next = "Add entry witnesses for rows reached only through registers, tables or A32 code (2,041 of 12,188 were recovered by tail branches), and resolve the remaining imports: 288 names are defined by no ELF of the three trees, so record their absence or find the runtime provider, then re-run the 18 process-scope bindings over the linked set to confirm no graded row changes."
+read_in_result = "M9R unmapped/decompiled counts and the import list shrinking, with every newly graded row carrying a decode and replay receipt."
+
+[[hazard]]
+id = "H01"
+title = "A patched live recording can power-cycle the body"
+effect = "In the E0813 a6400 session, applying og_hd_m10_only.spec produced a torn live-view frame (top about 35 percent black, 1-pixel green tear) and the next b_rec run failed with a COMError immediately after SDIOConnect(1,2,3); both TCP 192.168.100.17:4640 and USB WPD became unreachable, indicating the camera rebooted or powered off, so all further live tests were halted."
+rule = "Wrap every RAM-spec apply in try/finally so restore always runs, and treat a failed patched recording as a possible power-off: require monotonic /proc/uptime and a PTP/WPD reply before another run, and never retry a failed patched recording blind."
+evidence = ["E0813:a6400"]
