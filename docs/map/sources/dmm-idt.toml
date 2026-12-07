@@ -55,6 +55,7 @@ records = [
   "E0872",
   "E0876",
   "E0878",
+  "E0883",
   "E9006",
   "external-a6000-emulator/*",
 ]
@@ -78,6 +79,7 @@ deep_reviewed = [
   "E0872",
   "E0876",
   "E0878",
+  "E0883",
   "E9006",
 ]
 not_covered = """
@@ -488,6 +490,13 @@ entities = ["dmm.ko", "dmm.unit", "dmm.config", "dmm.idt-cam", "dmm.idt-f303"]
 status = "verified-offline"
 text = "Consolidated contract verification receipt (artifacts/tests/tier1-dmm-e0878/receipt.json, sha256 6b46623b05993e3536cd1bebb4c7fc7fd7eec2965e05195b29be837c92ccc005) cross-verifies all 30 non-D2B DECOMPILED items (D1A 1, D1B 3, D1C 1, D2A 20, D2C 4, D9R 1) and all 222 consumer-verified D2B units against Unicorn-executed dmm.ko DmmConfig.bin extent/rule-mask contracts and exact binary consumer VA/table or live QEMU /proc/udm/dmm_units runtime observations, promoting all 252 items to SPEC_READY (D1A 50.00%, D1B/D1C/D2A/D2C/D9R 100.00%, D2B 53.12%; overall 55.29% across 624 items, keeping 370 unattributed D2B units and 2 D1A header/directory items LOCATED)."
 evidence = ["E0878"]
+
+[[claim]]
+id = "DMM41"
+entities = ["dmm.ko", "dmm.unit", "dmm.config", "dmm.idt-cam"]
+status = "verified-offline"
+text = "Deep consumer, Backup table, and multi-body census (artifacts/tests/tier1-dmm-e0883/receipt.json, sha256 61268746f03e1ceeb44becd3de5170f22d7b0e796daa03e5ec026b70db48bec8) promotes 98 additional LOCATED D2B units to SPEC_READY (D2B: 222 -> 320 SPEC_READY, 370 -> 272 LOCATED, 65.54%; overall: 252 -> 350 SPEC_READY, 372 -> 274 LOCATED, 67.07% across 624 items) via ILCE-6400 av-cam.bin 59-case tbh switch 0x636c9004, 1/2-hop 0x0061003c callers and descriptor tables, libObj.so 0x0061003c callers (0x9640c8, 0x83f4c0, 0x30cd5c), CX62600_ALLLANG.bin Backup DMM table 0xadbc0..0xadc70 (0x1c3c00..0x1c4500, 0x801c4300, 0x39c), and ILCE-7M3 4.04 cross-body AllocNew callers (0x2c7, 0x339, 0x344 with shared DmmConfig.bin extent shapes). CX62600_ALLLANG.bin (0x20152000 at 0xb4dc0..0xb4df8) and sabin/*.bin (0 hits) confirm D1A idt-header-words and idt-section-directory remain LOCATED."
+evidence = ["E0883"]
 
 # --------------------------------------------------------------- frontier
 

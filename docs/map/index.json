@@ -963,7 +963,8 @@
         "DMM37",
         "DMM38",
         "DMM39",
-        "DMM40"
+        "DMM40",
+        "DMM41"
       ],
       "inactive_claims": [
         "DMM05"
@@ -997,7 +998,8 @@
         "DMM31",
         "DMM37",
         "DMM39",
-        "DMM40"
+        "DMM40",
+        "DMM41"
       ],
       "inactive_claims": [
         "DMM05"
@@ -1097,7 +1099,8 @@
         "DMM34",
         "DMM38",
         "DMM39",
-        "DMM40"
+        "DMM40",
+        "DMM41"
       ],
       "inactive_claims": []
     },
@@ -1159,7 +1162,8 @@
         "DMM29",
         "DMM35",
         "DMM36",
-        "DMM40"
+        "DMM40",
+        "DMM41"
       ],
       "inactive_claims": []
     },
@@ -22987,6 +22991,15 @@
         "kind": "claim",
         "id": "MPR38",
         "file": "0882-libmpr-spec-ready-consolidation-and-m9r-guardrail-ceiling.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E0883": [
+      {
+        "area": "dmm-idt",
+        "kind": "claim",
+        "id": "DMM41",
+        "file": "0883-dmm-deep-consumer-bk4-userspace-and-multibody-census.md",
         "status": "verified-offline"
       }
     ],
@@ -55453,6 +55466,9 @@
     ],
     "0882-libmpr-spec-ready-consolidation-and-m9r-guardrail-ceiling.md": [
       "libmpr"
+    ],
+    "0883-dmm-deep-consumer-bk4-userspace-and-multibody-census.md": [
+      "dmm-idt"
     ],
     "1777-avcam-compound-imaging-and-lens-correction.md": [
       "qemu-a6400"
