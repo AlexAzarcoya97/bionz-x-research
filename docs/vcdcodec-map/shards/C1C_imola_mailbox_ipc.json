@@ -5,7 +5,7 @@
   "phase": "C1",
   "milestone": "IMOLA-1",
   "owner": "unassigned",
-  "status": "UNMAPPED",
+  "status": "DECOMPILED",
   "scope": {
     "anchors": 1,
     "containers": 0,
@@ -37,12 +37,13 @@
       {
         "id": "Q-C1C-1",
         "kind": "question",
-        "address": null,
-        "state": "UNMAPPED",
+        "address": "0x800dc78c",
+        "state": "DECOMPILED",
         "goal": "Map the ARM IMOLA<->VCD command mailbox: ring/queue framing, request/response headers, ownership and acknowledgement.",
-        "note": "Research question seeded from the Phase-0 recipe; not a result.",
+        "note": "E0873 decodes mailbox framing (0x800dc78c/0x800dc8d8/0x800db7b0): CmdPacketAlign=0x40 (cache 0x19), mailbox_grp_num=4 at 0x8019da48 (stride 0x18), doorbell 0x80000000|(sub<<16)|code written to *(grp+8), timer 0xbe0000ac logged to 0x80666aa0..0x80666c20.",
         "source": [
-          "recipe/vcdcodec-phase0"
+          "recipe/vcdcodec-phase0",
+          "E0873"
         ],
         "auto": {
           "shard": "C1C"
@@ -67,12 +68,13 @@
       {
         "id": "Q-C1C-3",
         "kind": "question",
-        "address": null,
-        "state": "UNMAPPED",
+        "address": "0x8019d490",
+        "state": "DECOMPILED",
         "goal": "Enumerate the MIPS32 KSEG0 dispatch tables (command id -> handler, function pointers) and their static/virtual targets.",
-        "note": "Research question seeded from the Phase-0 recipe; not a result.",
+        "note": "E0873 enumerates primary 75-entry KSEG0 CmdNum table 0x8019d490 (stride 4, dispatcher 0x800e3900: 0x1e ENC_START -> 0x80116378 calling start-param at 0x8011656c, 0x20 -> 0x801170bc calling 0x80117268, 0x28 -> 0x80117a1c calling 0x80117c78) and secondary 75-entry PMF table 0x8019d5bc (stride 0x10, 0x800e4934/0x800e4a00) + 41-entry cache-inv jump table 0x8018f1fc.",
         "source": [
-          "recipe/vcdcodec-phase0"
+          "recipe/vcdcodec-phase0",
+          "E0873"
         ],
         "auto": {
           "shard": "C1C"
@@ -82,10 +84,10 @@
   },
   "coverage": {
     "functions": {
-      "total": 1,
+      "total": 7,
       "unmapped": 0,
       "located": 0,
-      "decompiled": 1,
+      "decompiled": 7,
       "spec_ready": 0
     },
     "strings": {

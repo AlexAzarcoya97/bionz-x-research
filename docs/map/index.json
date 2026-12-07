@@ -9413,7 +9413,9 @@
         "VCD08",
         "VCD10",
         "VCD11",
-        "VCD19"
+        "VCD19",
+        "VCD29",
+        "VCD31"
       ],
       "inactive_claims": []
     },
@@ -9446,7 +9448,9 @@
       ],
       "anchor": "vcdcodec.md#vcdcodec-mips32le",
       "active_claims": [
-        "VCD01"
+        "VCD01",
+        "VCD29",
+        "VCD30"
       ],
       "inactive_claims": []
     },
@@ -9562,7 +9566,9 @@
         "VCD08",
         "VCD23",
         "VCD25",
-        "VCD26"
+        "VCD26",
+        "VCD28",
+        "VCD30"
       ],
       "inactive_claims": []
     },
@@ -9747,7 +9753,8 @@
       "anchor": "vcdcodec.md#vcdcodec-header-creator-avc",
       "active_claims": [
         "VCD20",
-        "VCD24"
+        "VCD24",
+        "VCD28"
       ],
       "inactive_claims": []
     },
@@ -22708,6 +22715,48 @@
         "kind": "frontier",
         "id": "F03",
         "file": "0872-dmm-d1a-idt-consumer-d2a-parsers-and-userspace-unit-census.md"
+      }
+    ],
+    "E0873": [
+      {
+        "area": "vcdcodec",
+        "kind": "claim",
+        "id": "VCD28",
+        "file": "0873-vcdcodec-boot-mailbox-vui-and-sabin-container-decode.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "vcdcodec",
+        "kind": "claim",
+        "id": "VCD29",
+        "file": "0873-vcdcodec-boot-mailbox-vui-and-sabin-container-decode.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "vcdcodec",
+        "kind": "claim",
+        "id": "VCD30",
+        "file": "0873-vcdcodec-boot-mailbox-vui-and-sabin-container-decode.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "vcdcodec",
+        "kind": "claim",
+        "id": "VCD31",
+        "file": "0873-vcdcodec-boot-mailbox-vui-and-sabin-container-decode.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "vcdcodec",
+        "kind": "frontier",
+        "id": "F01",
+        "file": "0873-vcdcodec-boot-mailbox-vui-and-sabin-container-decode.md"
+      },
+      {
+        "area": "vcdcodec",
+        "kind": "frontier",
+        "id": "F04",
+        "file": "0873-vcdcodec-boot-mailbox-vui-and-sabin-container-decode.md"
       }
     ],
     "E1777": [
@@ -55136,6 +55185,9 @@
     ],
     "0872-dmm-d1a-idt-consumer-d2a-parsers-and-userspace-unit-census.md": [
       "dmm-idt"
+    ],
+    "0873-vcdcodec-boot-mailbox-vui-and-sabin-container-decode.md": [
+      "vcdcodec"
     ],
     "1777-avcam-compound-imaging-and-lens-correction.md": [
       "qemu-a6400"

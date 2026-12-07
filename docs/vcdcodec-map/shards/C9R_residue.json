@@ -544,8 +544,8 @@
   },
   "coverage": {
     "functions": {
-      "total": 11748,
-      "unmapped": 11748,
+      "total": 11728,
+      "unmapped": 11728,
       "located": 0,
       "decompiled": 0,
       "spec_ready": 0

@@ -24,10 +24,10 @@ map_area = "vcdcodec"
 backlog_area = "#vcdcodec"
 backlog_phrase = "10-bit/4:2:2/bitrate/VBV/GOP limits"
 verdict = "partial"
-evidence = ["E0815", "E9566:f01-bitrate-vbv-gop", "E0862", "E0868"]
-claims = ["VCD03", "VCD06", "VCD07", "VCD10", "VCD11", "VCD12", "VCD13", "VCD14", "VCD15", "VCD16", "VCD17", "VCD22", "VCD25", "VCD27"]
+evidence = ["E0815", "E9566:f01-bitrate-vbv-gop", "E0862", "E0868", "E0873"]
+claims = ["VCD03", "VCD06", "VCD07", "VCD10", "VCD11", "VCD12", "VCD13", "VCD14", "VCD15", "VCD16", "VCD17", "VCD22", "VCD25", "VCD27", "VCD28", "VCD30"]
 frontiers = ["F01"]
-gap = "E9566, E0862, and E0868 decode the rate ladder, HRD 90 kHz units (VCD22), full enc_start_param struct checks (0x80118c98), and exclusive VBB_RX 0xbf0751xx ownership, leaving the shipped +5 selector range (F01) and 10-bit InputFormat producer (VCD10) open."
+gap = "E9566, E0862, E0868, and E0873 decode the rate ladder, HRD 90 kHz units (VCD22), full enc_start_param struct checks (0x80118c98), exclusive VBB_RX 0xbf0751xx ownership, and 0x80099ac4->0x80071c38/18f0 SPS/VUI framing, leaving the shipped +5 selector range (F01) and 10-bit InputFormat producer (VCD10) open."
 
 [[outcome]]
 id = "U-02"
@@ -35,10 +35,10 @@ map_area = "vcdcodec"
 backlog_area = "#vcdcodec"
 backlog_phrase = "`ILCE-6100` `3240×2160` abort root cause"
 verdict = "partial"
-evidence = ["E0850", "E0862", "E0868"]
-claims = ["VCD06", "VCD18", "VCD23", "VCD26"]
+evidence = ["E0850", "E0862", "E0868", "E0873"]
+claims = ["VCD06", "VCD18", "VCD23", "VCD26", "VCD28"]
 frontiers = ["F03"]
-gap = "E0850, E0862, and E0868 prove VBB width-align rounds 3240 -> 3264 and codec start-param (0x80118c98) rejects stride < 3264 with 0x3008, leaving ARM enc_start_param stride on ILCE-6100 hardware/boot dump open (F03)."
+gap = "E0850, E0862, E0868, and E0873 prove VBB width-align rounds 3240 -> 3264, codec start-param (0x80118c98) rejects stride < 3264 with 0x3008, and SPS/VUI framing (0x80099ac4) does not clamp 1996x1332/3240x2160, leaving ARM enc_start_param stride on ILCE-6100 hardware/boot dump open (F03)."
 
 [[outcome]]
 id = "U-03"
@@ -46,10 +46,10 @@ map_area = "vcdcodec"
 backlog_area = "#vcdcodec"
 backlog_phrase = "non-stub video encoding"
 verdict = "partial"
-evidence = ["E0853", "E0862", "E0868"]
-claims = ["VCD20", "VCD21", "VCD24", "VCD25", "VCD27"]
+evidence = ["E0853", "E0862", "E0868", "E0873"]
+claims = ["VCD20", "VCD21", "VCD24", "VCD25", "VCD27", "VCD28", "VCD29", "VCD30", "VCD31"]
 frontiers = ["F04"]
-gap = "E0853, E0862, and E0868 resolve SPS/PPS/slice-header serializers, C1C mailbox start-param validation (0x80118c98), and 0xbf07/0xbf04/0xbf05 encode dispatch, while live MIPS32 execution remains unmodelled in QEMU (F04)."
+gap = "E0853, E0862, E0868, and E0873 decode C1A boot/crt0, C1B exception/ISR, C1C mailbox framing & 75-entry KSEG0 CmdNum table (0x8019d490), C2C 2/2 SPS/VUI aspect/crop, and SABIN v5 container format, while live MIPS32 execution remains unmodelled in QEMU (F04)."
 
 [[outcome]]
 id = "U-04"

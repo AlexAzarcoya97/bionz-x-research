@@ -4,7 +4,7 @@
 
 - **Scope:** The codec CPU image /usr/codec/vcd_firmware.bin from the CXD90045 codec partition (nflasha15/codec): its identity across bodies, the statically verified VBB receive path and its BasebandConf.InputFormat 0..6 contract, the encoder start-parameter counterpart, the Phase 2B Unicorn replay of that contract, and the located VENC rate-target, HRD/VBV and GOP setter functions with their struct offsets and hard-coded limits. This is a separate MIPS32LE codec CPU, NOT the ARM av-cam image and not an ARM claim; the only body with a captured image here is the ILCE-6400 (CXD90045), with the PXW-Z90 as its CXD90045 sibling.
 - **Evidence span:** see record index; last reviewed 2026-12-06.
-- **Deep review:** 6 of 6 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 7 of 7 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Not covered here:** Any shard/function map of the 5,445,340-byte image, the IMOLA decoder playback path, the ARM side of the encoder start message beyond the shared format values, the QEMU IMOLA model layers, and any physical capture. No camera byte was read for this area.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
@@ -15,8 +15,8 @@ The evidence records are authoritative; follow the links before acting on a clai
 ### <a id="f01"></a>F01 - Functional shard map of vcd_firmware.bin
 
 - **State:** `in-progress`
-- **Next:** The rate, HRD/VBV and GOP setters are located at instruction level. Remaining boundaries: identify the rate-object vtable slots +0x24/+0x30/+0x38 called by 0x80047a70 and the writer of parameter +0x2f; establish the timebase/units of the HRD constants (90,000, 800,000,000, 5,400,000) and the contents of the +0x6cc/+0xa98 caller tables; establish the shipped range of the parameter +5 selector byte; decode the payload formats of the bit-25/bit-21 GOP shapes and the 0x80053f70 call at 0x80049bf4; and settle whether the image is mixed MIPS32/MIPS64 (the dadd/daddu words). Re-check the four ladder constants against a captured enc_start_param message; no live camera or emulator step is required.
-- **Evidence:** [E0815](../evidence/0815-a6400-cxd90045-10bit-pre-imola-donor-audit.md), [E9566](../evidence/9566-vcdcodec-f01-bitrate-vbv-gop.md)
+- **Next:** C1A/C1B/C1C/C2A/C2B/C2C/C2E questions are decoded (10/12 DECOMPILED, 36/11764 functions). Remaining boundaries: rate vtable slots +0x24/+0x30/+0x38 of 0x80047a70 and writer of +0x2f; HRD constants timebase/units; C2D non-AVC adaptors; and C9R residue functions/strings and mixed MIPS32/MIPS64 question.
+- **Evidence:** [E0815](../evidence/0815-a6400-cxd90045-10bit-pre-imola-donor-audit.md), [E0873](../evidence/0873-vcdcodec-boot-mailbox-vui-and-sabin-container-decode.md), [E9566](../evidence/9566-vcdcodec-f01-bitrate-vbv-gop.md)
 
 ### <a id="f02"></a>F02 - Whether any codec path carries more than 8 bits into the encoder
 
@@ -32,10 +32,10 @@ The evidence records are authoritative; follow the links before acting on a clai
 
 ### <a id="f04"></a>F04 - Non-stub H.264 encode path beyond SPS/PPS/VUI header emission and VBB receive
 
-- **State:** `open`
-- **Next:** Decode the virtual slot +0x1c SPS serializer (pic_width_in_mbs_minus1, pic_height_in_map_units_minus1, frame_cropping_flag, VUI aspect ratio) called from 0x80074d7c and trace the slice/macroblock encode loop below venc_ctrl_avc (0x8007d7a4).
-- **Read in the result:** Exact SPS/VUI field encoding in slot +0x1c and the slice/MB encode submission path.
-- **Evidence:** [E0853](../evidence/0853-vcdcodec-c2c-avc-sps-pps-vui-and-venc-ctrl.md)
+- **State:** `in-progress`
+- **Next:** E0873 decoded slot +0x1c SPS (0x80071c38), VUI (0x800718f0), and host open-param populators (0x80099ac4, 0x8009c28c, 0x8009a77c). Remaining: trace the slice/macroblock encode submission loop below venc_ctrl_avc (0x8007d7a4).
+- **Read in the result:** Slice/MB encode submission path below venc_ctrl_avc (0x8007d7a4).
+- **Evidence:** [E0853](../evidence/0853-vcdcodec-c2c-avc-sps-pps-vui-and-venc-ctrl.md), [E0873](../evidence/0873-vcdcodec-boot-mailbox-vui-and-sabin-container-decode.md)
 
 ## Entities
 
@@ -55,6 +55,8 @@ Current knowledge:
 - **VCD10** `INFERENCE` The record marks only InputFormat 3 and 6 as reachable on stock ILCE-6400/PXW-Z90: 4 and 5 are blocked because the ARM sfmc_enc_codec_video hardcodes input_image_chroma = 0, and 0..2 have no CXD90045 producer, so the codec firmware's 10-bit input formats are implemented but not fed by shipped bodies. ([E0815](../evidence/0815-a6400-cxd90045-10bit-pre-imola-donor-audit.md))
 - **VCD11** `OFFLINE` The rate-apply function 0x80049ba4 stores exactly one constant pair into the rate object: 0x2e0/0x2e4 = 0x16a/0x16a0 (362/5792) by default, or 0x5a8/0x5a82 (1448/23170) when parameter byte +5 is non-zero; it writes the selector byte to 0x2d9, its negation to 0x2dc, and seeds 0x2e8 from parameter byte +0x10. It performs no division and reads no measured bit count. ([E9566](../evidence/9566-vcdcodec-f01-bitrate-vbv-gop.md))
 - **VCD19** `OFFLINE` VBB_RX (0x8000e6c0) has a single caller (0x8000cbe0), programs 0xbf075110/0xbf075114/0xbf075100/0xbf075104/0xbf075120, and dispatches chroma down-conversion when [a1] != 6 and [a1+4] < 2. Both vcd_firmware.bin (18b06ba8...) and all three sa_avce_*_zma.bin SABIN containers (228,228 B / 227,332 B / 231,044 B) are byte-identical across ILCE-6400 2.00, ILCE-7M3 4.04, and ZV-1 2.01. ([E0850](../evidence/0850-vcdcodec-vbb-width-align-callers-and-avce-containers.md))
+- **VCD29** `OFFLINE` vcd_firmware.bin boots at 0x80000000 -> 0x80000040 -> 0x80000400 (CP0 Config=3, Status=0x10400000, clear BEV) -> crt0 0x80004300 ($gp=0x802f2920, $sp=0x804c7008, BSS 0x802fc8b4..0x80304e78, heap 0x80325ff0+0x1a0000) -> RTOS init 0x800f2348 (22 tasks at 0x8019da98); unified exception/ISR dispatcher 0x80004aec handles CP0 IP7 timer (0x0032a8c0 ticks -> 0x800f046c) and indexes 0x8019e618 (ExcCode=0 -> 0x8000400c scanning IP0..IP7 table 0x8019e570). ([E0873](../evidence/0873-vcdcodec-boot-mailbox-vui-and-sabin-container-decode.md))
+- **VCD31** `OFFLINE` All 58 magic-bearing 0x91130AAA SABIN files in nflasha15_unpacked/sabin/ are format v5 containers (header_size 0x200..0xe80 in word[1]>>16, sub_count in word[2]>>24, 12B ASCII tag at +0x14, 16B sub-image directory from +0x44) carrying ZIMA/SA DSP microcode (0x3442/0x3453, not MIPS32) with relative offsets and no 32-bit KSEG0/ARM load addresses; ARM parser 0x63a71be8 in av-cam.bin validates magic/version/0x60 header check. ([E0873](../evidence/0873-vcdcodec-boot-mailbox-vui-and-sabin-container-decode.md))
 
 ### <a id="vcdcodec-z90-bin"></a>PXW-Z90 V2.03 vcd_firmware.bin (codec partition)
 
@@ -80,6 +82,8 @@ Aliases: `MIPS32LE`, `VCD`, `codec CPU`
 Current knowledge:
 
 - **VCD01** `OFFLINE` The ILCE-6400 (CXD90045) extraction carries the codec image at 0700_part_image/dev/nflasha15_unpacked/codec/vcd_firmware.bin: 5,445,340 bytes, MIPS32LE loaded at 0x80000000, version string SW_VER_12_21_31_0 and SHA-256 18b06ba859d7849c702b3d77c9e86c9141f29b70c0989aa036758dc8f1c09cb2, recorded as the baseline IMOLA VCD. It is a separate codec CPU image, not the ARM av-cam image, and the audit was fully offline. ([E0815](../evidence/0815-a6400-cxd90045-10bit-pre-imola-donor-audit.md))
+- **VCD29** `OFFLINE` vcd_firmware.bin boots at 0x80000000 -> 0x80000040 -> 0x80000400 (CP0 Config=3, Status=0x10400000, clear BEV) -> crt0 0x80004300 ($gp=0x802f2920, $sp=0x804c7008, BSS 0x802fc8b4..0x80304e78, heap 0x80325ff0+0x1a0000) -> RTOS init 0x800f2348 (22 tasks at 0x8019da98); unified exception/ISR dispatcher 0x80004aec handles CP0 IP7 timer (0x0032a8c0 ticks -> 0x800f046c) and indexes 0x8019e618 (ExcCode=0 -> 0x8000400c scanning IP0..IP7 table 0x8019e570). ([E0873](../evidence/0873-vcdcodec-boot-mailbox-vui-and-sabin-container-decode.md))
+- **VCD30** `OFFLINE` ARM IMOLA<->VCD mailbox IPC (0x800dc78c/0x800dc8d8/0x800db7b0) uses 64B-aligned packets (CmdPacketAlign=0x40, cache 0x19), 4 groups at 0x8019da48 (stride 0x18), doorbell 0x80000000|(sub<<16)|code at *(grp+8), and timer 0xbe0000ac ring 0x80666aa0..0x80666c20; CmdNum (<0x4b) dispatches via 75-entry KSEG0 table 0x8019d490 (0x1e ENC_START -> 0x80116378 calling 0x80118c98 at 0x8011656c) and 75-entry PMF table 0x8019d5bc. ([E0873](../evidence/0873-vcdcodec-boot-mailbox-vui-and-sabin-container-decode.md))
 
 ### <a id="vcdcodec-vbb-rx"></a>VBB_RX (0x8000e6c0)
 
@@ -176,6 +180,8 @@ Current knowledge:
 - **VCD23** `OFFLINE` Codec-side create_imola_enc_start_param 0x80118c98 (3 jal callers: 0x8011656c, 0x80117268, 0x80117c78) checks width 0xc($a3) in [32, 4096] and height 0x10($a3) in [16, 4096] for even parity only (andi 1), so neither 0x80118c98 nor VBB width-align 0x8000e7f8 rejects 3240x2160. ([E0862](../evidence/0862-vcdcodec-enc-start-hrd-units-sps-serializer-and-3240-check.md))
 - **VCD25** `OFFLINE` 0x80118c98 (3 JAL callers 0x8011656c/7268/7c78, preceded by 0x80B D-cache invalidation cache 0x19 at 0x8011651c) validates the full shared enc_start_param struct: +0x00/+0x01 flags (0x3001/0x3002), +0x04/+0x08 x/y_off (0x3004/0x3005), +0x0c width [0x20..0x1000] (0x3006), +0x10 height [0x10..0x1000] (0x3007), +0x14 stride >= 0x40 & >= align_up(width+xoff, align) & %16==0 (0x3008, align=64 for InputFormat==3), +0x18..+0x1b (0x3009..0x300c), +0x48 InputFormat < 7 (0x301e), and +0x49 OutputFormat in [3..6] (0x301f). ([E0868](../evidence/0868-vcdcodec-c1c-mailbox-c2a-limits-and-c2b-vbb-decode.md))
 - **VCD26** `OFFLINE` Because 0x80118c98 enforces stride >= align_up(width+xoff, 64) for InputFormat=3 (err 0x3008), 3240x2160 requires stride >= 3264 (an unaligned 3240/3248 caller stride aborts with 0x3008), whereas 1996x1332 passes [32..4096]x[16..4096] if stride >= 2048 and 6000x4000 exceeds 4096 (err 0x3006). ([E0868](../evidence/0868-vcdcodec-c1c-mailbox-c2a-limits-and-c2b-vbb-decode.md))
+- **VCD28** `OFFLINE` SPS writer 0x80071c38 and VUI writer 0x800718f0 (+0x66c) serialize pic_width_in_mbs_minus1, pic_height_in_map_units_minus1, frame_cropping_flag/frame_crop_{left,right,top,bottom}_offset, and VUI aspect_ratio_idc/sar_width/sar_height directly from host parameters populated by 0x80099ac4 (KSEG0(*(msg+4))+0x84: +0x11/+0x12 MB dims via 0x8009c28c, +0x31..+0x33 aspect/SAR, u8 +0x34/+0x35 right/bottom crop) and 0x8009a77c; vcd_firmware.bin does not hardcode 16:9 or clamp 3:2 Open Gate dimensions (1996x1332, 3240x2160, 3840x2160). ([E0873](../evidence/0873-vcdcodec-boot-mailbox-vui-and-sabin-container-decode.md))
+- **VCD30** `OFFLINE` ARM IMOLA<->VCD mailbox IPC (0x800dc78c/0x800dc8d8/0x800db7b0) uses 64B-aligned packets (CmdPacketAlign=0x40, cache 0x19), 4 groups at 0x8019da48 (stride 0x18), doorbell 0x80000000|(sub<<16)|code at *(grp+8), and timer 0xbe0000ac ring 0x80666aa0..0x80666c20; CmdNum (<0x4b) dispatches via 75-entry KSEG0 table 0x8019d490 (0x1e ENC_START -> 0x80116378 calling 0x80118c98 at 0x8011656c) and 75-entry PMF table 0x8019d5bc. ([E0873](../evidence/0873-vcdcodec-boot-mailbox-vui-and-sabin-container-decode.md))
 
 ### <a id="vcdcodec-inputformat-contract"></a>BasebandConf.InputFormat 0..6 contract
 
@@ -312,6 +318,7 @@ Current knowledge:
 
 - **VCD20** `OFFLINE` header_creator_avc.cxx (0x8017e6a8, 6 refs) and header_ctrl_avc.cxx (0x8017e748, 43 refs) implement the Annex-B bitstream writer (0x80070ea8 vtable 0x80199364, 0x80071008 4-byte 0x00000001 start code, 0x80071088 byte-align, 0x80071114 BE byte writer, 0x80071370/0x80071438 EBSP emitters, 0x800715c0 0x03 emulation-prevention inserter), AUD/SEI emitters (0x800735bc, 0x80073664 NAL type 6), and SPS/PPS/AUD dispatch 0x80074aec (0x04000000 serializes SPS via slot +0x1c and submits NAL type 7 to 0x80074250; 0x02000000 NAL type 8 PPS; 0x01000000 NAL type 9 AUD). ([E0853](../evidence/0853-vcdcodec-c2c-avc-sps-pps-vui-and-venc-ctrl.md))
 - **VCD24** `OFFLINE` Concrete header_creator_avc vtables resolve slot +0x1c to 0x80071c38 (SPS NAL 7 in 0x8019933c: profile/level, width/height MBs, frame_cropping, VUI 0x800718f0), 0x80072108 (PPS NAL 8 in 0x80199314), and 0x80072840 (slice header in 0x801992ec). venc_ctrl_avc tail 0x80038104 dispatches hardware encode slots +0x40/+0x3c, and vcd_firmware.bin accesses three 0xbf0x MMIO apertures (0xbf070000, 0xbf040000, 0xbf050000). ([E0862](../evidence/0862-vcdcodec-enc-start-hrd-units-sps-serializer-and-3240-check.md))
+- **VCD28** `OFFLINE` SPS writer 0x80071c38 and VUI writer 0x800718f0 (+0x66c) serialize pic_width_in_mbs_minus1, pic_height_in_map_units_minus1, frame_cropping_flag/frame_crop_{left,right,top,bottom}_offset, and VUI aspect_ratio_idc/sar_width/sar_height directly from host parameters populated by 0x80099ac4 (KSEG0(*(msg+4))+0x84: +0x11/+0x12 MB dims via 0x8009c28c, +0x31..+0x33 aspect/SAR, u8 +0x34/+0x35 right/bottom crop) and 0x8009a77c; vcd_firmware.bin does not hardcode 16:9 or clamp 3:2 Open Gate dimensions (1996x1332, 3240x2160, 3840x2160). ([E0873](../evidence/0873-vcdcodec-boot-mailbox-vui-and-sabin-container-decode.md))
 
 ### <a id="vcdcodec-venc-ctrl-avc"></a>AVC venc_ctrl_avc encode control (0x8007d7a4, 0x8007e270)
 
@@ -326,7 +333,7 @@ Current knowledge:
 - **VCD21** `OFFLINE` venc_ctrl_avc.cxx (0x8017ec38, 2 refs) maps to 0x8007d7a4 (calling E9566 rate-apply 0x80049ba4, 0x8004a6d0, 0x800544f8, 0x8005766c) and 0x8007e270, while venc_hrd_avc.cxx (0x8017f110, 6 refs) maps to the HRD/VBV functions 0x8007fd58, 0x8007ffe0, 0x80080ee8, 0x8008147c, and 0x800815c8. ([E0853](../evidence/0853-vcdcodec-c2c-avc-sps-pps-vui-and-venc-ctrl.md))
 - **VCD24** `OFFLINE` Concrete header_creator_avc vtables resolve slot +0x1c to 0x80071c38 (SPS NAL 7 in 0x8019933c: profile/level, width/height MBs, frame_cropping, VUI 0x800718f0), 0x80072108 (PPS NAL 8 in 0x80199314), and 0x80072840 (slice header in 0x801992ec). venc_ctrl_avc tail 0x80038104 dispatches hardware encode slots +0x40/+0x3c, and vcd_firmware.bin accesses three 0xbf0x MMIO apertures (0xbf070000, 0xbf040000, 0xbf050000). ([E0862](../evidence/0862-vcdcodec-enc-start-hrd-units-sps-serializer-and-3240-check.md))
 
-## Record index (6 files)
+## Record index (7 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -337,4 +344,5 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E0853](../evidence/0853-vcdcodec-c2c-avc-sps-pps-vui-and-venc-ctrl.md) | 2026-12-07 | vcd_firmware.bin C2C AVC header_creator_avc / header_ctrl_avc / venc_ctrl_avc framing path | yes |  |
 | [E0862](../evidence/0862-vcdcodec-enc-start-hrd-units-sps-serializer-and-3240-check.md) | 2026-12-07 | `vcdcodec` HRD Units/Timebase, `create_imola_enc_start_param` Width Parity, and SPS/PPS/Slice VTable Serializers | yes |  |
 | [E0868](../evidence/0868-vcdcodec-c1c-mailbox-c2a-limits-and-c2b-vbb-decode.md) | 2026-12-07 | `vcd_firmware.bin` `C1C` `start-param` (`0x80118c98`), `C2A` Open Gate Bounds, and `C2B` `0xbf0751xx` Exhaustive MMIO Scan | yes |  |
+| [E0873](../evidence/0873-vcdcodec-boot-mailbox-vui-and-sabin-container-decode.md) | 2026-12-07 | `vcd_firmware.bin` Boot/ISR, Mailbox/Dispatch, SPS/VUI Open-Gate Framing, and ZIMA SABIN (`0x91130AAA`) Decode | yes |  |
 | [E9566](../evidence/9566-vcdcodec-f01-bitrate-vbv-gop.md) | 2026-12-06 | vcd_firmware.bin F01: VENC rate, VBV and GOP limit setters located (no symbolic names) | yes | Map-first (`[O]`): `python -m tools.research.knowledge_map query 0x80049ba4` returned "No map entry"; `query vcdcodec` returned VCD01-VCD10 and the existing entities. No mapped claim was retracted or contradicted by this… |
