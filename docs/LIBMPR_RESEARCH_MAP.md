@@ -2,10 +2,10 @@
 
 ![libmpr.so deep-analysis progress](https://raw.githubusercontent.com/ivica00/bionz-x-research/status-assets/libmpr-status.svg)
 
-This page is the **Phase 0 map of the deep research required per area** of the
+This page tracks the **deep research required per area** of the
 ILCE-6400 `libmpr.so` shared library (`MprIf` / `FeaCore` / `AviMMgr` / `XavcMRecFltMgr` /
-MP4 & XAVC S multiplexers). It assigns every measured item to one of ten domain shards
-(`M1A`–`M1C`, `M2A`–`M2F`, `M9R`) at `UNMAPPED` (`0.00 %` starting maturity).
+MP4 & XAVC S multiplexers) across ten domain shards (`M1A`–`M1C`, `M2A`–`M2F`, `M9R`).
+Current dashboard maturity: **50.09 %** (`E0875`, see [docs/libmpr-map/libmpr_progress.md](libmpr-map/libmpr_progress.md)).
 
 | Item | Value |
 | --- | --- |
@@ -28,15 +28,15 @@ MP4 & XAVC S multiplexers). It assigns every measured item to one of ten domain 
 .\venv\Scripts\python.exe -m tools.research.render_libmpr_status --write
 ```
 
-## 2. Measured ELF profile
+## 2. Measured ELF profile & current maturity (`50.09 %`, E0875)
 
-| Metric | Weight | Denominator | Notes |
-| --- | ---: | ---: | --- |
-| ELF ABI & Init | 15% | **12** | ELF32 PHDR/GOT, 711 `.init_array` ctors, `.rel.plt`, `.ARM.exidx`, UIPC/XAVC/MprLib contracts |
-| Exported C++ API | 20% | **3,020** | `.dynsym` defined `FUNC` symbols across 148 C++ classes (`MprIf`, `MprIfMcmd`, `FeaIf`, `AviMMgr`, `FeaCore`, `MprLibCore`, ...) |
-| `[TAG]` Subsystems | 15% | **998** | Unique `[TAG]` tokens across `50,660` NUL-terminated `.rodata` strings (`[SEQ]`, `[IFO]`, `[AVI]`, `[MON]`, `[DFB]`, ...) |
-| `.ARM.exidx` Functions | 30% | **37,576** | `36,842` unique PREL31 unwind starts in `.text` (`0x193560..0x95dd74`) + exported entry points |
-| External `UND` Imports | 20% | **586** | `.dynsym` undefined external symbols (`XavcMultiplexFilter`, OSAL/UIPC, WFS/Fsys, libc) |
+| Metric | Weight | Maturity | Denominator | Notes |
+| --- | ---: | ---: | ---: | --- |
+| ELF ABI & Init | 15% | 76.67 % | **12** | ELF32 PHDR/GOT, 711 `.init_array` ctors, `.rel.plt`, `.ARM.exidx`, UIPC/XAVC/MprLib contracts |
+| Exported C++ API | 20% | 67.27 % | **3,020** | `.dynsym` defined `FUNC` symbols across 148 C++ classes (`549 SPEC_READY`, `2,471 DECOMPILED`) |
+| `[TAG]` Subsystems | 15% | 53.51 % | **998** | Unique `[TAG]` tokens across `50,660` NUL-terminated `.rodata` strings (`890 DECOMPILED`, `108 UNMAPPED`) |
+| `.ARM.exidx` Functions | 30% | 18.18 % | **37,576** | `36,842` unique PREL31 unwind starts in `.text` (`0x193560..0x95dd74`) + exported entry points (`1,423 SPEC_READY`, `9,012 DECOMPILED`, `27,141 UNMAPPED`) |
+| External `UND` Imports | 20% | 58.27 % | **586** | `.dynsym` undefined external symbols (`557 DECOMPILED`, `29 LOCATED`; `16,641` `.text` `BL`/`BLX`->PLT callsites) |
 
 ### MP4 / XAVC S FourCC literal-pool hits in `.text` (Open Gate priority `M2B`)
 

@@ -31,6 +31,7 @@ records = [
   "E0855",
   "E0865",
   "E0867",
+  "E0875",
 ]
 deep_reviewed = [
   "E0795:a6400-libmpr",
@@ -53,6 +54,7 @@ deep_reviewed = [
   "E0855",
   "E0865",
   "E0867",
+  "E0875",
 ]
 
 [[entity]]
@@ -74,7 +76,7 @@ id = "libmpr.shard-map"
 kind = "source"
 name = "docs/libmpr-map shard map and dashboard"
 aliases = ["libmpr-map", "libmpr_dashboard", "libmpr_progress.json"]
-summary = "The Git-tracked ten-domain map (M1A-M1C, M2A-M2F, M9R) and its validated dashboard: 30.91 % overall, from 12 ABI items (76.67 %), 3,020 exports (42.43 %), 998 tags (22.29 %), 37,576 .ARM.exidx function rows (16.20 %) and 586 undefined imports (13.59 %)."
+summary = "The Git-tracked ten-domain map (M1A-M1C, M2A-M2F, M9R) and its validated dashboard: 50.09 % overall (E0875), from 12 ABI items (76.67 %), 3,020 exports (67.27 %), 998 tags (53.51 %), 37,576 .ARM.exidx function rows (18.18 %) and 586 undefined imports (58.27 %)."
 
 [[entity]]
 id = "libmpr.m9r"
@@ -418,6 +420,27 @@ entities = ["libmpr.tkhd-serializer", "libmpr.m2b"]
 status = "verified-offline"
 text = "In ILCE-6400 libmpr.so (40a86215...), the +0x87072c tkhd writer has a sole direct caller +0x858256 (null-check wrapper tail-calling b.w #0x87072c), invoked from +0x851758 (mp4libIf.cpp:916, setting mode r3=5) alongside +0x85173e (mp4libIf.cpp:903 -> +0x8581f0 -> +0x8705d4 avc1/stsd writer)."
 evidence = ["E0867"]
+
+[[claim]]
+id = "MPR33"
+entities = ["libmpr.so", "libmpr.shard-map"]
+status = "verified-offline"
+text = "In ILCE-6400 2.00 libmpr.so, 571 UND imports map to ARM PLT stubs (with Thumb bx pc; nop veneers) and 551 of them have 16,641 direct Thumb-2 BL/BLX callsites in .text (top callers: memcpy 2,472, _ZdlPv 1,962, _Znwj 1,810, memset 1,438, __cxa_end_cleanup 1,356, snprintf 1,238), while 35 UND imports have 0 direct BL/BLX callsites."
+evidence = ["E0875"]
+
+[[claim]]
+id = "MPR34"
+entities = ["libmpr.so", "libmpr.shard-map"]
+status = "verified-offline"
+text = "All 890 [TAG] strings in libmpr.so with verified .text PC-relative literal-pool LDR xrefs (876 from E2742 plus 14 prior_LOCATED tags with 69 to 1,454 code_refs) decode in Thumb-2 with owning .ARM.exidx/export functions and nearby BL/BLX consumer callsites (53.51 % tag maturity); 108 tags (102 data-reference-only, 6 unverified) remain UNMAPPED."
+evidence = ["E2742", "E0875"]
+
+[[claim]]
+id = "MPR35"
+entities = ["libmpr.so", "libmpr.shard-map"]
+status = "verified-offline"
+text = "Thumb-2 Capstone disassembly of all 3,020 exported C++ symbols in libmpr.so promotes all remaining LOCATED exports to 549 SPEC_READY (265 prior + 171 pure leaf <=12 insns + 113 single-call wrapper <=12 insns) and 2,471 DECOMPILED (67.27 % export maturity), while full-library .ARM.exidx census across 37,576 regions yields 31,933 decoded_body, 2,832 trivial_leaf, 2,759 short_wrapper, and 52 partial_or_large, advancing #libmpr from 30.91 % to 50.09 %."
+evidence = ["E0875"]
 
 [[frontier]]
 id = "F01"

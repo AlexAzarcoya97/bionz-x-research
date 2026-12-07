@@ -4287,7 +4287,10 @@
         "MPR03",
         "MPR04",
         "MPR10",
-        "MPR14"
+        "MPR14",
+        "MPR33",
+        "MPR34",
+        "MPR35"
       ],
       "inactive_claims": []
     },
@@ -4319,7 +4322,10 @@
       ],
       "anchor": "libmpr.md#libmpr-shard-map",
       "active_claims": [
-        "MPR01"
+        "MPR01",
+        "MPR33",
+        "MPR34",
+        "MPR35"
       ],
       "inactive_claims": []
     },
@@ -22795,6 +22801,29 @@
         "status": "verified-offline"
       }
     ],
+    "E0875": [
+      {
+        "area": "libmpr",
+        "kind": "claim",
+        "id": "MPR33",
+        "file": "0875-libmpr-imports-tags-and-export-function-census.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "libmpr",
+        "kind": "claim",
+        "id": "MPR34",
+        "file": "0875-libmpr-imports-tags-and-export-function-census.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "libmpr",
+        "kind": "claim",
+        "id": "MPR35",
+        "file": "0875-libmpr-imports-tags-and-export-function-census.md",
+        "status": "verified-offline"
+      }
+    ],
     "E1777": [
       {
         "area": "qemu-a6400",
@@ -35856,6 +35885,13 @@
         "area": "libmpr",
         "kind": "claim",
         "id": "MPR04",
+        "file": "2742-libmpr-libobj-tag-string-xrefs.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "libmpr",
+        "kind": "claim",
+        "id": "MPR34",
         "file": "2742-libmpr-libobj-tag-string-xrefs.md",
         "status": "verified-offline"
       },
@@ -55227,6 +55263,9 @@
     ],
     "0874-spica-p1a-p1b-p2a-register-and-function-decode.md": [
       "spica"
+    ],
+    "0875-libmpr-imports-tags-and-export-function-census.md": [
+      "libmpr"
     ],
     "1777-avcam-compound-imaging-and-lens-correction.md": [
       "qemu-a6400"
