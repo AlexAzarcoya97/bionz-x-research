@@ -1,13 +1,4 @@
----
-name: ilce7c-fast-dev
-description: >-
-  Fast build, flash, hot-reload, and hardware-test workflow for Sony ILCE-7C FW 2.03
-  (a7c_203) Mod Loader v2 and SMOD v2 mods. Activate when iterating on, flashing, or
-  testing mods on a physical ILCE-7C FW 2.03 to minimize Senser transfers, USB
-  re-enumerations, and camera power cycles.
----
-
-# Fast `ILCE-7C` FW 2.03 Dev & Test Workflow
+# ILCE-7C FW 2.03 fast dev workflow
 
 Use this workflow when developing, flashing, or testing Mod Loader v2 (`mlv2`) and
 SMOD v2 mods on a physical `ILCE-7C` FW 2.03 (`a7c_203`).
