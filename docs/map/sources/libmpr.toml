@@ -9,6 +9,7 @@ scope = """
 The ILCE-6400 firmware 2.00 libmpr.so shared library as a subject: its build identity and ELF shape, the tracked ten-shard map and its maturity, the dynamic-linking tables and import providers, the OSAL/UIPC, FeaIf/FeaCore and WFS/MprFileIf contracts, the internal function-row grading, the im.elf process lookup scope, and the user-space MP4/tkhd geometry gates and writers. Covers the updater nflasha15 build (40a86215...) and, where a cited record translates it, the captured camera build (bb31351c...). Not covered: libObj.so analysis (see l3-userspace), av-cam.bin or kernel-side behaviour, physical recording outcomes, the encoder implementation itself, and any libmpr.so build other than those two."""
 evidence_span = "see record index"
 reviewed = "2026-12-06"
+note = "E2756 (libmpr/libObj [TAG] data tables, upstream PR #1267) is excluded from records: the backlog's Active upstream PRs line (docs/mass_research_backlog.md:43) names it, but no E2756 record file exists under docs/evidence in this checkout, so there is nothing to read or cite."
 records = [
   "E0795:a6400-libmpr",
   "E0803",
@@ -83,7 +84,7 @@ id = "libmpr.m1c"
 kind = "problem"
 name = "M1C storage, WFS file access and DFB/CPR buffers shard"
 aliases = ["M1C", "storage_wfs_buffers"]
-summary = "The storage shard: 120 function rows, 124 exports, 178 imports and the wfs-fsys-io-contract item, 33.71 %. It is the largest import consumer in the library and the home of the MprFileIf/MMgr routing."
+summary = "The storage shard: 120 function rows, 124 exports, 178 imports and the wfs-fsys-io-contract item, 33.71 %. It is the largest classified (non-residue) import consumer and the home of the MprFileIf/MMgr routing."
 
 [[entity]]
 id = "libmpr.m2c"
@@ -187,7 +188,7 @@ evidence = ["E2741", "E2742", "E2746", "E2747"]
 id = "MPR02"
 entities = ["libmpr.so", "libmpr.abi-tables"]
 status = "verified-offline"
-text = "Every init, fini and PLT/GOT table word of libmpr.so is enumerated: DT_INIT is .init 0x1919b9, DT_INIT_ARRAY has 711 words and DT_FINI_ARRAY one, every array word has exactly one R_ARM_RELATIVE relocation to a Thumb function start, and 59 init/fini entry points are not map-index rows. The .rel.plt table has 571 R_ARM_JUMP_SLOT slots (DT_PLTGOT 0xc08750, slot n at +12+4n, every slot loaded by PLT entry n and initially holding PLT0 0x1919c4) plus 48 Thumb bx-pc veneers, and the updater 2.00 loader's call_init order replays over both tables."
+text = "Every init, fini and PLT/GOT table word of libmpr.so is enumerated: DT_INIT is .init 0x1919b9, DT_INIT_ARRAY has 711 words and DT_FINI_ARRAY one, every array word has exactly one R_ARM_RELATIVE relocation to a Thumb function start, and 5 libmpr.so init/fini entry points are not map-index rows (the 59 entry points E2746 reports also cover libObj.so). The .rel.plt table has 571 R_ARM_JUMP_SLOT slots (DT_PLTGOT 0xc08750, slot n at +12+4n, every slot loaded by PLT entry n and initially holding PLT0 0x1919c4) plus 48 Thumb bx-pc veneers, and the updater 2.00 loader's call_init order replays over both tables."
 evidence = ["E2746"]
 
 [[claim]]
@@ -201,7 +202,7 @@ evidence = ["E2741", "E2746", "E2752"]
 id = "MPR04"
 entities = ["libmpr.so", "libmpr.tag-strings"]
 status = "verified-offline"
-text = "998 [TAG] tokens are indexed for libmpr.so. A capstone flow-following pass finds verified code references for 876 of the 984 UNMAPPED tokens through 8,411 Thumb LDR loads of R_ARM_RELATIVE literal words, raising the tag metric from 0.35 % to 22.29 %; 102 tokens keep only relocated data pointers and 6 have code candidates that flow decoding does not reach. A located string is not a decoded behaviour."
+text = "998 [TAG] tokens are indexed for libmpr.so. A capstone flow-following pass finds verified code references for 876 of the 984 UNMAPPED tokens; those newly located tags account for 3,625 distinct verified sites, in 1,575 functions and 118 exported symbols, while 8,411 is the total verified-site count for the whole pass (Thumb LDR loads of R_ARM_RELATIVE literal words). The tag metric rises from 0.35 % to 22.29 %; 102 tokens keep only relocated data pointers and 6 have code candidates that flow decoding does not reach. A located string is not a decoded behaviour."
 evidence = ["E2742"]
 
 [[claim]]
