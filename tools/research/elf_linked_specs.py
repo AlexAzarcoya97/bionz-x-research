@@ -1552,7 +1552,8 @@ def apply(records: list[dict], map_dir: Path, database: Path) -> dict[str, dict]
         for item in shard["exports"]:
             states_at.setdefault(item["vaddr"], set()).add(item["state"])
         settled = shard["functions"]["located"] == sum(
-            1 for states in states_at.values() if states == {"LOCATED"})
+            1 for states in states_at.values() if states == {"LOCATED"}) + (
+            specs.entry_witness_rows(map_dir)[domain])   # E2757 internal rows
         moved: dict[str, set] = {STATE_SPEC: set(), STATE_DECOMPILED: set()}
         items = 0
         for item in shard["exports"]:
@@ -2235,7 +2236,9 @@ def apply_internal(map_dir: Path, database: Path) -> dict[str, dict]:
         moved_d, moved_s = graded[domain]["D"], graded[domain]["S"]
         before = unnamed[domain] - e2745[domain]
         after = before - moved_d - moved_s
-        if block["unmapped"] in (after, after - tail[domain]):   # after E2751 (and E2753)
+        located = specs.entry_witness_rows(map_dir)
+        if block["unmapped"] in (after, after - tail[domain],     # after E2751 (and E2753)
+                                 after - tail[domain] - located[domain]):   # (and E2757)
             report[domain] = {"decompiled": 0, "spec_ready": 0}
             continue
         if block["unmapped"] != before:
@@ -2345,7 +2348,8 @@ def check_internal_shards(map_dir: Path, index: dict, lines: list[list]) -> None
         shard = json.loads(path.read_text(encoding="utf-8"))
         domain = shard["domain"]
         if domain in graded:
-            want = index["internal_rows"] - e2745[domain] - graded[domain] - tail[domain]
+            want = (index["internal_rows"] - e2745[domain] - graded[domain] - tail[domain]
+                    - specs.entry_witness_rows(map_dir)[domain])
             if shard["functions"]["unmapped"] != want:
                 raise SystemExit(f"{domain}: unmapped {shard['functions']['unmapped']}, "
                                  f"expected {want}")

@@ -792,6 +792,7 @@
         "C1252",
         "C1254",
         "C1255",
+        "C1257",
         "C8503",
         "C8501",
         "C8502",
@@ -3178,7 +3179,8 @@
         "C1249",
         "C1251",
         "C1252",
-        "C1253"
+        "C1253",
+        "C1257"
       ],
       "inactive_claims": []
     },
@@ -31869,6 +31871,13 @@
         "id": "C1242",
         "file": "2742-libmpr-libobj-tag-string-xrefs.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "l3-userspace",
+        "kind": "claim",
+        "id": "C1257",
+        "file": "2742-libmpr-libobj-tag-string-xrefs.md",
+        "status": "verified-offline"
       }
     ],
     "E2743": [
@@ -31915,6 +31924,13 @@
         "area": "l3-userspace",
         "kind": "claim",
         "id": "C1254",
+        "file": "2745-libmpr-libobj-internal-leaf-and-call-dag-function-contracts.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "l3-userspace",
+        "kind": "claim",
+        "id": "C1257",
         "file": "2745-libmpr-libobj-internal-leaf-and-call-dag-function-contracts.md",
         "status": "verified-offline"
       }
@@ -31997,6 +32013,13 @@
         "id": "C1254",
         "file": "2751-libmpr-libobj-linked-internal-row-replay.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "l3-userspace",
+        "kind": "claim",
+        "id": "C1257",
+        "file": "2751-libmpr-libobj-linked-internal-row-replay.md",
+        "status": "verified-offline"
       }
     ],
     "E2752": [
@@ -32029,6 +32052,13 @@
         "id": "C1254",
         "file": "2753-libmpr-tail-branch-entry-witnesses.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "l3-userspace",
+        "kind": "claim",
+        "id": "C1257",
+        "file": "2753-libmpr-tail-branch-entry-witnesses.md",
+        "status": "verified-offline"
       }
     ],
     "E2754": [
@@ -32036,6 +32066,13 @@
         "area": "l3-userspace",
         "kind": "claim",
         "id": "C1254",
+        "file": "2754-libobj-tail-branch-entry-witnesses.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "l3-userspace",
+        "kind": "claim",
+        "id": "C1257",
         "file": "2754-libobj-tail-branch-entry-witnesses.md",
         "status": "verified-offline"
       }
@@ -32046,6 +32083,15 @@
         "kind": "claim",
         "id": "C1255",
         "file": "2755-viewunified2-im-elf-process-scope-import-providers.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2757": [
+      {
+        "area": "l3-userspace",
+        "kind": "claim",
+        "id": "C1257",
+        "file": "2757-libmpr-libobj-entry-witnessed-internal-rows-located.md",
         "status": "verified-offline"
       }
     ],
@@ -52714,6 +52760,9 @@
       "l3-userspace"
     ],
     "2755-viewunified2-im-elf-process-scope-import-providers.md": [
+      "l3-userspace"
+    ],
+    "2757-libmpr-libobj-entry-witnessed-internal-rows-located.md": [
       "l3-userspace"
     ],
     "2760-wifisync-power-save-suspend-dead-wifi-chip-and-pre-suspend-teardown.md": [

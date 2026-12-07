@@ -680,6 +680,14 @@ TAIL_WITNESS_SHA256 = {
     "libmpr": "74953cab22b15d2f7f025578039c6be1fff632a545a39d80edd8cf8843ec4c60",
     "libobj": "1cc0ad94d2a8e888de6e5a84491337a9b9b08f2f9814413cacc855d5c649268c",
 }
+#: Ledger of the E2757 entry-witness rows (``elf_entry_witness_located``): internal rows
+#: counted out of ``unmapped`` into ``located`` after the E2753 rows.
+ENTRY_WITNESS_LEDGER = "entry-witness-located.jsonl"
+#: SHA-256 (LF line ends) of each tracked E2757 ledger, by library.
+ENTRY_WITNESS_SHA256 = {
+    "libmpr": "6cc4b69d3e30e0acb261eef92ee067ee464c66c5b5c1bd18404836b362659ba0",
+    "libobj": "8e7df8b14ef6f56414a8f40c6b543da642242cd40ae90032b730b1caf55bc9b9",
+}
 #: Short on purpose: it is repeated on every ledger line (tracked files stay under 2 MiB).
 INTERNAL_METHOD = "E1966 leaf method from the row entry, Unicorn replay of the original bytes"
 #: Code addresses written in repository text: ``0x`` and 1-8 hex digits, a bare
@@ -1007,6 +1015,27 @@ def tail_witness_rows(map_dir: Path, pins: dict[str, str] | None = None) -> Coun
     return rows
 
 
+def entry_witness_rows(map_dir: Path, pins: dict[str, str] | None = None) -> Counter:
+    """Rows per shard that E2757 counts out of ``unmapped`` into ``located``.
+
+    Read from ``ENTRY_WITNESS_LEDGER``; empty when the map has none. The ledger must hash
+    (LF line ends) to a pinned SHA-256 (``ENTRY_WITNESS_SHA256``, or ``pins``); any other
+    file is refused. Its first line is a header; each later line is ``[va, witness, shard]``.
+    """
+    rows: Counter = Counter()
+    path = Path(map_dir) / ENTRY_WITNESS_LEDGER
+    if not path.is_file():
+        return rows
+    raw = path.read_bytes()
+    digest = hashlib.sha256(raw.replace(b"\r\n", b"\n")).hexdigest()
+    if digest not in set((ENTRY_WITNESS_SHA256 if pins is None else pins).values()):
+        raise SystemExit(f"{path}: SHA-256 {digest} is not a pinned E2757 ledger")
+    for text in raw.decode("utf-8").splitlines()[1:]:
+        if text.strip():
+            rows[json.loads(text)[2]] += 1
+    return rows
+
+
 def apply_internal(map_dir: Path, database: Path,
                    linked_pins: dict[str, str] | None = None,
                    tail_pins: dict[str, str] | None = None) -> dict[str, dict]:
@@ -1043,6 +1072,9 @@ def apply_internal(map_dir: Path, database: Path,
             moved = 0
         elif later[domain] and tail[domain] and block["unmapped"] == after_e2751 - tail[domain]:
             moved = 0           # after E2753 as well
+        elif later[domain] and tail[domain] and block["unmapped"] == (
+                after_e2751 - tail[domain] - entry_witness_rows(map_dir)[domain]):
+            moved = 0           # after E2757 as well
         elif target <= block["unmapped"] <= unnamed[domain]:
             moved = block["unmapped"] - target
         else:
