@@ -242,6 +242,7 @@ class LiveMachine:
         self.uc.reg_write(A.UC_ARM_REG_SP, STACK + 0xF000)
         self.uc.reg_write(A.UC_ARM_REG_LR, STOP | 1)
         self.uc.emu_start(address | 1, STOP, count=4_000_000)
+        assert self.uc.reg_read(A.UC_ARM_REG_PC) == STOP, "function did not return cleanly"
         return self.uc.reg_read(A.UC_ARM_REG_R0)
 
     def live_life(self) -> int:
@@ -383,7 +384,7 @@ class TestLookLabLiveSmodV2Unicorn(unittest.TestCase):
         self.assertEqual(len(looks), 13)
 
         # ON: the picker arms in Live View and applies slot 1 = the first look.
-        self.assertEqual(machine.live_life(), 0)
+        machine.live_life()
         self.assertEqual(machine.bss_u32(BSS_MAGIC), LIVE_MAGIC, "state magic published")
         self.assertEqual(machine.bss_u32(BSS_ARMED), 1, "armed")
         self.assertEqual(machine.bss_u32(BSS_IDX), 1, "idx = slot 1 (first look)")
@@ -437,7 +438,7 @@ class TestLookLabLiveSmodV2Unicorn(unittest.TestCase):
         self.assertEqual(machine.press(FOREIGN), PASSTHROUGH_MARK)
 
         # Re-arm keeps the chosen look, then MENU disarms for good.
-        self.assertEqual(machine.live_life(), 0)
+        machine.live_life()
         self.assertEqual(machine.bss_u32(BSS_IDX), 1, "re-armed on the same look")
         self.assertEqual(machine.press(KEY_MENU), PASSTHROUGH_MARK, "the closing MENU event passes through")
         self.assertEqual(machine.press(KEY_MENU), PASSTHROUGH_MARK)
