@@ -955,7 +955,9 @@
         "DMM11",
         "DMM16",
         "DMM17",
-        "DMM18"
+        "DMM18",
+        "DMM28",
+        "DMM29"
       ],
       "inactive_claims": [
         "DMM05"
@@ -1009,7 +1011,8 @@
         "DMM10",
         "DMM12",
         "DMM19",
-        "DMM23"
+        "DMM23",
+        "DMM27"
       ],
       "inactive_claims": []
     },
@@ -1030,7 +1033,8 @@
         "DMM06",
         "DMM12",
         "DMM16",
-        "DMM17"
+        "DMM17",
+        "DMM27"
       ],
       "inactive_claims": [
         "DMM05"
@@ -1068,7 +1072,8 @@
         "DMM23",
         "DMM24",
         "DMM25",
-        "DMM26"
+        "DMM26",
+        "DMM28"
       ],
       "inactive_claims": []
     },
@@ -1106,7 +1111,8 @@
         "DMM04",
         "DMM06",
         "DMM12",
-        "DMM18"
+        "DMM18",
+        "DMM27"
       ],
       "inactive_claims": []
     },
@@ -1124,7 +1130,8 @@
       "anchor": "dmm-idt.md#dmm-idt-cam",
       "active_claims": [
         "DMM14",
-        "DMM22"
+        "DMM22",
+        "DMM29"
       ],
       "inactive_claims": []
     },
@@ -20417,6 +20424,13 @@
       },
       {
         "area": "dmm-idt",
+        "kind": "claim",
+        "id": "DMM29",
+        "file": "0795-ilce-7m3-live-view-prerequisites-dfe-lp-idt-thermistor.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "dmm-idt",
         "kind": "frontier",
         "id": "F02",
         "file": "0795-ilce-7m3-live-view-prerequisites-dfe-lp-idt-thermistor.md"
@@ -22447,6 +22461,35 @@
         "kind": "frontier",
         "id": "F05",
         "file": "0865-libmpr-tkhd-clip-close-writer-enc-start-trace-and-a7c-m2d.md"
+      }
+    ],
+    "E0866": [
+      {
+        "area": "dmm-idt",
+        "kind": "claim",
+        "id": "DMM27",
+        "file": "0866-dmm-live-proc-udm-extents-margins-and-d1c-d2c-decode.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "dmm-idt",
+        "kind": "claim",
+        "id": "DMM28",
+        "file": "0866-dmm-live-proc-udm-extents-margins-and-d1c-d2c-decode.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "dmm-idt",
+        "kind": "claim",
+        "id": "DMM29",
+        "file": "0866-dmm-live-proc-udm-extents-margins-and-d1c-d2c-decode.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "dmm-idt",
+        "kind": "frontier",
+        "id": "F03",
+        "file": "0866-dmm-live-proc-udm-extents-margins-and-d1c-d2c-decode.md"
       }
     ],
     "E1777": [
@@ -54854,6 +54897,9 @@
     ],
     "0865-libmpr-tkhd-clip-close-writer-enc-start-trace-and-a7c-m2d.md": [
       "libmpr"
+    ],
+    "0866-dmm-live-proc-udm-extents-margins-and-d1c-d2c-decode.md": [
+      "dmm-idt"
     ],
     "1777-avcam-compound-imaging-and-lens-correction.md": [
       "qemu-a6400"

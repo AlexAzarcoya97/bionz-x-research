@@ -49,6 +49,7 @@ records = [
   "E0849",
   "E0852",
   "E0864",
+  "E0866",
   "E9006",
   "external-a6000-emulator/*",
 ]
@@ -66,6 +67,7 @@ deep_reviewed = [
   "E0849",
   "E0852",
   "E0864",
+  "E0866",
   "E9006",
 ]
 not_covered = """
@@ -379,6 +381,27 @@ status = "verified-offline"
 text = "On sony-a7c 2.03 [VPH] ch51 shooting live view (en144=0x1000233), AllocNew 0x63986b44 hits 188 times (164 for 0x000e0b00, 84 from sds_face_alloc 0x6396ff2a) with 0 sds_face_err hits and 0 LOGB ERR_DMM 0xe0b00 lines; healthy sony-a6400 live view likewise hits AllocNew(0x000e0b00) 110 times in 6.524 s."
 evidence = ["E0864"]
 
+[[claim]]
+id = "DMM27"
+entities = ["dmm.proc-udm", "dmm.pool", "dmm.rule"]
+status = "verified-offline"
+text = "Reading /proc/udm/dmm_info, dmm_rule, and dmm_extents from live QEMU snap-media-ready (-M sony-a6400 idle live view, rule [0000]) observes 326 total rows across 25 root extents: root 0004 (0x10000000, 64 MiB) has 60.87 MiB allocated / 3.12 MiB free split; root 0005 (0x14000000, 96 MiB) has 88.85 MiB allocated / 5.32 MiB free split; root 0008 (0x20200000, 60 MiB) has 59.44 MiB allocated / 0.56 MiB free split; root 0015 (0x3e000000, 32 MiB) has 11.81 MiB allocated / 20.01 MiB free split; and root 0003 (96 MiB) / root 0013 (384 MiB) remain unsplit."
+evidence = ["E0866"]
+
+[[claim]]
+id = "DMM28"
+entities = ["dmm.ko", "dmm.unit"]
+status = "verified-offline"
+text = "Capstone disassembly of dmm.ko .text decodes dmm_unit_ctrl_MakeHandle (0x94c8) packing bits[9:0]=idx[9:0], bit[15]=idx[10], bits[14:10]=gen[4:0] (verifying 0x0417 -> idx=23,gen=1; 0x08cd -> idx=205,gen=2; 0x08d0 -> idx=208,gen=2; 0x041c/0x0420 -> idx=28/32,gen=1) and dmm_unit_ctrl_Open (0x88e8) validating [unit+0xb23]==gen and emitting (base+off, size) extent pairs."
+evidence = ["E0866"]
+
+[[claim]]
+id = "DMM29"
+entities = ["dmm.idt-cam", "dmm.ko"]
+status = "verified-offline"
+text = "E0795:ilce-7m3 run36 vs run37 proves the DFE Denali low-power handshake (0x637A75B8 -> pollingWait_Denali_060 0x637A68C4, cleared by dfe-ddr-lp=on) and sabin/idt_cam.bin PA 0x20152000 preload (IDT : Init NG) are independent prerequisites with no shared hardware gate."
+evidence = ["E0795:ilce-7m3", "E0866"]
+
 # --------------------------------------------------------------- frontier
 
 [[frontier]]
@@ -402,11 +425,11 @@ read_in_result = "Consumer and causal chain closed for sony-a7m3; sony-a7c shoot
 [[frontier]]
 id = "F03"
 title = "Pool sizing for Open Gate/10-bit frames, RAM apps and native UVC buffers"
-state = "open"
+state = "in-progress"
 entities = ["dmm.pool", "dmm.config", "dmm.rule"]
-evidence = ["E0146", "E0147", "E0148", "E0852"]
-next = "Measure the rule-5 pool (root 0005 at 0x14000000, 96 MiB) and the 0x20200000 parent on the a6400 with /proc/udm/dmm_extents before and after SetAllocRule(5), list which extents the 10-bit/Open Gate still path and an external RAM app would need, and check the backlog F03 memory-floor question against real pool sizes instead of assumed ones. This is candidate work only: allocate and free inside the E0148 /tmp_bt sequence, and do not treat a larger DmmConfig unit as an authorised firmware change."
-read_in_result = "Free/used extents per rule, the largest contiguous free extent, and whether a RAM app can be satisfied from an existing unit without reconfiguring DmmConfig.bin."
+evidence = ["E0146", "E0147", "E0148", "E0852", "E0866"]
+next = "E0866 measures live QEMU /proc/udm/dmm_extents occupancy in idle live view (root 0004 3.12 MiB free, root 0005 5.32 MiB free, root 0008 0.56 MiB free, root 0015 20.01 MiB free). Remaining: physical camera SetAllocRule(5) and active Open Gate / 10-bit / UVC free-margin readback under real services (candidate work only)."
+read_in_result = "Live QEMU Rule-0 occupancy measured (E0866); physical camera Rule-5 active-service headroom remains open."
 
 # ----------------------------------------------------------------- hazards
 
