@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "domain": "D1A",
+  "slug": "idt_header_directory",
+  "title": "IDT header directory",
+  "phase": 1,
+  "owner": "unassigned",
+  "status": "seeded",
+  "scope_open": false,
+  "item_set_complete": false,
+  "denominators": {
+    "directory_entries": 68,
+    "directory_used": 37
+  },
+  "items": [
+    {
+      "id": "idt-load-pa",
+      "state": "LOCATED",
+      "kind": "load_address",
+      "address": "0x20152000",
+      "evidence": [
+        "E0795:ilce-7m3"
+      ],
+      "goal": "Confirm the load address and mapping window of idt_cam.bin in the a6400 recipe.",
+      "note": "E0795 pins PA 0x20152000 for the 7M3 boot; the a6400 recipe reuses the module."
+    },
+    {
+      "id": "idt-header-words",
+      "state": "UNMAPPED",
+      "kind": "file_offset",
+      "offset": "0x0",
+      "size": "0x80",
+      "evidence": [
+        "E0795:ilce-7m3"
+      ],
+      "goal": "Name the 32 header words (size at +0x18, directory at +0x1c) and their mode meaning.",
+      "note": "Measured header extent; the index export records the raw words."
+    },
+    {
+      "id": "idt-section-directory",
+      "state": "UNMAPPED",
+      "kind": "file_offset",
+      "offset": "0x2b080",
+      "entries": 68,
+      "evidence": [
+        "E0795:ilce-7m3"
+      ],
+      "goal": "Identify what each of the 68 directory slots (37 non-zero) points at and how sections load.",
+      "note": "Offsets are 0x80-aligned and precede the directory; no section has a name yet."
+    }
+  ],
+  "summary": {
+    "total": 3,
+    "unmapped": 2,
+    "located": 1,
+    "decompiled": 0,
+    "spec_ready": 0
+  }
+}

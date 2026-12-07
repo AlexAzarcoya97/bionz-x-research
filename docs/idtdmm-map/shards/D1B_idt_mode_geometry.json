@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "domain": "D1B",
+  "slug": "idt_mode_geometry",
+  "title": "IDT mode and scanout geometry",
+  "phase": 1,
+  "owner": "unassigned",
+  "status": "seeded",
+  "scope_open": false,
+  "item_set_complete": false,
+  "denominators": {
+    "header_words": 32
+  },
+  "items": [
+    {
+      "id": "rcraw-page",
+      "state": "LOCATED",
+      "kind": "mmio_page",
+      "address": "0xF3030000",
+      "evidence": [
+        "E0796"
+      ],
+      "goal": "Model the RCRAW/IDT page rule and its readable registers.",
+      "note": "7M3 boot writes a buffer address and reads it back; the page rule must allow read-back."
+    },
+    {
+      "id": "rcraw-idt-register",
+      "state": "LOCATED",
+      "kind": "mmio_register",
+      "address": "0xF30317C4",
+      "evidence": [
+        "E0796"
+      ],
+      "goal": "Define the write/read contract of the IDT buffer-address register.",
+      "note": "Write-only in the 6400-derived page rule; read-back returned 0 in E0796."
+    },
+    {
+      "id": "vph-ch51-buffers",
+      "state": "LOCATED",
+      "kind": "buffer_geometry",
+      "addresses": [
+        "0x14E90000",
+        "0x14FBC000"
+      ],
+      "size": "0x12C000",
+      "evidence": [
+        "E0796"
+      ],
+      "goal": "Derive the YUV layer geometry and buffer layout behind VPH channel 51.",
+      "note": "Extents 0038/0039 under root 0005, type 0x3A (E0796)."
+    }
+  ],
+  "summary": {
+    "total": 3,
+    "unmapped": 0,
+    "located": 3,
+    "decompiled": 0,
+    "spec_ready": 0
+  }
+}

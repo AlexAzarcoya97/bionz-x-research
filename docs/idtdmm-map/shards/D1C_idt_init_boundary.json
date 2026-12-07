@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "domain": "D1C",
+  "slug": "idt_init_boundary",
+  "title": "IDT init and DFE boundary (scope open)",
+  "phase": 1,
+  "owner": "unassigned",
+  "status": "seeded",
+  "scope_open": true,
+  "item_set_complete": false,
+  "denominators": {},
+  "items": [
+    {
+      "id": "idt-init-vs-dfe",
+      "state": "UNMAPPED",
+      "kind": "boundary",
+      "evidence": [
+        "E0795:ilce-7m3"
+      ],
+      "goal": "Decide whether the IDT init failure and the DFE low-power handshake share a prerequisite or are independent.",
+      "note": "Scope is deliberately open: no record pins an address for this boundary yet."
+    }
+  ],
+  "summary": {
+    "total": 1,
+    "unmapped": 1,
+    "located": 0,
+    "decompiled": 0,
+    "spec_ready": 0
+  }
+}

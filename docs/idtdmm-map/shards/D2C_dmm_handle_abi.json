@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "domain": "D2C",
+  "slug": "dmm_handle_abi",
+  "title": "DMM handle and service ABI",
+  "phase": 2,
+  "owner": "unassigned",
+  "status": "seeded",
+  "scope_open": true,
+  "item_set_complete": false,
+  "denominators": {
+    "unit_rows": 592
+  },
+  "items": [
+    {
+      "id": "handle-0x280",
+      "state": "LOCATED",
+      "kind": "handle",
+      "unit": "0x280",
+      "handle": "0x0417",
+      "evidence": [
+        "E0047"
+      ],
+      "goal": "Confirm the MakeHandle generation bits and record selection for 0x280.",
+      "note": "Two records exist; original code selects index 23 and skips inactive index 8 (E0047)."
+    },
+    {
+      "id": "handle-0x274",
+      "state": "LOCATED",
+      "kind": "handle",
+      "unit": "0x274",
+      "handle": "0x08cd",
+      "evidence": [
+        "E0148"
+      ],
+      "goal": "Confirm the 0x274 handle and its rule-5 lifetime.",
+      "note": "Allocated under rule 5; PA 0x14000000, 256 KiB (E0148)."
+    },
+    {
+      "id": "handle-0x276",
+      "state": "LOCATED",
+      "kind": "handle",
+      "unit": "0x276",
+      "handle": "0x08d0",
+      "evidence": [
+        "E0148"
+      ],
+      "goal": "Confirm the 0x276 handle and its rule-5 lifetime.",
+      "note": "Allocated under rule 5; PA 0x14300000, 2 MiB (E0148)."
+    },
+    {
+      "id": "handle-0x4092e",
+      "state": "LOCATED",
+      "kind": "handle",
+      "unit": "0x4092e",
+      "handles": [
+        "0x041C",
+        "0x0420"
+      ],
+      "evidence": [
+        "E9006"
+      ],
+      "goal": "Confirm the OSD A/B handle pair and the open reply fields.",
+      "note": "Open returns (0, 0x23A80000, 0x96000, 0x041C) under captured-e0044-dmm (E9006)."
+    }
+  ],
+  "summary": {
+    "total": 4,
+    "unmapped": 0,
+    "located": 4,
+    "decompiled": 0,
+    "spec_ready": 0
+  }
+}
