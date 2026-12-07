@@ -959,7 +959,9 @@
         "DMM28",
         "DMM29",
         "DMM30",
-        "DMM33"
+        "DMM33",
+        "DMM37",
+        "DMM38"
       ],
       "inactive_claims": [
         "DMM05"
@@ -990,7 +992,8 @@
         "DMM20",
         "DMM23",
         "DMM30",
-        "DMM31"
+        "DMM31",
+        "DMM37"
       ],
       "inactive_claims": [
         "DMM05"
@@ -1044,7 +1047,8 @@
         "DMM17",
         "DMM27",
         "DMM30",
-        "DMM33"
+        "DMM33",
+        "DMM37"
       ],
       "inactive_claims": [
         "DMM05"
@@ -1086,7 +1090,8 @@
         "DMM28",
         "DMM31",
         "DMM32",
-        "DMM34"
+        "DMM34",
+        "DMM38"
       ],
       "inactive_claims": []
     },
@@ -1146,7 +1151,8 @@
         "DMM14",
         "DMM22",
         "DMM29",
-        "DMM35"
+        "DMM35",
+        "DMM36"
       ],
       "inactive_claims": []
     },
@@ -22673,6 +22679,35 @@
         "id": "DMM35",
         "file": "0871-dmm-avcam-allocnew-wrapper-census-and-d1a-d1b-idt-decode.md",
         "status": "verified-offline"
+      }
+    ],
+    "E0872": [
+      {
+        "area": "dmm-idt",
+        "kind": "claim",
+        "id": "DMM36",
+        "file": "0872-dmm-d1a-idt-consumer-d2a-parsers-and-userspace-unit-census.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "dmm-idt",
+        "kind": "claim",
+        "id": "DMM37",
+        "file": "0872-dmm-d1a-idt-consumer-d2a-parsers-and-userspace-unit-census.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "dmm-idt",
+        "kind": "claim",
+        "id": "DMM38",
+        "file": "0872-dmm-d1a-idt-consumer-d2a-parsers-and-userspace-unit-census.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "dmm-idt",
+        "kind": "frontier",
+        "id": "F03",
+        "file": "0872-dmm-d1a-idt-consumer-d2a-parsers-and-userspace-unit-census.md"
       }
     ],
     "E1777": [
@@ -55097,6 +55132,9 @@
       "dmm-idt"
     ],
     "0871-dmm-avcam-allocnew-wrapper-census-and-d1a-d1b-idt-decode.md": [
+      "dmm-idt"
+    ],
+    "0872-dmm-d1a-idt-consumer-d2a-parsers-and-userspace-unit-census.md": [
       "dmm-idt"
     ],
     "1777-avcam-compound-imaging-and-lens-correction.md": [

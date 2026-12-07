@@ -52,6 +52,7 @@ records = [
   "E0866",
   "E0870",
   "E0871",
+  "E0872",
   "E9006",
   "external-a6000-emulator/*",
 ]
@@ -72,6 +73,7 @@ deep_reviewed = [
   "E0866",
   "E0870",
   "E0871",
+  "E0872",
   "E9006",
 ]
 not_covered = """
@@ -448,6 +450,27 @@ status = "verified-offline"
 text = "Both ILCE-6400 2.00 and ILCE-7M3 4.04 av-cam.bin contain 9 0xF3030000 literals and 5 0xF30317C4 literals including str r0,[r3] write (0x63b3aa3e / 0x63b52d46) and ldr r3,[r3] read-back (0x63b37f46), advancing D1B to 3/3 DECOMPILED; IDT_Init check 0x63b41356..0x63b4138c calls validator 0x63b41270 on [r4]=0x20152000 and logs Init NG (0x63f774df / 0x63f86c06) on -1."
 evidence = ["E0871"]
 
+[[claim]]
+id = "DMM36"
+entities = ["dmm.idt-cam"]
+status = "verified-offline"
+text = "In ILCE-6400 2.00 av-cam.bin, 0x635dd834 is OSAL pa_to_va(pa); 0x63b4114c fetches idt_cam.bin PA via 0x635dd754(0x00fa0074), 0x63b41158 checks only word[0]&0xffff==0x003d, and 0x63b41270/0x63b41284 are the [IDT] TOP state-machine tables (0x63e3bfa0/0x64562c0c). Zero reads of +0x18 (0x2b190), +0x1c (0x2b080), or 0x20152000 exist in av-cam.bin or nflasha3_unpacked, keeping D1A idt-header-words and idt-section-directory LOCATED (1/3 DECOMPILED)."
+evidence = ["E0872"]
+
+[[claim]]
+id = "DMM37"
+entities = ["dmm.ko", "dmm.config", "dmm.rule"]
+status = "verified-offline"
+text = "ARM32 disassembly of ILCE-6400 2.00 dmm.ko decodes dmm_ext_tbl_Init (0xb8cc: up to 3 root + 0x400 80-byte extent headers terminated by word[2]==0xffffffff, 20-byte leaf rows), dmm_ext_tbl_InitExtra (0xbc60: IDs 0x3b6..0x3e7), dmm_unit_tbl_Init (0x9dc4: up to 0x400 8-byte unit rows + 0xffffffff-terminated extent lists), and 0xa658 (header[0x10+rule] activation & active_count quota check), promoting D2A to 20/20 DECOMPILED."
+evidence = ["E0872"]
+
+[[claim]]
+id = "DMM38"
+entities = ["dmm.ko", "dmm.unit"]
+status = "verified-offline"
+text = "Multi-consumer D2B census across dmm.ko (s_UnitInit 0xdb8 empty: 0 boot units; dmm_ctrl_PoweronUnitHdlr 0x5494 dynamic msg+0xe), 19 user-space .so libraries on OSAL queue 0x0061003c (31 D2B units), and av-cam.bin secondary DMM APIs (0x63940c50 AllocShare/Reuse wrapper & 0x63940dc8 AllocNewWait: 10 D2B units) resolves 41 distinct D2B units and promotes 35 LOCATED units to DECOMPILED (D2B: 97 DECOMPILED, 495 LOCATED, 0 UNMAPPED)."
+evidence = ["E0872"]
+
 # --------------------------------------------------------------- frontier
 
 [[frontier]]
@@ -473,9 +496,9 @@ id = "F03"
 title = "Pool sizing for Open Gate/10-bit frames, RAM apps and native UVC buffers"
 state = "in-progress"
 entities = ["dmm.pool", "dmm.config", "dmm.rule"]
-evidence = ["E0146", "E0147", "E0148", "E0852", "E0866", "E0870"]
-next = "E0866 and E0870 measure live QEMU /proc/udm/dmm_extents + dmm_units occupancy (55 active handles, 37 unit types) and classify all 592 DmmConfig.bin units (0 UNMAPPED). Remaining: physical camera SetAllocRule(5) and active Open Gate / 10-bit / UVC free-margin readback under real services (candidate work only)."
-read_in_result = "Live QEMU Rule-0 occupancy measured (E0866); physical camera Rule-5 active-service headroom remains open."
+evidence = ["E0146", "E0147", "E0148", "E0852", "E0866", "E0870", "E0872"]
+next = "E0866, E0870, and E0872 measure live QEMU /proc/udm/dmm_extents + dmm_units occupancy (55 active handles, 37 unit types), decode dmm.ko table parsers & header[0x10+rule] quota (D2A 20/20 DECOMPILED), and classify all 592 DmmConfig.bin units (97 DECOMPILED, 495 LOCATED, 0 UNMAPPED). Remaining: physical camera SetAllocRule(5) and active Open Gate / 10-bit / UVC free-margin readback under real services (candidate work only)."
+read_in_result = "Live QEMU Rule-0 occupancy measured (E0866), D2A 20/20 & D2B 97/592 decoded (E0872); physical camera Rule-5 active-service headroom remains open."
 
 # ----------------------------------------------------------------- hazards
 
