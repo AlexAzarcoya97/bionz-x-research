@@ -1,0 +1,361 @@
+# Knowledge-map source: DFE output path (ILCE-6400 2.00 av-cam.bin).
+# See docs/map/README.md for the schema. Claims cite evidence records; the record
+# index on the generated page is extracted from the files themselves.
+
+[meta]
+area = "dfeout"
+title = "DFE output path (ILCE-6400 2.00 av-cam.bin)"
+scope = """
+Static and replay-verified census of the ILCE-6400 2.00 av-cam.bin (16,674,456 B, SHA-256 90d515cf..., ORIL v4 at 0x635c6000) DFE sensor front-end and formatter output path (formatter -> Ofmt_OutSgc/Ofmt_Mwrap -> RdcW0/AIF -> IIF/MIF): the 9-shard 96.07% map (O1A-O2E, O9R), 592/592 register sites, 66/66 accessor functions, 28/29 pages, 460/477 strings, 13/21 SPEC_READY and 8/21 DECOMPILED contracts, objbase-replay/objbase-script origins, cross-body DfeTop/DrvSGC0/SyncSeq/SLVS-EC/RdcW0/SYSV pipeline, physical M-mode and bofwatch receipts, and the 3.93% open frontier (8 contracts, 0xfc0e1000, 17 strings). Not covered: av-cam.bin general module census (see avcam) or physical camera writes."""
+evidence_span = "see record index"
+reviewed = "2026-12-06"
+records = [
+  "E0757:dfe",
+  "E8100",
+  "E8101",
+  "E8102",
+  "E8103",
+  "E8104",
+  "E8105",
+  "E8106",
+  "E8107",
+  "E8108",
+  "E8109:o1b",
+  "E8109:o2e",
+  "E8125",
+  "E8126",
+  "E8127",
+  "E8128",
+  "E8129",
+  "E8130",
+  "E8131",
+  "E8135",
+  "E8136",
+  "E8137",
+  "E8138",
+  "E8139",
+  "E8140",
+  "E8141",
+  "E8142",
+  "E8143",
+  "E8144",
+  "E8145",
+  "E8146",
+  "E8147",
+  "E8148",
+  "E8149",
+  "E8150",
+  "E8151",
+  "E8152",
+  "E8153",
+  "E8154",
+  "E8155",
+  "E8156",
+  "E8157",
+  "E8158",
+]
+deep_reviewed = [
+  "E0757:dfe",
+  "E8100",
+  "E8101",
+  "E8102",
+  "E8103",
+  "E8104",
+  "E8105",
+  "E8106",
+  "E8107",
+  "E8108",
+  "E8109:o1b",
+  "E8109:o2e",
+  "E8125",
+  "E8126",
+  "E8127",
+  "E8128",
+  "E8129",
+  "E8130",
+  "E8131",
+  "E8135",
+  "E8136",
+  "E8137",
+  "E8138",
+  "E8139",
+  "E8140",
+  "E8141",
+  "E8142",
+  "E8143",
+  "E8144",
+  "E8145",
+  "E8146",
+  "E8147",
+  "E8148",
+  "E8149",
+  "E8150",
+  "E8151",
+  "E8152",
+  "E8153",
+  "E8154",
+  "E8155",
+  "E8156",
+  "E8157",
+  "E8158",
+]
+
+[[entity]]
+id = "dfeout.avcam"
+kind = "module"
+name = "ILCE-6400 2.00 av-cam.bin (ORIL v4 at 0x635c6000)"
+aliases = ["90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e", "0x635c6000"]
+summary = "The ILCE-6400 2.00 packaged av-cam.bin ORIL v4 image: 16,674,456 B, SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e, loaded at 0x635c6000; 58,144 candidate functions scanned."
+
+[[entity]]
+id = "dfeout.shard-map"
+kind = "source"
+name = "docs/dfeout-map 9-shard map and dashboard (96.07%)"
+aliases = ["dfeout-map", "denominators.json", "96.07%"]
+summary = "The 9-domain shard map (O1A-O1C, O2A-O2E, O9R) reaching 96.07% overall maturity: 592/592 register sites, 66/66 accessor functions, 28/29 pages, 460/477 strings, and 13/21 SPEC_READY + 8/21 DECOMPILED contracts (3.92704% remaining)."
+related = ["dfeout.avcam", "dfeout.tooling"]
+
+[[entity]]
+id = "dfeout.o1a"
+kind = "device"
+address = "0xFC0A0000"
+name = "O1A DfeTop (0xFC0A0000), VIC (0xFC01F000), Mailbox (0xFC030000), SRAM (0xFC040000/0xFC060000)"
+aliases = ["0xFC01F000", "0xFC01FF00", "0xFC01E018", "0xFC030000", "0xFC0A0150"]
+summary = "DfeTop IRQ router, crossbar, VIC, mailbox, and SRAM: 17-code ISR 0x6377dc08 (GIC IRQ 133/136), mailbox 0xFC0300EC..FC + doorbell 0xFC01E018, 15-word crossbar 0xFC0A0150..018C, and formatter-bof-semantics (0xFC0A13DC bit 0)."
+
+[[entity]]
+id = "dfeout.o1b"
+kind = "device"
+address = "0xFC0A1000"
+name = "O1B DrvSGC0 (0xFC0A1100), SyncSeq (0xFC080000), P2S (0xFC088000), and drive-mode headers"
+aliases = ["0xFC080000", "0xFC088000", "0xFC099100", "0x637899bc", "0x63789740"]
+summary = "Sensor timing and serial control: DrvSGC0 timing/NLR, SyncSeq (0x635c85f0), P2S Ch 1 (124+48 payloads, IRQ 136 completion), 13 drive-mode headers from 0x637899bc, and slot-[3] script players (0x63789740)."
+
+[[entity]]
+id = "dfeout.o1c"
+kind = "device"
+address = "0xFC0F0000"
+name = "O1C SLVS-EC RX (0xFC0F0000) and Ifmt framing"
+aliases = ["0xFC0F00B0", "0xFC0F0100", "0xFC02A04C", "0xFC02A05C"]
+summary = "SLVS-EC receiver and input framing: 8-lane enable across all 19 mode rows (MPHY0/MPHY1), 3 format classes (7, 9, 10), and key 0x03 physical M-mode match (85/85 under (0,3,0,3) byte rule and link-window row 1)."
+
+[[entity]]
+id = "dfeout.o2a"
+kind = "device"
+address = "0xFC0A3000"
+name = "O2A Formatter core (0xFC038000, 0xFC0A3000..0xFC0A6000) and Ofmt_OfSgc (0xFC0AD000..0xFC0AF000)"
+aliases = ["0xFC038000", "0xFC0A5000", "0xFC0AD000", "0xFC0AF000", "0x6378a3e0"]
+summary = "Formatter core and Ofmt_OfSgc banks 0..2: 0x6378a3e0 readiness wait verified through warm-boot Linux scheduler and IRQ 158; OfSgc bank 0 (0xFC0AD000) programmed across still/60p/120p while bank 2 (0xFC0AF000) receives zero observed writes."
+
+[[entity]]
+id = "dfeout.o2b"
+kind = "device"
+address = "0xFC0A7000"
+name = "O2B Ofmt_OutSgc (0xFC0A7C00/7D00), Ofmt_Mwrap (0xFC0A7000/7400), and TrsSgc (0xFC0A1500/2500/AB500)"
+aliases = ["0xFC0A7C00", "0xFC0A7D00", "0xFC00A000", "0xFC0A1500", "0xFC0A2500", "0xFC0AB500"]
+summary = "Formatter output blocks: Ofmt_Mwrap (12 scripts, DfeTop 0xFC0A0200/0204), Ofmt_OutSgc (Swrap0/1 selector byte omitted in all 26 stock masks), and TrsSgc (3 register windows; 0xFC00A000 is id-2 bias, never accessed)."
+
+[[entity]]
+id = "dfeout.o2c"
+kind = "device"
+address = "0xFC0A8000"
+name = "O2C RdcW0/RdcW1 (0xFC0A8000), Aif-1..4 (0xFC098000/2B000/A9000/AC000), and standalone 0xFC0E1000"
+aliases = ["0xFC098000", "0xFC02B000", "0xFC0A9000", "0xFC0AC000", "0xFC0E1000", "0xFC0E1100"]
+summary = "RAW DMA and AIF channels: RdcW0 modes 0..7 (0xFC0A8000), Aif types 1..4 (type 3 0xFC0A9200), and negative finding for standalone page 0xFC0E1000/0xFC0E1100 across av-cam.bin, vmlinux.bin, 107 kmods, and M-mode sample."
+
+[[entity]]
+id = "dfeout.o2d"
+kind = "device"
+address = "0xF3120000"
+name = "O2D IIF0/IIF1 (0xF3120000..0xF3123FFF) and MIF0/MIF1 handoff"
+aliases = ["0xF3121000", "0xF3122000", "0xF3123000", "0x6375b6d8", "0x6375bcc8"]
+summary = "IIF/MIF handoff into ISP: IIF0 raster 619x1940 (preview) and 840x1430 (60p REC), 34-word IIF0 stream profiles, MIF0 selection in 60p vs MIF1 15-store programming in still mode, and 0x637a5c48 misdecode correction."
+
+[[entity]]
+id = "dfeout.o2e"
+kind = "problem"
+name = "O2E Stock preview, still, and HFR arming sequence"
+aliases = ["preview-call-chain", "per-mode-arm-order", "standalone-diff-checklist"]
+summary = "End-to-end arming sequence: acquire (0x63cd64b6) -> SetParam/mode-set (0x6377d57c) -> Start (0x6377f1d0, output-before-input order); 60p (46+345+4), still (46+791+8), 120p (46+345+4), 355/436 writers, VD_Post/SetDevPrm/setHeadParam queue 0x46."
+
+[[entity]]
+id = "dfeout.strings"
+kind = "field"
+name = "DFE-path strings (460/477 SPEC_READY, 17 unresolved)"
+aliases = ["0x63ef28ad", "0x63abea24", "0x6393ff0c"]
+summary = "477 keyword-matched DFE strings: 460 SPEC_READY (including 68 diagnostic callers at 0x63abea24 and 35 AIF help rows) and 17 unresolved (16 E8141 literals + 0x63ef28ad) with zero hits in av-cam.bin, 535 WBI ranges, 24 MiB live ORIL, and two QEMU read-observer runs."
+
+[[entity]]
+id = "dfeout.tooling"
+kind = "tool"
+name = "dfeout_scan, dfeout_objbase, and bofwatch_readonly"
+aliases = ["dfeout_indexer", "dfeout_objbase", "bofwatch_readonly.c"]
+summary = "Indexer combining Thumb-2 literal scan, Unicorn objbase-replay, header-driven objbase-script, and sub-page REGISTER_WINDOWS, plus static read-only /dev/mem helper bofwatch_readonly.c."
+
+# --- Claims ---
+
+[[claim]]
+id = "DFE01"
+status = "verified-offline"
+entities = ["dfeout.avcam", "dfeout.shard-map"]
+text = "The dfeout 9-domain map (O1A-O1C, O2A-O2E, O9R) on ILCE-6400 2.00 av-cam.bin (16,674,456 B, SHA-256 90d515cf..., ORIL v4 at 0x635c6000) reaches 96.07% overall maturity: 592/592 register sites, 66/66 accessor functions, 28/29 pages, 460/477 strings, and 13/21 SPEC_READY + 8/21 DECOMPILED contracts."
+evidence = ["E0757:dfe", "E8142", "E8154"]
+
+[[claim]]
+id = "DFE02"
+status = "verified-offline"
+entities = ["dfeout.o2d"]
+text = "Correction to initial Phase-0 O2D denominator (44 -> 43 initial accessors, O2D 17 -> 16): 0x637a5c48 mmio_ref (0xf312301b) was a literal-pool misdecode of 0x00a44e0c at 0x637a5dc0 reaching 0x637a5df4 in 0x637a5dd4."
+evidence = ["E8128"]
+note = "Recorded in DFEOUT_RESEARCH_MAP.md correction section (2026-11-30) and E5000."
+
+[[claim]]
+id = "DFE03"
+status = "verified-offline"
+entities = ["dfeout.o2b", "dfeout.tooling"]
+text = "dfeout_objbase resolves object-held bases via Unicorn objbase-replay (Ofmt_OutSgc 0x63780ac0, Ofmt_Mwrap 0x63785d98, TrsSgc 0x63787264) and drive-mode header lookup 0x637899bc + slot-[3] players (objbase-script via 0x63789740); TrsSgc blocks (0xFC0A1500/2500/AB500 +0x00..+0x2C) are O2B REGISTER_WINDOWS, while 0xFC00A000 is only the id-2 bias and never accessed."
+evidence = ["E8100", "E8101", "E8102", "E8108", "E8126"]
+
+[[claim]]
+id = "DFE04"
+status = "verified-offline"
+entities = ["dfeout.o1a"]
+text = "DfeTop 17-code ISR 0x6377dc08 (GIC IRQ 133/136, VIC 0xFC01F000/0xFC01FF00), registration 0x6377d9f0/0x6377daae, SRAM filters 0x63788cf0 (0xFC040000/0xFC060000), and dfe-mailbox-protocol (0xFC0300EC..0xFC0300FC + doorbell 0xFC01E018 = 0x08000000) are SPEC_READY with stub_hits == []."
+evidence = ["E8105", "E8106", "E8130"]
+
+[[claim]]
+id = "DFE05"
+status = "verified-offline"
+entities = ["dfeout.o1b"]
+text = "drvsgc-window-per-mode and syncseq-frame-boundary are SPEC_READY: 0x637899bc returns 13 headers for drives 0..255, slot-[3] players (0x63789740) write 144 0xFC0A1xxx registers, SyncSeq_Setup (0x635c85f0) + 23 leaf accessors program 0xFC080014..0xFC080114, and DrvSgc0Start (0x63780864) implements trig_mode 0/1/2."
+evidence = ["E0757:dfe", "E8101", "E8107", "E8108", "E8109:o1b", "E8125"]
+
+[[claim]]
+id = "DFE06"
+status = "verified-offline"
+entities = ["dfeout.o1b"]
+text = "Cross-body bare-metal DrvSGC0/SyncSeq cold stall is caused by unstarted master SYSV (0xF3402000 + SUGI_CLK 0xF3400000 + CLKGEN 0xF280xxxx) leaving SyncSeq 0xFC080030 at 0x00EE466C and DrvSGC0 (trig_mode=1) at 0xFC0A1110=1, HVcnt=0x3FFF3FFF, Fcnt=0x7C; dfe-sensor=on / sysv-cold=on QEMU models and 338/450/583-insn Unicorn replays verify the full pipeline."
+evidence = ["E0757:dfe"]
+note = "Binary behavior is verified-offline; hardware signal-routing explanation for ZV-E10 bare-metal cold stall is an inference."
+
+[[claim]]
+id = "DFE07"
+status = "verified-offline"
+entities = ["dfeout.o1b"]
+text = "All 19 IMX284 mode-controller calls generate two P2S Ch 1 payloads (251+45 B = 124 writes, kind 2) plus a 48-entry list (124 B, kind 0) = 172 sensor writes per mode and return when DFE IRQ 136 vector 0 (0x6378b244 -> 0x63cdd958) posts flag 0x18 mask 0x10; packaged QEMU boots upload 12 or 15 P2S payloads before OfSgc0 start."
+evidence = ["E8135", "E8148", "E8157"]
+
+[[claim]]
+id = "DFE08"
+status = "verified-offline"
+entities = ["dfeout.o1c"]
+text = "All 19 receiver mode rows enable 8 lanes (4+4 across MPHY1/MPHY0 in the ILCE-6400 schematic) and map to 3 format classes (7, 9, 10 via +8 code 0x31, 0x2c, 0x2d); public key 0x03 (drive 0x1e, ordinal 9, link-window row 1) uniquely matches the physical M-mode sample 85/85 on Ifmt_RcvSgc+Ifmt_LnkSgc (plus 23/23 SLVS) under empirical byte rule (0, 3, 0, 3)."
+evidence = ["E8131", "E8150", "E8151", "E8156"]
+
+[[claim]]
+id = "DFE09"
+status = "verified-offline"
+entities = ["dfeout.o2a"]
+text = "Formatter readiness wait 0x6378a3e0 (0xfc038000) is SPEC_READY via warm-boot nflasha5 kernel scheduler and GIC IRQ 158 (CxdCxTimer ch 5, hwtimer_schedule_timeout 0x60125640, returning 0 on ready and 1 after 1,000 busy reads); OfSgc bank 0 (0xFC0AD000) receives 19-write mode scripts in still/60p/120p while bank 2 (0xFC0AF000) receives zero observed writes across 906,637 stores."
+evidence = ["E8131", "E8138", "E8142", "E8146"]
+
+[[claim]]
+id = "DFE10"
+status = "verified-offline"
+entities = ["dfeout.o2b"]
+text = "Ofmt_Mwrap (0xFC0A7000/7400) has 12 25-write scripts played at header +0x38 (id 0 sub 0), starts via DfeTop 0xFC0A0200 = 1<<(4+id), and clears 0xFC0A0204 only when the per-instance start counter returns to 0; all 26 stock resource masks omit OutSgc bits 11/12 (0xFC0A7C1C/7D1C), keeping outsgc-routing DECOMPILED."
+evidence = ["E8100", "E8126", "E8146"]
+
+[[claim]]
+id = "DFE11"
+status = "verified-offline"
+entities = ["dfeout.o2c"]
+text = "All three RdcW0 contracts (rdcw0-arm-sequence, rdcw0-wp-advance-condition, rdcw0-writer-select) and Aif-1..4 pages/5 dispatchers are SPEC_READY: RdcW0 (0x63786fb0) programs 0xFC0A8000 (modes 0..7) and Aif type 3 (0x637801cc) programs 0xFC0A9200; 35 O2C descriptions resolve to the 69-row AIF help table (0x64550770)."
+evidence = ["E8103", "E8104", "E8127", "E8136"]
+
+[[claim]]
+id = "DFE12"
+status = "verified-offline"
+entities = ["dfeout.o2c"]
+text = "Standalone page 0xfc0e1000 (0xFC0E1100) is identity-mapped by stock kernel iotable_init (0x60107f00 = 0xfc010402) and readable with 256 zero bytes in live M-mode, but has zero references across av-cam.bin, dfe_dat.bin, dfe_app.bin, bonobo.bin, lif_app.bin, vmlinux.bin, 107 kmods, and 64,922 QEMU stores, keeping it UNMAPPED."
+evidence = ["E8104", "E8136", "E8144", "E8155"]
+
+[[claim]]
+id = "DFE13"
+status = "verified-offline"
+entities = ["dfeout.o2d"]
+text = "IIF0 raster programs 619x1940 in P preview and 840x1430 in 60p REC (0xf3120220, 0xf3120038=0x101/0x10101), 34-word IIF0 stream profiles switch from 0x63e01514 (preview) to 0x63e02f54 (60p REC), and still-mode sensor row 0 selects MIF1 (15-store replay) whereas 60p selects MIF0 (0x63791030/0x6378e9f4 is a false lead with 0 hits)."
+evidence = ["E8128", "E8147", "E8153", "E8155"]
+
+[[claim]]
+id = "DFE14"
+status = "verified-offline"
+entities = ["dfeout.o2e"]
+text = "preview-call-chain is SPEC_READY: stock flow is acquire (0x63cd64b6) -> SetParam/mode-set (0x6377d57c -> 0x6377ebe0 slot-[3] walker) -> Start (0x6377f1d0, output-before-input order); 60p (46+345+4), still (46+791+8), and 120p (46+345+4) match native golden digests, 355/436 writers (1,205 pairs) are attributed across 8 guest roots, and VD_Post/SetDevPrm/setHeadParam (queue 0x46) publish recording tables."
+evidence = ["E8109:o2e", "E8129", "E8143", "E8149", "E8152", "E8153", "E8155"]
+
+[[claim]]
+id = "DFE15"
+status = "verified-physical"
+entities = ["dfeout.o1a", "dfeout.o1c", "dfeout.o2b", "dfeout.tooling"]
+text = "bofwatch_readonly.c (8,643 samples over 89.28 s at 96.8 Hz on physical ILCE-6400 2.00) observed 0xFC0A13DC (bof) = 0 in all 4,426 logged records across P/M live-view start, mode-dial switches, and half-presses, with live-view acquire matching E8111/E8129 order (0xFC0A0000 0x160->0x172, 0xFC0A0200 0->0x11, 0xFC0A1300=1, 0xFC0A7000=1)."
+evidence = ["E8140", "E8158"]
+
+[[claim]]
+id = "DFE16"
+status = "verified-offline"
+entities = ["dfeout.strings"]
+text = "460/477 DFE-path strings are SPEC_READY (including 68 diagnostic callers at 0x63abea24); the remaining 17 strings (16 E8141 literals + O2B 0x63ef28ad, 811 bytes total) have zero pointer/PIC matches in av-cam.bin, 535 WBI ranges (145 MB), two 24 MiB live ORIL snapshots, and two QEMU CPU read-observer sessions (108.3 s and 98.3 s)."
+evidence = ["E8137", "E8139", "E8140", "E8141", "E8145", "E8154"]
+
+# --- Hazards ---
+
+[[hazard]]
+id = "DFE-H1"
+title = "OutSgc/TrsSgc stop loop spins forever when busy bit 16 is held"
+effect = "Ofmt_OutSgc slot [1] (0x63cd79d4) and TrsSgc slot [1] (0x63cdaa10) poll +0x10 bit 16 without bound when bit 16 stays 1."
+rule = "In Unicorn or QEMU fixtures calling OutSgc/TrsSgc stop, clear +0x10 bit 16 or bound the instruction count."
+evidence = ["E8100", "E8102", "E8126"]
+
+[[hazard]]
+id = "DFE-H2"
+title = "0xfc0e1100 vs 0xfc0a9200 standalone/stock RdcW0 mismatch"
+effect = "Standalone ZV-E10/QEMU dfe-sensor writes 0xfc0e1100, whereas ILCE-6400 2.00 av-cam.bin has zero references to 0xfc0e1000..0xfc0e1fff and arms RdcW0 at 0xfc0a8000 + Aif type 3 0xfc0a9200."
+rule = "Do not credit 0xfc0e1000 from standalone/ZV-E10 sources; require an ILCE-6400 stock store before promoting page 0xfc0e1000."
+evidence = ["E0757:dfe", "E8104", "E8136", "E8144"]
+
+[[hazard]]
+id = "DFE-H3"
+title = "Empirical (0,3,0,3) halfword-mirror rule in live-mmio-m-mode.jsonl"
+effect = "Physical M-mode DFE words in live-mmio-m-mode.jsonl repeat two bytes (e.g. 0x032a3ffe -> 0x03fe03fe), whereas ISP windows have normal non-repeated halfwords."
+rule = "Do not apply the (0,3,0,3) byte-selection rule outside the DFE windows compared in E8150/E8151."
+evidence = ["E8150", "E8151"]
+
+# --- Frontiers ---
+
+[[frontier]]
+id = "DFE-F1"
+state = "open"
+entities = ["dfeout.o1a", "dfeout.o1b", "dfeout.o1c", "dfeout.o2a", "dfeout.o2b", "dfeout.o2d", "dfeout.o2e"]
+title = "Eight DECOMPILED contracts (3.04762 weighted points to 100%)"
+verified = "13 of 21 contracts are SPEC_READY; remaining 8 (formatter-bof-semantics, p2s-sensor-mode-commands, slvsec-link-window, ifmt-rcv-framing, ofmt-ofsgc-timing, outsgc-routing, mif-handoff, standalone-diff-checklist) are DECOMPILED."
+next = "Capture an ILCE-6400 bof latch event, time-correlated P2S-to-first-frame and receiver packet/line boundaries, bank-2 OfSgc (0xFC0AF000) producer, active OutSgc selector, MIF-to-receiver frame correlation, and matched working/stalled standalone sequence."
+evidence = ["E8128", "E8129", "E8131", "E8146", "E8148", "E8150", "E8157", "E8158"]
+
+[[frontier]]
+id = "DFE-F2"
+state = "open"
+entities = ["dfeout.o2c"]
+title = "Unattributed page 0xfc0e1000 (0.34483 weighted points to 100%)"
+verified = "Identity-mapped by stock kernel (E8144) and readable with 256 zero bytes in M-mode (E8136); 0 references in av-cam.bin, vmlinux.bin, 107 kmods, and 64,922 QEMU stores."
+next = "Observe a stock ILCE-6400 store attributed to 0xfc0e1000 before promoting from UNMAPPED."
+evidence = ["E8104", "E8136", "E8144", "E8155"]
+
+[[frontier]]
+id = "DFE-F3"
+state = "open"
+entities = ["dfeout.strings"]
+title = "17 unresolved DFE-path strings (0.53459 weighted points to 100%)"
+verified = "460 of 477 strings are SPEC_READY; the 17 remaining (16 E8141 + 0x63ef28ad) have 0 hits in av-cam.bin, WBI, live ORIL, and two QEMU read-observer runs."
+next = "Identify a stock consumer or computed/external pointer for each of the 17 byte addresses."
+evidence = ["E8140", "E8141", "E8145", "E8154"]
