@@ -4,7 +4,7 @@
 
 - **Scope:** The SPICA 2D bivariate polynomial engine windows at 0xF3810000 and 0xF3910000 (units 0 and 1), the 0xF3850000/0xF3950000/0xF3A50000 windows the av-cam driver calls APL, and the engine the QEMU models call CCNR at 0xF3850000. Covers the /usr/sabin/spica_musashi_mov_4k tap tables, the loader state at 0x6435cc38, and the two YC SPICA diagnostic reporters. Not covered: the dcv_psf deconvolution tables and the PP_Detail sharpening maths (imaging-pipeline), AIF or DFE windows outside the SPICA/APL blocks, the VPH display layer, and any optical or ISP meaning that a record does not state.
 - **Evidence span:** see record index; last reviewed 2026-12-06.
-- **Deep review:** 6 of 11 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 7 of 12 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -21,7 +21,7 @@ The evidence records are authoritative; follow the links before acting on a clai
 
 - **State:** `open`
 - **Next:** Disassemble the IRQ 74 handler and compare its register offsets with the APL primitives 0x6374f904, 0x63751448 and 0x63751528. Decide whether one block is named twice, or two functions share the window before any new register is called CCNR.
-- **Evidence:** [E6004](../evidence/6004-avcam-2f-all-22-mmio-pages-original-replay.md), [E0825](../evidence/0825-ilce-7rm4a-movie-live-view-and-thumbnail-fill.md), [E1931](../evidence/1931-avcam-9r-apl-tags.md)
+- **Evidence:** [E6004](../evidence/6004-avcam-2f-all-22-mmio-pages-original-replay.md), [E0825](../evidence/0825-ilce-7rm4a-movie-live-view-and-thumbnail-fill.md), [E0851](../evidence/0851-spica-p1a-p1b-register-consumers-and-base-table.md), [E1931](../evidence/1931-avcam-9r-apl-tags.md)
 
 ### <a id="f03"></a>F03 - 4K 3:2 Open Gate YC_PIN handoff
 
@@ -33,7 +33,7 @@ The evidence records are authoritative; follow the links before acting on a clai
 
 - **State:** `open`
 - **Next:** Extend the CCNR model past the luma fill: find where chroma lives and identify the input and reference frames at +0x418/+0x428 and +0x420/+0x42C/+0x450. A sharpening control claim needs its own register evidence; only the luma-plane programming is verified.
-- **Evidence:** [E0825](../evidence/0825-ilce-7rm4a-movie-live-view-and-thumbnail-fill.md)
+- **Evidence:** [E0825](../evidence/0825-ilce-7rm4a-movie-live-view-and-thumbnail-fill.md), [E0851](../evidence/0851-spica-p1a-p1b-register-consumers-and-base-table.md)
 
 ## Address lookup
 
@@ -56,6 +56,7 @@ Current knowledge:
 - **SPC01** `OFFLINE` av-cam 2F identifies the 0xF3810000 and 0xF3910000 windows as SPICA units 0 and 1. Function 0x63d709c4 computes Q11 fixed-point monomials x, x^2>>11, x^3, x^2 y, x y, x y^2, y^2 and y^3 from 12-bit coordinates (cfg[3], cfg[5]) and writes them to +0x100..+0x148 of the unit base; +0x34 and +0x38 select pbl_clkctl and SYSV slots. SpicaHwAccess init 0x63a1b9f4 was replayed across unit 0, unit 1 and invalid unit 2 with original instructions to SPEC_READY. ([E6004](../evidence/6004-avcam-2f-all-22-mmio-pages-original-replay.md))
 - **SPC02** `OFFLINE` av-cam reaches the SPICA units through aif_drv channels 0x33..0x38 and the base table at 0x63e2374c. The 2F init and its register methods (0x63a1ba50, 0x63a1bba8, 0x63a1bc7c, 0x63a1bcec, 0x63a1bd70, 0x63a1bddc, 0x63a1be30, 0x63d709c4, 0x63d70b4c, 0x63d70b8a, 0x63d70bb0) were replayed up to the OSAL IRQ boundary 0x63a1baf6 and the arch_va_to_phys boundary 0x63d70b42 with no synthesized callee returns. ([E6004](../evidence/6004-avcam-2f-all-22-mmio-pages-original-replay.md))
 - **SPC16** `OFFLINE` The 4K tap descriptor ends at a write-only store. VD_Pre 0x63927134 gates on [0x64350eb4] == 4 or 5 and calls 0x63d46830 (b.w 0x6398e8a8), which copies four 96-byte tap paths to +0/+0x60/+0xc8/+0x128 and fixes sizes 0xbb80/0x9c40 at +0xc0/+0xc4 and +0x188/+0x18c. LoadMgr 0x63920e44 returns four {addr,size} entries combined as {addr0, size0+size1, addr2, size2+size3} (inferred {addr(y1), 88000, addr(y2), 88000}), and 0x639295a0 stores the 16 bytes at 0x64351e44 on both the 4/5 branch and the fallback. A census of 3,137,308 instructions over 0x635c6000..0x63d66000 finds zero readers of +0xf40..+0xf4f: 20 direct displacements elsewhere, one immediate add at the store itself, zero absolute or PC-relative pointers, and zero movw/movt targets in the window. SPICA init 0x63a1b9f4/0x63a1a104 consumes unit id and x/y coordinates only. ([E0846](../evidence/0846-avcam-spica-4k-tap-descriptor-boundary.md))
+- **SPC18** `OFFLINE` In P1A, 0x63a1b210 is a guarded one-time registration stub followed by 0x63a1b284, which initializes unit 0 (channels 0x35/0x33/0x34, regs 0xf3811280/0xf3811200/0xf3811300) and unit 1 (channels 0x38/0x36/0x37, regs 0xf3911280/0xf3911200/0xf3911300). The aif_drv base table at 0x63e2374c holds 12-byte entries pairing 0xf3002000 with 0x80-spaced per-channel control blocks (0xf3002200, 0xf3002280, 0xf3002300, ...). ([E0851](../evidence/0851-spica-p1a-p1b-register-consumers-and-base-table.md))
 
 Do not rely on:
 
@@ -71,9 +72,10 @@ Aliases: `CCNR`, `0xF3850000`, `IRQ 74`
 
 Current knowledge:
 
-- **SPC05** `OFFLINE` The engine at 0xF3850000 has GIC IRQ 74. During ILCE-7RM4A 1.13 movie recording, QMP reads of the window give +0x24/+0x28/+0x2C = 0x780/0x438/0x780, +0x4A4 cycling through the six VPH ch51 luma planes, +0x418/+0x428 = 0xFE060000/0xFE073B00 swapping, and +0x420/+0x42C/+0x450 alternating between 0x1F1B6800 and 0x1F33AC00. In still live view every register reads 0; a still capture programs width 40 to 72, height 6336, pitch 0 and output 0xFF020020 in SRAM. ([E0825](../evidence/0825-ilce-7rm4a-movie-live-view-and-thumbnail-fill.md))
-- **SPC06** `INFERENCE` The +0x24/+0x28/+0x2C words are read as the output width, height and pitch (0x780 = 1920, 0x438 = 1080), +0x418/+0x428 as SRAM input strips, and +0x420/+0x42C/+0x450 as two alternating frames, probably the noise-reduction reference. The record marks these readings as inference; the block's own input and reference frames are not modelled. ([E0825](../evidence/0825-ilce-7rm4a-movie-live-view-and-thumbnail-fill.md))
+- **SPC05** `OFFLINE` The engine at 0xF3850000 has GIC IRQ 74. During ILCE-7RM4A 1.13 movie recording, QMP reads of the window give +0x24/+0x28/+0x2C = 0x780/0x438/0x780, +0x4A4 cycling through the six VPH ch51 luma planes, +0x418/+0x428 = 0xFE060000/0xFE073B00 swapping, and +0x420/+0x42C/+0x450 alternating between 0x1F1B6800 and 0x1F33AC00. In still live view every register reads 0; a still capture programs width 40 to 72, height 6336, pitch 0 and output 0xFF020020 in SRAM. ([E0825](../evidence/0825-ilce-7rm4a-movie-live-view-and-thumbnail-fill.md), [E0851](../evidence/0851-spica-p1a-p1b-register-consumers-and-base-table.md))
+- **SPC06** `INFERENCE` The +0x24/+0x28/+0x2C words are read as the output width, height and pitch (0x780 = 1920, 0x438 = 1080), +0x418/+0x428 as SRAM input strips, and +0x420/+0x42C/+0x450 as two alternating frames, probably the noise-reduction reference. The record marks these readings as inference; the block's own input and reference frames are not modelled. ([E0825](../evidence/0825-ilce-7rm4a-movie-live-view-and-thumbnail-fill.md), [E0851](../evidence/0851-spica-p1a-p1b-register-consumers-and-base-table.md))
 - **SPC07** `OPEN` No record states whether the QEMU CCNR engine at 0xF3850000 and the av-cam APL/HME unit at the same base are one hardware block under two names, one block with two firmware roles, or a naming error: E0825 calls the window CCNR with IRQ 74 and a movie luma-plane output, E6004 calls it APL units 0/1 with 64 coefficient-table sub-functions, and E1931 identifies APL as motion compensation/HME. ([E0825](../evidence/0825-ilce-7rm4a-movie-live-view-and-thumbnail-fill.md), [E6004](../evidence/6004-avcam-2f-all-22-mmio-pages-original-replay.md), [E1931](../evidence/1931-avcam-9r-apl-tags.md))
+- **SPC19** `OFFLINE` All 9 P1B entry points (0x6374f870, 0x63751296..0x6375160a) program the 3 APL banks (0xf385/0xf395/0xf3a5 selected by r1) rather than CCNR sharpening/NR geometry registers (+0x24..+0x4A4): 0x6374f870 is a 0x24-byte callback dispatcher, 0x63751296 wraps +0x1100..+0x1400, 0x63751448..0x637515bc are six 10-pair bfi byte writers to +0x0200/+0x1000 (+0x00/+0x0C/+0x18), and 0x6375160a memcpys 0x3E0 bytes across +0x1800/+0x1900/+0x1A00/+0x1B00/+0x1F00. ([E0851](../evidence/0851-spica-p1a-p1b-register-consumers-and-base-table.md))
 
 ### <a id="spica-apl"></a>av-cam APL units and register banks
 
@@ -88,6 +90,7 @@ Current knowledge:
 - **SPC03** `OFFLINE` The av-cam 2F APL layer covers units 0/1 at 0xF3850000/0xF3851000 and 0xF3950000/0xF3951000 plus selector 2 at 0xF3A50000/0xF3A51000. All 64 sub-functions in 0x63751294..0x63751ff4 and 0x6374f904 were replayed across the four selector branches, promoting four MMIO pages and eight 2F functions to SPEC_READY. The record does not establish the optical or ISP meaning of the APL coefficient tables. ([E6004](../evidence/6004-avcam-2f-all-22-mmio-pages-original-replay.md))
 - **SPC04** `OFFLINE` The firmware's APL tags name a motion-compensation/HME engine (HME base target and reference addresses, TAR/REF buffers), not a photographic aperture-lens subsystem. The five APL residue tags are reported against the banks at 0xF3850000, 0xF3950000 and 0xF3A50000, and no Sony documentation confirms the acronym. ([E1931](../evidence/1931-avcam-9r-apl-tags.md))
 - **SPC07** `OPEN` No record states whether the QEMU CCNR engine at 0xF3850000 and the av-cam APL/HME unit at the same base are one hardware block under two names, one block with two firmware roles, or a naming error: E0825 calls the window CCNR with IRQ 74 and a movie luma-plane output, E6004 calls it APL units 0/1 with 64 coefficient-table sub-functions, and E1931 identifies APL as motion compensation/HME. ([E0825](../evidence/0825-ilce-7rm4a-movie-live-view-and-thumbnail-fill.md), [E6004](../evidence/6004-avcam-2f-all-22-mmio-pages-original-replay.md), [E1931](../evidence/1931-avcam-9r-apl-tags.md))
+- **SPC19** `OFFLINE` All 9 P1B entry points (0x6374f870, 0x63751296..0x6375160a) program the 3 APL banks (0xf385/0xf395/0xf3a5 selected by r1) rather than CCNR sharpening/NR geometry registers (+0x24..+0x4A4): 0x6374f870 is a 0x24-byte callback dispatcher, 0x63751296 wraps +0x1100..+0x1400, 0x63751448..0x637515bc are six 10-pair bfi byte writers to +0x0200/+0x1000 (+0x00/+0x0C/+0x18), and 0x6375160a memcpys 0x3E0 bytes across +0x1800/+0x1900/+0x1A00/+0x1B00/+0x1F00. ([E0851](../evidence/0851-spica-p1a-p1b-register-consumers-and-base-table.md))
 
 ### <a id="spica-tap-tables"></a>/usr/sabin/spica_musashi_mov_4k tap tables
 
@@ -159,7 +162,7 @@ Current knowledge:
 
 - **SPC16** `OFFLINE` The 4K tap descriptor ends at a write-only store. VD_Pre 0x63927134 gates on [0x64350eb4] == 4 or 5 and calls 0x63d46830 (b.w 0x6398e8a8), which copies four 96-byte tap paths to +0/+0x60/+0xc8/+0x128 and fixes sizes 0xbb80/0x9c40 at +0xc0/+0xc4 and +0x188/+0x18c. LoadMgr 0x63920e44 returns four {addr,size} entries combined as {addr0, size0+size1, addr2, size2+size3} (inferred {addr(y1), 88000, addr(y2), 88000}), and 0x639295a0 stores the 16 bytes at 0x64351e44 on both the 4/5 branch and the fallback. A census of 3,137,308 instructions over 0x635c6000..0x63d66000 finds zero readers of +0xf40..+0xf4f: 20 direct displacements elsewhere, one immediate add at the store itself, zero absolute or PC-relative pointers, and zero movw/movt targets in the window. SPICA init 0x63a1b9f4/0x63a1a104 consumes unit id and x/y coordinates only. ([E0846](../evidence/0846-avcam-spica-4k-tap-descriptor-boundary.md))
 
-## Record index (11 files)
+## Record index (12 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -172,6 +175,7 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E0825](../evidence/0825-ilce-7rm4a-movie-live-view-and-thumbnail-fill.md) | 2026-12-03 | ILCE-7RM4A 1.13 in QEMU: the panel is black while a movie records because the CCNR model writes no frame, and stays black after stop because the thumbnail's DGI fill was refused; both models fixed |  |  |
 | [E0845](../evidence/0845-avcam-yc-pin-token-scan-and-callers.md) | 2026-12-06 | av-cam `YC_PIN` token scan across stock images and caller traces |  |  |
 | [E0846](../evidence/0846-avcam-spica-4k-tap-descriptor-boundary.md) | 2026-12-06 | av-cam 4K SPICA tap descriptor is stored at `0x64351e44` and has no statically encoded reader |  |  |
+| [E0851](../evidence/0851-spica-p1a-p1b-register-consumers-and-base-table.md) | 2026-12-07 | SPICA P1A (0x63a1b210, base table 0x63e2374c) and all 9 P1B APL/CCNR consumer functions | yes |  |
 | [E1816](../evidence/1816-avcam-spica-zoom-and-noise-reports.md) |  | SPICA zoom and noise report arguments | yes | in the corrected Phase 0 index. The raw bracket counts and indexed inventory agree: Zoom occurs in both formats and Vol occurs only in the second. |
 | [E1931](../evidence/1931-avcam-9r-apl-tags.md) |  | `av-cam.bin` Shard 9R `APL*` Residue Tags (APL, APL_ADDR, APL_ESR, APL_REF, APL_TAR) |  | [E1888](../evidence/1888-avcam-yc-reference-and-target-records.md) corrects the reference and target layouts below. Its 250 original-instruction windows include banks 0 and 1. The reference initializer starts at `0x63752`… |
 | [E2128](../evidence/2128-avcam-native-spica-zoom-and-noise-report-text.md) |  | Native text of the SPICA tap, zoom and noise reports | yes | The corrected stock index contains two tagged strings for Zoom and one for Vol. The noise format contains both tags. Its automatic function-to-string index misses both addresses. The membership check resolves the origina… / Save the scripts together and use Python with assertions enabled, Unicorn 2.1.4 and Capstone 5.0.7. Run from the repository root with the corrected stock index and the two independently extracted inputs. The two receipts… |

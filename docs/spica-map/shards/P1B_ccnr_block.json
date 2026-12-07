@@ -266,9 +266,9 @@
   },
   "functions": {
     "total": 9,
-    "unmapped": 9,
+    "unmapped": 0,
     "located": 0,
-    "decompiled": 0,
+    "decompiled": 9,
     "spec_ready": 0,
     "entry_points": [
       "0x6374f870",
@@ -281,7 +281,17 @@
       "0x637515be",
       "0x6375160a"
     ],
-    "credit": []
+    "credit": [
+      {"va": "0x6374f870", "state": "DECOMPILED", "evidence": ["E0851"], "note": "0x24-byte callback table dispatcher (0x6374c9d8 -> 0x635dd6a4); no direct F385/F395/F3A5 literals."},
+      {"va": "0x63751296", "state": "DECOMPILED", "evidence": ["E0851"], "note": "3-bank APL wrapper programming +0x1100/+0x1200/+0x1300/+0x1400 across 0xf385/0xf395/0xf3a5."},
+      {"va": "0x6375144a", "state": "DECOMPILED", "evidence": ["E0851"], "note": "Thumb entry 0x63751448: 3-bank bfi 10-pair byte writer to +0x0200 (+0x00 word offset)."},
+      {"va": "0x63751492", "state": "DECOMPILED", "evidence": ["E0851"], "note": "Thumb entry 0x63751490: 3-bank bfi 10-pair byte writer to +0x0200 (+0x0C word offset)."},
+      {"va": "0x637514de", "state": "DECOMPILED", "evidence": ["E0851"], "note": "Thumb entry 0x637514dc: 3-bank bfi 10-pair byte writer to +0x0200 (+0x18 word offset)."},
+      {"va": "0x6375152a", "state": "DECOMPILED", "evidence": ["E0851"], "note": "Thumb entry 0x63751528: 3-bank bfi 10-pair byte writer to +0x1000 (+0x00 word offset)."},
+      {"va": "0x63751572", "state": "DECOMPILED", "evidence": ["E0851"], "note": "Thumb entry 0x63751570: 3-bank bfi 10-pair byte writer to +0x1000 (+0x0C word offset)."},
+      {"va": "0x637515be", "state": "DECOMPILED", "evidence": ["E0851"], "note": "Thumb entry 0x637515bc: 3-bank bfi 10-pair byte writer to +0x1000 (+0x18 word offset)."},
+      {"va": "0x6375160a", "state": "DECOMPILED", "evidence": ["E0851"], "note": "3-bank 5-block LUT memcpy (0x3E0 B total into +0x1800/+0x1900/+0x1A00/+0x1B00/+0x1F00)."}
+    ]
   },
   "notes": []
 }

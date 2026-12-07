@@ -24,6 +24,7 @@ records = [
   "E0825:7rm4a",
   "E0845",
   "E0846",
+  "E0851",
   "E1816",
   "E1931",
   "E2128",
@@ -34,6 +35,7 @@ deep_reviewed = [
   "E0603",
   "E0604",
   "E0605",
+  "E0851",
   "E1816",
   "E2128",
 ]
@@ -173,7 +175,7 @@ recording, QMP reads of the window give +0x24/+0x28/+0x2C = 0x780/0x438/0x780,
 0xFE060000/0xFE073B00 swapping, and +0x420/+0x42C/+0x450 alternating between
 0x1F1B6800 and 0x1F33AC00. In still live view every register reads 0; a still capture
 programs width 40 to 72, height 6336, pitch 0 and output 0xFF020020 in SRAM."""
-evidence = ["E0825:7rm4a"]
+evidence = ["E0825:7rm4a", "E0851"]
 
 [[claim]]
 id = "SPC06"
@@ -184,7 +186,7 @@ text = """The +0x24/+0x28/+0x2C words are read as the output width, height and p
 +0x420/+0x42C/+0x450 as two alternating frames, probably the noise-reduction
 reference. The record marks these readings as inference; the block's own input and
 reference frames are not modelled."""
-evidence = ["E0825:7rm4a"]
+evidence = ["E0825:7rm4a", "E0851"]
 
 [[claim]]
 id = "SPC07"
@@ -319,6 +321,20 @@ callers); several other functions have no indexed caller. ILCE-7RM4A and ILCE-7M
 images are absent from the checkout and were not scanned."""
 evidence = ["E0845"]
 
+[[claim]]
+id = "SPC18"
+entities = ["spica.unit"]
+status = "verified-offline"
+text = """In P1A, 0x63a1b210 is a guarded one-time registration stub followed by 0x63a1b284, which initializes unit 0 (channels 0x35/0x33/0x34, regs 0xf3811280/0xf3811200/0xf3811300) and unit 1 (channels 0x38/0x36/0x37, regs 0xf3911280/0xf3911200/0xf3911300). The aif_drv base table at 0x63e2374c holds 12-byte entries pairing 0xf3002000 with 0x80-spaced per-channel control blocks (0xf3002200, 0xf3002280, 0xf3002300, ...)."""
+evidence = ["E0851"]
+
+[[claim]]
+id = "SPC19"
+entities = ["spica.apl", "spica.ccnr"]
+status = "verified-offline"
+text = """All 9 P1B entry points (0x6374f870, 0x63751296..0x6375160a) program the 3 APL banks (0xf385/0xf395/0xf3a5 selected by r1) rather than CCNR sharpening/NR geometry registers (+0x24..+0x4A4): 0x6374f870 is a 0x24-byte callback dispatcher, 0x63751296 wraps +0x1100..+0x1400, 0x63751448..0x637515bc are six 10-pair bfi byte writers to +0x0200/+0x1000 (+0x00/+0x0C/+0x18), and 0x6375160a memcpys 0x3E0 bytes across +0x1800/+0x1900/+0x1A00/+0x1B00/+0x1F00."""
+evidence = ["E0851"]
+
 [[frontier]]
 id = "F01"
 title = "Consumption of the 4K tap tables by the SPICA engine"
@@ -337,7 +353,7 @@ id = "F02"
 title = "APL/HME and CCNR identity at 0xF3850000"
 state = "open"
 entities = ["spica.apl", "spica.ccnr"]
-evidence = ["E6004", "E0825:7rm4a", "E1931"]
+evidence = ["E6004", "E0825:7rm4a", "E0851", "E1931"]
 next = """Disassemble the IRQ 74 handler and compare its register offsets with the APL
 primitives 0x6374f904, 0x63751448 and 0x63751528. Decide whether one block is named
 twice, or two functions share the window before any new register is called CCNR."""
@@ -361,7 +377,7 @@ id = "F04"
 title = "Movie noise-reduction and sharpening control"
 state = "open"
 entities = ["spica.ccnr"]
-evidence = ["E0825:7rm4a"]
+evidence = ["E0825:7rm4a", "E0851"]
 next = """Extend the CCNR model past the luma fill: find where chroma lives and
 identify the input and reference frames at +0x418/+0x428 and +0x420/+0x42C/+0x450.
 A sharpening control claim needs its own register evidence; only the luma-plane

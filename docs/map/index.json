@@ -7655,7 +7655,8 @@
       "active_claims": [
         "SPC01",
         "SPC02",
-        "SPC16"
+        "SPC16",
+        "SPC18"
       ],
       "inactive_claims": [
         "SPC14"
@@ -7675,7 +7676,8 @@
       "active_claims": [
         "SPC05",
         "SPC06",
-        "SPC07"
+        "SPC07",
+        "SPC19"
       ],
       "inactive_claims": []
     },
@@ -7696,7 +7698,8 @@
       "active_claims": [
         "SPC03",
         "SPC04",
-        "SPC07"
+        "SPC07",
+        "SPC19"
       ],
       "inactive_claims": []
     },
@@ -20712,6 +20715,48 @@
         "kind": "frontier",
         "id": "F03",
         "file": "0850-vcdcodec-vbb-width-align-callers-and-avce-containers.md"
+      }
+    ],
+    "E0851": [
+      {
+        "area": "spica",
+        "kind": "claim",
+        "id": "SPC05",
+        "file": "0851-spica-p1a-p1b-register-consumers-and-base-table.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "spica",
+        "kind": "claim",
+        "id": "SPC06",
+        "file": "0851-spica-p1a-p1b-register-consumers-and-base-table.md",
+        "status": "inference"
+      },
+      {
+        "area": "spica",
+        "kind": "claim",
+        "id": "SPC18",
+        "file": "0851-spica-p1a-p1b-register-consumers-and-base-table.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "spica",
+        "kind": "claim",
+        "id": "SPC19",
+        "file": "0851-spica-p1a-p1b-register-consumers-and-base-table.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "spica",
+        "kind": "frontier",
+        "id": "F02",
+        "file": "0851-spica-p1a-p1b-register-consumers-and-base-table.md"
+      },
+      {
+        "area": "spica",
+        "kind": "frontier",
+        "id": "F04",
+        "file": "0851-spica-p1a-p1b-register-consumers-and-base-table.md"
       }
     ],
     "E1777": [
@@ -51690,6 +51735,9 @@
     ],
     "0850-vcdcodec-vbb-width-align-callers-and-avce-containers.md": [
       "vcdcodec"
+    ],
+    "0851-spica-p1a-p1b-register-consumers-and-base-table.md": [
+      "spica"
     ],
     "1777-avcam-compound-imaging-and-lens-correction.md": [
       "qemu-a6400"

@@ -180,20 +180,21 @@
         "address": "0x63e2374c",
         "kind": "table",
         "title": "SPICA/aif_drv base-address table",
-        "state": "LOCATED",
+        "state": "DECOMPILED",
         "evidence": [
-          "map:spica#SPC02"
+          "map:spica#SPC02",
+          "E0851"
         ],
         "goal": "Which entry feeds channels 0x33..0x38, and is the table indexed per unit?",
-        "note": "aif_drv channels 0x33..0x38 reach the units through this table (SPC02)."
+        "note": "E0851 decodes the 12-byte entries at 0x63e2374c pairing 0xf3002000 with 0x80-spaced per-channel blocks (0xf3002200, 0xf3002280, 0xf3002300, ...); 0x63a1b284 maps unit 0 -> ch 0x35/0x33/0x34 and unit 1 -> ch 0x38/0x36/0x37."
       }
     ]
   },
   "functions": {
     "total": 3,
-    "unmapped": 1,
+    "unmapped": 0,
     "located": 0,
-    "decompiled": 1,
+    "decompiled": 2,
     "spec_ready": 1,
     "entry_points": [
       "0x63a1b210",
@@ -201,6 +202,14 @@
       "0x63d709c4"
     ],
     "credit": [
+      {
+        "va": "0x63a1b210",
+        "state": "DECOMPILED",
+        "evidence": [
+          "E0851"
+        ],
+        "note": "Guarded one-time registration stub; followed by 0x63a1b284 unit-0/unit-1 channel/MMIO init and 0x63a1b2d2 command submit (E0851)."
+      },
       {
         "va": "0x63a1b9f4",
         "state": "SPEC_READY",
