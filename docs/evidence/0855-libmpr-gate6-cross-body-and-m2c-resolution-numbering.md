@@ -17,7 +17,7 @@ Receipt: `artifacts/tests/libmpr-gate6-m2c-2026-12-07/receipt.json`.
 ### 1. `EncOpen` Gate 6 across `ILCE-6400`, `ILCE-7M3` 4.04, and `ZV-1` 2.01
 
 - Gate 6 (`0x35F450` on `ILCE-6400`, `0x35EA08` on `ILCE-7M3` 4.04, `0x376614` on `ZV-1` 2.01) is structurally identical across all three bodies (`27` `bl` calls in identical order):
-  - Guards on a singleton global, locks (`0x253f74`), logs (`0x372b84`), selects command ID (`0x1610` if `r3==0 && sb>1`, `0x210` if `r3==0 && sb<=1`, `0x1520` if `r3!=0`), allocates an IPC packet (`0x35aed4`) and `memcpy`s (`0x193d88`) `0x5c` bytes of `EncOpen` parameters (`r7+4`), sends (`0x371a88`), checks response (`0x3571f0`), unlocks (`0x253f82`), and returns `0` on pass or `4` on failure (`r4=4`).
+  - Guards on a singleton global (returning `[r3]` immediately if non-zero), locks (`0x253f74`), logs (`0x372b84`), selects command ID (`0x1610` if `r3==0 && sb>1`, `0x210` if `r3==0 && sb<=1`, `0x1520` if `r3!=0`), allocates an IPC packet (`0x35aed4`) and `memcpy`s (`0x193d88`) `0x5c` bytes of `EncOpen` parameters (`r7+4`), sends (`0x371a88`), checks response (`0x3571f0`), unlocks (`0x253f82`), and returns `0` on pass or `4` on failure (`r4=4`).
 
 ### 2. `M2C` `+0x6820B8` identity and `[obj+0xC08]` consumer (`F04`)
 

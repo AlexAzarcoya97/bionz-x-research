@@ -23,12 +23,12 @@ Receipt: `artifacts/tests/dmm-pool-budgets-2026-12-07/receipt.json`.
 
 ### 2. Top configured leaf units vs target buffer footprints (`U-08`, `U-09`, `U-12`)
 
-- On `ILCE-6400` 2.00 and `ILCE-7M3` 4.04, units `0x2bc` (`ext 0x3d1`), `0x321` (`ext 0x45c`), and `0x336` (`ext 0x474`) carry configured leaf sizes of **`251,658,240 B` (240 MiB)** active under both Rule 0 and Rule 5 (note: `0x3d1` climbs to root child `1260` at `0x14000000`, whose physical root window is 96 MiB, so the 240 MiB leaf entry is bounded at runtime by its physical root window).
+- On `ILCE-6400` 2.00 and `ILCE-7M3` 4.04, units `0x2bc` (`ext 0x3d1`), `0x321` (`ext 0x45c`), and `0x336` (`ext 0x474`) carry configured leaf sizes of **`251,658,240 B` (240 MiB)** active under both Rule 0 and Rule 5 (note: `0x3d1` climbs to root child `1260` at `0x14000000`, whose physical root window is 96 MiB, so the 240 MiB leaf entry is bounded at runtime by its physical root window). Unit `0x344` (`ext 0x486`) has `0` child rows on `ILCE-6400` 2.00.
 - On `ZV-1` 2.01, unit `0x344` (`ext 0x486`) carries a **`536,870,912 B` (512 MiB)** configured leaf under Rule 0 and Rule 5, followed by `0x2bc`, `0x321`, `0x336` (`240 MiB`).
-- Compared against target buffer footprints:
+- Compared against target buffer footprints (binary `1 MiB = 1,048,576 B`):
   - **RAM-app (`U-08` / `mods:F03`):** 2–16 MiB fits well inside the 96 MiB `0x14000000` root window and the 399/563 Rule-5/Rule-0 configured units.
-  - **Native UVC 1080p YUY2 (`U-09`):** 4.15 MiB single / 8.30 MiB double-buffered fits inside the 96 MiB root window under Rule 0.
-  - **3:2 Open Gate (`U-12`):** `3840x2560` YUV420 (`14.75 MiB`), `3840x2560` YUV422 (`19.66 MiB`), and `6000x4000` 12-bit RAW (`36.00 MiB`) fit within the static 96 MiB `0x14000000` root window under Rule 5.
+  - **Native UVC 1080p YUY2 (`U-09`):** `4,147,200 B` (`3.96 MiB`) single / `8,294,400 B` (`7.91 MiB`) double-buffered fits inside the 96 MiB root window under Rule 0.
+  - **3:2 Open Gate (`U-12`):** `3840x2560` YUV420 (`14,745,600 B` = `14.06 MiB`), `3840x2560` YUV422 (`19,660,800 B` = `18.75 MiB`), and `6000x4000` 12-bit RAW (`36,000,000 B` = `34.33 MiB`) fit within the static 96 MiB `0x14000000` root window under Rule 5.
 
 ## Limits and Next Boundary
 

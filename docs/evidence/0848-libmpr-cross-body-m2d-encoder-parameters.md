@@ -51,9 +51,9 @@ Decoded helpers across all three bodies:
 - **Gate 2** (`[param+0x14] -> u8`): `tbb` over `0..3` maps `{0: 0, 1: 1, 2: 3, 3: 2}` and returns `1`; `> 3` logs, stores `0`, and returns `0` (identical across all 3 bodies).
 - **Gate 3** (`[param+0x1C] -> u8`): `tbb` over `0..14` maps `{0: 0x02, 1: 0x01, 2: 0x00, 3: 0x03, 4: 0x04, 5: 0x05, 6: 0x06, 7: 0x07, 8: 0x08, 9: 0x20, 10: 0x33, 11: 0x32, 12: 0x31, 13: 0x30, 14: 0x34}`, `> 14` stores `0xFF`, always returns `1` (identical across all 3 bodies).
 - **Gate 4** (`[param+0x18] -> u8`): maps `0 -> 2`, `1 -> 3`, else `0`, always returns `1` (identical across all 3 bodies).
-- **Gate 5** (`[param+0x04] -> (&a, &b)`): validates 21 discrete `u32` selector values against an inline switch tree, storing `(a, b)` and returning `1`, or logging, storing `(0, 0)`, and returning `0`:
-  - `ILCE-6400` 2.00 and `ZV-1` 2.01 accept `{0x6, 0x8, 0x10, 0x20, 0x40, 0x80, 0x100, 0x200, 0x400, 0x800, 0x1000, 0x2000, 0x4000, 0x8000, 0x10000, 0x20000, 0x40000, 0x80000, 0x100000, 0x200000, 0x400000}`.
-  - `ILCE-7M3` 4.04 accepts `0x1` and omits `0x400000` (21 values: `{0x1, 0x6..0x200000}`).
+- **Gate 5** (`[param+0x04] -> (&a, &b)`): validates discrete `u32` selector values against an inline switch tree, storing `(a, b)` and returning `1`, or logging, storing `(0, 0)`, and returning `0`:
+  - `ILCE-6400` 2.00 and `ZV-1` 2.01 accept **21** values: `{0x6, 0x8, 0x10, 0x20, 0x40, 0x80, 0x100, 0x200, 0x400, 0x800, 0x1000, 0x2000, 0x4000, 0x8000, 0x10000, 0x20000, 0x40000, 0x80000, 0x100000, 0x200000, 0x400000}`.
+  - `ILCE-7M3` 4.04 accepts **20** values (`{0x6..0x200000}`), omitting `0x400000`.
 
 ## Assumptions, Limits, and Next Boundary
 

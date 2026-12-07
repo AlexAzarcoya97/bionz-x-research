@@ -133,110 +133,119 @@
         "address": "0xf3850024",
         "kind": "register",
         "title": "CCNR word @0xf3850024",
-        "state": "LOCATED",
+        "state": "DECOMPILED",
         "evidence": [
           "map:spica#SPC05",
-          "map:spica#SPC06"
+          "map:spica#SPC06",
+          "E0856"
         ],
         "goal": "Read this word in a stock recording and test the hypothesis that it is the output width; 0x780 was read on ILCE-7RM4A 1.13.",
-        "note": "+0x24 read 0x780 (1920) during movie recording (SPC05). The width role is SPC06 inference, not established."
+        "note": "+0x24 read 0x780 (1920) during movie recording (SPC05). E0856: written by APL 3-bank setter 0x6374f9cc (str r0, [r3, #0x24] on 0xf3850000) and paired in 0x64529adc (0x40539)."
       },
       {
         "id": "ccnr.out_height",
         "address": "0xf3850028",
         "kind": "register",
         "title": "CCNR output height",
-        "state": "LOCATED",
+        "state": "DECOMPILED",
         "evidence": [
-          "map:spica#SPC05"
+          "map:spica#SPC05",
+          "E0856"
         ],
         "goal": "Confirm height; 0x438 read on ILCE-7RM4A 1.13.",
-        "note": "+0x28 read 0x438 (1080); semantics are SPC06 inference."
+        "note": "+0x28 read 0x438 (1080); semantics are SPC06 inference. E0856: written by APL 3-bank setter 0x6374f9f4 (str r0, [r3, #0x28] on 0xf3850000) and paired in 0x64529ae8 (0x4053a)."
       },
       {
         "id": "ccnr.out_pitch",
         "address": "0xf385002c",
         "kind": "register",
         "title": "CCNR output pitch",
-        "state": "LOCATED",
+        "state": "DECOMPILED",
         "evidence": [
-          "map:spica#SPC05"
+          "map:spica#SPC05",
+          "E0856"
         ],
         "goal": "Confirm pitch; 0x780 and a still-capture pitch of 0 both appear.",
-        "note": "+0x2C read 0x780; still capture programs pitch 0 (SPC05/SPC06)."
+        "note": "+0x2C read 0x780; still capture programs pitch 0 (SPC05/SPC06). E0856: written by APL 3-bank setter 0x6374fa1c (str r0, [r3, #0x2c] on 0xf3850000) and paired in 0x64529af4 (0x4053b)."
       },
       {
         "id": "ccnr.luma_plane",
         "address": "0xf38504a4",
         "kind": "register",
         "title": "CCNR panel luma plane",
-        "state": "LOCATED",
+        "state": "DECOMPILED",
         "evidence": [
-          "map:spica#SPC05"
+          "map:spica#SPC05",
+          "E0856"
         ],
         "goal": "Does +0x4A4 rotate through the six VPH ch51 planes one per frame?",
-        "note": "+0x4A4 cycled through the six VPH ch51 luma planes (SPC05)."
+        "note": "+0x4A4 cycled through the six VPH ch51 luma planes (SPC05). E0856: written by APL 3-bank setter 0x63750578 (str r0, [r3, #0xa4] on 0xf3850400) and paired in 0x6452aae0 (0x405b3)."
       },
       {
         "id": "ccnr.sram_in0",
         "address": "0xf3850418",
         "kind": "register",
         "title": "CCNR word @0xf3850418",
-        "state": "LOCATED",
+        "state": "DECOMPILED",
         "evidence": [
           "map:spica#SPC05",
-          "map:spica#SPC06"
+          "map:spica#SPC06",
+          "E0856"
         ],
         "goal": "Read +0x418 in a stock recording and test the hypothesis that it feeds a SRAM input strip; is it 0xFE060000 or a moving address?",
-        "note": "+0x418/+0x428 read 0xFE060000/0xFE073B00 swapping (SPC05). The input-strip role is SPC06 inference, not established."
+        "note": "+0x418/+0x428 read 0xFE060000/0xFE073B00 swapping (SPC05). E0856: written by APL 3-bank setter 0x63750180 (str r0, [r3, #0x18] on 0xf3850400) and paired in 0x6452a840 (0x4059a)."
       },
       {
         "id": "ccnr.sram_in1",
         "address": "0xf3850428",
         "kind": "register",
         "title": "CCNR SRAM input strip B",
-        "state": "LOCATED",
+        "state": "DECOMPILED",
         "evidence": [
-          "map:spica#SPC05"
+          "map:spica#SPC05",
+          "E0856"
         ],
         "goal": "Which frame feeds +0x428, and what is the strip stride?",
-        "note": "pairs with +0x418; values above (SPC05)."
+        "note": "pairs with +0x418; values above (SPC05). E0856: written by APL 3-bank setter 0x63750220 (str r0, [r3, #0x28] on 0xf3850400) and paired in 0x6452a858 (0x4059e)."
       },
       {
         "id": "ccnr.frame0",
         "address": "0xf3850420",
         "kind": "register",
         "title": "CCNR alternating frame 0",
-        "state": "LOCATED",
+        "state": "DECOMPILED",
         "evidence": [
-          "map:spica#SPC05"
+          "map:spica#SPC05",
+          "E0856"
         ],
         "goal": "Is +0x420 an input or the noise-reduction reference?",
-        "note": "+0x420 alternated between 0x1F1B6800 and 0x1F33AC00 (SPC05)."
+        "note": "+0x420 alternated between 0x1F1B6800 and 0x1F33AC00 (SPC05). E0856: written by APL 3-bank setter 0x637501d0 (str r0, [r3, #0x20] on 0xf3850400) and paired in 0x6452a7bc (0x4059c)."
       },
       {
         "id": "ccnr.frame1",
         "address": "0xf385042c",
         "kind": "register",
         "title": "CCNR alternating frame 1",
-        "state": "LOCATED",
+        "state": "DECOMPILED",
         "evidence": [
-          "map:spica#SPC05"
+          "map:spica#SPC05",
+          "E0856"
         ],
         "goal": "Is +0x42C the other member of the alternating pair?",
-        "note": "alternates with +0x420 (SPC05)."
+        "note": "alternates with +0x420 (SPC05). E0856: written by APL 3-bank setter 0x63750248 (str r0, [r3, #0x2c] on 0xf3850400) and paired in 0x6452a7d4 (0x4059f)."
       },
       {
         "id": "ccnr.aux",
         "address": "0xf3850450",
         "kind": "register",
         "title": "CCNR auxiliary frame word",
-        "state": "LOCATED",
+        "state": "DECOMPILED",
         "evidence": [
-          "map:spica#SPC05"
+          "map:spica#SPC05",
+          "E0856"
         ],
         "goal": "What third address does +0x450 hold, and why three?",
-        "note": "+0x450 alternates with the pair (SPC05); semantics open (F04)."
+        "note": "+0x450 alternates with the pair (SPC05); E0856: written by APL 3-bank setter 0x63750360 (str r0, [r3, #0x50] on 0xf3850400) and paired in 0x6452aa8c (0x405a6); semantics open (F04)."
       },
       {
         "id": "apl.subfn_range",

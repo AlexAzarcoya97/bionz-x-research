@@ -22,16 +22,16 @@ Located code references (`lui`/`addiu`) to `../../../Spu/control/encode/AVC/head
 - **`0x80071008`**: writes the 4-byte Annex-B start code (`0x00000001` via `memcpy 0x80119908` from `$gp - 0x7640`, advancing `+0xc` by `4`).
 - **`0x80071088`**: reserves/byte-aligns `a1` bytes (`+0xc += a1`).
 - **`0x80071114`**: writes `1..4` big-endian bytes (`put_bytes(obj, offset, val, nbytes)`).
-- **`0x80071370` / `0x80071438` / `0x800715c0`**: bit-level and Exp-Golomb emitters (`put_bits`, `put_byte_raw`, `put_ue`) used by:
+- **`0x80071370` / `0x80071438` / `0x800715c0`**: EBSP buffer/byte emitters (`put_bytes_ebsp`, `put_byte_ebsp`) and the **Annex-B `0x03` emulation-prevention inserter** (`0x800715c0`, which tracks consecutive zero bytes at `[s0+0x14]` and inserts `0x03` when `[s0+0x14] == 2` and `(byte & 0xfc) == 0`), used by:
   - **`0x800735bc`**: emits Access Unit Delimiter (AUD) + 4-bit/1-bit/1-bit/2-bit fields.
   - **`0x80073664`**: emits SEI NAL (`NAL type 6` via `0x80071200`), `0xff`-chunked payload type & size (`0x80071438`), EBSP copy (`0x80119908`), and RBSP trailing bits (`0x800714c0`).
 
-### 2. `header_ctrl_avc.cxx` SPS/PPS/SEI Dispatch (`0x80074aec` & `0x800750c8`)
+### 2. `header_ctrl_avc.cxx` SPS/PPS/AUD Dispatch (`0x80074aec` & `0x800750c8`)
 
 - **`0x80074aec`** dispatches on bitflags `$s6`:
   - **`0x04000000` (`0x80074d7c`)**: sets up a `0x300`-byte scratch buffer at `[s5+0x70]`, calls virtual slot `+0x1c` (`jalr $v0`) to serialize the SPS RBSP, prepends `0x00000001` (`0x80071008`), copies via `0x80119908`, and submits **NAL type `7` (SPS)** to `0x80074250`.
-  - **`0x02000000` (`0x80074c44`)**: uses `[s5+0x490]` for PPS emission.
-  - **`0x01000000` (`0x80074ebc`)**: uses `[s5+0x4ac]`/`[s5+0x4b0]`/`[s5+0x4b8]` for SEI emission.
+  - **`0x02000000` (`0x80074c44`)**: uses `[s5+0x490]` and submits **NAL type `8` (PPS)** to `0x80074250` (`0x80074d44`).
+  - **`0x01000000` (`0x80074ebc`)**: uses `[s5+0x4ac]`/`[s5+0x4b0]`/`[s5+0x4b8]` and submits **NAL type `9` (AUD)** to `0x80074250` (`0x80074fc0`).
 
 ### 3. `venc_ctrl_avc.cxx` & `venc_hrd_avc.cxx` Encode Control (`0x8007d7a4`, `0x8007e270`)
 

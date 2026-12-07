@@ -293,13 +293,13 @@ Current knowledge:
 
 `vcdcodec.header-creator-avc` | function
 
-Annex-B bitstream writer (0x80070ea8, 0x80071008, 0x80071114, 0x80071370..0x800715c0), AUD/SEI emitters (0x800735bc, 0x80073664), and SPS/PPS/SEI dispatch (0x80074aec) emitting NAL type 7 via 0x80074250.
+Annex-B bitstream writer (0x80070ea8, 0x80071008, 0x80071114, 0x80071370..0x800715c0 EBSP/0x03 prevention), AUD/SEI emitters (0x800735bc, 0x80073664), and SPS/PPS/AUD dispatch (0x80074aec) emitting NAL types 7/8/9 via 0x80074250.
 
 Aliases: `header_creator_avc.cxx`, `header_ctrl_avc.cxx`, `0x80070ea8`, `0x80074aec`
 
 Current knowledge:
 
-- **VCD20** `OFFLINE` header_creator_avc.cxx (0x8017e6a8, 6 refs) and header_ctrl_avc.cxx (0x8017e748, 43 refs) implement the Annex-B bitstream writer (0x80070ea8 vtable 0x80199364, 0x80071008 4-byte 0x00000001 start code, 0x80071088 byte-align, 0x80071114 BE byte writer, 0x80071370/0x80071438/0x800715c0 bit/UE writers), AUD/SEI emitters (0x800735bc, 0x80073664 NAL type 6), and SPS/PPS/SEI dispatch 0x80074aec (0x04000000 serializes SPS via slot +0x1c into 0x300-byte buffer and submits NAL type 7 to 0x80074250; 0x02000000 PPS; 0x01000000 SEI). ([E0853](../evidence/0853-vcdcodec-c2c-avc-sps-pps-vui-and-venc-ctrl.md))
+- **VCD20** `OFFLINE` header_creator_avc.cxx (0x8017e6a8, 6 refs) and header_ctrl_avc.cxx (0x8017e748, 43 refs) implement the Annex-B bitstream writer (0x80070ea8 vtable 0x80199364, 0x80071008 4-byte 0x00000001 start code, 0x80071088 byte-align, 0x80071114 BE byte writer, 0x80071370/0x80071438 EBSP emitters, 0x800715c0 0x03 emulation-prevention inserter), AUD/SEI emitters (0x800735bc, 0x80073664 NAL type 6), and SPS/PPS/AUD dispatch 0x80074aec (0x04000000 serializes SPS via slot +0x1c and submits NAL type 7 to 0x80074250; 0x02000000 NAL type 8 PPS; 0x01000000 NAL type 9 AUD). ([E0853](../evidence/0853-vcdcodec-c2c-avc-sps-pps-vui-and-venc-ctrl.md))
 
 ### <a id="vcdcodec-venc-ctrl-avc"></a>AVC venc_ctrl_avc encode control (0x8007d7a4, 0x8007e270)
 

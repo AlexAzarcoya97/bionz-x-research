@@ -6622,7 +6622,7 @@
         "E0852"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x344 (extent id(s) 0x486).",
-      "note": "E0852: Rule-0/Rule-5 eligible, extent 0x486 leaf configured at 251,658,240 B / ZV-1 536,870,912 B (512 MiB)."
+      "note": "E0852: Rule-0/Rule-5 eligible on ZV-1 2.01 (extent 0x486 leaf configured at 536,870,912 B / 512 MiB); 0 child rows on ILCE-6400 2.00."
     },
     {
       "id": "dmm-unit-0x346",
