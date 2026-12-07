@@ -75,13 +75,15 @@ SHARDS: tuple[Shard, ...] = (
           "H.264 SPS/PPS/VUI emission and frame framing", "C2", "IMOLA-2"),
     Shard("C2D", "C2D_codec_containers_adaptors.json",
           "Non-AVC codec containers and decode/encode adaptors", "C2", "IMOLA-2"),
+    Shard("C2E", "C2E_venc_rate_vbv_gop.json",
+          "VENC rate, VBV and GOP parameter setters", "C2", "IMOLA-2"),
     Shard("C9R", "C9R_residue.json",
           "Residue: unattributed containers, functions and strings", "C9", "none"),
 )
 SHARD_BY_ID = {shard.id: shard for shard in SHARDS}
 SHARD_IDS = tuple(shard.id for shard in SHARDS)
 
-EVIDENCE_TAGS = ("E0815", "map/vcdcodec", "handoff/OPEN_GATE",
+EVIDENCE_TAGS = ("E0815", "E9566", "map/vcdcodec", "handoff/OPEN_GATE",
                  "recipe/vcdcodec-phase0", "index/vcdcodec-scan")
 
 
