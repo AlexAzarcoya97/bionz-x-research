@@ -3,7 +3,7 @@ import struct
 import unittest
 from pathlib import Path
 
-from tools.research.reload_mod import fnv1a_32, hook_bytes, parse_result, parse_smod_v2
+from tools.research.reload_mod import fnv1a_32, hook_bytes, parse_result, parse_smod_v2, resolve_im_pid
 
 ROOT = Path(__file__).resolve().parents[1]
 MTF = ROOT / "artifacts/tests/mtf-v2-build-1/MenuTouchFull.mod"
@@ -35,6 +35,20 @@ class ReloadModTest(unittest.TestCase):
         self.assertEqual(parse_result("reload_ok 40010000\n"), ("reload_ok", 0x40010000))
         self.assertIsNone(parse_result(""))
         self.assertIsNone(parse_result("PENDING"))
+
+    def test_resolve_im_pid_auto_and_explicit(self):
+        self.assertEqual(resolve_im_pid(lambda _cmd: "162/comm\n"), (162, "im.elf"))
+        self.assertEqual(resolve_im_pid(lambda _cmd: "149/comm\n"), (149, "im.elf"))
+        pid, msg = resolve_im_pid(lambda _cmd: "")
+        self.assertIsNone(pid)
+        self.assertIn("not found", msg)
+        pid, msg = resolve_im_pid(lambda _cmd: "149/comm\n162/comm\n")
+        self.assertIsNone(pid)
+        self.assertIn("multiple", msg)
+        self.assertEqual(resolve_im_pid(lambda _cmd: "im.elf\n", explicit_pid=162), (162, "im.elf"))
+        pid, msg = resolve_im_pid(lambda _cmd: "ash\n", explicit_pid=162)
+        self.assertIsNone(pid)
+        self.assertIn("not im.elf", msg)
 
     @unittest.skipUnless(MTF.exists(), "MenuTouchFull v2 build not present")
     def test_menu_touch_full_build(self):
