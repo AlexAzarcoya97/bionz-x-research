@@ -5677,7 +5677,8 @@
         "C2761",
         "C984",
         "C8862",
-        "C2670"
+        "C2670",
+        "Q6401"
       ],
       "inactive_claims": []
     },
@@ -22305,6 +22306,15 @@
         "kind": "claim",
         "id": "VWU07",
         "file": "0860-viewunified2-v2f-external-ui-and-v2a-panel-contracts.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E0861": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "Q6401",
+        "file": "0861-macos-qemu-tier0-baseline-snapshots-tcg-trace-and-multibody-boot.md",
         "status": "verified-offline"
       }
     ],
@@ -54698,6 +54708,9 @@
     ],
     "0860-viewunified2-v2f-external-ui-and-v2a-panel-contracts.md": [
       "viewunified2"
+    ],
+    "0861-macos-qemu-tier0-baseline-snapshots-tcg-trace-and-multibody-boot.md": [
+      "qemu-a6400"
     ],
     "1777-avcam-compound-imaging-and-lens-correction.md": [
       "qemu-a6400"
