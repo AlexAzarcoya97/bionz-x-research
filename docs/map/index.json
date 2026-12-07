@@ -8323,7 +8323,8 @@
         "VCD01",
         "VCD02",
         "VCD08",
-        "VCD10"
+        "VCD10",
+        "VCD11"
       ],
       "inactive_claims": []
     },
@@ -8512,6 +8513,118 @@
       "anchor": "vcdcodec.md#vcdcodec-unicorn-replay",
       "active_claims": [
         "VCD09"
+      ],
+      "inactive_claims": []
+    },
+    "vcdcodec.rate-object": {
+      "area": "vcdcodec",
+      "name": "VENC rate object (base 0x2d4..0x2e8)",
+      "kind": "field",
+      "address": null,
+      "aliases": [
+        "0x2d4",
+        "0x2d9",
+        "0x2dc",
+        "0x2e0",
+        "0x2e4",
+        "0x2e8"
+      ],
+      "anchor": "vcdcodec.md#vcdcodec-rate-object",
+      "active_claims": [
+        "VCD11",
+        "VCD12",
+        "VCD13",
+        "VCD14",
+        "VCD17"
+      ],
+      "inactive_claims": []
+    },
+    "vcdcodec.rate-integrator": {
+      "area": "vcdcodec",
+      "name": "Rate integrator 0x80047a70",
+      "kind": "function",
+      "address": null,
+      "aliases": [
+        "0x80047a70",
+        "0x800477f4",
+        "0x80048310"
+      ],
+      "anchor": "vcdcodec.md#vcdcodec-rate-integrator",
+      "active_claims": [
+        "VCD14"
+      ],
+      "inactive_claims": []
+    },
+    "vcdcodec.qp-scale-table": {
+      "area": "vcdcodec",
+      "name": "QP scale ladder 0x8019bac0",
+      "kind": "field",
+      "address": null,
+      "aliases": [
+        "0x8019bac0",
+        "0x8003c22c",
+        "16 x 2^(QP/6)"
+      ],
+      "anchor": "vcdcodec.md#vcdcodec-qp-scale-table",
+      "active_claims": [
+        "VCD12",
+        "VCD13"
+      ],
+      "inactive_claims": []
+    },
+    "vcdcodec.hrd-vbv": {
+      "area": "vcdcodec",
+      "name": "HRD/VBV model 0x8007fd58",
+      "kind": "function",
+      "address": null,
+      "aliases": [
+        "0x8007fd58",
+        "0x8007fedc",
+        "0x8007ff00",
+        "0x8007ff6c",
+        "0x8007ffa4"
+      ],
+      "anchor": "vcdcodec.md#vcdcodec-hrd-vbv",
+      "active_claims": [
+        "VCD15",
+        "VCD17"
+      ],
+      "inactive_claims": []
+    },
+    "vcdcodec.gop-ctrl": {
+      "area": "vcdcodec",
+      "name": "AVC GOP command handler 0x80070508",
+      "kind": "function",
+      "address": null,
+      "aliases": [
+        "0x80070508",
+        "0x80070b94",
+        "0x8006ffac",
+        "0x80199034",
+        "0x801990bc",
+        "0x8019913c"
+      ],
+      "anchor": "vcdcodec.md#vcdcodec-gop-ctrl",
+      "active_claims": [
+        "VCD16"
+      ],
+      "inactive_claims": []
+    },
+    "vcdcodec.gop-dtq-assert": {
+      "area": "vcdcodec",
+      "name": "venc_proxy getParam type assert 0x800439d0",
+      "kind": "function",
+      "address": null,
+      "aliases": [
+        "0x800439d0",
+        "0x80043a6c",
+        "GopDtq",
+        "m_config_param->GopDtq == id"
+      ],
+      "anchor": "vcdcodec.md#vcdcodec-gop-dtq-assert",
+      "active_claims": [
+        "VCD16",
+        "VCD17"
       ],
       "inactive_claims": []
     },
@@ -47923,6 +48036,63 @@
         "status": "verified-offline"
       }
     ],
+    "E9566": [
+      {
+        "area": "vcdcodec",
+        "kind": "claim",
+        "id": "VCD11",
+        "file": "9566-vcdcodec-f01-bitrate-vbv-gop.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "vcdcodec",
+        "kind": "claim",
+        "id": "VCD12",
+        "file": "9566-vcdcodec-f01-bitrate-vbv-gop.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "vcdcodec",
+        "kind": "claim",
+        "id": "VCD13",
+        "file": "9566-vcdcodec-f01-bitrate-vbv-gop.md",
+        "status": "inference"
+      },
+      {
+        "area": "vcdcodec",
+        "kind": "claim",
+        "id": "VCD14",
+        "file": "9566-vcdcodec-f01-bitrate-vbv-gop.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "vcdcodec",
+        "kind": "claim",
+        "id": "VCD15",
+        "file": "9566-vcdcodec-f01-bitrate-vbv-gop.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "vcdcodec",
+        "kind": "claim",
+        "id": "VCD16",
+        "file": "9566-vcdcodec-f01-bitrate-vbv-gop.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "vcdcodec",
+        "kind": "claim",
+        "id": "VCD17",
+        "file": "9566-vcdcodec-f01-bitrate-vbv-gop.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "vcdcodec",
+        "kind": "frontier",
+        "id": "F01",
+        "file": "9566-vcdcodec-f01-bitrate-vbv-gop.md"
+      }
+    ],
     "README": [
       {
         "area": "a6000-emulator",
@@ -56508,6 +56678,9 @@
     ],
     "9565-a6700-cp-static-census-local-model-batch-10-read-only-field-accessor-unicorn-verified.md": [
       "qemu-a6700"
+    ],
+    "9566-vcdcodec-f01-bitrate-vbv-gop.md": [
+      "vcdcodec"
     ],
     "cross_model/a6400-scalarwebapi-2026-11-20-transcript.jsonl": [
       "wifi-and-remote"

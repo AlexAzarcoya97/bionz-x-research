@@ -8,22 +8,24 @@ title = "vcd_firmware.bin: IMOLA codec CPU firmware (MIPS32LE)"
 scope = """
 The codec CPU image /usr/codec/vcd_firmware.bin from the CXD90045 codec partition
 (nflasha15/codec): its identity across bodies, the statically verified VBB receive path and
-its BasebandConf.InputFormat 0..6 contract, the encoder start-parameter counterpart, and the
-Phase 2B Unicorn replay of that contract. This is a separate MIPS32LE codec CPU, NOT the
-ARM av-cam image and not an ARM claim; the only body with a captured image here is the
-ILCE-6400 (CXD90045), with the PXW-Z90 as its CXD90045 sibling."""
+its BasebandConf.InputFormat 0..6 contract, the encoder start-parameter counterpart, the
+Phase 2B Unicorn replay of that contract, and the located VENC rate-target, HRD/VBV and GOP
+setter functions with their struct offsets and hard-coded limits. This is a separate MIPS32LE
+codec CPU, NOT the ARM av-cam image and not an ARM claim; the only body with a captured image
+here is the ILCE-6400 (CXD90045), with the PXW-Z90 as its CXD90045 sibling."""
 not_covered = """
-Any shard/function map of the 5,445,340-byte image, bitrate,
-VBV and GOP parameter paths, the IMOLA decoder playback path, the ARM side of the encoder
-start message beyond the shared format values, the QEMU IMOLA model layers, and any
-physical capture. No camera byte was read for this area."""
+Any shard/function map of the 5,445,340-byte image, the IMOLA decoder playback path, the ARM
+side of the encoder start message beyond the shared format values, the QEMU IMOLA model
+layers, and any physical capture. No camera byte was read for this area."""
 evidence_span = "see record index"
 reviewed = "2026-12-06"
 records = [
   "E0815:pre-imola-donor-audit",
+  "E9566:f01-bitrate-vbv-gop",
 ]
 deep_reviewed = [
   "E0815:pre-imola-donor-audit",
+  "E9566:f01-bitrate-vbv-gop",
 ]
 
 [[entity]]
@@ -117,6 +119,48 @@ name = "Phase 2B VBB Unicorn replay"
 aliases = ["unicorn_verify_vcd_vbb.py", "unicorn_vcd_receipts.json", "artifacts/tests/10bit-vcd-formats"]
 summary = "Bounded Unicorn replay of the codec firmware's VBB for InputFormat 0..6, 4/4 PASS, receipt JSON next to the script under artifacts/tests/10bit-vcd-formats/."
 
+[[entity]]
+id = "vcdcodec.rate-object"
+kind = "field"
+name = "VENC rate object (base 0x2d4..0x2e8)"
+aliases = ["0x2d4", "0x2d9", "0x2dc", "0x2e0", "0x2e4", "0x2e8"]
+summary = "Per-encoder rate state written by 0x80049ba4 and integrated by 0x80047a70: 0x2d4 message word, 0x2d8 byte, 0x2d9 selector byte, 0x2dc negated selector, 0x2e0/0x2e4 target pair (0x16a/0x16a0 or 0x5a8/0x5a82), 0x2e8 operating point seeded from parameter byte 0x10."
+
+[[entity]]
+id = "vcdcodec.rate-integrator"
+kind = "function"
+name = "Rate integrator 0x80047a70"
+aliases = ["0x80047a70", "0x800477f4", "0x80048310"]
+summary = "Per-frame rate loop: reads signed parameter byte 0x2f and the 0x2e8 operating point, scales the difference by a vtable-selected gain with a signed divide by 100, and emits ladder[point-2], ladder[point], ladder[point+2] through 0x8003c22c."
+
+[[entity]]
+id = "vcdcodec.qp-scale-table"
+kind = "field"
+name = "QP scale ladder 0x8019bac0"
+aliases = ["0x8019bac0", "0x8003c22c", "16 x 2^(QP/6)"]
+summary = "65-word table at 0x8019bac0 whose entries 0x00..0x40 are exactly floor(16 * 2^(i/6)); the rate constants 362, 1448, 5792 and 23170 are its entries 0x1b, 0x27, 0x33 and 0x3f. The lookup 0x8003c22c indexes it by value + offset byte."
+
+[[entity]]
+id = "vcdcodec.hrd-vbv"
+kind = "function"
+name = "HRD/VBV model 0x8007fd58"
+aliases = ["0x8007fd58", "0x8007fedc", "0x8007ff00", "0x8007ff6c", "0x8007ffa4"]
+summary = "Per-channel HRD model: 0x8007fd58 initialises +0x1, +0x4, +0x8, +0x14, +0x18, +0x1c and +0x24 with a 90,000 divisor; 0x8007fedc seeds 800,000,000 and 5,400,000; 0x8007ff00/0x8007ff6c/0x8007ffa4 debit, drain and credit the fullness words with a +0x8 ceiling. Numeric units are not established."
+
+[[entity]]
+id = "vcdcodec.gop-ctrl"
+kind = "function"
+name = "AVC GOP command handler 0x80070508"
+aliases = ["0x80070508", "0x80070b94", "0x8006ffac", "0x80199034", "0x801990bc", "0x8019913c"]
+summary = "GOP command entry reached only through the codec dispatch table 0x80198f80..0x80199180; the bit-29 shape bounds length to 1..0xffff and writes the 0xe8 record, while the bit-25 and bit-21 shapes set the +0x961/+0x962 markers and +0x32/+0x95c state through vtable slots 0x74/0x78."
+
+[[entity]]
+id = "vcdcodec.gop-dtq-assert"
+kind = "function"
+name = "venc_proxy getParam type assert 0x800439d0"
+aliases = ["0x800439d0", "0x80043a6c", "GopDtq", "m_config_param->GopDtq == id"]
+summary = "Template getParam check that compares the fetched parameter's type word with the incoming message type id; the only instruction that loads the GopDtq assert string. It is a proxy type assertion, not a numeric GOP setter."
+
 [[claim]]
 id = "VCD01"
 entities = ["vcdcodec.bin", "vcdcodec.mips32le"]
@@ -187,13 +231,62 @@ status = "inference"
 text = "The record marks only InputFormat 3 and 6 as reachable on stock ILCE-6400/PXW-Z90: 4 and 5 are blocked because the ARM sfmc_enc_codec_video hardcodes input_image_chroma = 0, and 0..2 have no CXD90045 producer, so the codec firmware's 10-bit input formats are implemented but not fed by shipped bodies."
 evidence = ["E0815:pre-imola-donor-audit"]
 
+[[claim]]
+id = "VCD11"
+entities = ["vcdcodec.rate-object", "vcdcodec.bin"]
+status = "verified-offline"
+text = "The rate-apply function 0x80049ba4 stores exactly one constant pair into the rate object: 0x2e0/0x2e4 = 0x16a/0x16a0 (362/5792) by default, or 0x5a8/0x5a82 (1448/23170) when parameter byte +5 is non-zero; it writes the selector byte to 0x2d9, its negation to 0x2dc, and seeds 0x2e8 from parameter byte +0x10. It performs no division and reads no measured bit count."
+evidence = ["E9566:f01-bitrate-vbv-gop"]
+
+[[claim]]
+id = "VCD12"
+entities = ["vcdcodec.qp-scale-table", "vcdcodec.rate-object"]
+status = "verified-offline"
+text = "The 65 words at 0x8019bac0, entries 0x00..0x40, are exactly floor(16 * 2^(i/6)) with no deviation. The four constants written by 0x80049ba4 are entries 0x1b (362), 0x27 (1448), 0x33 (5792) and 0x3f (23170); each pair is 12 entries apart, two octaves in QP and a nominal factor of 4, which is why 362*4 = 1448 and 5792*4 = 23168 appears as the rounded ladder value 23170. The lookup 0x8003c22c bounds only the caller value (< 0x34), not the offset byte."
+evidence = ["E9566:f01-bitrate-vbv-gop"]
+
+[[claim]]
+id = "VCD13"
+entities = ["vcdcodec.qp-scale-table", "vcdcodec.rate-object"]
+status = "inference"
+text = "Because the four constants are exact entries of the 16 * 2^(QP/6) ladder, the rate setters choose a quantiser-scale operating point (default QP 27/39, alternate QP 51/63), not a byte rate; the parameter byte +5 acts as a QP offset through 0x2d9/0x2dc. The shipped range of that byte is not established."
+evidence = ["E9566:f01-bitrate-vbv-gop"]
+
+[[claim]]
+id = "VCD14"
+entities = ["vcdcodec.rate-integrator", "vcdcodec.rate-object"]
+status = "verified-offline"
+text = "The rate integrator 0x80047a70 reads signed parameter byte 0x2f and the 0x2e8 operating point, obtains a gain through vtable slot 0x38 (argument 0x33) and a selector byte through slot 0x24 or 0x30, computes base + (measured - base) * gain / 100 with a signed divide, and calls 0x8003c22c three times to emit ladder[point-2], ladder[point] and ladder[point+2]. The vtable slot implementations and the 0x2f producer are not identified."
+evidence = ["E9566:f01-bitrate-vbv-gop"]
+
+[[claim]]
+id = "VCD15"
+entities = ["vcdcodec.hrd-vbv"]
+status = "verified-offline"
+text = "The HRD/VBV helpers implement a verified per-channel state machine: 0x8007fd58 stores +0x4 frame count, +0x1 flag, +0x8 ceiling, +0x18 quotient and +0x14 product over a 90,000 divisor and clamps +0x1c/+0x24 to min(result, old, ceiling); 0x8007fedc seeds +0x1c = +0x24 = 800,000,000, +0x28 = 5,400,000 and +0xc = 0; 0x8007ff00 debits with a bit-30 reset that rejoins the normal tail; 0x8007ff6c drains (+0x20 = old - arg); 0x8007ffa4 credits. The timebase and units are not established."
+evidence = ["E9566:f01-bitrate-vbv-gop"]
+
+[[claim]]
+id = "VCD16"
+entities = ["vcdcodec.gop-ctrl", "vcdcodec.gop-dtq-assert"]
+status = "verified-offline"
+text = "The AVC GOP handler 0x80070508 is reached only through the dispatch table 0x80198f80..0x80199180. Its bit-29 shape asserts a non-null command, rejects a length above 0xffff after a non-zero check, stores multiplier at 0xe8+0x4 and (length>>1)&0xffff at +0x6, products at +0x8/+0xc and a 64-bit difference at +0x10/+0x14. The bit-25 and bit-21 shapes instead use vtable slots 0x78/0x74 and set +0x961/+0x962; each failed shape falls through to the next flag test."
+evidence = ["E9566:f01-bitrate-vbv-gop"]
+
+[[claim]]
+id = "VCD17"
+entities = ["vcdcodec.gop-dtq-assert", "vcdcodec.hrd-vbv", "vcdcodec.rate-object"]
+status = "verified-offline"
+text = "The string and symbol method is a documented negative for this frontier: the image has 10,185 printable strings and exactly 15 case-insensitive vbv/bitrate/bit_rate/gop hits (12 source paths, 2 hasApplyUserDataGop asserts, 1 GopDtq type assert), with 0 vbv and 0 bitrate/bit_rate hits. No instruction loads any of the three assert strings except 0x80043a54/0x80043a6c, which is the venc_proxy getParam type-id check in 0x800439d0; no setter is reachable from a named field."
+evidence = ["E9566:f01-bitrate-vbv-gop"]
+
 [[frontier]]
 id = "F01"
 title = "Functional shard map of vcd_firmware.bin"
-state = "open"
-entities = ["vcdcodec.bin", "vcdcodec.vbb-rx", "vcdcodec.start-param"]
-evidence = ["E0815:pre-imola-donor-audit"]
-next = "The image is 5,445,340 bytes and only the VBB/InputFormat contract is statically verified. Import it as MIPS32LE in Ghidra, seed the map with the verified anchors VBB_RX 0x8000e6c0, width align 0x8000e7f8 and the start-parameter path 0x80118c98, then locate the bitrate, VBV and GOP limit setters."
+state = "in-progress"
+entities = ["vcdcodec.bin", "vcdcodec.vbb-rx", "vcdcodec.start-param", "vcdcodec.rate-object", "vcdcodec.rate-integrator", "vcdcodec.qp-scale-table", "vcdcodec.hrd-vbv", "vcdcodec.gop-ctrl"]
+evidence = ["E0815:pre-imola-donor-audit", "E9566:f01-bitrate-vbv-gop"]
+next = "The rate, HRD/VBV and GOP setters are located at instruction level. Remaining boundaries: identify the rate-object vtable slots +0x24/+0x30/+0x38 called by 0x80047a70 and the writer of parameter +0x2f; establish the timebase/units of the HRD constants (90,000, 800,000,000, 5,400,000) and the contents of the +0x6cc/+0xa98 caller tables; establish the shipped range of the parameter +5 selector byte; decode the payload formats of the bit-25/bit-21 GOP shapes and the 0x80053f70 call at 0x80049bf4; and settle whether the image is mixed MIPS32/MIPS64 (the dadd/daddu words). Re-check the four ladder constants against a captured enc_start_param message; no live camera or emulator step is required."
 
 [[frontier]]
 id = "F02"
