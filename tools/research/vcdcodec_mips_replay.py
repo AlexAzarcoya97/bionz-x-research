@@ -1226,7 +1226,7 @@ def read_ledger(map_dir: Path) -> tuple[dict, list[list]]:
         p = map_dir / part["file"]
         if not p.exists():
             raise SystemExit(f"missing part {p}")
-        blob = p.read_bytes()
+        blob = p.read_bytes().replace(b"\r\n", b"\n")
         if _sha256_bytes(blob) != part["sha256"] or len(blob) != part["bytes"]:
             raise SystemExit(f"sha256/size mismatch in {p}")
         part_rows = [json.loads(l) for l in blob.decode("utf-8").splitlines() if l.strip()]

@@ -55,6 +55,19 @@ class MipsReplayLedgerTests(unittest.TestCase):
             with self.assertRaises(SystemExit):
                 vr.read_ledger(tmp_map)
 
+    def test_crlf_checkout_accepted(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_map = Path(tmp)
+            shutil.copy(MAP_DIR / vr.INDEX_NAME, tmp_map / vr.INDEX_NAME)
+            index_doc = json.loads((tmp_map / vr.INDEX_NAME).read_text(encoding="utf-8"))
+            for part in index_doc["parts"]:
+                shutil.copy(MAP_DIR / part["file"], tmp_map / part["file"])
+            p1 = tmp_map / index_doc["parts"][0]["file"]
+            lf_bytes = p1.read_bytes()
+            p1.write_bytes(lf_bytes.replace(b"\n", b"\r\n"))
+            _idx, rows = vr.read_ledger(tmp_map)
+            self.assertEqual(len(rows), index_doc["rows"])
+
 
 @unittest.skipUnless(
     vr.DEFAULT_VCD.exists() and importlib.util.find_spec("unicorn") is not None,
