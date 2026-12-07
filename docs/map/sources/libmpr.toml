@@ -28,6 +28,7 @@ records = [
   "E9571",
   "E0848",
   "E0854",
+  "E0855",
 ]
 deep_reviewed = [
   "E0795:a6400-libmpr",
@@ -47,6 +48,7 @@ deep_reviewed = [
   "E9571",
   "E0848",
   "E0854",
+  "E0855",
 ]
 
 [[entity]]
@@ -327,14 +329,14 @@ id = "MPR20"
 entities = ["libmpr.m2c"]
 status = "verified-offline"
 text = "M2C's GetVideoResolutionSub +0x7B1698 writes 0xFF to the out word, then calls +0x6820B8([obj+0x3C], ctx, category) for categories 0..3 into four slots; it maps all-zero to 0, category 0 alone to 1, category 1 alone to 2 and every other combination to 3, while any non-zero getter result leaves 0xFF. GetVideoResolution +0x7B174C also starts at 0xFF: it reads a resolution through the object's virtual slot [[[obj+0xC]]+0x170] and calls +0x7B1698 only when that result is non-zero; a null [obj+0x3C] or a zero virtual result logs through +0x7871F2 and leaves 0xFF. Both functions log through +0x7B7C36 with r1 0x1A5 or 0x195 and line ids 0x0CA2, 0x04CA and 0x04D3."
-evidence = ["E9569"]
+evidence = ["E9569", "E0855"]
 
 [[claim]]
 id = "MPR21"
 entities = ["libmpr.m2c"]
 status = "verified-offline"
 text = "SetM2psNumberingMode +0x768CA4 validates in a fixed order: +0x799500(obj, 0xC) must succeed, the mode must be at most 1, +0x79980C(obj, 0) must succeed, then it stores the mode to [obj+0xC08] and requires +0x799854(obj) to succeed. Each failure logs a distinct line (0x0C1E, 0x0C29, 0x0C34, 0x0C44) and returns through +0x784634; success logs 0x0C4A and returns 0. The store happens before the last gate, so a mode can be stored and the call still fail."
-evidence = ["E9569"]
+evidence = ["E9569", "E0855"]
 
 [[claim]]
 id = "MPR22"
@@ -370,6 +372,20 @@ entities = ["libmpr.m2b", "libmpr.tkhd-serializer"]
 status = "verified-offline"
 text = "Static trace of libmpr.so rules out +0x7F4FF4, +0x82F258, and +0x813d9c as tkhd width/height writers: +0x7F4FF4 is a box parser/dispatcher (+0x81be74 -> +0x82f258 -> +0x81be50/+0x81bee8 -> +0x82f410), +0x82F258 is a 'tkhd'/'MTHD' fourcc classifier, and +0x813d9c is a container box allocator (+0x7ffb64, +0x812674). None of the 45 non-stack [+0x5c/+0x60/+0x64] stores in 0x7F0000..0x840000 writes a 16.16 width/height pair, and R_ARM_RELATIVE carries zero pointers to +0x7F4FF4/+0x82F258/+0x837238/+0x836FA4/+0x7F9580."
 evidence = ["E0854"]
+
+[[claim]]
+id = "MPR27"
+entities = ["libmpr.m2d"]
+status = "verified-offline"
+text = "EncOpen Gate 6 (ILCE-6400 0x35F450, ILCE-7M3 4.04 0x35EA08, ZV-1 2.01 0x376614) is structurally identical across all three bodies (27 bl calls in identical order): it selects IPC command 0x1610/0x210/0x1520, allocates a packet, memcpys 0x5c bytes of EncOpen parameters, sends, checks the response, and returns 0 on pass or 4 on failure."
+evidence = ["E0855"]
+
+[[claim]]
+id = "MPR28"
+entities = ["libmpr.m2c"]
+status = "verified-offline"
+text = "M2C +0x6820B8 is hdAvcIfo_If::GetTitleCnt(), locking [r4+8] (0x37) and dispatching virtual slot +0x68 on [r4+4] for categories 0..3. GetVideoResolutionSub (+0x7B1698) has two callers (0x7b17aa, 0x7b18a0) in 0x760000..0x7C0000, and [obj+0xC08] has three stores (0x766cd2, 0x7677fc, 0x768d98) and one reader (0x7662c8 -> 0x7870dc)."
+evidence = ["E0855"]
 
 [[frontier]]
 id = "F01"
@@ -407,7 +423,7 @@ id = "F04"
 title = "M2C resolution categories and the numbering-mode field"
 state = "open"
 entities = ["libmpr.m2c"]
-evidence = ["E9569"]
+evidence = ["E9569", "E0855"]
 next = "Decode +0x6820B8 to name the four categories GetVideoResolutionSub consumes, then find the callers that select resolution codes 0..3 and the consumer of the [obj+0xC08] numbering-mode field, so the AVCHD and M2PS record paths can be tied to the same four-category contract or separated."
 read_in_result = "The category meanings behind the four 0x6820B8 calls and the reader of [obj+0xC08], with the record path that uses each resolution code."
 
@@ -416,7 +432,7 @@ id = "F05"
 title = "Cross-body encoder parameters beyond the 3-body M2D matrix and Gate 6"
 state = "open"
 entities = ["libmpr.m2d", "libmpr.get-picture-size"]
-evidence = ["E9570", "E0848"]
+evidence = ["E9570", "E0848", "E0855"]
 next = "Decode Gate 6 (0x35F450 / 0x35EA08 / 0x376614) and downstream bitrate/VBV parameter propagation, and extend the M2D comparison to remaining CXD90045 bodies (ILCE-7C, ZV-E10, ILCE-6100) once their libmpr.so binaries are staged."
 read_in_result = "Decoded Gate 6 instance-open contract and cross-body parameter tables for additional CXD90045 bodies."
 

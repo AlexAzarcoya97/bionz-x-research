@@ -14,9 +14,10 @@
       "evidence": [
         "E0795:M2D:gates",
         "E9570",
-        "E0848"
+        "E0848",
+        "E0855"
       ],
-      "notes": "E9570 completes the +0x87F6AC table (13 entries; enum 3 = 3840x2160, enums 4, 10 and 11 log and write nothing), the +0x8B7B38 quality table with its three overrides and three no-store modes, and the six +0x87FAB0 EncOpen gates with their .bss globals and 0/5 returns. E0848 extends this to a 3-body comparison (ILCE-6400 2.00, ILCE-7M3 4.04, ZV-1 2.01) and decodes Gates 2..5 (ZV-1 adds 7680x4320 at enum 14; ILCE-7M3 drops frame-rate arg/mode 12/0xC1 override and uses 0x1 instead of 0x400000 in Gate 5). Gate 6 (0x35F450) remains un-decoded. (E9570, E0848)"
+      "notes": "E9570 completes +0x87F6AC (13 entries), +0x8B7B38, and the 6 +0x87FAB0 EncOpen gates. E0848 compares Gates 1-5 across ILCE-6400 2.00, ILCE-7M3 4.04, and ZV-1 2.01. E0855 decodes Gate 6 across all 3 bodies (0x35F450/0x35EA08/0x376614: 0x5c-byte IPC command 0x1610/0x210/0x1520 open wrapper returning 0 or 4). (E9570, E0848, E0855)"
     }
   ],
   "exports": [

@@ -3746,7 +3746,8 @@
         "MPR16",
         "MPR22",
         "MPR24",
-        "MPR25"
+        "MPR25",
+        "MPR27"
       ],
       "inactive_claims": []
     },
@@ -3778,7 +3779,8 @@
       "active_claims": [
         "MPR15",
         "MPR20",
-        "MPR21"
+        "MPR21",
+        "MPR28"
       ],
       "inactive_claims": []
     },
@@ -20856,6 +20858,48 @@
         "kind": "frontier",
         "id": "F02",
         "file": "0854-libmpr-m2b-tkhd-candidate-trace-and-fixed16-scan.md"
+      }
+    ],
+    "E0855": [
+      {
+        "area": "libmpr",
+        "kind": "claim",
+        "id": "MPR20",
+        "file": "0855-libmpr-gate6-cross-body-and-m2c-resolution-numbering.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "libmpr",
+        "kind": "claim",
+        "id": "MPR21",
+        "file": "0855-libmpr-gate6-cross-body-and-m2c-resolution-numbering.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "libmpr",
+        "kind": "claim",
+        "id": "MPR27",
+        "file": "0855-libmpr-gate6-cross-body-and-m2c-resolution-numbering.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "libmpr",
+        "kind": "claim",
+        "id": "MPR28",
+        "file": "0855-libmpr-gate6-cross-body-and-m2c-resolution-numbering.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "libmpr",
+        "kind": "frontier",
+        "id": "F04",
+        "file": "0855-libmpr-gate6-cross-body-and-m2c-resolution-numbering.md"
+      },
+      {
+        "area": "libmpr",
+        "kind": "frontier",
+        "id": "F05",
+        "file": "0855-libmpr-gate6-cross-body-and-m2c-resolution-numbering.md"
       }
     ],
     "E1777": [
@@ -51845,6 +51889,9 @@
       "vcdcodec"
     ],
     "0854-libmpr-m2b-tkhd-candidate-trace-and-fixed16-scan.md": [
+      "libmpr"
+    ],
+    "0855-libmpr-gate6-cross-body-and-m2c-resolution-numbering.md": [
       "libmpr"
     ],
     "1777-avcam-compound-imaging-and-lens-correction.md": [
