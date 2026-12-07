@@ -1216,7 +1216,7 @@
     },
     {
       "id": "dmm-unit-0xe0b00",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0xe0b00",
       "extents": [
@@ -1224,10 +1224,11 @@
       ],
       "evidence": [
         "E0035",
-        "E0847"
+        "E0847",
+        "E0864"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0xe0b00 (extent id(s) 0xe4).",
-      "note": "Unit row measured from DmmConfig.bin; no record pins its address yet. E0847 maps the configured shape per body: ILCE-6400 header 0xE4 has parent 0x263, one 2 MiB leaf 0x24A and 8 child rows in header 0x005 (size 0x1000); ZV-E10 parent 0x263, one 2 MiB leaf 0x24C, 8 rows in header 0x006; ZV-1 parent 0x266, two 0x20000 leaves 0x41F, 10 rows (8 in 0x006, 2 in 0x007, size 0x1400). Chains: four on ILCE-6400 via 0x263[row 0xC0] -> 0x44C[row 0x8F] under rules 0..5 or 0x44C[row 0x5A] under rules 12,13; two on ZV-E10 via 0x44C rows 0x91/0x5C; three on ZV-1 via the 0x266 -> 0x265 -> 0x264 -> 0x263 -> 0x262 climb. No chain crosses bodies."
+      "note": "E0847 maps the configured extent 0xE4 shape per body (ILCE-6400 2 MiB leaf 0x24A, ILCE-7M3 1 MiB leaf 0x246). E0864 identifies the requesting consumer as sds_face_mem (0x639574e4 on ILCE-7M3 4.04; 0x6396fef0 on ILCE-7C 2.03), calling C++ AllocNew wrapper 0x6396b78c/0x639874a4 with (unit=0xE0B00, count=1, flag=0, rule=5) every live-view frame (48/48 on sony-a7m3, 84/84 on sony-a7c, 110 AllocNew(0xe0b00) hits on sony-a6400)."
     },
     {
       "id": "dmm-unit-0x72317",
@@ -8518,8 +8519,8 @@
   "summary": {
     "total": 592,
     "unmapped": 583,
-    "located": 9,
-    "decompiled": 0,
+    "located": 8,
+    "decompiled": 1,
     "spec_ready": 0
   }
 }

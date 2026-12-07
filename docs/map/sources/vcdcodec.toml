@@ -23,12 +23,14 @@ records = [
   "E0815:pre-imola-donor-audit",
   "E0850",
   "E0853",
+  "E0862",
   "E9566:f01-bitrate-vbv-gop",
 ]
 deep_reviewed = [
   "E0815:pre-imola-donor-audit",
   "E0850",
   "E0853",
+  "E0862",
   "E9566:f01-bitrate-vbv-gop",
 ]
 
@@ -325,6 +327,27 @@ entities = ["vcdcodec.venc-ctrl-avc", "vcdcodec.rate-object", "vcdcodec.hrd-vbv"
 status = "verified-offline"
 text = "venc_ctrl_avc.cxx (0x8017ec38, 2 refs) maps to 0x8007d7a4 (calling E9566 rate-apply 0x80049ba4, 0x8004a6d0, 0x800544f8, 0x8005766c) and 0x8007e270, while venc_hrd_avc.cxx (0x8017f110, 6 refs) maps to the HRD/VBV functions 0x8007fd58, 0x8007ffe0, 0x80080ee8, 0x8008147c, and 0x800815c8."
 evidence = ["E0853"]
+
+[[claim]]
+id = "VCD22"
+entities = ["vcdcodec.hrd-vbv", "vcdcodec.rate-object"]
+status = "verified-offline"
+text = "The HRD setup loop 0x80080b38 unpacks (val_minus1 + 1) << ((word & 0xf) + 6) (bits/s) into 0x8007fd58, which computes (bit_rate * num_units_in_tick) / time_scale (bits/tick at 0x18) and (bit_rate * 5,400,000) / 90,000 (initial VBV fullness on the 90 kHz clock, clamped to min(result, 800,000,000 bits, cpb_size)); rate vtable 0x801978e0 binds +0x30->0x80049ba4, +0x34->0x8004a43c, +0x38->0x8004a3a0, +0x3c->0x8004a6d0."
+evidence = ["E0862"]
+
+[[claim]]
+id = "VCD23"
+entities = ["vcdcodec.start-param", "vcdcodec.width-align"]
+status = "verified-offline"
+text = "Codec-side create_imola_enc_start_param 0x80118c98 (3 jal callers: 0x8011656c, 0x80117268, 0x80117c78) checks width 0xc($a3) in [32, 4096] and height 0x10($a3) in [16, 4096] for even parity only (andi 1), so neither 0x80118c98 nor VBB width-align 0x8000e7f8 rejects 3240x2160."
+evidence = ["E0862"]
+
+[[claim]]
+id = "VCD24"
+entities = ["vcdcodec.header-creator-avc", "vcdcodec.venc-ctrl-avc"]
+status = "verified-offline"
+text = "Concrete header_creator_avc vtables resolve slot +0x1c to 0x80071c38 (SPS NAL 7 in 0x8019933c: profile/level, width/height MBs, frame_cropping, VUI 0x800718f0), 0x80072108 (PPS NAL 8 in 0x80199314), and 0x80072840 (slice header in 0x801992ec). venc_ctrl_avc tail 0x80038104 dispatches hardware encode slots +0x40/+0x3c, and vcd_firmware.bin accesses three 0xbf0x MMIO apertures (0xbf070000, 0xbf040000, 0xbf050000)."
+evidence = ["E0862"]
 
 [[frontier]]
 id = "F01"

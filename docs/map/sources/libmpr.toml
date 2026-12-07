@@ -29,6 +29,7 @@ records = [
   "E0848",
   "E0854",
   "E0855",
+  "E0865",
 ]
 deep_reviewed = [
   "E0795:a6400-libmpr",
@@ -49,6 +50,7 @@ deep_reviewed = [
   "E0848",
   "E0854",
   "E0855",
+  "E0865",
 ]
 
 [[entity]]
@@ -387,6 +389,20 @@ status = "verified-offline"
 text = "M2C +0x6820B8 is hdAvcIfo_If::GetTitleCnt(), locking [r4+8] (0x37) and dispatching virtual slot +0x68 on [r4+4] for categories 0..3. GetVideoResolutionSub (+0x7B1698) has two callers (0x7b17aa, 0x7b18a0) in 0x760000..0x7C0000, and [obj+0xC08] has three stores (0x766cd2, 0x7677fc, 0x768d98) and one reader (0x7662c8 -> 0x7870dc)."
 evidence = ["E0855"]
 
+[[claim]]
+id = "MPR29"
+entities = ["libmpr.m2d", "libmpr.get-picture-size"]
+status = "verified-offline"
+text = "In QEMU sony-a6400 with CODEC_LIMITS=1, XAVC S recording writes C0001.MP4 (12,586,585 B, 90 frames, tkhd 1920x1080, avc1 1920x1080) whose video stream bitrate (49,996,805 bps) matches the IMOLA ENC_START target_bps (50,000,000 bps, ratio 0.999936, size_follows_bitrate=true). ILCE-7C 2.03 libmpr.so (1ea528de...) matches M2D GetPictureSize (0x008a45a0), CnvRecQualityMBtoMPR (0x008dfa98), and EncOpen Gates 1-6 (Gate 6 at 0x00375fb0 selecting 0x1610/0x210/0x1520)."
+evidence = ["E0865"]
+
+[[claim]]
+id = "MPR30"
+entities = ["libmpr.tkhd-serializer", "libmpr.m2b"]
+status = "verified-offline"
+text = "The E0756 tkhd node writer at +0x87072C in libmpr.so (40a86215...) stores r1 (width) to [r0+0x60] (+0x870746) and r2 (height) to [r0+0x64] (+0x870738), sets [r0+0xd8], and calls +0x85700C."
+evidence = ["E0865"]
+
 [[frontier]]
 id = "F01"
 title = "Tier 1 shard advancement: M2D, M1C, M2B and M2C"
@@ -429,12 +445,12 @@ read_in_result = "The category meanings behind the four 0x6820B8 calls and the r
 
 [[frontier]]
 id = "F05"
-title = "Cross-body encoder parameters beyond the 3-body M2D matrix and Gate 6"
+title = "Cross-body encoder parameters beyond the 4-body M2D matrix and Gate 6"
 state = "open"
 entities = ["libmpr.m2d", "libmpr.get-picture-size"]
-evidence = ["E9570", "E0848", "E0855"]
-next = "Decode Gate 6 (0x35F450 / 0x35EA08 / 0x376614) and downstream bitrate/VBV parameter propagation, and extend the M2D comparison to remaining CXD90045 bodies (ILCE-7C, ZV-E10, ILCE-6100) once their libmpr.so binaries are staged."
-read_in_result = "Decoded Gate 6 instance-open contract and cross-body parameter tables for additional CXD90045 bodies."
+evidence = ["E9570", "E0848", "E0855", "E0865"]
+next = "E0865 extends M2D + Gate 6 to ILCE-7C 2.03 (4 bodies total) and verifies end-to-end ENC_START bitrate/CPB/GOP propagation in QEMU sony-a6400 (CODEC_LIMITS=1, ratio 0.999936). Extend M2D comparison to remaining CXD90045 bodies (ZV-E10, ILCE-6100) once their libmpr.so binaries are staged."
+read_in_result = "Cross-body M2D parameter tables for remaining CXD90045 bodies."
 
 [[hazard]]
 id = "H01"

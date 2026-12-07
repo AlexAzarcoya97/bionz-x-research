@@ -48,6 +48,7 @@ records = [
   "E0847",
   "E0849",
   "E0852",
+  "E0864",
   "E9006",
   "external-a6000-emulator/*",
 ]
@@ -64,6 +65,7 @@ deep_reviewed = [
   "E0847",
   "E0849",
   "E0852",
+  "E0864",
   "E9006",
 ]
 not_covered = """
@@ -356,6 +358,27 @@ status = "verified-offline"
 text = "Original dmm.ko table parses across ILCE-6400 2.00, ILCE-7M3 4.04, and ZV-1 2.01 give 563/554/455 Rule-0 units and 399/395/311 Rule-5 units, with root 0x14000000 at 96 MiB (100,663,296 B) and top leaf entries 0x2bc/0x321/0x336 configured at 240 MiB (ZV-1 0x344 at 512 MiB; 0x344 has 0 child rows on ILCE-6400). Static ceilings exceed RAM-app (2-16 MiB), UVC 1080p YUY2 double-buffer (7.91 MiB), and Open Gate 4K/6K frame footprints (14.06-34.33 MiB); live occupancy remains unmeasured."
 evidence = ["E0852"]
 
+[[claim]]
+id = "DMM24"
+entities = ["dmm.err-dmm", "dmm.unit"]
+status = "verified-offline"
+text = "Both ILCE-7M3 4.04 (0x6396ae2c, 40 direct bl) and ILCE-7C 2.03 (0x63986b44, 37 direct bl) route 0xE0B00 through a 47-caller C++ AllocNew wrapper (0x6396b78c on 4.04; 0x639874a4 on 2.03), with 4 0xE0B00 sites each (0x6392f892/8ac/8da and 0x6395751e on 4.04; 0x63936d9a/db4/de2 and 0x6396ff2a on 2.03). At 0x639574e4 / 0x6396fef0, sds_face_mem passes (unit=0xE0B00, count=1, flag=0, rule=5) and logs Can't get sds face mem on error."
+evidence = ["E0864"]
+
+[[claim]]
+id = "DMM25"
+entities = ["dmm.err-dmm", "dmm.unit", "dmm.idt-f303"]
+status = "verified-offline"
+text = "With IDT_REG_READBACK=1 on sony-a7m3 shooting live view ([VPH] ch51 en144=0x1000233), AllocNew hits 91 times (66 for 0x000e0b00, 48 from sds_face_alloc 0x6395751e) with 0 sds_face_err hits and 0 LOGB ERR_DMM 0xe0b00 lines, proving healthy per-frame Rule-5 allocation and confirming that E0796's 0x637C6B6E fault stalls frame sync so unfreed 0xE0B00 handles exhaust extent 0xE4's single 1 MiB leaf 0x246."
+evidence = ["E0864"]
+
+[[claim]]
+id = "DMM26"
+entities = ["dmm.err-dmm", "dmm.unit"]
+status = "verified-offline"
+text = "On sony-a7c 2.03 [VPH] ch51 shooting live view (en144=0x1000233), AllocNew 0x63986b44 hits 188 times (164 for 0x000e0b00, 84 from sds_face_alloc 0x6396ff2a) with 0 sds_face_err hits and 0 LOGB ERR_DMM 0xe0b00 lines; healthy sony-a6400 live view likewise hits AllocNew(0x000e0b00) 110 times in 6.524 s."
+evidence = ["E0864"]
+
 # --------------------------------------------------------------- frontier
 
 [[frontier]]
@@ -372,14 +395,9 @@ id = "F02"
 title = "Root-cause ERR_DMM 0xe0b00 on sony-a7m3 and sony-a7c"
 state = "in-progress"
 entities = ["dmm.err-dmm", "dmm.unit", "dmm.idt-f303", "dmm.pool"]
-evidence = ["E0795:ilce-7m3", "E0796", "E0847"]
-next = "The available ILCE-6400 2.00 and ILCE-7C 2.03 av-cam images carry 33 and 37 AllocNew call sites and none passes 0xE0B00 directly (E0847), so the failing 4.04 consumer needs the missing image. Stage the 4.04 av-cam.bin, trace the 0x6396AE2C call site and its argument producer, and read the returned extent from /proc/udm/dmm_extents. The ILCE-7C DmmConfig.bin and dmm.ko are also absent (encrypted 2.03 emmc partitions), so its unit table cannot yet be compared."
-hypotheses = [
-  "H1: the 0xE0B00 request fails on its own 1 MiB leaf (extent 0xE4/0x246) rather than on the 0xF30317C4 read-back, so removing the NULL fault does not make the allocation succeed.",
-  "H2: the consumer expects a rule other than 0, and the a7m3 boot leaves the pool in a state the a6400 rule table would not.",
-  "H3: the 0xE0B00 argument reaches the 4.04 AllocNew through a parameter, table or computed value rather than a direct immediate, as the 33/37-site static scan found no direct producer on the two available av-cam images.",
-]
-read_in_result = "The unit-type argument at the failing AllocNew call, the extent it resolves to, and whether sony-a7c prints the same -1/0xe0b00 pair. Static negative on the two available images is in E0847."
+evidence = ["E0795:ilce-7m3", "E0796", "E0847", "E0864"]
+next = "E0864 identifies sds_face_mem (0x639574e4 / 0x6396fef0 -> AllocNew wrapper 0x6396b78c / 0x639874a4, rule=5) as the per-frame 0xE0B00 consumer and observes healthy live-view allocation on sony-a7m3 (with IDT_REG_READBACK=1) and sony-a7c (0 LOGB ERR_DMM 0xe0b00 lines). Remaining: decrypted ILCE-7C 2.03 DmmConfig.bin/dmm.ko comparison and post-capture sony-a7c checks once qemu-a7c:F2 is unblocked."
+read_in_result = "Consumer and causal chain closed for sony-a7m3; sony-a7c shooting screen verified free of ERR_DMM 0xe0b00."
 
 [[frontier]]
 id = "F03"

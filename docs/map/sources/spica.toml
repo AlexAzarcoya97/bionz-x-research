@@ -26,6 +26,7 @@ records = [
   "E0846",
   "E0851",
   "E0856",
+  "E0863",
   "E1816",
   "E1931",
   "E2128",
@@ -38,6 +39,7 @@ deep_reviewed = [
   "E0605",
   "E0851",
   "E0856",
+  "E0863",
   "E1816",
   "E2128",
 ]
@@ -351,26 +353,43 @@ status = "verified-offline"
 text = """A bounded Thumb-2 scan of 0x635C6000..0x63D66000 finds zero bl #0x63d7088a (SPC02 OSAL IRQ installer) callers passing immediate #0x4a (IRQ 74) or #0x2a (SPI 42), establishing that CCNR IRQ 74 is registered through a parameterized or table-driven installer rather than an immediate call to 0x63d7088a."""
 evidence = ["E0856"]
 
+[[claim]]
+id = "SPC22"
+entities = ["spica.ccnr", "spica.apl"]
+status = "verified-offline"
+text = """CCNR/APL Unit 0 IRQ 74 ISR 0x637522d0 (and Unit 1 IRQ 75 ISR 0x63752344) reads irq_st at +0x610 via 0x63751240, W1C-clears +0x610 via 0x63751218, tests error bits 0x0f000000, and dispatches registered callbacks. Live QEMU trace on sony-a6400 records 2,301 cxd90045.ccnr accesses (0x6375127e enabling 0xf3850614=1, 0x6375002a pulsing 0xf3850500, and 0x63751256 reading 0xf3850610=1 on CPU 2) and 527 cxd90045.f381 accesses including polynomial programmer 0x63d709c4."""
+evidence = ["E0863"]
+
+[[claim]]
+id = "SPC23"
+entities = ["spica.4k-tap-record", "spica.ram-state"]
+status = "verified-offline"
+text = """Live QEMU watchpoint on 0x04351e40..0x04351e58 shows 0x63d3d5da (add.w r3, r5, #0x5a0; adds r3, #0xc; ldm r3, {r0..r3}; stm.w r6, {r0..r3} with r5=0x64351898) copying the 16-byte 0x64351e44 tap descriptor every frame right after 0x639295a0 writes it, explaining why E0846's +0xf40..+0xf4f census missed the consumer."""
+evidence = ["E0863"]
+
+[[claim]]
+id = "SPC24"
+entities = ["spica.yc-pin"]
+status = "verified-offline"
+text = """Extending E0845 to ILCE-7M3 4.04 (e1b0f84e...) and DSC-ZV1 2.01 (48db9510...) confirms 10 exact YC_PIN occurrences (70 and 75 near hits) on both bodies; live QEMU VphUpdateYuvCall 0x6371483c fires every frame (13 hits in 4.532 s) while STATE_YC_PIN_WAITING 0x6369ffcc remains idle in live view."""
+evidence = ["E0863"]
+
 [[frontier]]
 id = "F01"
 title = "Consumption of the 4K tap tables by the SPICA engine"
-state = "open"
+state = "in-progress"
 entities = ["spica.tap-tables", "spica.unit", "spica.ram-state", "spica.4k-tap-record"]
-evidence = ["E0602:sabin", "E0604", "E6004", "E0846"]
-next = """The static descriptor path is closed: E0846 shows the record written at
-0x64351e44 and read by no encoded instruction, so do not re-trace it expecting a SPICA
-write. Next, (1) confirm at runtime that a 4K mode fills the record as {addr, 88000,
-addr, 88000} and watchpoint 0x64351e44 after 0x639295a0, and (2) search the other
-CXD90045 bodies and non-av-cam modules for a reader of the same physical address before
-naming any engine input. A zero record at runtime does not prove the store was skipped."""
+evidence = ["E0602:sabin", "E0604", "E6004", "E0846", "E0863"]
+next = """E0863 captures 0x63d3d5da copying the 16-byte 0x64351e44 record every frame into [r4+0x5ac]. Next: follow the [r4+0x5ac] consumer in 4K mode when non-zero tap descriptors are populated."""
+read_in_result = "Downstream reader of [r4+0x5ac] populated by 0x63d3d5da in 4K mode."
 
 [[frontier]]
 id = "F02"
 title = "APL/HME and CCNR identity at 0xF3850000"
-state = "open"
+state = "done"
 entities = ["spica.apl", "spica.ccnr"]
-evidence = ["E6004", "E0825:7rm4a", "E0851", "E0856", "E1931"]
-next = """E0856 establishes that the APL 3-bank setters in 0x6374f904..0x63751294 directly write all nine E0825 CCNR registers (+0x24..+0x4A4) on 0xF385/0xF395/0xF3A5. Only the parameterized IRQ 74 ISR remains open: locate and disassemble it via runtime/Ghidra IRQ-table inspection."""
+evidence = ["E6004", "E0825:7rm4a", "E0851", "E0856", "E0863", "E1931"]
+next = """Closed: E0856 bridged APL setters to all nine E0825 CCNR registers, and E0863 decoded and runtime-verified IRQ 74/75 ISRs 0x637522d0/0x63752344."""
 
 [[frontier]]
 id = "F03"

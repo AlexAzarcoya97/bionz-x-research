@@ -1065,7 +1065,10 @@
         "DMM19",
         "DMM20",
         "DMM21",
-        "DMM23"
+        "DMM23",
+        "DMM24",
+        "DMM25",
+        "DMM26"
       ],
       "inactive_claims": []
     },
@@ -1139,7 +1142,8 @@
       "anchor": "dmm-idt.md#dmm-idt-f303",
       "active_claims": [
         "DMM12",
-        "DMM13"
+        "DMM13",
+        "DMM25"
       ],
       "inactive_claims": []
     },
@@ -1157,7 +1161,10 @@
       "anchor": "dmm-idt.md#dmm-err-dmm",
       "active_claims": [
         "DMM13",
-        "DMM21"
+        "DMM21",
+        "DMM24",
+        "DMM25",
+        "DMM26"
       ],
       "inactive_claims": []
     },
@@ -4319,7 +4326,8 @@
         "MPR17",
         "MPR18",
         "MPR19",
-        "MPR26"
+        "MPR26",
+        "MPR30"
       ],
       "inactive_claims": []
     },
@@ -4338,7 +4346,8 @@
         "MPR22",
         "MPR24",
         "MPR25",
-        "MPR27"
+        "MPR27",
+        "MPR29"
       ],
       "inactive_claims": []
     },
@@ -4548,7 +4557,8 @@
         "MPR13",
         "MPR17",
         "MPR18",
-        "MPR26"
+        "MPR26",
+        "MPR30"
       ],
       "inactive_claims": []
     },
@@ -4585,7 +4595,8 @@
         "MPR11",
         "MPR16",
         "MPR22",
-        "MPR24"
+        "MPR24",
+        "MPR29"
       ],
       "inactive_claims": []
     },
@@ -8554,7 +8565,8 @@
         "SPC07",
         "SPC19",
         "SPC20",
-        "SPC21"
+        "SPC21",
+        "SPC22"
       ],
       "inactive_claims": []
     },
@@ -8578,7 +8590,8 @@
         "SPC07",
         "SPC19",
         "SPC20",
-        "SPC21"
+        "SPC21",
+        "SPC22"
       ],
       "inactive_claims": []
     },
@@ -8617,7 +8630,8 @@
       "anchor": "spica.md#spica-ram-state",
       "active_claims": [
         "SPC09",
-        "SPC10"
+        "SPC10",
+        "SPC23"
       ],
       "inactive_claims": []
     },
@@ -8651,7 +8665,8 @@
       ],
       "anchor": "spica.md#spica-yc-pin",
       "active_claims": [
-        "SPC17"
+        "SPC17",
+        "SPC24"
       ],
       "inactive_claims": []
     },
@@ -8666,7 +8681,8 @@
       ],
       "anchor": "spica.md#spica-4k-tap-record",
       "active_claims": [
-        "SPC16"
+        "SPC16",
+        "SPC23"
       ],
       "inactive_claims": []
     },
@@ -9469,7 +9485,8 @@
       "anchor": "vcdcodec.md#vcdcodec-width-align",
       "active_claims": [
         "VCD06",
-        "VCD18"
+        "VCD18",
+        "VCD23"
       ],
       "inactive_claims": []
     },
@@ -9499,7 +9516,8 @@
       ],
       "anchor": "vcdcodec.md#vcdcodec-start-param",
       "active_claims": [
-        "VCD08"
+        "VCD08",
+        "VCD23"
       ],
       "inactive_claims": []
     },
@@ -9573,7 +9591,8 @@
         "VCD13",
         "VCD14",
         "VCD17",
-        "VCD21"
+        "VCD21",
+        "VCD22"
       ],
       "inactive_claims": []
     },
@@ -9626,7 +9645,8 @@
       "active_claims": [
         "VCD15",
         "VCD17",
-        "VCD21"
+        "VCD21",
+        "VCD22"
       ],
       "inactive_claims": []
     },
@@ -9680,7 +9700,8 @@
       ],
       "anchor": "vcdcodec.md#vcdcodec-header-creator-avc",
       "active_claims": [
-        "VCD20"
+        "VCD20",
+        "VCD24"
       ],
       "inactive_claims": []
     },
@@ -9697,7 +9718,8 @@
       ],
       "anchor": "vcdcodec.md#vcdcodec-venc-ctrl-avc",
       "active_claims": [
-        "VCD21"
+        "VCD21",
+        "VCD24"
       ],
       "inactive_claims": []
     },
@@ -22316,6 +22338,115 @@
         "id": "Q6401",
         "file": "0861-macos-qemu-tier0-baseline-snapshots-tcg-trace-and-multibody-boot.md",
         "status": "verified-offline"
+      }
+    ],
+    "E0862": [
+      {
+        "area": "vcdcodec",
+        "kind": "claim",
+        "id": "VCD22",
+        "file": "0862-vcdcodec-enc-start-hrd-units-sps-serializer-and-3240-check.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "vcdcodec",
+        "kind": "claim",
+        "id": "VCD23",
+        "file": "0862-vcdcodec-enc-start-hrd-units-sps-serializer-and-3240-check.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "vcdcodec",
+        "kind": "claim",
+        "id": "VCD24",
+        "file": "0862-vcdcodec-enc-start-hrd-units-sps-serializer-and-3240-check.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E0863": [
+      {
+        "area": "spica",
+        "kind": "claim",
+        "id": "SPC22",
+        "file": "0863-spica-irq74-ccnr-isr-ycpin-and-4k-tap-runtime-trace.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "spica",
+        "kind": "claim",
+        "id": "SPC23",
+        "file": "0863-spica-irq74-ccnr-isr-ycpin-and-4k-tap-runtime-trace.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "spica",
+        "kind": "claim",
+        "id": "SPC24",
+        "file": "0863-spica-irq74-ccnr-isr-ycpin-and-4k-tap-runtime-trace.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "spica",
+        "kind": "frontier",
+        "id": "F01",
+        "file": "0863-spica-irq74-ccnr-isr-ycpin-and-4k-tap-runtime-trace.md"
+      },
+      {
+        "area": "spica",
+        "kind": "frontier",
+        "id": "F02",
+        "file": "0863-spica-irq74-ccnr-isr-ycpin-and-4k-tap-runtime-trace.md"
+      }
+    ],
+    "E0864": [
+      {
+        "area": "dmm-idt",
+        "kind": "claim",
+        "id": "DMM24",
+        "file": "0864-dmm-a7m3-a7c-0xe0b00-consumer-chain-and-live-pool-trace.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "dmm-idt",
+        "kind": "claim",
+        "id": "DMM25",
+        "file": "0864-dmm-a7m3-a7c-0xe0b00-consumer-chain-and-live-pool-trace.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "dmm-idt",
+        "kind": "claim",
+        "id": "DMM26",
+        "file": "0864-dmm-a7m3-a7c-0xe0b00-consumer-chain-and-live-pool-trace.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "dmm-idt",
+        "kind": "frontier",
+        "id": "F02",
+        "file": "0864-dmm-a7m3-a7c-0xe0b00-consumer-chain-and-live-pool-trace.md"
+      }
+    ],
+    "E0865": [
+      {
+        "area": "libmpr",
+        "kind": "claim",
+        "id": "MPR29",
+        "file": "0865-libmpr-tkhd-clip-close-writer-enc-start-trace-and-a7c-m2d.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "libmpr",
+        "kind": "claim",
+        "id": "MPR30",
+        "file": "0865-libmpr-tkhd-clip-close-writer-enc-start-trace-and-a7c-m2d.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "libmpr",
+        "kind": "frontier",
+        "id": "F05",
+        "file": "0865-libmpr-tkhd-clip-close-writer-enc-start-trace-and-a7c-m2d.md"
       }
     ],
     "E1777": [
@@ -54711,6 +54842,18 @@
     ],
     "0861-macos-qemu-tier0-baseline-snapshots-tcg-trace-and-multibody-boot.md": [
       "qemu-a6400"
+    ],
+    "0862-vcdcodec-enc-start-hrd-units-sps-serializer-and-3240-check.md": [
+      "vcdcodec"
+    ],
+    "0863-spica-irq74-ccnr-isr-ycpin-and-4k-tap-runtime-trace.md": [
+      "spica"
+    ],
+    "0864-dmm-a7m3-a7c-0xe0b00-consumer-chain-and-live-pool-trace.md": [
+      "dmm-idt"
+    ],
+    "0865-libmpr-tkhd-clip-close-writer-enc-start-trace-and-a7c-m2d.md": [
+      "libmpr"
     ],
     "1777-avcam-compound-imaging-and-lens-correction.md": [
       "qemu-a6400"

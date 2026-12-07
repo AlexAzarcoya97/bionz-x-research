@@ -20,8 +20,8 @@
     "functions": {
       "total": 12,
       "unmapped": 0,
-      "located": 1,
-      "decompiled": 11,
+      "located": 0,
+      "decompiled": 12,
       "spec_ready": 0
     },
     "strings": {

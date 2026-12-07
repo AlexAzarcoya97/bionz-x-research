@@ -4,7 +4,7 @@
 
 - **Scope:** The SPICA 2D bivariate polynomial engine windows at 0xF3810000 and 0xF3910000 (units 0 and 1), the 0xF3850000/0xF3950000/0xF3A50000 windows the av-cam driver calls APL, and the engine the QEMU models call CCNR at 0xF3850000. Covers the /usr/sabin/spica_musashi_mov_4k tap tables, the loader state at 0x6435cc38, and the two YC SPICA diagnostic reporters. Not covered: the dcv_psf deconvolution tables and the PP_Detail sharpening maths (imaging-pipeline), AIF or DFE windows outside the SPICA/APL blocks, the VPH display layer, and any optical or ISP meaning that a record does not state.
 - **Evidence span:** see record index; last reviewed 2026-12-06.
-- **Deep review:** 8 of 13 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 9 of 14 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -13,15 +13,16 @@ The evidence records are authoritative; follow the links before acting on a clai
 
 ### <a id="f01"></a>F01 - Consumption of the 4K tap tables by the SPICA engine
 
-- **State:** `open`
-- **Next:** The static descriptor path is closed: E0846 shows the record written at 0x64351e44 and read by no encoded instruction, so do not re-trace it expecting a SPICA write. Next, (1) confirm at runtime that a 4K mode fills the record as {addr, 88000, addr, 88000} and watchpoint 0x64351e44 after 0x639295a0, and (2) search the other CXD90045 bodies and non-av-cam modules for a reader of the same physical address before naming any engine input. A zero record at runtime does not prove the store was skipped.
-- **Evidence:** [E0602](../evidence/0602-sabin-dcv-psf-and-spica-tap-mtf-vs-arri.md), [E0604](../evidence/0604-av-cam-dcv-psf-spica-ram-addresses-and-prototypes.md), [E6004](../evidence/6004-avcam-2f-all-22-mmio-pages-original-replay.md), [E0846](../evidence/0846-avcam-spica-4k-tap-descriptor-boundary.md)
+- **State:** `in-progress`
+- **Next:** E0863 captures 0x63d3d5da copying the 16-byte 0x64351e44 record every frame into [r4+0x5ac]. Next: follow the [r4+0x5ac] consumer in 4K mode when non-zero tap descriptors are populated.
+- **Read in the result:** Downstream reader of [r4+0x5ac] populated by 0x63d3d5da in 4K mode.
+- **Evidence:** [E0602](../evidence/0602-sabin-dcv-psf-and-spica-tap-mtf-vs-arri.md), [E0604](../evidence/0604-av-cam-dcv-psf-spica-ram-addresses-and-prototypes.md), [E6004](../evidence/6004-avcam-2f-all-22-mmio-pages-original-replay.md), [E0846](../evidence/0846-avcam-spica-4k-tap-descriptor-boundary.md), [E0863](../evidence/0863-spica-irq74-ccnr-isr-ycpin-and-4k-tap-runtime-trace.md)
 
 ### <a id="f02"></a>F02 - APL/HME and CCNR identity at 0xF3850000
 
-- **State:** `open`
-- **Next:** E0856 establishes that the APL 3-bank setters in 0x6374f904..0x63751294 directly write all nine E0825 CCNR registers (+0x24..+0x4A4) on 0xF385/0xF395/0xF3A5. Only the parameterized IRQ 74 ISR remains open: locate and disassemble it via runtime/Ghidra IRQ-table inspection.
-- **Evidence:** [E6004](../evidence/6004-avcam-2f-all-22-mmio-pages-original-replay.md), [E0825](../evidence/0825-ilce-7rm4a-movie-live-view-and-thumbnail-fill.md), [E0851](../evidence/0851-spica-p1a-p1b-register-consumers-and-base-table.md), [E0856](../evidence/0856-spica-ccnr-register-writers-and-irq74-handler.md), [E1931](../evidence/1931-avcam-9r-apl-tags.md)
+- **State:** `done`
+- **Next:** Closed: E0856 bridged APL setters to all nine E0825 CCNR registers, and E0863 decoded and runtime-verified IRQ 74/75 ISRs 0x637522d0/0x63752344.
+- **Evidence:** [E6004](../evidence/6004-avcam-2f-all-22-mmio-pages-original-replay.md), [E0825](../evidence/0825-ilce-7rm4a-movie-live-view-and-thumbnail-fill.md), [E0851](../evidence/0851-spica-p1a-p1b-register-consumers-and-base-table.md), [E0856](../evidence/0856-spica-ccnr-register-writers-and-irq74-handler.md), [E0863](../evidence/0863-spica-irq74-ccnr-isr-ycpin-and-4k-tap-runtime-trace.md), [E1931](../evidence/1931-avcam-9r-apl-tags.md)
 
 ### <a id="f03"></a>F03 - 4K 3:2 Open Gate YC_PIN handoff
 
@@ -78,6 +79,7 @@ Current knowledge:
 - **SPC19** `OFFLINE` All 9 P1B entry points (0x6374f870, 0x63751296..0x6375160a) program the 3 APL banks (0xf385/0xf395/0xf3a5 selected by r1) rather than CCNR sharpening/NR geometry registers (+0x24..+0x4A4): 0x6374f870 is a 0x24-byte callback dispatcher, 0x63751296 wraps +0x1100..+0x1400, 0x63751448..0x637515bc are six 10-pair bfi byte writers to +0x0200/+0x1000 (+0x00/+0x0C/+0x18), and 0x6375160a memcpys 0x3E0 bytes across +0x1800/+0x1900/+0x1A00/+0x1B00/+0x1F00. ([E0851](../evidence/0851-spica-p1a-p1b-register-consumers-and-base-table.md))
 - **SPC20** `OFFLINE` In av-cam.bin (90d515cf...), the 0x6374f904..0x63751294 3-bank setters load six 0xF385xxxx base literals (0x0000, 0x0100, 0x0400, 0x0500, 0x0600, 0x1c00) and write 142 distinct 0xF385xxxx registers via base + #imm, including all nine E0825 CCNR registers (0x6374f9cc/f9f4/fa1c for +0x24/+0x28/+0x2C on 0xf3850000; 0x63750180/01d0/0220/0248/0360/0578 for +0x418/+0x420/+0x428/+0x42C/+0x450/+0x4A4 on 0xf3850400), directly bridging APL and CCNR. All nine addresses also appear once each in the 12-byte (id, unit0, unit1) descriptor table at 0x64529adc..0x6452aae0 pairing 0xF385xxxx and 0xF395xxxx. ([E0856](../evidence/0856-spica-ccnr-register-writers-and-irq74-handler.md))
 - **SPC21** `OFFLINE` A bounded Thumb-2 scan of 0x635C6000..0x63D66000 finds zero bl #0x63d7088a (SPC02 OSAL IRQ installer) callers passing immediate #0x4a (IRQ 74) or #0x2a (SPI 42), establishing that CCNR IRQ 74 is registered through a parameterized or table-driven installer rather than an immediate call to 0x63d7088a. ([E0856](../evidence/0856-spica-ccnr-register-writers-and-irq74-handler.md))
+- **SPC22** `OFFLINE` CCNR/APL Unit 0 IRQ 74 ISR 0x637522d0 (and Unit 1 IRQ 75 ISR 0x63752344) reads irq_st at +0x610 via 0x63751240, W1C-clears +0x610 via 0x63751218, tests error bits 0x0f000000, and dispatches registered callbacks. Live QEMU trace on sony-a6400 records 2,301 cxd90045.ccnr accesses (0x6375127e enabling 0xf3850614=1, 0x6375002a pulsing 0xf3850500, and 0x63751256 reading 0xf3850610=1 on CPU 2) and 527 cxd90045.f381 accesses including polynomial programmer 0x63d709c4. ([E0863](../evidence/0863-spica-irq74-ccnr-isr-ycpin-and-4k-tap-runtime-trace.md))
 
 ### <a id="spica-apl"></a>av-cam APL units and register banks
 
@@ -95,6 +97,7 @@ Current knowledge:
 - **SPC19** `OFFLINE` All 9 P1B entry points (0x6374f870, 0x63751296..0x6375160a) program the 3 APL banks (0xf385/0xf395/0xf3a5 selected by r1) rather than CCNR sharpening/NR geometry registers (+0x24..+0x4A4): 0x6374f870 is a 0x24-byte callback dispatcher, 0x63751296 wraps +0x1100..+0x1400, 0x63751448..0x637515bc are six 10-pair bfi byte writers to +0x0200/+0x1000 (+0x00/+0x0C/+0x18), and 0x6375160a memcpys 0x3E0 bytes across +0x1800/+0x1900/+0x1A00/+0x1B00/+0x1F00. ([E0851](../evidence/0851-spica-p1a-p1b-register-consumers-and-base-table.md))
 - **SPC20** `OFFLINE` In av-cam.bin (90d515cf...), the 0x6374f904..0x63751294 3-bank setters load six 0xF385xxxx base literals (0x0000, 0x0100, 0x0400, 0x0500, 0x0600, 0x1c00) and write 142 distinct 0xF385xxxx registers via base + #imm, including all nine E0825 CCNR registers (0x6374f9cc/f9f4/fa1c for +0x24/+0x28/+0x2C on 0xf3850000; 0x63750180/01d0/0220/0248/0360/0578 for +0x418/+0x420/+0x428/+0x42C/+0x450/+0x4A4 on 0xf3850400), directly bridging APL and CCNR. All nine addresses also appear once each in the 12-byte (id, unit0, unit1) descriptor table at 0x64529adc..0x6452aae0 pairing 0xF385xxxx and 0xF395xxxx. ([E0856](../evidence/0856-spica-ccnr-register-writers-and-irq74-handler.md))
 - **SPC21** `OFFLINE` A bounded Thumb-2 scan of 0x635C6000..0x63D66000 finds zero bl #0x63d7088a (SPC02 OSAL IRQ installer) callers passing immediate #0x4a (IRQ 74) or #0x2a (SPI 42), establishing that CCNR IRQ 74 is registered through a parameterized or table-driven installer rather than an immediate call to 0x63d7088a. ([E0856](../evidence/0856-spica-ccnr-register-writers-and-irq74-handler.md))
+- **SPC22** `OFFLINE` CCNR/APL Unit 0 IRQ 74 ISR 0x637522d0 (and Unit 1 IRQ 75 ISR 0x63752344) reads irq_st at +0x610 via 0x63751240, W1C-clears +0x610 via 0x63751218, tests error bits 0x0f000000, and dispatches registered callbacks. Live QEMU trace on sony-a6400 records 2,301 cxd90045.ccnr accesses (0x6375127e enabling 0xf3850614=1, 0x6375002a pulsing 0xf3850500, and 0x63751256 reading 0xf3850610=1 on CPU 2) and 527 cxd90045.f381 accesses including polynomial programmer 0x63d709c4. ([E0863](../evidence/0863-spica-irq74-ccnr-isr-ycpin-and-4k-tap-runtime-trace.md))
 
 ### <a id="spica-tap-tables"></a>/usr/sabin/spica_musashi_mov_4k tap tables
 
@@ -127,6 +130,7 @@ Current knowledge:
 
 - **SPC09** `OFFLINE` The dcv_psf and spica loaders reach one global through GOT[0x3eb0] (0x645a6094) at VA 0x6435cc38 (PA 0x0435cc38). spica_4k_sizes is +0x3258 (VA 0x6435fe90, PA 0x0435fe90) and holds four uint16 file sizes 48000/40000/48000/40000. The four-slot loader descriptor at 0x6398e8a8 is populated when [r0,#4] equals 4. ([E0604](../evidence/0604-av-cam-dcv-psf-spica-ram-addresses-and-prototypes.md))
 - **SPC10** `PHYSICAL` A read-only ILCE-6400 MSC read of PA 0x0435fda0..0x0435fea0 found IsSplit at 0x0435fdac = 0, SetterValidBayer at 0x0435fdad = 0, and spica_4k_sizes = 65129/64973/65213/521, not the 48000/40000/48000/40000 4K tuple. /proc/uptime stayed monotonic from 9577.07 to 9661.10 and /tmp_bt was left clean. ([E0605](../evidence/0605-live-a6400-msc-dcv-psf-spica-state-check.md))
+- **SPC23** `OFFLINE` Live QEMU watchpoint on 0x04351e40..0x04351e58 shows 0x63d3d5da (add.w r3, r5, #0x5a0; adds r3, #0xc; ldm r3, {r0..r3}; stm.w r6, {r0..r3} with r5=0x64351898) copying the 16-byte 0x64351e44 tap descriptor every frame right after 0x639295a0 writes it, explaining why E0846's +0xf40..+0xf4f census missed the consumer. ([E0863](../evidence/0863-spica-irq74-ccnr-isr-ycpin-and-4k-tap-runtime-trace.md))
 
 ### <a id="spica-report"></a>YC SPICA tap, zoom and noise reporters
 
@@ -153,6 +157,7 @@ Aliases: `YC_PIN`
 Current knowledge:
 
 - **SPC17** `OFFLINE` YC_PIN is present in every distinct stock av-cam image in the checkout, not absent. ILCE-6400 90d515cf has 67 exact pattern occurrences and 78 near-token printable runs; ZV-E10 48db9510 and ILCE-7C 0c77df57 have 69 and 82. The strings fall in two clusters: encoder/stream control (CdYCPinSender, STATE_YC_PIN_WAITING at 0x63eb9557, STATE_YC_PIN_WAITING_ON_HS at 0x63eb9579, sfmc_dec_yc_pin.cpp, ApiYcPin*) and the VDF display path (VDF_YC_PIN_INDEX, VphUpdateYuvCall*, VdfDisplayCmdSetLine/PanelOutPin.cpp). Indexed callers resolve for STATE_YC_PIN_WAITING to 0x6369ffcc, ApiYcPinNoBase.cpp to 0x636a9900 via 0x63c656d6 (seven callers), and VphUpdateYuvCall to 0x6371483c (seven callers); several other functions have no indexed caller. ILCE-7RM4A and ILCE-7M3 4.04 images are absent from the checkout and were not scanned. ([E0845](../evidence/0845-avcam-yc-pin-token-scan-and-callers.md))
+- **SPC24** `OFFLINE` Extending E0845 to ILCE-7M3 4.04 (e1b0f84e...) and DSC-ZV1 2.01 (48db9510...) confirms 10 exact YC_PIN occurrences (70 and 75 near hits) on both bodies; live QEMU VphUpdateYuvCall 0x6371483c fires every frame (13 hits in 4.532 s) while STATE_YC_PIN_WAITING 0x6369ffcc remains idle in live view. ([E0863](../evidence/0863-spica-irq74-ccnr-isr-ycpin-and-4k-tap-runtime-trace.md))
 
 ### <a id="spica-4k-tap-record"></a>16-byte 4K SPICA tap descriptor record
 
@@ -165,8 +170,9 @@ Aliases: `0x64350f04+0xf40`, `VA 0x64351e44`
 Current knowledge:
 
 - **SPC16** `OFFLINE` The 4K tap descriptor ends at a write-only store. VD_Pre 0x63927134 gates on [0x64350eb4] == 4 or 5 and calls 0x63d46830 (b.w 0x6398e8a8), which copies four 96-byte tap paths to +0/+0x60/+0xc8/+0x128 and fixes sizes 0xbb80/0x9c40 at +0xc0/+0xc4 and +0x188/+0x18c. LoadMgr 0x63920e44 returns four {addr,size} entries combined as {addr0, size0+size1, addr2, size2+size3} (inferred {addr(y1), 88000, addr(y2), 88000}), and 0x639295a0 stores the 16 bytes at 0x64351e44 on both the 4/5 branch and the fallback. A census of 3,137,308 instructions over 0x635c6000..0x63d66000 finds zero readers of +0xf40..+0xf4f: 20 direct displacements elsewhere, one immediate add at the store itself, zero absolute or PC-relative pointers, and zero movw/movt targets in the window. SPICA init 0x63a1b9f4/0x63a1a104 consumes unit id and x/y coordinates only. ([E0846](../evidence/0846-avcam-spica-4k-tap-descriptor-boundary.md))
+- **SPC23** `OFFLINE` Live QEMU watchpoint on 0x04351e40..0x04351e58 shows 0x63d3d5da (add.w r3, r5, #0x5a0; adds r3, #0xc; ldm r3, {r0..r3}; stm.w r6, {r0..r3} with r5=0x64351898) copying the 16-byte 0x64351e44 tap descriptor every frame right after 0x639295a0 writes it, explaining why E0846's +0xf40..+0xf4f census missed the consumer. ([E0863](../evidence/0863-spica-irq74-ccnr-isr-ycpin-and-4k-tap-runtime-trace.md))
 
-## Record index (13 files)
+## Record index (14 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -181,6 +187,7 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E0846](../evidence/0846-avcam-spica-4k-tap-descriptor-boundary.md) | 2026-12-06 | av-cam 4K SPICA tap descriptor is stored at `0x64351e44` and has no statically encoded reader |  |  |
 | [E0851](../evidence/0851-spica-p1a-p1b-register-consumers-and-base-table.md) | 2026-12-07 | SPICA P1A (0x63a1b210, base table 0x63e2374c) and all 9 P1B APL/CCNR consumer functions | yes |  |
 | [E0856](../evidence/0856-spica-ccnr-register-writers-and-irq74-handler.md) | 2026-12-07 | SPICA/CCNR 0xF3850024-0xF38504A4 descriptor table, 0x6374f904 setter census, and IRQ 74 search | yes |  |
+| [E0863](../evidence/0863-spica-irq74-ccnr-isr-ycpin-and-4k-tap-runtime-trace.md) | 2026-12-07 | SPICA/CCNR `IRQ 74`/`IRQ 75` ISRs (`0x637522d0`/`0x63752344`), `0x64351e44` Runtime Struct Copy (`0x63d3d5da`), and Multi-Body `YC_PIN` Scan | yes |  |
 | [E1816](../evidence/1816-avcam-spica-zoom-and-noise-reports.md) |  | SPICA zoom and noise report arguments | yes | in the corrected Phase 0 index. The raw bracket counts and indexed inventory agree: Zoom occurs in both formats and Vol occurs only in the second. |
 | [E1931](../evidence/1931-avcam-9r-apl-tags.md) |  | `av-cam.bin` Shard 9R `APL*` Residue Tags (APL, APL_ADDR, APL_ESR, APL_REF, APL_TAR) |  | [E1888](../evidence/1888-avcam-yc-reference-and-target-records.md) corrects the reference and target layouts below. Its 250 original-instruction windows include banks 0 and 1. The reference initializer starts at `0x63752`… |
 | [E2128](../evidence/2128-avcam-native-spica-zoom-and-noise-report-text.md) |  | Native text of the SPICA tap, zoom and noise reports | yes | The corrected stock index contains two tagged strings for Zoom and one for Vol. The noise format contains both tags. Its automatic function-to-string index misses both addresses. The membership check resolves the origina… / Save the scripts together and use Python with assertions enabled, Unicorn 2.1.4 and Capstone 5.0.7. Run from the repository root with the corrected stock index and the two independently extracted inputs. The two receipts… |
