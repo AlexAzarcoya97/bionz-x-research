@@ -4,7 +4,7 @@
 
 - **Scope:** The SPICA 2D bivariate polynomial engine windows at 0xF3810000 and 0xF3910000 (units 0 and 1), the 0xF3850000/0xF3950000/0xF3A50000 windows the av-cam driver calls APL, and the engine the QEMU models call CCNR at 0xF3850000. Covers the /usr/sabin/spica_musashi_mov_4k tap tables, the loader state at 0x6435cc38, and the two YC SPICA diagnostic reporters. Not covered: the dcv_psf deconvolution tables and the PP_Detail sharpening maths (imaging-pipeline), AIF or DFE windows outside the SPICA/APL blocks, the VPH display layer, and any optical or ISP meaning that a record does not state.
 - **Evidence span:** see record index; last reviewed 2026-12-06.
-- **Deep review:** 6 of 9 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 6 of 11 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -14,8 +14,8 @@ The evidence records are authoritative; follow the links before acting on a clai
 ### <a id="f01"></a>F01 - Consumption of the 4K tap tables by the SPICA engine
 
 - **State:** `open`
-- **Next:** Run a 4K movie and read PA 0x0435fe90: the sizes should change from the MSC idle tuple to 48000/40000/48000/40000. Then trace the 0x6398e8a8 descriptor and the aif_drv channels 0x33..0x38 to the 0xF3810000 writes, and record which engine input the taps feed.
-- **Evidence:** [E0602](../evidence/0602-sabin-dcv-psf-and-spica-tap-mtf-vs-arri.md), [E0604](../evidence/0604-av-cam-dcv-psf-spica-ram-addresses-and-prototypes.md), [E6004](../evidence/6004-avcam-2f-all-22-mmio-pages-original-replay.md)
+- **Next:** The static descriptor path is closed: E0846 shows the record written at 0x64351e44 and read by no encoded instruction, so do not re-trace it expecting a SPICA write. Next, (1) confirm at runtime that a 4K mode fills the record as {addr, 88000, addr, 88000} and watchpoint 0x64351e44 after 0x639295a0, and (2) search the other CXD90045 bodies and non-av-cam modules for a reader of the same physical address before naming any engine input. A zero record at runtime does not prove the store was skipped.
+- **Evidence:** [E0602](../evidence/0602-sabin-dcv-psf-and-spica-tap-mtf-vs-arri.md), [E0604](../evidence/0604-av-cam-dcv-psf-spica-ram-addresses-and-prototypes.md), [E6004](../evidence/6004-avcam-2f-all-22-mmio-pages-original-replay.md), [E0846](../evidence/0846-avcam-spica-4k-tap-descriptor-boundary.md)
 
 ### <a id="f02"></a>F02 - APL/HME and CCNR identity at 0xF3850000
 
@@ -26,14 +26,20 @@ The evidence records are authoritative; follow the links before acting on a clai
 ### <a id="f03"></a>F03 - 4K 3:2 Open Gate YC_PIN handoff
 
 - **State:** `open`
-- **Next:** Search the stock av-cam.bin for a YC_PIN string and its callers; no stock-image evidence records a hit yet, though docs/OPEN_GATE_RESEARCH_HANDOFF.md:50 names the dual-stripe 4K to SPICA/CCNR YC_PIN handoff as an open QEMU-only model boundary. Then trace any 3:2 Open Gate mode through the 4K tap loader and the SPICA unit. The backlog unlock is a candidate, not a contract.
-- **Evidence:** [E0604](../evidence/0604-av-cam-dcv-psf-spica-ram-addresses-and-prototypes.md), [E0605](../evidence/0605-live-a6400-msc-dcv-psf-spica-state-check.md)
+- **Next:** The token scan is done (E0845): YC_PIN exists in every stock image in two symbol clusters, so stop looking for the string. Next, follow the message and vtable registration behind VphUpdateYuvCall 0x6371483c, the VdfDisplayCmdSet* functions and the tcub YcPinSendMsgHandler, since their indexed caller counts are zero or indirect. Then compare any resulting mode word with the write-only 4K record at 0x64351e44 (E0846). A stock ILCE-7RM4A or ILCE-7M3 4.04 image would extend the scan to the bodies the backlog names. The backlog unlock is a candidate, not a contract.
+- **Evidence:** [E0604](../evidence/0604-av-cam-dcv-psf-spica-ram-addresses-and-prototypes.md), [E0605](../evidence/0605-live-a6400-msc-dcv-psf-spica-state-check.md), [E0845](../evidence/0845-avcam-yc-pin-token-scan-and-callers.md), [E0846](../evidence/0846-avcam-spica-4k-tap-descriptor-boundary.md)
 
 ### <a id="f04"></a>F04 - Movie noise-reduction and sharpening control
 
 - **State:** `open`
 - **Next:** Extend the CCNR model past the luma fill: find where chroma lives and identify the input and reference frames at +0x418/+0x428 and +0x420/+0x42C/+0x450. A sharpening control claim needs its own register evidence; only the luma-plane programming is verified.
 - **Evidence:** [E0825](../evidence/0825-ilce-7rm4a-movie-live-view-and-thumbnail-fill.md)
+
+## Address lookup
+
+| Address | Entity |
+| --- | --- |
+| `0x64351e44` | [16-byte 4K SPICA tap descriptor record](#spica-4k-tap-record) |
 
 ## Entities
 
@@ -49,7 +55,11 @@ Current knowledge:
 
 - **SPC01** `OFFLINE` av-cam 2F identifies the 0xF3810000 and 0xF3910000 windows as SPICA units 0 and 1. Function 0x63d709c4 computes Q11 fixed-point monomials x, x^2>>11, x^3, x^2 y, x y, x y^2, y^2 and y^3 from 12-bit coordinates (cfg[3], cfg[5]) and writes them to +0x100..+0x148 of the unit base; +0x34 and +0x38 select pbl_clkctl and SYSV slots. SpicaHwAccess init 0x63a1b9f4 was replayed across unit 0, unit 1 and invalid unit 2 with original instructions to SPEC_READY. ([E6004](../evidence/6004-avcam-2f-all-22-mmio-pages-original-replay.md))
 - **SPC02** `OFFLINE` av-cam reaches the SPICA units through aif_drv channels 0x33..0x38 and the base table at 0x63e2374c. The 2F init and its register methods (0x63a1ba50, 0x63a1bba8, 0x63a1bc7c, 0x63a1bcec, 0x63a1bd70, 0x63a1bddc, 0x63a1be30, 0x63d709c4, 0x63d70b4c, 0x63d70b8a, 0x63d70bb0) were replayed up to the OSAL IRQ boundary 0x63a1baf6 and the arch_va_to_phys boundary 0x63d70b42 with no synthesized callee returns. ([E6004](../evidence/6004-avcam-2f-all-22-mmio-pages-original-replay.md))
-- **SPC14** `OPEN` No record yet connects the /usr/sabin/spica_musashi_mov_4k tap files or the spica_4k_sizes loader state to the 0xF3810000/0xF3910000 register windows or to a named engine input. The 4K loader is shown only to build four file descriptors and their sizes, while E6004 identifies the engine's polynomial work. ([E0602](../evidence/0602-sabin-dcv-psf-and-spica-tap-mtf-vs-arri.md), [E0604](../evidence/0604-av-cam-dcv-psf-spica-ram-addresses-and-prototypes.md), [E6004](../evidence/6004-avcam-2f-all-22-mmio-pages-original-replay.md))
+- **SPC16** `OFFLINE` The 4K tap descriptor ends at a write-only store. VD_Pre 0x63927134 gates on [0x64350eb4] == 4 or 5 and calls 0x63d46830 (b.w 0x6398e8a8), which copies four 96-byte tap paths to +0/+0x60/+0xc8/+0x128 and fixes sizes 0xbb80/0x9c40 at +0xc0/+0xc4 and +0x188/+0x18c. LoadMgr 0x63920e44 returns four {addr,size} entries combined as {addr0, size0+size1, addr2, size2+size3} (inferred {addr(y1), 88000, addr(y2), 88000}), and 0x639295a0 stores the 16 bytes at 0x64351e44 on both the 4/5 branch and the fallback. A census of 3,137,308 instructions over 0x635c6000..0x63d66000 finds zero readers of +0xf40..+0xf4f: 20 direct displacements elsewhere, one immediate add at the store itself, zero absolute or PC-relative pointers, and zero movw/movt targets in the window. SPICA init 0x63a1b9f4/0x63a1a104 consumes unit id and x/y coordinates only. ([E0846](../evidence/0846-avcam-spica-4k-tap-descriptor-boundary.md))
+
+Do not rely on:
+
+- ~~No record yet connects the /usr/sabin/spica_musashi_mov_4k tap files or the spica_4k_sizes loader state to the 0xF3810000/0xF3910000 register windows or to a named engine input. The 4K loader is shown only to build four file descriptors and their sizes, while E6004 identifies the engine's polynomial work.~~ **SPC14** `REFUTED` ([E0602](../evidence/0602-sabin-dcv-psf-and-spica-tap-mtf-vs-arri.md), [E0604](../evidence/0604-av-cam-dcv-psf-spica-ram-addresses-and-prototypes.md), [E6004](../evidence/6004-avcam-2f-all-22-mmio-pages-original-replay.md)); see SPC16: The 4K tap descriptor ends at a write-only store. VD_Pre 0x63927134 gates on [0x64350eb4] == 4 or 5 and calls 0x63d46830 (b.w 0x6398e8a8), which copies four 96-byte tap paths to +0/+0x60/+0xc8/+0x128 and fixes sizes 0xbb80/0x9c40 at +0xc0/+0xc4 and +0x188/+0x18c. LoadMgr 0x63920e44 returns four {addr,size} entries combined as {addr0, size0+size1, addr2, size2+size3} (inferred {addr(y1), 88000, addr(y2), 88000}), and 0x639295a0 stores the 16 bytes at 0x64351e44 on both the 4/5 branch and the fallback. A census of 3,137,308 instructions over 0x635c6000..0x63d66000 finds zero readers of +0xf40..+0xf4f: 20 direct displacements elsewhere, one immediate add at the store itself, zero absolute or PC-relative pointers, and zero movw/movt targets in the window. SPICA init 0x63a1b9f4/0x63a1a104 consumes unit id and x/y coordinates only. *Note: E0846 follows the descriptor past the loader: VD_Pre 0x63927134 stores the 16-byte LoadMgr result at 0x64351e44 and no statically encoded instruction in 0x635c6000..0x63d66000 reads it. The missing connection is therefore a proven static boundary, not an untested gap.*
 
 ### <a id="spica-ccnr"></a>CCNR engine at 0xF3850000
 
@@ -91,8 +101,12 @@ Current knowledge:
 
 - **SPC08** `OFFLINE` 4K mode loads four /usr/sabin tap files: spica_musashi_mov_4k_y_tap_step1/2.bin (48,000 B each) and c_tap_step1/2.bin (40,000 B each). Values are 15-bit two's complement: y step1 [-4557,+2747], y step2 [-1973,+1285], c step1 [-4559,+8533] with 10-tap, 20-halfword periodic rows, and c step2 [-5449,+4744]. The record calls them delta/residual polyphase taps for 6K-to-4K luma scaling. ([E0602](../evidence/0602-sabin-dcv-psf-and-spica-tap-mtf-vs-arri.md), [E0604](../evidence/0604-av-cam-dcv-psf-spica-ram-addresses-and-prototypes.md))
 - **SPC09** `OFFLINE` The dcv_psf and spica loaders reach one global through GOT[0x3eb0] (0x645a6094) at VA 0x6435cc38 (PA 0x0435cc38). spica_4k_sizes is +0x3258 (VA 0x6435fe90, PA 0x0435fe90) and holds four uint16 file sizes 48000/40000/48000/40000. The four-slot loader descriptor at 0x6398e8a8 is populated when [r0,#4] equals 4. ([E0604](../evidence/0604-av-cam-dcv-psf-spica-ram-addresses-and-prototypes.md))
-- **SPC14** `OPEN` No record yet connects the /usr/sabin/spica_musashi_mov_4k tap files or the spica_4k_sizes loader state to the 0xF3810000/0xF3910000 register windows or to a named engine input. The 4K loader is shown only to build four file descriptors and their sizes, while E6004 identifies the engine's polynomial work. ([E0602](../evidence/0602-sabin-dcv-psf-and-spica-tap-mtf-vs-arri.md), [E0604](../evidence/0604-av-cam-dcv-psf-spica-ram-addresses-and-prototypes.md), [E6004](../evidence/6004-avcam-2f-all-22-mmio-pages-original-replay.md))
 - **SPC15** `INFERENCE` E0603 places the tap tables in the 6K-to-4K scaling layer of an ARRI-emulation synthesis and suggests smoothing the chroma tap roll-off to suppress 4:2:0 colour moire. This is an emulation hypothesis built on E0602, not a measured Sony or ARRI hardware contract. ([E0603](../evidence/0603-a6400-arri-spatial-texture-emulation-synthesis.md))
+- **SPC16** `OFFLINE` The 4K tap descriptor ends at a write-only store. VD_Pre 0x63927134 gates on [0x64350eb4] == 4 or 5 and calls 0x63d46830 (b.w 0x6398e8a8), which copies four 96-byte tap paths to +0/+0x60/+0xc8/+0x128 and fixes sizes 0xbb80/0x9c40 at +0xc0/+0xc4 and +0x188/+0x18c. LoadMgr 0x63920e44 returns four {addr,size} entries combined as {addr0, size0+size1, addr2, size2+size3} (inferred {addr(y1), 88000, addr(y2), 88000}), and 0x639295a0 stores the 16 bytes at 0x64351e44 on both the 4/5 branch and the fallback. A census of 3,137,308 instructions over 0x635c6000..0x63d66000 finds zero readers of +0xf40..+0xf4f: 20 direct displacements elsewhere, one immediate add at the store itself, zero absolute or PC-relative pointers, and zero movw/movt targets in the window. SPICA init 0x63a1b9f4/0x63a1a104 consumes unit id and x/y coordinates only. ([E0846](../evidence/0846-avcam-spica-4k-tap-descriptor-boundary.md))
+
+Do not rely on:
+
+- ~~No record yet connects the /usr/sabin/spica_musashi_mov_4k tap files or the spica_4k_sizes loader state to the 0xF3810000/0xF3910000 register windows or to a named engine input. The 4K loader is shown only to build four file descriptors and their sizes, while E6004 identifies the engine's polynomial work.~~ **SPC14** `REFUTED` ([E0602](../evidence/0602-sabin-dcv-psf-and-spica-tap-mtf-vs-arri.md), [E0604](../evidence/0604-av-cam-dcv-psf-spica-ram-addresses-and-prototypes.md), [E6004](../evidence/6004-avcam-2f-all-22-mmio-pages-original-replay.md)); see SPC16: The 4K tap descriptor ends at a write-only store. VD_Pre 0x63927134 gates on [0x64350eb4] == 4 or 5 and calls 0x63d46830 (b.w 0x6398e8a8), which copies four 96-byte tap paths to +0/+0x60/+0xc8/+0x128 and fixes sizes 0xbb80/0x9c40 at +0xc0/+0xc4 and +0x188/+0x18c. LoadMgr 0x63920e44 returns four {addr,size} entries combined as {addr0, size0+size1, addr2, size2+size3} (inferred {addr(y1), 88000, addr(y2), 88000}), and 0x639295a0 stores the 16 bytes at 0x64351e44 on both the 4/5 branch and the fallback. A census of 3,137,308 instructions over 0x635c6000..0x63d66000 finds zero readers of +0xf40..+0xf4f: 20 direct displacements elsewhere, one immediate add at the store itself, zero absolute or PC-relative pointers, and zero movw/movt targets in the window. SPICA init 0x63a1b9f4/0x63a1a104 consumes unit id and x/y coordinates only. *Note: E0846 follows the descriptor past the loader: VD_Pre 0x63927134 stores the 16-byte LoadMgr result at 0x64351e44 and no statically encoded instruction in 0x635c6000..0x63d66000 reads it. The missing connection is therefore a proven static boundary, not an untested gap.*
 
 ### <a id="spica-ram-state"></a>spica_4k_sizes in the loader state at 0x6435cc38
 
@@ -125,11 +139,27 @@ Current knowledge:
 
 `spica.yc-pin` | problem
 
-A handoff named only in the mass-research backlog as the unlock for 4K 3:2 Open Gate. No evidence record yet names YC_PIN, its direction, or a SPICA/CCNR register that carries it.
+A handoff named in the mass-research backlog as the unlock for 4K 3:2 Open Gate. E0845 finds the token in every distinct stock av-cam image in the checkout, in two symbol clusters (encoder/stream control and the VDF display path), but no record yet shows its direction or a SPICA/CCNR register that carries it.
 
 Aliases: `YC_PIN`
 
-## Record index (9 files)
+Current knowledge:
+
+- **SPC17** `OFFLINE` YC_PIN is present in every distinct stock av-cam image in the checkout, not absent. ILCE-6400 90d515cf has 67 exact pattern occurrences and 78 near-token printable runs; ZV-E10 48db9510 and ILCE-7C 0c77df57 have 69 and 82. The strings fall in two clusters: encoder/stream control (CdYCPinSender, STATE_YC_PIN_WAITING at 0x63eb9557, STATE_YC_PIN_WAITING_ON_HS at 0x63eb9579, sfmc_dec_yc_pin.cpp, ApiYcPin*) and the VDF display path (VDF_YC_PIN_INDEX, VphUpdateYuvCall*, VdfDisplayCmdSetLine/PanelOutPin.cpp). Indexed callers resolve for STATE_YC_PIN_WAITING to 0x6369ffcc, ApiYcPinNoBase.cpp to 0x636a9900 via 0x63c656d6 (seven callers), and VphUpdateYuvCall to 0x6371483c (seven callers); several other functions have no indexed caller. ILCE-7RM4A and ILCE-7M3 4.04 images are absent from the checkout and were not scanned. ([E0845](../evidence/0845-avcam-yc-pin-token-scan-and-callers.md))
+
+### <a id="spica-4k-tap-record"></a>16-byte 4K SPICA tap descriptor record
+
+`spica.4k-tap-record` | field | address `0x64351e44`
+
+sixteen-byte field at 0x64351e44 (object 0x64350f04 + 0xf40) that VD_Pre fills from the four /usr/sabin/spica_musashi_mov_4k tap files through LoadMgr and stores with stm.w at 0x639295a0. E0846 finds no statically encoded reader of the field in the av-cam code range.
+
+Aliases: `0x64350f04+0xf40`, `VA 0x64351e44`
+
+Current knowledge:
+
+- **SPC16** `OFFLINE` The 4K tap descriptor ends at a write-only store. VD_Pre 0x63927134 gates on [0x64350eb4] == 4 or 5 and calls 0x63d46830 (b.w 0x6398e8a8), which copies four 96-byte tap paths to +0/+0x60/+0xc8/+0x128 and fixes sizes 0xbb80/0x9c40 at +0xc0/+0xc4 and +0x188/+0x18c. LoadMgr 0x63920e44 returns four {addr,size} entries combined as {addr0, size0+size1, addr2, size2+size3} (inferred {addr(y1), 88000, addr(y2), 88000}), and 0x639295a0 stores the 16 bytes at 0x64351e44 on both the 4/5 branch and the fallback. A census of 3,137,308 instructions over 0x635c6000..0x63d66000 finds zero readers of +0xf40..+0xf4f: 20 direct displacements elsewhere, one immediate add at the store itself, zero absolute or PC-relative pointers, and zero movw/movt targets in the window. SPICA init 0x63a1b9f4/0x63a1a104 consumes unit id and x/y coordinates only. ([E0846](../evidence/0846-avcam-spica-4k-tap-descriptor-boundary.md))
+
+## Record index (11 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -140,6 +170,8 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E0604](../evidence/0604-av-cam-dcv-psf-spica-ram-addresses-and-prototypes.md) | 2026-11-18 | `av-cam.bin` `dcv_psf` / `spica` RAM State Map and Attenuated Prototypes | yes |  |
 | [E0605](../evidence/0605-live-a6400-msc-dcv-psf-spica-state-check.md) | 2026-11-18 | Live ILCE-6400 MSC Read-Only Check of `dcv_psf` and `spica` State | yes |  |
 | [E0825](../evidence/0825-ilce-7rm4a-movie-live-view-and-thumbnail-fill.md) | 2026-12-03 | ILCE-7RM4A 1.13 in QEMU: the panel is black while a movie records because the CCNR model writes no frame, and stays black after stop because the thumbnail's DGI fill was refused; both models fixed |  |  |
+| [E0845](../evidence/0845-avcam-yc-pin-token-scan-and-callers.md) | 2026-12-06 | av-cam `YC_PIN` token scan across stock images and caller traces |  |  |
+| [E0846](../evidence/0846-avcam-spica-4k-tap-descriptor-boundary.md) | 2026-12-06 | av-cam 4K SPICA tap descriptor is stored at `0x64351e44` and has no statically encoded reader |  |  |
 | [E1816](../evidence/1816-avcam-spica-zoom-and-noise-reports.md) |  | SPICA zoom and noise report arguments | yes | in the corrected Phase 0 index. The raw bracket counts and indexed inventory agree: Zoom occurs in both formats and Vol occurs only in the second. |
 | [E1931](../evidence/1931-avcam-9r-apl-tags.md) |  | `av-cam.bin` Shard 9R `APL*` Residue Tags (APL, APL_ADDR, APL_ESR, APL_REF, APL_TAR) |  | [E1888](../evidence/1888-avcam-yc-reference-and-target-records.md) corrects the reference and target layouts below. Its 250 original-instruction windows include banks 0 and 1. The reference initializer starts at `0x63752`… |
 | [E2128](../evidence/2128-avcam-native-spica-zoom-and-noise-report-text.md) |  | Native text of the SPICA tap, zoom and noise reports | yes | The corrected stock index contains two tagged strings for Zoom and one for Vol. The noise format contains both tags. Its automatic function-to-string index misses both addresses. The membership check resolves the origina… / Save the scripts together and use Python with assertions enabled, Unicorn 2.1.4 and Capstone 5.0.7. Run from the repository root with the corrected stock index and the two independently extracted inputs. The two receipts… |

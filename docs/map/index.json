@@ -7616,9 +7616,11 @@
       "active_claims": [
         "SPC01",
         "SPC02",
-        "SPC14"
+        "SPC16"
       ],
-      "inactive_claims": []
+      "inactive_claims": [
+        "SPC14"
+      ]
     },
     "spica.ccnr": {
       "area": "spica",
@@ -7673,10 +7675,12 @@
       "active_claims": [
         "SPC08",
         "SPC09",
-        "SPC14",
-        "SPC15"
+        "SPC15",
+        "SPC16"
       ],
-      "inactive_claims": []
+      "inactive_claims": [
+        "SPC14"
+      ]
     },
     "spica.ram-state": {
       "area": "spica",
@@ -7725,7 +7729,24 @@
         "YC_PIN"
       ],
       "anchor": "spica.md#spica-yc-pin",
-      "active_claims": [],
+      "active_claims": [
+        "SPC17"
+      ],
+      "inactive_claims": []
+    },
+    "spica.4k-tap-record": {
+      "area": "spica",
+      "name": "16-byte 4K SPICA tap descriptor record",
+      "kind": "field",
+      "address": "0x64351e44",
+      "aliases": [
+        "0x64350f04+0xf40",
+        "VA 0x64351e44"
+      ],
+      "anchor": "spica.md#spica-4k-tap-record",
+      "active_claims": [
+        "SPC16"
+      ],
       "inactive_claims": []
     },
     "proc.storage-ringbuffer": {
@@ -8610,6 +8631,7 @@
     "0x63acad40": "img.color-score-dispatch",
     "0x63c01ad4": "img.photometric-magnitude",
     "0x63d8e63a": "img.color-q18",
+    "0x64351e44": "spica.4k-tap-record",
     "0xF1000000": "dev.gpes-bar",
     "0xF2915000": "soc.miscreg-efuse",
     "dwc+0x2d8": "field.dwc-2d8"
@@ -16811,7 +16833,7 @@
         "kind": "claim",
         "id": "SPC14",
         "file": "0602-sabin-dcv-psf-and-spica-tap-mtf-vs-arri.md",
-        "status": "open"
+        "status": "refuted"
       },
       {
         "area": "spica",
@@ -16863,7 +16885,7 @@
         "kind": "claim",
         "id": "SPC14",
         "file": "0604-av-cam-dcv-psf-spica-ram-addresses-and-prototypes.md",
-        "status": "open"
+        "status": "refuted"
       },
       {
         "area": "spica",
@@ -20383,6 +20405,42 @@
         "id": "C9127",
         "file": "0844-ilce-7c-203-usb-senser-boundary-and-mtf-key-fix.md",
         "status": "verified-offline"
+      }
+    ],
+    "E0845": [
+      {
+        "area": "spica",
+        "kind": "claim",
+        "id": "SPC17",
+        "file": "0845-avcam-yc-pin-token-scan-and-callers.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "spica",
+        "kind": "frontier",
+        "id": "F03",
+        "file": "0845-avcam-yc-pin-token-scan-and-callers.md"
+      }
+    ],
+    "E0846": [
+      {
+        "area": "spica",
+        "kind": "claim",
+        "id": "SPC16",
+        "file": "0846-avcam-spica-4k-tap-descriptor-boundary.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "spica",
+        "kind": "frontier",
+        "id": "F01",
+        "file": "0846-avcam-spica-4k-tap-descriptor-boundary.md"
+      },
+      {
+        "area": "spica",
+        "kind": "frontier",
+        "id": "F03",
+        "file": "0846-avcam-spica-4k-tap-descriptor-boundary.md"
       }
     ],
     "E1777": [
@@ -35506,7 +35564,7 @@
         "kind": "claim",
         "id": "SPC14",
         "file": "6004-avcam-2f-all-22-mmio-pages-original-replay.md",
-        "status": "open"
+        "status": "refuted"
       },
       {
         "area": "spica",
@@ -51188,6 +51246,12 @@
     ],
     "0844-ilce-7c-203-usb-senser-boundary-and-mtf-key-fix.md": [
       "mods"
+    ],
+    "0845-avcam-yc-pin-token-scan-and-callers.md": [
+      "spica"
+    ],
+    "0846-avcam-spica-4k-tap-descriptor-boundary.md": [
+      "spica"
     ],
     "1777-avcam-compound-imaging-and-lens-correction.md": [
       "qemu-a6400"

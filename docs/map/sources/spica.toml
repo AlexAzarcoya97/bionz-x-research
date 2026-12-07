@@ -22,6 +22,8 @@ records = [
   "E0604",
   "E0605",
   "E0825:7rm4a",
+  "E0845",
+  "E0846",
   "E1816",
   "E1931",
   "E2128",
@@ -100,9 +102,21 @@ id = "spica.yc-pin"
 kind = "problem"
 name = "4K 3:2 Open Gate YC_PIN handoff"
 aliases = ["YC_PIN"]
-summary = """A handoff named only in the mass-research backlog as the unlock for 4K
-3:2 Open Gate. No evidence record yet names YC_PIN, its direction, or a SPICA/CCNR
-register that carries it."""
+summary = """A handoff named in the mass-research backlog as the unlock for 4K 3:2
+Open Gate. E0845 finds the token in every distinct stock av-cam image in the checkout,
+in two symbol clusters (encoder/stream control and the VDF display path), but no record
+yet shows its direction or a SPICA/CCNR register that carries it."""
+
+[[entity]]
+id = "spica.4k-tap-record"
+kind = "field"
+name = "16-byte 4K SPICA tap descriptor record"
+address = "0x64351e44"
+aliases = ["0x64350f04+0xf40", "VA 0x64351e44"]
+summary = """sixteen-byte field at 0x64351e44 (object 0x64350f04 + 0xf40) that VD_Pre
+fills from the four /usr/sabin/spica_musashi_mov_4k tap files through LoadMgr and stores
+with stm.w at 0x639295a0. E0846 finds no statically encoded reader of the field in the
+av-cam code range."""
 
 [[claim]]
 id = "SPC01"
@@ -254,12 +268,14 @@ evidence = ["E2128"]
 [[claim]]
 id = "SPC14"
 entities = ["spica.unit", "spica.tap-tables"]
-status = "open"
+status = "refuted"
 text = """No record yet connects the /usr/sabin/spica_musashi_mov_4k tap files or the
 spica_4k_sizes loader state to the 0xF3810000/0xF3910000 register windows or to a
 named engine input. The 4K loader is shown only to build four file descriptors and
 their sizes, while E6004 identifies the engine's polynomial work."""
 evidence = ["E0602:sabin", "E0604", "E6004"]
+superseded_by = "SPC16"
+note = "E0846 follows the descriptor past the loader: VD_Pre 0x63927134 stores the 16-byte LoadMgr result at 0x64351e44 and no statically encoded instruction in 0x635c6000..0x63d66000 reads it. The missing connection is therefore a proven static boundary, not an untested gap."
 
 [[claim]]
 id = "SPC15"
@@ -271,16 +287,50 @@ ARRI-emulation synthesis and suggests smoothing the chroma tap roll-off to suppr
 Sony or ARRI hardware contract."""
 evidence = ["E0603"]
 
+[[claim]]
+id = "SPC16"
+entities = ["spica.4k-tap-record", "spica.tap-tables", "spica.unit"]
+status = "verified-offline"
+text = """The 4K tap descriptor ends at a write-only store. VD_Pre 0x63927134 gates on
+[0x64350eb4] == 4 or 5 and calls 0x63d46830 (b.w 0x6398e8a8), which copies four 96-byte
+tap paths to +0/+0x60/+0xc8/+0x128 and fixes sizes 0xbb80/0x9c40 at +0xc0/+0xc4 and
++0x188/+0x18c. LoadMgr 0x63920e44 returns four {addr,size} entries combined as
+{addr0, size0+size1, addr2, size2+size3} (inferred {addr(y1), 88000, addr(y2), 88000}),
+and 0x639295a0 stores the 16 bytes at 0x64351e44 on both the 4/5 branch and the
+fallback. A census of 3,137,308 instructions over 0x635c6000..0x63d66000 finds zero
+readers of +0xf40..+0xf4f: 20 direct displacements elsewhere, one immediate add at the
+store itself, zero absolute or PC-relative pointers, and zero movw/movt targets in the
+window. SPICA init 0x63a1b9f4/0x63a1a104 consumes unit id and x/y coordinates only."""
+evidence = ["E0846"]
+
+[[claim]]
+id = "SPC17"
+entities = ["spica.yc-pin"]
+status = "verified-offline"
+text = """YC_PIN is present in every distinct stock av-cam image in the checkout, not
+absent. ILCE-6400 90d515cf has 67 exact pattern occurrences and 78 near-token printable
+runs; ZV-E10 48db9510 and ILCE-7C 0c77df57 have 69 and 82. The strings fall in two
+clusters: encoder/stream control (CdYCPinSender, STATE_YC_PIN_WAITING at 0x63eb9557,
+STATE_YC_PIN_WAITING_ON_HS at 0x63eb9579, sfmc_dec_yc_pin.cpp, ApiYcPin*) and the VDF
+display path (VDF_YC_PIN_INDEX, VphUpdateYuvCall*, VdfDisplayCmdSetLine/PanelOutPin.cpp).
+Indexed callers resolve for STATE_YC_PIN_WAITING to 0x6369ffcc, ApiYcPinNoBase.cpp to
+0x636a9900 via 0x63c656d6 (seven callers), and VphUpdateYuvCall to 0x6371483c (seven
+callers); several other functions have no indexed caller. ILCE-7RM4A and ILCE-7M3 4.04
+images are absent from the checkout and were not scanned."""
+evidence = ["E0845"]
+
 [[frontier]]
 id = "F01"
 title = "Consumption of the 4K tap tables by the SPICA engine"
 state = "open"
-entities = ["spica.tap-tables", "spica.unit", "spica.ram-state"]
-evidence = ["E0602:sabin", "E0604", "E6004"]
-next = """Run a 4K movie and read PA 0x0435fe90: the sizes should change from the MSC
-idle tuple to 48000/40000/48000/40000. Then trace the 0x6398e8a8 descriptor and the
-aif_drv channels 0x33..0x38 to the 0xF3810000 writes, and record which engine input
-the taps feed."""
+entities = ["spica.tap-tables", "spica.unit", "spica.ram-state", "spica.4k-tap-record"]
+evidence = ["E0602:sabin", "E0604", "E6004", "E0846"]
+next = """The static descriptor path is closed: E0846 shows the record written at
+0x64351e44 and read by no encoded instruction, so do not re-trace it expecting a SPICA
+write. Next, (1) confirm at runtime that a 4K mode fills the record as {addr, 88000,
+addr, 88000} and watchpoint 0x64351e44 after 0x639295a0, and (2) search the other
+CXD90045 bodies and non-av-cam modules for a reader of the same physical address before
+naming any engine input. A zero record at runtime does not prove the store was skipped."""
 
 [[frontier]]
 id = "F02"
@@ -297,12 +347,14 @@ id = "F03"
 title = "4K 3:2 Open Gate YC_PIN handoff"
 state = "open"
 entities = ["spica.yc-pin", "spica.unit"]
-evidence = ["E0604", "E0605"]
-next = """Search the stock av-cam.bin for a YC_PIN string and its callers; no
-stock-image evidence records a hit yet, though docs/OPEN_GATE_RESEARCH_HANDOFF.md:50
-names the dual-stripe 4K to SPICA/CCNR YC_PIN handoff as an open QEMU-only model
-boundary. Then trace any 3:2 Open Gate mode through the 4K tap loader and the SPICA
-unit. The backlog unlock is a candidate, not a contract."""
+evidence = ["E0604", "E0605", "E0845", "E0846"]
+next = """The token scan is done (E0845): YC_PIN exists in every stock image in
+two symbol clusters, so stop looking for the string. Next, follow the message and vtable
+registration behind VphUpdateYuvCall 0x6371483c, the VdfDisplayCmdSet* functions and the
+tcub YcPinSendMsgHandler, since their indexed caller counts are zero or indirect. Then
+compare any resulting mode word with the write-only 4K record at 0x64351e44 (E0846). A
+stock ILCE-7RM4A or ILCE-7M3 4.04 image would extend the scan to the bodies the backlog
+names. The backlog unlock is a candidate, not a contract."""
 
 [[frontier]]
 id = "F04"

@@ -34,12 +34,19 @@ Only the following sources seeded items, and every item cites one of them:
 | [E0605](evidence/0605-live-a6400-msc-dcv-psf-spica-state-check.md) | live MSC read of those addresses |
 | [E1816](evidence/1816-avcam-spica-zoom-and-noise-reports.md) | the two YC report windows, formats and logger entry |
 | [E2128](evidence/2128-avcam-native-spica-zoom-and-noise-report-text.md) | native text and arguments of the same reports |
-| `map:spica` (`docs/map/sources/spica.toml`) | claims SPC01-SPC15 and open questions F01-F04 |
+| [E0845](evidence/0845-avcam-yc-pin-token-scan-and-callers.md) | `YC_PIN` token scan across the stock images and its indexed callers |
+| [E0846](evidence/0846-avcam-spica-4k-tap-descriptor-boundary.md) | the 4K tap descriptor store at `0x64351e44` and its missing reader |
+| `map:spica` (`docs/map/sources/spica.toml`) | claims SPC01-SPC17 and open questions F01-F04 |
 | [Open Gate handoff](OPEN_GATE_RESEARCH_HANDOFF.md) | dual-stripe geometry words and the YC_PIN backlog entry |
 
-`YC_PIN` has no hit in any evidence record or in the `av-cam` index string
-table. It is therefore one `UNMAPPED` question item with no address, not a
-located site and not a register name.
+`YC_PIN` is present in every distinct stock `av-cam` image in the checkout, in two
+symbol clusters: encoder/stream control (`CdYCPinSender`, `STATE_YC_PIN_WAITING*`,
+`sfmc_dec_yc_pin.cpp`, `ApiYcPin*`) and the VDF display path (`VDF_YC_PIN_INDEX`,
+`VphUpdateYuvCall*`, `VdfDisplayCmdSet*OutPin.cpp`). E0845 counts the occurrences and
+traces the indexed callers. What remains open is the direction of the handoff: no record
+yet shows that the token names a register, a descriptor field, or the trigger that leaves
+"state yc pin waiting". The 4K tap descriptor is separately traced to a write-only store
+at `0x64351e44` (E0846), so the token and the tap record are not established as one path.
 
 ## 2. How the denominators are built
 
@@ -97,7 +104,7 @@ record pins their address; the questions below remain open.
 | `P1B_ccnr_block` | 1 | Stripe overlap maths on `0xF3850000..0xF3851FFF`, the 2160 versus 3:2 height checks, and whether CCNR and APL are one block or two roles. |
 | `P1C_open_scope` | 1 | Tap-table ingest and the shared loader state; scope is open until a record pins an owner. |
 | `P2A_dual_stripe_split` | 2 | How a 4K frame splits into the `0xF3011000` / `0xF3111000` tiles and hands off to SPICA/CCNR. |
-| `P2B_yc_pin_handoff` | 2 | The unlocated `YC_PIN` descriptor rings, producer ISR chain and the trigger that advances `ENC_WAIT_ENCODE` out of "state yc pin waiting". |
+| `P2B_yc_pin_handoff` | 2 | The located `YC_PIN` symbol cluster, the still-unlocated descriptor rings, producer ISR chain and the trigger that advances `ENC_WAIT_ENCODE` out of "state yc pin waiting". |
 | `P2C_open_scope` | 2 | The two YC report windows; scope is open until a reviewed move names their owner. |
 | `P9R_residue` | 2 | Record-pinned items whose owning shard is not decided: the loader state, the tap loader and the report formats. |
 
@@ -142,7 +149,7 @@ Deliverable: A scoped ingest/loader note, or a reviewed decision that this shard
 
 - Does the 4K tap loader write the four /usr/sabin sizes into spica_4k_sizes before or after the engine is armed, and who reads the table afterwards?
 - Which shard owns the shared dcv_psf/spica loader global at 0x6435cc38: this one or the imaging pipeline?
-- Is the polynomial input on 0xF3810100..0xF3810148 fed from the tap tables at all (SPC14 says the connection is unproven)?
+- Is the polynomial input on 0xF3810100..0xF3810148 fed from the tap tables at all (SPC16 shows the record is stored at 0x64351e44 and has no statically encoded reader)?
 
 ### `P2A_dual_stripe_split` - Dual-stripe 4K left/right tile split
 
@@ -156,7 +163,7 @@ Deliverable: Tile-split contract: geometry words, handoff point and completion.
 
 Deliverable: A located YC_PIN producer/consumer chain with the advance trigger, or a reviewed statement that the handoff is not in this image.
 
-- Where in av-cam.bin (or in the YC descriptors) does the name YC_PIN occur, and what produces and consumes it?
+- Where in av-cam.bin (or in the YC descriptors) does the name YC_PIN occur, and what produces and consumes it? E0845 answers the occurrence half; the producer/consumer direction is still open.
 - Which producer ISR chain and which descriptor rings carry the YC pin, and what is the exact trigger that advances ENC_WAIT_ENCODE out of "state yc pin waiting"?
 - Is the QEMU-only ENC_WAIT_ENCODE stall a missing model, a missing ring, or a genuinely unprogrammed SPICA/CCNR handoff?
 
