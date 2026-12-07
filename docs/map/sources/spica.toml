@@ -21,8 +21,11 @@ records = [
   "E0603",
   "E0604",
   "E0605",
+  "E0825:7rm4a",
   "E1816",
+  "E1931",
   "E2128",
+  "E6004",
 ]
 deep_reviewed = [
   "E0602:sabin",
@@ -189,7 +192,7 @@ text = """4K mode loads four /usr/sabin tap files: spica_musashi_mov_4k_y_tap_st
 complement: y step1 [-4557,+2747], y step2 [-1973,+1285], c step1 [-4559,+8533] with
 10-tap, 20-halfword periodic rows, and c step2 [-5449,+4744]. The record calls them
 delta/residual polyphase taps for 6K-to-4K luma scaling."""
-evidence = ["E0602:sabin"]
+evidence = ["E0602:sabin", "E0604"]
 
 [[claim]]
 id = "SPC09"
@@ -230,9 +233,10 @@ status = "verified-offline"
 text = """The noise window 0x63993d7e..0x63993db8 formats 0x63f297af
 "YC: SA SPICA [Vol]zoom:%f, noiseY:%f, noiseC:%f, [Zoom]%d/%d". Its gate byte is
 [r3+0x11] = 11; noiseC is the unsigned count converted to binary32 and multiplied in
-binary32 by the scale before binary64 widening. The first four stack words hold zoom,
-noiseY, the product and the threshold analogue, and the raw words come from record
-+0x768/+0x76c."""
+binary32 by the scale before binary64 widening. At the reporter r2/r3 hold the binary64
+widening of the incoming zoom, the first two aligned binary64 stack slots hold the
+widened noiseY and the widened binary32 product, and the raw words at record
++0x768/+0x76c are passed at stack +0x10/+0x14."""
 evidence = ["E1816"]
 
 [[claim]]
@@ -261,10 +265,10 @@ evidence = ["E0602:sabin", "E0604", "E6004"]
 id = "SPC15"
 entities = ["spica.tap-tables"]
 status = "inference"
-text = """E0603 places the tap tables and the SPICA tap/zoom reports in the 6K-to-4K
-scaling layer of an ARRI-emulation synthesis and suggests smoothing the chroma tap
-roll-off to suppress 4:2:0 colour moire. This is an emulation hypothesis built on
-E0602, not a measured Sony or ARRI hardware contract."""
+text = """E0603 places the tap tables in the 6K-to-4K scaling layer of an
+ARRI-emulation synthesis and suggests smoothing the chroma tap roll-off to suppress
+4:2:0 colour moire. This is an emulation hypothesis built on E0602, not a measured
+Sony or ARRI hardware contract."""
 evidence = ["E0603"]
 
 [[frontier]]
@@ -294,9 +298,11 @@ title = "4K 3:2 Open Gate YC_PIN handoff"
 state = "open"
 entities = ["spica.yc-pin", "spica.unit"]
 evidence = ["E0604", "E0605"]
-next = """Search the stock av-cam.bin for a YC_PIN string and its callers; the
-repository has no hit yet. Then trace any 3:2 Open Gate mode through the 4K tap loader
-and the SPICA unit. The backlog unlock is a candidate, not a contract."""
+next = """Search the stock av-cam.bin for a YC_PIN string and its callers; no
+stock-image evidence records a hit yet, though docs/OPEN_GATE_RESEARCH_HANDOFF.md:50
+names the dual-stripe 4K to SPICA/CCNR YC_PIN handoff as an open QEMU-only model
+boundary. Then trace any 3:2 Open Gate mode through the 4K tap loader and the SPICA
+unit. The backlog unlock is a candidate, not a contract."""
 
 [[frontier]]
 id = "F04"
