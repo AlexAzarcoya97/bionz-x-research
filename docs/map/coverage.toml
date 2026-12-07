@@ -79,10 +79,10 @@ map_area = "spica"
 backlog_area = "#spica"
 backlog_phrase = "video sharpening/CCNR control"
 verdict = "partial"
-evidence = ["E0825:7rm4a", "E0851"]
-claims = ["SPC05", "SPC06", "SPC07", "SPC19"]
+evidence = ["E0825:7rm4a", "E0851", "E0856"]
+claims = ["SPC05", "SPC06", "SPC07", "SPC19", "SPC20", "SPC21"]
 frontiers = ["F04"]
-gap = "E0851 decodes all 9 P1B entry points on 0xF385/0xF395/0xF3A5, showing they program the 3 APL coefficient/LUT banks (+0x0200, +0x1000..+0x1F00), while only the CCNR luma-plane output and geometry (+0x24..+0x4A4) are modelled; sharpening control, chroma, and reference frames still need their own register evidence (F04)."
+gap = "E0851 decodes the 9 APL 3-bank programmers on 0xF385/0xF395/0xF3A5, and E0856 maps all 9 E0825 CCNR registers to the 0x64529adc..0x6452aae0 descriptor table (disjoint from 0x6374f904..0x63751294) while ruling out immediate IRQ 74 calls to 0x63d7088a. Sharpening control, chroma, reference frames, and IRQ 74 ISR remain open (F04)."
 
 [[outcome]]
 id = "U-07"

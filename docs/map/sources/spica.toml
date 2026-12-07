@@ -25,6 +25,7 @@ records = [
   "E0845",
   "E0846",
   "E0851",
+  "E0856",
   "E1816",
   "E1931",
   "E2128",
@@ -36,6 +37,7 @@ deep_reviewed = [
   "E0604",
   "E0605",
   "E0851",
+  "E0856",
   "E1816",
   "E2128",
 ]
@@ -175,7 +177,7 @@ recording, QMP reads of the window give +0x24/+0x28/+0x2C = 0x780/0x438/0x780,
 0xFE060000/0xFE073B00 swapping, and +0x420/+0x42C/+0x450 alternating between
 0x1F1B6800 and 0x1F33AC00. In still live view every register reads 0; a still capture
 programs width 40 to 72, height 6336, pitch 0 and output 0xFF020020 in SRAM."""
-evidence = ["E0825:7rm4a", "E0851"]
+evidence = ["E0825:7rm4a", "E0851", "E0856"]
 
 [[claim]]
 id = "SPC06"
@@ -186,7 +188,7 @@ text = """The +0x24/+0x28/+0x2C words are read as the output width, height and p
 +0x420/+0x42C/+0x450 as two alternating frames, probably the noise-reduction
 reference. The record marks these readings as inference; the block's own input and
 reference frames are not modelled."""
-evidence = ["E0825:7rm4a", "E0851"]
+evidence = ["E0825:7rm4a", "E0851", "E0856"]
 
 [[claim]]
 id = "SPC07"
@@ -335,6 +337,20 @@ status = "verified-offline"
 text = """All 9 P1B entry points (0x6374f870, 0x63751296..0x6375160a) program the 3 APL banks (0xf385/0xf395/0xf3a5 selected by r1) rather than CCNR sharpening/NR geometry registers (+0x24..+0x4A4): 0x6374f870 is a 0x24-byte callback dispatcher, 0x63751296 wraps +0x1100..+0x1400, 0x63751448..0x637515bc are six 10-pair bfi byte writers to +0x0200/+0x1000 (+0x00/+0x0C/+0x18), and 0x6375160a memcpys 0x3E0 bytes across +0x1800/+0x1900/+0x1A00/+0x1B00/+0x1F00."""
 evidence = ["E0851"]
 
+[[claim]]
+id = "SPC20"
+entities = ["spica.apl", "spica.ccnr"]
+status = "verified-offline"
+text = """In av-cam.bin (90d515cf...), the 0x6374f904..0x63751294 3-bank setters use only six 0xF385xxxx base literals (0x0000, 0x0100, 0x0400, 0x0500, 0x0600, 0x1c00) and contain zero direct literals for the nine E0825 CCNR addresses (+0x24/+0x28/+0x2C/+0x418/+0x420/+0x428/+0x42C/+0x450/+0x4A4). Instead, all nine E0825 addresses appear once each in the 12-byte (id, unit0, unit1) descriptor table at 0x64529adc..0x6452aae0 pairing 0xF385xxxx and 0xF395xxxx."""
+evidence = ["E0856"]
+
+[[claim]]
+id = "SPC21"
+entities = ["spica.ccnr", "spica.apl"]
+status = "verified-offline"
+text = """A bounded Thumb-2 scan of 0x635C6000..0x63D66000 finds zero bl #0x63d7088a (SPC02 OSAL IRQ installer) callers passing immediate #0x4a (IRQ 74) or #0x2a (SPI 42), establishing that CCNR IRQ 74 is registered through a parameterized or table-driven installer rather than an immediate call to 0x63d7088a."""
+evidence = ["E0856"]
+
 [[frontier]]
 id = "F01"
 title = "Consumption of the 4K tap tables by the SPICA engine"
@@ -353,7 +369,7 @@ id = "F02"
 title = "APL/HME and CCNR identity at 0xF3850000"
 state = "open"
 entities = ["spica.apl", "spica.ccnr"]
-evidence = ["E6004", "E0825:7rm4a", "E0851", "E1931"]
+evidence = ["E6004", "E0825:7rm4a", "E0851", "E0856", "E1931"]
 next = """Disassemble the IRQ 74 handler and compare its register offsets with the APL
 primitives 0x6374f904, 0x63751448 and 0x63751528. Decide whether one block is named
 twice, or two functions share the window before any new register is called CCNR."""
@@ -377,7 +393,7 @@ id = "F04"
 title = "Movie noise-reduction and sharpening control"
 state = "open"
 entities = ["spica.ccnr"]
-evidence = ["E0825:7rm4a", "E0851"]
+evidence = ["E0825:7rm4a", "E0851", "E0856"]
 next = """Extend the CCNR model past the luma fill: find where chroma lives and
 identify the input and reference frames at +0x418/+0x428 and +0x420/+0x42C/+0x450.
 A sharpening control claim needs its own register evidence; only the luma-plane

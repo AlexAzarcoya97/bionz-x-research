@@ -243,12 +243,13 @@
         "address": "0x6374f904",
         "kind": "function-range",
         "title": "APL sub-function 0x6374f904",
-        "state": "LOCATED",
+        "state": "DECOMPILED",
         "evidence": [
-          "map:spica#SPC03"
+          "map:spica#SPC03",
+          "E0856"
         ],
         "goal": "What does this sub-function compute, and which bank does it pick?",
-        "note": "SPC03 lists it with the 64 sub-functions in 0x63751294..0x63751ff4."
+        "note": "E0856 decodes 0x6374f904..0x63751294 as 40-byte 3-bank (0xf385/0xf395/0xf3a5) single-word setters over 6 page bases (0x0000/0x0100/0x0400/0x0500/0x0600/0x1c00), disjoint from the 9 E0825 CCNR addresses at 0x64529adc..0x6452aae0."
       },
       {
         "id": "apl.subfn_block",
