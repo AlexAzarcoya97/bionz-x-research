@@ -4,7 +4,7 @@
 
 - **Scope:** The codec CPU image /usr/codec/vcd_firmware.bin from the CXD90045 codec partition (nflasha15/codec): its identity across bodies, the statically verified VBB receive path and its BasebandConf.InputFormat 0..6 contract, the encoder start-parameter counterpart, the Phase 2B Unicorn replay of that contract, and the located VENC rate-target, HRD/VBV and GOP setter functions with their struct offsets and hard-coded limits. This is a separate MIPS32LE codec CPU, NOT the ARM av-cam image and not an ARM claim; the only body with a captured image here is the ILCE-6400 (CXD90045), with the PXW-Z90 as its CXD90045 sibling.
 - **Evidence span:** see record index; last reviewed 2026-12-06.
-- **Deep review:** 3 of 3 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 4 of 4 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Not covered here:** Any shard/function map of the 5,445,340-byte image, the IMOLA decoder playback path, the ARM side of the encoder start message beyond the shared format values, the QEMU IMOLA model layers, and any physical capture. No camera byte was read for this area.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
@@ -29,6 +29,13 @@ The evidence records are authoritative; follow the links before acting on a clai
 - **State:** `open`
 - **Next:** E0850 refutes an explicit rejection inside VBB width-align (0x8000e7f8): both callers round 3240 up to 3264 on InputFormat 3. Remaining open: check whether the ARM enc_start_param or downstream encoder stride rejects the 3240 vs 3264 mismatch, and confirm on ILCE-6100 hardware.
 - **Evidence:** [E0850](../evidence/0850-vcdcodec-vbb-width-align-callers-and-avce-containers.md), [E9106](../evidence/9106-a6100-open-gate-hd-catch-all-identity-and-profile.md)
+
+### <a id="f04"></a>F04 - Non-stub H.264 encode path beyond SPS/PPS/VUI header emission and VBB receive
+
+- **State:** `open`
+- **Next:** Decode the virtual slot +0x1c SPS serializer (pic_width_in_mbs_minus1, pic_height_in_map_units_minus1, frame_cropping_flag, VUI aspect ratio) called from 0x80074d7c and trace the slice/macroblock encode loop below venc_ctrl_avc (0x8007d7a4).
+- **Read in the result:** Exact SPS/VUI field encoding in slot +0x1c and the slice/MB encode submission path.
+- **Evidence:** [E0853](../evidence/0853-vcdcodec-c2c-avc-sps-pps-vui-and-venc-ctrl.md)
 
 ## Entities
 
@@ -216,6 +223,7 @@ Current knowledge:
 - **VCD13** `INFERENCE` Because the four constants are exact entries of the 16 * 2^(QP/6) ladder, the rate setters choose a quantiser-scale operating point (default QP 27/39, alternate QP 51/63), not a byte rate; the parameter byte +5 acts as a QP offset through 0x2d9/0x2dc. The shipped range of that byte is not established. ([E9566](../evidence/9566-vcdcodec-f01-bitrate-vbv-gop.md))
 - **VCD14** `OFFLINE` The rate integrator 0x80047a70 reads signed parameter byte 0x2f and the 0x2e8 operating point, obtains a gain through vtable slot 0x38 (argument 0x33) and a selector byte through slot 0x24 or 0x30, computes base + (measured - base) * gain / 100 with a signed divide, and calls 0x8003c22c three times to emit ladder[point-2], ladder[point] and ladder[point+2]. The vtable slot implementations and the 0x2f producer are not identified. ([E9566](../evidence/9566-vcdcodec-f01-bitrate-vbv-gop.md))
 - **VCD17** `OFFLINE` The string and symbol method is a documented negative for this frontier: the image has 10,185 printable strings and exactly 15 case-insensitive vbv/bitrate/bit_rate/gop hits (12 source paths, 2 hasApplyUserDataGop asserts, 1 GopDtq type assert), with 0 vbv and 0 bitrate/bit_rate hits. No instruction loads any of the three assert strings except 0x80043a54/0x80043a6c, which is the venc_proxy getParam type-id check in 0x800439d0; no setter is reachable from a named field. ([E9566](../evidence/9566-vcdcodec-f01-bitrate-vbv-gop.md))
+- **VCD21** `OFFLINE` venc_ctrl_avc.cxx (0x8017ec38, 2 refs) maps to 0x8007d7a4 (calling E9566 rate-apply 0x80049ba4, 0x8004a6d0, 0x800544f8, 0x8005766c) and 0x8007e270, while venc_hrd_avc.cxx (0x8017f110, 6 refs) maps to the HRD/VBV functions 0x8007fd58, 0x8007ffe0, 0x80080ee8, 0x8008147c, and 0x800815c8. ([E0853](../evidence/0853-vcdcodec-c2c-avc-sps-pps-vui-and-venc-ctrl.md))
 
 ### <a id="vcdcodec-rate-integrator"></a>Rate integrator 0x80047a70
 
@@ -254,6 +262,7 @@ Current knowledge:
 
 - **VCD15** `OFFLINE` The HRD/VBV helpers implement a verified per-channel state machine: 0x8007fd58 stores +0x4 frame count, +0x1 flag, +0x8 ceiling, +0x18 quotient and +0x14 product over a 90,000 divisor and clamps +0x1c/+0x24 to min(result, old, ceiling); 0x8007fedc seeds +0x1c = +0x24 = 800,000,000, +0x28 = 5,400,000 and +0xc = 0; 0x8007ff00 debits with a bit-30 reset that rejoins the normal tail; 0x8007ff6c drains (+0x20 = old - arg); 0x8007ffa4 credits. The timebase and units are not established. ([E9566](../evidence/9566-vcdcodec-f01-bitrate-vbv-gop.md))
 - **VCD17** `OFFLINE` The string and symbol method is a documented negative for this frontier: the image has 10,185 printable strings and exactly 15 case-insensitive vbv/bitrate/bit_rate/gop hits (12 source paths, 2 hasApplyUserDataGop asserts, 1 GopDtq type assert), with 0 vbv and 0 bitrate/bit_rate hits. No instruction loads any of the three assert strings except 0x80043a54/0x80043a6c, which is the venc_proxy getParam type-id check in 0x800439d0; no setter is reachable from a named field. ([E9566](../evidence/9566-vcdcodec-f01-bitrate-vbv-gop.md))
+- **VCD21** `OFFLINE` venc_ctrl_avc.cxx (0x8017ec38, 2 refs) maps to 0x8007d7a4 (calling E9566 rate-apply 0x80049ba4, 0x8004a6d0, 0x800544f8, 0x8005766c) and 0x8007e270, while venc_hrd_avc.cxx (0x8017f110, 6 refs) maps to the HRD/VBV functions 0x8007fd58, 0x8007ffe0, 0x80080ee8, 0x8008147c, and 0x800815c8. ([E0853](../evidence/0853-vcdcodec-c2c-avc-sps-pps-vui-and-venc-ctrl.md))
 
 ### <a id="vcdcodec-gop-ctrl"></a>AVC GOP command handler 0x80070508
 
@@ -280,7 +289,31 @@ Current knowledge:
 - **VCD16** `OFFLINE` The AVC GOP handler 0x80070508 is reached only through the dispatch table 0x80198f80..0x80199180. Its bit-29 shape asserts a non-null command, rejects a length above 0xffff after a non-zero check, stores multiplier at 0xe8+0x4 and (length>>1)&0xffff at +0x6, products at +0x8/+0xc and a 64-bit difference at +0x10/+0x14. The bit-25 and bit-21 shapes instead use vtable slots 0x78/0x74 and set +0x961/+0x962; each failed shape falls through to the next flag test. ([E9566](../evidence/9566-vcdcodec-f01-bitrate-vbv-gop.md))
 - **VCD17** `OFFLINE` The string and symbol method is a documented negative for this frontier: the image has 10,185 printable strings and exactly 15 case-insensitive vbv/bitrate/bit_rate/gop hits (12 source paths, 2 hasApplyUserDataGop asserts, 1 GopDtq type assert), with 0 vbv and 0 bitrate/bit_rate hits. No instruction loads any of the three assert strings except 0x80043a54/0x80043a6c, which is the venc_proxy getParam type-id check in 0x800439d0; no setter is reachable from a named field. ([E9566](../evidence/9566-vcdcodec-f01-bitrate-vbv-gop.md))
 
-## Record index (3 files)
+### <a id="vcdcodec-header-creator-avc"></a>AVC header_creator_avc / header_ctrl_avc emitters (0x80070ea8..0x800750c8)
+
+`vcdcodec.header-creator-avc` | function
+
+Annex-B bitstream writer (0x80070ea8, 0x80071008, 0x80071114, 0x80071370..0x800715c0), AUD/SEI emitters (0x800735bc, 0x80073664), and SPS/PPS/SEI dispatch (0x80074aec) emitting NAL type 7 via 0x80074250.
+
+Aliases: `header_creator_avc.cxx`, `header_ctrl_avc.cxx`, `0x80070ea8`, `0x80074aec`
+
+Current knowledge:
+
+- **VCD20** `OFFLINE` header_creator_avc.cxx (0x8017e6a8, 6 refs) and header_ctrl_avc.cxx (0x8017e748, 43 refs) implement the Annex-B bitstream writer (0x80070ea8 vtable 0x80199364, 0x80071008 4-byte 0x00000001 start code, 0x80071088 byte-align, 0x80071114 BE byte writer, 0x80071370/0x80071438/0x800715c0 bit/UE writers), AUD/SEI emitters (0x800735bc, 0x80073664 NAL type 6), and SPS/PPS/SEI dispatch 0x80074aec (0x04000000 serializes SPS via slot +0x1c into 0x300-byte buffer and submits NAL type 7 to 0x80074250; 0x02000000 PPS; 0x01000000 SEI). ([E0853](../evidence/0853-vcdcodec-c2c-avc-sps-pps-vui-and-venc-ctrl.md))
+
+### <a id="vcdcodec-venc-ctrl-avc"></a>AVC venc_ctrl_avc encode control (0x8007d7a4, 0x8007e270)
+
+`vcdcodec.venc-ctrl-avc` | function
+
+AVC encode-control entry 0x8007d7a4 bridging to rate-apply 0x80049ba4 and downstream encode/HRD setup.
+
+Aliases: `venc_ctrl_avc.cxx`, `venc_hrd_avc.cxx`, `0x8007d7a4`, `0x8007e270`
+
+Current knowledge:
+
+- **VCD21** `OFFLINE` venc_ctrl_avc.cxx (0x8017ec38, 2 refs) maps to 0x8007d7a4 (calling E9566 rate-apply 0x80049ba4, 0x8004a6d0, 0x800544f8, 0x8005766c) and 0x8007e270, while venc_hrd_avc.cxx (0x8017f110, 6 refs) maps to the HRD/VBV functions 0x8007fd58, 0x8007ffe0, 0x80080ee8, 0x8008147c, and 0x800815c8. ([E0853](../evidence/0853-vcdcodec-c2c-avc-sps-pps-vui-and-venc-ctrl.md))
+
+## Record index (4 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -288,4 +321,5 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | --- | --- | --- | --- | --- |
 | [E0815](../evidence/0815-a6400-cxd90045-10bit-pre-imola-donor-audit.md) | 2026-12-02 | ILCE-6400 (CXD90045) 10-Bit Pre-IMOLA Pipeline & Multi-Donor Offline Audit | yes | 3. Refuted Prior Assumptions (`[O]`) / 1. **`YC: CalcDither` (`0x6399b778..0x6399b924`) & `0xF3003900` are NOT `DEV` YC 10->8 dither (REFUTED; Track 1): |
 | [E0850](../evidence/0850-vcdcodec-vbb-width-align-callers-and-avce-containers.md) | 2026-12-07 | vcd_firmware.bin VBB width-align callers (0x8000e7f8), VBB_RX (0x8000e6c0), and sa_avce_*_zma.bin cross-body audit | yes |  |
+| [E0853](../evidence/0853-vcdcodec-c2c-avc-sps-pps-vui-and-venc-ctrl.md) | 2026-12-07 | vcd_firmware.bin C2C AVC header_creator_avc / header_ctrl_avc / venc_ctrl_avc framing path | yes |  |
 | [E9566](../evidence/9566-vcdcodec-f01-bitrate-vbv-gop.md) | 2026-12-06 | vcd_firmware.bin F01: VENC rate, VBV and GOP limit setters located (no symbolic names) | yes | Map-first (`[O]`): `python -m tools.research.knowledge_map query 0x80049ba4` returned "No map entry"; `query vcdcodec` returned VCD01-VCD10 and the existing entities. No mapped claim was retracted or contradicted by this… |

@@ -21,9 +21,10 @@
         "address": null,
         "state": "UNMAPPED",
         "goal": "Locate the H.264 SPS/PPS/VUI emission path and recover how pic_height_in_map_units, frame_cropping and the VUI aspect flags are written.",
-        "note": "Research question seeded from the Phase-0 recipe; not a result.",
+        "note": "E0853 locates the Annex-B bitstream writer (0x80070ea8..0x80073664) and SPS/PPS/SEI dispatch 0x80074aec (flag 0x04000000 calls virtual slot +0x1c and submits NAL type 7 to 0x80074250); decoding slot +0x1c field writes remains open (F04).",
         "source": [
-          "recipe/vcdcodec-phase0"
+          "recipe/vcdcodec-phase0",
+          "E0853"
         ],
         "auto": {
           "shard": "C2C"
@@ -35,10 +36,11 @@
         "address": null,
         "state": "UNMAPPED",
         "goal": "Determine how a 3:2 Open Gate aspect is signalled (SPS/VUI or container only) and whether frame_cropping describes the 3:2 canvas.",
-        "note": "Research question seeded from the Phase-0 recipe; not a result.",
+        "note": "E0853 maps header_creator_avc/header_ctrl_avc framing dispatch; whether slot +0x1c writes VUI aspect/cropping for 3:2 Open Gate remains open (F04).",
         "source": [
           "recipe/vcdcodec-phase0",
-          "handoff/OPEN_GATE"
+          "handoff/OPEN_GATE",
+          "E0853"
         ],
         "auto": {
           "shard": "C2C"

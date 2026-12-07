@@ -8605,7 +8605,8 @@
         "VCD12",
         "VCD13",
         "VCD14",
-        "VCD17"
+        "VCD17",
+        "VCD21"
       ],
       "inactive_claims": []
     },
@@ -8657,7 +8658,8 @@
       "anchor": "vcdcodec.md#vcdcodec-hrd-vbv",
       "active_claims": [
         "VCD15",
-        "VCD17"
+        "VCD17",
+        "VCD21"
       ],
       "inactive_claims": []
     },
@@ -8695,6 +8697,40 @@
       "active_claims": [
         "VCD16",
         "VCD17"
+      ],
+      "inactive_claims": []
+    },
+    "vcdcodec.header-creator-avc": {
+      "area": "vcdcodec",
+      "name": "AVC header_creator_avc / header_ctrl_avc emitters (0x80070ea8..0x800750c8)",
+      "kind": "function",
+      "address": null,
+      "aliases": [
+        "header_creator_avc.cxx",
+        "header_ctrl_avc.cxx",
+        "0x80070ea8",
+        "0x80074aec"
+      ],
+      "anchor": "vcdcodec.md#vcdcodec-header-creator-avc",
+      "active_claims": [
+        "VCD20"
+      ],
+      "inactive_claims": []
+    },
+    "vcdcodec.venc-ctrl-avc": {
+      "area": "vcdcodec",
+      "name": "AVC venc_ctrl_avc encode control (0x8007d7a4, 0x8007e270)",
+      "kind": "function",
+      "address": null,
+      "aliases": [
+        "venc_ctrl_avc.cxx",
+        "venc_hrd_avc.cxx",
+        "0x8007d7a4",
+        "0x8007e270"
+      ],
+      "anchor": "vcdcodec.md#vcdcodec-venc-ctrl-avc",
+      "active_claims": [
+        "VCD21"
       ],
       "inactive_claims": []
     },
@@ -20775,6 +20811,28 @@
         "kind": "frontier",
         "id": "F03",
         "file": "0852-dmm-rule0-rule5-static-pool-capacity-budgets.md"
+      }
+    ],
+    "E0853": [
+      {
+        "area": "vcdcodec",
+        "kind": "claim",
+        "id": "VCD20",
+        "file": "0853-vcdcodec-c2c-avc-sps-pps-vui-and-venc-ctrl.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "vcdcodec",
+        "kind": "claim",
+        "id": "VCD21",
+        "file": "0853-vcdcodec-c2c-avc-sps-pps-vui-and-venc-ctrl.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "vcdcodec",
+        "kind": "frontier",
+        "id": "F04",
+        "file": "0853-vcdcodec-c2c-avc-sps-pps-vui-and-venc-ctrl.md"
       }
     ],
     "E1777": [
@@ -51759,6 +51817,9 @@
     ],
     "0852-dmm-rule0-rule5-static-pool-capacity-budgets.md": [
       "dmm-idt"
+    ],
+    "0853-vcdcodec-c2c-avc-sps-pps-vui-and-venc-ctrl.md": [
+      "vcdcodec"
     ],
     "1777-avcam-compound-imaging-and-lens-correction.md": [
       "qemu-a6400"

@@ -22,11 +22,13 @@ reviewed = "2026-12-06"
 records = [
   "E0815:pre-imola-donor-audit",
   "E0850",
+  "E0853",
   "E9566:f01-bitrate-vbv-gop",
 ]
 deep_reviewed = [
   "E0815:pre-imola-donor-audit",
   "E0850",
+  "E0853",
   "E9566:f01-bitrate-vbv-gop",
 ]
 
@@ -163,6 +165,20 @@ name = "venc_proxy getParam type assert 0x800439d0"
 aliases = ["0x800439d0", "0x80043a6c", "GopDtq", "m_config_param->GopDtq == id"]
 summary = "Template getParam check that compares the fetched parameter's type word with the incoming message type id; the only instruction that loads the GopDtq assert string. It is a proxy type assertion, not a numeric GOP setter."
 
+[[entity]]
+id = "vcdcodec.header-creator-avc"
+kind = "function"
+name = "AVC header_creator_avc / header_ctrl_avc emitters (0x80070ea8..0x800750c8)"
+aliases = ["header_creator_avc.cxx", "header_ctrl_avc.cxx", "0x80070ea8", "0x80074aec"]
+summary = "Annex-B bitstream writer (0x80070ea8, 0x80071008, 0x80071114, 0x80071370..0x800715c0), AUD/SEI emitters (0x800735bc, 0x80073664), and SPS/PPS/SEI dispatch (0x80074aec) emitting NAL type 7 via 0x80074250."
+
+[[entity]]
+id = "vcdcodec.venc-ctrl-avc"
+kind = "function"
+name = "AVC venc_ctrl_avc encode control (0x8007d7a4, 0x8007e270)"
+aliases = ["venc_ctrl_avc.cxx", "venc_hrd_avc.cxx", "0x8007d7a4", "0x8007e270"]
+summary = "AVC encode-control entry 0x8007d7a4 bridging to rate-apply 0x80049ba4 and downstream encode/HRD setup."
+
 [[claim]]
 id = "VCD01"
 entities = ["vcdcodec.bin", "vcdcodec.mips32le"]
@@ -296,6 +312,20 @@ status = "verified-offline"
 text = "VBB_RX (0x8000e6c0) has a single caller (0x8000cbe0), programs 0xbf075110/0xbf075114/0xbf075100/0xbf075104/0xbf075120, and dispatches chroma down-conversion when [a1] != 6 and [a1+4] < 2. Both vcd_firmware.bin (18b06ba8...) and all three sa_avce_*_zma.bin SABIN containers (228,228 B / 227,332 B / 231,044 B) are byte-identical across ILCE-6400 2.00, ILCE-7M3 4.04, and ZV-1 2.01."
 evidence = ["E0850"]
 
+[[claim]]
+id = "VCD20"
+entities = ["vcdcodec.header-creator-avc"]
+status = "verified-offline"
+text = "header_creator_avc.cxx (0x8017e6a8, 6 refs) and header_ctrl_avc.cxx (0x8017e748, 43 refs) implement the Annex-B bitstream writer (0x80070ea8 vtable 0x80199364, 0x80071008 4-byte 0x00000001 start code, 0x80071088 byte-align, 0x80071114 BE byte writer, 0x80071370/0x80071438/0x800715c0 bit/UE writers), AUD/SEI emitters (0x800735bc, 0x80073664 NAL type 6), and SPS/PPS/SEI dispatch 0x80074aec (0x04000000 serializes SPS via slot +0x1c into 0x300-byte buffer and submits NAL type 7 to 0x80074250; 0x02000000 PPS; 0x01000000 SEI)."
+evidence = ["E0853"]
+
+[[claim]]
+id = "VCD21"
+entities = ["vcdcodec.venc-ctrl-avc", "vcdcodec.rate-object", "vcdcodec.hrd-vbv"]
+status = "verified-offline"
+text = "venc_ctrl_avc.cxx (0x8017ec38, 2 refs) maps to 0x8007d7a4 (calling E9566 rate-apply 0x80049ba4, 0x8004a6d0, 0x800544f8, 0x8005766c) and 0x8007e270, while venc_hrd_avc.cxx (0x8017f110, 6 refs) maps to the HRD/VBV functions 0x8007fd58, 0x8007ffe0, 0x80080ee8, 0x8008147c, and 0x800815c8."
+evidence = ["E0853"]
+
 [[frontier]]
 id = "F01"
 title = "Functional shard map of vcd_firmware.bin"
@@ -319,3 +349,12 @@ state = "open"
 entities = ["vcdcodec.bin", "vcdcodec.inputformat-contract", "vcdcodec.width-align", "vcdcodec.rate-object"]
 evidence = ["E0850", "E9106:a6100-open-gate-hd-catch-all-identity-and-profile"]
 next = "E0850 refutes an explicit rejection inside VBB width-align (0x8000e7f8): both callers round 3240 up to 3264 on InputFormat 3. Remaining open: check whether the ARM enc_start_param or downstream encoder stride rejects the 3240 vs 3264 mismatch, and confirm on ILCE-6100 hardware."
+
+[[frontier]]
+id = "F04"
+title = "Non-stub H.264 encode path beyond SPS/PPS/VUI header emission and VBB receive"
+state = "open"
+entities = ["vcdcodec.header-creator-avc", "vcdcodec.venc-ctrl-avc"]
+evidence = ["E0853"]
+next = "Decode the virtual slot +0x1c SPS serializer (pic_width_in_mbs_minus1, pic_height_in_map_units_minus1, frame_cropping_flag, VUI aspect ratio) called from 0x80074d7c and trace the slice/macroblock encode loop below venc_ctrl_avc (0x8007d7a4)."
+read_in_result = "Exact SPS/VUI field encoding in slot +0x1c and the slice/MB encode submission path."

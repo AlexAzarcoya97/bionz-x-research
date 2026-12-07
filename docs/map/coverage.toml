@@ -14,8 +14,8 @@ scope = ["#vcdcodec", "#spica", "#dmm-ko", "#idtdmm", "#libmpr"]
 
 [summary]
 delivered = 0
-partial = 12
-untouched = 2
+partial = 13
+untouched = 1
 blocked = 0
 
 [[outcome]]
@@ -45,11 +45,11 @@ id = "U-03"
 map_area = "vcdcodec"
 backlog_area = "#vcdcodec"
 backlog_phrase = "non-stub video encoding"
-verdict = "untouched"
-evidence = []
-claims = []
-frontiers = []
-gap = "No claim or frontier addresses non-stub video encoding; the map stops at the VBB InputFormat receive contract and does not model an encode path."
+verdict = "partial"
+evidence = ["E0853"]
+claims = ["VCD20", "VCD21"]
+frontiers = ["F04"]
+gap = "E0853 maps header_creator_avc/header_ctrl_avc Annex-B SPS/PPS/SEI framing (0x80070ea8..0x80074aec, NAL type 7 via 0x80074250) and venc_ctrl_avc/venc_hrd_avc encode-control sites (0x8007d7a4 -> 0x80049ba4), while the virtual slot +0x1c SPS/VUI field serializer and slice/macroblock encode loop remain open (F04)."
 
 [[outcome]]
 id = "U-04"
