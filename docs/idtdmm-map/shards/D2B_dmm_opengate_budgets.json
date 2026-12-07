@@ -6,6 +6,7 @@
   "phase": 2,
   "owner": "unassigned",
   "status": "seeded",
+  "note": "Use tools/research/dmm_unit_lookup.py for DMM unit semantics: it runs the original dmm.ko extent and unit table parsers and describes a unit's configured extent chain, sizes and owning parent. Extent ids, sizes and bases here are configured in DmmConfig.bin; a configured base is not a demonstrated runtime allocation, and the lookup does not produce a runtime physical address or DMM handle.",
   "scope_open": false,
   "item_set_complete": true,
   "denominators": {
