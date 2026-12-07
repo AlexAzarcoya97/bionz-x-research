@@ -54,11 +54,12 @@
         "kind": "function",
         "address": "0x8000e074",
         "file_offset": 57460,
-        "state": "LOCATED",
+        "state": "DECOMPILED",
         "goal": "Confirm the helper is dead in shipped bodies and identify any build that reaches it.",
-        "note": "E0815 counts 0 JAL and 0 pointer references, so no shipped path selects bit depth through it.",
+        "note": "E0815 counts 0 JAL and 0 pointer references; E0868 disassembles 0x8000e074 showing it checks *a1 < 2 and dispatches *a2 < 8 via the 8-entry jump table at 0x801714d8.",
         "source": [
-          "E0815"
+          "E0815",
+          "E0868"
         ],
         "auto": {
           "address_pinned": true,
@@ -71,11 +72,12 @@
         "kind": "register",
         "address": "0xbf075110",
         "file_offset": null,
-        "state": "LOCATED",
+        "state": "DECOMPILED",
         "goal": "Enumerate every writer, reader and accepted value of the independent input-format register.",
-        "note": "E0815: BasebandConf input format; values 0..6 accepted, >=7 rejected with 0x301e.",
+        "note": "E0815: BasebandConf input format (0..6 accepted, >=7 -> 0x301e). E0868 full lui 0xbf07 scan confirms 0xbf075110 is accessed exclusively inside VBB_RX (0x8000e6c0..0x8000e7e0).",
         "source": [
-          "E0815"
+          "E0815",
+          "E0868"
         ],
         "auto": {
           "address_pinned": true,
@@ -88,11 +90,12 @@
         "kind": "register",
         "address": "0xbf075100",
         "file_offset": null,
-        "state": "LOCATED",
+        "state": "DECOMPILED",
         "goal": "Enumerate every writer, reader and accepted value of the output/internal-format register.",
-        "note": "E0815: written independently of the input format; value 3 selects 10-bit 4:2:2 output.",
+        "note": "E0815: value 3 selects 10-bit 4:2:2 output; E0868 full lui 0xbf07 scan confirms 0xbf075100 is accessed exclusively inside VBB_RX (0x8000e6c0..0x8000e7e0) and validated [3..6] at 0x80118e44.",
         "source": [
-          "E0815"
+          "E0815",
+          "E0868"
         ],
         "auto": {
           "address_pinned": true,
@@ -105,11 +108,12 @@
         "kind": "register",
         "address": "0xbf0751b0",
         "file_offset": null,
-        "state": "LOCATED",
+        "state": "DECOMPILED",
         "goal": "Map the chroma down-conversion control and the exact conditions that enable it.",
-        "note": "E0815: activates only when InputFormat != 6 and 0xbf075100 < 2.",
+        "note": "E0815: activates when InputFormat != 6 and 0xbf075100 < 2. E0868 full lui 0xbf07 scan confirms 0xbf0751b0 is accessed exclusively inside VBB_RX (0x8000e7bc..0x8000e7cc).",
         "source": [
-          "E0815"
+          "E0815",
+          "E0868"
         ],
         "auto": {
           "address_pinned": true,
@@ -123,13 +127,14 @@
       {
         "id": "Q-C2B-1",
         "kind": "question",
-        "address": null,
-        "state": "UNMAPPED",
+        "address": "0x8000e6c0",
+        "state": "DECOMPILED",
         "goal": "Beyond VBB_RX, map the BasebandConf.InputFormat dispatch 0..6, output/internal format selection and the 0xbf0751b0 gate across the image.",
-        "note": "Research question seeded from the Phase-0 recipe; not a result.",
+        "note": "E0868 proves all 0xbf075100/5110/51b0 MMIO writes are confined to VBB_RX (0x8000e6c0..0x8000e7e0) and start-param (0x80118c98) enforces InputFormat < 7 and OutputFormat in [3..6].",
         "source": [
           "recipe/vcdcodec-phase0",
-          "E0815"
+          "E0815",
+          "E0868"
         ],
         "auto": {
           "shard": "C2B"
@@ -141,8 +146,8 @@
     "functions": {
       "total": 3,
       "unmapped": 0,
-      "located": 3,
-      "decompiled": 0,
+      "located": 0,
+      "decompiled": 3,
       "spec_ready": 0
     },
     "strings": {

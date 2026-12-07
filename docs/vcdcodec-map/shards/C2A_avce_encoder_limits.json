@@ -70,12 +70,13 @@
       {
         "id": "Q-C2A-1",
         "kind": "question",
-        "address": null,
-        "state": "UNMAPPED",
+        "address": "0x80118c98",
+        "state": "DECOMPILED",
         "goal": "Determine the sa_avce_* encoder macroblock and maximum-height limits (slice/MB row bounds, level constraints) and where they are enforced.",
-        "note": "Research question seeded from the Phase-0 recipe; not a result.",
+        "note": "E0868 decodes 0x80118c98: width [0x20..0x1000] even (err 0x3006), height [0x10..0x1000] even (err 0x3007), stride >= align_up(width+xoff, align) & %16==0 (err 0x3008).",
         "source": [
-          "recipe/vcdcodec-phase0"
+          "recipe/vcdcodec-phase0",
+          "E0868"
         ],
         "auto": {
           "shard": "C2A"
@@ -84,13 +85,14 @@
       {
         "id": "Q-C2A-2",
         "kind": "question",
-        "address": null,
-        "state": "UNMAPPED",
+        "address": "0x80118c98",
+        "state": "DECOMPILED",
         "goal": "Establish whether a 3:2 Open Gate frame (HD 1996x1332 or 6000x4000 -> 3840x2160) is accepted by the sa_avce_* limits or clamped/rejected.",
-        "note": "Research question seeded from the Phase-0 recipe; not a result.",
+        "note": "E0868 proves 1996x1332 (with InputFormat=3 stride >= 2048) and 3840x2160 pass start-param [32..4096]x[16..4096]; 3240x2160 requires stride >= 3264 (else 0x3008); 6000x4000 exceeds 4096 (err 0x3006).",
         "source": [
           "recipe/vcdcodec-phase0",
-          "handoff/OPEN_GATE"
+          "handoff/OPEN_GATE",
+          "E0868"
         ],
         "auto": {
           "shard": "C2A"

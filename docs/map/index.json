@@ -9434,7 +9434,8 @@
       "anchor": "vcdcodec.md#vcdcodec-vbb-rx",
       "active_claims": [
         "VCD03",
-        "VCD19"
+        "VCD19",
+        "VCD27"
       ],
       "inactive_claims": []
     },
@@ -9451,7 +9452,8 @@
       "active_claims": [
         "VCD03",
         "VCD05",
-        "VCD07"
+        "VCD07",
+        "VCD27"
       ],
       "inactive_claims": []
     },
@@ -9466,7 +9468,8 @@
       ],
       "anchor": "vcdcodec.md#vcdcodec-reg-output-format",
       "active_claims": [
-        "VCD03"
+        "VCD03",
+        "VCD27"
       ],
       "inactive_claims": []
     },
@@ -9497,7 +9500,8 @@
       "active_claims": [
         "VCD06",
         "VCD18",
-        "VCD23"
+        "VCD23",
+        "VCD26"
       ],
       "inactive_claims": []
     },
@@ -9528,7 +9532,9 @@
       "anchor": "vcdcodec.md#vcdcodec-start-param",
       "active_claims": [
         "VCD08",
-        "VCD23"
+        "VCD23",
+        "VCD25",
+        "VCD26"
       ],
       "inactive_claims": []
     },
@@ -9546,7 +9552,8 @@
         "VCD05",
         "VCD06",
         "VCD10",
-        "VCD18"
+        "VCD18",
+        "VCD25"
       ],
       "inactive_claims": []
     },
@@ -22516,6 +22523,35 @@
         "kind": "frontier",
         "id": "F05",
         "file": "0867-libmpr-zve10-5th-body-m2d-gate6-and-tkhd-caller-trace.md"
+      }
+    ],
+    "E0868": [
+      {
+        "area": "vcdcodec",
+        "kind": "claim",
+        "id": "VCD25",
+        "file": "0868-vcdcodec-c1c-mailbox-c2a-limits-and-c2b-vbb-decode.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "vcdcodec",
+        "kind": "claim",
+        "id": "VCD26",
+        "file": "0868-vcdcodec-c1c-mailbox-c2a-limits-and-c2b-vbb-decode.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "vcdcodec",
+        "kind": "claim",
+        "id": "VCD27",
+        "file": "0868-vcdcodec-c1c-mailbox-c2a-limits-and-c2b-vbb-decode.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "vcdcodec",
+        "kind": "frontier",
+        "id": "F03",
+        "file": "0868-vcdcodec-c1c-mailbox-c2a-limits-and-c2b-vbb-decode.md"
       }
     ],
     "E1777": [
@@ -54929,6 +54965,9 @@
     ],
     "0867-libmpr-zve10-5th-body-m2d-gate6-and-tkhd-caller-trace.md": [
       "libmpr"
+    ],
+    "0868-vcdcodec-c1c-mailbox-c2a-limits-and-c2b-vbb-decode.md": [
+      "vcdcodec"
     ],
     "1777-avcam-compound-imaging-and-lens-correction.md": [
       "qemu-a6400"

@@ -18,11 +18,12 @@
         "kind": "function",
         "address": "0x80118c98",
         "file_offset": 1150104,
-        "state": "LOCATED",
+        "state": "DECOMPILED",
         "goal": "Recover the encoder open-parameter struct shared with the ARM create_imola_enc_start_param (fields, offsets, width/height/chroma/bit depth).",
-        "note": "E0815: codec-side counterpart at 0x80118c98 (ILCE-6400) and 0x80118ca4 (PXW-Z90) of the ARM routine.",
+        "note": "E0868 decodes 0x80118c98 (3 JAL callers 0x8011656c/7268/7c78, D-cache invalidation 0x80B at 0x8011651c): validates +0x00..+0x1b, +0x0c width [32..4096], +0x10 height [16..4096], +0x14 stride >= align_up(width+xoff, align) (64 for InputFormat==3, 32 for <3, 2 else), +0x48 InputFormat (<7 -> 0x301e), +0x49 OutputFormat ([3..6] -> 0x301f).",
         "source": [
-          "E0815"
+          "E0815",
+          "E0868"
         ],
         "auto": {
           "address_pinned": true,
@@ -50,13 +51,14 @@
       {
         "id": "Q-C1C-2",
         "kind": "question",
-        "address": null,
-        "state": "UNMAPPED",
+        "address": "0x80118c98",
+        "state": "DECOMPILED",
         "goal": "Recover the encoder open-parameter struct shared by ARM create_imola_enc_start_param and VCD 0x80118c98: field order, offsets and units.",
-        "note": "Research question seeded from the Phase-0 recipe; not a result.",
+        "note": "Decoded in E0868: +0x00/+0x01 flags, +0x04/+0x08 x/y_off, +0x0c width [0x20..0x1000], +0x10 height [0x10..0x1000], +0x14 stride, +0x18..+0x1b rate/mode flags, +0x48 InputFormat, +0x49 OutputFormat.",
         "source": [
           "recipe/vcdcodec-phase0",
-          "E0815"
+          "E0815",
+          "E0868"
         ],
         "auto": {
           "shard": "C1C"
@@ -82,8 +84,8 @@
     "functions": {
       "total": 1,
       "unmapped": 0,
-      "located": 1,
-      "decompiled": 0,
+      "located": 0,
+      "decompiled": 1,
       "spec_ready": 0
     },
     "strings": {

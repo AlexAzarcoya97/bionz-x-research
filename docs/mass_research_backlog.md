@@ -26,7 +26,7 @@ These campaigns are the **highest-volume offline, massively parallelizable work*
 
 | Target / Discord Channel | Overall % | Shards | Biggest Remaining Backlog & Unlocks | Guide / Status |
 | :--- | :---: | :---: | :--- | :--- |
-| **`#vcdcodec`** (`/usr/codec/vcd_firmware.bin`, MIPS32LE) | **6.02%** | `9` | **Tier 1:** `E0815`, `E0850`, `E0853`, `E0862`, `E9566` (`InputFormat = 5`, `C2E` rate/HRD-VBV/GOP, `C2C` SPS/PPS/SEI, `3240×2160` check). Unlocks remaining 10-bit/4:2:2/bitrate/VBV/GOP limits and non-stub video encoding | [docs/vcdcodec-map/](vcdcodec-map/) |
+| **`#vcdcodec`** (`/usr/codec/vcd_firmware.bin`, MIPS32LE) | **12.77%** | `9` | **Tier 1:** `E0815`, `E0850`, `E0853`, `E0862`, `E0868`, `E9566` (`C1C`/`C2A`/`C2B` `start-param` `0x80118c98` & `3240×2160` `0x3008` stride rule, `C2E`, `C2C`). Unlocks remaining 10-bit/4:2:2/bitrate/VBV/GOP limits and non-stub video encoding | [docs/vcdcodec-map/](vcdcodec-map/) |
 | **`#spica`** (`SPICA`/`CCNR` `0xF3810000`/`0xF3850000`) | **39.18%** | `7` | **Tier 1:** `E0602`–`E0605`, `E0845`–`E0846`, `E0851`, `E0856`, `E0863` (QEMU `IRQ 74`/`75`, `VphUpdateYuvCall`, 3-body `YC_PIN`). Unlocks **4K 3:2 Open Gate `YC_PIN` handoff**, 6K→4K oversampling taps, and video sharpening/CCNR control | [docs/spica-map/](spica-map/) |
 | **`#dmm-ko`** (`dmm.ko`, `DmmConfig.bin` 592 units) | **1.87%** | `7` | **Tier 1:** `E0148`, `E0847`, `E0849`, `E0852`, `E0864`, `E0866` (`MakeHandle`/`Open` `D2C`, live QEMU `/proc/udm/dmm_extents`). Unlocks larger Open Gate / 10-bit pools, RAM-app memory (`mods:F03`), and native UVC buffers | [docs/idtdmm-map/](idtdmm-map/) |
 | **`#idtdmm`** (`IDT_CAM ↔ DMM` pool/rule coupling) | **1.87%** | `7` | **Tier 1:** `E0847`, `E0852`, `E0864`, `E0866` (`0xE0B00` `sds_face_mem`, `D1C` `idt-init-vs-dfe`). Unlocks `ERR_DMM 0xe0b00` live-view/capture errors on **`sony-a7m3`** (`E0796`) and **`sony-a7c`**, plus Open Gate pool sizing | [docs/idtdmm-map/](idtdmm-map/) |
@@ -288,7 +288,7 @@ From `./venv/bin/python -m tools.research.knowledge_map todo`, only `l2-kernel-b
 
 | Priority | Stream / Channel | Hardware Needed? | Host Fit | Why Run This Next |
 | :---: | :--- | :---: | :--- | :--- |
-| **Tier 1 (#1)** | **`#vcdcodec` (`6.02%`)** — `/usr/codec/vcd_firmware.bin` (MIPS32LE) | None | Mac / WSL | Smallest greenfield binary; directly unlocks 10-bit/4:2:2/VBV/GOP limits, `ILCE-6100` `3240×2160` abort root cause, and non-stub movie encoding |
+| **Tier 1 (#1)** | **`#vcdcodec` (`12.77%`)** — `/usr/codec/vcd_firmware.bin` (MIPS32LE) | None | Mac / WSL | Smallest greenfield binary; directly unlocks 10-bit/4:2:2/VBV/GOP limits, `ILCE-6100` `3240×2160` abort root cause, and non-stub movie encoding |
 | **Tier 1 (#2)** | **`#spica` (`39.18%`)** — SPICA / CCNR (`0xF3810000`/`0xF3850000`) | None | Mac / WSL | Directly unblocks **4K 3:2 Open Gate `YC_PIN` handoff**, 6K→4K taps, and movie sharpening/CCNR control |
 | **Tier 1 (#3)** | **`#dmm-ko` + `#idtdmm` (`1.87%`)** — `dmm.ko` + `IDT_CAM ↔ DMM` | None | Mac / WSL | Small `.ko` binary; unlocks Open Gate / 10-bit frame pools, `sony-a7m3` (`E0796`) / `sony-a7c` `ERR_DMM 0xe0b00`, UVC buffers, and larger mod RAM (`mods:F03`) |
 | **Tier 1 (#4)** | **`#libmpr` (`30.91%`)** — `M2D`/`M1C`/`M2B`/`M2C` | None | Mac / WSL | Lowest-coverage active BIONZ X map; unlocks arbitrary-aspect MP4 muxing (`tkhd`/`stsd`) and cross-body encoder parameters |

@@ -24,6 +24,7 @@ records = [
   "E0850",
   "E0853",
   "E0862",
+  "E0868",
   "E9566:f01-bitrate-vbv-gop",
 ]
 deep_reviewed = [
@@ -31,6 +32,7 @@ deep_reviewed = [
   "E0850",
   "E0853",
   "E0862",
+  "E0868",
   "E9566:f01-bitrate-vbv-gop",
 ]
 
@@ -349,6 +351,27 @@ status = "verified-offline"
 text = "Concrete header_creator_avc vtables resolve slot +0x1c to 0x80071c38 (SPS NAL 7 in 0x8019933c: profile/level, width/height MBs, frame_cropping, VUI 0x800718f0), 0x80072108 (PPS NAL 8 in 0x80199314), and 0x80072840 (slice header in 0x801992ec). venc_ctrl_avc tail 0x80038104 dispatches hardware encode slots +0x40/+0x3c, and vcd_firmware.bin accesses three 0xbf0x MMIO apertures (0xbf070000, 0xbf040000, 0xbf050000)."
 evidence = ["E0862"]
 
+[[claim]]
+id = "VCD25"
+entities = ["vcdcodec.start-param", "vcdcodec.inputformat-contract"]
+status = "verified-offline"
+text = "0x80118c98 (3 JAL callers 0x8011656c/7268/7c78, preceded by 0x80B D-cache invalidation cache 0x19 at 0x8011651c) validates the full shared enc_start_param struct: +0x00/+0x01 flags (0x3001/0x3002), +0x04/+0x08 x/y_off (0x3004/0x3005), +0x0c width [0x20..0x1000] (0x3006), +0x10 height [0x10..0x1000] (0x3007), +0x14 stride >= 0x40 & >= align_up(width+xoff, align) & %16==0 (0x3008, align=64 for InputFormat==3), +0x18..+0x1b (0x3009..0x300c), +0x48 InputFormat < 7 (0x301e), and +0x49 OutputFormat in [3..6] (0x301f)."
+evidence = ["E0868"]
+
+[[claim]]
+id = "VCD26"
+entities = ["vcdcodec.start-param", "vcdcodec.width-align"]
+status = "verified-offline"
+text = "Because 0x80118c98 enforces stride >= align_up(width+xoff, 64) for InputFormat=3 (err 0x3008), 3240x2160 requires stride >= 3264 (an unaligned 3240/3248 caller stride aborts with 0x3008), whereas 1996x1332 passes [32..4096]x[16..4096] if stride >= 2048 and 6000x4000 exceeds 4096 (err 0x3006)."
+evidence = ["E0868"]
+
+[[claim]]
+id = "VCD27"
+entities = ["vcdcodec.vbb-rx", "vcdcodec.reg-input-format", "vcdcodec.reg-output-format"]
+status = "verified-offline"
+text = "Exhaustive lui 0xbf07 scan of vcd_firmware.bin confirms 0xbf075100, 0xbf075110, and 0xbf0751b0 are accessed exclusively inside VBB_RX (0x8000e6c0..0x8000e7e0); dead-bitdepth-helper 0x8000e074 checks *a1 < 2 and dispatches *a2 < 8 via jump table 0x801714d8."
+evidence = ["E0868"]
+
 [[frontier]]
 id = "F01"
 title = "Functional shard map of vcd_firmware.bin"
@@ -368,10 +391,10 @@ next = "InputFormat 4 and 5 and an internal format of 3 are decoded statically, 
 [[frontier]]
 id = "F03"
 title = "ILCE-6100 3240x2160 4K 24p abort root cause"
-state = "open"
+state = "in-progress"
 entities = ["vcdcodec.bin", "vcdcodec.inputformat-contract", "vcdcodec.width-align", "vcdcodec.rate-object"]
-evidence = ["E0850", "E9106:a6100-open-gate-hd-catch-all-identity-and-profile"]
-next = "E0850 refutes an explicit rejection inside VBB width-align (0x8000e7f8): both callers round 3240 up to 3264 on InputFormat 3. Remaining open: check whether the ARM enc_start_param or downstream encoder stride rejects the 3240 vs 3264 mismatch, and confirm on ILCE-6100 hardware."
+evidence = ["E0850", "E0868", "E9106:a6100-open-gate-hd-catch-all-identity-and-profile"]
+next = "E0868 proves codec start-param (0x80118c98) enforces stride >= align_up(width+xoff, 64) for InputFormat=3 (err 0x3008 -> 3240 requires stride >= 3264). Remaining open: check ARM enc_start_param stride on captured ILCE-6100 boot dump and verify on ILCE-6100 hardware."
 
 [[frontier]]
 id = "F04"
