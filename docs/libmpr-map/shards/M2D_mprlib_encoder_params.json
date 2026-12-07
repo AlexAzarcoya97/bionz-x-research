@@ -12,8 +12,10 @@
       "state": "SPEC_READY",
       "description": "MprLibCore::EncOpen / GetPictureSize resolution and bitrate contract",
       "evidence": [
-        "E0795:M2D:gates"
-      ]
+        "E0795:M2D:gates",
+        "E9570"
+      ],
+      "notes": "E9570 completes the +0x87F6AC table (13 entries; enum 3 = 3840x2160, enums 4, 10 and 11 log and write nothing), the +0x8B7B38 quality table with its three overrides and three no-store modes, and the six +0x87FAB0 EncOpen gates with their .bss globals and 0/5 returns. The gate helpers +0x87F5F4, +0x87F64C, +0x87F5D8, +0x87F474 and +0x35F450 are ordered but not decoded. (E9570)"
     }
   ],
   "exports": [

@@ -3721,7 +3721,9 @@
         "MPR11",
         "MPR12",
         "MPR13",
-        "MPR17"
+        "MPR17",
+        "MPR18",
+        "MPR19"
       ],
       "inactive_claims": []
     },
@@ -3736,7 +3738,8 @@
       ],
       "anchor": "libmpr.md#libmpr-m2d",
       "active_claims": [
-        "MPR16"
+        "MPR16",
+        "MPR22"
       ],
       "inactive_claims": []
     },
@@ -3750,7 +3753,9 @@
         "storage_wfs_buffers"
       ],
       "anchor": "libmpr.md#libmpr-m1c",
-      "active_claims": [],
+      "active_claims": [
+        "MPR23"
+      ],
       "inactive_claims": []
     },
     "libmpr.m2c": {
@@ -3764,7 +3769,9 @@
       ],
       "anchor": "libmpr.md#libmpr-m2c",
       "active_claims": [
-        "MPR15"
+        "MPR15",
+        "MPR20",
+        "MPR21"
       ],
       "inactive_claims": []
     },
@@ -3847,7 +3854,8 @@
       ],
       "anchor": "libmpr.md#libmpr-wfs-fileif",
       "active_claims": [
-        "MPR09"
+        "MPR09",
+        "MPR23"
       ],
       "inactive_claims": []
     },
@@ -3917,7 +3925,9 @@
         "MPR12",
         "MPR14",
         "MPR16",
-        "MPR17"
+        "MPR17",
+        "MPR18",
+        "MPR19"
       ],
       "inactive_claims": []
     },
@@ -3936,7 +3946,8 @@
         "MPR11",
         "MPR12",
         "MPR13",
-        "MPR17"
+        "MPR17",
+        "MPR18"
       ],
       "inactive_claims": []
     },
@@ -3971,7 +3982,8 @@
       "anchor": "libmpr.md#libmpr-get-picture-size",
       "active_claims": [
         "MPR11",
-        "MPR16"
+        "MPR16",
+        "MPR22"
       ],
       "inactive_claims": []
     },
@@ -48236,6 +48248,92 @@
         "file": "9566-vcdcodec-f01-bitrate-vbv-gop.md"
       }
     ],
+    "E9568": [
+      {
+        "area": "libmpr",
+        "kind": "claim",
+        "id": "MPR18",
+        "file": "9568-libmpr-mp4-box-writer-chain.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "libmpr",
+        "kind": "claim",
+        "id": "MPR19",
+        "file": "9568-libmpr-mp4-box-writer-chain.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "libmpr",
+        "kind": "frontier",
+        "id": "F01",
+        "file": "9568-libmpr-mp4-box-writer-chain.md"
+      },
+      {
+        "area": "libmpr",
+        "kind": "frontier",
+        "id": "F02",
+        "file": "9568-libmpr-mp4-box-writer-chain.md"
+      }
+    ],
+    "E9569": [
+      {
+        "area": "libmpr",
+        "kind": "claim",
+        "id": "MPR20",
+        "file": "9569-libmpr-m2ps-resolution-numbering.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "libmpr",
+        "kind": "claim",
+        "id": "MPR21",
+        "file": "9569-libmpr-m2ps-resolution-numbering.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "libmpr",
+        "kind": "frontier",
+        "id": "F01",
+        "file": "9569-libmpr-m2ps-resolution-numbering.md"
+      },
+      {
+        "area": "libmpr",
+        "kind": "frontier",
+        "id": "F04",
+        "file": "9569-libmpr-m2ps-resolution-numbering.md"
+      }
+    ],
+    "E9570": [
+      {
+        "area": "libmpr",
+        "kind": "claim",
+        "id": "MPR22",
+        "file": "9570-libmpr-encoder-picture-size-quality-encopen.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "libmpr",
+        "kind": "frontier",
+        "id": "F01",
+        "file": "9570-libmpr-encoder-picture-size-quality-encopen.md"
+      }
+    ],
+    "E9571": [
+      {
+        "area": "libmpr",
+        "kind": "claim",
+        "id": "MPR23",
+        "file": "9571-libmpr-m1c-handle-list-fileif-dispatch.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "libmpr",
+        "kind": "frontier",
+        "id": "F01",
+        "file": "9571-libmpr-m1c-handle-list-fileif-dispatch.md"
+      }
+    ],
     "README": [
       {
         "area": "a6000-emulator",
@@ -56833,6 +56931,18 @@
     ],
     "9566-vcdcodec-f01-bitrate-vbv-gop.md": [
       "vcdcodec"
+    ],
+    "9568-libmpr-mp4-box-writer-chain.md": [
+      "libmpr"
+    ],
+    "9569-libmpr-m2ps-resolution-numbering.md": [
+      "libmpr"
+    ],
+    "9570-libmpr-encoder-picture-size-quality-encopen.md": [
+      "libmpr"
+    ],
+    "9571-libmpr-m1c-handle-list-fileif-dispatch.md": [
+      "libmpr"
     ],
     "cross_model/a6400-scalarwebapi-2026-11-20-transcript.jsonl": [
       "wifi-and-remote"
