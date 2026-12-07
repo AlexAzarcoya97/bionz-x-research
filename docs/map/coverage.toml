@@ -1,0 +1,173 @@
+# Claim-coverage ledger for the Tier 1 "Unlocks" outcomes of
+# docs/mass_research_backlog.md section 2.1 (plus the section 3.1 restatement
+# of the libmpr outcomes). Verdicts are read from the area sources under
+# docs/map/sources/ and the evidence records they cite, not assumed. Validate
+# with:
+#     python3 -m tools.research.claim_coverage --check
+#
+# schema/backlog/scope are the ledger contract; [summary] is checked against
+# the rows by R9, so a prose claim of "eight delivered" fails mechanically.
+
+schema = "claim-coverage/1"
+backlog = "docs/mass_research_backlog.md"
+scope = ["#vcdcodec", "#spica", "#dmm-ko", "#idtdmm", "#libmpr"]
+
+[summary]
+delivered = 0
+partial = 6
+untouched = 8
+blocked = 0
+
+[[outcome]]
+id = "U-01"
+map_area = "vcdcodec"
+backlog_area = "#vcdcodec"
+backlog_phrase = "10-bit/4:2:2/bitrate/VBV/GOP limits"
+verdict = "partial"
+evidence = ["E0815"]
+claims = ["VCD03", "VCD06", "VCD07", "VCD10"]
+frontiers = ["F01"]
+gap = "The 10-bit 4:2:2 InputFormat contract is statically verified, but the bitrate, VBV and GOP limit setters are unlocated (F01) and no shipped CXD90045 body feeds the 10-bit paths (VCD10)."
+
+[[outcome]]
+id = "U-02"
+map_area = "vcdcodec"
+backlog_area = "#vcdcodec"
+backlog_phrase = "`ILCE-6100` `3240×2160` abort root cause"
+verdict = "untouched"
+evidence = []
+claims = []
+frontiers = []
+gap = "Nothing in the vcdcodec source or E0815 records an ILCE-6100 3240x2160 abort: there is no claim, no frontier, and no supporting evidence id to cite."
+
+[[outcome]]
+id = "U-03"
+map_area = "vcdcodec"
+backlog_area = "#vcdcodec"
+backlog_phrase = "non-stub video encoding"
+verdict = "untouched"
+evidence = []
+claims = []
+frontiers = []
+gap = "No claim or frontier addresses non-stub video encoding; the map stops at the VBB InputFormat receive contract and does not model an encode path."
+
+[[outcome]]
+id = "U-04"
+map_area = "spica"
+backlog_area = "#spica"
+backlog_phrase = "4K 3:2 Open Gate `YC_PIN` handoff"
+verdict = "untouched"
+evidence = []
+claims = []
+frontiers = ["F03"]
+gap = "spica F03 only names the YC_PIN handoff as a candidate: no record names YC_PIN, its direction, or a SPICA/CCNR register that carries it."
+
+[[outcome]]
+id = "U-05"
+map_area = "spica"
+backlog_area = "#spica"
+backlog_phrase = "6K→4K oversampling taps"
+verdict = "partial"
+evidence = ["E0602:sabin", "E0604"]
+claims = ["SPC08", "SPC14"]
+frontiers = ["F01"]
+gap = "The four tap files, their 15-bit values and the 48000/40000 loader sizes are decoded, but SPC14 and F01 record that no evidence connects them to an engine input."
+
+[[outcome]]
+id = "U-06"
+map_area = "spica"
+backlog_area = "#spica"
+backlog_phrase = "video sharpening/CCNR control"
+verdict = "partial"
+evidence = ["E0825:7rm4a"]
+claims = ["SPC05", "SPC06", "SPC07"]
+frontiers = ["F04"]
+gap = "Only the CCNR luma-plane output and its geometry are modelled; sharpening control, chroma and the reference frames still need their own register evidence (F04)."
+
+[[outcome]]
+id = "U-07"
+map_area = "dmm-idt"
+backlog_area = "#dmm-ko"
+backlog_phrase = "larger Open Gate / 10-bit pools"
+verdict = "partial"
+evidence = ["E0146", "E0147", "E0148"]
+claims = ["DMM04", "DMM06"]
+frontiers = ["F03"]
+gap = "The stock rule-5 pool and its 2 MiB/256 KiB allocations are measured, but no larger Open Gate/10-bit pool exists; F03 is candidate-only work."
+
+[[outcome]]
+id = "U-08"
+map_area = "dmm-idt"
+backlog_area = "#dmm-ko"
+backlog_phrase = "RAM-app memory (`mods:F03`)"
+verdict = "untouched"
+evidence = []
+claims = []
+frontiers = ["F03"]
+gap = "No record measures whether a RAM app can be satisfied from an existing DMM unit; F03 lists that question without a result."
+
+[[outcome]]
+id = "U-09"
+map_area = "dmm-idt"
+backlog_area = "#dmm-ko"
+backlog_phrase = "native UVC buffers"
+verdict = "untouched"
+evidence = []
+claims = []
+frontiers = ["F03"]
+gap = "No native UVC buffer sizing or DMM mapping is recorded; F03 lists native UVC buffers only as a candidate."
+
+[[outcome]]
+id = "U-10"
+map_area = "dmm-idt"
+backlog_area = "#idtdmm"
+backlog_phrase = "`ERR_DMM 0xe0b00` live-view/capture errors on **`sony-a7m3`** (`E0796`)"
+verdict = "partial"
+evidence = ["E0796"]
+claims = ["DMM11", "DMM13"]
+frontiers = ["F02"]
+gap = "Unit 0xE0B00's extent is mapped and the error is correlated with the 0x637C6B6E fault, but the requesting consumer and a causal chain are unproven (F02)."
+
+[[outcome]]
+id = "U-11"
+map_area = "dmm-idt"
+backlog_area = "#idtdmm"
+backlog_phrase = "`ERR_DMM 0xe0b00` live-view/capture errors on **`sony-a7m3`** (`E0796`) and **`sony-a7c`**"
+verdict = "untouched"
+evidence = []
+claims = []
+frontiers = ["F02"]
+gap = "No record observes ERR_DMM 0xe0b00 on sony-a7c; F02 says the ILCE-7C shooting screen has not been brought up."
+
+[[outcome]]
+id = "U-12"
+map_area = "dmm-idt"
+backlog_area = "#idtdmm"
+backlog_phrase = "Open Gate pool sizing"
+verdict = "untouched"
+evidence = []
+claims = []
+frontiers = ["F03"]
+gap = "No IDT-coupled Open Gate pool sizing has been measured; F03's sizing step is candidate-only and no record reads a pool for that path."
+
+[[outcome]]
+id = "U-13"
+map_area = "libmpr"
+backlog_area = "#libmpr"
+backlog_phrase = "arbitrary-aspect MP4 muxing (`tkhd`/`stsd`)"
+verdict = "partial"
+evidence = ["E0795:a6400-libmpr", "E0803", "E0813:a6400", "E0814"]
+claims = ["MPR11", "MPR12", "MPR17"]
+frontiers = ["F02"]
+gap = "The tkhd/stsd writers and the closed-set geometry gates are located, but no store to the tkhd width/height slots at clip close is identified, so arbitrary-aspect muxing is not achieved (F02)."
+
+[[outcome]]
+id = "U-14"
+map_area = "libmpr"
+backlog_area = "#libmpr"
+backlog_phrase = "cross-body encoder parameters"
+verdict = "untouched"
+evidence = []
+claims = []
+frontiers = []
+gap = "No claim or record compares encoder parameters across camera bodies; the map's cross-build translation is a single-body updater/captured comparison only."
