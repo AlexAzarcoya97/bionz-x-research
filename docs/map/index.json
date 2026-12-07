@@ -9446,7 +9446,10 @@
         "VCD33",
         "VCD34",
         "VCD35",
-        "VCD36"
+        "VCD36",
+        "VCD37",
+        "VCD38",
+        "VCD39"
       ],
       "inactive_claims": []
     },
@@ -9484,7 +9487,8 @@
         "VCD30",
         "VCD33",
         "VCD34",
-        "VCD35"
+        "VCD35",
+        "VCD39"
       ],
       "inactive_claims": []
     },
@@ -22930,6 +22934,29 @@
         "kind": "claim",
         "id": "SPC33",
         "file": "0880-spica-spec-ready-register-and-function-contracts.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E0881": [
+      {
+        "area": "vcdcodec",
+        "kind": "claim",
+        "id": "VCD37",
+        "file": "0881-vcdcodec-bk4-sabin-58-container-table-and-spec-consolidation.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "vcdcodec",
+        "kind": "claim",
+        "id": "VCD38",
+        "file": "0881-vcdcodec-bk4-sabin-58-container-table-and-spec-consolidation.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "vcdcodec",
+        "kind": "claim",
+        "id": "VCD39",
+        "file": "0881-vcdcodec-bk4-sabin-58-container-table-and-spec-consolidation.md",
         "status": "verified-offline"
       }
     ],
@@ -55390,6 +55417,9 @@
     ],
     "0880-spica-spec-ready-register-and-function-contracts.md": [
       "spica"
+    ],
+    "0881-vcdcodec-bk4-sabin-58-container-table-and-spec-consolidation.md": [
+      "vcdcodec"
     ],
     "1777-avcam-compound-imaging-and-lens-correction.md": [
       "qemu-a6400"

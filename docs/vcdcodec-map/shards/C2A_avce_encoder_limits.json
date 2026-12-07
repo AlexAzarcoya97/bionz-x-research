@@ -5,7 +5,7 @@
   "phase": "C2",
   "milestone": "IMOLA-2",
   "owner": "unassigned",
-  "status": "DECOMPILED",
+  "status": "SPEC_READY",
   "scope": {
     "anchors": 0,
     "containers": 3,
@@ -19,12 +19,13 @@
         "kind": "container",
         "header_name": "ZMAVCEPP0x00",
         "size": 228228,
-        "address": null,
-        "state": "UNMAPPED",
+        "address": "0x62f2c284",
+        "state": "SPEC_READY",
         "goal": "Determine what this SABIN container implements and its command/data contract.",
-        "note": "Measured ZIMA SABIN container, header name ZMAVCEPP0x00.",
+        "note": "SABIN v5 container (tag ZMAVCEPP0x00, hdr 0x200, 2 sub-image(s): ZAVCEPP00x00@0x200(176384B,ISA=0x3442), ZAVCEPP10x00@0x2b300(51332B,ISA=0x3453)). BK4 RAM VA 0x62f2c284 (PA 0x02f2c284, CX62600_ALLLANG.bin 0x0ac284 in unit 0x00bd0000 slot 4, arch_phys_to_cache 0x02e80000+0x60000000); /usr/sabin/ prefix in 0x00bd0001; av-cam.bin validator 0x63a71be8.",
         "source": [
-          "index/vcdcodec-scan"
+          "index/vcdcodec-scan",
+          "E0881"
         ],
         "auto": {
           "shard": "C2A",
@@ -36,12 +37,13 @@
         "kind": "container",
         "header_name": "ZM_AVCEP0x00",
         "size": 227332,
-        "address": null,
-        "state": "UNMAPPED",
+        "address": "0x62f2c204",
+        "state": "SPEC_READY",
         "goal": "Determine what this SABIN container implements and its command/data contract.",
-        "note": "Measured ZIMA SABIN container, header name ZM_AVCEP0x00.",
+        "note": "SABIN v5 container (tag ZM_AVCEP0x00, hdr 0x200, 2 sub-image(s): Z_AVCEP00x00@0x200(172160B,ISA=0x3442), Z_AVCEP10x00@0x2a280(54660B,ISA=0x3453)). BK4 RAM VA 0x62f2c204 (PA 0x02f2c204, CX62600_ALLLANG.bin 0x0ac204 in unit 0x00bd0000 slot 0, arch_phys_to_cache 0x02e80000+0x60000000); /usr/sabin/ prefix in 0x00bd0001; av-cam.bin validator 0x63a71be8.",
         "source": [
-          "index/vcdcodec-scan"
+          "index/vcdcodec-scan",
+          "E0881"
         ],
         "auto": {
           "shard": "C2A",
@@ -53,12 +55,13 @@
         "kind": "container",
         "header_name": "ZM_AVCEQ0x00",
         "size": 231044,
-        "address": null,
-        "state": "UNMAPPED",
+        "address": "0x62f2c224",
+        "state": "SPEC_READY",
         "goal": "Determine what this SABIN container implements and its command/data contract.",
-        "note": "Measured ZIMA SABIN container, header name ZM_AVCEQ0x00.",
+        "note": "SABIN v5 container (tag ZM_AVCEQ0x00, hdr 0x200, 2 sub-image(s): Z_AVCEQ00x00@0x200(172160B,ISA=0x3442), Z_AVCEQ10x00@0x2a280(58372B,ISA=0x3453)). BK4 RAM VA 0x62f2c224 (PA 0x02f2c224, CX62600_ALLLANG.bin 0x0ac224 in unit 0x00bd0000 slot 1, arch_phys_to_cache 0x02e80000+0x60000000); /usr/sabin/ prefix in 0x00bd0001; av-cam.bin validator 0x63a71be8.",
         "source": [
-          "index/vcdcodec-scan"
+          "index/vcdcodec-scan",
+          "E0881"
         ],
         "auto": {
           "shard": "C2A",
@@ -107,15 +110,15 @@
       "total": 98,
       "unmapped": 0,
       "located": 0,
-      "decompiled": 98,
-      "spec_ready": 0
+      "decompiled": 0,
+      "spec_ready": 98
     },
     "strings": {
       "total": 20,
       "unmapped": 0,
       "located": 0,
-      "decompiled": 20,
-      "spec_ready": 0
+      "decompiled": 0,
+      "spec_ready": 20
     }
   },
   "notes": [

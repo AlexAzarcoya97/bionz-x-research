@@ -21,15 +21,15 @@
       "total": 277,
       "unmapped": 0,
       "located": 0,
-      "decompiled": 277,
-      "spec_ready": 0
+      "decompiled": 0,
+      "spec_ready": 277
     },
     "strings": {
       "total": 36,
       "unmapped": 3,
       "located": 0,
-      "decompiled": 33,
-      "spec_ready": 0
+      "decompiled": 0,
+      "spec_ready": 33
     }
   },
   "notes": [

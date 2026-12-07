@@ -91,15 +91,15 @@
       "total": 533,
       "unmapped": 0,
       "located": 0,
-      "decompiled": 533,
-      "spec_ready": 0
+      "decompiled": 0,
+      "spec_ready": 533
     },
     "strings": {
       "total": 171,
       "unmapped": 44,
       "located": 0,
-      "decompiled": 127,
-      "spec_ready": 0
+      "decompiled": 0,
+      "spec_ready": 127
     }
   },
   "notes": [

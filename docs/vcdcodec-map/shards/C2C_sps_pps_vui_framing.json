@@ -5,7 +5,7 @@
   "phase": "C2",
   "milestone": "IMOLA-2",
   "owner": "unassigned",
-  "status": "DECOMPILED",
+  "status": "SPEC_READY",
   "scope": {
     "anchors": 0,
     "containers": 0,
@@ -57,15 +57,15 @@
       "total": 20,
       "unmapped": 0,
       "located": 0,
-      "decompiled": 20,
-      "spec_ready": 0
+      "decompiled": 0,
+      "spec_ready": 20
     },
     "strings": {
       "total": 1,
       "unmapped": 0,
       "located": 0,
-      "decompiled": 1,
-      "spec_ready": 0
+      "decompiled": 0,
+      "spec_ready": 1
     }
   },
   "notes": [

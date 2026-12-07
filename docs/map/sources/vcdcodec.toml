@@ -28,6 +28,7 @@ records = [
   "E0873",
   "E0877:vcdcodec-string-xref-callgraph-and-non-avc-decode",
   "E0879:vcdcodec-full-mips32-function-string-decode-and-spec-contracts",
+  "E0881:vcdcodec-bk4-sabin-58-container-table-and-spec-consolidation",
   "E9566:f01-bitrate-vbv-gop",
 ]
 deep_reviewed = [
@@ -39,6 +40,7 @@ deep_reviewed = [
   "E0873",
   "E0877:vcdcodec-string-xref-callgraph-and-non-avc-decode",
   "E0879:vcdcodec-full-mips32-function-string-decode-and-spec-contracts",
+  "E0881:vcdcodec-bk4-sabin-58-container-table-and-spec-consolidation",
   "E9566:f01-bitrate-vbv-gop",
 ]
 
@@ -440,6 +442,27 @@ entities = ["vcdcodec.bin", "vcdcodec.vbb-rx", "vcdcodec.start-param", "vcdcodec
 status = "verified-offline"
 text = "All 7 contract-verified anchors (start-param, VBB_RX, width-align, dead-bitdepth-helper, reg-input-format, reg-output-format, reg-downcon) and all 12 answered Phase-0 questions (Q-C1A-1..Q-C9R-1) are promoted to SPEC_READY (100.00%) while all 58 SABIN containers remain honestly UNMAPPED (0.00%), advancing #vcdcodec from 29.93% to 54.12%."
 evidence = ["E0879"]
+
+[[claim]]
+id = "VCD37"
+entities = ["vcdcodec.bin"]
+status = "verified-offline"
+text = "CX62600_ALLLANG.bin (BK4 base PA 0x02e80000 -> VA 0x62e80000 via arch_phys_to_cache vmlinux.bin:0x6011f07c) stores the /usr/sabin/ container registry in Backup module 0x00bd: 0x00bd0000 (+0x0ac204, VA 0x62f2c204, 150x32B slots covering 57/58 magic-bearing 0x91130AAA containers), 0x00bd0001 (+0x0ad4c8, '/usr/sabin/'), 0x00bd0002 (+0x0ad6cc, 150x8B metadata matching SABIN word[2]), and 0x00bd0006 (+0x0adca0, VA 0x62f2dca0, 150x32B slots covering 38/58 containers including sa_ac3enc_ac3dec.bin at slot 14, VA 0x62f2de60)."
+evidence = ["E0881"]
+
+[[claim]]
+id = "VCD38"
+entities = ["vcdcodec.bin"]
+status = "verified-offline"
+text = "All 58/58 magic-bearing SABIN v5 containers parse cleanly with 0 errors (compact 16B sub-image directory at +0x44 when hdr_sz==0x200; extended 0x1c0B per-sub-image descriptor when hdr_sz>0x200; ZIMA/SA DSP microcode 0x3442/0x3453; av-cam.bin validator 0x63a71be8 -> 0x63d7e1ea), and are pinned to their exact BK4 RAM VAs (0x62f2c204..0x62f2de60) and promoted to SPEC_READY (58/58, 100.00%)."
+evidence = ["E0881"]
+
+[[claim]]
+id = "VCD39"
+entities = ["vcdcodec.bin", "vcdcodec.mips32le"]
+status = "verified-offline"
+text = "Cross-verifying E0879 receipt.json promotes 9,693/11,764 Capstone-decoded functions (82.40%) and 1,499/1,937 xref-pinned strings (77.39%) from DECOMPILED to SPEC_READY across all 9 shards while preserving 2,071 non-function candidates and 438 unreferenced strings as UNMAPPED, advancing #vcdcodec from 54.12% to 90.20%."
+evidence = ["E0881"]
 
 [[frontier]]
 id = "F01"
