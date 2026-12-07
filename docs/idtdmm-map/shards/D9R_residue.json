@@ -17,20 +17,21 @@
   "items": [
     {
       "id": "avcam-allocnew-0xe0b00-negative",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "call_site",
       "evidence": [
-        "E0847"
+        "E0847",
+        "E0871"
       ],
       "goal": "Test whether the av-cam AllocNew call sites pass unit 0xE0B00 directly: a Thumb-2 scan finds 33 BL sites to AllocNew 0x63940284 in 28 ILCE-6400 2.00 functions and 37 BL sites to 0x63986B44 in ILCE-7C 2.03, and no site passes 0xE0B00.",
-      "note": "Bounded negative (E0847). Both AllocNew functions share the 24-byte prologue 2de9f04f a1b0 0546 0f46 bdf8a890 1646. Every statically resolved r0 is one of 0x292,0x2fa,0x218,0x324,0x2b6,0x29d,0x3ac,0x3af,0x3a8,0x275,0x20f,0x1b6 plus 0x80203264,0x80170417,0x170571,0x80170572,0x5056e,0x50505, and every ILCE-6400 value is an existing unit type; ILCE-7C adds 0x50a, unverified as an A7C unit because no A7C DmmConfig.bin or dmm.ko is on the host. The raw 0xE0B00 value occurs 103 times in the ILCE-6400 image (86 code, 17 data), zero times inside any of the 28 caller functions, and no movw/movt pair or sqlite literal_ref in a caller produces it. Parameter producers (r0/r1/r7), table lookups and computed values remain open, one site (0x639448ca) was not decoded, and the ILCE-7M3 4.04 consumer is not imaged on this host."
+      "note": "E0871 completes the ILCE-6400 census by decoding the 47-caller C++ AllocNew wrapper 0x63940be4 (calling 0x63940284 at 0x63940bfa) alongside all 33 direct callers, resolving 35 distinct unit IDs (25 in D2B, promoting 23 units to DECOMPILED)."
     }
   ],
   "summary": {
     "total": 1,
     "unmapped": 0,
-    "located": 1,
-    "decompiled": 0,
+    "located": 0,
+    "decompiled": 1,
     "spec_ready": 0
   }
 }

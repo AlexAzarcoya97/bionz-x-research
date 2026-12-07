@@ -1085,7 +1085,8 @@
         "DMM26",
         "DMM28",
         "DMM31",
-        "DMM32"
+        "DMM32",
+        "DMM34"
       ],
       "inactive_claims": []
     },
@@ -1144,7 +1145,8 @@
       "active_claims": [
         "DMM14",
         "DMM22",
-        "DMM29"
+        "DMM29",
+        "DMM35"
       ],
       "inactive_claims": []
     },
@@ -1163,7 +1165,8 @@
       "active_claims": [
         "DMM12",
         "DMM13",
-        "DMM25"
+        "DMM25",
+        "DMM35"
       ],
       "inactive_claims": []
     },
@@ -1184,7 +1187,8 @@
         "DMM21",
         "DMM24",
         "DMM25",
-        "DMM26"
+        "DMM26",
+        "DMM34"
       ],
       "inactive_claims": []
     },
@@ -22653,6 +22657,22 @@
         "kind": "frontier",
         "id": "F03",
         "file": "0870-dmm-592-unit-census-a7m3-parse-and-live-proc-udm-units.md"
+      }
+    ],
+    "E0871": [
+      {
+        "area": "dmm-idt",
+        "kind": "claim",
+        "id": "DMM34",
+        "file": "0871-dmm-avcam-allocnew-wrapper-census-and-d1a-d1b-idt-decode.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "dmm-idt",
+        "kind": "claim",
+        "id": "DMM35",
+        "file": "0871-dmm-avcam-allocnew-wrapper-census-and-d1a-d1b-idt-decode.md",
+        "status": "verified-offline"
       }
     ],
     "E1777": [
@@ -55074,6 +55094,9 @@
       "spica"
     ],
     "0870-dmm-592-unit-census-a7m3-parse-and-live-proc-udm-units.md": [
+      "dmm-idt"
+    ],
+    "0871-dmm-avcam-allocnew-wrapper-census-and-d1a-d1b-idt-decode.md": [
       "dmm-idt"
     ],
     "1777-avcam-compound-imaging-and-lens-correction.md": [

@@ -51,6 +51,7 @@ records = [
   "E0864",
   "E0866",
   "E0870",
+  "E0871",
   "E9006",
   "external-a6000-emulator/*",
 ]
@@ -70,6 +71,7 @@ deep_reviewed = [
   "E0864",
   "E0866",
   "E0870",
+  "E0871",
   "E9006",
 ]
 not_covered = """
@@ -431,6 +433,20 @@ entities = ["dmm.ko", "dmm.rule", "dmm.pool"]
 status = "verified-offline"
 text = "Capstone ARM disassembly of dmm.ko .text decodes dmm_ext_ctrl_SetAllocRule (0xb25c: 8-slot rule stack, mode 0x100 push 0..63, 0x101 pop, 0 clear via 0xa1fc) and dmm_ext_ctrl_AllocExtent (0xb6fc: rule check 0xb724, extent alloc 0xa658, commit 0xa058)."
 evidence = ["E0870"]
+
+[[claim]]
+id = "DMM34"
+entities = ["dmm.err-dmm", "dmm.unit"]
+status = "verified-offline"
+text = "Scanning ILCE-6400 av-cam.bin (90d515cf...) discovers the 47-caller C++ AllocNew wrapper 0x63940be4 (calling 0x63940284 at 0x63940bfa); decoding all 47 wrapper + 33 direct callers resolves 35 distinct DMM units (25 in D2B, promoting 23 additional D2B units to DECOMPILED and D9R avcam-allocnew-0xe0b00-negative to DECOMPILED)."
+evidence = ["E0871"]
+
+[[claim]]
+id = "DMM35"
+entities = ["dmm.idt-f303", "dmm.idt-cam"]
+status = "verified-offline"
+text = "Both ILCE-6400 2.00 and ILCE-7M3 4.04 av-cam.bin contain 9 0xF3030000 literals and 5 0xF30317C4 literals including str r0,[r3] write (0x63b3aa3e / 0x63b52d46) and ldr r3,[r3] read-back (0x63b37f46), advancing D1B to 3/3 DECOMPILED; IDT_Init check 0x63b41356..0x63b4138c calls validator 0x63b41270 on [r4]=0x20152000 and logs Init NG (0x63f774df / 0x63f86c06) on -1."
+evidence = ["E0871"]
 
 # --------------------------------------------------------------- frontier
 
