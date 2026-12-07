@@ -280,7 +280,7 @@ class ShippedMapTests(unittest.TestCase):
         dashboard.validate(denominators, shards)
         result = dashboard.compute(denominators, shards)
         self.assertEqual(len(shards), 7)
-        self.assertEqual(result["counts"]["anchors"], 32)
+        self.assertEqual(result["counts"]["anchors"], 35)
         self.assertGreater(result["overall"]["maturity"], 0.0)
 
     @unittest.skipUnless((ROOT / "docs" / "spica-map" / "denominators.json").is_file(),
