@@ -116,15 +116,15 @@ record pins their address; the questions below remain open.
 - scope: 7 windows, 12 measured MMIO pages, 2 tags, 35 anchors, 18 functions
 - **overall maturity 24.48 %** over 67 tracked objects; states: UNMAPPED: 16, LOCATED: 44, DECOMPILED: 4, SPEC_READY: 3
 
-| Shard | Phase | Owner | Status | Items | Functions | Maturity |
-| --- | ---: | --- | --- | ---: | ---: | ---: |
-| `P1A_spica_core` | 1 | unassigned | UNMAPPED | 13 | 3 | 30.31 % |
-| `P1B_ccnr_block` | 1 | unassigned | UNMAPPED | 17 | 9 | 16.35 % |
-| `P1C_open_scope` | 1 | unassigned | UNMAPPED | 1 | 0 | 60.00 % |
-| `P2A_dual_stripe_split` | 2 | unassigned | UNMAPPED | 8 | 3 | 18.18 % |
-| `P2B_yc_pin_handoff` | 2 | unassigned | UNMAPPED | 3 | 0 | 25.00 % |
-| `P2C_open_scope` | 2 | unassigned | UNMAPPED | 0 | 0 | 0.00 % |
-| `P9R_residue` | 2 | unassigned | UNMAPPED | 7 | 3 | 39.50 % |
+| Shard | Phase | Owner | Items | Functions | UNMAPPED | LOCATED | DECOMPILED | SPEC_READY | Maturity |
+| --- | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `P1A_spica_core` | 1 | unassigned | 13 | 3 | 1 | 13 | 1 | 1 | 30.31 % |
+| `P1B_ccnr_block` | 1 | unassigned | 17 | 9 | 9 | 17 | 0 | 0 | 16.35 % |
+| `P1C_open_scope` | 1 | unassigned | 1 | 0 | 0 | 0 | 1 | 0 | 60.00 % |
+| `P2A_dual_stripe_split` | 2 | unassigned | 8 | 3 | 3 | 8 | 0 | 0 | 18.18 % |
+| `P2B_yc_pin_handoff` | 2 | unassigned | 3 | 0 | 0 | 3 | 0 | 0 | 25.00 % |
+| `P2C_open_scope` | 2 | unassigned | 0 | 0 | 0 | 0 | 0 | 0 | 0.00 % |
+| `P9R_residue` | 2 | unassigned | 7 | 3 | 3 | 3 | 2 | 2 | 39.50 % |
 
 ### `P1A_spica_core` - SPICA core: units 0 and 1 register block
 
@@ -182,7 +182,7 @@ Deliverable: Each residue item moved to an owner in a reviewed change, or kept h
 - Which shard owns the shared 0x6435cc38 global once the imaging pipeline also claims it?
 - Does the tap loader belong to P1C, the sensor readout, or the encoder path?
 
-A state is what a cited source establishes: `UNMAPPED` (named, contract unknown), `LOCATED` (address and role known), `DECOMPILED` (control flow and data written down), `SPEC_READY` (a replayable contract exists). An address pinned by a record is never `UNMAPPED`. The generated block repeats the shard files; the prose above and below it is hand-written.
+A state is what a cited source establishes: `UNMAPPED` (named, contract unknown), `LOCATED` (address and role known), `DECOMPILED` (control flow and data written down), `SPEC_READY` (a replayable contract exists). An address pinned by a record is never `UNMAPPED`. The table repeats the graded state of every tracked item and function; the per-shard `status` field in the shard JSON is a bootstrap marker, not an input to the score. The prose above and below this block is hand-written.
 
 <!-- END SPICA-STATUS -->
 

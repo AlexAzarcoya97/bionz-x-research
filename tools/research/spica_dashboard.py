@@ -16,6 +16,11 @@ states do not sum to ``total`` or disagree with its ``credit`` entries, or whose
 evidence is not a well-formed citation, makes ``--check`` exit non-zero and
 list every problem instead of printing a percentage over a wrong base.
 
+The per-shard ``status`` field is a bootstrap marker, not a graded input:
+``validate`` requires it to name a known state, but the maturity score comes
+only from the item ``state`` values and the function counters, and the rendered
+tables publish those graded counts rather than the marker.
+
 ``--check`` validates only. Without it, the same validated data is rendered as
 a progress table on stdout; this tool writes no files.
 
@@ -371,7 +376,7 @@ def compute(denominators: dict, shards: dict[str, dict]) -> dict:
         score = (sum(MATURITY[state] * value for state, value in totals.items()) / count
                  if count else 0.0)
         by_shard[shard_id] = {
-            "title": shard["title"], "phase": shard["phase"], "status": shard["status"],
+            "title": shard["title"], "phase": shard["phase"],
             "owner": shard.get("owner", "unassigned"),
             "items": items, "functions": functions, "maturity": score, "objects": count,
             "questions": list(shard["questions"]),
@@ -394,6 +399,12 @@ def compute(denominators: dict, shards: dict[str, dict]) -> dict:
                        "functions": len(denominators["functions"])}}
 
 
+def object_states(entry: dict) -> dict[str, int]:
+    """Combine a shard's item and function counts per graded state."""
+    return {state: entry["items"][state] + entry["functions"][state]
+            for state in MATURITY}
+
+
 def render(result: dict, denominators: dict) -> str:
     meta = denominators["meta"]
     overall = result["overall"]
@@ -409,14 +420,18 @@ def render(result: dict, denominators: dict) -> str:
         f"{overall['objects']} tracked objects "
         f"(`UNMAPPED` 0, `LOCATED` 0.25, `DECOMPILED` 0.6, `SPEC_READY` 1.0)",
         "",
-        "| Shard | Phase | Status | Items | Functions | Maturity |",
-        "| --- | ---: | --- | ---: | ---: | ---: |",
+        "| Shard | Phase | Items | Functions | UNMAPPED | LOCATED | DECOMPILED "
+        "| SPEC_READY | Maturity |",
+        "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
     ]
     for shard_id, entry in result["shards"].items():
         items = sum(entry["items"].values())
         functions = sum(entry["functions"].values())
+        states = object_states(entry)
         lines.append(f"| `{shard_id}` {entry['title']} | {entry['phase']} | "
-                     f"{entry['status']} | {items} | {functions} | "
+                     f"{items} | {functions} | "
+                     f"{states['UNMAPPED']} | {states['LOCATED']} | "
+                     f"{states['DECOMPILED']} | {states['SPEC_READY']} | "
                      f"{entry['maturity'] * 100:.2f} % |")
     lines += ["", "## States", "", "| State | Items | Functions |", "| --- | ---: | ---: |"]
     for state in MATURITY:

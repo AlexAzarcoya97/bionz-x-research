@@ -69,14 +69,18 @@ def render_block(denominators: dict, result: dict) -> str:
         f"- **overall maturity {overall['maturity'] * 100:.2f} %** over "
         f"{overall['objects']} tracked objects; states: {_states(overall['states'])}",
         "",
-        "| Shard | Phase | Owner | Status | Items | Functions | Maturity |",
-        "| --- | ---: | --- | --- | ---: | ---: | ---: |",
+        "| Shard | Phase | Owner | Items | Functions | UNMAPPED | LOCATED "
+        "| DECOMPILED | SPEC_READY | Maturity |",
+        "| --- | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
     ]
     for shard_id, entry in result["shards"].items():
         items = sum(entry["items"].values())
         functions = sum(entry["functions"].values())
+        states = dashboard.object_states(entry)
         lines.append(f"| `{shard_id}` | {entry['phase']} | {entry['owner']} | "
-                     f"{entry['status']} | {items} | {functions} | "
+                     f"{items} | {functions} | "
+                     f"{states['UNMAPPED']} | {states['LOCATED']} | "
+                     f"{states['DECOMPILED']} | {states['SPEC_READY']} | "
                      f"{entry['maturity'] * 100:.2f} % |")
     for shard_id, entry in result["shards"].items():
         lines += [
@@ -92,8 +96,10 @@ def render_block(denominators: dict, result: dict) -> str:
         "A state is what a cited source establishes: `UNMAPPED` (named, contract "
         "unknown), `LOCATED` (address and role known), `DECOMPILED` (control flow and "
         "data written down), `SPEC_READY` (a replayable contract exists). An address "
-        "pinned by a record is never `UNMAPPED`. The generated block repeats the "
-        "shard files; the prose above and below it is hand-written.",
+        "pinned by a record is never `UNMAPPED`. The table repeats the graded state of "
+        "every tracked item and function; the per-shard `status` field in the shard "
+        "JSON is a bootstrap marker, not an input to the score. The prose above and "
+        "below this block is hand-written.",
         "",
         MARKER_END,
     ]
