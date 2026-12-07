@@ -1941,9 +1941,10 @@
       "tag": "chp",
       "occurrences": 4,
       "sample_vaddr": "0x00a7b8a0",
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E0882:rel-relative"
+        "E0882:rel-relative",
+        "E0885"
       ]
     }
   ],

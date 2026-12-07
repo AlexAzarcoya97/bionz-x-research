@@ -4,7 +4,7 @@
 
 - **Scope:** The ILCE-6400 firmware 2.00 libmpr.so shared library as a subject: its build identity and ELF shape, the tracked ten-shard map and its maturity, the dynamic-linking tables and import providers, the OSAL/UIPC, FeaIf/FeaCore and WFS/MprFileIf contracts, the internal function-row grading, the im.elf process lookup scope, and the user-space MP4/tkhd geometry gates and writers. Covers the updater nflasha15 build (40a86215...) and, where a cited record translates it, the captured camera build (bb31351c...). Not covered: libObj.so analysis (see l3-userspace), av-cam.bin or kernel-side behaviour, physical recording outcomes, the encoder implementation itself, and any libmpr.so build other than those two.
 - **Evidence span:** see record index; last reviewed 2026-12-06.
-- **Deep review:** 22 of 22 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 23 of 23 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -96,7 +96,7 @@ Current knowledge:
 
 `libmpr.shard-map` | source
 
-The Git-tracked ten-domain map (M1A-M1C, M2A-M2F, M9R) and its validated dashboard: 77.15 % overall (E0882), from 12 ABI items (100.00 %), 3,020 exports (100.00 %), 998 tags (92.09 %), 37,576 .ARM.exidx function rows (27.77 %) and 586 undefined imports (100.00 %).
+The Git-tracked ten-domain map (M1A-M1C, M2A-M2F, M9R) and its validated dashboard: 85.33 % overall (E0885), from 12 ABI items (100.00 %), 3,020 exports (100.00 %), 998 tags (100.00 %), 37,576 .ARM.exidx function rows (50.36 %: 10,435 SPEC_READY, 5,647 DECOMPILED, 21,494 LOCATED, 0 UNMAPPED) and 586 undefined imports (100.00 %).
 
 Aliases: `libmpr-map`, `libmpr_dashboard`, `libmpr_progress.json`
 
@@ -109,12 +109,14 @@ Current knowledge:
 - **MPR36** `OFFLINE` Consolidating all verified libmpr.so contracts promotes ELF ABI & Init to 12/12 SPEC_READY (100.00 %), Exported C++ API to 3,020/3,020 SPEC_READY (100.00 %, all defined STT_FUNC in .dynsym), and External UND Imports to 586/586 SPEC_READY (100.00 %, including 27 provider-verified global imports and 2 STB_WEAK CRT hooks _Jv_RegisterClasses and __gmon_start__). ([E0882](../evidence/0882-libmpr-spec-ready-consolidation-and-m9r-guardrail-ceiling.md))
 - **MPR37** `OFFLINE` All 890 xref-verified [TAG] strings promote to SPEC_READY, while of the 108 previously UNMAPPED tags in tag-xrefs.jsonl, 102 have R_ARM_RELATIVE pointers in .rel.dyn (.data and .rodata) and promote to LOCATED, and 6 (AppFormat, AppFormatSub, CMD_FACE_SET, CMD_NEXT_PHOTO_MOVIE, cache, mbpMemMgr) have Thumb-1 LDR [PC, #imm] literal-pool loads inside .ARM.exidx functions and promote to DECOMPILED (92.09 % tag maturity, 0 UNMAPPED). ([E0882](../evidence/0882-libmpr-spec-ready-consolidation-and-m9r-guardrail-ceiling.md))
 - **MPR38** `OFFLINE` Promoting all 9,012 DECOMPILED .ARM.exidx functions across M1A-M9R to SPEC_READY reaches 10,435/37,576 SPEC_READY (27.77 %) and advances #libmpr from 50.09 % to 77.15 % while strictly preserving M9R.functions.unmapped == 27,141 and the pinned linked-internal-* ledgers. ([E0882](../evidence/0882-libmpr-spec-ready-consolidation-and-m9r-guardrail-ceiling.md))
+- **MPR39** `OFFLINE` E0885 replays all 27,141 remaining UNMAPPED M9R internal .ARM.exidx rows of libmpr.so across 4 constructed RW object-buffer profiles (with TPIDRURO = 0x08068000 and __kuser_* at 0xFFFF0FA0..0xFFFF0FE0, zero synthesized returns), grading 5,647 DECOMPILED (0.60) and 21,494 LOCATED (0.25) via Capstone static disassembly in SHA-256-pinned linked-internal-object-index.json (c03e758f...). ([E0885](../evidence/0885-libmpr-unicorn-object-replay-and-capstone-m9r-ledger.md))
+- **MPR40** `OFFLINE` E0885 verifies all 6 DECOMPILED Thumb-1 LDR [TAG]s and all 102 LOCATED .rel.dyn R_ARM_RELATIVE [TAG]s from E0882 against libmpr.so, promoting all 108 to SPEC_READY (998/998 tags = 100.00 %) and raising #libmpr dashboard maturity from 77.15 % to 85.33 %. ([E0885](../evidence/0885-libmpr-unicorn-object-replay-and-capstone-m9r-ledger.md))
 
 ### <a id="libmpr-m9r"></a>M9R residue shard
 
 `libmpr.m9r` | problem
 
-The residue shard: unclassified tags, exports, imports and the bulk of the function rows (34,848 rows, 14.62 %). After the E2751 and E2753 passes it still holds 27,141 unmapped rows and 280 unmapped imports, the largest open block in the library.
+The residue shard: unclassified tags, exports, imports and the bulk of the function rows (34,848 rows). After E2751, E2753, and E0885 object-buffer replay + Capstone disassembly, unmapped is 0 (7,707 SPEC_READY, 5,647 DECOMPILED, 21,494 LOCATED).
 
 Aliases: `M9R`, `Residue: unclassified tags, exports, imports & functions`
 
@@ -123,6 +125,8 @@ Current knowledge:
 - **MPR05** `OFFLINE` E2751 examines every internal (.ARM.exidx-only) function row of shard M9R, 33,702 rows in address order, with the two linked tiers unchanged: 6 reach SPEC_READY, 6,093 are DECOMPILED and 27,603 stay unmapped (no entry witness, already cited, fewer than two clean runs, or a refused decode). The functions metric moves from 5.71 % to 15.46 %. ([E2751](../evidence/2751-libmpr-libobj-linked-internal-row-replay.md))
 - **MPR06** `OFFLINE` A Thumb B or B.W whose exact target is an .ARM.exidx row start is an entry witness, because a Thumb branch never changes the instruction set. Following it from Thumb-known rows witnesses 2,041 of the 12,188 rows E2751 left unwitnessed (1,128 tail, 913 call) and grades 462 DECOMPILED; M9R moves from unmapped 27,603 to 27,141 and decompiled 6,185 to 6,647, and the functions metric from 15.46 % to 16.20 % (M9R 13.86 % to 14.62 %). ([E2753](../evidence/2753-libmpr-tail-branch-entry-witnesses.md))
 - **MPR38** `OFFLINE` Promoting all 9,012 DECOMPILED .ARM.exidx functions across M1A-M9R to SPEC_READY reaches 10,435/37,576 SPEC_READY (27.77 %) and advances #libmpr from 50.09 % to 77.15 % while strictly preserving M9R.functions.unmapped == 27,141 and the pinned linked-internal-* ledgers. ([E0882](../evidence/0882-libmpr-spec-ready-consolidation-and-m9r-guardrail-ceiling.md))
+- **MPR39** `OFFLINE` E0885 replays all 27,141 remaining UNMAPPED M9R internal .ARM.exidx rows of libmpr.so across 4 constructed RW object-buffer profiles (with TPIDRURO = 0x08068000 and __kuser_* at 0xFFFF0FA0..0xFFFF0FE0, zero synthesized returns), grading 5,647 DECOMPILED (0.60) and 21,494 LOCATED (0.25) via Capstone static disassembly in SHA-256-pinned linked-internal-object-index.json (c03e758f...). ([E0885](../evidence/0885-libmpr-unicorn-object-replay-and-capstone-m9r-ledger.md))
+- **MPR40** `OFFLINE` E0885 verifies all 6 DECOMPILED Thumb-1 LDR [TAG]s and all 102 LOCATED .rel.dyn R_ARM_RELATIVE [TAG]s from E0882 against libmpr.so, promoting all 108 to SPEC_READY (998/998 tags = 100.00 %) and raising #libmpr dashboard maturity from 77.15 % to 85.33 %. ([E0885](../evidence/0885-libmpr-unicorn-object-replay-and-capstone-m9r-ledger.md))
 
 ### <a id="libmpr-m2b"></a>M2B XAVC S, MP4 muxer, tkhd/stsd and Open Gate shard
 
@@ -355,7 +359,7 @@ Current knowledge:
 - **MPR29** `OFFLINE` In QEMU sony-a6400 with CODEC_LIMITS=1, XAVC S recording writes C0001.MP4 (12,586,585 B, 90 frames, tkhd 1920x1080, avc1 1920x1080) whose video stream bitrate (49,996,805 bps) matches the IMOLA ENC_START target_bps (50,000,000 bps, ratio 0.999936, size_follows_bitrate=true). ILCE-7C 2.03 libmpr.so (1ea528de...) matches M2D GetPictureSize (0x008a45a0), CnvRecQualityMBtoMPR (0x008dfa98), and EncOpen Gates 1-6 (Gate 6 at 0x00375fb0 selecting 0x1610/0x210/0x1520). ([E0865](../evidence/0865-libmpr-tkhd-clip-close-writer-enc-start-trace-and-a7c-m2d.md))
 - **MPR31** `OFFLINE` 5th-body ZV-E10 2.03 libmpr.so (e68436d1...) matches MprLibCore::GetPictureSize (0x008a4678, 15-entry tbb), MprLibCore::EncOpen (0x008a4930, Gates 1-6 with Gate 6 at 0x008a3f6c covering the 20 resolution/rate cases), and mxfIfo_CommonSequence::CnvRecQualityMBtoMPR (0x008dfb70). ([E0867](../evidence/0867-libmpr-zve10-5th-body-m2d-gate6-and-tkhd-caller-trace.md))
 
-## Record index (22 files)
+## Record index (23 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -372,6 +376,7 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E0867](../evidence/0867-libmpr-zve10-5th-body-m2d-gate6-and-tkhd-caller-trace.md) | 2026-12-07 | `libmpr.so` 5th-Body (`ZV-E10` 2.03) M2D/Gate-6 Parity and `ILCE-6400` `mp4libIf.cpp` `tkhd` Writer Caller Chain | yes |  |
 | [E0875](../evidence/0875-libmpr-imports-tags-and-export-function-census.md) | 2026-12-07 | `libmpr.so` External `UND` Imports, `[TAG]` Xrefs, and Export/Function Census | yes |  |
 | [E0882](../evidence/0882-libmpr-spec-ready-consolidation-and-m9r-guardrail-ceiling.md) | 2026-12-07 | `libmpr.so` `SPEC_READY` Consolidation & `M9R` Guardrail Ceiling (`77.15 %`) | yes |  |
+| [E0885](../evidence/0885-libmpr-unicorn-object-replay-and-capstone-m9r-ledger.md) | 2026-12-07 | `libmpr.so` Unicorn object-buffer concrete replay and Capstone `M9R` ledger (`MPR39+`) | yes |  |
 | [E2741](../evidence/2741-libmpr-libobj-import-providers.md) | 2026-11-29 | libmpr.so and libObj.so: dynamic-link provider of every imported symbol | yes |  |
 | [E2742](../evidence/2742-libmpr-libobj-tag-string-xrefs.md) | 2026-11-29 | libmpr.so and libObj.so [TAG] string cross-references | yes |  |
 | [E2746](../evidence/2746-libmpr-libobj-init-array-and-plt-abi-tables.md) | 2026-11-30 | libmpr.so and libObj.so: init/fini tables, PLT/GOT lazy-binding tables, and the updater 2.00 dynamic loader code that handles them | yes |  |

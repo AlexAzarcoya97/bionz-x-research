@@ -3,14 +3,14 @@
 - image `libmpr.so` (`12,740,352` B)
 - sha256 `40a86215a4a03d30be0f12a492739898c509a5eb221586e774478c545b09bb12`
 
-**Overall maturity: 77.15 %**
+**Overall maturity: 85.33 %**
 
 | Metric | Weight | Maturity | Denominator |
 | --- | ---: | ---: | ---: |
 | ELF ABI & Init | 15% | 100.00 % | 12 |
 | Exported C++ API | 20% | 100.00 % | 3,020 |
-| `[TAG]` Subsystems | 15% | 92.09 % | 998 |
-| `.ARM.exidx` Functions | 30% | 27.77 % | 37,576 |
+| `[TAG]` Subsystems | 15% | 100.00 % | 998 |
+| `.ARM.exidx` Functions | 30% | 51.09 % | 37,576 |
 | External `UND` Imports | 20% | 100.00 % | 586 |
 
 ## Domains
@@ -24,6 +24,6 @@
 | M2B XAVC S, MP4 muxer, tkhd/stsd & Open Gate | 2 | 10 | 11 | 3 | 13 | 2 | 100.00 % |
 | M2C AVCHD, M2PS & MPEG-2 recording | 2 | 36 | 36 | 1 | 4 | 0 | 100.00 % |
 | M2D MprLib, MprLibCore & encoder parameters | 2 | 45 | 45 | 11 | 27 | 1 | 100.00 % |
-| M2E IFO metadata, METAMGR, chapters & XML | 2 | 170 | 170 | 5 | 4 | 1 | 99.79 % |
-| M2F Playback, MON, dubbing & HDMI output | 2 | 167 | 169 | 0 | 3 | 0 | 99.78 % |
-| M9R Residue: unclassified tags, exports, imports & functions | 2 | 34,848 | 280 | 327 | 934 | 0 | 25.20 % |
+| M2E IFO metadata, METAMGR, chapters & XML | 2 | 170 | 170 | 5 | 4 | 1 | 100.00 % |
+| M2F Playback, MON, dubbing & HDMI output | 2 | 167 | 169 | 0 | 3 | 0 | 100.00 % |
+| M9R Residue: unclassified tags, exports, imports & functions | 2 | 34,848 | 280 | 327 | 934 | 0 | 49.49 % |

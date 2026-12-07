@@ -4343,7 +4343,9 @@
         "MPR35",
         "MPR36",
         "MPR37",
-        "MPR38"
+        "MPR38",
+        "MPR39",
+        "MPR40"
       ],
       "inactive_claims": []
     },
@@ -4360,7 +4362,9 @@
       "active_claims": [
         "MPR05",
         "MPR06",
-        "MPR38"
+        "MPR38",
+        "MPR39",
+        "MPR40"
       ],
       "inactive_claims": []
     },
@@ -23000,6 +23004,22 @@
         "kind": "claim",
         "id": "DMM41",
         "file": "0883-dmm-deep-consumer-bk4-userspace-and-multibody-census.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E0885": [
+      {
+        "area": "libmpr",
+        "kind": "claim",
+        "id": "MPR39",
+        "file": "0885-libmpr-unicorn-object-replay-and-capstone-m9r-ledger.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "libmpr",
+        "kind": "claim",
+        "id": "MPR40",
+        "file": "0885-libmpr-unicorn-object-replay-and-capstone-m9r-ledger.md",
         "status": "verified-offline"
       }
     ],
@@ -55469,6 +55489,9 @@
     ],
     "0883-dmm-deep-consumer-bk4-userspace-and-multibody-census.md": [
       "dmm-idt"
+    ],
+    "0885-libmpr-unicorn-object-replay-and-capstone-m9r-ledger.md": [
+      "libmpr"
     ],
     "1777-avcam-compound-imaging-and-lens-correction.md": [
       "qemu-a6400"

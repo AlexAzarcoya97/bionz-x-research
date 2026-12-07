@@ -680,6 +680,13 @@ TAIL_WITNESS_SHA256 = {
     "libmpr": "74953cab22b15d2f7f025578039c6be1fff632a545a39d80edd8cf8843ec4c60",
     "libobj": "1cc0ad94d2a8e888de6e5a84491337a9b9b08f2f9814413cacc855d5c649268c",
 }
+#: Index of the E0885 object-buffer concrete replay + Capstone disassembly ledger
+#: (``libmpr_object_replay``); its rows are counted out of ``unmapped`` after E2753.
+OBJECT_REPLAY_INDEX = "linked-internal-object-index.json"
+#: SHA-256 (LF line ends) of each tracked E0885 index, by its ``library`` field.
+OBJECT_REPLAY_INDEX_SHA256 = {
+    "libmpr": "c03e758ff83c0adbb552e6ca77d5b4dcc3d8d76125fc06cec8dfa33760034421",
+}
 #: Short on purpose: it is repeated on every ledger line (tracked files stay under 2 MiB).
 INTERNAL_METHOD = "E1966 leaf method from the row entry, Unicorn replay of the original bytes"
 #: Code addresses written in repository text: ``0x`` and 1-8 hex digits, a bare
@@ -1007,9 +1014,39 @@ def tail_witness_rows(map_dir: Path, pins: dict[str, str] | None = None) -> Coun
     return rows
 
 
+def object_replay_rows(map_dir: Path, pins: dict[str, str] | None = None) -> Counter:
+    """Rows per shard that E0885 counts out of ``unmapped`` (from ``OBJECT_REPLAY_INDEX``).
+
+    Empty when the map has no E0885 index. Validates the index SHA-256 (LF line ends)
+    and every part file's SHA-256 and row count before returning per-shard totals.
+    """
+    rows: Counter = Counter()
+    index_path = Path(map_dir) / OBJECT_REPLAY_INDEX
+    if not index_path.is_file():
+        return rows
+    raw = index_path.read_bytes()
+    doc = json.loads(raw.decode("utf-8"))
+    library = doc.get("library")
+    expected = (OBJECT_REPLAY_INDEX_SHA256 if pins is None else pins).get(library)
+    digest = hashlib.sha256(raw.replace(b"\r\n", b"\n")).hexdigest()
+    if digest != expected:
+        raise SystemExit(
+            f"{index_path}: SHA-256 {digest} is not the pinned E0885 index of {library!r} ({expected})"
+        )
+    for part in doc["parts"]:
+        part_path = Path(map_dir) / part["file"]
+        part_raw = part_path.read_bytes()
+        part_digest = hashlib.sha256(part_raw.replace(b"\r\n", b"\n")).hexdigest()
+        if part_digest != part["sha256"]:
+            raise SystemExit(f"{part_path}: SHA-256 {part_digest} differs from {OBJECT_REPLAY_INDEX}")
+        rows[part["shard"]] += part["rows"]
+    return rows
+
+
 def apply_internal(map_dir: Path, database: Path,
                    linked_pins: dict[str, str] | None = None,
-                   tail_pins: dict[str, str] | None = None) -> dict[str, dict]:
+                   tail_pins: dict[str, str] | None = None,
+                   object_pins: dict[str, str] | None = None) -> dict[str, dict]:
     """Move the function rows of every E2745 internal row ``unmapped -> spec_ready``.
 
     The unnamed rows of a shard are exactly its ``unmapped`` ones (checked when
@@ -1030,6 +1067,7 @@ def apply_internal(map_dir: Path, database: Path,
         counts[domain] += 1
     later = linked_internal_rows(map_dir, linked_pins)
     tail = tail_witness_rows(map_dir, tail_pins)
+    obj = object_replay_rows(map_dir, object_pins)
     report: dict[str, dict] = {}
     for path in sorted((Path(map_dir) / "shards").glob("*.json")):
         shard = json.loads(path.read_text(encoding="utf-8"))
@@ -1043,6 +1081,8 @@ def apply_internal(map_dir: Path, database: Path,
             moved = 0
         elif later[domain] and tail[domain] and block["unmapped"] == after_e2751 - tail[domain]:
             moved = 0           # after E2753 as well
+        elif later[domain] and obj[domain] and block["unmapped"] == after_e2751 - tail[domain] - obj[domain]:
+            moved = 0           # after E0885 as well
         elif target <= block["unmapped"] <= unnamed[domain]:
             moved = block["unmapped"] - target
         else:

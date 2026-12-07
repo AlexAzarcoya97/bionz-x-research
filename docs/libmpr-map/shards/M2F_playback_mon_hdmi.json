@@ -1864,9 +1864,10 @@
       "tag": "PLAY",
       "occurrences": 1,
       "sample_vaddr": "0x00976bb3",
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E0882:rel-relative"
+        "E0882:rel-relative",
+        "E0885"
       ]
     }
   ],

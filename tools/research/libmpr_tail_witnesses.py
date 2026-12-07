@@ -295,6 +295,7 @@ def apply(map_dir: Path, database: Path) -> dict[str, dict]:
     e2751 = specs.linked_internal_rows(map_dir)
     lines = read_ledger(map_dir)
     graded = check_lines(lines)
+    obj = specs.object_replay_rows(map_dir)
     for line in lines:
         name, domain = table.get(int(line[0], 16), ("?", None))
         if name is not None or domain != line[10]:
@@ -309,7 +310,7 @@ def apply(map_dir: Path, database: Path) -> dict[str, dict]:
         block = shard["functions"]
         before = unnamed[domain] - e2745[domain] - e2751[domain]
         after = before - graded[domain]
-        if block["unmapped"] == after:
+        if block["unmapped"] in (after, after - obj[domain]):
             report[domain] = {"decompiled": 0}
             continue
         if block["unmapped"] != before:
@@ -328,11 +329,12 @@ def check_shards(map_dir: Path, database: Path) -> None:
     e2745 = Counter(record["shard"] for record in specs.internal_rows_of(map_dir))
     e2751 = specs.linked_internal_rows(map_dir)
     graded = specs.tail_witness_rows(map_dir)
+    obj = specs.object_replay_rows(map_dir)
     for path in sorted((Path(map_dir) / "shards").glob("*.json")):
         shard = json.loads(path.read_text(encoding="utf-8"))
         domain = shard["domain"]
         if graded[domain]:
-            want = unnamed[domain] - e2745[domain] - e2751[domain] - graded[domain]
+            want = unnamed[domain] - e2745[domain] - e2751[domain] - graded[domain] - obj[domain]
             if shard["functions"]["unmapped"] != want:
                 raise SystemExit(f"{domain}: unmapped {shard['functions']['unmapped']}, "
                                  f"expected {want}")

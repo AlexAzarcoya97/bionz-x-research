@@ -5847,36 +5847,40 @@
       "tag": "-c",
       "occurrences": 1,
       "sample_vaddr": "0x00a13d90",
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E0882:rel-relative"
+        "E0882:rel-relative",
+        "E0885"
       ]
     },
     {
       "tag": "-f",
       "occurrences": 1,
       "sample_vaddr": "0x00a13d90",
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E0882:rel-relative"
+        "E0882:rel-relative",
+        "E0885"
       ]
     },
     {
       "tag": "-options",
       "occurrences": 2,
       "sample_vaddr": "0x00a148f4",
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E0882:rel-relative"
+        "E0882:rel-relative",
+        "E0885"
       ]
     },
     {
       "tag": "-r",
       "occurrences": 1,
       "sample_vaddr": "0x00a13d90",
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E0882:rel-relative"
+        "E0882:rel-relative",
+        "E0885"
       ]
     },
     {
@@ -6389,9 +6393,10 @@
       "tag": "AccessPath",
       "occurrences": 2,
       "sample_vaddr": "0x00973fbd",
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E0882:rel-relative"
+        "E0882:rel-relative",
+        "E0885"
       ]
     },
     {
@@ -6453,18 +6458,20 @@
       "tag": "AppFormat",
       "occurrences": 1,
       "sample_vaddr": "0x00b56343",
-      "state": "DECOMPILED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E0882:thumb-ldr@0x008d8688"
+        "E0882:thumb-ldr@0x008d8688",
+        "E0885"
       ]
     },
     {
       "tag": "AppFormatSub",
       "occurrences": 1,
       "sample_vaddr": "0x00b56425",
-      "state": "DECOMPILED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E0882:thumb-ldr@0x008d86cc"
+        "E0882:thumb-ldr@0x008d86cc",
+        "E0885"
       ]
     },
     {
@@ -6493,9 +6500,10 @@
       "tag": "AudioCh",
       "occurrences": 1,
       "sample_vaddr": "0x00a7ba78",
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E0882:rel-relative"
+        "E0882:rel-relative",
+        "E0885"
       ]
     },
     {
@@ -6711,18 +6719,20 @@
       "tag": "BgmNo01",
       "occurrences": 1,
       "sample_vaddr": "0x009751cc",
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E0882:rel-relative"
+        "E0882:rel-relative",
+        "E0885"
       ]
     },
     {
       "tag": "BgmNo08",
       "occurrences": 1,
       "sample_vaddr": "0x009751cc",
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E0882:rel-relative"
+        "E0882:rel-relative",
+        "E0885"
       ]
     },
     {
@@ -6740,9 +6750,10 @@
       "tag": "BgmSetCount",
       "occurrences": 1,
       "sample_vaddr": "0x009751cc",
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E0882:rel-relative"
+        "E0882:rel-relative",
+        "E0885"
       ]
     },
     {
@@ -6914,9 +6925,10 @@
       "tag": "CMD_FACE_SET",
       "occurrences": 1,
       "sample_vaddr": "0x009af5ba",
-      "state": "DECOMPILED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E0882:thumb-ldr@0x0036295a"
+        "E0882:thumb-ldr@0x0036295a",
+        "E0885"
       ]
     },
     {
@@ -6945,9 +6957,10 @@
       "tag": "CMD_NEXT_PHOTO_MOVIE",
       "occurrences": 1,
       "sample_vaddr": "0x009af5ba",
-      "state": "DECOMPILED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E0882:thumb-ldr@0x0036295a"
+        "E0882:thumb-ldr@0x0036295a",
+        "E0885"
       ]
     },
     {
@@ -6987,9 +7000,10 @@
       "tag": "CNT",
       "occurrences": 1,
       "sample_vaddr": "0x00a7bcb1",
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E0882:rel-relative"
+        "E0882:rel-relative",
+        "E0885"
       ]
     },
     {
@@ -7029,9 +7043,10 @@
       "tag": "COMMON",
       "occurrences": 1,
       "sample_vaddr": "0x00976b77",
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E0882:rel-relative"
+        "E0882:rel-relative",
+        "E0885"
       ]
     },
     {
@@ -7071,9 +7086,10 @@
       "tag": "COUNT",
       "occurrences": 1,
       "sample_vaddr": "0x00a7c0ca",
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E0882:rel-relative"
+        "E0882:rel-relative",
+        "E0885"
       ]
     },
     {
@@ -7113,9 +7129,10 @@
       "tag": "CUR",
       "occurrences": 1,
       "sample_vaddr": "0x00a7b26b",
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E0882:rel-relative"
+        "E0882:rel-relative",
+        "E0885"
       ]
     },
     {
@@ -7551,9 +7568,10 @@
       "tag": "DUB",
       "occurrences": 2,
       "sample_vaddr": "0x00976b83",
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E0882:rel-relative"
+        "E0882:rel-relative",
+        "E0885"
       ]
     },
     {
@@ -7637,9 +7655,10 @@
       "tag": "DeletNum",
       "occurrences": 1,
       "sample_vaddr": "0x0097630d",
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E0882:rel-relative"
+        "E0882:rel-relative",
+        "E0885"
       ]
     },
     {
@@ -7866,9 +7885,10 @@
       "tag": "EDIT",
       "occurrences": 1,
       "sample_vaddr": "0x00976b8f",
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E0882:rel-relative"
+        "E0882:rel-relative",
+        "E0885"
       ]
     },
     {
@@ -8051,9 +8071,10 @@
       "tag": "E_PTM",
       "occurrences": 2,
       "sample_vaddr": "0x00a7bb44",
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E0882:rel-relative"
+        "E0882:rel-relative",
+        "E0885"
       ]
     },
     {
@@ -8148,9 +8169,10 @@
       "tag": "EntryOrder",
       "occurrences": 1,
       "sample_vaddr": "0x00973f65",
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E0882:rel-relative"
+        "E0882:rel-relative",
+        "E0885"
       ]
     },
     {
@@ -8245,9 +8267,10 @@
       "tag": "FACE_COUNT",
       "occurrences": 1,
       "sample_vaddr": "0x00a7c115",
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E0882:rel-relative"
+        "E0882:rel-relative",
+        "E0885"
       ]
     },
     {
@@ -8309,9 +8332,10 @@
       "tag": "FILEHANDLE",
       "occurrences": 2,
       "sample_vaddr": "0x00b590cd",
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E0882:rel-relative"
+        "E0882:rel-relative",
+        "E0885"
       ]
     },
     {
@@ -8428,9 +8452,10 @@
       "tag": "FLUSH",
       "occurrences": 1,
       "sample_vaddr": "0x00976bef",
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E0882:rel-relative"
+        "E0882:rel-relative",
+        "E0885"
       ]
     },
     {
@@ -8712,9 +8737,10 @@
       "tag": "Filenum",
       "occurrences": 1,
       "sample_vaddr": "0x00976413",
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E0882:rel-relative"
+        "E0882:rel-relative",
+        "E0885"
       ]
     },
     {
@@ -8743,9 +8769,10 @@
       "tag": "FlushSize",
       "occurrences": 1,
       "sample_vaddr": "0x00a14b2b",
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E0882:rel-relative"
+        "E0882:rel-relative",
+        "E0885"
       ]
     },
     {
@@ -9126,9 +9153,10 @@
       "tag": "HIGHLIGHT",
       "occurrences": 1,
       "sample_vaddr": "0x00976bd7",
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E0882:rel-relative"
+        "E0882:rel-relative",
+        "E0885"
       ]
     },
     {
@@ -9289,9 +9317,10 @@
       "tag": "IMPORT",
       "occurrences": 1,
       "sample_vaddr": "0x00976be3",
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E0882:rel-relative"
+        "E0882:rel-relative",
+        "E0885"
       ]
     },
     {
@@ -9397,18 +9426,20 @@
       "tag": "I_END",
       "occurrences": 2,
       "sample_vaddr": "0x00a7bb44",
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E0882:rel-relative"
+        "E0882:rel-relative",
+        "E0885"
       ]
     },
     {
       "tag": "I_PTM",
       "occurrences": 2,
       "sample_vaddr": "0x00a7bb44",
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E0882:rel-relative"
+        "E0882:rel-relative",
+        "E0885"
       ]
     },
     {
@@ -9514,9 +9545,10 @@
       "tag": "IsInterrupt",
       "occurrences": 1,
       "sample_vaddr": "0x00975b0d",
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E0882:rel-relative"
+        "E0882:rel-relative",
+        "E0885"
       ]
     },
     {
@@ -9534,9 +9566,10 @@
       "tag": "Item",
       "occurrences": 1,
       "sample_vaddr": "0x00a7b0e0",
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E0882:rel-relative"
+        "E0882:rel-relative",
+        "E0885"
       ]
     },
     {
@@ -9554,9 +9587,10 @@
       "tag": "KB",
       "occurrences": 1,
       "sample_vaddr": "0x00b55230",
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E0882:rel-relative"
+        "E0882:rel-relative",
+        "E0885"
       ]
     },
     {
@@ -9651,18 +9685,20 @@
       "tag": "LIBMPR_INFO",
       "occurrences": 4,
       "sample_vaddr": "0x00ad44c9",
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E0882:rel-relative"
+        "E0882:rel-relative",
+        "E0885"
       ]
     },
     {
       "tag": "LOCATION",
       "occurrences": 1,
       "sample_vaddr": "0x0098742b",
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E0882:rel-relative"
+        "E0882:rel-relative",
+        "E0885"
       ]
     },
     {
@@ -9713,9 +9749,10 @@
       "tag": "List",
       "occurrences": 1,
       "sample_vaddr": "0x00a7b0e0",
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E0882:rel-relative"
+        "E0882:rel-relative",
+        "E0885"
       ]
     },
     {
@@ -9843,9 +9880,10 @@
       "tag": "MEDIA",
       "occurrences": 1,
       "sample_vaddr": "0x00976b9b",
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E0882:rel-relative"
+        "E0882:rel-relative",
+        "E0885"
       ]
     },
     {
@@ -10435,9 +10473,10 @@
       "tag": "MajorVer",
       "occurrences": 1,
       "sample_vaddr": "0x00a7c568",
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E0882:rel-relative"
+        "E0882:rel-relative",
+        "E0885"
       ]
     },
     {
@@ -10521,27 +10560,30 @@
       "tag": "MenuType",
       "occurrences": 1,
       "sample_vaddr": "0x00a7b2dd",
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E0882:rel-relative"
+        "E0882:rel-relative",
+        "E0885"
       ]
     },
     {
       "tag": "MetaData",
       "occurrences": 2,
       "sample_vaddr": "0x00976026",
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E0882:rel-relative"
+        "E0882:rel-relative",
+        "E0885"
       ]
     },
     {
       "tag": "MinDuration",
       "occurrences": 1,
       "sample_vaddr": "0x00a7b460",
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E0882:rel-relative"
+        "E0882:rel-relative",
+        "E0885"
       ]
     },
     {
@@ -10559,9 +10601,10 @@
       "tag": "MinorVer",
       "occurrences": 1,
       "sample_vaddr": "0x00a7c568",
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E0882:rel-relative"
+        "E0882:rel-relative",
+        "E0885"
       ]
     },
     {
@@ -10590,36 +10633,40 @@
       "tag": "MprDebug",
       "occurrences": 4,
       "sample_vaddr": "0x00b34669",
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E0882:rel-relative"
+        "E0882:rel-relative",
+        "E0885"
       ]
     },
     {
       "tag": "MprFileIf",
       "occurrences": 25,
       "sample_vaddr": "0x00b31dcb",
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E0882:rel-relative"
+        "E0882:rel-relative",
+        "E0885"
       ]
     },
     {
       "tag": "MprLibParseExif",
       "occurrences": 2,
       "sample_vaddr": "0x00b3c2cf",
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E0882:rel-relative"
+        "E0882:rel-relative",
+        "E0885"
       ]
     },
     {
       "tag": "MprLibStill",
       "occurrences": 5,
       "sample_vaddr": "0x00b3c311",
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E0882:rel-relative"
+        "E0882:rel-relative",
+        "E0885"
       ]
     },
     {
@@ -10780,9 +10827,10 @@
       "tag": "NUM",
       "occurrences": 1,
       "sample_vaddr": "0x00b59392",
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E0882:rel-relative"
+        "E0882:rel-relative",
+        "E0885"
       ]
     },
     {
@@ -10833,9 +10881,10 @@
       "tag": "NumOfScenes",
       "occurrences": 1,
       "sample_vaddr": "0x00a7b460",
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E0882:rel-relative"
+        "E0882:rel-relative",
+        "E0885"
       ]
     },
     {
@@ -11227,9 +11276,10 @@
       "tag": "Pattern",
       "occurrences": 15,
       "sample_vaddr": "0x00974355",
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E0882:rel-relative"
+        "E0882:rel-relative",
+        "E0885"
       ]
     },
     {
@@ -11599,9 +11649,10 @@
       "tag": "ProductName",
       "occurrences": 1,
       "sample_vaddr": "0x00b86787",
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E0882:rel-relative"
+        "E0882:rel-relative",
+        "E0885"
       ]
     },
     {
@@ -11696,9 +11747,10 @@
       "tag": "REC",
       "occurrences": 1,
       "sample_vaddr": "0x00976ba7",
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E0882:rel-relative"
+        "E0882:rel-relative",
+        "E0885"
       ]
     },
     {
@@ -12068,9 +12120,10 @@
       "tag": "SAL",
       "occurrences": 1,
       "sample_vaddr": "0x00976bcb",
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E0882:rel-relative"
+        "E0882:rel-relative",
+        "E0885"
       ]
     },
     {
@@ -12242,9 +12295,10 @@
       "tag": "STA",
       "occurrences": 1,
       "sample_vaddr": "0x00a7b26b",
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E0882:rel-relative"
+        "E0882:rel-relative",
+        "E0885"
       ]
     },
     {
@@ -12405,9 +12459,10 @@
       "tag": "S_PTM",
       "occurrences": 2,
       "sample_vaddr": "0x00a7bb44",
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E0882:rel-relative"
+        "E0882:rel-relative",
+        "E0885"
       ]
     },
     {
@@ -12425,9 +12480,10 @@
       "tag": "SceneDuration",
       "occurrences": 1,
       "sample_vaddr": "0x00a7b460",
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E0882:rel-relative"
+        "E0882:rel-relative",
+        "E0885"
       ]
     },
     {
@@ -12555,9 +12611,10 @@
       "tag": "Start",
       "occurrences": 13,
       "sample_vaddr": "0x00974355",
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E0882:rel-relative"
+        "E0882:rel-relative",
+        "E0885"
       ]
     },
     {
@@ -12894,9 +12951,10 @@
       "tag": "TimePattern",
       "occurrences": 2,
       "sample_vaddr": "0x00976223",
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E0882:rel-relative"
+        "E0882:rel-relative",
+        "E0885"
       ]
     },
     {
@@ -13222,9 +13280,10 @@
       "tag": "V_OFF",
       "occurrences": 1,
       "sample_vaddr": "0x00a7be84",
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E0882:rel-relative"
+        "E0882:rel-relative",
+        "E0885"
       ]
     },
     {
@@ -13682,18 +13741,20 @@
       "tag": "bytes",
       "occurrences": 1,
       "sample_vaddr": "0x00a141c2",
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E0882:rel-relative"
+        "E0882:rel-relative",
+        "E0885"
       ]
     },
     {
       "tag": "cache",
       "occurrences": 1,
       "sample_vaddr": "0x00b585c8",
-      "state": "DECOMPILED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E0882:thumb-ldr@0x008e0cec"
+        "E0882:thumb-ldr@0x008e0cec",
+        "E0885"
       ]
     },
     {
@@ -13722,9 +13783,10 @@
       "tag": "case",
       "occurrences": 1,
       "sample_vaddr": "0x00974507",
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E0882:rel-relative"
+        "E0882:rel-relative",
+        "E0885"
       ]
     },
     {
@@ -13775,9 +13837,10 @@
       "tag": "code",
       "occurrences": 2,
       "sample_vaddr": "0x00a7bd2e",
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E0882:rel-relative"
+        "E0882:rel-relative",
+        "E0885"
       ]
     },
     {
@@ -13861,9 +13924,10 @@
       "tag": "data",
       "occurrences": 1,
       "sample_vaddr": "0x00a7c4cb",
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E0882:rel-relative"
+        "E0882:rel-relative",
+        "E0885"
       ]
     },
     {
@@ -13881,9 +13945,10 @@
       "tag": "dataID",
       "occurrences": 1,
       "sample_vaddr": "0x00a7c4af",
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E0882:rel-relative"
+        "E0882:rel-relative",
+        "E0885"
       ]
     },
     {
@@ -13923,9 +13988,10 @@
       "tag": "day",
       "occurrences": 2,
       "sample_vaddr": "0x0097408e",
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E0882:rel-relative"
+        "E0882:rel-relative",
+        "E0885"
       ]
     },
     {
@@ -13976,9 +14042,10 @@
       "tag": "dirNum",
       "occurrences": 1,
       "sample_vaddr": "0x00a0e096",
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E0882:rel-relative"
+        "E0882:rel-relative",
+        "E0885"
       ]
     },
     {
@@ -14062,36 +14129,40 @@
       "tag": "emType",
       "occurrences": 1,
       "sample_vaddr": "0x00974f36",
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E0882:rel-relative"
+        "E0882:rel-relative",
+        "E0885"
       ]
     },
     {
       "tag": "end",
       "occurrences": 1,
       "sample_vaddr": "0x0097453c",
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E0882:rel-relative"
+        "E0882:rel-relative",
+        "E0885"
       ]
     },
     {
       "tag": "entryId.contentId",
       "occurrences": 2,
       "sample_vaddr": "0x00974577",
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E0882:rel-relative"
+        "E0882:rel-relative",
+        "E0885"
       ]
     },
     {
       "tag": "entryId.groupId",
       "occurrences": 2,
       "sample_vaddr": "0x00974577",
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E0882:rel-relative"
+        "E0882:rel-relative",
+        "E0885"
       ]
     },
     {
@@ -14109,9 +14180,10 @@
       "tag": "ep",
       "occurrences": 2,
       "sample_vaddr": "0x00a7b8a0",
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E0882:rel-relative"
+        "E0882:rel-relative",
+        "E0885"
       ]
     },
     {
@@ -14184,9 +14256,10 @@
       "tag": "file",
       "occurrences": 1,
       "sample_vaddr": "0x00a7c41d",
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E0882:rel-relative"
+        "E0882:rel-relative",
+        "E0885"
       ]
     },
     {
@@ -14303,18 +14376,20 @@
       "tag": "func",
       "occurrences": 1,
       "sample_vaddr": "0x009a3fe4",
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E0882:rel-relative"
+        "E0882:rel-relative",
+        "E0885"
       ]
     },
     {
       "tag": "funcID",
       "occurrences": 1,
       "sample_vaddr": "0x009a3fff",
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E0882:rel-relative"
+        "E0882:rel-relative",
+        "E0885"
       ]
     },
     {
@@ -14431,9 +14506,10 @@
       "tag": "hour",
       "occurrences": 2,
       "sample_vaddr": "0x0097408e",
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E0882:rel-relative"
+        "E0882:rel-relative",
+        "E0885"
       ]
     },
     {
@@ -14451,18 +14527,20 @@
       "tag": "id1",
       "occurrences": 1,
       "sample_vaddr": "0x00a7c531",
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E0882:rel-relative"
+        "E0882:rel-relative",
+        "E0885"
       ]
     },
     {
       "tag": "id2",
       "occurrences": 1,
       "sample_vaddr": "0x00a7c531",
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E0882:rel-relative"
+        "E0882:rel-relative",
+        "E0885"
       ]
     },
     {
@@ -14513,9 +14591,10 @@
       "tag": "item",
       "occurrences": 3,
       "sample_vaddr": "0x00a7b8a0",
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E0882:rel-relative"
+        "E0882:rel-relative",
+        "E0885"
       ]
     },
     {
@@ -14621,9 +14700,10 @@
       "tag": "list",
       "occurrences": 3,
       "sample_vaddr": "0x00a7b8a0",
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E0882:rel-relative"
+        "E0882:rel-relative",
+        "E0885"
       ]
     },
     {
@@ -14663,9 +14743,10 @@
       "tag": "mark",
       "occurrences": 2,
       "sample_vaddr": "0x00a7b8a0",
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E0882:rel-relative"
+        "E0882:rel-relative",
+        "E0885"
       ]
     },
     {
@@ -14705,9 +14786,10 @@
       "tag": "mbpMemMgr",
       "occurrences": 6,
       "sample_vaddr": "0x00ac6a70",
-      "state": "DECOMPILED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E0882:thumb-ldr@0x007041e4"
+        "E0882:thumb-ldr@0x007041e4",
+        "E0885"
       ]
     },
     {
@@ -14736,9 +14818,10 @@
       "tag": "month",
       "occurrences": 2,
       "sample_vaddr": "0x0097408e",
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E0882:rel-relative"
+        "E0882:rel-relative",
+        "E0885"
       ]
     },
     {
@@ -14767,63 +14850,70 @@
       "tag": "nEndHoldDuration",
       "occurrences": 1,
       "sample_vaddr": "0x00974f36",
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E0882:rel-relative"
+        "E0882:rel-relative",
+        "E0885"
       ]
     },
     {
       "tag": "nEndTimeOffsetInContent",
       "occurrences": 1,
       "sample_vaddr": "0x00974f36",
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E0882:rel-relative"
+        "E0882:rel-relative",
+        "E0885"
       ]
     },
     {
       "tag": "nGetCount",
       "occurrences": 2,
       "sample_vaddr": "0x00973d6f",
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E0882:rel-relative"
+        "E0882:rel-relative",
+        "E0885"
       ]
     },
     {
       "tag": "nMarkingSetMaxCount",
       "occurrences": 1,
       "sample_vaddr": "0x00974c3c",
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E0882:rel-relative"
+        "E0882:rel-relative",
+        "E0885"
       ]
     },
     {
       "tag": "nMixRateBgm",
       "occurrences": 1,
       "sample_vaddr": "0x00974e59",
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E0882:rel-relative"
+        "E0882:rel-relative",
+        "E0885"
       ]
     },
     {
       "tag": "nSceneDuration",
       "occurrences": 1,
       "sample_vaddr": "0x00974f36",
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E0882:rel-relative"
+        "E0882:rel-relative",
+        "E0885"
       ]
     },
     {
       "tag": "nTimescale",
       "occurrences": 3,
       "sample_vaddr": "0x00974c3c",
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E0882:rel-relative"
+        "E0882:rel-relative",
+        "E0885"
       ]
     },
     {
@@ -14896,27 +14986,30 @@
       "tag": "no",
       "occurrences": 1,
       "sample_vaddr": "0x00a1f741",
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E0882:rel-relative"
+        "E0882:rel-relative",
+        "E0885"
       ]
     },
     {
       "tag": "non",
       "occurrences": 2,
       "sample_vaddr": "0x009767bd",
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E0882:rel-relative"
+        "E0882:rel-relative",
+        "E0885"
       ]
     },
     {
       "tag": "none",
       "occurrences": 21,
       "sample_vaddr": "0x00973e9d",
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E0882:rel-relative"
+        "E0882:rel-relative",
+        "E0885"
       ]
     },
     {
@@ -14956,9 +15049,10 @@
       "tag": "off",
       "occurrences": 2,
       "sample_vaddr": "0x00a7b94d",
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E0882:rel-relative"
+        "E0882:rel-relative",
+        "E0885"
       ]
     },
     {
@@ -14976,18 +15070,20 @@
       "tag": "offset31-0",
       "occurrences": 1,
       "sample_vaddr": "0x00a7b94d",
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E0882:rel-relative"
+        "E0882:rel-relative",
+        "E0885"
       ]
     },
     {
       "tag": "offset33",
       "occurrences": 1,
       "sample_vaddr": "0x00a7b94d",
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E0882:rel-relative"
+        "E0882:rel-relative",
+        "E0885"
       ]
     },
     {
@@ -15071,9 +15167,10 @@
       "tag": "param",
       "occurrences": 2,
       "sample_vaddr": "0x009a3fe4",
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E0882:rel-relative"
+        "E0882:rel-relative",
+        "E0885"
       ]
     },
     {
@@ -15135,9 +15232,10 @@
       "tag": "pattern",
       "occurrences": 2,
       "sample_vaddr": "0x00976223",
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E0882:rel-relative"
+        "E0882:rel-relative",
+        "E0885"
       ]
     },
     {
@@ -15177,9 +15275,10 @@
       "tag": "pointer",
       "occurrences": 6,
       "sample_vaddr": "0x009eab6e",
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E0882:rel-relative"
+        "E0882:rel-relative",
+        "E0885"
       ]
     },
     {
@@ -15241,9 +15340,10 @@
       "tag": "printNum",
       "occurrences": 1,
       "sample_vaddr": "0x00a1f345",
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E0882:rel-relative"
+        "E0882:rel-relative",
+        "E0885"
       ]
     },
     {
@@ -15272,9 +15372,10 @@
       "tag": "ptr",
       "occurrences": 2,
       "sample_vaddr": "0x00a0e096",
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E0882:rel-relative"
+        "E0882:rel-relative",
+        "E0885"
       ]
     },
     {
@@ -15358,9 +15459,10 @@
       "tag": "root_directory_path",
       "occurrences": 2,
       "sample_vaddr": "0x00a7ad46",
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E0882:rel-relative"
+        "E0882:rel-relative",
+        "E0885"
       ]
     },
     {
@@ -15422,9 +15524,10 @@
       "tag": "skip",
       "occurrences": 4,
       "sample_vaddr": "0x00a7b84f",
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E0882:rel-relative"
+        "E0882:rel-relative",
+        "E0885"
       ]
     },
     {
@@ -15596,9 +15699,10 @@
       "tag": "start",
       "occurrences": 2,
       "sample_vaddr": "0x0097453c",
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E0882:rel-relative"
+        "E0882:rel-relative",
+        "E0885"
       ]
     },
     {
@@ -15781,9 +15885,10 @@
       "tag": "ttl",
       "occurrences": 4,
       "sample_vaddr": "0x00a7b8a0",
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E0882:rel-relative"
+        "E0882:rel-relative",
+        "E0885"
       ]
     },
     {
@@ -15878,9 +15983,10 @@
       "tag": "year",
       "occurrences": 2,
       "sample_vaddr": "0x0097408e",
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E0882:rel-relative"
+        "E0882:rel-relative",
+        "E0885"
       ]
     },
     {
@@ -15897,9 +16003,9 @@
   ],
   "functions": {
     "total": 34848,
-    "unmapped": 27141,
-    "located": 0,
-    "decompiled": 0,
+    "unmapped": 0,
+    "located": 21494,
+    "decompiled": 5647,
     "spec_ready": 7707,
     "sample_entries": [
       {
