@@ -62,7 +62,9 @@
       "size": 12,
       "cpp_class": "DefRootView",
       "state": "DECOMPILED",
-      "evidence": ["E8519"]
+      "evidence": [
+        "E8519"
+      ]
     },
     {
       "symbol": "_ZN11DefRootView21ActionCheckerListBase12SetBlogParamEiiiii",
@@ -80,7 +82,9 @@
       "size": 150,
       "cpp_class": "DefRootView",
       "state": "DECOMPILED",
-      "evidence": ["E8519"]
+      "evidence": [
+        "E8519"
+      ]
     },
     {
       "symbol": "_ZN11DefRootView21ActionCheckerListBase13IsUpdateEventEm",
@@ -98,7 +102,9 @@
       "size": 88,
       "cpp_class": "DefRootView",
       "state": "DECOMPILED",
-      "evidence": ["E8519"]
+      "evidence": [
+        "E8519"
+      ]
     },
     {
       "symbol": "_ZN11DefRootView21ActionCheckerListBaseC2Ev",
@@ -126,7 +132,9 @@
       "size": 112,
       "cpp_class": "DefRootView",
       "state": "DECOMPILED",
-      "evidence": ["E8519"]
+      "evidence": [
+        "E8519"
+      ]
     },
     {
       "symbol": "_ZN11DefRootView21ActionCheckerListBase10execActionEi",
@@ -144,7 +152,9 @@
       "size": 34,
       "cpp_class": "DefRootView",
       "state": "DECOMPILED",
-      "evidence": ["E8519"]
+      "evidence": [
+        "E8519"
+      ]
     },
     {
       "symbol": "_ZN11DefRootView18ActionEventMapBase13DispatchEventEm",
@@ -152,7 +162,9 @@
       "size": 12,
       "cpp_class": "DefRootView",
       "state": "DECOMPILED",
-      "evidence": ["E8519"]
+      "evidence": [
+        "E8519"
+      ]
     },
     {
       "symbol": "_ZN11DefRootView18ActionEventMapBase10InitializeEPNS_18ViewFunctionImplIfE",
@@ -180,7 +192,9 @@
       "size": 56,
       "cpp_class": "DefRootView",
       "state": "DECOMPILED",
-      "evidence": ["E8519"]
+      "evidence": [
+        "E8519"
+      ]
     },
     {
       "symbol": "_ZN11DefRootView18ActionEventMapBaseC2Ev",
@@ -208,7 +222,9 @@
       "size": 34,
       "cpp_class": "DefRootView",
       "state": "DECOMPILED",
-      "evidence": ["E8519"]
+      "evidence": [
+        "E8519"
+      ]
     },
     {
       "symbol": "_ZN11DefRootView10ActionBaseC2EPNS_18ViewFunctionImplIfE",
@@ -226,7 +242,9 @@
       "size": 56,
       "cpp_class": "DefRootView",
       "state": "DECOMPILED",
-      "evidence": ["E8519"]
+      "evidence": [
+        "E8519"
+      ]
     },
     {
       "symbol": "_ZN11DefRootView11CheckerBaseC2EPNS_18ViewFunctionImplIfE",
@@ -244,673 +262,770 @@
       "size": 30,
       "cpp_class": "DefRootView",
       "state": "DECOMPILED",
-      "evidence": ["E8519"]
+      "evidence": [
+        "E8519"
+      ]
     }
   ],
   "imports": [
     {
       "symbol": "Fsys_GetFreeSpace",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2741"
+        "E2741",
+        "E0858"
       ]
     },
     {
       "symbol": "_ZN11ObjAvbbcCmn10OsalFwdMsgEv",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2741"
+        "E2741",
+        "E0858"
       ]
     },
     {
       "symbol": "_ZN11ObjAvbbcCmn10OsalSndMsgEjPKhj",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2741"
+        "E2741",
+        "E0858"
       ]
     },
     {
       "symbol": "_ZN11ObjAvbbcCmn11OsalStopMsgEv",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2741"
+        "E2741",
+        "E0858"
       ]
     },
     {
       "symbol": "_ZN11ObjAvbbcCmn14OsalSndSyncMsgEjPKhj",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2741"
+        "E2741",
+        "E0858"
       ]
     },
     {
       "symbol": "_ZN11ObjAvbbcCmn16OsalSndMsgGlobalEjPKhj",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2741"
+        "E2741",
+        "E0858"
       ]
     },
     {
       "symbol": "_ZN11ObjAvbbcCmn18OsalSndMsgDataflowEjPKhj",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2741"
+        "E2741",
+        "E0858"
       ]
     },
     {
       "symbol": "_ZN12DmmAccessPLA22GetExtAdrsFromDmmAllocEPvt",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2741"
+        "E2741",
+        "E0858"
       ]
     },
     {
       "symbol": "_ZN12DmmAccessPLA22GetExtSizeFromDmmAllocEPvt",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2741"
+        "E2741",
+        "E0858"
       ]
     },
     {
       "symbol": "_ZN12DmmAccessPLA23GetExtCountFromDmmAllocEPv",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2741"
+        "E2741",
+        "E0858"
       ]
     },
     {
       "symbol": "_ZN12DmmAccessPLA25GetUnitHandleFromDmmAllocEPv",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2741"
+        "E2741",
+        "E0858"
       ]
     },
     {
       "symbol": "_ZN17OBJAVBBCBASECLASS5DmmCh4freeEP18dmm_comp_free_unittt",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2741"
+        "E2741",
+        "E0858"
       ]
     },
     {
       "symbol": "_ZN3MWF13ObjActiveBase10StopThreadEv",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2741"
+        "E2741",
+        "E0858"
       ]
     },
     {
       "symbol": "_ZN3UFW8FileMake27FreeCustomerRegistURLStringEPc",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2741"
+        "E2741",
+        "E0858"
       ]
     },
     {
       "symbol": "_ZN5AVBIZ8UNIVERSE13UActiveObject25SendMsgToAppFromAppThreadEPN3MWF6ObjMsgE",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2741"
+        "E2741",
+        "E0858"
       ]
     },
     {
       "symbol": "_ZN5AVBIZ8UNIVERSE9OsalProxy11OsalTimeTagERNS0_2UcEjsPKc",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2741"
+        "E2741",
+        "E0858"
       ]
     },
     {
       "symbol": "_ZN9DmmAccess11DmmAllocateEj",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2741"
+        "E2741",
+        "E0858"
       ]
     },
     {
       "symbol": "_ZN9DmmAccess13FreeDmmMemoryEi",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2741"
+        "E2741",
+        "E0858"
       ]
     },
     {
       "symbol": "_ZN9DmmAccess13FreeDmmMemoryEij",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2741"
+        "E2741",
+        "E0858"
       ]
     },
     {
       "symbol": "_ZN9DmmAccess15DmmCloseAndFreeEt",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2741"
+        "E2741",
+        "E0858"
       ]
     },
     {
       "symbol": "_ZN9DmmAccess18DmmAllocateAndOpenEj",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2741"
+        "E2741",
+        "E0858"
       ]
     },
     {
       "symbol": "_ZN9DmmAccess7BufFreeEPh",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2741"
+        "E2741",
+        "E0858"
       ]
     },
     {
       "symbol": "_ZN9DmmAccess7DmmFreeEt",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2741"
+        "E2741",
+        "E0858"
       ]
     },
     {
       "symbol": "__pthread_register_cancel",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2741"
+        "E2741",
+        "E0858"
       ]
     },
     {
       "symbol": "__pthread_unregister_cancel",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2741"
+        "E2741",
+        "E0858"
       ]
     },
     {
       "symbol": "__pthread_unwind_next",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2741"
+        "E2741",
+        "E0858"
       ]
     },
     {
       "symbol": "dlopen",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2741"
+        "E2741",
+        "E0858"
       ]
     },
     {
       "symbol": "free",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2741"
+        "E2741",
+        "E0858"
       ]
     },
     {
       "symbol": "malloc",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2741"
+        "E2741",
+        "E0858"
       ]
     },
     {
       "symbol": "mcmn_dmm_free",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2741"
+        "E2741",
+        "E0858"
       ]
     },
     {
       "symbol": "mcmn_mem_free",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2741"
+        "E2741",
+        "E0858"
       ]
     },
     {
       "symbol": "mcmn_mem_malloc",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2741"
+        "E2741",
+        "E0858"
       ]
     },
     {
       "symbol": "memcpy",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2741"
+        "E2741",
+        "E0858"
       ]
     },
     {
       "symbol": "memset",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2741"
+        "E2741",
+        "E0858"
       ]
     },
     {
       "symbol": "osal_create_thread",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2741"
+        "E2741",
+        "E0858"
       ]
     },
     {
       "symbol": "osal_create_waitable_thread",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2741"
+        "E2741",
+        "E0858"
       ]
     },
     {
       "symbol": "osal_dynamic_id",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2741"
+        "E2741",
+        "E0858"
       ]
     },
     {
       "symbol": "osal_exit_thread",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2741"
+        "E2741",
+        "E0858"
       ]
     },
     {
       "symbol": "osal_free_msg",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2741"
+        "E2741",
+        "E0858"
       ]
     },
     {
       "symbol": "osal_msg_size",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2741"
+        "E2741",
+        "E0858"
       ]
     },
     {
       "symbol": "osal_rcv_msg_tmo",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2741"
+        "E2741",
+        "E0858"
       ]
     },
     {
       "symbol": "osal_reg_msg_queue_cb",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2741"
+        "E2741",
+        "E0858"
       ]
     },
     {
       "symbol": "osal_reg_sync_msg_queue_cb",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2741"
+        "E2741",
+        "E0858"
       ]
     },
     {
       "symbol": "osal_set_cpu",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2741"
+        "E2741",
+        "E0858"
       ]
     },
     {
       "symbol": "osal_set_msg_pri",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2741"
+        "E2741",
+        "E0858"
       ]
     },
     {
       "symbol": "osal_sig_sem",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2741"
+        "E2741",
+        "E0858"
       ]
     },
     {
       "symbol": "osal_snd_msg",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2741"
+        "E2741",
+        "E0858"
       ]
     },
     {
       "symbol": "osal_snd_sync_direct",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2741"
+        "E2741",
+        "E0858"
       ]
     },
     {
       "symbol": "osal_snd_sync_msg",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2741"
+        "E2741",
+        "E0858"
       ]
     },
     {
       "symbol": "osal_stat_msgq",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2741"
+        "E2741",
+        "E0858"
       ]
     },
     {
       "symbol": "osal_thread_id",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2741"
+        "E2741",
+        "E0858"
       ]
     },
     {
       "symbol": "osal_unreg_msg_queue_cb",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2741"
+        "E2741",
+        "E0858"
       ]
     },
     {
       "symbol": "osal_valloc_msg_wait",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2741"
+        "E2741",
+        "E0858"
       ]
     },
     {
       "symbol": "osal_wai_sem_tmo",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2741"
+        "E2741",
+        "E0858"
       ]
     },
     {
       "symbol": "osal_wait_thread_exit",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2741"
+        "E2741",
+        "E0858"
       ]
     },
     {
       "symbol": "pthread_attr_destroy",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2741"
+        "E2741",
+        "E0858"
       ]
     },
     {
       "symbol": "pthread_attr_getschedparam",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2741"
+        "E2741",
+        "E0858"
       ]
     },
     {
       "symbol": "pthread_attr_init",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2741"
+        "E2741",
+        "E0858"
       ]
     },
     {
       "symbol": "pthread_attr_setdetachstate",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2741"
+        "E2741",
+        "E0858"
       ]
     },
     {
       "symbol": "pthread_attr_setinheritsched",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2741"
+        "E2741",
+        "E0858"
       ]
     },
     {
       "symbol": "pthread_attr_setschedparam",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2741"
+        "E2741",
+        "E0858"
       ]
     },
     {
       "symbol": "pthread_attr_setschedpolicy",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2741"
+        "E2741",
+        "E0858"
       ]
     },
     {
       "symbol": "pthread_attr_setscope",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2741"
+        "E2741",
+        "E0858"
       ]
     },
     {
       "symbol": "pthread_attr_setstacksize",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2741"
+        "E2741",
+        "E0858"
       ]
     },
     {
       "symbol": "pthread_cancel",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2741"
+        "E2741",
+        "E0858"
       ]
     },
     {
       "symbol": "pthread_cond_broadcast",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2741"
+        "E2741",
+        "E0858"
       ]
     },
     {
       "symbol": "pthread_cond_destroy",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2741"
+        "E2741",
+        "E0858"
       ]
     },
     {
       "symbol": "pthread_cond_init",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2741"
+        "E2741",
+        "E0858"
       ]
     },
     {
       "symbol": "pthread_cond_signal",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2741"
+        "E2741",
+        "E0858"
       ]
     },
     {
       "symbol": "pthread_cond_timedwait",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2741"
+        "E2741",
+        "E0858"
       ]
     },
     {
       "symbol": "pthread_cond_wait",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2741"
+        "E2741",
+        "E0858"
       ]
     },
     {
       "symbol": "pthread_create",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2741"
+        "E2741",
+        "E0858"
       ]
     },
     {
       "symbol": "pthread_detach",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2741"
+        "E2741",
+        "E0858"
       ]
     },
     {
       "symbol": "pthread_equal",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2741"
+        "E2741",
+        "E0858"
       ]
     },
     {
       "symbol": "pthread_exit",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2741"
+        "E2741",
+        "E0858"
       ]
     },
     {
       "symbol": "pthread_getschedparam",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2741"
+        "E2741",
+        "E0858"
       ]
     },
     {
       "symbol": "pthread_getspecific",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2741"
+        "E2741",
+        "E0858"
       ]
     },
     {
       "symbol": "pthread_join",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2741"
+        "E2741",
+        "E0858"
       ]
     },
     {
       "symbol": "pthread_key_create",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2741"
+        "E2741",
+        "E0858"
       ]
     },
     {
       "symbol": "pthread_key_delete",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2741"
+        "E2741",
+        "E0858"
       ]
     },
     {
       "symbol": "pthread_kill",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2741"
+        "E2741",
+        "E0858"
       ]
     },
     {
       "symbol": "pthread_mutex_destroy",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2741"
+        "E2741",
+        "E0858"
       ]
     },
     {
       "symbol": "pthread_mutex_init",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2741"
+        "E2741",
+        "E0858"
       ]
     },
     {
       "symbol": "pthread_mutex_lock",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2741"
+        "E2741",
+        "E0858"
       ]
     },
     {
       "symbol": "pthread_mutex_trylock",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2741"
+        "E2741",
+        "E0858"
       ]
     },
     {
       "symbol": "pthread_mutex_unlock",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2741"
+        "E2741",
+        "E0858"
       ]
     },
     {
       "symbol": "pthread_mutexattr_destroy",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2741"
+        "E2741",
+        "E0858"
       ]
     },
     {
       "symbol": "pthread_mutexattr_init",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2741"
+        "E2741",
+        "E0858"
       ]
     },
     {
       "symbol": "pthread_mutexattr_settype",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2741"
+        "E2741",
+        "E0858"
       ]
     },
     {
       "symbol": "pthread_self",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2741"
+        "E2741",
+        "E0858"
       ]
     },
     {
       "symbol": "pthread_setcancelstate",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2741"
+        "E2741",
+        "E0858"
       ]
     },
     {
       "symbol": "pthread_setschedparam",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2741"
+        "E2741",
+        "E0858"
       ]
     },
     {
       "symbol": "pthread_setspecific",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2741"
+        "E2741",
+        "E0858"
       ]
     },
     {
       "symbol": "pthread_sigmask",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2741"
+        "E2741",
+        "E0858"
       ]
     },
     {
       "symbol": "pthread_testcancel",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2741"
+        "E2741",
+        "E0858"
       ]
     }
   ],
@@ -919,90 +1034,100 @@
       "tag": "CmdToSalStatInfra",
       "occurrences": 1,
       "sample_vaddr": "0x01064420",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2742"
+        "E2742",
+        "E0858"
       ]
     },
     {
       "tag": "M_BOOT",
       "occurrences": 3,
       "sample_vaddr": "0x00f25a6d",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2742"
+        "E2742",
+        "E0858"
       ]
     },
     {
       "tag": "M_BOOTEE",
       "occurrences": 39,
       "sample_vaddr": "0x00f25b23",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2742"
+        "E2742",
+        "E0858"
       ]
     },
     {
       "tag": "M_POWER",
       "occurrences": 200,
       "sample_vaddr": "0x00fb3b24",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2742"
+        "E2742",
+        "E0858"
       ]
     },
     {
       "tag": "M_USB_POWER",
       "occurrences": 4,
       "sample_vaddr": "0x00fdb94a",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2742"
+        "E2742",
+        "E0858"
       ]
     },
     {
       "tag": "PARAMID_BOOT_KEY",
       "occurrences": 1,
       "sample_vaddr": "0x00fc1647",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2742"
+        "E2742",
+        "E0858"
       ]
     },
     {
       "tag": "PARAMID_BOOT_STATE",
       "occurrences": 1,
       "sample_vaddr": "0x00fc183c",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2742"
+        "E2742",
+        "E0858"
       ]
     },
     {
       "tag": "PARAMID_BOOT_TYPE",
       "occurrences": 1,
       "sample_vaddr": "0x00fc1745",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2742"
+        "E2742",
+        "E0858"
       ]
     },
     {
       "tag": "PARAMID_POWER_TYPE",
       "occurrences": 1,
       "sample_vaddr": "0x00fb4557",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2742"
+        "E2742",
+        "E0858"
       ]
     },
     {
       "tag": "WRPPR_UIPC",
       "occurrences": 8,
       "sample_vaddr": "0x00faeed7",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2742"
+        "E2742",
+        "E0858"
       ]
     }
   ],

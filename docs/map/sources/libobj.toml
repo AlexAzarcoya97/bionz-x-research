@@ -1,0 +1,307 @@
+# Knowledge-map source: libObj.so (ILCE-6400 firmware 2.00).
+# See docs/map/README.md for the schema. Claims cite evidence records; the record
+# index on the generated page is extracted from the files themselves.
+
+[meta]
+area = "libobj"
+title = "libObj.so: the ILCE-6400 2.00 application, UI, and model library"
+scope = """
+The ILCE-6400 firmware 2.00 libObj.so shared library as a subject: its ELF32 ARM Thumb-2 build identity, the tracked ten-domain shard map (O1A-O1C, O2A-O2F, O9R) and its maturity, PLT/GOT dynamic-link providers, [TAG] string cross-references, exported leaf and internal tail-witness contracts, DefRootView/M_ROOT startup framework, WidgetLayouter/GEN_*/CmnViewMenuData UI layers, and InfMovieEncoder/MprAcsr/ObjMovieRecorder/audio-decoder movie bridges. Covers the updater nflasha15 build (60ffd2b0...) and notes the captured camera build (e88b7e0f...) where translated. Not covered: viewUnified2.so concrete DefRootView overrides, av-cam.bin RTOS producers (ObjPower), libmpr.so internal encoder implementation (see libmpr), and live camera execution."""
+evidence_span = "see record index"
+reviewed = "2026-12-07"
+records = [
+  "E0483",
+  "E0795:a6400-libmpr",
+  "E0858",
+  "E2741",
+  "E2742",
+  "E2743",
+  "E2748",
+  "E2754",
+  "E8518",
+  "E8519",
+  "E8530",
+  "E8534",
+  "E8535",
+  "E8536",
+  "E8566",
+]
+deep_reviewed = [
+  "E0483",
+  "E0795:a6400-libmpr",
+  "E0858",
+  "E2741",
+  "E2742",
+  "E2743",
+  "E2748",
+  "E2754",
+  "E8518",
+  "E8519",
+  "E8530",
+  "E8534",
+  "E8535",
+  "E8536",
+  "E8566",
+]
+
+[[entity]]
+id = "libObj.so"
+kind = "module"
+name = "libObj.so (ILCE-6400 firmware 2.00 updater)"
+aliases = ["libobj", "60ffd2b0f31f4bc139a7c13a4f62c25cdeb6a531ad5ef35df48471e6e36e88b1"]
+summary = "The application, UI, and model shared library of the packaged ILCE-6400 2.00 updater: 20,860,436 B, ELF32 little-endian ARM ET_DYN, Thumb-2, DT_TEXTREL. It hosts DefRootView base classes, ux/ViewBase/WidgetLayouter/GEN_* UI widgets, ModelCamera/ModelRoot, ObjMovieRecorder, and MprIf/MprAcsr bridges."
+
+[[entity]]
+id = "libobj.camera-build"
+kind = "source"
+name = "Captured camera build of libObj.so"
+aliases = ["e88b7e0f", "artifacts/dumps/a6400-live-lib/libObj.so"]
+summary = "The libObj.so captured from the live ILCE-6400: 20,862,756 B, SHA-256 e88b7e0fc61b8c98ac06c1979e6ebdd3fa8a2a49384b3fd5ffc8d06da4174ef1, 2,320 B larger than the updater build with non-uniform symbol deltas (-0x78, -0x70, -0x80, 0, +0x940)."
+
+[[entity]]
+id = "libobj.shard-map"
+kind = "source"
+name = "docs/libobj-map shard map and dashboard"
+aliases = ["libobj-map", "libobj_dashboard", "libobj_progress.json"]
+summary = "The Git-tracked ten-domain map (O1A-O1C, O2A-O2F, O9R) and its fail-closed dashboard: 39.90 % overall after E0858, covering 10 ABI items (72.50 %), 1,853 exports (56.16 %), 1,548 [TAG] subsystems (29.64 %), 60,213 .ARM.exidx function rows (20.22 %), and 1,919 external UND imports (36.40 %)."
+
+[[entity]]
+id = "libobj.o1a"
+kind = "problem"
+name = "O1A ELF ABI, .init_array, OSAL/UIPC & DefRootView shard"
+aliases = ["O1A", "O1A_elf_abi_defroot.json"]
+summary = "Phase 1 foundation shard: 22 functions, 22 exports (all DECOMPILED), 95 imports (all DECOMPILED via E0858), 10 tags (all DECOMPILED via E0858), and 5 ABI items (4 SPEC_READY, 1 DECOMPILED), 61.04 %."
+
+[[entity]]
+id = "libobj.o1b"
+kind = "problem"
+name = "O1B ux, ViewBase, InputService & Layout core shard"
+aliases = ["O1B", "O1B_ux_viewbase_input.json"]
+summary = "Phase 1 UI core shard: 407 functions, 409 exports, 0 imports, 13 tags, and 1 ABI item (ux-viewbase-abi), 60.38 %."
+
+[[entity]]
+id = "libobj.o1c"
+kind = "problem"
+name = "O1C GEN_* widgets & CmnViewMenuData shard"
+aliases = ["O1C", "O1C_gen_widgets_menus.json"]
+summary = "Phase 1 widget and menu shard: 472 functions, 472 exports, 0 imports, 36 tags, and 1 ABI item (gen-menu-data-abi DECOMPILED), 58.20 %."
+
+[[entity]]
+id = "libobj.o2a"
+kind = "problem"
+name = "O2A ModelCamera, M_MEDIA, M_REPAIR & InfBase shard"
+aliases = ["O2A", "O2A_model_camera_media.json"]
+summary = "Phase 2 camera-model shard: 188 functions, 188 exports, 0 imports, 19 tags, and 1 ABI item (model-camera-state LOCATED), 38.27 %."
+
+[[entity]]
+id = "libobj.o2b"
+kind = "problem"
+name = "O2B InfMovieEncoder, MprAcsr & Movie/Open Gate shard"
+aliases = ["O2B", "O2B_movie_encoder_mpracsr.json"]
+summary = "Phase 2 movie-encoder and libmpr bridge shard: 14 functions, 14 exports (all DECOMPILED), 442 imports (all DECOMPILED via E8566 and E0858), 9 tags (all DECOMPILED via E0858), and 1 ABI item (inf-movie-encoder-abi DECOMPILED), 60.00 %."
+
+[[entity]]
+id = "libobj.o2c"
+kind = "problem"
+name = "O2C ObjEffect, InfAVEFCT, InfDecoder & Still shard"
+aliases = ["O2C", "O2C_effect_decoder_still.json"]
+summary = "Phase 2 still/effect shard: 21 functions, 21 exports, 0 imports, and 61 tags, 43.74 %."
+
+[[entity]]
+id = "libobj.o2d"
+kind = "problem"
+name = "O2D ObjRenderer, ObjDisplay & HighlightManager shard"
+aliases = ["O2D", "O2D_renderer_display.json"]
+summary = "Phase 2 display/renderer shard: 35 functions, 35 exports, 59 imports, 7 tags, and 1 ABI item (obj-display-renderer DECOMPILED), 46.06 %."
+
+[[entity]]
+id = "libobj.o2e"
+kind = "problem"
+name = "O2E ObjSpeaker, AudioProcessor & ObjMixer shard"
+aliases = ["O2E", "O2E_audio_speaker_mixer.json"]
+summary = "Phase 2 audio shard: 14 functions, 14 exports, 2 imports, and 12 tags, 55.00 %."
+
+[[entity]]
+id = "libobj.o2f"
+kind = "problem"
+name = "O2F USB, PTP, Network & External Interfaces shard"
+aliases = ["O2F", "O2F_usb_ptp_network.json"]
+summary = "Phase 2 connectivity shard: 48 functions, 48 exports, 74 imports, and 18 tags, 42.77 %."
+
+[[entity]]
+id = "libobj.o9r"
+kind = "problem"
+name = "O9R residue shard"
+aliases = ["O9R", "O9R_residue.json"]
+summary = "Residue shard holding unclassified exports (630), imports (1,247), tags (1,363), and the bulk of internal .ARM.exidx function rows (58,992 rows; 41,393 unmapped after E2754), 20.19 %."
+
+[[entity]]
+id = "libobj.defrootview"
+kind = "function"
+name = "DefRootView startup framework and M_ROOT bridge"
+aliases = ["DefRootView", "ActionCheckerListBase", "ActionEventMapBase", "CheckerBase", "ActionBase", "ModelRoot"]
+summary = "The four exported DefRootView base classes (22 O1A exports) and ModelRoot::onGetInfo (0x6b2c18) queried via ViewManager::getModelInfo; concrete checker and action subclasses live in viewUnified2.so."
+
+[[entity]]
+id = "libobj.widgetlayouter"
+kind = "function"
+name = "ux::wgtlay::WidgetLayouter singleton and layout manager"
+aliases = ["WidgetLayouter", "LayoutGroupManager"]
+summary = "Static-style facade over the singleton at .bss 0x013ef5f4 (created by sys_initialize 0x005cb700) dispatching open/switch/move/close/animation/registration requests to LayoutGroupManager and Layout vtable slots."
+
+[[entity]]
+id = "libobj.infmovieencoder"
+kind = "function"
+name = "InfMovieEncoder, MprAcsr, and ObjMovieRecorder movie bridges"
+aliases = ["InfMovieEncoder", "MprAcsr", "ObjMovieRecorder", "blogEventSequence"]
+summary = "Movie recording and playback control surface: Model*ToInstance factories, blogEventSequence type-4 OSAL queue 0x008f013a writers, ObjMovieRecorder_Create/Destroy/Init, 359+ libmpr.so MprIf imports, and [InfMovieEncoder]/[MprAcsr] diagnostic paths."
+
+[[claim]]
+id = "OBJ01"
+status = "verified-offline"
+text = "The packaged ILCE-6400 2.00 updater libObj.so (nflasha15_unpacked/lib/libObj.so) is 20,860,436 B (SHA-256 60ffd2b0f31f4bc139a7c13a4f62c25cdeb6a531ad5ef35df48471e6e36e88b1), ELF32 little-endian ARM ET_DYN with two PT_LOAD segments (r-x at 0x0 size 19,879,616 B; rw- at 0x012fd6c0), DT_TEXTREL (97,195 DT_REL entries, 4,401 patching r-x), and Thumb-2 exports (all 1,853 FUNC st_value odd)."
+entities = ["libObj.so"]
+evidence = ["E2743", "E0795:a6400-libmpr"]
+
+[[claim]]
+id = "OBJ02"
+status = "verified-offline"
+text = "After E0858, the ten-domain libObj.so shard map (denominators: 10 ABI, 1,853 exports, 1,548 tags, 60,213 functions, 1,919 imports) validates at 39.90 % overall maturity: ABI 72.50 % (4 SPEC_READY, 5 DECOMPILED, 1 LOCATED), exports 56.16 %, tags 29.64 %, functions 20.22 %, and imports 36.40 %."
+entities = ["libobj.shard-map", "libobj.o1a", "libobj.o1b", "libobj.o1c", "libobj.o2a", "libobj.o2b", "libobj.o2c", "libobj.o2d", "libobj.o2e", "libobj.o2f", "libobj.o9r"]
+evidence = ["E0858", "E2741", "E2742", "E2743", "E2748", "E2754"]
+
+[[claim]]
+id = "OBJ03"
+status = "verified-offline"
+text = "Of 1,919 undefined dynamic imports in libObj.so, 1,911 resolve inside its 41-library DT_NEEDED closure (led by libmpr.so 370, libMWF.so 323, libBizFw.so 236, libBizFw2.so 197, libc.so.6 159, dataflowInfraFramework.so 138, libmprctrl.so 93, libstdc++.so.6 93). All 2,547 .rel.plt JUMP_SLOT entries (including 404 with Thumb bx pc; nop veneers) replay identically through ld-2.11.2.so _dl_fixup; the 7 non-closure PLT slots are InfraRemoteUsb::InfraRemoteUsb()/D1, InfraCameraProfile::ReleaseInstance(), kikilog_set/clear_notify_cb, kernel symbol arch_phys_to_cache, and weak __gmon_start__."
+entities = ["libObj.so", "libobj.o1a"]
+evidence = ["E2741", "E8518", "E0858"]
+
+[[claim]]
+id = "OBJ04"
+status = "verified-offline"
+text = "Unlike libmpr.so, libObj.so is predominantly PIC for .rodata [TAG] string loads (33,764 verified thumb_ldr_add_pc sites vs 591 thumb_ldr_literal_reloc sites), locating 1,505 of 1,548 [TAG] tokens in E2742 and leaving 28 tags UNMAPPED (6 data-reference-only, 22 unreached by flow decoding)."
+entities = ["libObj.so", "libobj.shard-map"]
+evidence = ["E2742"]
+
+[[claim]]
+id = "OBJ05"
+status = "verified-offline"
+text = "Bounded symbolic + Unicorn verification (E2743) proved complete load-base-independent contracts for 327 exported leaf function addresses (O1B 114, O1C 106, O2A 4, O2C 2, O2D 5, O2F 3, O9R 93) across 374 paths and 21,724 test cases with 126,430 memory accesses compared."
+entities = ["libObj.so", "libobj.o1b", "libobj.o1c", "libobj.o2a", "libobj.o2c", "libobj.o2d", "libobj.o2f", "libobj.o9r"]
+evidence = ["E2743"]
+
+[[claim]]
+id = "OBJ06"
+status = "verified-offline"
+text = "Tail-branch and call closure over 16 levels (E2754) witnessed 4,725 previously unwitnessed O9R internal .ARM.exidx rows (2,432 tail, 2,293 call) and promoted 1,544 rows to DECOMPILED, leaving 41,393 O9R internal rows UNMAPPED."
+entities = ["libobj.o9r", "libobj.shard-map"]
+evidence = ["E2754"]
+
+[[claim]]
+id = "OBJ07"
+status = "verified-offline"
+text = "libObj.so exports only the four abstract DefRootView framework base classes (ActionCheckerListBase, ActionEventMapBase, ActionBase, CheckerBase; all 22 O1A exports DECOMPILED, pure virtual slots landing on __cxa_pure_virtual in libObj.so); concrete subclasses (12 CheckerBase, 4 ActionCheckerListBase, 4 ActionEventMapBase, 104 ActionBase) reside in viewUnified2.so, while M_ROOT (ModelRoot::onGetInfo 0x006b2c18) is reached via ViewManager::getModelInfo 0x008448f4."
+entities = ["libobj.defrootview", "libobj.o1a"]
+evidence = ["E2748", "E8519"]
+
+[[claim]]
+id = "OBJ08"
+status = "verified-offline"
+text = "Static Capstone Thumb-2 audit E0858 promotes all 10 remaining O1A tags (CmdToSalStatInfra, M_BOOT, M_BOOTEE, M_POWER, M_USB_POWER, PARAMID_BOOT_KEY/STATE/TYPE, PARAMID_POWER_TYPE, WRPPR_UIPC) and all 95 O1A imports (94 mapped to .rel.plt stubs with 11,512 direct Thumb call sites; 1 UActiveObject::SendMsgToAppFromAppThread .rel.dyn vtable entry) to DECOMPILED, bringing O1A to 61.04 %."
+entities = ["libobj.o1a", "libobj.defrootview"]
+evidence = ["E0858"]
+
+[[claim]]
+id = "OBJ09"
+status = "verified-offline"
+text = "WidgetLayouter (O1B) exposes static-style wrappers that fetch the singleton pointer at .bss 0x013ef5f4 via 0x005ca2a0 (initialized by sys_initialize 0x005cb700, cleared by sys_finalize 0x005cb80c) and forward open/switch/move/close/animation/registration requests to LayoutGroupManager and Layout vtable slots (+0x18 create, +0x20 switch, +0x24 close, +0x28 closeAll, +0x2c move, +0x30 getWidgetList, +0x34 getLayoutStatus, +0x38 getWidget, +0x50/+0x54/+0x58 animation)."
+entities = ["libobj.widgetlayouter", "libobj.o1b"]
+evidence = ["E8534", "E8535", "E8536"]
+
+[[claim]]
+id = "OBJ10"
+status = "verified-offline"
+text = "O1C gen-menu-data-abi (DECOMPILED) comprises 71 RTTI-verified GEN_* classes (57 single-inheritance widget classes rooted at GeneralWidgetBase <- ... <- ux::wgtsys::WidgetBase, plus 14 GEN_Button nested event/state types) and CmnViewMenuData (0x0040bd1c), though no direct branch, relocated word, or PIC reference in libObj.so links a GEN_* widget to CmnViewMenuData."
+entities = ["libobj.o1c"]
+evidence = ["E2748"]
+
+[[claim]]
+id = "OBJ11"
+status = "verified-offline"
+text = "O2B movie exports (14 DECOMPILED) include ModelDemoMoviePbToInstance, ModelMediaDemoMovieToInstance, ModelMovieRecToInstance, ModelMovieRecManualSubToInstance, ObjMovieRecorder_Create/Destroy/Init, and three blogEventSequence overloads that pack 12/18-byte big-endian type-4 records to OSAL queue 0x008f013a (id 0x0083) via setBlogData 0x00847e68; audio playback requests in O2B (MprIf::AudioDecOpen/Start/Stop/Close/ChangeSpeed) pack speed as adjacent numerator/denominator bytes."
+entities = ["libobj.infmovieencoder", "libobj.o2b"]
+evidence = ["E8530", "E8566", "E0795:a6400-libmpr"]
+
+[[claim]]
+id = "OBJ12"
+status = "verified-offline"
+text = "Static Capstone Thumb-2 audit E0858 promotes O2B tags InfMovieEncoder (413 occurrences, 460 code refs) and MprAcsr (244 occurrences, 280 code refs) plus all 431 LOCATED O2B imports (429 mapped to .rel.plt stubs with 983 direct Thumb call sites; 2 .rel.dyn STT_OBJECT pointers MprCtrl::mp_mprIf at 0x0136d72c and MprCtrl::mp_eventSwitcher at 0x01372948; 359 provided by libmpr.so, 66 by libmprctrl.so) to DECOMPILED, bringing O2B to 60.00 %."
+entities = ["libobj.infmovieencoder", "libobj.o2b"]
+evidence = ["E0858"]
+
+[[claim]]
+id = "OBJ13"
+status = "verified-offline"
+text = "O2D display/renderer exports are primitives only: 80 display/renderer/aspect-named exports have zero in-library callers, GRM_fbrmSetScreenPreference (0x0065e7cc) maps 1..4 to 0xE800..0xE803 with no rectangle or viewport store, and no export carries Aspect, Viewport, Crop, Window, MovieFrame, AngleOfView, or MagRatio."
+entities = ["libobj.o2d"]
+evidence = ["E0795:a6400-libmpr"]
+
+[[claim]]
+id = "OBJ14"
+status = "retracted"
+text = "Initial claim in E0483 that libObj.so contains 29 direct IPC call sites (17 constant) was retracted/superseded because a fixed 12-byte PLT stride misattributed 25 of 29 sites (actually calling MWF::RsrcAcsr::Acquire)."
+entities = ["libObj.so"]
+evidence = ["E0483"]
+
+[[claim]]
+id = "OBJ15"
+status = "verified-offline"
+text = "The live-captured camera build of libObj.so (20,862,756 B, SHA-256 e88b7e0fc61b8c98ac06c1979e6ebdd3fa8a2a49384b3fd5ffc8d06da4174ef1) matches 79.89 % of matched dynamic symbols (1,518 of 1,900) identically against the updater build, with non-uniform clustered deltas (-0x78, -0x70, -0x80, 0, +0x940)."
+entities = ["libobj.camera-build", "libObj.so"]
+evidence = ["E0795:a6400-libmpr"]
+
+[[frontier]]
+id = "FOBJ01"
+state = "in-progress"
+title = "O9R residue internal function grading"
+entities = ["libobj.o9r", "libobj.shard-map"]
+evidence = ["E2754"]
+next = "Resolve remaining 41,393 UNMAPPED internal .ARM.exidx rows (register-indirect calls, TBB/TBH jump tables, A32 regions, and 3,181 witnessed rows left unmapped)."
+
+[[frontier]]
+id = "FOBJ02"
+state = "open"
+title = "Concrete DefRootView overrides in viewUnified2.so and ObjPower producer"
+entities = ["libobj.defrootview", "libobj.o1a"]
+evidence = ["E2748", "E8519"]
+next = "Decode viewUnified2.so CheckerBootState/ActionBase concrete subclasses and trace the external av-cam.bin ObjPower producer to raise def-root-view-boot above DECOMPILED."
+
+[[frontier]]
+id = "FOBJ03"
+state = "open"
+title = "Unresolved O1B/O2A/O2B runtime contracts for SPEC_READY"
+entities = ["libobj.o1b", "libobj.o2a", "libobj.o2b", "libobj.infmovieencoder", "libobj.widgetlayouter"]
+evidence = ["E2748", "E8534", "E8566", "E0858"]
+next = "Decode ux-viewbase-abi dispatch tables (O1B), ModelCamera 0x6434-byte state machine (O2A), and replayable libmpr.so MprIf/MprAcsr provider contracts (O2B)."
+
+[[hazard]]
+id = "HOBJ01"
+title = "Updater vs captured camera libObj.so cross-build delta"
+effect = "Updater addresses do not transfer identically to the captured camera libObj.so (20,862,756 B, e88b7e0f...): 79.89 % of matched dynamic symbols are identical, with clustered deltas (-0x78, -0x70, -0x80, 0, +0x940)."
+rule = "Always cross-translate and byte-verify target addresses against the pinned build before hooking or patching."
+evidence = ["E0795:a6400-libmpr"]
+
+[[hazard]]
+id = "HOBJ02"
+title = "Variable PLT stub stride (Thumb bx pc; nop veneers)"
+effect = "Assuming a fixed 12-byte PLT stub stride misattributes PLT call targets (as occurred in E0483) because 404 of 2,547 stubs in libObj.so carry a 4-byte Thumb bx pc; nop veneer prefix."
+rule = "Decode each PLT stub's ARM add/ldr sequence to its exact GOT r_offset and match both arm_stub and arm_stub - 4."
+evidence = ["E0483", "E0858"]
+
+[[hazard]]
+id = "HOBJ03"
+title = "Static disassembly ceiling (DECOMPILED vs SPEC_READY)"
+effect = "Promoting static Capstone/Ghidra reads to SPEC_READY overstates verified behavior without executable replay."
+rule = "Never raise static disassembly above DECOMPILED; SPEC_READY requires replayable execution (e.g., Unicorn leaf/ABI replay)."
+evidence = ["E2743", "E8519", "E0858"]
