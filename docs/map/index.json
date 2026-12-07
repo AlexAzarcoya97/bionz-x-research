@@ -961,7 +961,8 @@
         "DMM30",
         "DMM33",
         "DMM37",
-        "DMM38"
+        "DMM38",
+        "DMM39"
       ],
       "inactive_claims": [
         "DMM05"
@@ -993,7 +994,8 @@
         "DMM23",
         "DMM30",
         "DMM31",
-        "DMM37"
+        "DMM37",
+        "DMM39"
       ],
       "inactive_claims": [
         "DMM05"
@@ -1091,7 +1093,8 @@
         "DMM31",
         "DMM32",
         "DMM34",
-        "DMM38"
+        "DMM38",
+        "DMM39"
       ],
       "inactive_claims": []
     },
@@ -22822,6 +22825,21 @@
         "id": "MPR35",
         "file": "0875-libmpr-imports-tags-and-export-function-census.md",
         "status": "verified-offline"
+      }
+    ],
+    "E0876": [
+      {
+        "area": "dmm-idt",
+        "kind": "claim",
+        "id": "DMM39",
+        "file": "0876-dmm-exhaustive-avcam-and-userspace-unit-table-census.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "dmm-idt",
+        "kind": "frontier",
+        "id": "F03",
+        "file": "0876-dmm-exhaustive-avcam-and-userspace-unit-table-census.md"
       }
     ],
     "E1777": [
@@ -55266,6 +55284,9 @@
     ],
     "0875-libmpr-imports-tags-and-export-function-census.md": [
       "libmpr"
+    ],
+    "0876-dmm-exhaustive-avcam-and-userspace-unit-table-census.md": [
+      "dmm-idt"
     ],
     "1777-avcam-compound-imaging-and-lens-correction.md": [
       "qemu-a6400"

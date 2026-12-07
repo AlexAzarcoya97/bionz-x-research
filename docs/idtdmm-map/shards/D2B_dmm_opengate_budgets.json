@@ -81,7 +81,7 @@
     },
     {
       "id": "dmm-unit-0x170417",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x170417",
       "extents": [
@@ -89,10 +89,11 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0876"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x170417 (extent id(s) 0x54).",
-      "note": "Config E0870: 0x54->0x539->0x11->0x3bd->... (R0=1,R5=0,nRules=1)."
+      "note": "Config E0870: 0x54->0x539->0x11->0x3bd->... (R0=1,R5=0,nRules=1). E0876 consumer: av-cam.bin@0x638d1df4 -> 0x638e7830 in 0x638d1da0 (1 static site(s))."
     },
     {
       "id": "dmm-unit-0x80170417",
@@ -111,7 +112,7 @@
     },
     {
       "id": "dmm-unit-0x173617",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x173617",
       "extents": [
@@ -119,10 +120,11 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0876"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x173617 (extent id(s) 0x57).",
-      "note": "Config E0870: 0x57->0x33->0x1f1 (R0=0,R5=0,nRules=2)."
+      "note": "Config E0870: 0x57->0x33->0x1f1 (R0=0,R5=0,nRules=2). E0876 consumer: av-cam.bin@0x638c6fd6 -> 0x63d3681a in 0x638c6f74 (4 static site(s))."
     },
     {
       "id": "dmm-unit-0x141716",
@@ -141,7 +143,7 @@
     },
     {
       "id": "dmm-unit-0x30700",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x30700",
       "extents": [
@@ -149,10 +151,11 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0876"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x30700 (extent id(s) 0x60).",
-      "note": "Config E0870: 0x60->0x33->0x1f1 (R0=1,R5=0,nRules=1)."
+      "note": "Config E0870: 0x60->0x33->0x1f1 (R0=1,R5=0,nRules=1). E0876 consumer: av-cam.bin@0x638c89ae -> 0x638e7830 in 0x638c8934 (5 static site(s))."
     },
     {
       "id": "dmm-unit-0x41716",
@@ -186,7 +189,7 @@
     },
     {
       "id": "dmm-unit-0x8004092e",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x8004092e",
       "extents": [
@@ -194,14 +197,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0876"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x8004092e (extent id(s) 0x63).",
-      "note": "Config E0870: 0x63->0x33->0x1f1 (R0=1,R5=0,nRules=1)."
+      "note": "Config E0870: 0x63->0x33->0x1f1 (R0=1,R5=0,nRules=1). E0876 table: libObj.so@0x13821e4 (+0x1c, 48B descriptor)."
     },
     {
       "id": "dmm-unit-0x40a2e",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x40a2e",
       "extents": [
@@ -209,10 +213,11 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0876"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x40a2e (extent id(s) 0x65).",
-      "note": "Config E0870: 0x65->0x33->0x1f1 (R0=1,R5=0,nRules=1)."
+      "note": "Config E0870: 0x65->0x33->0x1f1 (R0=1,R5=0,nRules=1). E0876 table: libObj.so@0x13821bc (+0x1c, 48B descriptor)."
     },
     {
       "id": "dmm-unit-0x40803",
@@ -231,7 +236,7 @@
     },
     {
       "id": "dmm-unit-0x20600",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x20600",
       "extents": [
@@ -239,14 +244,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0876"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x20600 (extent id(s) 0x69).",
-      "note": "Config E0870: 0x69->0x33->0x1f1 (R0=1,R5=0,nRules=1)."
+      "note": "Config E0870: 0x69->0x33->0x1f1 (R0=1,R5=0,nRules=1). E0876 consumer: av-cam.bin@0x63b3aa32 -> 0x63940be4 in 0x63b3aa14 (1 static site(s))."
     },
     {
       "id": "dmm-unit-0x20500",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x20500",
       "extents": [
@@ -254,14 +260,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0876"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x20500 (extent id(s) 0x6a).",
-      "note": "Config E0870: 0x6a->0x33->0x1f1 (R0=1,R5=0,nRules=1)."
+      "note": "Config E0870: 0x6a->0x33->0x1f1 (R0=1,R5=0,nRules=1). E0876 consumer: av-cam.bin@0x63ac8ea4 -> 0x63940be4 in 0x63ac8e60 (2 static site(s))."
     },
     {
       "id": "dmm-unit-0x80020500",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x80020500",
       "extents": [
@@ -269,14 +276,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0876"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x80020500 (extent id(s) 0x6b).",
-      "note": "Config E0870: 0x6b->0x33->0x1f1 (R0=1,R5=0,nRules=1)."
+      "note": "Config E0870: 0x6b->0x33->0x1f1 (R0=1,R5=0,nRules=1). E0876 consumer: av-cam.bin@0x63b3ab2a -> 0x63940be4 in 0x63b3ab10 (1 static site(s))."
     },
     {
       "id": "dmm-unit-0x80024a67",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x80024a67",
       "extents": [
@@ -284,10 +292,11 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0876"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x80024a67 (extent id(s) 0x6d).",
-      "note": "Config E0870: 0x6d->0x33->0x1f1 (R0=1,R5=0,nRules=1)."
+      "note": "Config E0870: 0x6d->0x33->0x1f1 (R0=1,R5=0,nRules=1). E0876 consumer: av-cam.bin@0x6376a00a -> 0x63940be4 in 0x63769ff8 (1 static site(s))."
     },
     {
       "id": "dmm-unit-0x6101c",
@@ -321,7 +330,7 @@
     },
     {
       "id": "dmm-unit-0x6190f",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x6190f",
       "extents": [
@@ -329,10 +338,11 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0876"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x6190f (extent id(s) 0x87).",
-      "note": "Config E0870: 0x87->0x33->0x1f1 (R0=1,R5=0,nRules=1)."
+      "note": "Config E0870: 0x87->0x33->0x1f1 (R0=1,R5=0,nRules=1). E0876 table: av-cam.bin@0x63ddf670 (+0x8, 20B descriptor)."
     },
     {
       "id": "dmm-unit-0x6190e",
@@ -352,7 +362,7 @@
     },
     {
       "id": "dmm-unit-0x6190d",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x6190d",
       "extents": [
@@ -360,14 +370,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0876"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x6190d (extent id(s) 0x8a).",
-      "note": "Config E0870: 0x8a->0x33->0x1f1 (R0=1,R5=0,nRules=1)."
+      "note": "Config E0870: 0x8a->0x33->0x1f1 (R0=1,R5=0,nRules=1). E0876 table: av-cam.bin@0x63ddf634 (+0x8, 20B descriptor)."
     },
     {
       "id": "dmm-unit-0x61940",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x61940",
       "extents": [
@@ -375,14 +386,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0876"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x61940 (extent id(s) 0x8d).",
-      "note": "Config E0870: 0x8d->0x33->0x1f1 (R0=1,R5=1,nRules=6)."
+      "note": "Config E0870: 0x8d->0x33->0x1f1 (R0=1,R5=1,nRules=6). E0876 table: av-cam.bin@0x63ddf60c (+0xc, 20B descriptor)."
     },
     {
       "id": "dmm-unit-0x6193f",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x6193f",
       "extents": [
@@ -390,14 +402,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0876"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x6193f (extent id(s) 0x8e).",
-      "note": "Config E0870: 0x8e->0x40->0x2f->0x1ef->... (R0=1,R5=1,nRules=6)."
+      "note": "Config E0870: 0x8e->0x40->0x2f->0x1ef->... (R0=1,R5=1,nRules=6). E0876 table: av-cam.bin@0x63ddf60c (+0x8, 20B descriptor)."
     },
     {
       "id": "dmm-unit-0x60b3c",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x60b3c",
       "extents": [
@@ -405,14 +418,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0876"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x60b3c (extent id(s) 0x92).",
-      "note": "Config E0870: 0x92->0x1f4->0x33->0x1f1 (R0=1,R5=0,nRules=1)."
+      "note": "Config E0870: 0x92->0x1f4->0x33->0x1f1 (R0=1,R5=0,nRules=1). E0876 table: av-cam.bin@0x63ddf684 (+0x8, 20B descriptor)."
     },
     {
       "id": "dmm-unit-0x60b3b",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x60b3b",
       "extents": [
@@ -420,10 +434,11 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0876"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x60b3b (extent id(s) 0x93).",
-      "note": "Config E0870: 0x93->0x1f4->0x33->0x1f1 (R0=1,R5=0,nRules=1)."
+      "note": "Config E0870: 0x93->0x1f4->0x33->0x1f1 (R0=1,R5=0,nRules=1). E0876 table: av-cam.bin@0x63ddf698 (+0x8, 20B descriptor)."
     },
     {
       "id": "dmm-unit-0x60b2e",
@@ -442,7 +457,7 @@
     },
     {
       "id": "dmm-unit-0x8105c",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x8105c",
       "extents": [
@@ -450,14 +465,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0876"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x8105c (extent id(s) 0x98).",
-      "note": "Config E0870: 0x98->0x33->0x1f1 (R0=1,R5=0,nRules=1)."
+      "note": "Config E0870: 0x98->0x33->0x1f1 (R0=1,R5=0,nRules=1). E0876 table: libmprctrl.so@0x4638c (DmmAccess::UnitTypeTableSelect t_unitTypeConvertList)."
     },
     {
       "id": "dmm-unit-0x8101a",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x8101a",
       "extents": [
@@ -465,14 +481,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0876"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x8101a (extent id(s) 0x99).",
-      "note": "Config E0870: 0x99->0x33->0x1f1 (R0=1,R5=0,nRules=1)."
+      "note": "Config E0870: 0x99->0x33->0x1f1 (R0=1,R5=0,nRules=1). E0876 table: libmprctrl.so@0x46200 (DmmAccess::UnitTypeTableSelect t_unitTypeConvertList)."
     },
     {
       "id": "dmm-unit-0x8101c",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x8101c",
       "extents": [
@@ -480,14 +497,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0876"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x8101c (extent id(s) 0x9a).",
-      "note": "Config E0870: 0x9a->0x1f3->0x33->0x1f1 (R0=1,R5=0,nRules=1)."
+      "note": "Config E0870: 0x9a->0x1f3->0x33->0x1f1 (R0=1,R5=0,nRules=1). E0876 table: libmprctrl.so@0x46074 (DmmAccess::UnitTypeTableSelect t_unitTypeConvertList)."
     },
     {
       "id": "dmm-unit-0x8101b",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x8101b",
       "extents": [
@@ -495,14 +513,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0876"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x8101b (extent id(s) 0x9b).",
-      "note": "Config E0870: 0x9b->0x1f3->0x33->0x1f1 (R0=1,R5=0,nRules=1)."
+      "note": "Config E0870: 0x9b->0x1f3->0x33->0x1f1 (R0=1,R5=0,nRules=1). E0876 table: libmprctrl.so@0x460f8 (DmmAccess::UnitTypeTableSelect t_unitTypeConvertList)."
     },
     {
       "id": "dmm-unit-0x8101d",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x8101d",
       "extents": [
@@ -510,14 +529,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0876"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x8101d (extent id(s) 0x9c).",
-      "note": "Config E0870: 0x9c->0x33->0x1f1 (R0=1,R5=0,nRules=1)."
+      "note": "Config E0870: 0x9c->0x33->0x1f1 (R0=1,R5=0,nRules=1). E0876 table: libmprctrl.so@0x45e34 (DmmAccess::UnitTypeTableSelect t_unitTypeConvertList)."
     },
     {
       "id": "dmm-unit-0x82d0c",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x82d0c",
       "extents": [
@@ -525,10 +545,11 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0876"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x82d0c (extent id(s) 0x9d).",
-      "note": "Config E0870: 0x9d->0x33->0x1f1 (R0=1,R5=0,nRules=1)."
+      "note": "Config E0870: 0x9d->0x33->0x1f1 (R0=1,R5=0,nRules=1). E0876 consumer: libInfraCacheMgr.so@0x14b08 Canvas::GetCanvasInfo/CreateCanvas."
     },
     {
       "id": "dmm-unit-0x8372f",
@@ -580,7 +601,7 @@
     },
     {
       "id": "dmm-unit-0x81227",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x81227",
       "extents": [
@@ -588,10 +609,11 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0876"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x81227 (extent id(s) 0xa1).",
-      "note": "Config E0870: 0xa1->0x3->0x1d->0x41d->... (R0=1,R5=0,nRules=1)."
+      "note": "Config E0870: 0xa1->0x3->0x1d->0x41d->... (R0=1,R5=0,nRules=1). E0876 table: libmprctrl.so@0x460b0 (DmmAccess::UnitTypeTableSelect t_unitTypeConvertList)."
     },
     {
       "id": "dmm-unit-0x81228",
@@ -625,7 +647,7 @@
     },
     {
       "id": "dmm-unit-0x8122a",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x8122a",
       "extents": [
@@ -633,14 +655,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0876"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x8122a (extent id(s) 0xa4).",
-      "note": "Config E0870: 0xa4->0x2->0x1c->0x41d->... (R0=1,R5=0,nRules=1)."
+      "note": "Config E0870: 0xa4->0x2->0x1c->0x41d->... (R0=1,R5=0,nRules=1). E0876 table: libmprctrl.so@0x464e8 (DmmAccess::UnitTypeTableSelect t_unitTypeConvertList)."
     },
     {
       "id": "dmm-unit-0x8122b",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x8122b",
       "extents": [
@@ -648,10 +671,11 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0876"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x8122b (extent id(s) 0xa5).",
-      "note": "Config E0870: 0xa5->0x2->0x1c->0x41d->... (R0=1,R5=0,nRules=1)."
+      "note": "Config E0870: 0xa5->0x2->0x1c->0x41d->... (R0=1,R5=0,nRules=1). E0876 table: libmprctrl.so@0x45f3c (DmmAccess::UnitTypeTableSelect t_unitTypeConvertList)."
     },
     {
       "id": "dmm-unit-0x8122c",
@@ -670,7 +694,7 @@
     },
     {
       "id": "dmm-unit-0x8125b",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x8125b",
       "extents": [
@@ -678,14 +702,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0876"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x8125b (extent id(s) 0xa8).",
-      "note": "Config E0870: 0xa8->0x3->0x1d->0x41d->... (R0=1,R5=0,nRules=1)."
+      "note": "Config E0870: 0xa8->0x3->0x1d->0x41d->... (R0=1,R5=0,nRules=1). E0876 table: libmprctrl.so@0x45e64 (DmmAccess::UnitTypeTableSelect t_unitTypeConvertList)."
     },
     {
       "id": "dmm-unit-0x8120c",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x8120c",
       "extents": [
@@ -693,10 +718,11 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0876"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x8120c (extent id(s) 0xa9).",
-      "note": "Config E0870: 0xa9->0x2->0x1c->0x41d->... (R0=1,R5=0,nRules=1)."
+      "note": "Config E0870: 0xa9->0x2->0x1c->0x41d->... (R0=1,R5=0,nRules=1). E0876 table: libmprctrl.so@0x461b8 (DmmAccess::UnitTypeTableSelect t_unitTypeConvertList)."
     },
     {
       "id": "dmm-unit-0x80561",
@@ -716,7 +742,7 @@
     },
     {
       "id": "dmm-unit-0x81123",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x81123",
       "extents": [
@@ -726,14 +752,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0876"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x81123 (extent id(s) 0xae, 0xae, 0xae).",
-      "note": "Config E0870: 0xae->0x2->0x1c->0x41d->... (R0=1,R5=0,nRules=1)."
+      "note": "Config E0870: 0xae->0x2->0x1c->0x41d->... (R0=1,R5=0,nRules=1). E0876 table: libmprctrl.so@0x46104 (DmmAccess::UnitTypeTableSelect t_unitTypeConvertList)."
     },
     {
       "id": "dmm-unit-0x81120",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x81120",
       "extents": [
@@ -742,14 +769,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0876"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x81120 (extent id(s) 0xb0, 0xb0).",
-      "note": "Config E0870: 0xb0->0x2->0x1c->0x41d->... (R0=1,R5=0,nRules=1)."
+      "note": "Config E0870: 0xb0->0x2->0x1c->0x41d->... (R0=1,R5=0,nRules=1). E0876 table: libmprctrl.so@0x4608c (DmmAccess::UnitTypeTableSelect t_unitTypeConvertList)."
     },
     {
       "id": "dmm-unit-0x8111e",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x8111e",
       "extents": [
@@ -757,14 +785,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0876"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x8111e (extent id(s) 0xb5).",
-      "note": "Config E0870: 0xb5->0x26e->0x31->0x3be->... (R0=1,R5=1,nRules=64)."
+      "note": "Config E0870: 0xb5->0x26e->0x31->0x3be->... (R0=1,R5=1,nRules=64). E0876 table: libmprctrl.so@0x45f30 (DmmAccess::UnitTypeTableSelect t_unitTypeConvertList)."
     },
     {
       "id": "dmm-unit-0x81159",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x81159",
       "extents": [
@@ -772,14 +801,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0876"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x81159 (extent id(s) 0xb6).",
-      "note": "Config E0870: 0xb6->0x26e->0x31->0x3be->... (R0=1,R5=1,nRules=64)."
+      "note": "Config E0870: 0xb6->0x26e->0x31->0x3be->... (R0=1,R5=1,nRules=64). E0876 table: libmprctrl.so@0x460c8 (DmmAccess::UnitTypeTableSelect t_unitTypeConvertList)."
     },
     {
       "id": "dmm-unit-0x8111f",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x8111f",
       "extents": [
@@ -792,14 +822,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0876"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x8111f (extent id(s) 0xb8, 0xb8, 0xb8, 0xb8, 0xb8, 0xb8).",
-      "note": "Config E0870: 0xb8->0x26e->0x31->0x3be->... (R0=1,R5=1,nRules=64)."
+      "note": "Config E0870: 0xb8->0x26e->0x31->0x3be->... (R0=1,R5=1,nRules=64). E0876 table: libmprctrl.so@0x46398 (DmmAccess::UnitTypeTableSelect t_unitTypeConvertList)."
     },
     {
       "id": "dmm-unit-0x80f1a",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x80f1a",
       "extents": [
@@ -807,14 +838,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0876"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x80f1a (extent id(s) 0xb9).",
-      "note": "Config E0870: 0xb9->0x26e->0x31->0x3be->... (R0=1,R5=1,nRules=64)."
+      "note": "Config E0870: 0xb9->0x26e->0x31->0x3be->... (R0=1,R5=1,nRules=64). E0876 table: libmprctrl.so@0x461c4 (DmmAccess::UnitTypeTableSelect t_unitTypeConvertList)."
     },
     {
       "id": "dmm-unit-0x80f1c",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x80f1c",
       "extents": [
@@ -822,14 +854,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0876"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x80f1c (extent id(s) 0xba).",
-      "note": "Config E0870: 0xba->0x26e->0x31->0x3be->... (R0=1,R5=1,nRules=64)."
+      "note": "Config E0870: 0xba->0x26e->0x31->0x3be->... (R0=1,R5=1,nRules=64). E0876 table: libmprctrl.so@0x45f24 (DmmAccess::UnitTypeTableSelect t_unitTypeConvertList)."
     },
     {
       "id": "dmm-unit-0x80f1b",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x80f1b",
       "extents": [
@@ -837,14 +870,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0876"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x80f1b (extent id(s) 0xbb).",
-      "note": "Config E0870: 0xbb->0x26e->0x31->0x3be->... (R0=1,R5=1,nRules=64)."
+      "note": "Config E0870: 0xbb->0x26e->0x31->0x3be->... (R0=1,R5=1,nRules=64). E0876 table: libmprctrl.so@0x45f18 (DmmAccess::UnitTypeTableSelect t_unitTypeConvertList)."
     },
     {
       "id": "dmm-unit-0x80f1d",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x80f1d",
       "extents": [
@@ -852,10 +886,11 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0876"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x80f1d (extent id(s) 0xbc).",
-      "note": "Config E0870: 0xbc->0x26e->0x31->0x3be->... (R0=1,R5=1,nRules=64)."
+      "note": "Config E0870: 0xbc->0x26e->0x31->0x3be->... (R0=1,R5=1,nRules=64). E0876 table: libmprctrl.so@0x45e28 (DmmAccess::UnitTypeTableSelect t_unitTypeConvertList)."
     },
     {
       "id": "dmm-unit-0x1c3b00",
@@ -1294,7 +1329,7 @@
     },
     {
       "id": "dmm-unit-0xe1800",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0xe1800",
       "extents": [
@@ -1302,10 +1337,11 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0876"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0xe1800 (extent id(s) 0xe3).",
-      "note": "Config E0870: 0xe3->0x263->0x44c->0x33->... (R0=1,R5=1,nRules=8)."
+      "note": "Config E0870: 0xe3->0x263->0x44c->0x33->... (R0=1,R5=1,nRules=8). E0876 consumer: av-cam.bin@0x638a9328 -> 0x63940be4 in 0x638a9310 (2 static site(s))."
     },
     {
       "id": "dmm-unit-0xe0b00",
@@ -1403,7 +1439,7 @@
     },
     {
       "id": "dmm-unit-0x50504",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x50504",
       "extents": [
@@ -1411,14 +1447,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0876"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x50504 (extent id(s) 0xeb).",
-      "note": "Config E0870: 0xeb->0x264->0x263->0x44c->... (R0=1,R5=1,nRules=8)."
+      "note": "Config E0870: 0xeb->0x264->0x263->0x44c->... (R0=1,R5=1,nRules=8). E0876 consumer: av-cam.bin@0x638b6f92 switch(unit_type)."
     },
     {
       "id": "dmm-unit-0x50505",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x50505",
       "extents": [
@@ -1426,14 +1463,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0876"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x50505 (extent id(s) 0xec).",
-      "note": "Config E0870: 0xec->0x264->0x263->0x44c->... (R0=1,R5=1,nRules=8)."
+      "note": "Config E0870: 0xec->0x264->0x263->0x44c->... (R0=1,R5=1,nRules=8). E0876 consumer: av-cam.bin@0x63947cca -> 0x63940284 in 0x63947c58 (2 static site(s))."
     },
     {
       "id": "dmm-unit-0x50b3f",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x50b3f",
       "extents": [
@@ -1441,10 +1479,11 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0876"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x50b3f (extent id(s) 0xed).",
-      "note": "Config E0870: 0xed->0x264->0x263->0x44c->... (R0=1,R5=1,nRules=8)."
+      "note": "Config E0870: 0xed->0x264->0x263->0x44c->... (R0=1,R5=1,nRules=8). E0876 table: av-cam.bin@0x63e2e898 (unit_type+size table 0x63e2e88c..0x63e2e8d4)."
     },
     {
       "id": "dmm-unit-0x50b58",
@@ -1478,7 +1517,7 @@
     },
     {
       "id": "dmm-unit-0x50b0b",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x50b0b",
       "extents": [
@@ -1486,14 +1525,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0876"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x50b0b (extent id(s) 0xf2).",
-      "note": "Config E0870: 0xf2->0x200->0x33->0x1f1 (R0=1,R5=1,nRules=8)."
+      "note": "Config E0870: 0xf2->0x200->0x33->0x1f1 (R0=1,R5=1,nRules=8). E0876 consumer: av-cam.bin@0x635cd792 -> 0x638e7830 in 0x635cd708 (17 static site(s))."
     },
     {
       "id": "dmm-unit-0x50b0c",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x50b0c",
       "extents": [
@@ -1501,14 +1541,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0876"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x50b0c (extent id(s) 0xf3).",
-      "note": "Config E0870: 0xf3->0x200->0x33->0x1f1 (R0=1,R5=1,nRules=8)."
+      "note": "Config E0870: 0xf3->0x200->0x33->0x1f1 (R0=1,R5=1,nRules=8). E0876 consumer: av-cam.bin@0x638c8dc8 -> 0x638e7830 in 0x638c8d24 (7 static site(s))."
     },
     {
       "id": "dmm-unit-0x50b2e",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x50b2e",
       "extents": [
@@ -1516,14 +1557,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0876"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x50b2e (extent id(s) 0xf4).",
-      "note": "Config E0870: 0xf4->0x201->0x33->0x1f1 (R0=1,R5=1,nRules=8)."
+      "note": "Config E0870: 0xf4->0x201->0x33->0x1f1 (R0=1,R5=1,nRules=8). E0876 consumer: av-cam.bin@0x638d6e66 -> 0x638e7830 in 0x638d6e30 (3 static site(s))."
     },
     {
       "id": "dmm-unit-0x190800",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x190800",
       "extents": [
@@ -1531,10 +1573,11 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0876"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x190800 (extent id(s) 0xf6).",
-      "note": "Config E0870: 0xf6->0x1ff->0x33->0x1f1 (R0=0,R5=1,nRules=7)."
+      "note": "Config E0870: 0xf6->0x1ff->0x33->0x1f1 (R0=0,R5=1,nRules=7). E0876 consumer: lib/libInfraMscServer.so@0x6c14 _ZN17MassStorageServer22UsbSyncAllocPhysBufferEtjPtPjS1_ (3 static site(s))."
     },
     {
       "id": "dmm-unit-0x13290e",
@@ -1673,7 +1716,7 @@
     },
     {
       "id": "dmm-unit-0x5056e",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x5056e",
       "extents": [
@@ -1681,14 +1724,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0876"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x5056e (extent id(s) 0x124).",
-      "note": "Config E0870: 0x124->0x33->0x1f1 (R0=1,R5=1,nRules=64)."
+      "note": "Config E0870: 0x124->0x33->0x1f1 (R0=1,R5=1,nRules=64). E0876 consumer: av-cam.bin@0x6383e94a -> 0x63940284 in 0x6383e8f2 (1 static site(s))."
     },
     {
       "id": "dmm-unit-0x32217",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x32217",
       "extents": [
@@ -1696,10 +1740,11 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0876"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x32217 (extent id(s) 0x125).",
-      "note": "Config E0870: 0x125->0x33->0x1f1 (R0=1,R5=1,nRules=64)."
+      "note": "Config E0870: 0x125->0x33->0x1f1 (R0=1,R5=1,nRules=64). E0876 consumer: av-cam.bin@0x63765462 -> 0x63940be4 in 0x63765450 (1 static site(s))."
     },
     {
       "id": "dmm-unit-0x20221c",
@@ -1719,7 +1764,7 @@
     },
     {
       "id": "dmm-unit-0x20221d",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x20221d",
       "extents": [
@@ -1727,10 +1772,11 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0876"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x20221d (extent id(s) 0x128).",
-      "note": "Config E0870: 0x128->0x33->0x1f1 (R0=1,R5=1,nRules=64)."
+      "note": "Config E0870: 0x128->0x33->0x1f1 (R0=1,R5=1,nRules=64). E0876 consumer: av-cam.bin@0x6390ec76 -> 0x63940be4 in 0x6390e6b8 (6 static site(s))."
     },
     {
       "id": "dmm-unit-0x214e17",
@@ -1749,7 +1795,7 @@
     },
     {
       "id": "dmm-unit-0x170571",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x170571",
       "extents": [
@@ -1757,14 +1803,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0876"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x170571 (extent id(s) 0x12a).",
-      "note": "Config E0870: 0x12a->0x33->0x1f1 (R0=1,R5=1,nRules=64)."
+      "note": "Config E0870: 0x12a->0x33->0x1f1 (R0=1,R5=1,nRules=64). E0876 consumer: av-cam.bin@0x637a3a8e -> 0x63940284 in 0x637a3a74 (1 static site(s))."
     },
     {
       "id": "dmm-unit-0x80170572",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x80170572",
       "extents": [
@@ -1772,14 +1819,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0876"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x80170572 (extent id(s) 0x12b).",
-      "note": "Config E0870: 0x12b->0x33->0x1f1 (R0=1,R5=1,nRules=64)."
+      "note": "Config E0870: 0x12b->0x33->0x1f1 (R0=1,R5=1,nRules=64). E0876 consumer: av-cam.bin@0x637a3ac0 -> 0x63940284 in 0x637a3a74 (1 static site(s))."
     },
     {
       "id": "dmm-unit-0x80203264",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x80203264",
       "extents": [
@@ -1787,10 +1835,11 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0876"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x80203264 (extent id(s) 0x12d).",
-      "note": "Config E0870: 0x12d->0x40->0x2f->0x1ef->... (R0=1,R5=1,nRules=8)."
+      "note": "Config E0870: 0x12d->0x40->0x2f->0x1ef->... (R0=1,R5=1,nRules=8). E0876 consumer: av-cam.bin@0x63752606 -> 0x63940284 in 0x637525d8 (1 static site(s))."
     },
     {
       "id": "dmm-unit-0x50d73",
@@ -1930,7 +1979,7 @@
     },
     {
       "id": "dmm-unit-0x220b2e",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x220b2e",
       "extents": [
@@ -1938,14 +1987,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0876"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x220b2e (extent id(s) 0x13d).",
-      "note": "Config E0870: 0x13d->0x2c->0x2cf (R0=1,R5=1,nRules=64)."
+      "note": "Config E0870: 0x13d->0x2c->0x2cf (R0=1,R5=1,nRules=64). E0876 table: libObj.so@0xe42148 (.rodata)."
     },
     {
       "id": "dmm-unit-0x25416",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x25416",
       "extents": [
@@ -1953,10 +2003,11 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0876"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x25416 (extent id(s) 0x13e).",
-      "note": "Config E0870: 0x13e->0x2c->0x2cf (R0=1,R5=1,nRules=64)."
+      "note": "Config E0870: 0x13e->0x2c->0x2cf (R0=1,R5=1,nRules=64). E0876 consumer: av-cam.bin@0x637654c0 -> 0x63940be4 in 0x63765450 (1 static site(s))."
     },
     {
       "id": "dmm-unit-0x155502",
@@ -2021,7 +2072,7 @@
     },
     {
       "id": "dmm-unit-0x82d7e",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x82d7e",
       "extents": [
@@ -2029,10 +2080,11 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0876"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x82d7e (extent id(s) 0x145).",
-      "note": "Config E0870: 0x145->0x569->0x27->0x3fb->... (R0=1,R5=1,nRules=64)."
+      "note": "Config E0870: 0x145->0x569->0x27->0x3fb->... (R0=1,R5=1,nRules=64). E0876 consumer: libInfraCacheMgr.so@0x14b0e Canvas::GetCanvasInfo/CreateCanvas."
     },
     {
       "id": "dmm-unit-0x55416",
@@ -2142,7 +2194,7 @@
     },
     {
       "id": "dmm-unit-0x121",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x121",
       "extents": [
@@ -2150,14 +2202,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0876"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x121 (extent id(s) 0x15f).",
-      "note": "Config E0870: 0x15f->0x18->0x3a->0x335->... (R0=1,R5=1,nRules=64)."
+      "note": "Config E0870: 0x15f->0x18->0x3a->0x335->... (R0=1,R5=1,nRules=64). E0876 consumer: av-cam.bin@0x635cd4aa -> 0x638e7830 in 0x635cd450 (1 static site(s))."
     },
     {
       "id": "dmm-unit-0x125",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x125",
       "extents": [
@@ -2165,10 +2218,11 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0876"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x125 (extent id(s) 0x163).",
-      "note": "Config E0870: 0x163->0x3d->0x30->0x3be->... (R0=1,R5=1,nRules=64)."
+      "note": "Config E0870: 0x163->0x3d->0x30->0x3be->... (R0=1,R5=1,nRules=64). E0876 consumer: av-cam.bin@0x638b6f92 switch(unit_type)."
     },
     {
       "id": "dmm-unit-0x126",
@@ -2217,7 +2271,7 @@
     },
     {
       "id": "dmm-unit-0x12e",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x12e",
       "extents": [
@@ -2225,14 +2279,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0876"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x12e (extent id(s) 0x16c).",
-      "note": "Config E0870: 0x16c->0x45b->0x45a (R0=1,R5=1,nRules=64)."
+      "note": "Config E0870: 0x16c->0x45b->0x45a (R0=1,R5=1,nRules=64). E0876 consumer: av-cam.bin@0x635cd550 -> 0x638e7830 in 0x635cd450 (1 static site(s))."
     },
     {
       "id": "dmm-unit-0x130",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x130",
       "extents": [
@@ -2240,14 +2295,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0876"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x130 (extent id(s) 0x16e).",
-      "note": "Config E0870: 0x16e->0x45b->0x45a (R0=1,R5=1,nRules=64)."
+      "note": "Config E0870: 0x16e->0x45b->0x45a (R0=1,R5=1,nRules=64). E0876 consumer: av-cam.bin@0x638d2d5a -> 0x638e7830 in 0x638d2d0c (1 static site(s))."
     },
     {
       "id": "dmm-unit-0x131",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x131",
       "extents": [
@@ -2255,10 +2311,11 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0876"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x131 (extent id(s) 0x16f).",
-      "note": "Config E0870: 0x16f->0x45b->0x45a (R0=1,R5=1,nRules=64)."
+      "note": "Config E0870: 0x16f->0x45b->0x45a (R0=1,R5=1,nRules=64). E0876 consumer: av-cam.bin@0x638d2d46 -> 0x638e7830 in 0x638d2d0c (1 static site(s))."
     },
     {
       "id": "dmm-unit-0x132",
@@ -2413,7 +2470,7 @@
     },
     {
       "id": "dmm-unit-0x155",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x155",
       "extents": [
@@ -2421,10 +2478,11 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0876"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x155 (extent id(s) 0x193).",
-      "note": "Config E0870: 0x193->0x33->0x1f1 (R0=0,R5=0,nRules=2)."
+      "note": "Config E0870: 0x193->0x33->0x1f1 (R0=0,R5=0,nRules=2). E0876 consumer: av-cam.bin@0x638af7b0 -> 0x63d3681a in 0x638af6d2 (1 static site(s))."
     },
     {
       "id": "dmm-unit-0x156",
@@ -2458,7 +2516,7 @@
     },
     {
       "id": "dmm-unit-0x158",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x158",
       "extents": [
@@ -2466,10 +2524,11 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0876"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x158 (extent id(s) 0x196).",
-      "note": "Config E0870: 0x196->0x33->0x1f1 (R0=1,R5=0,nRules=1)."
+      "note": "Config E0870: 0x196->0x33->0x1f1 (R0=1,R5=0,nRules=1). E0876 table: libmprctrl.so@0x45ff0 (DmmAccess::UnitTypeTableSelect t_unitTypeConvertList)."
     },
     {
       "id": "dmm-unit-0x159",
@@ -2503,7 +2562,7 @@
     },
     {
       "id": "dmm-unit-0x15b",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x15b",
       "extents": [
@@ -2511,10 +2570,11 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0876"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x15b (extent id(s) 0x199).",
-      "note": "Config E0870: 0x199->0x33->0x1f1 (R0=1,R5=0,nRules=1)."
+      "note": "Config E0870: 0x199->0x33->0x1f1 (R0=1,R5=0,nRules=1). E0876 consumer: lib/libInfraFsys.so@0x29cac mcmn_dmm_alloc (1 static site(s))."
     },
     {
       "id": "dmm-unit-0x160",
@@ -2548,7 +2608,7 @@
     },
     {
       "id": "dmm-unit-0x166",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x166",
       "extents": [
@@ -2556,14 +2616,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0876"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x166 (extent id(s) 0x1a4).",
-      "note": "Config E0870: 0x1a4->0x33->0x1f1 (R0=0,R5=1,nRules=7)."
+      "note": "Config E0870: 0x1a4->0x33->0x1f1 (R0=0,R5=1,nRules=7). E0876 consumer: av-cam.bin@0x63d3493a -> 0x63d36734 in 0x63d3492c (1 static site(s))."
     },
     {
       "id": "dmm-unit-0x167",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x167",
       "extents": [
@@ -2571,10 +2632,11 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0876"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x167 (extent id(s) 0x1a5).",
-      "note": "Config E0870: 0x1a5->0x33->0x1f1 (R0=0,R5=1,nRules=7)."
+      "note": "Config E0870: 0x1a5->0x33->0x1f1 (R0=0,R5=1,nRules=7). E0876 consumer: av-cam.bin@0x638d7712 -> 0x63d3681a in 0x638d76e4 (1 static site(s))."
     },
     {
       "id": "dmm-unit-0x17b",
@@ -2608,7 +2670,7 @@
     },
     {
       "id": "dmm-unit-0x17d",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x17d",
       "extents": [
@@ -2616,10 +2678,11 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0876"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x17d (extent id(s) 0x1bb).",
-      "note": "Config E0870: 0x1bb->0x4ec (R0=1,R5=1,nRules=64)."
+      "note": "Config E0870: 0x1bb->0x4ec (R0=1,R5=1,nRules=64). E0876 consumer: av-cam.bin@0x638d411e -> 0x638e7830 in 0x638d40d0 (5 static site(s))."
     },
     {
       "id": "dmm-unit-0x17e",
@@ -2698,7 +2761,7 @@
     },
     {
       "id": "dmm-unit-0x189",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x189",
       "extents": [
@@ -2709,10 +2772,11 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0876"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x189 (extent id(s) 0x1c7, 0x1c7, 0x1c7, 0x1c7).",
-      "note": "Config E0870: 0x1c7->0x33->0x1f1 (R0=1,R5=0,nRules=1)."
+      "note": "Config E0870: 0x1c7->0x33->0x1f1 (R0=1,R5=0,nRules=1). E0876 table: libmprctrl.so@0x463a4 (DmmAccess::UnitTypeTableSelect t_unitTypeConvertList)."
     },
     {
       "id": "dmm-unit-0x18a",
@@ -2746,7 +2810,7 @@
     },
     {
       "id": "dmm-unit-0x195",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x195",
       "extents": [
@@ -2754,10 +2818,11 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0876"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x195 (extent id(s) 0x1d3).",
-      "note": "Config E0870: 0x1d3->0x33->0x1f1 (R0=0,R5=1,nRules=7)."
+      "note": "Config E0870: 0x1d3->0x33->0x1f1 (R0=0,R5=1,nRules=7). E0876 consumer: av-cam.bin@0x638d92d4 -> 0x638e7830 in 0x638d9258 (1 static site(s))."
     },
     {
       "id": "dmm-unit-0x196",
@@ -2776,7 +2841,7 @@
     },
     {
       "id": "dmm-unit-0x1a3",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x1a3",
       "extents": [
@@ -2784,14 +2849,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0876"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x1a3 (extent id(s) 0x1e1).",
-      "note": "Config E0870: 0x1e1->0x45d->0x17->0x3a->... (R0=1,R5=1,nRules=64)."
+      "note": "Config E0870: 0x1e1->0x45d->0x17->0x3a->... (R0=1,R5=1,nRules=64). E0876 table: libmprctrl.so@0x46428 (DmmAccess::UnitTypeTableSelect t_unitTypeConvertList)."
     },
     {
       "id": "dmm-unit-0x1a4",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x1a4",
       "extents": [
@@ -2799,10 +2865,11 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0876"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x1a4 (extent id(s) 0x1e2).",
-      "note": "Config E0870: 0x1e2->0x33->0x1f1 (R0=1,R5=0,nRules=1)."
+      "note": "Config E0870: 0x1e2->0x33->0x1f1 (R0=1,R5=0,nRules=1). E0876 table: libmprctrl.so@0x46440 (DmmAccess::UnitTypeTableSelect t_unitTypeConvertList)."
     },
     {
       "id": "dmm-unit-0x1a5",
@@ -2958,7 +3025,7 @@
     },
     {
       "id": "dmm-unit-0x1be",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x1be",
       "extents": [
@@ -2966,14 +3033,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0876"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x1be (extent id(s) 0x208).",
-      "note": "Config E0870: 0x208->0x33->0x1f1 (R0=1,R5=0,nRules=1)."
+      "note": "Config E0870: 0x208->0x33->0x1f1 (R0=1,R5=0,nRules=1). E0876 table: libmprctrl.so@0x46a08 (DmmAccess::UnitTypeTableSelect t_unitTypeConvertList)."
     },
     {
       "id": "dmm-unit-0x1bf",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x1bf",
       "extents": [
@@ -2981,10 +3049,11 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0876"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x1bf (extent id(s) 0x209).",
-      "note": "Config E0870: 0x209->0x33->0x1f1 (R0=1,R5=1,nRules=6)."
+      "note": "Config E0870: 0x209->0x33->0x1f1 (R0=1,R5=1,nRules=6). E0876 table: libmprctrl.so@0x46a14 (DmmAccess::UnitTypeTableSelect t_unitTypeConvertList)."
     },
     {
       "id": "dmm-unit-0x1c0",
@@ -3033,7 +3102,7 @@
     },
     {
       "id": "dmm-unit-0x1c3",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x1c3",
       "extents": [
@@ -3041,10 +3110,11 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0876"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x1c3 (extent id(s) 0x20d).",
-      "note": "Config E0870: 0x20d->0x2af->0x3a6 (R0=1,R5=1,nRules=64)."
+      "note": "Config E0870: 0x20d->0x2af->0x3a6 (R0=1,R5=1,nRules=64). E0876 consumer: av-cam.bin@0x638c6c28 -> 0x638e7830 in 0x638c6b18 (3 static site(s))."
     },
     {
       "id": "dmm-unit-0x1d9",
@@ -3139,7 +3209,7 @@
     },
     {
       "id": "dmm-unit-0x1df",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x1df",
       "extents": [
@@ -3147,14 +3217,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0876"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x1df (extent id(s) 0x229).",
-      "note": "Config E0870: 0x229->0x40->0x2f->0x1ef->... (R0=1,R5=1,nRules=8)."
+      "note": "Config E0870: 0x229->0x40->0x2f->0x1ef->... (R0=1,R5=1,nRules=8). E0876 consumer: av-cam.bin@0x638c6b3e -> 0x638e7830 in 0x638c6b18 (3 static site(s))."
     },
     {
       "id": "dmm-unit-0x1e0",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x1e0",
       "extents": [
@@ -3162,10 +3233,11 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0876"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x1e0 (extent id(s) 0x22a).",
-      "note": "Config E0870: 0x22a->0x2f->0x1ef->0x2cf (R0=1,R5=0,nRules=1)."
+      "note": "Config E0870: 0x22a->0x2f->0x1ef->0x2cf (R0=1,R5=0,nRules=1). E0876 consumer: av-cam.bin@0x638d3606 -> 0x638e7830 in 0x638d34f4 (1 static site(s))."
     },
     {
       "id": "dmm-unit-0x1e1",
@@ -3185,7 +3257,7 @@
     },
     {
       "id": "dmm-unit-0x1e5",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x1e5",
       "extents": [
@@ -3193,14 +3265,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0876"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x1e5 (extent id(s) 0x23c).",
-      "note": "Config E0870: 0x23c->0x1d->0x41d->0x4ec (R0=1,R5=1,nRules=64)."
+      "note": "Config E0870: 0x23c->0x1d->0x41d->0x4ec (R0=1,R5=1,nRules=64). E0876 consumer: av-cam.bin@0x638d7e9e -> 0x638e7830 in 0x638d7e78 (2 static site(s))."
     },
     {
       "id": "dmm-unit-0x1e6",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x1e6",
       "extents": [
@@ -3208,10 +3281,11 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0876"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x1e6 (extent id(s) 0x23d).",
-      "note": "Config E0870: 0x23d->0x1d->0x41d->0x4ec (R0=1,R5=1,nRules=64)."
+      "note": "Config E0870: 0x23d->0x1d->0x41d->0x4ec (R0=1,R5=1,nRules=64). E0876 consumer: av-cam.bin@0x638d8466 -> 0x638e7830 in 0x638d83e8 (1 static site(s))."
     },
     {
       "id": "dmm-unit-0x1e7",
@@ -3837,7 +3911,7 @@
     },
     {
       "id": "dmm-unit-0x210",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x210",
       "extents": [
@@ -3845,14 +3919,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0876"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x210 (extent id(s) 0x28c).",
-      "note": "Config E0870: 0x28c->0x33->0x1f1 (R0=1,R5=1,nRules=64)."
+      "note": "Config E0870: 0x28c->0x33->0x1f1 (R0=1,R5=1,nRules=64). E0876 table: av-cam.bin@0x63e41a00 (unit_type array 0x63e419fc..0x63e41a24)."
     },
     {
       "id": "dmm-unit-0x211",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x211",
       "extents": [
@@ -3860,14 +3935,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0876"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x211 (extent id(s) 0x28d).",
-      "note": "Config E0870: 0x28d->0x33->0x1f1 (R0=1,R5=1,nRules=64)."
+      "note": "Config E0870: 0x28d->0x33->0x1f1 (R0=1,R5=1,nRules=64). E0876 table: av-cam.bin@0x63e41a04 (unit_type array 0x63e419fc..0x63e41a24)."
     },
     {
       "id": "dmm-unit-0x212",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x212",
       "extents": [
@@ -3875,14 +3951,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0876"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x212 (extent id(s) 0x28e).",
-      "note": "Config E0870: 0x28e->0x33->0x1f1 (R0=1,R5=1,nRules=64)."
+      "note": "Config E0870: 0x28e->0x33->0x1f1 (R0=1,R5=1,nRules=64). E0876 table: av-cam.bin@0x63e41a08 (unit_type array 0x63e419fc..0x63e41a24)."
     },
     {
       "id": "dmm-unit-0x213",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x213",
       "extents": [
@@ -3890,14 +3967,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0876"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x213 (extent id(s) 0x28f).",
-      "note": "Config E0870: 0x28f->0x33->0x1f1 (R0=1,R5=1,nRules=64)."
+      "note": "Config E0870: 0x28f->0x33->0x1f1 (R0=1,R5=1,nRules=64). E0876 table: av-cam.bin@0x63e41a0c (unit_type array 0x63e419fc..0x63e41a24)."
     },
     {
       "id": "dmm-unit-0x214",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x214",
       "extents": [
@@ -3905,14 +3983,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0876"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x214 (extent id(s) 0x290).",
-      "note": "Config E0870: 0x290->0x33->0x1f1 (R0=1,R5=1,nRules=64)."
+      "note": "Config E0870: 0x290->0x33->0x1f1 (R0=1,R5=1,nRules=64). E0876 table: av-cam.bin@0x63e41a10 (unit_type array 0x63e419fc..0x63e41a24)."
     },
     {
       "id": "dmm-unit-0x215",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x215",
       "extents": [
@@ -3920,14 +3999,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0876"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x215 (extent id(s) 0x291).",
-      "note": "Config E0870: 0x291->0x33->0x1f1 (R0=1,R5=1,nRules=64)."
+      "note": "Config E0870: 0x291->0x33->0x1f1 (R0=1,R5=1,nRules=64). E0876 table: av-cam.bin@0x63e41a14 (unit_type array 0x63e419fc..0x63e41a24)."
     },
     {
       "id": "dmm-unit-0x216",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x216",
       "extents": [
@@ -3935,10 +4015,11 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0876"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x216 (extent id(s) 0x292).",
-      "note": "Config E0870: 0x292->0x33->0x1f1 (R0=1,R5=1,nRules=64)."
+      "note": "Config E0870: 0x292->0x33->0x1f1 (R0=1,R5=1,nRules=64). E0876 table: av-cam.bin@0x63e41a18 (unit_type array 0x63e419fc..0x63e41a24)."
     },
     {
       "id": "dmm-unit-0x217",
@@ -4048,7 +4129,7 @@
     },
     {
       "id": "dmm-unit-0x229",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x229",
       "extents": [
@@ -4056,14 +4137,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0876"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x229 (extent id(s) 0x2a7).",
-      "note": "Config E0870: unresolved:{'extent': 679, 'missing': 679} (R0=0,R5=0,nRules=0)."
+      "note": "Config E0870: unresolved:{'extent': 679, 'missing': 679} (R0=0,R5=0,nRules=0). E0876 consumer: av-cam.bin@0x638b6f92 switch(unit_type)."
     },
     {
       "id": "dmm-unit-0x22b",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x22b",
       "extents": [
@@ -4071,10 +4153,11 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0876"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x22b (extent id(s) 0x2a9).",
-      "note": "Config E0870: 0x2a9->0x4ec (R0=1,R5=1,nRules=64)."
+      "note": "Config E0870: 0x2a9->0x4ec (R0=1,R5=1,nRules=64). E0876 consumer: av-cam.bin@0x638d8fe4 -> 0x638e7830 in 0x638d8fa8 (1 static site(s))."
     },
     {
       "id": "dmm-unit-0x22d",
@@ -4250,7 +4333,7 @@
     },
     {
       "id": "dmm-unit-0x23d",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x23d",
       "extents": [
@@ -4258,10 +4341,11 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0876"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x23d (extent id(s) 0x2d3).",
-      "note": "Config E0870: 0x2d3->0x1d->0x41d->0x4ec (R0=1,R5=1,nRules=64)."
+      "note": "Config E0870: 0x2d3->0x1d->0x41d->0x4ec (R0=1,R5=1,nRules=64). E0876 consumer: av-cam.bin@0x638cf2a6 -> 0x638e7830 in 0x638cf274 (1 static site(s))."
     },
     {
       "id": "dmm-unit-0x23e",
@@ -4341,7 +4425,7 @@
     },
     {
       "id": "dmm-unit-0x254",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x254",
       "extents": [
@@ -4349,10 +4433,11 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0876"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x254 (extent id(s) 0x2ef).",
-      "note": "Config E0870: unresolved:{'extent': 751, 'missing': 751} (R0=0,R5=0,nRules=0)."
+      "note": "Config E0870: unresolved:{'extent': 751, 'missing': 751} (R0=0,R5=0,nRules=0). E0876 consumer: av-cam.bin@0x638b6f92 switch(unit_type)."
     },
     {
       "id": "dmm-unit-0x256",
@@ -4581,7 +4666,7 @@
     },
     {
       "id": "dmm-unit-0x26f",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x26f",
       "extents": [
@@ -4589,10 +4674,11 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0876"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x26f (extent id(s) 0x329).",
-      "note": "Config E0870: 0x329->0x4ec (R0=1,R5=1,nRules=64)."
+      "note": "Config E0870: 0x329->0x4ec (R0=1,R5=1,nRules=64). E0876 consumer: av-cam.bin@0x638aeacc -> 0x63d3681a in 0x638aea84 (2 static site(s))."
     },
     {
       "id": "dmm-unit-0x270",
@@ -4704,7 +4790,7 @@
     },
     {
       "id": "dmm-unit-0x278",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x278",
       "extents": [
@@ -4712,10 +4798,11 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0876"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x278 (extent id(s) 0x336).",
-      "note": "Config E0870: 0x336->0x1b->0x3a->0x335->... (R0=1,R5=1,nRules=64)."
+      "note": "Config E0870: 0x336->0x1b->0x3a->0x335->... (R0=1,R5=1,nRules=64). E0876 consumer: av-cam.bin@0x6395a9b2 -> 0x63940dc8 in 0x6395a990 (1 static site(s))."
     },
     {
       "id": "dmm-unit-0x27e",
@@ -5085,7 +5172,7 @@
     },
     {
       "id": "dmm-unit-0x29a",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x29a",
       "extents": [
@@ -5093,10 +5180,11 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0876"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x29a (extent id(s) 0x395).",
-      "note": "Config E0870: 0x395->0x22->0x2ae->0x4ec (R0=1,R5=1,nRules=64)."
+      "note": "Config E0870: 0x395->0x22->0x2ae->0x4ec (R0=1,R5=1,nRules=64). E0876 consumer: av-cam.bin@0x638c202e -> 0x638e7830 in 0x638c2004 (2 static site(s))."
     },
     {
       "id": "dmm-unit-0x29b",
@@ -5163,7 +5251,7 @@
     },
     {
       "id": "dmm-unit-0x2a8",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x2a8",
       "extents": [
@@ -5171,14 +5259,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0876"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x2a8 (extent id(s) 0x3a3).",
-      "note": "Config E0870: 0x3a3->0x1d->0x41d->0x4ec (R0=1,R5=1,nRules=64)."
+      "note": "Config E0870: 0x3a3->0x1d->0x41d->0x4ec (R0=1,R5=1,nRules=64). E0876 consumer: av-cam.bin@0x638d32c0 -> 0x638e7830 in 0x638d31d4 (1 static site(s))."
     },
     {
       "id": "dmm-unit-0x2a9",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x2a9",
       "extents": [
@@ -5186,14 +5275,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0876"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x2a9 (extent id(s) 0x3a4).",
-      "note": "Config E0870: 0x3a4->0x2f->0x1ef->0x2cf (R0=1,R5=0,nRules=1)."
+      "note": "Config E0870: 0x3a4->0x2f->0x1ef->0x2cf (R0=1,R5=0,nRules=1). E0876 consumer: av-cam.bin@0x638d31f6 -> 0x638e7830 in 0x638d31d4 (1 static site(s))."
     },
     {
       "id": "dmm-unit-0x2aa",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x2aa",
       "extents": [
@@ -5201,14 +5291,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0876"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x2aa (extent id(s) 0x3a7).",
-      "note": "Config E0870: 0x3a7->0x22->0x2ae->0x4ec (R0=1,R5=1,nRules=64)."
+      "note": "Config E0870: 0x3a7->0x22->0x2ae->0x4ec (R0=1,R5=1,nRules=64). E0876 consumer: av-cam.bin@0x638c2d1a -> 0x638e7830 in 0x638c2cd0 (1 static site(s))."
     },
     {
       "id": "dmm-unit-0x2ab",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x2ab",
       "extents": [
@@ -5216,10 +5307,11 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0876"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x2ab (extent id(s) 0x3b3).",
-      "note": "Config E0870: 0x3b3->0x1d->0x41d->0x4ec (R0=1,R5=1,nRules=64)."
+      "note": "Config E0870: 0x3b3->0x1d->0x41d->0x4ec (R0=1,R5=1,nRules=64). E0876 consumer: av-cam.bin@0x638c6130 -> 0x638e7830 in 0x638c60fc (2 static site(s))."
     },
     {
       "id": "dmm-unit-0x2ac",
@@ -5238,7 +5330,7 @@
     },
     {
       "id": "dmm-unit-0x2ad",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x2ad",
       "extents": [
@@ -5246,10 +5338,11 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0876"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x2ad (extent id(s) 0x3b5).",
-      "note": "Config E0870: 0x3b5->0x1d->0x41d->0x4ec (R0=1,R5=1,nRules=64)."
+      "note": "Config E0870: 0x3b5->0x1d->0x41d->0x4ec (R0=1,R5=1,nRules=64). E0876 consumer: av-cam.bin@0x638c614a -> 0x638e7830 in 0x638c60fc (1 static site(s))."
     },
     {
       "id": "dmm-unit-0x2ae",
@@ -5361,7 +5454,7 @@
     },
     {
       "id": "dmm-unit-0x2b7",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x2b7",
       "extents": [
@@ -5369,10 +5462,11 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0876"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x2b7 (extent id(s) 0x3c5).",
-      "note": "Config E0870: 0x3c5->0x33->0x1f1 (R0=0,R5=1,nRules=7)."
+      "note": "Config E0870: 0x3c5->0x33->0x1f1 (R0=0,R5=1,nRules=7). E0876 consumer: av-cam.bin@0x63d33a0e -> 0x638e67a4 in 0x63d339c6 (1 static site(s))."
     },
     {
       "id": "dmm-unit-0x2b9",
@@ -5421,7 +5515,7 @@
     },
     {
       "id": "dmm-unit-0x2bc",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x2bc",
       "extents": [
@@ -5430,14 +5524,15 @@
       "evidence": [
         "E0035",
         "E0852",
-        "E0870"
+        "E0870",
+        "E0876"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x2bc (extent id(s) 0x3d1).",
-      "note": "E0852: Rule-0/Rule-5 eligible, extent 0x3d1 leaf configured at 251,658,240 B (240 MiB) climbing to root 0x14000000 (96 MiB) on ILCE-6400/ILCE-7M3/ZV-1."
+      "note": "E0852: Rule-0/Rule-5 eligible, extent 0x3d1 leaf configured at 251,658,240 B (240 MiB) climbing to root 0x14000000 (96 MiB) on ILCE-6400/ILCE-7M3/ZV-1. E0876 table: libmprctrl.so@0x45db0 (DmmAccess::UnitTypeTableSelect t_unitTypeConvertList)."
     },
     {
       "id": "dmm-unit-0x2bd",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x2bd",
       "extents": [
@@ -5445,14 +5540,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0876"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x2bd (extent id(s) 0x3d2).",
-      "note": "Config E0870: 0x3d2->0x33->0x1f1 (R0=1,R5=0,nRules=1)."
+      "note": "Config E0870: 0x3d2->0x33->0x1f1 (R0=1,R5=0,nRules=1). E0876 table: libmprctrl.so@0x45dbc (DmmAccess::UnitTypeTableSelect t_unitTypeConvertList)."
     },
     {
       "id": "dmm-unit-0x2be",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x2be",
       "extents": [
@@ -5460,14 +5556,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0876"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x2be (extent id(s) 0x3d3).",
-      "note": "Config E0870: 0x3d3->0x33->0x1f1 (R0=1,R5=0,nRules=1)."
+      "note": "Config E0870: 0x3d3->0x33->0x1f1 (R0=1,R5=0,nRules=1). E0876 table: libmprctrl.so@0x45eac (DmmAccess::UnitTypeTableSelect t_unitTypeConvertList)."
     },
     {
       "id": "dmm-unit-0x2bf",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x2bf",
       "extents": [
@@ -5475,14 +5572,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0876"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x2bf (extent id(s) 0x3d4).",
-      "note": "Config E0870: 0x3d4->0x2f2->0x34->0x3a6 (R0=1,R5=1,nRules=64)."
+      "note": "Config E0870: 0x3d4->0x2f2->0x34->0x3a6 (R0=1,R5=1,nRules=64). E0876 table: libmprctrl.so@0x4635c (DmmAccess::UnitTypeTableSelect t_unitTypeConvertList)."
     },
     {
       "id": "dmm-unit-0x2c0",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x2c0",
       "extents": [
@@ -5490,14 +5588,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0876"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x2c0 (extent id(s) 0x3d5).",
-      "note": "Config E0870: 0x3d5->0x33->0x1f1 (R0=1,R5=0,nRules=1)."
+      "note": "Config E0870: 0x3d5->0x33->0x1f1 (R0=1,R5=0,nRules=1). E0876 table: libmprctrl.so@0x46368 (DmmAccess::UnitTypeTableSelect t_unitTypeConvertList)."
     },
     {
       "id": "dmm-unit-0x2c1",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x2c1",
       "extents": [
@@ -5505,10 +5604,11 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0876"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x2c1 (extent id(s) 0x3d6).",
-      "note": "Config E0870: 0x3d6->0x2f->0x1ef->0x2cf (R0=1,R5=0,nRules=1)."
+      "note": "Config E0870: 0x3d6->0x2f->0x1ef->0x2cf (R0=1,R5=0,nRules=1). E0876 table: libmprctrl.so@0x46488 (DmmAccess::UnitTypeTableSelect t_unitTypeConvertList)."
     },
     {
       "id": "dmm-unit-0x2c3",
@@ -5542,7 +5642,7 @@
     },
     {
       "id": "dmm-unit-0x2c6",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x2c6",
       "extents": [
@@ -5550,10 +5650,11 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0876"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x2c6 (extent id(s) 0x3db).",
-      "note": "Config E0870: 0x3db->0x33->0x1f1 (R0=1,R5=0,nRules=1)."
+      "note": "Config E0870: 0x3db->0x33->0x1f1 (R0=1,R5=0,nRules=1). E0876 table: libmprctrl.so@0x45e40 (DmmAccess::UnitTypeTableSelect t_unitTypeConvertList)."
     },
     {
       "id": "dmm-unit-0x2c7",
@@ -6245,7 +6346,7 @@
     },
     {
       "id": "dmm-unit-0x2fa",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x2fa",
       "extents": [
@@ -6253,10 +6354,11 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0876"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x2fa (extent id(s) 0x423).",
-      "note": "Config E0870: 0x423->0x22->0x2ae->0x4ec (R0=1,R5=1,nRules=64)."
+      "note": "Config E0870: 0x423->0x22->0x2ae->0x4ec (R0=1,R5=1,nRules=64). E0876 consumer: av-cam.bin@0x637a2ce8 -> 0x63940284 in 0x637a2ccc (1 static site(s))."
     },
     {
       "id": "dmm-unit-0x303",
@@ -6350,7 +6452,7 @@
     },
     {
       "id": "dmm-unit-0x30000003",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x30000003",
       "extents": [
@@ -6358,14 +6460,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0876"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x30000003 (extent id(s) 0x43a).",
-      "note": "Config E0870: 0x43a->0x33->0x1f1 (R0=1,R5=0,nRules=1)."
+      "note": "Config E0870: 0x43a->0x33->0x1f1 (R0=1,R5=0,nRules=1). E0876 table: libmprctrl.so@0x45ee8 (DmmAccess::UnitTypeTableSelect t_unitTypeConvertList)."
     },
     {
       "id": "dmm-unit-0x30000004",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x30000004",
       "extents": [
@@ -6373,14 +6476,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0876"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x30000004 (extent id(s) 0x43b).",
-      "note": "Config E0870: 0x43b->0x33->0x1f1 (R0=1,R5=0,nRules=1)."
+      "note": "Config E0870: 0x43b->0x33->0x1f1 (R0=1,R5=0,nRules=1). E0876 table: libmprctrl.so@0x45ef4 (DmmAccess::UnitTypeTableSelect t_unitTypeConvertList)."
     },
     {
       "id": "dmm-unit-0x30000007",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x30000007",
       "extents": [
@@ -6388,10 +6492,11 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0876"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x30000007 (extent id(s) 0x43e).",
-      "note": "Config E0870: 0x43e->0x33->0x1f1 (R0=1,R5=0,nRules=1)."
+      "note": "Config E0870: 0x43e->0x33->0x1f1 (R0=1,R5=0,nRules=1). E0876 table: libmprctrl.so@0x45eb8 (DmmAccess::UnitTypeTableSelect t_unitTypeConvertList)."
     },
     {
       "id": "dmm-unit-0x30f",
@@ -6425,7 +6530,7 @@
     },
     {
       "id": "dmm-unit-0x311",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x311",
       "extents": [
@@ -6433,10 +6538,11 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0876"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x311 (extent id(s) 0x445).",
-      "note": "Config E0870: 0x445->0x33->0x1f1 (R0=1,R5=0,nRules=1)."
+      "note": "Config E0870: 0x445->0x33->0x1f1 (R0=1,R5=0,nRules=1). E0876 table: libmprctrl.so@0x45e10 (DmmAccess::UnitTypeTableSelect t_unitTypeConvertList)."
     },
     {
       "id": "dmm-unit-0x312",
@@ -6705,7 +6811,7 @@
     },
     {
       "id": "dmm-unit-0x321",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x321",
       "extents": [
@@ -6714,10 +6820,11 @@
       "evidence": [
         "E0035",
         "E0852",
-        "E0870"
+        "E0870",
+        "E0876"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x321 (extent id(s) 0x45c).",
-      "note": "E0852: Rule-0/Rule-5 eligible, extent 0x45c leaf configured at 251,658,240 B (240 MiB) on ILCE-6400/ILCE-7M3/ZV-1."
+      "note": "E0852: Rule-0/Rule-5 eligible, extent 0x45c leaf configured at 251,658,240 B (240 MiB) on ILCE-6400/ILCE-7M3/ZV-1. E0876 table: libmprctrl.so@0x45df8 (DmmAccess::UnitTypeTableSelect t_unitTypeConvertList)."
     },
     {
       "id": "dmm-unit-0x322",
@@ -6798,7 +6905,7 @@
     },
     {
       "id": "dmm-unit-0x328",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x328",
       "extents": [
@@ -6809,14 +6916,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0876"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x328 (extent id(s) 0x465, 0x465, 0x465, 0x465).",
-      "note": "Config E0870: 0x465->0x33->0x1f1 (R0=1,R5=0,nRules=1)."
+      "note": "Config E0870: 0x465->0x33->0x1f1 (R0=1,R5=0,nRules=1). E0876 table: libmprctrl.so@0x469cc (DmmAccess::UnitTypeTableSelect t_unitTypeConvertList)."
     },
     {
       "id": "dmm-unit-0x329",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x329",
       "extents": [
@@ -6827,10 +6935,11 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0876"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x329 (extent id(s) 0x466, 0x466, 0x466, 0x466).",
-      "note": "Config E0870: 0x466->0x33->0x1f1 (R0=1,R5=0,nRules=1)."
+      "note": "Config E0870: 0x466->0x33->0x1f1 (R0=1,R5=0,nRules=1). E0876 table: libmprctrl.so@0x45dc8 (DmmAccess::UnitTypeTableSelect t_unitTypeConvertList)."
     },
     {
       "id": "dmm-unit-0x32a",
@@ -6956,7 +7065,7 @@
     },
     {
       "id": "dmm-unit-0x336",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x336",
       "extents": [
@@ -6965,14 +7074,15 @@
       "evidence": [
         "E0035",
         "E0852",
-        "E0870"
+        "E0870",
+        "E0876"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x336 (extent id(s) 0x474).",
-      "note": "E0852: Rule-0/Rule-5 eligible, extent 0x474 leaf configured at 251,658,240 B (240 MiB) on ILCE-6400/ILCE-7M3/ZV-1."
+      "note": "E0852: Rule-0/Rule-5 eligible, extent 0x474 leaf configured at 251,658,240 B (240 MiB) on ILCE-6400/ILCE-7M3/ZV-1. E0876 table: libmprctrl.so@0x46320 (DmmAccess::UnitTypeTableSelect t_unitTypeConvertList)."
     },
     {
       "id": "dmm-unit-0x337",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x337",
       "extents": [
@@ -6980,10 +7090,11 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0876"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x337 (extent id(s) 0x475).",
-      "note": "Config E0870: 0x475->0x33->0x1f1 (R0=1,R5=0,nRules=1)."
+      "note": "Config E0870: 0x475->0x33->0x1f1 (R0=1,R5=0,nRules=1). E0876 table: libmprctrl.so@0x46338 (DmmAccess::UnitTypeTableSelect t_unitTypeConvertList)."
     },
     {
       "id": "dmm-unit-0x338",
@@ -7093,7 +7204,7 @@
     },
     {
       "id": "dmm-unit-0x342",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x342",
       "extents": [
@@ -7101,14 +7212,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0876"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x342 (extent id(s) 0x483).",
-      "note": "Config E0870: 0x483->0x45d->0x17->0x3a->... (R0=1,R5=1,nRules=64)."
+      "note": "Config E0870: 0x483->0x45d->0x17->0x3a->... (R0=1,R5=1,nRules=64). E0876 table: libmprctrl.so@0x463e0 (DmmAccess::UnitTypeTableSelect t_unitTypeConvertList)."
     },
     {
       "id": "dmm-unit-0x343",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x343",
       "extents": [
@@ -7116,10 +7228,11 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0876"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x343 (extent id(s) 0x484).",
-      "note": "Config E0870: 0x484->0x33->0x1f1 (R0=1,R5=0,nRules=1)."
+      "note": "Config E0870: 0x484->0x33->0x1f1 (R0=1,R5=0,nRules=1). E0876 table: libmprctrl.so@0x463f8 (DmmAccess::UnitTypeTableSelect t_unitTypeConvertList)."
     },
     {
       "id": "dmm-unit-0x344",
@@ -8312,7 +8425,7 @@
     },
     {
       "id": "dmm-unit-0x399",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x399",
       "extents": [
@@ -8320,14 +8433,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0876"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x399 (extent id(s) 0x4db).",
-      "note": "Config E0870: 0x4db->0x33->0x1f1 (R0=1,R5=0,nRules=1)."
+      "note": "Config E0870: 0x4db->0x33->0x1f1 (R0=1,R5=0,nRules=1). E0876 table: libmprctrl.so@0x465f0 (DmmAccess::UnitTypeTableSelect t_unitTypeConvertList)."
     },
     {
       "id": "dmm-unit-0x39a",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x39a",
       "extents": [
@@ -8335,14 +8449,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0876"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x39a (extent id(s) 0x4dc).",
-      "note": "Config E0870: 0x4dc->0x33->0x1f1 (R0=1,R5=0,nRules=1)."
+      "note": "Config E0870: 0x4dc->0x33->0x1f1 (R0=1,R5=0,nRules=1). E0876 table: libmprctrl.so@0x46800 (DmmAccess::UnitTypeTableSelect t_unitTypeConvertList)."
     },
     {
       "id": "dmm-unit-0x39b",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x39b",
       "extents": [
@@ -8350,10 +8465,11 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0876"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x39b (extent id(s) 0x4dd).",
-      "note": "Config E0870: 0x4dd->0x33->0x1f1 (R0=1,R5=0,nRules=1)."
+      "note": "Config E0870: 0x4dd->0x33->0x1f1 (R0=1,R5=0,nRules=1). E0876 table: libmprctrl.so@0x46770 (DmmAccess::UnitTypeTableSelect t_unitTypeConvertList)."
     },
     {
       "id": "dmm-unit-0x39c",
@@ -8585,7 +8701,7 @@
     },
     {
       "id": "dmm-unit-0x3ab",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x3ab",
       "extents": [
@@ -8593,10 +8709,11 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0876"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x3ab (extent id(s) 0x4f3).",
-      "note": "Config E0870: 0x4f3->0x1d->0x41d->0x4ec (R0=1,R5=1,nRules=64)."
+      "note": "Config E0870: 0x4f3->0x1d->0x41d->0x4ec (R0=1,R5=1,nRules=64). E0876 table: libmprctrl.so@0x45dd4 (DmmAccess::UnitTypeTableSelect t_unitTypeConvertList)."
     },
     {
       "id": "dmm-unit-0x3ac",
@@ -8767,7 +8884,7 @@
     },
     {
       "id": "dmm-unit-0x3b7",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x3b7",
       "extents": [
@@ -8775,14 +8892,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0876"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x3b7 (extent id(s) 0x500).",
-      "note": "Config E0870: 0x500->0x33->0x1f1 (R0=1,R5=1,nRules=64)."
+      "note": "Config E0870: 0x500->0x33->0x1f1 (R0=1,R5=1,nRules=64). E0876 table: av-cam.bin@0x63e2e8c8 (unit_type+size table 0x63e2e88c..0x63e2e8d4)."
     },
     {
       "id": "dmm-unit-0x3b8",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x3b8",
       "extents": [
@@ -8790,14 +8908,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0876"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x3b8 (extent id(s) 0x501).",
-      "note": "Config E0870: 0x501->0x33->0x1f1 (R0=1,R5=1,nRules=64)."
+      "note": "Config E0870: 0x501->0x33->0x1f1 (R0=1,R5=1,nRules=64). E0876 table: av-cam.bin@0x63e2e88c (unit_type+size table 0x63e2e88c..0x63e2e8d4)."
     },
     {
       "id": "dmm-unit-0x3c2",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x3c2",
       "extents": [
@@ -8805,14 +8924,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0876"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x3c2 (extent id(s) 0x510).",
-      "note": "Config E0870: 0x510->0x33->0x1f1 (R0=1,R5=0,nRules=1)."
+      "note": "Config E0870: 0x510->0x33->0x1f1 (R0=1,R5=0,nRules=1). E0876 table: libmprctrl.so@0x467a0 (DmmAccess::UnitTypeTableSelect t_unitTypeConvertList)."
     },
     {
       "id": "dmm-unit-0x3c3",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x3c3",
       "extents": [
@@ -8820,14 +8940,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0876"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x3c3 (extent id(s) 0x511).",
-      "note": "Config E0870: 0x511->0x33->0x1f1 (R0=1,R5=0,nRules=1)."
+      "note": "Config E0870: 0x511->0x33->0x1f1 (R0=1,R5=0,nRules=1). E0876 table: libmprctrl.so@0x467ac (DmmAccess::UnitTypeTableSelect t_unitTypeConvertList)."
     },
     {
       "id": "dmm-unit-0x3c4",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x3c4",
       "extents": [
@@ -8835,10 +8956,11 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0876"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x3c4 (extent id(s) 0x512).",
-      "note": "Config E0870: 0x512->0x39->0x3a6 (R0=1,R5=1,nRules=64)."
+      "note": "Config E0870: 0x512->0x39->0x3a6 (R0=1,R5=1,nRules=64). E0876 table: libmprctrl.so@0x45ed0 (DmmAccess::UnitTypeTableSelect t_unitTypeConvertList)."
     },
     {
       "id": "dmm-unit-0x3c5",
@@ -8857,7 +8979,7 @@
     },
     {
       "id": "dmm-unit-0x3c6",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x3c6",
       "extents": [
@@ -8865,10 +8987,11 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0876"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x3c6 (extent id(s) 0x514).",
-      "note": "Config E0870: 0x514->0x39->0x3a6 (R0=1,R5=1,nRules=64)."
+      "note": "Config E0870: 0x514->0x39->0x3a6 (R0=1,R5=1,nRules=64). E0876 table: libmprctrl.so@0x46788 (DmmAccess::UnitTypeTableSelect t_unitTypeConvertList)."
     },
     {
       "id": "dmm-unit-0x3c8",
@@ -8932,7 +9055,7 @@
     },
     {
       "id": "dmm-unit-0x3ce",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x3ce",
       "extents": [
@@ -8940,14 +9063,15 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0876"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x3ce (extent id(s) 0x51e).",
-      "note": "Config E0870: 0x51e->0x33->0x1f1 (R0=1,R5=0,nRules=1)."
+      "note": "Config E0870: 0x51e->0x33->0x1f1 (R0=1,R5=0,nRules=1). E0876 table: libmprctrl.so@0x45da4 (DmmAccess::UnitTypeTableSelect t_unitTypeConvertList)."
     },
     {
       "id": "dmm-unit-0x3cf",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "kind": "unit",
       "unit": "0x3cf",
       "extents": [
@@ -8955,10 +9079,11 @@
       ],
       "evidence": [
         "E0035",
-        "E0870"
+        "E0870",
+        "E0876"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x3cf (extent id(s) 0x51f).",
-      "note": "Config E0870: 0x51f->0x33->0x1f1 (R0=1,R5=0,nRules=1)."
+      "note": "Config E0870: 0x51f->0x33->0x1f1 (R0=1,R5=0,nRules=1). E0876 table: libmprctrl.so@0x45e1c (DmmAccess::UnitTypeTableSelect t_unitTypeConvertList)."
     },
     {
       "id": "dmm-unit-0x3d2",
@@ -9177,8 +9302,8 @@
   "summary": {
     "total": 592,
     "unmapped": 0,
-    "located": 495,
-    "decompiled": 97,
+    "located": 370,
+    "decompiled": 222,
     "spec_ready": 0
   }
 }

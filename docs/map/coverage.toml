@@ -90,10 +90,10 @@ map_area = "dmm-idt"
 backlog_area = "#dmm-ko"
 backlog_phrase = "larger Open Gate / 10-bit pools"
 verdict = "partial"
-evidence = ["E0146", "E0147", "E0148", "E0847", "E0852", "E0864", "E0866", "E0870", "E0871", "E0872"]
-claims = ["DMM04", "DMM06", "DMM17", "DMM18", "DMM19", "DMM23", "DMM26", "DMM27", "DMM31", "DMM32", "DMM34", "DMM36", "DMM37", "DMM38"]
+evidence = ["E0146", "E0147", "E0148", "E0847", "E0852", "E0864", "E0866", "E0870", "E0871", "E0872", "E0876"]
+claims = ["DMM04", "DMM06", "DMM17", "DMM18", "DMM19", "DMM23", "DMM26", "DMM27", "DMM31", "DMM32", "DMM34", "DMM36", "DMM37", "DMM38", "DMM39"]
 frontiers = ["F03"]
-gap = "All 592 D2B units (97 DECOMPILED via E0870-E0872), D2A 20/20 table parsers/closures (E0872), QEMU /proc/udm/dmm_extents (E0866), and 55 live dmm_units handles (E0870) are decoded, while physical active Open Gate / 10-bit pool allocation stays open (F03, candidate-only)."
+gap = "All 592 D2B units (222 DECOMPILED via E0870-E0872+E0876), D2A 20/20 table parsers/closures (E0872), QEMU /proc/udm/dmm_extents (E0866), and 55 live dmm_units handles (E0870) are decoded, while physical active Open Gate / 10-bit pool allocation stays open (F03, candidate-only)."
 
 [[outcome]]
 id = "U-08"
@@ -101,10 +101,10 @@ map_area = "dmm-idt"
 backlog_area = "#dmm-ko"
 backlog_phrase = "RAM-app memory (`mods:F03`)"
 verdict = "partial"
-evidence = ["E0852", "E0864", "E0866", "E0870", "E0871", "E0872"]
-claims = ["DMM23", "DMM26", "DMM27", "DMM31", "DMM32", "DMM34", "DMM37", "DMM38"]
+evidence = ["E0852", "E0864", "E0866", "E0870", "E0871", "E0872", "E0876"]
+claims = ["DMM23", "DMM26", "DMM27", "DMM31", "DMM32", "DMM34", "DMM37", "DMM38", "DMM39"]
 frontiers = ["F03"]
-gap = "E0852, E0866, E0870-E0872 classify all 592 units, decode 97 consumer/live units across av-cam.bin and 19 userspace .so UIPC libraries, and measure live QEMU /proc/udm/dmm_extents + dmm_units, while physical camera /proc/udm headroom and live RAM-app allocation remain open (F03)."
+gap = "E0852, E0866, E0870-E0872, and E0876 classify all 592 units, decode 222 consumer/table units across av-cam.bin and userspace .so libraries, and measure live QEMU /proc/udm/dmm_extents + dmm_units, while physical camera /proc/udm headroom and live RAM-app allocation remain open (F03)."
 
 [[outcome]]
 id = "U-09"
@@ -112,10 +112,10 @@ map_area = "dmm-idt"
 backlog_area = "#dmm-ko"
 backlog_phrase = "native UVC buffers"
 verdict = "partial"
-evidence = ["E0852", "E0864", "E0866", "E0870", "E0871", "E0872"]
-claims = ["DMM23", "DMM26", "DMM27", "DMM31", "DMM32", "DMM34", "DMM37", "DMM38"]
+evidence = ["E0852", "E0864", "E0866", "E0870", "E0871", "E0872", "E0876"]
+claims = ["DMM23", "DMM26", "DMM27", "DMM31", "DMM32", "DMM34", "DMM37", "DMM38", "DMM39"]
 frontiers = ["F03"]
-gap = "E0852, E0866, E0870-E0872 classify all 592 Rule-0 units (97 DECOMPILED) and measure live QEMU /proc/udm/dmm_extents + dmm_units occupancy, while physical camera Rule-0 headroom under active UVC streaming remains open (F03)."
+gap = "E0852, E0866, E0870-E0872, and E0876 classify all 592 Rule-0 units (222 DECOMPILED) and measure live QEMU /proc/udm/dmm_extents + dmm_units occupancy, while physical camera Rule-0 headroom under active UVC streaming remains open (F03)."
 
 [[outcome]]
 id = "U-10"
@@ -145,10 +145,10 @@ map_area = "dmm-idt"
 backlog_area = "#idtdmm"
 backlog_phrase = "Open Gate pool sizing"
 verdict = "partial"
-evidence = ["E0852", "E0864", "E0866", "E0870", "E0872"]
-claims = ["DMM23", "DMM26", "DMM27", "DMM31", "DMM32", "DMM37", "DMM38"]
+evidence = ["E0852", "E0864", "E0866", "E0870", "E0872", "E0876"]
+claims = ["DMM23", "DMM26", "DMM27", "DMM31", "DMM32", "DMM37", "DMM38", "DMM39"]
 frontiers = ["F03"]
-gap = "E0852, E0864, E0866, E0870, and E0872 establish all 592 unit configs, D2A 20/20 table parsers/closures, and live QEMU /proc/udm/dmm_extents + dmm_units occupancy, while physical /proc/udm/dmm_extents occupancy under active Open Gate remains open (F03)."
+gap = "E0852, E0864, E0866, E0870, E0872, and E0876 establish all 592 unit configs (222 DECOMPILED), D2A 20/20 table parsers/closures, and live QEMU /proc/udm/dmm_extents + dmm_units occupancy, while physical /proc/udm/dmm_extents occupancy under active Open Gate remains open (F03)."
 
 [[outcome]]
 id = "U-13"
