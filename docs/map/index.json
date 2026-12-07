@@ -4334,7 +4334,8 @@
         "MPR18",
         "MPR19",
         "MPR26",
-        "MPR30"
+        "MPR30",
+        "MPR32"
       ],
       "inactive_claims": []
     },
@@ -4354,7 +4355,8 @@
         "MPR24",
         "MPR25",
         "MPR27",
-        "MPR29"
+        "MPR29",
+        "MPR31"
       ],
       "inactive_claims": []
     },
@@ -4565,7 +4567,8 @@
         "MPR17",
         "MPR18",
         "MPR26",
-        "MPR30"
+        "MPR30",
+        "MPR32"
       ],
       "inactive_claims": []
     },
@@ -4603,7 +4606,8 @@
         "MPR16",
         "MPR22",
         "MPR24",
-        "MPR29"
+        "MPR29",
+        "MPR31"
       ],
       "inactive_claims": []
     },
@@ -22490,6 +22494,28 @@
         "kind": "frontier",
         "id": "F03",
         "file": "0866-dmm-live-proc-udm-extents-margins-and-d1c-d2c-decode.md"
+      }
+    ],
+    "E0867": [
+      {
+        "area": "libmpr",
+        "kind": "claim",
+        "id": "MPR31",
+        "file": "0867-libmpr-zve10-5th-body-m2d-gate6-and-tkhd-caller-trace.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "libmpr",
+        "kind": "claim",
+        "id": "MPR32",
+        "file": "0867-libmpr-zve10-5th-body-m2d-gate6-and-tkhd-caller-trace.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "libmpr",
+        "kind": "frontier",
+        "id": "F05",
+        "file": "0867-libmpr-zve10-5th-body-m2d-gate6-and-tkhd-caller-trace.md"
       }
     ],
     "E1777": [
@@ -54900,6 +54926,9 @@
     ],
     "0866-dmm-live-proc-udm-extents-margins-and-d1c-d2c-decode.md": [
       "dmm-idt"
+    ],
+    "0867-libmpr-zve10-5th-body-m2d-gate6-and-tkhd-caller-trace.md": [
+      "libmpr"
     ],
     "1777-avcam-compound-imaging-and-lens-correction.md": [
       "qemu-a6400"

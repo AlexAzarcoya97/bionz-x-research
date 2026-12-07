@@ -30,6 +30,7 @@ records = [
   "E0854",
   "E0855",
   "E0865",
+  "E0867",
 ]
 deep_reviewed = [
   "E0795:a6400-libmpr",
@@ -51,6 +52,7 @@ deep_reviewed = [
   "E0854",
   "E0855",
   "E0865",
+  "E0867",
 ]
 
 [[entity]]
@@ -403,6 +405,20 @@ status = "verified-offline"
 text = "The E0756 tkhd node writer at +0x87072C in libmpr.so (40a86215...) stores r1 (width) to [r0+0x60] (+0x870746) and r2 (height) to [r0+0x64] (+0x870738), sets [r0+0xd8], and calls +0x85700C."
 evidence = ["E0865"]
 
+[[claim]]
+id = "MPR31"
+entities = ["libmpr.m2d", "libmpr.get-picture-size"]
+status = "verified-offline"
+text = "5th-body ZV-E10 2.03 libmpr.so (e68436d1...) matches MprLibCore::GetPictureSize (0x008a4678, 15-entry tbb), MprLibCore::EncOpen (0x008a4930, Gates 1-6 with Gate 6 at 0x008a3f6c covering the 20 resolution/rate cases), and mxfIfo_CommonSequence::CnvRecQualityMBtoMPR (0x008dfb70)."
+evidence = ["E0867"]
+
+[[claim]]
+id = "MPR32"
+entities = ["libmpr.tkhd-serializer", "libmpr.m2b"]
+status = "verified-offline"
+text = "In ILCE-6400 libmpr.so (40a86215...), the +0x87072c tkhd writer has a sole direct caller +0x858256 (null-check wrapper tail-calling b.w #0x87072c), invoked from +0x851758 (mp4libIf.cpp:916, setting mode r3=5) alongside +0x85173e (mp4libIf.cpp:903 -> +0x8581f0 -> +0x8705d4 avc1/stsd writer)."
+evidence = ["E0867"]
+
 [[frontier]]
 id = "F01"
 title = "Tier 1 shard advancement: M2D, M1C, M2B and M2C"
@@ -445,11 +461,11 @@ read_in_result = "The category meanings behind the four 0x6820B8 calls and the r
 
 [[frontier]]
 id = "F05"
-title = "Cross-body encoder parameters beyond the 4-body M2D matrix and Gate 6"
-state = "open"
+title = "Cross-body encoder parameters beyond the 5-body M2D matrix and Gate 6"
+state = "in-progress"
 entities = ["libmpr.m2d", "libmpr.get-picture-size"]
-evidence = ["E9570", "E0848", "E0855", "E0865"]
-next = "E0865 extends M2D + Gate 6 to ILCE-7C 2.03 (4 bodies total) and verifies end-to-end ENC_START bitrate/CPB/GOP propagation in QEMU sony-a6400 (CODEC_LIMITS=1, ratio 0.999936). Extend M2D comparison to remaining CXD90045 bodies (ZV-E10, ILCE-6100) once their libmpr.so binaries are staged."
+evidence = ["E9570", "E0848", "E0855", "E0865", "E0867"]
+next = "E0865 and E0867 extend M2D + Gate 6 to ILCE-7C 2.03 and ZV-E10 2.03 (5 bodies total: ILCE-6400, ILCE-7M3, DSC-ZV1, ILCE-7C, ZV-E10) and verify ENC_START bitrate/CPB/GOP propagation in QEMU sony-a6400 (CODEC_LIMITS=1, ratio 0.999936). Extend M2D comparison to remaining CXD90045 bodies (e.g. ILCE-6100) once their libmpr.so binaries are staged."
 read_in_result = "Cross-body M2D parameter tables for remaining CXD90045 bodies."
 
 [[hazard]]

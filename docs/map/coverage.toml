@@ -156,10 +156,10 @@ map_area = "libmpr"
 backlog_area = "#libmpr"
 backlog_phrase = "arbitrary-aspect MP4 muxing (`tkhd`/`stsd`)"
 verdict = "partial"
-evidence = ["E0795:a6400-libmpr", "E0803", "E0813:a6400", "E0814", "E9568", "E0854", "E0865"]
-claims = ["MPR11", "MPR12", "MPR17", "MPR18", "MPR19", "MPR26", "MPR30"]
+evidence = ["E0795:a6400-libmpr", "E0803", "E0813:a6400", "E0814", "E9568", "E0854", "E0865", "E0867"]
+claims = ["MPR11", "MPR12", "MPR17", "MPR18", "MPR19", "MPR26", "MPR30", "MPR32"]
 frontiers = ["F02"]
-gap = "E0865 confirms +0x87072C stores width/height to [r0+0x60/+0x64] and verifies 1920x1080 tkhd/avc1 in QEMU C0001.MP4, while the live clip-close caller of +0x87072C and arbitrary-aspect muxing remain open (F02)."
+gap = "E0865 and E0867 trace the static chain mp4libIf.cpp:916 (+0x851758) -> +0x858256 -> +0x87072c ([r0+0x60/+0x64]) and verify 1920x1080 tkhd/avc1 in QEMU C0001.MP4, while non-16:9 runtime tkhd patching remains open (F02)."
 
 [[outcome]]
 id = "U-14"
@@ -167,7 +167,7 @@ map_area = "libmpr"
 backlog_area = "#libmpr"
 backlog_phrase = "cross-body encoder parameters"
 verdict = "partial"
-evidence = ["E9570", "E0848", "E0855", "E0865"]
-claims = ["MPR22", "MPR24", "MPR25", "MPR27", "MPR29"]
+evidence = ["E9570", "E0848", "E0855", "E0865", "E0867"]
+claims = ["MPR22", "MPR24", "MPR25", "MPR27", "MPR29", "MPR31"]
 frontiers = ["F05"]
-gap = "E0848, E0855, and E0865 extend M2D + EncOpen Gates 1-6 to four bodies (adding ILCE-7C 2.03) and prove QEMU ENC_START->MP4 bitrate propagation (ratio 0.999936), while ZV-E10/ILCE-6100 libmpr.so bodies remain open (F05)."
+gap = "E0848, E0855, E0865, and E0867 extend M2D + EncOpen Gates 1-6 to 5 bodies (ILCE-6400, ILCE-7M3, DSC-ZV1, ILCE-7C 2.03, ZV-E10 2.03) and prove QEMU ENC_START->MP4 bitrate propagation (ratio 0.999936), while remaining CXD90045 bodies (e.g. ILCE-6100) stay open (F05)."
