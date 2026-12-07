@@ -787,5 +787,5 @@ evidence = ["E0844"]
 id = "C9128"
 entities = ["mod.loader-v2", "mod.ilce-7m3-catalog", "mod.menu-touch-full-a7c203"]
 status = "verified-physical"
-text = "MenuTouchFull adds a 3rd hook on libObj.so ModelTouchPanel::setTouch (0x069f0a44 on ILCE-7M3 4.04, 0x06481544 on ILCE-7C 2.03; MWF::ObjMsg 0x3400/0x2032), Mods/My Menu tab row touch (MT_TAB_ROWS + MT_TAB_ROW + UP/DOWN/ENTER), and left-edge back-swipe (press_x<=56) for Sony popups and sub-screens while staying put at top-level PAS_MenuListTab; verified physically on ILCE-7M3 FW 4.04 in Video mode and in Unicorn for both ilce_7m3 (4256 B) and ilce_7c_203 (4332 B)."
+text = "MenuTouchFull adds a 3rd hook on libObj.so ModelTouchPanel::setTouch (0x069f0a44 on ILCE-7M3 4.04, 0x06481544 on ILCE-7C 2.03; MWF::ObjMsg 0x3400/0x2032), Mods/My Menu tab row touch (MT_TAB_ROWS + MT_TAB_ROW + UP/DOWN/ENTER), and async tab-bar key jumps with a y<=64 tab-bar hitbox (removing the cross-thread sync_refresh fallback on My Menu/Mods; experimental left-edge back-swipe removed); verified physically on ILCE-7M3 FW 4.04 in Video mode and in Unicorn for both ilce_7m3 (3872 B) and ilce_7c_203 (3940 B)."
 evidence = ["E0845"]
