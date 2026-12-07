@@ -4,7 +4,7 @@
 
 - **Scope:** The codec CPU image /usr/codec/vcd_firmware.bin from the CXD90045 codec partition (nflasha15/codec): its identity across bodies, the statically verified VBB receive path and its BasebandConf.InputFormat 0..6 contract, the encoder start-parameter counterpart, the Phase 2B Unicorn replay of that contract, and the located VENC rate-target, HRD/VBV and GOP setter functions with their struct offsets and hard-coded limits. This is a separate MIPS32LE codec CPU, NOT the ARM av-cam image and not an ARM claim; the only body with a captured image here is the ILCE-6400 (CXD90045), with the PXW-Z90 as its CXD90045 sibling.
 - **Evidence span:** see record index; last reviewed 2026-12-06.
-- **Deep review:** 2 of 2 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 3 of 3 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Not covered here:** Any shard/function map of the 5,445,340-byte image, the IMOLA decoder playback path, the ARM side of the encoder start message beyond the shared format values, the QEMU IMOLA model layers, and any physical capture. No camera byte was read for this area.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
@@ -27,8 +27,8 @@ The evidence records are authoritative; follow the links before acting on a clai
 ### <a id="f03"></a>F03 - ILCE-6100 3240x2160 4K 24p abort root cause
 
 - **State:** `open`
-- **Next:** E9106 section 8 records a supervised ILCE-6100 1.00 4K 24p run (Open Gate 32, 5.1K Native 3:2 4K) that stopped recording in under 1 s with no file and no error, while the same build recorded 3840x2160 23.976p; the 3240x2160 encoder canvas was the only difference between the two steps, and the record did not trace it in firmware. Settle the cause by testing two hypotheses: the canvas width violates the VCD06 InputFormat 3 64-pixel alignment (3240 is not a multiple of 64, 3840 is), or the E9566 rate/HRD/GOP path rejects the canvas. Check the codec-side canvas/stride check and the enc_start_param canvas words, then confirm on hardware.
-- **Evidence:** [E9106](../evidence/9106-a6100-open-gate-hd-catch-all-identity-and-profile.md)
+- **Next:** E0850 refutes an explicit rejection inside VBB width-align (0x8000e7f8): both callers round 3240 up to 3264 on InputFormat 3. Remaining open: check whether the ARM enc_start_param or downstream encoder stride rejects the 3240 vs 3264 mismatch, and confirm on ILCE-6100 hardware.
+- **Evidence:** [E0850](../evidence/0850-vcdcodec-vbb-width-align-callers-and-avce-containers.md), [E9106](../evidence/9106-a6100-open-gate-hd-catch-all-identity-and-profile.md)
 
 ## Entities
 
@@ -47,6 +47,7 @@ Current knowledge:
 - **VCD08** `OFFLINE` The codec side of the encoder start-parameter path is at 0x80118c98 on ILCE-6400 and 0x80118ca4 on PXW-Z90, matching the ARM create_imola_enc_start_param that is identical between the two bodies (0x639d6c98 and 0x6391bb6c). ([E0815](../evidence/0815-a6400-cxd90045-10bit-pre-imola-donor-audit.md))
 - **VCD10** `INFERENCE` The record marks only InputFormat 3 and 6 as reachable on stock ILCE-6400/PXW-Z90: 4 and 5 are blocked because the ARM sfmc_enc_codec_video hardcodes input_image_chroma = 0, and 0..2 have no CXD90045 producer, so the codec firmware's 10-bit input formats are implemented but not fed by shipped bodies. ([E0815](../evidence/0815-a6400-cxd90045-10bit-pre-imola-donor-audit.md))
 - **VCD11** `OFFLINE` The rate-apply function 0x80049ba4 stores exactly one constant pair into the rate object: 0x2e0/0x2e4 = 0x16a/0x16a0 (362/5792) by default, or 0x5a8/0x5a82 (1448/23170) when parameter byte +5 is non-zero; it writes the selector byte to 0x2d9, its negation to 0x2dc, and seeds 0x2e8 from parameter byte +0x10. It performs no division and reads no measured bit count. ([E9566](../evidence/9566-vcdcodec-f01-bitrate-vbv-gop.md))
+- **VCD19** `OFFLINE` VBB_RX (0x8000e6c0) has a single caller (0x8000cbe0), programs 0xbf075110/0xbf075114/0xbf075100/0xbf075104/0xbf075120, and dispatches chroma down-conversion when [a1] != 6 and [a1+4] < 2. Both vcd_firmware.bin (18b06ba8...) and all three sa_avce_*_zma.bin SABIN containers (228,228 B / 227,332 B / 231,044 B) are byte-identical across ILCE-6400 2.00, ILCE-7M3 4.04, and ZV-1 2.01. ([E0850](../evidence/0850-vcdcodec-vbb-width-align-callers-and-avce-containers.md))
 
 ### <a id="vcdcodec-z90-bin"></a>PXW-Z90 V2.03 vcd_firmware.bin (codec partition)
 
@@ -84,6 +85,7 @@ Aliases: `VBB_RX`, `0x8000e6c0`
 Current knowledge:
 
 - **VCD03** `OFFLINE` VBB_RX at 0x8000e6c0 writes the independent input format (0xbf075110) and the output/internal format (0xbf075100) as separate values; the 4:2:2 to 4:2:0 chroma down-conversion at 0xbf0751b0 activates only when InputFormat != 6 AND 0xbf075100 < 2, so writing an internal format of 3 (10-bit 4:2:2) skips it. ([E0815](../evidence/0815-a6400-cxd90045-10bit-pre-imola-donor-audit.md))
+- **VCD19** `OFFLINE` VBB_RX (0x8000e6c0) has a single caller (0x8000cbe0), programs 0xbf075110/0xbf075114/0xbf075100/0xbf075104/0xbf075120, and dispatches chroma down-conversion when [a1] != 6 and [a1+4] < 2. Both vcd_firmware.bin (18b06ba8...) and all three sa_avce_*_zma.bin SABIN containers (228,228 B / 227,332 B / 231,044 B) are byte-identical across ILCE-6400 2.00, ILCE-7M3 4.04, and ZV-1 2.01. ([E0850](../evidence/0850-vcdcodec-vbb-width-align-callers-and-avce-containers.md))
 
 ### <a id="vcdcodec-reg-input-format"></a>Independent input format register 0xbf075110
 
@@ -134,6 +136,7 @@ Aliases: `0x8000e7f8`
 Current knowledge:
 
 - **VCD06** `OFFLINE` The per-value contract the codec firmware applies, per the record's InputFormat table with alignment attributed to 0x8000e7f8: 0/1/2 are one-plane 4:2:2 at 8/10/10-bit with 32-pixel compression and align 32; 3 is one-plane 4:2:2 8-bit with 64-pixel APL0 50% DPCM and align 64; 4 is one-plane 4:2:2 8-bit uncompressed UYVY with align 2; 5 is one-plane 4:2:2 10-bit uncompressed 40-bit packed with align 2; 6 is two-plane 4:2:0 NV12 8-bit with align 2. ([E0815](../evidence/0815-a6400-cxd90045-10bit-pre-imola-donor-audit.md))
+- **VCD18** `OFFLINE` All four jal 0x8000e7f8 calls in vcd_firmware.bin (0x8000d9fc/0x8000da0c and 0x8000dd70/0x8000dd80; 0 j, 0 pointer refs) use the returned alignment (2, 32, or 64) to round width UP via (width + align - 1) & -align clamped to [32, 8192] and round height up to even ((h + 1) & -2). Thus 0x8000e7f8 does not reject 3240x2160 on InputFormat 3; instead it rounds 3240 up to 3264. ([E0850](../evidence/0850-vcdcodec-vbb-width-align-callers-and-avce-containers.md))
 
 ### <a id="vcdcodec-dead-bitdepth-helper"></a>Bit-depth check helper 0x8000e074
 
@@ -172,6 +175,7 @@ Current knowledge:
 - **VCD05** `OFFLINE` vcd_firmware.bin accepts InputFormat values 0..6 and rejects >= 7 with 0x301e; the record attributes the CXD90045 hard ceiling to a sltiu $v0, $a0, 7 bound, while BIONZ XR adds its own 8..15 values (13 = 5/4, 14 = 6/4). ([E0815](../evidence/0815-a6400-cxd90045-10bit-pre-imola-donor-audit.md))
 - **VCD06** `OFFLINE` The per-value contract the codec firmware applies, per the record's InputFormat table with alignment attributed to 0x8000e7f8: 0/1/2 are one-plane 4:2:2 at 8/10/10-bit with 32-pixel compression and align 32; 3 is one-plane 4:2:2 8-bit with 64-pixel APL0 50% DPCM and align 64; 4 is one-plane 4:2:2 8-bit uncompressed UYVY with align 2; 5 is one-plane 4:2:2 10-bit uncompressed 40-bit packed with align 2; 6 is two-plane 4:2:0 NV12 8-bit with align 2. ([E0815](../evidence/0815-a6400-cxd90045-10bit-pre-imola-donor-audit.md))
 - **VCD10** `INFERENCE` The record marks only InputFormat 3 and 6 as reachable on stock ILCE-6400/PXW-Z90: 4 and 5 are blocked because the ARM sfmc_enc_codec_video hardcodes input_image_chroma = 0, and 0..2 have no CXD90045 producer, so the codec firmware's 10-bit input formats are implemented but not fed by shipped bodies. ([E0815](../evidence/0815-a6400-cxd90045-10bit-pre-imola-donor-audit.md))
+- **VCD18** `OFFLINE` All four jal 0x8000e7f8 calls in vcd_firmware.bin (0x8000d9fc/0x8000da0c and 0x8000dd70/0x8000dd80; 0 j, 0 pointer refs) use the returned alignment (2, 32, or 64) to round width UP via (width + align - 1) & -align clamped to [32, 8192] and round height up to even ((h + 1) & -2). Thus 0x8000e7f8 does not reject 3240x2160 on InputFormat 3; instead it rounds 3240 up to 3264. ([E0850](../evidence/0850-vcdcodec-vbb-width-align-callers-and-avce-containers.md))
 
 ### <a id="vcdcodec-if5-packing"></a>InputFormat = 5 40-bit pixel packing
 
@@ -276,11 +280,12 @@ Current knowledge:
 - **VCD16** `OFFLINE` The AVC GOP handler 0x80070508 is reached only through the dispatch table 0x80198f80..0x80199180. Its bit-29 shape asserts a non-null command, rejects a length above 0xffff after a non-zero check, stores multiplier at 0xe8+0x4 and (length>>1)&0xffff at +0x6, products at +0x8/+0xc and a 64-bit difference at +0x10/+0x14. The bit-25 and bit-21 shapes instead use vtable slots 0x78/0x74 and set +0x961/+0x962; each failed shape falls through to the next flag test. ([E9566](../evidence/9566-vcdcodec-f01-bitrate-vbv-gop.md))
 - **VCD17** `OFFLINE` The string and symbol method is a documented negative for this frontier: the image has 10,185 printable strings and exactly 15 case-insensitive vbv/bitrate/bit_rate/gop hits (12 source paths, 2 hasApplyUserDataGop asserts, 1 GopDtq type assert), with 0 vbv and 0 bitrate/bit_rate hits. No instruction loads any of the three assert strings except 0x80043a54/0x80043a6c, which is the venc_proxy getParam type-id check in 0x800439d0; no setter is reachable from a named field. ([E9566](../evidence/9566-vcdcodec-f01-bitrate-vbv-gop.md))
 
-## Record index (2 files)
+## Record index (3 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
 | Record | Date | Title | Deep | Correction notes |
 | --- | --- | --- | --- | --- |
 | [E0815](../evidence/0815-a6400-cxd90045-10bit-pre-imola-donor-audit.md) | 2026-12-02 | ILCE-6400 (CXD90045) 10-Bit Pre-IMOLA Pipeline & Multi-Donor Offline Audit | yes | 3. Refuted Prior Assumptions (`[O]`) / 1. **`YC: CalcDither` (`0x6399b778..0x6399b924`) & `0xF3003900` are NOT `DEV` YC 10->8 dither (REFUTED; Track 1): |
+| [E0850](../evidence/0850-vcdcodec-vbb-width-align-callers-and-avce-containers.md) | 2026-12-07 | vcd_firmware.bin VBB width-align callers (0x8000e7f8), VBB_RX (0x8000e6c0), and sa_avce_*_zma.bin cross-body audit | yes |  |
 | [E9566](../evidence/9566-vcdcodec-f01-bitrate-vbv-gop.md) | 2026-12-06 | vcd_firmware.bin F01: VENC rate, VBV and GOP limit setters located (no symbolic names) | yes | Map-first (`[O]`): `python -m tools.research.knowledge_map query 0x80049ba4` returned "No map entry"; `query vcdcodec` returned VCD01-VCD10 and the existing entities. No mapped claim was retracted or contradicted by this… |

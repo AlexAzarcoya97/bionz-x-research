@@ -14,8 +14,8 @@ scope = ["#vcdcodec", "#spica", "#dmm-ko", "#idtdmm", "#libmpr"]
 
 [summary]
 delivered = 0
-partial = 8
-untouched = 6
+partial = 9
+untouched = 5
 blocked = 0
 
 [[outcome]]
@@ -34,11 +34,11 @@ id = "U-02"
 map_area = "vcdcodec"
 backlog_area = "#vcdcodec"
 backlog_phrase = "`ILCE-6100` `3240×2160` abort root cause"
-verdict = "untouched"
-evidence = []
-claims = []
+verdict = "partial"
+evidence = ["E0850"]
+claims = ["VCD06", "VCD18"]
 frontiers = ["F03"]
-gap = "No vcdcodec evidence exists yet for the ILCE-6100 3240x2160 abort: the map holds no claim on it, and the E9106 section 8 observation is a supervised camera run, not codec-side attribution. F03 records the question as open with the 64-pixel alignment and E9566 rate/GOP paths as competing hypotheses."
+gap = "E0850 disassembles VBB width-align (0x8000e7f8) and all four callers, showing it rounds 3240 up to 3264 on InputFormat 3 rather than rejecting it. Whether a caller/ARM enc_start_param stride mismatch or hardware/codec-side check triggers the ILCE-6100 abort remains open (F03)."
 
 [[outcome]]
 id = "U-03"

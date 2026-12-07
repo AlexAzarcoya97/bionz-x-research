@@ -18,11 +18,12 @@
         "kind": "function",
         "address": "0x8000e6c0",
         "file_offset": 59072,
-        "state": "LOCATED",
+        "state": "DECOMPILED",
         "goal": "Prove the VBB receive path beyond the recorded 0xbf075110/0xbf075100 writes and the 0xbf0751b0 gate: callers, branch tree and per-format hand-off.",
-        "note": "E0815: VBB_RX writes independent input format and output/internal format; the 4:2:2->4:2:0 down-conversion runs only when InputFormat != 6 and 0xbf075100 < 2.",
+        "note": "E0815: VBB_RX writes independent input format and output/internal format; E0850 decodes its single caller (0x8000cbe0), register writes (0xbf075110/14/00/04/20), and chroma down-conversion dispatch.",
         "source": [
-          "E0815"
+          "E0815",
+          "E0850"
         ],
         "auto": {
           "address_pinned": true,
@@ -35,11 +36,12 @@
         "kind": "function",
         "address": "0x8000e7f8",
         "file_offset": 59384,
-        "state": "LOCATED",
+        "state": "DECOMPILED",
         "goal": "Recover the per-InputFormat line-alignment table (2/32/64) and every caller.",
-        "note": "E0815 attributes the alignment of the InputFormat table to 0x8000e7f8.",
+        "note": "E0850 decodes 0x8000e7f8 and all 4 jal callers (0x8000d9fc/da0c, 0x8000dd70/dd80): they round width UP to (w+align-1)&-align clamped [32,8192] rather than rejecting 3240.",
         "source": [
-          "E0815"
+          "E0815",
+          "E0850"
         ],
         "auto": {
           "address_pinned": true,

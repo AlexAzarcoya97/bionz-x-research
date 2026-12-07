@@ -8384,7 +8384,8 @@
         "VCD02",
         "VCD08",
         "VCD10",
-        "VCD11"
+        "VCD11",
+        "VCD19"
       ],
       "inactive_claims": []
     },
@@ -8432,7 +8433,8 @@
       ],
       "anchor": "vcdcodec.md#vcdcodec-vbb-rx",
       "active_claims": [
-        "VCD03"
+        "VCD03",
+        "VCD19"
       ],
       "inactive_claims": []
     },
@@ -8493,7 +8495,8 @@
       ],
       "anchor": "vcdcodec.md#vcdcodec-width-align",
       "active_claims": [
-        "VCD06"
+        "VCD06",
+        "VCD18"
       ],
       "inactive_claims": []
     },
@@ -8540,7 +8543,8 @@
       "active_claims": [
         "VCD05",
         "VCD06",
-        "VCD10"
+        "VCD10",
+        "VCD18"
       ],
       "inactive_claims": []
     },
@@ -20686,6 +20690,28 @@
         "id": "DMM22",
         "file": "0849-idtdmm-d1a-idt-cam-header-and-section-directory.md",
         "status": "verified-offline"
+      }
+    ],
+    "E0850": [
+      {
+        "area": "vcdcodec",
+        "kind": "claim",
+        "id": "VCD18",
+        "file": "0850-vcdcodec-vbb-width-align-callers-and-avce-containers.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "vcdcodec",
+        "kind": "claim",
+        "id": "VCD19",
+        "file": "0850-vcdcodec-vbb-width-align-callers-and-avce-containers.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "vcdcodec",
+        "kind": "frontier",
+        "id": "F03",
+        "file": "0850-vcdcodec-vbb-width-align-callers-and-avce-containers.md"
       }
     ],
     "E1777": [
@@ -51661,6 +51687,9 @@
     ],
     "0849-idtdmm-d1a-idt-cam-header-and-section-directory.md": [
       "dmm-idt"
+    ],
+    "0850-vcdcodec-vbb-width-align-callers-and-avce-containers.md": [
+      "vcdcodec"
     ],
     "1777-avcam-compound-imaging-and-lens-correction.md": [
       "qemu-a6400"

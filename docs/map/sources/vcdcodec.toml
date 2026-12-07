@@ -21,10 +21,12 @@ evidence_span = "see record index"
 reviewed = "2026-12-06"
 records = [
   "E0815:pre-imola-donor-audit",
+  "E0850",
   "E9566:f01-bitrate-vbv-gop",
 ]
 deep_reviewed = [
   "E0815:pre-imola-donor-audit",
+  "E0850",
   "E9566:f01-bitrate-vbv-gop",
 ]
 
@@ -280,6 +282,20 @@ status = "verified-offline"
 text = "The string and symbol method is a documented negative for this frontier: the image has 10,185 printable strings and exactly 15 case-insensitive vbv/bitrate/bit_rate/gop hits (12 source paths, 2 hasApplyUserDataGop asserts, 1 GopDtq type assert), with 0 vbv and 0 bitrate/bit_rate hits. No instruction loads any of the three assert strings except 0x80043a54/0x80043a6c, which is the venc_proxy getParam type-id check in 0x800439d0; no setter is reachable from a named field."
 evidence = ["E9566:f01-bitrate-vbv-gop"]
 
+[[claim]]
+id = "VCD18"
+entities = ["vcdcodec.width-align", "vcdcodec.inputformat-contract"]
+status = "verified-offline"
+text = "All four jal 0x8000e7f8 calls in vcd_firmware.bin (0x8000d9fc/0x8000da0c and 0x8000dd70/0x8000dd80; 0 j, 0 pointer refs) use the returned alignment (2, 32, or 64) to round width UP via (width + align - 1) & -align clamped to [32, 8192] and round height up to even ((h + 1) & -2). Thus 0x8000e7f8 does not reject 3240x2160 on InputFormat 3; instead it rounds 3240 up to 3264."
+evidence = ["E0850"]
+
+[[claim]]
+id = "VCD19"
+entities = ["vcdcodec.vbb-rx", "vcdcodec.bin"]
+status = "verified-offline"
+text = "VBB_RX (0x8000e6c0) has a single caller (0x8000cbe0), programs 0xbf075110/0xbf075114/0xbf075100/0xbf075104/0xbf075120, and dispatches chroma down-conversion when [a1] != 6 and [a1+4] < 2. Both vcd_firmware.bin (18b06ba8...) and all three sa_avce_*_zma.bin SABIN containers (228,228 B / 227,332 B / 231,044 B) are byte-identical across ILCE-6400 2.00, ILCE-7M3 4.04, and ZV-1 2.01."
+evidence = ["E0850"]
+
 [[frontier]]
 id = "F01"
 title = "Functional shard map of vcd_firmware.bin"
@@ -301,5 +317,5 @@ id = "F03"
 title = "ILCE-6100 3240x2160 4K 24p abort root cause"
 state = "open"
 entities = ["vcdcodec.bin", "vcdcodec.inputformat-contract", "vcdcodec.width-align", "vcdcodec.rate-object"]
-evidence = ["E9106:a6100-open-gate-hd-catch-all-identity-and-profile"]
-next = "E9106 section 8 records a supervised ILCE-6100 1.00 4K 24p run (Open Gate 32, 5.1K Native 3:2 4K) that stopped recording in under 1 s with no file and no error, while the same build recorded 3840x2160 23.976p; the 3240x2160 encoder canvas was the only difference between the two steps, and the record did not trace it in firmware. Settle the cause by testing two hypotheses: the canvas width violates the VCD06 InputFormat 3 64-pixel alignment (3240 is not a multiple of 64, 3840 is), or the E9566 rate/HRD/GOP path rejects the canvas. Check the codec-side canvas/stride check and the enc_start_param canvas words, then confirm on hardware."
+evidence = ["E0850", "E9106:a6100-open-gate-hd-catch-all-identity-and-profile"]
+next = "E0850 refutes an explicit rejection inside VBB width-align (0x8000e7f8): both callers round 3240 up to 3264 on InputFormat 3. Remaining open: check whether the ARM enc_start_param or downstream encoder stride rejects the 3240 vs 3264 mismatch, and confirm on ILCE-6100 hardware."
