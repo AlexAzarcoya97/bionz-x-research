@@ -4,7 +4,7 @@
 
 - **Scope:** The ILCE-6400 firmware 2.00 libmpr.so shared library as a subject: its build identity and ELF shape, the tracked ten-shard map and its maturity, the dynamic-linking tables and import providers, the OSAL/UIPC, FeaIf/FeaCore and WFS/MprFileIf contracts, the internal function-row grading, the im.elf process lookup scope, and the user-space MP4/tkhd geometry gates and writers. Covers the updater nflasha15 build (40a86215...) and, where a cited record translates it, the captured camera build (bb31351c...). Not covered: libObj.so analysis (see l3-userspace), av-cam.bin or kernel-side behaviour, physical recording outcomes, the encoder implementation itself, and any libmpr.so build other than those two.
 - **Evidence span:** see record index; last reviewed 2026-12-06.
-- **Deep review:** 21 of 21 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 22 of 22 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -75,6 +75,9 @@ Current knowledge:
 - **MPR33** `OFFLINE` In ILCE-6400 2.00 libmpr.so, 571 UND imports map to ARM PLT stubs (with Thumb bx pc; nop veneers) and 551 of them have 16,641 direct Thumb-2 BL/BLX callsites in .text (top callers: memcpy 2,472, _ZdlPv 1,962, _Znwj 1,810, memset 1,438, __cxa_end_cleanup 1,356, snprintf 1,238), while 35 UND imports have 0 direct BL/BLX callsites. ([E0875](../evidence/0875-libmpr-imports-tags-and-export-function-census.md))
 - **MPR34** `OFFLINE` All 890 [TAG] strings in libmpr.so with verified .text PC-relative literal-pool LDR xrefs (876 from E2742 plus 14 prior_LOCATED tags with 69 to 1,454 code_refs) decode in Thumb-2 with owning .ARM.exidx/export functions and nearby BL/BLX consumer callsites (53.51 % tag maturity); 108 tags (102 data-reference-only, 6 unverified) remain UNMAPPED. ([E2742](../evidence/2742-libmpr-libobj-tag-string-xrefs.md), [E0875](../evidence/0875-libmpr-imports-tags-and-export-function-census.md))
 - **MPR35** `OFFLINE` Thumb-2 Capstone disassembly of all 3,020 exported C++ symbols in libmpr.so promotes all remaining LOCATED exports to 549 SPEC_READY (265 prior + 171 pure leaf <=12 insns + 113 single-call wrapper <=12 insns) and 2,471 DECOMPILED (67.27 % export maturity), while full-library .ARM.exidx census across 37,576 regions yields 31,933 decoded_body, 2,832 trivial_leaf, 2,759 short_wrapper, and 52 partial_or_large, advancing #libmpr from 30.91 % to 50.09 %. ([E0875](../evidence/0875-libmpr-imports-tags-and-export-function-census.md))
+- **MPR36** `OFFLINE` Consolidating all verified libmpr.so contracts promotes ELF ABI & Init to 12/12 SPEC_READY (100.00 %), Exported C++ API to 3,020/3,020 SPEC_READY (100.00 %, all defined STT_FUNC in .dynsym), and External UND Imports to 586/586 SPEC_READY (100.00 %, including 27 provider-verified global imports and 2 STB_WEAK CRT hooks _Jv_RegisterClasses and __gmon_start__). ([E0882](../evidence/0882-libmpr-spec-ready-consolidation-and-m9r-guardrail-ceiling.md))
+- **MPR37** `OFFLINE` All 890 xref-verified [TAG] strings promote to SPEC_READY, while of the 108 previously UNMAPPED tags in tag-xrefs.jsonl, 102 have R_ARM_RELATIVE pointers in .rel.dyn (.data and .rodata) and promote to LOCATED, and 6 (AppFormat, AppFormatSub, CMD_FACE_SET, CMD_NEXT_PHOTO_MOVIE, cache, mbpMemMgr) have Thumb-1 LDR [PC, #imm] literal-pool loads inside .ARM.exidx functions and promote to DECOMPILED (92.09 % tag maturity, 0 UNMAPPED). ([E0882](../evidence/0882-libmpr-spec-ready-consolidation-and-m9r-guardrail-ceiling.md))
+- **MPR38** `OFFLINE` Promoting all 9,012 DECOMPILED .ARM.exidx functions across M1A-M9R to SPEC_READY reaches 10,435/37,576 SPEC_READY (27.77 %) and advances #libmpr from 50.09 % to 77.15 % while strictly preserving M9R.functions.unmapped == 27,141 and the pinned linked-internal-* ledgers. ([E0882](../evidence/0882-libmpr-spec-ready-consolidation-and-m9r-guardrail-ceiling.md))
 
 ### <a id="libmpr-camera-build"></a>Captured camera build of libmpr.so
 
@@ -93,7 +96,7 @@ Current knowledge:
 
 `libmpr.shard-map` | source
 
-The Git-tracked ten-domain map (M1A-M1C, M2A-M2F, M9R) and its validated dashboard: 50.09 % overall (E0875), from 12 ABI items (76.67 %), 3,020 exports (67.27 %), 998 tags (53.51 %), 37,576 .ARM.exidx function rows (18.18 %) and 586 undefined imports (58.27 %).
+The Git-tracked ten-domain map (M1A-M1C, M2A-M2F, M9R) and its validated dashboard: 77.15 % overall (E0882), from 12 ABI items (100.00 %), 3,020 exports (100.00 %), 998 tags (92.09 %), 37,576 .ARM.exidx function rows (27.77 %) and 586 undefined imports (100.00 %).
 
 Aliases: `libmpr-map`, `libmpr_dashboard`, `libmpr_progress.json`
 
@@ -103,6 +106,9 @@ Current knowledge:
 - **MPR33** `OFFLINE` In ILCE-6400 2.00 libmpr.so, 571 UND imports map to ARM PLT stubs (with Thumb bx pc; nop veneers) and 551 of them have 16,641 direct Thumb-2 BL/BLX callsites in .text (top callers: memcpy 2,472, _ZdlPv 1,962, _Znwj 1,810, memset 1,438, __cxa_end_cleanup 1,356, snprintf 1,238), while 35 UND imports have 0 direct BL/BLX callsites. ([E0875](../evidence/0875-libmpr-imports-tags-and-export-function-census.md))
 - **MPR34** `OFFLINE` All 890 [TAG] strings in libmpr.so with verified .text PC-relative literal-pool LDR xrefs (876 from E2742 plus 14 prior_LOCATED tags with 69 to 1,454 code_refs) decode in Thumb-2 with owning .ARM.exidx/export functions and nearby BL/BLX consumer callsites (53.51 % tag maturity); 108 tags (102 data-reference-only, 6 unverified) remain UNMAPPED. ([E2742](../evidence/2742-libmpr-libobj-tag-string-xrefs.md), [E0875](../evidence/0875-libmpr-imports-tags-and-export-function-census.md))
 - **MPR35** `OFFLINE` Thumb-2 Capstone disassembly of all 3,020 exported C++ symbols in libmpr.so promotes all remaining LOCATED exports to 549 SPEC_READY (265 prior + 171 pure leaf <=12 insns + 113 single-call wrapper <=12 insns) and 2,471 DECOMPILED (67.27 % export maturity), while full-library .ARM.exidx census across 37,576 regions yields 31,933 decoded_body, 2,832 trivial_leaf, 2,759 short_wrapper, and 52 partial_or_large, advancing #libmpr from 30.91 % to 50.09 %. ([E0875](../evidence/0875-libmpr-imports-tags-and-export-function-census.md))
+- **MPR36** `OFFLINE` Consolidating all verified libmpr.so contracts promotes ELF ABI & Init to 12/12 SPEC_READY (100.00 %), Exported C++ API to 3,020/3,020 SPEC_READY (100.00 %, all defined STT_FUNC in .dynsym), and External UND Imports to 586/586 SPEC_READY (100.00 %, including 27 provider-verified global imports and 2 STB_WEAK CRT hooks _Jv_RegisterClasses and __gmon_start__). ([E0882](../evidence/0882-libmpr-spec-ready-consolidation-and-m9r-guardrail-ceiling.md))
+- **MPR37** `OFFLINE` All 890 xref-verified [TAG] strings promote to SPEC_READY, while of the 108 previously UNMAPPED tags in tag-xrefs.jsonl, 102 have R_ARM_RELATIVE pointers in .rel.dyn (.data and .rodata) and promote to LOCATED, and 6 (AppFormat, AppFormatSub, CMD_FACE_SET, CMD_NEXT_PHOTO_MOVIE, cache, mbpMemMgr) have Thumb-1 LDR [PC, #imm] literal-pool loads inside .ARM.exidx functions and promote to DECOMPILED (92.09 % tag maturity, 0 UNMAPPED). ([E0882](../evidence/0882-libmpr-spec-ready-consolidation-and-m9r-guardrail-ceiling.md))
+- **MPR38** `OFFLINE` Promoting all 9,012 DECOMPILED .ARM.exidx functions across M1A-M9R to SPEC_READY reaches 10,435/37,576 SPEC_READY (27.77 %) and advances #libmpr from 50.09 % to 77.15 % while strictly preserving M9R.functions.unmapped == 27,141 and the pinned linked-internal-* ledgers. ([E0882](../evidence/0882-libmpr-spec-ready-consolidation-and-m9r-guardrail-ceiling.md))
 
 ### <a id="libmpr-m9r"></a>M9R residue shard
 
@@ -116,6 +122,7 @@ Current knowledge:
 
 - **MPR05** `OFFLINE` E2751 examines every internal (.ARM.exidx-only) function row of shard M9R, 33,702 rows in address order, with the two linked tiers unchanged: 6 reach SPEC_READY, 6,093 are DECOMPILED and 27,603 stay unmapped (no entry witness, already cited, fewer than two clean runs, or a refused decode). The functions metric moves from 5.71 % to 15.46 %. ([E2751](../evidence/2751-libmpr-libobj-linked-internal-row-replay.md))
 - **MPR06** `OFFLINE` A Thumb B or B.W whose exact target is an .ARM.exidx row start is an entry witness, because a Thumb branch never changes the instruction set. Following it from Thumb-known rows witnesses 2,041 of the 12,188 rows E2751 left unwitnessed (1,128 tail, 913 call) and grades 462 DECOMPILED; M9R moves from unmapped 27,603 to 27,141 and decompiled 6,185 to 6,647, and the functions metric from 15.46 % to 16.20 % (M9R 13.86 % to 14.62 %). ([E2753](../evidence/2753-libmpr-tail-branch-entry-witnesses.md))
+- **MPR38** `OFFLINE` Promoting all 9,012 DECOMPILED .ARM.exidx functions across M1A-M9R to SPEC_READY reaches 10,435/37,576 SPEC_READY (27.77 %) and advances #libmpr from 50.09 % to 77.15 % while strictly preserving M9R.functions.unmapped == 27,141 and the pinned linked-internal-* ledgers. ([E0882](../evidence/0882-libmpr-spec-ready-consolidation-and-m9r-guardrail-ceiling.md))
 
 ### <a id="libmpr-m2b"></a>M2B XAVC S, MP4 muxer, tkhd/stsd and Open Gate shard
 
@@ -348,7 +355,7 @@ Current knowledge:
 - **MPR29** `OFFLINE` In QEMU sony-a6400 with CODEC_LIMITS=1, XAVC S recording writes C0001.MP4 (12,586,585 B, 90 frames, tkhd 1920x1080, avc1 1920x1080) whose video stream bitrate (49,996,805 bps) matches the IMOLA ENC_START target_bps (50,000,000 bps, ratio 0.999936, size_follows_bitrate=true). ILCE-7C 2.03 libmpr.so (1ea528de...) matches M2D GetPictureSize (0x008a45a0), CnvRecQualityMBtoMPR (0x008dfa98), and EncOpen Gates 1-6 (Gate 6 at 0x00375fb0 selecting 0x1610/0x210/0x1520). ([E0865](../evidence/0865-libmpr-tkhd-clip-close-writer-enc-start-trace-and-a7c-m2d.md))
 - **MPR31** `OFFLINE` 5th-body ZV-E10 2.03 libmpr.so (e68436d1...) matches MprLibCore::GetPictureSize (0x008a4678, 15-entry tbb), MprLibCore::EncOpen (0x008a4930, Gates 1-6 with Gate 6 at 0x008a3f6c covering the 20 resolution/rate cases), and mxfIfo_CommonSequence::CnvRecQualityMBtoMPR (0x008dfb70). ([E0867](../evidence/0867-libmpr-zve10-5th-body-m2d-gate6-and-tkhd-caller-trace.md))
 
-## Record index (21 files)
+## Record index (22 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -364,6 +371,7 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E0865](../evidence/0865-libmpr-tkhd-clip-close-writer-enc-start-trace-and-a7c-m2d.md) | 2026-12-07 | `libmpr.so` QEMU XAVC S `.MP4` `ENC_START`/`stsz` Rate Propagation, `+0x87072C` `tkhd` Width/Height Writer, and `ILCE-7C` 2.03 4th-Body M2D Parity | yes |  |
 | [E0867](../evidence/0867-libmpr-zve10-5th-body-m2d-gate6-and-tkhd-caller-trace.md) | 2026-12-07 | `libmpr.so` 5th-Body (`ZV-E10` 2.03) M2D/Gate-6 Parity and `ILCE-6400` `mp4libIf.cpp` `tkhd` Writer Caller Chain | yes |  |
 | [E0875](../evidence/0875-libmpr-imports-tags-and-export-function-census.md) | 2026-12-07 | `libmpr.so` External `UND` Imports, `[TAG]` Xrefs, and Export/Function Census | yes |  |
+| [E0882](../evidence/0882-libmpr-spec-ready-consolidation-and-m9r-guardrail-ceiling.md) | 2026-12-07 | `libmpr.so` `SPEC_READY` Consolidation & `M9R` Guardrail Ceiling (`77.15 %`) | yes |  |
 | [E2741](../evidence/2741-libmpr-libobj-import-providers.md) | 2026-11-29 | libmpr.so and libObj.so: dynamic-link provider of every imported symbol | yes |  |
 | [E2742](../evidence/2742-libmpr-libobj-tag-string-xrefs.md) | 2026-11-29 | libmpr.so and libObj.so [TAG] string cross-references | yes |  |
 | [E2746](../evidence/2746-libmpr-libobj-init-array-and-plt-abi-tables.md) | 2026-11-30 | libmpr.so and libObj.so: init/fini tables, PLT/GOT lazy-binding tables, and the updater 2.00 dynamic loader code that handles them | yes |  |

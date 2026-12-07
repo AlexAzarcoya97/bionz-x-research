@@ -156,10 +156,10 @@ map_area = "libmpr"
 backlog_area = "#libmpr"
 backlog_phrase = "arbitrary-aspect MP4 muxing (`tkhd`/`stsd`)"
 verdict = "partial"
-evidence = ["E0795:a6400-libmpr", "E0803", "E0813:a6400", "E0814", "E9568", "E0854", "E0865", "E0867", "E0875"]
-claims = ["MPR11", "MPR12", "MPR17", "MPR18", "MPR19", "MPR26", "MPR30", "MPR32", "MPR33", "MPR34", "MPR35"]
+evidence = ["E0795:a6400-libmpr", "E0803", "E0813:a6400", "E0814", "E9568", "E0854", "E0865", "E0867", "E0875", "E0882"]
+claims = ["MPR11", "MPR12", "MPR17", "MPR18", "MPR19", "MPR26", "MPR30", "MPR32", "MPR33", "MPR34", "MPR35", "MPR36", "MPR37", "MPR38"]
 frontiers = ["F02"]
-gap = "E0865, E0867, and E0875 trace mp4libIf.cpp:916 (+0x851758) -> +0x858256 -> +0x87072c, decode M2B (72.31%) + UND/TAG/export xrefs (libmpr 50.09%), and verify 1920x1080 tkhd/avc1 in QEMU C0001.MP4, while non-16:9 runtime tkhd patching remains open (F02)."
+gap = "E0865, E0867, E0875, and E0882 trace mp4libIf.cpp:916 (+0x851758) -> +0x858256 -> +0x87072c, verify 100% ABI/exports/imports + 92.09% TAGs + 10,435 fns SPEC_READY (libmpr 77.15% M9R guardrail ceiling), and verify 1920x1080 tkhd/avc1 in QEMU, while non-16:9 runtime tkhd patching remains open (F02)."
 
 [[outcome]]
 id = "U-14"
@@ -167,7 +167,7 @@ map_area = "libmpr"
 backlog_area = "#libmpr"
 backlog_phrase = "cross-body encoder parameters"
 verdict = "partial"
-evidence = ["E9570", "E0848", "E0855", "E0865", "E0867", "E0875"]
-claims = ["MPR22", "MPR24", "MPR25", "MPR27", "MPR29", "MPR31", "MPR33", "MPR34", "MPR35"]
+evidence = ["E9570", "E0848", "E0855", "E0865", "E0867", "E0875", "E0882"]
+claims = ["MPR22", "MPR24", "MPR25", "MPR27", "MPR29", "MPR31", "MPR33", "MPR34", "MPR35", "MPR36", "MPR37", "MPR38"]
 frontiers = ["F05"]
-gap = "E0848, E0855, E0865, E0867, and E0875 extend M2D (71.47%) + EncOpen Gates 1-6 to 5 bodies, decode libmpr UND/TAG/export xrefs (50.09% overall), and prove QEMU bitrate propagation, while remaining CXD90045 bodies (e.g. ILCE-6100) stay open (F05)."
+gap = "E0848, E0855, E0865, E0867, E0875, and E0882 extend M2D + EncOpen Gates 1-6 to 5 bodies, consolidate libmpr to 77.15% (100% ABI/exports/imports, 92.09% TAGs, 10,435 fns SPEC_READY), and prove QEMU bitrate propagation, while remaining CXD90045 bodies (e.g. ILCE-6100) stay open (F05)."

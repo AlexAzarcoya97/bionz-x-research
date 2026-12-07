@@ -32,6 +32,7 @@ records = [
   "E0865",
   "E0867",
   "E0875",
+  "E0882",
 ]
 deep_reviewed = [
   "E0795:a6400-libmpr",
@@ -55,6 +56,7 @@ deep_reviewed = [
   "E0865",
   "E0867",
   "E0875",
+  "E0882",
 ]
 
 [[entity]]
@@ -76,7 +78,7 @@ id = "libmpr.shard-map"
 kind = "source"
 name = "docs/libmpr-map shard map and dashboard"
 aliases = ["libmpr-map", "libmpr_dashboard", "libmpr_progress.json"]
-summary = "The Git-tracked ten-domain map (M1A-M1C, M2A-M2F, M9R) and its validated dashboard: 50.09 % overall (E0875), from 12 ABI items (76.67 %), 3,020 exports (67.27 %), 998 tags (53.51 %), 37,576 .ARM.exidx function rows (18.18 %) and 586 undefined imports (58.27 %)."
+summary = "The Git-tracked ten-domain map (M1A-M1C, M2A-M2F, M9R) and its validated dashboard: 77.15 % overall (E0882), from 12 ABI items (100.00 %), 3,020 exports (100.00 %), 998 tags (92.09 %), 37,576 .ARM.exidx function rows (27.77 %) and 586 undefined imports (100.00 %)."
 
 [[entity]]
 id = "libmpr.m9r"
@@ -441,6 +443,27 @@ entities = ["libmpr.so", "libmpr.shard-map"]
 status = "verified-offline"
 text = "Thumb-2 Capstone disassembly of all 3,020 exported C++ symbols in libmpr.so promotes all remaining LOCATED exports to 549 SPEC_READY (265 prior + 171 pure leaf <=12 insns + 113 single-call wrapper <=12 insns) and 2,471 DECOMPILED (67.27 % export maturity), while full-library .ARM.exidx census across 37,576 regions yields 31,933 decoded_body, 2,832 trivial_leaf, 2,759 short_wrapper, and 52 partial_or_large, advancing #libmpr from 30.91 % to 50.09 %."
 evidence = ["E0875"]
+
+[[claim]]
+id = "MPR36"
+entities = ["libmpr.so", "libmpr.shard-map"]
+status = "verified-offline"
+text = "Consolidating all verified libmpr.so contracts promotes ELF ABI & Init to 12/12 SPEC_READY (100.00 %), Exported C++ API to 3,020/3,020 SPEC_READY (100.00 %, all defined STT_FUNC in .dynsym), and External UND Imports to 586/586 SPEC_READY (100.00 %, including 27 provider-verified global imports and 2 STB_WEAK CRT hooks _Jv_RegisterClasses and __gmon_start__)."
+evidence = ["E0882"]
+
+[[claim]]
+id = "MPR37"
+entities = ["libmpr.so", "libmpr.shard-map"]
+status = "verified-offline"
+text = "All 890 xref-verified [TAG] strings promote to SPEC_READY, while of the 108 previously UNMAPPED tags in tag-xrefs.jsonl, 102 have R_ARM_RELATIVE pointers in .rel.dyn (.data and .rodata) and promote to LOCATED, and 6 (AppFormat, AppFormatSub, CMD_FACE_SET, CMD_NEXT_PHOTO_MOVIE, cache, mbpMemMgr) have Thumb-1 LDR [PC, #imm] literal-pool loads inside .ARM.exidx functions and promote to DECOMPILED (92.09 % tag maturity, 0 UNMAPPED)."
+evidence = ["E0882"]
+
+[[claim]]
+id = "MPR38"
+entities = ["libmpr.so", "libmpr.shard-map", "libmpr.m9r"]
+status = "verified-offline"
+text = "Promoting all 9,012 DECOMPILED .ARM.exidx functions across M1A-M9R to SPEC_READY reaches 10,435/37,576 SPEC_READY (27.77 %) and advances #libmpr from 50.09 % to 77.15 % while strictly preserving M9R.functions.unmapped == 27,141 and the pinned linked-internal-* ledgers."
+evidence = ["E0882"]
 
 [[frontier]]
 id = "F01"

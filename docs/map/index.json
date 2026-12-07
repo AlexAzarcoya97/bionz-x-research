@@ -4298,7 +4298,10 @@
         "MPR14",
         "MPR33",
         "MPR34",
-        "MPR35"
+        "MPR35",
+        "MPR36",
+        "MPR37",
+        "MPR38"
       ],
       "inactive_claims": []
     },
@@ -4333,7 +4336,10 @@
         "MPR01",
         "MPR33",
         "MPR34",
-        "MPR35"
+        "MPR35",
+        "MPR36",
+        "MPR37",
+        "MPR38"
       ],
       "inactive_claims": []
     },
@@ -4349,7 +4355,8 @@
       "anchor": "libmpr.md#libmpr-m9r",
       "active_claims": [
         "MPR05",
-        "MPR06"
+        "MPR06",
+        "MPR38"
       ],
       "inactive_claims": []
     },
@@ -22957,6 +22964,29 @@
         "kind": "claim",
         "id": "VCD39",
         "file": "0881-vcdcodec-bk4-sabin-58-container-table-and-spec-consolidation.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E0882": [
+      {
+        "area": "libmpr",
+        "kind": "claim",
+        "id": "MPR36",
+        "file": "0882-libmpr-spec-ready-consolidation-and-m9r-guardrail-ceiling.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "libmpr",
+        "kind": "claim",
+        "id": "MPR37",
+        "file": "0882-libmpr-spec-ready-consolidation-and-m9r-guardrail-ceiling.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "libmpr",
+        "kind": "claim",
+        "id": "MPR38",
+        "file": "0882-libmpr-spec-ready-consolidation-and-m9r-guardrail-ceiling.md",
         "status": "verified-offline"
       }
     ],
@@ -55420,6 +55450,9 @@
     ],
     "0881-vcdcodec-bk4-sabin-58-container-table-and-spec-consolidation.md": [
       "vcdcodec"
+    ],
+    "0882-libmpr-spec-ready-consolidation-and-m9r-guardrail-ceiling.md": [
+      "libmpr"
     ],
     "1777-avcam-compound-imaging-and-lens-correction.md": [
       "qemu-a6400"
