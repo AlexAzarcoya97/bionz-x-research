@@ -8553,7 +8553,9 @@
         "SPC01",
         "SPC02",
         "SPC16",
-        "SPC18"
+        "SPC18",
+        "SPC25",
+        "SPC26"
       ],
       "inactive_claims": [
         "SPC14"
@@ -8642,7 +8644,8 @@
       "active_claims": [
         "SPC09",
         "SPC10",
-        "SPC23"
+        "SPC23",
+        "SPC27"
       ],
       "inactive_claims": []
     },
@@ -8677,7 +8680,8 @@
       "anchor": "spica.md#spica-yc-pin",
       "active_claims": [
         "SPC17",
-        "SPC24"
+        "SPC24",
+        "SPC25"
       ],
       "inactive_claims": []
     },
@@ -8693,7 +8697,8 @@
       "anchor": "spica.md#spica-4k-tap-record",
       "active_claims": [
         "SPC16",
-        "SPC23"
+        "SPC23",
+        "SPC27"
       ],
       "inactive_claims": []
     },
@@ -22421,6 +22426,12 @@
         "kind": "frontier",
         "id": "F02",
         "file": "0863-spica-irq74-ccnr-isr-ycpin-and-4k-tap-runtime-trace.md"
+      },
+      {
+        "area": "spica",
+        "kind": "frontier",
+        "id": "F03",
+        "file": "0863-spica-irq74-ccnr-isr-ycpin-and-4k-tap-runtime-trace.md"
       }
     ],
     "E0864": [
@@ -22552,6 +22563,41 @@
         "kind": "frontier",
         "id": "F03",
         "file": "0868-vcdcodec-c1c-mailbox-c2a-limits-and-c2b-vbb-decode.md"
+      }
+    ],
+    "E0869": [
+      {
+        "area": "spica",
+        "kind": "claim",
+        "id": "SPC25",
+        "file": "0869-spica-p2a-dual-stripe-p2b-ycpin-callers-and-p1c-tap-copy-decode.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "spica",
+        "kind": "claim",
+        "id": "SPC26",
+        "file": "0869-spica-p2a-dual-stripe-p2b-ycpin-callers-and-p1c-tap-copy-decode.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "spica",
+        "kind": "claim",
+        "id": "SPC27",
+        "file": "0869-spica-p2a-dual-stripe-p2b-ycpin-callers-and-p1c-tap-copy-decode.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "spica",
+        "kind": "frontier",
+        "id": "F01",
+        "file": "0869-spica-p2a-dual-stripe-p2b-ycpin-callers-and-p1c-tap-copy-decode.md"
+      },
+      {
+        "area": "spica",
+        "kind": "frontier",
+        "id": "F03",
+        "file": "0869-spica-p2a-dual-stripe-p2b-ycpin-callers-and-p1c-tap-copy-decode.md"
       }
     ],
     "E1777": [
@@ -54968,6 +55014,9 @@
     ],
     "0868-vcdcodec-c1c-mailbox-c2a-limits-and-c2b-vbb-decode.md": [
       "vcdcodec"
+    ],
+    "0869-spica-p2a-dual-stripe-p2b-ycpin-callers-and-p1c-tap-copy-decode.md": [
+      "spica"
     ],
     "1777-avcam-compound-imaging-and-lens-correction.md": [
       "qemu-a6400"

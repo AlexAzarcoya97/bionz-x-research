@@ -57,10 +57,10 @@ map_area = "spica"
 backlog_area = "#spica"
 backlog_phrase = "4K 3:2 Open Gate `YC_PIN` handoff"
 verdict = "partial"
-evidence = ["E0845", "E0863"]
-claims = ["SPC17", "SPC24"]
+evidence = ["E0845", "E0863", "E0869"]
+claims = ["SPC17", "SPC24", "SPC25", "SPC26"]
 frontiers = ["F03"]
-gap = "E0845 and E0863 confirm YC_PIN across ILCE-6400, ILCE-7M3, and ZV-1 and trace live VphUpdateYuvCall 0x6371483c in QEMU, while the handoff direction, carrying register, and ENC_WAIT_ENCODE release remain open (F03)."
+gap = "E0845, E0863, and E0869 confirm 3-body YC_PIN, trace VphUpdateYuvCall, decode all 3 P2B functions (0x6369ffcc/6a9900/71483c), and identify NR_STL0/1 CLAMP (0xf301118c/f311118c), while the ENC_WAIT_ENCODE release trigger remains open (F03)."
 
 [[outcome]]
 id = "U-05"
@@ -68,10 +68,10 @@ map_area = "spica"
 backlog_area = "#spica"
 backlog_phrase = "6K→4K oversampling taps"
 verdict = "partial"
-evidence = ["E0602:sabin", "E0604", "E0846", "E0863"]
-claims = ["SPC08", "SPC16", "SPC23"]
+evidence = ["E0602:sabin", "E0604", "E0846", "E0863", "E0869"]
+claims = ["SPC08", "SPC16", "SPC23", "SPC27"]
 frontiers = ["F01"]
-gap = "E0863 captures 0x63d3d5da copying the 16-byte 0x64351e44 tap descriptor every frame into [r4+0x5ac], while the downstream 4K consumer of [r4+0x5ac] remains open (F01)."
+gap = "E0863 and E0869 trace and decode 0x63d3d2c2/0x63d3d5da copying +0x5ac (0x64351e44 from r5=0x64351898) every frame into [r4+0x5ac], while the downstream 4K consumer of [r4+0x5ac] remains open (F01)."
 
 [[outcome]]
 id = "U-06"
