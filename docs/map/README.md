@@ -35,6 +35,10 @@ unassigned file. Each page ends with a record index extracted from the files the
 | ILCE-6400A qualification and firmware acquisition | [a6400a-acquisition.md](a6400a-acquisition.md) |
 | Captured firmware dump sets and cross-body partition identity | [firmware-dumps.md](firmware-dumps.md) |
 | BIONZ XR (CXD90057) ILCE-6700 offline firmware | [bionz-xr.md](bionz-xr.md) |
+| VCD codec CPU: IMOLA codec firmware (MIPS32LE) | [vcdcodec.md](vcdcodec.md) |
+| SPICA and CCNR imaging/display blocks | [spica.md](spica.md) |
+| DMM pools and the IDT_CAM/DMM coupling | [dmm-idt.md](dmm-idt.md) |
+| libmpr.so: the ILCE-6400 2.00 media-processing library | [libmpr.md](libmpr.md) |
 
 ## Use
 
