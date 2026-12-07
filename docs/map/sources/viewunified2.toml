@@ -1,0 +1,122 @@
+# Knowledge-map source: viewUnified2.so (ILCE-6400 firmware 2.00).
+# See docs/map/README.md for the schema. Claims cite evidence records; the record
+# index on the generated page is extracted from the files themselves.
+
+[meta]
+area = "viewunified2"
+title = "viewUnified2.so: the ILCE-6400 2.00 unified view and UI library"
+scope = """
+The ILCE-6400 firmware 2.00 viewUnified2.so shared library as a subject: its build identity and ELF shape, the ten-domain shard map (V1A-V1C, V2A-V2F, V9R) and its maturity (85.31 %), the im.elf process-scope import providers, the V2A panel/aspect/display-device contracts, the V2B Movie REC 16:9 layout and ACT_HLG/MovieRecView consumers, the V2C still/drive/WB/ISO predicates, and the V2F BT remote and network UI contracts. Not covered: libObj.so internals (see l3-userspace), av-cam.bin or kernel-side behaviour, and runtime camera execution."""
+evidence_span = "see record index"
+reviewed = "2026-12-07"
+records = [
+  "E0860",
+  "E2755",
+  "E9319:viewunified2",
+  "E9377",
+  "E9400",
+  "E9401:viewunified2",
+  "E9558:viewunified2",
+  "E9560:viewunified2",
+]
+deep_reviewed = [
+  "E0860",
+  "E2755",
+  "E9319:viewunified2",
+  "E9377",
+  "E9400",
+  "E9401:viewunified2",
+  "E9558:viewunified2",
+  "E9560:viewunified2",
+]
+
+[[entity]]
+id = "viewunified2.so"
+kind = "module"
+name = "viewUnified2.so (ILCE-6400 firmware 2.00 updater)"
+aliases = ["viewUnified2", "1e2867b6bff2d4fd4d3b93bacf8c7da0b9a86f266b4ba1763230e33badb6e7f2"]
+summary = "The unified view/UI shared library of the packaged ILCE-6400 2.00 updater: 11,530,552 B, ELF32 little-endian ARM ET_DYN, 25 sections, 1,951 exported C++ FUNC symbols, 1,639 undefined imports, 42 [TAG] subsystems, and 31,062 .ARM.exidx/export functions."
+
+[[entity]]
+id = "viewunified2.shard-map"
+kind = "source"
+name = "docs/viewunified2-map shard map and dashboard"
+aliases = ["viewunified2-map", "viewunified2_dashboard", "viewunified2_progress.json"]
+summary = "The Git-tracked ten-domain map (V1A-V1C, V2A-V2F, V9R) and its validated dashboard: 85.31 % overall, from 10 ABI items (100.00 %), 1,951 exports (75.44 %), 42 tags (100.00 %), 31,062 functions (67.40 %), and 1,639 imports (100.00 %)."
+
+[[entity]]
+id = "viewunified2.v2a"
+kind = "problem"
+name = "V2A panel display patterns, 3:2/16:9 aspect & ShootingInfo shard"
+aliases = ["V2A", "CmnPanelCommonPattern", "CmnViewDisplayDeviceControl"]
+summary = "181 exports/functions, 2 imports, 2 tags, 1 ABI item (68.39 % maturity). Holds CmnPanelCommonPattern, 6x9 aspect tables (0x77D090/0x785158), isPanelAspect16_9, CmnViewDisplayDeviceControl, and display/OSD/EE wrappers."
+
+[[entity]]
+id = "viewunified2.v2b"
+kind = "problem"
+name = "V2B Movie REC, _169 layouts, HLG, TcUb & Audio UI shard"
+aliases = ["V2B", "MovieRecView", "ACT_HLG"]
+summary = "60 exports/functions, 1 import, 4 tags, 1 ABI item (85.40 % maturity). Holds eight _169 Movie REC layout constructors/cases, ACT_ManageShootingInfo widget placement, and ACT_HLG consumers."
+
+[[entity]]
+id = "viewunified2.v2c"
+kind = "problem"
+name = "V2C Still REC, Drive, WB, ISO, Interval & Color UI shard"
+aliases = ["V2C"]
+summary = "57 exports/functions, 8 tags (80.98 % maturity). Holds still/drive/WB/ISO predicates, AF-selection state wrappers, and simultaneous-rec checks."
+
+[[entity]]
+id = "viewunified2.v2f"
+kind = "problem"
+name = "V2F Network, Bluetooth Remote, USB/HDMI & External UI shard"
+aliases = ["V2F", "CmnViewBTRemoteCtrlUtil", "CmnViewNetworkStatusViewer"]
+summary = "72 exports/functions, 3 imports, 1 tag (66.49 % maturity). Holds 52 Layout*C1Ev constructors, 10 BT remote/network functional exports, and Wi-Fi feature-manager predicates."
+
+[[claim]]
+id = "VWU01"
+entities = ["viewunified2.so"]
+status = "verified-offline"
+text = "In the ILCE-6400 2.00 updater, libObj.so loads viewUnified2.so (11,530,552 B, SHA-256 1e2867b6...) via dlopen(\"viewUnified2.so\", 0x101) (RTLD_LAZY | RTLD_GLOBAL). In the resulting im.elf process lookup scope, 1,632 of 1,639 undefined imports resolve (libObj.so 1,146, CautionConfig.so 388, libstdc++.so.6 49, libc.so.6 24, libosal_uipc.so 7, libMWF.so 6, libm.so.6 5, libdl.so.2 3, libgcc_s.so.1 2, libbackup.so 1, libpthread.so.0 1 for raise); 7 (__gmon_start__, _Jv_RegisterClasses, and 5 Sony methods) have no definition in any nflasha15/nflasha7 ET_DYN file."
+evidence = ["E2755"]
+
+[[claim]]
+id = "VWU02"
+entities = ["viewunified2.shard-map", "viewunified2.so"]
+status = "verified-offline"
+text = "Batch Capstone Thumb-2 disassembly, PLT/GOT decoding (2,433/2,433 .rel.plt slots), and bounded Unicorn 2.1.4 replay of leaf and internal-only functions establish 100.00 % ABI (10/10 SPEC_READY), 100.00 % tags (42/42 SPEC_READY), 100.00 % imports (1,639/1,639 SPEC_READY), 75.44 % exports (1,951 total, 754 SPEC_READY), and 67.40 % functions (31,062 total, 5,746 SPEC_READY), yielding 85.31 % overall maturity across the ten shards."
+evidence = ["E9401:viewunified2"]
+
+[[claim]]
+id = "VWU03"
+entities = ["viewunified2.v2a", "viewunified2.so"]
+status = "verified-offline"
+text = "CmnPanelCommonPattern::getPanelDisplayPattern (0x2BF8EC) computes a display-pattern selector from BackupManager param 0x01070172 and six InputService parameters via a tbb dispatch without reading .rodata aspect tables directly. CmnViewFeatureManager::isPanelAspect16_9 (0x2FB768) returns 1 iff FeatureManager::TARGET_SETS_val+0x86 is 2 or 4. The 6x9 {f64 x,y,w,h} table at 0x77D090 (including 3:2 (0,26,640,428) and 16:9 (0,60,640,360)) is read by CmnViewAfDraw at 0x2C1804, while CmnViewFocus::doConvertCoordOsdtoYuv (0x2CC9B0) reads the parallel table at 0x785158 via .bss pointer 0xB2B530."
+evidence = ["E9319:viewunified2"]
+
+[[claim]]
+id = "VWU04"
+entities = ["viewunified2.v2a"]
+status = "verified-offline"
+text = "CmnViewDisplayDeviceControl (24-byte singleton at .bss 0xB2FA7C, guard 0xB2FA78) manages LCD(2)/EVF(1) toggling via BackupManager params 0x010708E0, 0x01070400, and 0x15090030, and orchestrates concurrent HDMI/USB mode transitions (enterConcurrentHdmiUsbMode, exitConcurrentHdmiMode, enterConcurrentHdmiMode) over shared display-state helpers."
+evidence = ["E9400"]
+
+[[claim]]
+id = "VWU05"
+entities = ["viewunified2.v2b"]
+status = "verified-offline"
+text = "LG_master_camera::MyLayoutGroupConverter binds eight Movie REC _169 layout classes under group ID 0x1B906244 (two matching viewmovierecpatch.uxc offsets 0x2095 and 0x20D1), and ACT_ManageShootingInfo widget placement (0x50FCE4, 0x5116BC -> 0x510F34 -> 0x510E18 -> 0x50FE8E) branches on isPanelAspect16_9(); ACT_HLG has 17 verified references across four bodies (0x50CC8C, 0x50CED4/0x50CEEC, 0x50CF68, 0x50CFBC) gated on FeatureManager+0x131 == 4 and backup gamma."
+evidence = ["E9377", "E9558:viewunified2"]
+
+[[claim]]
+id = "VWU06"
+entities = ["viewunified2.v2c"]
+status = "verified-offline"
+text = "Eight V2C exports (isMfNR for [0x42,0xBA], setStateAFSelection/setStateNormal writing 1/0 to BackupManager 0x0107154F, isStateAFSelection, isSimultaneousStillOn via .rodata table 0x7AED7C, isAutoAct for 0 or 0x3A, getStillShootingStatus reading .bss 0xB2FBDB, and setViewIntervalShoot writing .bss 0xB2FB2F) are decoded in full; Thumb-2 add rX, pc literals resolve on PC = insn + 4."
+evidence = ["E9560:viewunified2"]
+
+[[claim]]
+id = "VWU07"
+entities = ["viewunified2.v2f", "viewunified2.v2a"]
+status = "verified-offline"
+text = "All 10 non-layout DECOMPILED exports in V2F (CmnViewBTRemoteCtrlUtil BT/IR/GPS wrappers over model/REMOTE_ASYNC, @M09C, @M048, @M126, and Bkup_Read 0x01071C55; CmnViewNetworkStatusViewer::setStatus; Check_ACT_IconBluetooth) and 8 key V2A panel/display/aspect exports (including CmnViewModelWrpCameraFocusCheckExpansion::getOutputType returning 0..5 via isPanelAspect16_9 and TARGET_SETS_val+0x86, getAspectRatioAct, getLineOutType, osdAreaDisplay, and setCameraDispResolutionEEFrameRate*) are semantically decoded; all V2F and V2A shard items were already at DECOMPILED or SPEC_READY, leaving overall maturity at 85.31 %."
+evidence = ["E0860"]
