@@ -26,7 +26,7 @@ These campaigns are the **highest-volume offline, massively parallelizable work*
 
 | Target / Discord Channel | Overall % | Shards | Biggest Remaining Backlog & Unlocks | Guide / Status |
 | :--- | :---: | :---: | :--- | :--- |
-| **`#vcdcodec`** (`/usr/codec/vcd_firmware.bin`, MIPS32LE) | **0.00%** | `0` *(greenfield)* | **Tier 1:** Only spot-checked in `E0815` (`InputFormat = 5` 10-bit 4:2:2). Unlocks 10-bit/4:2:2/bitrate/VBV/GOP limits, `ILCE-6100` `3240×2160` abort root cause, and non-stub video encoding | *(no shard map yet)* |
+| **`#vcdcodec`** (`/usr/codec/vcd_firmware.bin`, MIPS32LE) | **3.77%** | `0` *(greenfield)* | **Tier 1:** Only spot-checked in `E0815` (`InputFormat = 5` 10-bit 4:2:2). Unlocks 10-bit/4:2:2/bitrate/VBV/GOP limits, `ILCE-6100` `3240×2160` abort root cause, and non-stub video encoding | *(no shard map yet)* |
 | **`#spica`** (`SPICA`/`CCNR` `0xF3810000`/`0xF3850000`) | **24.48%** | `7` | **Tier 1:** Only spot-checked (`E0602`–`E0605`, `E1816`, `E2128`). Unlocks **4K 3:2 Open Gate `YC_PIN` handoff**, 6K→4K oversampling taps, and video sharpening/CCNR control | [docs/spica-map/](spica-map/) |
 | **`#dmm-ko`** (`dmm.ko`, `DmmConfig.bin` 592 units) | **0.00%** | `0` *(greenfield)* | **Tier 1:** Only spot-checked (`E0148` Rule 5) or linked in `avcam-map`. Unlocks larger Open Gate / 10-bit pools, RAM-app memory (`mods:F03`), and native UVC buffers | *(no shard map yet)* |
 | **`#idtdmm`** (`IDT_CAM ↔ DMM` pool/rule coupling) | **0.00%** | `0` *(greenfield)* | **Tier 1:** Unlocks `ERR_DMM 0xe0b00` live-view/capture errors on **`sony-a7m3`** (`E0796`) and **`sony-a7c`**, plus Open Gate pool sizing | *(no shard map yet)* |

@@ -295,3 +295,11 @@ state = "open"
 entities = ["vcdcodec.if5-packing", "vcdcodec.reg-input-format", "vcdcodec.reg-output-format"]
 evidence = ["E0815:pre-imola-donor-audit"]
 next = "InputFormat 4 and 5 and an internal format of 3 are decoded statically, but the 40-bit packing bit order and the silicon behaviour are unresolved and no shipped CXD90045 body feeds them. Map the codec's format dispatch beyond VBB_RX, then settle the 5-byte pixel-pair bit order against a raw capture; any claim of true >8-bit precision must still pass tools/research/verify_10bit_lsb.py, which the record makes the mandatory fail-closed gate."
+
+[[frontier]]
+id = "F03"
+title = "ILCE-6100 3240x2160 4K 24p abort root cause"
+state = "open"
+entities = ["vcdcodec.bin", "vcdcodec.inputformat-contract", "vcdcodec.width-align", "vcdcodec.rate-object"]
+evidence = ["E9106:a6100-open-gate-hd-catch-all-identity-and-profile"]
+next = "E9106 section 8 records a supervised ILCE-6100 1.00 4K 24p run (Open Gate 32, 5.1K Native 3:2 4K) that stopped recording in under 1 s with no file and no error, while the same build recorded 3840x2160 23.976p; the 3240x2160 encoder canvas was the only difference between the two steps, and the record did not trace it in firmware. Settle the cause by testing two hypotheses: the canvas width violates the VCD06 InputFormat 3 64-pixel alignment (3240 is not a multiple of 64, 3840 is), or the E9566 rate/HRD/GOP path rejects the canvas. Check the codec-side canvas/stride check and the enc_start_param canvas words, then confirm on hardware."

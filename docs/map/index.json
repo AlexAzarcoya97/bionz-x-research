@@ -39059,6 +39059,12 @@
         "id": "C9106",
         "file": "9106-a6100-open-gate-hd-catch-all-identity-and-profile.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "vcdcodec",
+        "kind": "frontier",
+        "id": "F03",
+        "file": "9106-a6100-open-gate-hd-catch-all-identity-and-profile.md"
       }
     ],
     "E9107": [

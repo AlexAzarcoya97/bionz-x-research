@@ -24,10 +24,10 @@ map_area = "vcdcodec"
 backlog_area = "#vcdcodec"
 backlog_phrase = "10-bit/4:2:2/bitrate/VBV/GOP limits"
 verdict = "partial"
-evidence = ["E0815"]
-claims = ["VCD03", "VCD06", "VCD07", "VCD10"]
+evidence = ["E0815", "E9566:f01-bitrate-vbv-gop"]
+claims = ["VCD03", "VCD06", "VCD07", "VCD10", "VCD11", "VCD12", "VCD13", "VCD14", "VCD15", "VCD16", "VCD17"]
 frontiers = ["F01"]
-gap = "The 10-bit 4:2:2 InputFormat contract is statically verified, but the bitrate, VBV and GOP limit setters are unlocated (F01) and no shipped CXD90045 body feeds the 10-bit paths (VCD10)."
+gap = "E9566 locates and decodes the rate-target pair and QP ladder (VCD11-VCD13), the rate integrator (VCD14), the HRD/VBV state machine (VCD15) and the AVC GOP handler (VCD16), and records that no symbolic bitrate/VBV/GOP field exists (VCD17). The numeric units and timebase of the rate and HRD constants remain unestablished, the shipped range of the parameter +5 selector byte is unknown (F01), and no shipped CXD90045 body feeds the 10-bit InputFormat paths (VCD10)."
 
 [[outcome]]
 id = "U-02"
@@ -37,8 +37,8 @@ backlog_phrase = "`ILCE-6100` `3240×2160` abort root cause"
 verdict = "untouched"
 evidence = []
 claims = []
-frontiers = []
-gap = "Nothing in the vcdcodec source or E0815 records an ILCE-6100 3240x2160 abort: there is no claim, no frontier, and no supporting evidence id to cite."
+frontiers = ["F03"]
+gap = "No vcdcodec evidence exists yet for the ILCE-6100 3240x2160 abort: the map holds no claim on it, and the E9106 section 8 observation is a supervised camera run, not codec-side attribution. F03 records the question as open with the 64-pixel alignment and E9566 rate/GOP paths as competing hypotheses."
 
 [[outcome]]
 id = "U-03"
