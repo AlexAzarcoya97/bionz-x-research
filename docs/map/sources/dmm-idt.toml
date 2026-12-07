@@ -58,6 +58,7 @@ records = [
   "E0883",
   "E0884",
   "E2759",
+  "E2767",
   "E9006",
   "external-a6000-emulator/*",
 ]
@@ -84,6 +85,7 @@ deep_reviewed = [
   "E0883",
   "E0884",
   "E2759",
+  "E2767",
   "E9006",
 ]
 not_covered = """
@@ -522,6 +524,13 @@ entities = ["dmm.idt-cam"]
 status = "verified-offline"
 text = "tools/research/idt_cam_container.py decodes the ILCE-6400 2.00 sabin/idt_cam.bin (d21e2c0b...) fail-closed: a top block (0xB03B003D) plus 37 sections in two header classes, A (0xB033003D, slots 1 and 4..8) and B (0xB01F003D, 31 slots). In every block +0x10 is the header-region length (top 0x280, not 0x80), +0x14 is the block length = align16(header region + segment sizes), +0x20/+0x24 locate a segment table of (start, attr) pairs and size descriptors (kind 1: (size-1)<<16 with 0x4000; kind 2: bit 31 set, size = 3 x count), +0x04 bits 16..20 are group bits whose OR (0x1F) is the top block's, and 0x2E fill runs to the next 0x80 boundary. 60 segments hold 0x28270 payload bytes. The payload processor, the attribute-word meaning and the copying consumer are not decoded."
 evidence = ["E2759"]
+
+[[claim]]
+id = "DMM45"
+entities = ["dmm.ko", "dmm.unit"]
+status = "verified-offline"
+text = "dmm.ko msg_hdlr dispatches on the halfword at message +0x0C; opcodes 1 AllocUnitNew, 2 AllocUnitShare, 3 AllocUnitReuse, 12 AllocUnitRendezvous, 24 GetUnitSize, 25 GetUnitMaxAlloc and 26 GetUnitHandle pass the word at +0x10 to dmm_unit_ctrl_* as the unit type, while 4, 5, 6, 13, 19 and 27 take a handle at +0x0E. tools/research/dmm_unit_consumers.py scans all 58,144 ILCE-6400 2.00 av-cam.bin functions with a Thumb-2 dataflow (constant sets, IT blocks, wrappers, constant return sets). It finds 22 sinks (5 builders storing opcode, unit and class 0x55, plus 17 wrappers) and 248 constant consumer sites. Eight D2B units gain a consumer and become SPEC_READY: 0x270, 0x2e1, 0x326, 0x33e and 0x3a7 from the tbb switch at 0x638c1a4c, 0x12d and 0x132 from the return set of 0x638af368, and 0x236 from 0x638af2d8 and 0x638af08c. All reach AllocUnitNew (and 0x236 also AllocUnitShare). 22 constant unit values sent by av-cam are not configured in this body's DmmConfig.bin. Values that pass through memory, stack arguments or indirect calls, and userspace senders, are not covered, so 205 D2B units stay DECOMPILED."
+evidence = ["E2767"]
 
 # --------------------------------------------------------------- frontier
 
