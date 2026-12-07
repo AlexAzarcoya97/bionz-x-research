@@ -26,6 +26,7 @@ records = [
   "E9569",
   "E9570",
   "E9571",
+  "E0848",
 ]
 deep_reviewed = [
   "E0795:a6400-libmpr",
@@ -43,6 +44,7 @@ deep_reviewed = [
   "E9569",
   "E9570",
   "E9571",
+  "E0848",
 ]
 
 [[entity]]
@@ -346,12 +348,26 @@ status = "verified-offline"
 text = "M1C's MMgr handle list is a 0xC-byte node {+0 key, +4 next, +8 prev} allocated by +0x880948 (failure 8), unlinked by +0x8809B8 (always returns 0) and searched by +0x8809FC (walks next, returns 1 on a key match). Close +0x880A4C takes the registry lock +0x72102C(0xCEEFC0, 1, 0x2710) (failure 8), walks the 0xC-stride rows at 0xCEEF60 up to 0xCEEFAC, dispatches virtual slot +0x2C8, unlinks on result 0 and on 0x3100000B only when its close argument is non-null, and returns 5 when the table is exhausted. Sub_FindMMgrIf +0x880B74 matches a path prefix through +0x799454, +0x271590 and +0x725EAE, requires the byte after the prefix to be 0x5C or 0x2F, and writes the row object and row+4 to its out words. Stat +0x880C5C resolves the interface through +0x880B74 and calls virtual slot +0x2F4. The MprFileIf block at +0x882478 holds 22 forwarders, 12 bytes each except the 14-byte +0x882490 to +0x880A4C stub that presets r1 to 0."
 evidence = ["E9571"]
 
+[[claim]]
+id = "MPR24"
+entities = ["libmpr.m2d", "libmpr.get-picture-size"]
+status = "verified-offline"
+text = "Across three canonical libmpr.so bodies (ILCE-6400 2.00, ILCE-7M3 4.04, ZV-1 2.01), MprLibCore::GetPictureSize shares enums 0..12 while ZV-1 2.01 (+0x8A36D8) extends the bound to 0..14 with enum 13 as error and enum 14 mapping to 7680x4320. CnvRecQualityMBtoMPR matches across ILCE-6400 2.00 (+0x8B7B38) and ZV-1 2.01 (+0x8DC964) with 6 arguments, 12 modes and 4 overrides (0xC4, 0x33, 0x31, 0xC1), whereas ILCE-7M3 4.04 (+0x897994) omits the MBP_SCFRAMERATE_t parameter, bounds modes to 1..11 (cmp r2, #0xA) and omits the 0xC1 override."
+evidence = ["E0848"]
+
+[[claim]]
+id = "MPR25"
+entities = ["libmpr.m2d"]
+status = "verified-offline"
+text = "MprLibCore::EncOpen runs the same 6-gate order across ILCE-6400 2.00 (+0x87FAB0), ILCE-7M3 4.04 (+0x85DB9C) and ZV-1 2.01 (+0x8A3990), returning 0 on pass or 5 on any failure. Gates 2..4 are identical across all three bodies (Gate 2: {0:0, 1:1, 2:3, 3:2}; Gate 3: 15-entry tbb 0..14; Gate 4: 0->2, 1->3, else 0), while Gate 5 validates 21 discrete u32 selectors where ILCE-6400 2.00 and ZV-1 2.01 accept {0x6..0x400000} and ILCE-7M3 4.04 replaces 0x400000 with 0x1."
+evidence = ["E0848"]
+
 [[frontier]]
 id = "F01"
 title = "Tier 1 shard advancement: M2D, M1C, M2B and M2C"
 state = "open"
 entities = ["libmpr.m2d", "libmpr.m1c", "libmpr.m2b", "libmpr.m2c", "libmpr.shard-map"]
-evidence = ["E2747", "E0795:a6400-libmpr", "E0803", "E0813:a6400", "E0814", "E9568", "E9569", "E9570", "E9571"]
+evidence = ["E2747", "E0795:a6400-libmpr", "E0803", "E0813:a6400", "E0814", "E9568", "E9569", "E9570", "E9571", "E0848"]
 next = "Take the next ungraded item in each Tier 1 shard under the same fail-closed discipline: M2D's remaining encoder-parameter tags and MprLibCore callers, M1C's DFB/CPR buffer and Fsys leaves, M2B's avc1 writer and the remaining tkhd literal sites, and M2C's AVCHD/M2PS strings. Promote an item only with a complete row decode and an original-code replay, and update the shard ledger and dashboard in the same change."
 read_in_result = "Per-item state moves in docs/libmpr-map/shards with the evidence list naming the new record; no maturity change without a complete decode, and no row lowered."
 
@@ -385,6 +401,15 @@ entities = ["libmpr.m2c"]
 evidence = ["E9569"]
 next = "Decode +0x6820B8 to name the four categories GetVideoResolutionSub consumes, then find the callers that select resolution codes 0..3 and the consumer of the [obj+0xC08] numbering-mode field, so the AVCHD and M2PS record paths can be tied to the same four-category contract or separated."
 read_in_result = "The category meanings behind the four 0x6820B8 calls and the reader of [obj+0xC08], with the record path that uses each resolution code."
+
+[[frontier]]
+id = "F05"
+title = "Cross-body encoder parameters beyond the 3-body M2D matrix and Gate 6"
+state = "open"
+entities = ["libmpr.m2d", "libmpr.get-picture-size"]
+evidence = ["E9570", "E0848"]
+next = "Decode Gate 6 (0x35F450 / 0x35EA08 / 0x376614) and downstream bitrate/VBV parameter propagation, and extend the M2D comparison to remaining CXD90045 bodies (ILCE-7C, ZV-E10, ILCE-6100) once their libmpr.so binaries are staged."
+read_in_result = "Decoded Gate 6 instance-open contract and cross-body parameter tables for additional CXD90045 bodies."
 
 [[hazard]]
 id = "H01"

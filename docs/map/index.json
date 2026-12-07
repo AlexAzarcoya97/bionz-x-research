@@ -3739,7 +3739,9 @@
       "anchor": "libmpr.md#libmpr-m2d",
       "active_claims": [
         "MPR16",
-        "MPR22"
+        "MPR22",
+        "MPR24",
+        "MPR25"
       ],
       "inactive_claims": []
     },
@@ -3983,7 +3985,8 @@
       "active_claims": [
         "MPR11",
         "MPR16",
-        "MPR22"
+        "MPR22",
+        "MPR24"
       ],
       "inactive_claims": []
     },
@@ -20645,6 +20648,34 @@
         "kind": "frontier",
         "id": "F02",
         "file": "0847-per-body-dmm-matrix-and-av-cam-allocnew-consumer-negative.md"
+      }
+    ],
+    "E0848": [
+      {
+        "area": "libmpr",
+        "kind": "claim",
+        "id": "MPR24",
+        "file": "0848-libmpr-cross-body-m2d-encoder-parameters.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "libmpr",
+        "kind": "claim",
+        "id": "MPR25",
+        "file": "0848-libmpr-cross-body-m2d-encoder-parameters.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "libmpr",
+        "kind": "frontier",
+        "id": "F01",
+        "file": "0848-libmpr-cross-body-m2d-encoder-parameters.md"
+      },
+      {
+        "area": "libmpr",
+        "kind": "frontier",
+        "id": "F05",
+        "file": "0848-libmpr-cross-body-m2d-encoder-parameters.md"
       }
     ],
     "E1777": [
@@ -48317,6 +48348,12 @@
         "kind": "frontier",
         "id": "F01",
         "file": "9570-libmpr-encoder-picture-size-quality-encopen.md"
+      },
+      {
+        "area": "libmpr",
+        "kind": "frontier",
+        "id": "F05",
+        "file": "9570-libmpr-encoder-picture-size-quality-encopen.md"
       }
     ],
     "E9571": [
@@ -51608,6 +51645,9 @@
     ],
     "0847-per-body-dmm-matrix-and-av-cam-allocnew-consumer-negative.md": [
       "dmm-idt"
+    ],
+    "0848-libmpr-cross-body-m2d-encoder-parameters.md": [
+      "libmpr"
     ],
     "1777-avcam-compound-imaging-and-lens-correction.md": [
       "qemu-a6400"

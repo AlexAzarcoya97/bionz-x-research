@@ -14,8 +14,8 @@ scope = ["#vcdcodec", "#spica", "#dmm-ko", "#idtdmm", "#libmpr"]
 
 [summary]
 delivered = 0
-partial = 7
-untouched = 7
+partial = 8
+untouched = 6
 blocked = 0
 
 [[outcome]]
@@ -166,8 +166,8 @@ id = "U-14"
 map_area = "libmpr"
 backlog_area = "#libmpr"
 backlog_phrase = "cross-body encoder parameters"
-verdict = "untouched"
-evidence = []
-claims = []
-frontiers = []
-gap = "No claim or record compares encoder parameters across camera bodies; the map's cross-build translation is a single-body updater/captured comparison only."
+verdict = "partial"
+evidence = ["E9570", "E0848"]
+claims = ["MPR22", "MPR24", "MPR25"]
+frontiers = ["F05"]
+gap = "E0848 compares GetPictureSize, CnvRecQualityMBtoMPR, and EncOpen Gates 1-5 statically across ILCE-6400 2.00, ILCE-7M3 4.04, and ZV-1 2.01 (recording ZV-1 enum 14 7680x4320, ILCE-7M3 5-arg/11-mode CnvRecQualityMBtoMPR, and Gate 5 0x1 vs 0x400000 deltas). Gate 6, downstream bitrate/VBV propagation, and remaining CXD90045 bodies remain open (F05)."
