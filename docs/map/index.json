@@ -1170,7 +1170,8 @@
         "DMM35",
         "DMM36",
         "DMM40",
-        "DMM41"
+        "DMM41",
+        "DMM44"
       ],
       "inactive_claims": []
     },
@@ -36498,6 +36499,15 @@
         "status": "verified-offline"
       }
     ],
+    "E2759": [
+      {
+        "area": "dmm-idt",
+        "kind": "claim",
+        "id": "DMM44",
+        "file": "2759-idtdmm-d1a-idt-cam-segment-tables-and-header-classes.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2760": [
       {
         "area": "mods",
@@ -58783,6 +58793,9 @@
     "2755-viewunified2-im-elf-process-scope-import-providers.md": [
       "l3-userspace",
       "viewunified2"
+    ],
+    "2759-idtdmm-d1a-idt-cam-segment-tables-and-header-classes.md": [
+      "dmm-idt"
     ],
     "2760-wifisync-power-save-suspend-dead-wifi-chip-and-pre-suspend-teardown.md": [
       "wifi-and-remote"
