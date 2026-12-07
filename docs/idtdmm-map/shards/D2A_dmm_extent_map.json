@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "domain": "D2A",
+  "slug": "dmm_extent_map",
+  "title": "DMM extent and parent address map",
+  "phase": 2,
+  "owner": "unassigned",
+  "status": "seeded",
+  "scope_open": true,
+  "item_set_complete": false,
+  "denominators": {
+    "extent_headers": 368
+  },
+  "items": [
+    {
+      "id": "root-extent-0005",
+      "state": "LOCATED",
+      "kind": "extent",
+      "extent": "0x5",
+      "parent": null,
+      "address": "0x14000000",
+      "size": "0x06000000",
+      "evidence": [
+        "E0146"
+      ],
+      "goal": "Map every child of root extent 0005 and the rule that activates it.",
+      "note": "Root extent type 0x000004ec at PA 0x14000000, 96 MiB (E0146)."
+    },
+    {
+      "id": "parent-20200000",
+      "state": "LOCATED",
+      "kind": "extent",
+      "address": "0x20200000",
+      "size": "0x03C00000",
+      "evidence": [
+        "E9006"
+      ],
+      "goal": "Establish the second parent extent and which units it serves.",
+      "note": "Holds unit 0x280 and the OSD surfaces; 60 MiB is a map claim (dmm-idt.toml)."
+    },
+    {
+      "id": "osd-extent-0062",
+      "state": "LOCATED",
+      "kind": "extent",
+      "extent": "0x62",
+      "address": "0x23A80000",
+      "size": "0x96000",
+      "evidence": [
+        "E9006"
+      ],
+      "goal": "Confirm the OSD A/B surface pair and its two handles.",
+      "note": "Parent 0x20200000 + 0x3880000; handles 0x041C/0x0420 (E9006)."
+    },
+    {
+      "id": "vph-extents-0038-0039",
+      "state": "LOCATED",
+      "kind": "extent",
+      "extents": [
+        "0x38",
+        "0x39"
+      ],
+      "addresses": [
+        "0x14E90000",
+        "0x14FBC000"
+      ],
+      "size": "0x12C000",
+      "type": "0x3A",
+      "evidence": [
+        "E0796"
+      ],
+      "goal": "Confirm the VPH channel 51 buffer extents and their owning root.",
+      "note": "Both under root 0005, 0x12C000 each (E0796)."
+    }
+  ],
+  "summary": {
+    "total": 4,
+    "unmapped": 0,
+    "located": 4,
+    "decompiled": 0,
+    "spec_ready": 0
+  }
+}

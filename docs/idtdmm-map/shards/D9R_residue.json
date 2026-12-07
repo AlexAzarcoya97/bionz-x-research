@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "domain": "D9R",
+  "slug": "residue",
+  "title": "Residue: av-cam.bin outside DMM/IDT",
+  "phase": 2,
+  "owner": "unassigned",
+  "status": "seeded",
+  "scope_open": true,
+  "item_set_complete": false,
+  "denominators": {
+    "avcam_functions": 58144,
+    "avcam_commands": 285,
+    "avcam_tags": 748,
+    "avcam_mmio_pages": 1385
+  },
+  "items": [],
+  "summary": {
+    "total": 0,
+    "unmapped": 0,
+    "located": 0,
+    "decompiled": 0,
+    "spec_ready": 0
+  }
+}

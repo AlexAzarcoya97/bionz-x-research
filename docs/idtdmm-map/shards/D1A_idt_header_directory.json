@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "domain": "D1A",
+  "slug": "idt_header_directory",
+  "title": "IDT header directory",
+  "phase": 1,
+  "owner": "unassigned",
+  "status": "seeded",
+  "scope_open": false,
+  "item_set_complete": false,
+  "denominators": {
+    "directory_entries": 68,
+    "directory_used": 37
+  },
+  "items": [
+    {
+      "id": "idt-load-pa",
+      "state": "LOCATED",
+      "kind": "load_address",
+      "address": "0x20152000",
+      "evidence": [
+        "E0795:ilce-7m3"
+      ],
+      "goal": "Confirm the load address and mapping window of idt_cam.bin in the a6400 recipe.",
+      "note": "E0795 pins PA 0x20152000 for the 7M3 boot; the a6400 recipe reuses the module."
+    },
+    {
+      "id": "idt-header-words",
+      "state": "UNMAPPED",
+      "kind": "file_offset",
+      "offset": "0x0",
+      "size": "0x80",
+      "map_source": "map:dmm-idt#dmm.idt-cam",
+      "evidence": [
+        "E0795:ilce-7m3"
+      ],
+      "goal": "Name the 32 header words and their mode meaning, starting with the `0x003D` TOP rule: word 0 reads `0xB03B003D`, size at `+0x18` (`0x2B190`), directory at `+0x1c` (`0x2B080`).",
+      "note": "Word 0 (`0xB03B003D`) carries the `0x003D` TOP signature; `+0x18` decodes to 176,528 B, the size that map:dmm-idt#dmm.idt-cam pins. E0795 pins only file identity and load address, so this item stays `UNMAPPED`."
+    },
+    {
+      "id": "idt-section-directory",
+      "state": "UNMAPPED",
+      "kind": "file_offset",
+      "offset": "0x2b080",
+      "entries": 68,
+      "map_source": "map:dmm-idt#dmm.idt-cam",
+      "evidence": [
+        "E0795:ilce-7m3"
+      ],
+      "goal": "Identify what each of the 68 directory slots (37 non-zero) points at and how sections load.",
+      "note": "`0x2B080` is this scaffold's measurement (the index export), not an E0795 claim; map:dmm-idt#dmm.idt-cam explicitly scopes out the idt_cam.bin format beyond identity, so no map claim carries this offset. Offsets are 0x80-aligned and precede the directory; no section has a name yet."
+    }
+  ],
+  "summary": {
+    "total": 3,
+    "unmapped": 2,
+    "located": 1,
+    "decompiled": 0,
+    "spec_ready": 0
+  }
+}
