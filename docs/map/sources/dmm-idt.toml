@@ -29,7 +29,7 @@ per-body extent/rule matrix for the ILCE-6400 2.00, ZV-1 2.01 and ZV-E10 2.03 pa
 static AllocNew caller scan on the ILCE-6400 and ILCE-7C av-cam images, the
 sabin/idt_cam.bin preload and the 0xF3030000 IDT/RCRAW read-back that couples to that
 allocation failure, and the ILCE-6000 synthetic DmmConfig.bin rebuild. Not covered:
-the idt_cam.bin format and contents beyond file identity and load address, av-cam's
+the semantic meanings of idt_cam.bin's +0x20..+0x7C header words and 37 section payloads beyond structural header/directory layout (E0849), av-cam's
 allocation consumers that are not statically resolved here (the 4.04 call site is not
 imaged on this host), GRM allocator internals (see the
 l3-userspace area), DMM code on the CXD90057 (BIONZ XR) bodies, the /setting writer or
@@ -46,6 +46,7 @@ records = [
   "E0795:ilce-7m3",
   "E0796",
   "E0847",
+  "E0849",
   "E9006",
   "external-a6000-emulator/*",
 ]
@@ -60,6 +61,7 @@ deep_reviewed = [
   "E0795:ilce-7m3",
   "E0796",
   "E0847",
+  "E0849",
   "E9006",
 ]
 not_covered = """
@@ -337,6 +339,13 @@ entities = ["dmm.err-dmm", "dmm.unit"]
 status = "verified-offline"
 text = "Static Thumb-2 scan of the available av-cam images finds 33 BL sites to AllocNew 0x63940284 in 28 ILCE-6400 2.00 functions and 37 BL sites to AllocNew 0x63986B44 in ILCE-7C 2.03 (same 24-byte prologue); every statically resolved r0 is one of 0x292,0x2fa,0x218,0x324,0x2b6,0x29d,0x3ac,0x3af,0x3a8,0x275,0x20f,0x1b6,0x80203264,0x80170417,0x170571,0x80170572,0x5056e or 0x50505, plus 0x50a on ILCE-7C, and all ILCE-6400 values are existing unit types. No site passes 0xE0B00: the raw value occurs 103 times in ILCE-6400 av-cam (86 code, 17 data), zero inside any of the 28 caller functions, and there is no movw/movt or literal-reference producer. The scan excludes a direct immediate/PC-literal 0xE0B00 at these sites only; parameter, table and computed producers remain open, and the ILCE-7M3 4.04 consumer is not imaged on this host."
 evidence = ["E0847"]
+
+[[claim]]
+id = "DMM22"
+entities = ["dmm.idt-cam"]
+status = "verified-offline"
+text = "The sabin/idt_cam.bin image (176,528 B, 0x2B190) is byte-identical between ILCE-6400 2.00 and ILCE-7M3 4.04 (d21e2c0b...) and shares its 0x80-byte header, 0x900-byte pre-slot-1 block (0x80..0x980), 68-slot directory at 0x2B080 (37 non-zero 0x80-aligned offsets partitioning [0x980, 0x2B080) with sub-header word[0]&0xFFFF == 0x003D and word[2] == 0x20000004 | (slot<<8)), and 36 of 37 section payloads with ZV-1 2.01 (45ffdff1...); only Slot 15 (0x10F00..0x11B80, 3,200 B) differs. Static search of ILCE-6400 2.00 av-cam.bin finds zero occurrences of 0xB03B003D, 0x20152000, idt_cam, or IDT_CAM."
+evidence = ["E0849"]
 
 # --------------------------------------------------------------- frontier
 

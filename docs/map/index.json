@@ -529,7 +529,8 @@
       ],
       "anchor": "dmm-idt.md#dmm-idt-cam",
       "active_claims": [
-        "DMM14"
+        "DMM14",
+        "DMM22"
       ],
       "inactive_claims": []
     },
@@ -20676,6 +20677,15 @@
         "kind": "frontier",
         "id": "F05",
         "file": "0848-libmpr-cross-body-m2d-encoder-parameters.md"
+      }
+    ],
+    "E0849": [
+      {
+        "area": "dmm-idt",
+        "kind": "claim",
+        "id": "DMM22",
+        "file": "0849-idtdmm-d1a-idt-cam-header-and-section-directory.md",
+        "status": "verified-offline"
       }
     ],
     "E1777": [
@@ -51648,6 +51658,9 @@
     ],
     "0848-libmpr-cross-body-m2d-encoder-parameters.md": [
       "libmpr"
+    ],
+    "0849-idtdmm-d1a-idt-cam-header-and-section-directory.md": [
+      "dmm-idt"
     ],
     "1777-avcam-compound-imaging-and-lens-correction.md": [
       "qemu-a6400"
