@@ -14,8 +14,8 @@ scope = ["#vcdcodec", "#spica", "#dmm-ko", "#idtdmm", "#libmpr"]
 
 [summary]
 delivered = 0
-partial = 9
-untouched = 5
+partial = 12
+untouched = 2
 blocked = 0
 
 [[outcome]]
@@ -90,32 +90,32 @@ map_area = "dmm-idt"
 backlog_area = "#dmm-ko"
 backlog_phrase = "larger Open Gate / 10-bit pools"
 verdict = "partial"
-evidence = ["E0146", "E0147", "E0148", "E0847"]
-claims = ["DMM04", "DMM06", "DMM17", "DMM18", "DMM19"]
+evidence = ["E0146", "E0147", "E0148", "E0847", "E0852"]
+claims = ["DMM04", "DMM06", "DMM17", "DMM18", "DMM19", "DMM23"]
 frontiers = ["F03"]
-gap = "The stock rule-5 pool and its 2 MiB/256 KiB allocations are measured, and E0847 maps and closes three bodies' extent and unit tables with no rule byte outside the 16-value set, but E0847 sizes no larger Open Gate or 10-bit pool and demonstrates no live allocation, so the pool question is not answered (F03, candidate-only)."
+gap = "The stock rule-5 pool and its 2 MiB/256 KiB allocations are measured, E0847 maps and closes three bodies' extent and unit tables, and E0852 measures static Rule-0/Rule-5 unit ceilings (96 MiB root 0x14000000, 399 Rule-5 units on ILCE-6400), but no live allocation of a larger Open Gate or 10-bit pool is demonstrated (F03, candidate-only)."
 
 [[outcome]]
 id = "U-08"
 map_area = "dmm-idt"
 backlog_area = "#dmm-ko"
 backlog_phrase = "RAM-app memory (`mods:F03`)"
-verdict = "untouched"
-evidence = []
-claims = []
+verdict = "partial"
+evidence = ["E0852"]
+claims = ["DMM23"]
 frontiers = ["F03"]
-gap = "No record measures whether a RAM app can be satisfied from an existing DMM unit; F03 lists that question without a result."
+gap = "E0852 measures static DmmConfig.bin Rule-0/Rule-5 ceilings (96 MiB root 0x14000000, 563/399 units on ILCE-6400) against 2-16 MiB RAM-app footprints, but live /proc/udm/dmm_extents free occupancy and live RAM-app allocation remain open (F03)."
 
 [[outcome]]
 id = "U-09"
 map_area = "dmm-idt"
 backlog_area = "#dmm-ko"
 backlog_phrase = "native UVC buffers"
-verdict = "untouched"
-evidence = []
-claims = []
+verdict = "partial"
+evidence = ["E0852"]
+claims = ["DMM23"]
 frontiers = ["F03"]
-gap = "No native UVC buffer sizing or DMM mapping is recorded; F03 lists native UVC buffers only as a candidate."
+gap = "E0852 measures static DmmConfig.bin Rule-0 pool capacity (563 units on ILCE-6400, 96 MiB root 0x14000000) against 4.15/8.30 MiB 1080p YUY2 UVC buffers, but live Rule-0 free occupancy and UVC DMM handle mapping remain open (F03)."
 
 [[outcome]]
 id = "U-10"
@@ -144,11 +144,11 @@ id = "U-12"
 map_area = "dmm-idt"
 backlog_area = "#idtdmm"
 backlog_phrase = "Open Gate pool sizing"
-verdict = "untouched"
-evidence = []
-claims = []
+verdict = "partial"
+evidence = ["E0852"]
+claims = ["DMM23"]
 frontiers = ["F03"]
-gap = "No IDT-coupled Open Gate pool sizing has been measured; F03's sizing step is candidate-only and no record reads a pool for that path."
+gap = "E0852 compares Open Gate 4K/6K frame footprints (14.75-36.00 MiB) against static DmmConfig.bin Rule-5 capacity (96 MiB root 0x14000000, 399 units on ILCE-6400), but live /proc/udm/dmm_extents occupancy and IDT-coupled runtime allocation remain open (F03)."
 
 [[outcome]]
 id = "U-13"

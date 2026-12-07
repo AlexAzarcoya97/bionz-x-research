@@ -395,7 +395,8 @@
         "DMM17",
         "DMM18",
         "DMM19",
-        "DMM20"
+        "DMM20",
+        "DMM23"
       ],
       "inactive_claims": [
         "DMM05"
@@ -419,7 +420,8 @@
         "DMM06",
         "DMM10",
         "DMM12",
-        "DMM19"
+        "DMM19",
+        "DMM23"
       ],
       "inactive_claims": []
     },
@@ -474,7 +476,8 @@
         "DMM13",
         "DMM19",
         "DMM20",
-        "DMM21"
+        "DMM21",
+        "DMM23"
       ],
       "inactive_claims": []
     },
@@ -20757,6 +20760,21 @@
         "kind": "frontier",
         "id": "F04",
         "file": "0851-spica-p1a-p1b-register-consumers-and-base-table.md"
+      }
+    ],
+    "E0852": [
+      {
+        "area": "dmm-idt",
+        "kind": "claim",
+        "id": "DMM23",
+        "file": "0852-dmm-rule0-rule5-static-pool-capacity-budgets.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "dmm-idt",
+        "kind": "frontier",
+        "id": "F03",
+        "file": "0852-dmm-rule0-rule5-static-pool-capacity-budgets.md"
       }
     ],
     "E1777": [
@@ -51738,6 +51756,9 @@
     ],
     "0851-spica-p1a-p1b-register-consumers-and-base-table.md": [
       "spica"
+    ],
+    "0852-dmm-rule0-rule5-static-pool-capacity-budgets.md": [
+      "dmm-idt"
     ],
     "1777-avcam-compound-imaging-and-lens-correction.md": [
       "qemu-a6400"

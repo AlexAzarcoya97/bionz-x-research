@@ -113,7 +113,11 @@ class ClaimCoverageValidationTest(unittest.TestCase):
 
     def test_untouched_with_no_gap_fails_r7(self):
         ledger = self.copy_ledger()
-        self.row(ledger, "U-02")["gap"] = ""
+        row = self.row(ledger, "U-02")
+        row["verdict"] = "untouched"
+        row["evidence"] = []
+        row["claims"] = []
+        row["gap"] = ""
         self.assert_violates(ledger, "R7", "untouched requires a non-empty gap")
 
     def test_invalid_verdict_fails_r4(self):

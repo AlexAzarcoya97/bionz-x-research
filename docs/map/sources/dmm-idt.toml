@@ -47,6 +47,7 @@ records = [
   "E0796",
   "E0847",
   "E0849",
+  "E0852",
   "E9006",
   "external-a6000-emulator/*",
 ]
@@ -62,6 +63,7 @@ deep_reviewed = [
   "E0796",
   "E0847",
   "E0849",
+  "E0852",
   "E9006",
 ]
 not_covered = """
@@ -347,6 +349,13 @@ status = "verified-offline"
 text = "The sabin/idt_cam.bin image (176,528 B, 0x2B190) is byte-identical between ILCE-6400 2.00 and ILCE-7M3 4.04 (d21e2c0b...) and shares its 0x80-byte header, 0x900-byte pre-slot-1 block (0x80..0x980), 68-slot directory at 0x2B080 (37 non-zero 0x80-aligned offsets partitioning [0x980, 0x2B080) with sub-header word[0]&0xFFFF == 0x003D and word[2] == 0x20000004 | (slot<<8)), and 36 of 37 section payloads with ZV-1 2.01 (45ffdff1...); only Slot 15 (0x10F00..0x11B80, 3,200 B) differs. Static search of ILCE-6400 2.00 av-cam.bin finds zero occurrences of 0xB03B003D, 0x20152000, idt_cam, or IDT_CAM."
 evidence = ["E0849"]
 
+[[claim]]
+id = "DMM23"
+entities = ["dmm.pool", "dmm.config", "dmm.unit"]
+status = "verified-offline"
+text = "Original dmm.ko table parses across ILCE-6400 2.00, ILCE-7M3 4.04, and ZV-1 2.01 give 563/554/455 Rule-0 units and 399/395/311 Rule-5 units, with root 0x14000000 at 96 MiB (100,663,296 B) and top leaf entries 0x2bc/0x321/0x336 configured at 240 MiB (ZV-1 0x344 at 512 MiB). Static ceilings exceed RAM-app (2-16 MiB), UVC 1080p YUY2 double-buffer (8.30 MiB), and Open Gate 4K/6K frame footprints (14.75-36.00 MiB); live occupancy remains unmeasured."
+evidence = ["E0852"]
+
 # --------------------------------------------------------------- frontier
 
 [[frontier]]
@@ -377,7 +386,7 @@ id = "F03"
 title = "Pool sizing for Open Gate/10-bit frames, RAM apps and native UVC buffers"
 state = "open"
 entities = ["dmm.pool", "dmm.config", "dmm.rule"]
-evidence = ["E0146", "E0147", "E0148"]
+evidence = ["E0146", "E0147", "E0148", "E0852"]
 next = "Measure the rule-5 pool (root 0005 at 0x14000000, 96 MiB) and the 0x20200000 parent on the a6400 with /proc/udm/dmm_extents before and after SetAllocRule(5), list which extents the 10-bit/Open Gate still path and an external RAM app would need, and check the backlog F03 memory-floor question against real pool sizes instead of assumed ones. This is candidate work only: allocate and free inside the E0148 /tmp_bt sequence, and do not treat a larger DmmConfig unit as an authorised firmware change."
 read_in_result = "Free/used extents per rule, the largest contiguous free extent, and whether a RAM app can be satisfied from an existing unit without reconfiguring DmmConfig.bin."
 
