@@ -3591,7 +3591,8 @@
         "C9124",
         "C9125",
         "C9126",
-        "C9127"
+        "C9127",
+        "C9128"
       ],
       "inactive_claims": [
         "C18"
@@ -3938,7 +3939,8 @@
         "C9110",
         "C9113",
         "C9114",
-        "C9127"
+        "C9127",
+        "C9128"
       ],
       "inactive_claims": []
     },
@@ -3960,7 +3962,8 @@
         "C9117",
         "C9123",
         "C9125",
-        "C9126"
+        "C9126",
+        "C9128"
       ],
       "inactive_claims": []
     },
@@ -19000,6 +19003,15 @@
         "id": "C9127",
         "file": "0844-ilce-7c-203-usb-senser-boundary-and-mtf-key-fix.md",
         "status": "verified-offline"
+      }
+    ],
+    "E0845": [
+      {
+        "area": "mods",
+        "kind": "claim",
+        "id": "C9128",
+        "file": "0845-menu-touch-full-video-mode-mods-tab-and-back-swipe.md",
+        "status": "verified-physical"
       }
     ],
     "E1777": [
@@ -49533,6 +49545,9 @@
       "mods"
     ],
     "0844-ilce-7c-203-usb-senser-boundary-and-mtf-key-fix.md": [
+      "mods"
+    ],
+    "0845-menu-touch-full-video-mode-mods-tab-and-back-swipe.md": [
       "mods"
     ],
     "1777-avcam-compound-imaging-and-lens-correction.md": [

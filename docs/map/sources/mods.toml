@@ -30,6 +30,7 @@ records = [
   "E0842",
   "E0843",
   "E0844",
+  "E0845",
   "E0575-E0577",
   "E0592",
   "E9101-E9104",
@@ -781,3 +782,10 @@ entities = ["mod.loader-v2", "mod.menu-touch-full-a7c203"]
 status = "verified-offline"
 text = "On physical ILCE-7C FW 2.03, Mass Storage (054C:0D29, SonyUpdaterCamera ver 2.03) and PC Remote (054C:0D2B) both stall StartSenser (0x43, 1, 0x37ff, 0xd7aa -> Pipe error), confirming no normal-mode Senser RAM-only USB entry (matching sd_boot_only); TARGET_A7C_203 in menu_touch_full.c is updated with FW 2.03 key IDs (0x0042..0x00f2) and MT_POPUP_BY_KEYS/MT_NAV_BY_KEYS, rebuilt as mods/ilce_7c_203/MenuTouchFull.mod (3876 B, 03683c54...), and passes Unicorn ALL MTF v2 CHECKS PASSED."
 evidence = ["E0844"]
+
+[[claim]]
+id = "C9128"
+entities = ["mod.loader-v2", "mod.ilce-7m3-catalog", "mod.menu-touch-full-a7c203"]
+status = "verified-physical"
+text = "MenuTouchFull adds a 3rd hook on libObj.so ModelTouchPanel::setTouch (0x069f0a44 on ILCE-7M3 4.04, 0x06481544 on ILCE-7C 2.03; MWF::ObjMsg 0x3400/0x2032), Mods/My Menu tab row touch (MT_TAB_ROWS + MT_TAB_ROW + UP/DOWN/ENTER), and left-edge back-swipe (press_x<=56) for Sony popups and sub-screens while staying put at top-level PAS_MenuListTab; verified physically on ILCE-7M3 FW 4.04 in Video mode and in Unicorn for both ilce_7m3 (4256 B) and ilce_7c_203 (4332 B)."
+evidence = ["E0845"]
