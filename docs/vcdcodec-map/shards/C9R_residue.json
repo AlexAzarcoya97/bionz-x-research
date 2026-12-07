@@ -1,0 +1,564 @@
+{
+  "schema_version": 1,
+  "shard": "C9R",
+  "title": "Residue: unattributed containers, functions and strings",
+  "phase": "C9",
+  "milestone": "none",
+  "owner": "unassigned",
+  "status": "UNMAPPED",
+  "scope": {
+    "anchors": 0,
+    "containers": 30,
+    "questions": 1
+  },
+  "items": {
+    "anchors": [],
+    "containers": [
+      {
+        "id": "sa_aed.bin",
+        "kind": "container",
+        "header_name": "SA_AED__0x0E",
+        "size": 1075588,
+        "address": null,
+        "state": "UNMAPPED",
+        "goal": "Determine what this SABIN container implements and its command/data contract.",
+        "note": "Measured ZIMA SABIN container, header name SA_AED__0x0E.",
+        "source": [
+          "index/vcdcodec-scan"
+        ],
+        "auto": {
+          "shard": "C9R",
+          "magic": "0x91130aaa"
+        }
+      },
+      {
+        "id": "sa_apollo.bin",
+        "kind": "container",
+        "header_name": "APOLLO_50x0B",
+        "size": 241412,
+        "address": null,
+        "state": "UNMAPPED",
+        "goal": "Determine what this SABIN container implements and its command/data contract.",
+        "note": "Measured ZIMA SABIN container, header name APOLLO_50x0B.",
+        "source": [
+          "index/vcdcodec-scan"
+        ],
+        "auto": {
+          "shard": "C9R",
+          "magic": "0x91130aaa"
+        }
+      },
+      {
+        "id": "sa_bayes_tracker.bin",
+        "kind": "container",
+        "header_name": "SABT____0x07",
+        "size": 71044,
+        "address": null,
+        "state": "UNMAPPED",
+        "goal": "Determine what this SABIN container implements and its command/data contract.",
+        "note": "Measured ZIMA SABIN container, header name SABT____0x07.",
+        "source": [
+          "index/vcdcodec-scan"
+        ],
+        "auto": {
+          "shard": "C9R",
+          "magic": "0x91130aaa"
+        }
+      },
+      {
+        "id": "sa_bayes_tracker_edge.bin",
+        "kind": "container",
+        "header_name": "SABTEDGE0x01",
+        "size": 98180,
+        "address": null,
+        "state": "UNMAPPED",
+        "goal": "Determine what this SABIN container implements and its command/data contract.",
+        "note": "Measured ZIMA SABIN container, header name SABTEDGE0x01.",
+        "source": [
+          "index/vcdcodec-scan"
+        ],
+        "auto": {
+          "shard": "C9R",
+          "magic": "0x91130aaa"
+        }
+      },
+      {
+        "id": "sa_bdro2_bdex.bin",
+        "kind": "container",
+        "header_name": "SA_BDRO20x01",
+        "size": 53508,
+        "address": null,
+        "state": "UNMAPPED",
+        "goal": "Determine what this SABIN container implements and its command/data contract.",
+        "note": "Measured ZIMA SABIN container, header name SA_BDRO20x01.",
+        "source": [
+          "index/vcdcodec-scan"
+        ],
+        "auto": {
+          "shard": "C9R",
+          "magic": "0x91130aaa"
+        }
+      },
+      {
+        "id": "sa_cecil.bin",
+        "kind": "container",
+        "header_name": "SA_CECIL0x00",
+        "size": 36228,
+        "address": null,
+        "state": "UNMAPPED",
+        "goal": "Determine what this SABIN container implements and its command/data contract.",
+        "note": "Measured ZIMA SABIN container, header name SA_CECIL0x00.",
+        "source": [
+          "index/vcdcodec-scan"
+        ],
+        "auto": {
+          "shard": "C9R",
+          "magic": "0x91130aaa"
+        }
+      },
+      {
+        "id": "sa_dcv.bin",
+        "kind": "container",
+        "header_name": "SA_DCV__0x13",
+        "size": 18564,
+        "address": null,
+        "state": "UNMAPPED",
+        "goal": "Determine what this SABIN container implements and its command/data contract.",
+        "note": "Measured ZIMA SABIN container, header name SA_DCV__0x13.",
+        "source": [
+          "index/vcdcodec-scan"
+        ],
+        "auto": {
+          "shard": "C9R",
+          "magic": "0x91130aaa"
+        }
+      },
+      {
+        "id": "sa_defect.bin",
+        "kind": "container",
+        "header_name": "SADEFECT0x01",
+        "size": 37124,
+        "address": null,
+        "state": "UNMAPPED",
+        "goal": "Determine what this SABIN container implements and its command/data contract.",
+        "note": "Measured ZIMA SABIN container, header name SADEFECT0x01.",
+        "source": [
+          "index/vcdcodec-scan"
+        ],
+        "auto": {
+          "shard": "C9R",
+          "magic": "0x91130aaa"
+        }
+      },
+      {
+        "id": "sa_dfdet.bin",
+        "kind": "container",
+        "header_name": "ZITTOOLS0x03",
+        "size": 156292,
+        "address": null,
+        "state": "UNMAPPED",
+        "goal": "Determine what this SABIN container implements and its command/data contract.",
+        "note": "Measured ZIMA SABIN container, header name ZITTOOLS0x03.",
+        "source": [
+          "index/vcdcodec-scan"
+        ],
+        "auto": {
+          "shard": "C9R",
+          "magic": "0x91130aaa"
+        }
+      },
+      {
+        "id": "sa_drt.bin",
+        "kind": "container",
+        "header_name": "SA_DRT__0x05",
+        "size": 113284,
+        "address": null,
+        "state": "UNMAPPED",
+        "goal": "Determine what this SABIN container implements and its command/data contract.",
+        "note": "Measured ZIMA SABIN container, header name SA_DRT__0x05.",
+        "source": [
+          "index/vcdcodec-scan"
+        ],
+        "auto": {
+          "shard": "C9R",
+          "magic": "0x91130aaa"
+        }
+      },
+      {
+        "id": "sa_dtcf.bin",
+        "kind": "container",
+        "header_name": "SA_DTCF_0x01",
+        "size": 67204,
+        "address": null,
+        "state": "UNMAPPED",
+        "goal": "Determine what this SABIN container implements and its command/data contract.",
+        "note": "Measured ZIMA SABIN container, header name SA_DTCF_0x01.",
+        "source": [
+          "index/vcdcodec-scan"
+        ],
+        "auto": {
+          "shard": "C9R",
+          "magic": "0x91130aaa"
+        }
+      },
+      {
+        "id": "sa_fec_enc32.bin",
+        "kind": "container",
+        "header_name": "SA_FEC320x01",
+        "size": 16772,
+        "address": null,
+        "state": "UNMAPPED",
+        "goal": "Determine what this SABIN container implements and its command/data contract.",
+        "note": "Measured ZIMA SABIN container, header name SA_FEC320x01.",
+        "source": [
+          "index/vcdcodec-scan"
+        ],
+        "auto": {
+          "shard": "C9R",
+          "magic": "0x91130aaa"
+        }
+      },
+      {
+        "id": "sa_frc2.bin",
+        "kind": "container",
+        "header_name": "SA_FRC2_0x00",
+        "size": 62084,
+        "address": null,
+        "state": "UNMAPPED",
+        "goal": "Determine what this SABIN container implements and its command/data contract.",
+        "note": "Measured ZIMA SABIN container, header name SA_FRC2_0x00.",
+        "source": [
+          "index/vcdcodec-scan"
+        ],
+        "auto": {
+          "shard": "C9R",
+          "magic": "0x91130aaa"
+        }
+      },
+      {
+        "id": "sa_kknr.bin",
+        "kind": "container",
+        "header_name": "DRECKKNR0x00",
+        "size": 66308,
+        "address": null,
+        "state": "UNMAPPED",
+        "goal": "Determine what this SABIN container implements and its command/data contract.",
+        "note": "Measured ZIMA SABIN container, header name DRECKKNR0x00.",
+        "source": [
+          "index/vcdcodec-scan"
+        ],
+        "auto": {
+          "shard": "C9R",
+          "magic": "0x91130aaa"
+        }
+      },
+      {
+        "id": "sa_lfnr_minna0.bin",
+        "kind": "container",
+        "header_name": "SALFNRM00x03",
+        "size": 22660,
+        "address": null,
+        "state": "UNMAPPED",
+        "goal": "Determine what this SABIN container implements and its command/data contract.",
+        "note": "Measured ZIMA SABIN container, header name SALFNRM00x03.",
+        "source": [
+          "index/vcdcodec-scan"
+        ],
+        "auto": {
+          "shard": "C9R",
+          "magic": "0x91130aaa"
+        }
+      },
+      {
+        "id": "sa_lfnr_minna1.bin",
+        "kind": "container",
+        "header_name": "SALFNRM10x03",
+        "size": 22660,
+        "address": null,
+        "state": "UNMAPPED",
+        "goal": "Determine what this SABIN container implements and its command/data contract.",
+        "note": "Measured ZIMA SABIN container, header name SALFNRM10x03.",
+        "source": [
+          "index/vcdcodec-scan"
+        ],
+        "auto": {
+          "shard": "C9R",
+          "magic": "0x91130aaa"
+        }
+      },
+      {
+        "id": "sa_lfnr_zma0.bin",
+        "kind": "container",
+        "header_name": "SALFNRZ00x03",
+        "size": 22660,
+        "address": null,
+        "state": "UNMAPPED",
+        "goal": "Determine what this SABIN container implements and its command/data contract.",
+        "note": "Measured ZIMA SABIN container, header name SALFNRZ00x03.",
+        "source": [
+          "index/vcdcodec-scan"
+        ],
+        "auto": {
+          "shard": "C9R",
+          "magic": "0x91130aaa"
+        }
+      },
+      {
+        "id": "sa_motionshot.bin",
+        "kind": "container",
+        "header_name": "SA_MOTIO0x03",
+        "size": 84868,
+        "address": null,
+        "state": "UNMAPPED",
+        "goal": "Determine what this SABIN container implements and its command/data contract.",
+        "note": "Measured ZIMA SABIN container, header name SA_MOTIO0x03.",
+        "source": [
+          "index/vcdcodec-scan"
+        ],
+        "auto": {
+          "shard": "C9R",
+          "magic": "0x91130aaa"
+        }
+      },
+      {
+        "id": "sa_nlap.bin",
+        "kind": "container",
+        "header_name": "SA_NLAP_0x04",
+        "size": 22276,
+        "address": null,
+        "state": "UNMAPPED",
+        "goal": "Determine what this SABIN container implements and its command/data contract.",
+        "note": "Measured ZIMA SABIN container, header name SA_NLAP_0x04.",
+        "source": [
+          "index/vcdcodec-scan"
+        ],
+        "auto": {
+          "shard": "C9R",
+          "magic": "0x91130aaa"
+        }
+      },
+      {
+        "id": "sa_rotate90.bin",
+        "kind": "container",
+        "header_name": "SA_ROT900x01",
+        "size": 3972,
+        "address": null,
+        "state": "UNMAPPED",
+        "goal": "Determine what this SABIN container implements and its command/data contract.",
+        "note": "Measured ZIMA SABIN container, header name SA_ROT900x01.",
+        "source": [
+          "index/vcdcodec-scan"
+        ],
+        "auto": {
+          "shard": "C9R",
+          "magic": "0x91130aaa"
+        }
+      },
+      {
+        "id": "sa_sftfcs.bin",
+        "kind": "container",
+        "header_name": "SASFTFCS0x02",
+        "size": 43908,
+        "address": null,
+        "state": "UNMAPPED",
+        "goal": "Determine what this SABIN container implements and its command/data contract.",
+        "note": "Measured ZIMA SABIN container, header name SASFTFCS0x02.",
+        "source": [
+          "index/vcdcodec-scan"
+        ],
+        "auto": {
+          "shard": "C9R",
+          "magic": "0x91130aaa"
+        }
+      },
+      {
+        "id": "sa_shapep.bin",
+        "kind": "container",
+        "header_name": "SA_SHAPE0x01",
+        "size": 3076,
+        "address": null,
+        "state": "UNMAPPED",
+        "goal": "Determine what this SABIN container implements and its command/data contract.",
+        "note": "Measured ZIMA SABIN container, header name SA_SHAPE0x01.",
+        "source": [
+          "index/vcdcodec-scan"
+        ],
+        "auto": {
+          "shard": "C9R",
+          "magic": "0x91130aaa"
+        }
+      },
+      {
+        "id": "sa_spica.bin",
+        "kind": "container",
+        "header_name": "SA_SPICA0x00",
+        "size": 23428,
+        "address": null,
+        "state": "UNMAPPED",
+        "goal": "Determine what this SABIN container implements and its command/data contract.",
+        "note": "Measured ZIMA SABIN container, header name SA_SPICA0x00.",
+        "source": [
+          "index/vcdcodec-scan"
+        ],
+        "auto": {
+          "shard": "C9R",
+          "magic": "0x91130aaa"
+        }
+      },
+      {
+        "id": "sa_staple.bin",
+        "kind": "container",
+        "header_name": "SA_STPL_0x02",
+        "size": 86788,
+        "address": null,
+        "state": "UNMAPPED",
+        "goal": "Determine what this SABIN container implements and its command/data contract.",
+        "note": "Measured ZIMA SABIN container, header name SA_STPL_0x02.",
+        "source": [
+          "index/vcdcodec-scan"
+        ],
+        "auto": {
+          "shard": "C9R",
+          "magic": "0x91130aaa"
+        }
+      },
+      {
+        "id": "sa_star.bin",
+        "kind": "container",
+        "header_name": "SA_STAR_0x00",
+        "size": 471940,
+        "address": null,
+        "state": "UNMAPPED",
+        "goal": "Determine what this SABIN container implements and its command/data contract.",
+        "note": "Measured ZIMA SABIN container, header name SA_STAR_0x00.",
+        "source": [
+          "index/vcdcodec-scan"
+        ],
+        "auto": {
+          "shard": "C9R",
+          "magic": "0x91130aaa"
+        }
+      },
+      {
+        "id": "sa_sweep_panorama.bin",
+        "kind": "container",
+        "header_name": "SAPANORM0x00",
+        "size": 19076,
+        "address": null,
+        "state": "UNMAPPED",
+        "goal": "Determine what this SABIN container implements and its command/data contract.",
+        "note": "Measured ZIMA SABIN container, header name SAPANORM0x00.",
+        "source": [
+          "index/vcdcodec-scan"
+        ],
+        "auto": {
+          "shard": "C9R",
+          "magic": "0x91130aaa"
+        }
+      },
+      {
+        "id": "sa_tbox.bin",
+        "kind": "container",
+        "header_name": "SATBOX__0x01",
+        "size": 77828,
+        "address": null,
+        "state": "UNMAPPED",
+        "goal": "Determine what this SABIN container implements and its command/data contract.",
+        "note": "Measured ZIMA SABIN container, header name SATBOX__0x01.",
+        "source": [
+          "index/vcdcodec-scan"
+        ],
+        "auto": {
+          "shard": "C9R",
+          "magic": "0x91130aaa"
+        }
+      },
+      {
+        "id": "sa_udrt.bin",
+        "kind": "container",
+        "header_name": "SA_UDRT_0x04",
+        "size": 114564,
+        "address": null,
+        "state": "UNMAPPED",
+        "goal": "Determine what this SABIN container implements and its command/data contract.",
+        "note": "Measured ZIMA SABIN container, header name SA_UDRT_0x04.",
+        "source": [
+          "index/vcdcodec-scan"
+        ],
+        "auto": {
+          "shard": "C9R",
+          "magic": "0x91130aaa"
+        }
+      },
+      {
+        "id": "sa_zoom_nr.bin",
+        "kind": "container",
+        "header_name": "MN_SAZNR0x00",
+        "size": 94212,
+        "address": null,
+        "state": "UNMAPPED",
+        "goal": "Determine what this SABIN container implements and its command/data contract.",
+        "note": "Measured ZIMA SABIN container, header name MN_SAZNR0x00.",
+        "source": [
+          "index/vcdcodec-scan"
+        ],
+        "auto": {
+          "shard": "C9R",
+          "magic": "0x91130aaa"
+        }
+      },
+      {
+        "id": "sa_zphdefdet.bin",
+        "kind": "container",
+        "header_name": "SA_ZPHD20x07",
+        "size": 18820,
+        "address": null,
+        "state": "UNMAPPED",
+        "goal": "Determine what this SABIN container implements and its command/data contract.",
+        "note": "Measured ZIMA SABIN container, header name SA_ZPHD20x07.",
+        "source": [
+          "index/vcdcodec-scan"
+        ],
+        "auto": {
+          "shard": "C9R",
+          "magic": "0x91130aaa"
+        }
+      }
+    ],
+    "questions": [
+      {
+        "id": "Q-C9R-1",
+        "kind": "question",
+        "address": null,
+        "state": "UNMAPPED",
+        "goal": "Triage the residue: image-processing SABIN containers and unattributed MIPS functions/strings not claimed by C1/C2 shards.",
+        "note": "Research question seeded from the Phase-0 recipe; not a result.",
+        "source": [
+          "recipe/vcdcodec-phase0"
+        ],
+        "auto": {
+          "shard": "C9R"
+        }
+      }
+    ]
+  },
+  "coverage": {
+    "functions": {
+      "total": 11760,
+      "unmapped": 11760,
+      "located": 0,
+      "decompiled": 0,
+      "spec_ready": 0
+    },
+    "strings": {
+      "total": 1937,
+      "unmapped": 1937,
+      "located": 0,
+      "decompiled": 0,
+      "spec_ready": 0
+    }
+  },
+  "notes": [
+    "Generated by tools.research.vcdcodec_indexer; seeded from E0815, the committed vcdcodec map source and the Phase-0 recipe."
+  ]
+}

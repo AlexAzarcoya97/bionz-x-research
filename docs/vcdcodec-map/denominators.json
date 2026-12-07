@@ -1,0 +1,153 @@
+{
+  "schema_version": 1,
+  "image": {
+    "path": "firmware/extracted_a6400/firmware.tar_unpacked/0700_part_image/dev/nflasha15_unpacked/codec/vcd_firmware.bin",
+    "sha256": "18b06ba859d7849c702b3d77c9e86c9141f29b70c0989aa036758dc8f1c09cb2",
+    "size": 5445340,
+    "base": "0x80000000",
+    "format": "MIPS32LE",
+    "version": "SW_VER_12_21_31_0"
+  },
+  "sabin": {
+    "total_files": 86,
+    "magic": 58,
+    "header_valid": 58,
+    "parse_fail": 0,
+    "zma": 9,
+    "sa_avc": 5
+  },
+  "denominators": {
+    "anchors": 7,
+    "containers": 58,
+    "questions": 12,
+    "functions": 11764,
+    "strings": 1937
+  },
+  "items": {
+    "anchors": [
+      "start-param",
+      "VBB_RX",
+      "width-align",
+      "dead-bitdepth-helper",
+      "reg-input-format",
+      "reg-output-format",
+      "reg-downcon"
+    ],
+    "containers": [
+      "sa_replacer.bin",
+      "sa_smod.bin",
+      "sa_zima_startup_minna.bin",
+      "sa_zima_startup_minna1.bin",
+      "sa_zima_startup_zma0.bin",
+      "sa_zima_startup_zma1.bin",
+      "sa_aes_sha2.bin",
+      "sa_avce_performance_plus_zma.bin",
+      "sa_avce_performance_zma.bin",
+      "sa_avce_quality_zma.bin",
+      "sa_aaclcdec.bin",
+      "sa_aaclcenc.bin",
+      "sa_aaclcenc_aaclcdec.bin",
+      "sa_ac3dec.bin",
+      "sa_ac3enc_ac3dec.bin",
+      "sa_avcd_compatible_zma.bin",
+      "sa_avcd_performance_zma.bin",
+      "sa_bd_lpcmenc.bin",
+      "sa_dd51enc.bin",
+      "sa_integdec.bin",
+      "sa_integenc.bin",
+      "sa_jpeg_dec_1core.bin",
+      "sa_jpeg_dec_1unit.bin",
+      "sa_jpeg_enc_1core.bin",
+      "sa_jpeg_enc_1unit.bin",
+      "sa_pcmcc.bin",
+      "sa_seg.bin",
+      "sa_zma_lpcmdec.bin",
+      "sa_aed.bin",
+      "sa_apollo.bin",
+      "sa_bayes_tracker.bin",
+      "sa_bayes_tracker_edge.bin",
+      "sa_bdro2_bdex.bin",
+      "sa_cecil.bin",
+      "sa_dcv.bin",
+      "sa_defect.bin",
+      "sa_dfdet.bin",
+      "sa_drt.bin",
+      "sa_dtcf.bin",
+      "sa_fec_enc32.bin",
+      "sa_frc2.bin",
+      "sa_kknr.bin",
+      "sa_lfnr_minna0.bin",
+      "sa_lfnr_minna1.bin",
+      "sa_lfnr_zma0.bin",
+      "sa_motionshot.bin",
+      "sa_nlap.bin",
+      "sa_rotate90.bin",
+      "sa_sftfcs.bin",
+      "sa_shapep.bin",
+      "sa_spica.bin",
+      "sa_staple.bin",
+      "sa_star.bin",
+      "sa_sweep_panorama.bin",
+      "sa_tbox.bin",
+      "sa_udrt.bin",
+      "sa_zoom_nr.bin",
+      "sa_zphdefdet.bin"
+    ],
+    "questions": [
+      "Q-C1A-1",
+      "Q-C1B-1",
+      "Q-C1C-1",
+      "Q-C1C-2",
+      "Q-C1C-3",
+      "Q-C2A-1",
+      "Q-C2A-2",
+      "Q-C2B-1",
+      "Q-C2C-1",
+      "Q-C2C-2",
+      "Q-C2D-1",
+      "Q-C9R-1"
+    ]
+  },
+  "shards": {
+    "C1A": {
+      "title": "VCD image header, boot vectors and MIPS32 runtime",
+      "phase": "C1",
+      "milestone": "IMOLA-1"
+    },
+    "C1B": {
+      "title": "Exception/SPU-ISR dispatch, tasks and service primitives",
+      "phase": "C1",
+      "milestone": "IMOLA-1"
+    },
+    "C1C": {
+      "title": "ARM IMOLA<->VCD command mailbox and encoder open-parameter IPC",
+      "phase": "C1",
+      "milestone": "IMOLA-1"
+    },
+    "C2A": {
+      "title": "sa_avce encoder macroblock and height limits",
+      "phase": "C2",
+      "milestone": "IMOLA-2"
+    },
+    "C2B": {
+      "title": "VBB input/output format and BasebandConf.InputFormat path",
+      "phase": "C2",
+      "milestone": "IMOLA-2"
+    },
+    "C2C": {
+      "title": "H.264 SPS/PPS/VUI emission and frame framing",
+      "phase": "C2",
+      "milestone": "IMOLA-2"
+    },
+    "C2D": {
+      "title": "Non-AVC codec containers and decode/encode adaptors",
+      "phase": "C2",
+      "milestone": "IMOLA-2"
+    },
+    "C9R": {
+      "title": "Residue: unattributed containers, functions and strings",
+      "phase": "C9",
+      "milestone": "none"
+    }
+  }
+}
