@@ -15,8 +15,10 @@ Labels: [C] confirmed by a camera receipt or a QEMU run, [I] inference, [A] assu
 > 3. The third version added a dedicated probe on the stock body right after an owner-confirmed battery
 >    pull (section 3, step 8). It shows the same warm-boot-image resume, so the conclusion now rests on a
 >    matching observation.
-> 4. This version adds an offline map of the 4.04 WBI (section 6, no camera access): the resumed image is
->    the factory image shipped in the firmware package, and the WBI controls match the ZV-E10 ones.
+> 4. The fourth version added an offline map of the 4.04 WBI (section 6, no camera access): the resumed
+>    image is the factory image shipped in the firmware package, and the WBI controls match the ZV-E10 ones.
+> 5. This version adds section 6.8: the processes that are created after a resume, as leads for a
+>    trigger-based loader.
 
 ## 0. Short answer
 
@@ -294,4 +296,48 @@ not by a camera.
   - With `warm.mode=2`, any later image build (the `warm` / SSBoot path above) could capture the hooked
     `im.elf`. The ZV-E10 work wrote `image_mode=0` before each reboot to stop that.
 - **Recommendation:** keep the E0811 RAM route.
+
+### 6.8 Processes created after a resume (leads for a trigger-based loader)
+
+This follow-up looked for any process that is created after a resume, because such a process reads
+`/etc/ld.so.preload`.
+
+- [C] **The guard does not need to start inside `im.elf`.** `mlv2_guard` attaches to an `im.elf` that is
+  already running (`PTRACE_ATTACH` on every thread, write, read back), as in the real-body RAM route
+  (section 0). A root process created after a resume could therefore run the same launcher.
+- [C] **New processes read the preload line after a resume.** The probe's own `sh` mapped `hook.so` and
+  exited normally (section 0).
+- [C] **User space in the factory image** (the `task_struct` scan of 6.2) is `launch_shell.elf` (pid 1),
+  `bootin.elf`, `ash` and `im.elf` (130 threads). `bsa_server`, `wpa_supplicant` and `orb-server` are
+  absent, so they are created after a resume whenever they are used.
+- [C] **`im.elf` libraries that create processes** (all targets are dynamic executables):
+  - Bluetooth: `libBTUtils.so` mounts a tmpfs on `/tmp_bt` (`BTUtils_::CTmpDir::mountPartition` checks
+    `/proc/mounts`, then calls `mount`) and runs `system("/usr/bin/startBTCore.sh &")`. That script starts
+    `bsa_server`.
+  - Wi-Fi: `libNetService.so` calls `fork` + `execvp` for `wpa_supplicant`, `pump`, `dhcpd`, `wl`, `ping`,
+    `pidof` and `busybox killall`.
+  - Remote control: `libInfraWebApi.so` runs `/usr/bin/WebApiLauncher.sh &`, which starts `orb-server`.
+  - USB: `libUsbChargingApp.so` runs `system("ujlog.elf usb > /log/blog_usb.txt")`. [I] When is not mapped.
+  - `im.elf`'s own `dosfsck` / `e2fsck` / `sen.elf` launches belong to its start-up path, which runs only on
+    a cold boot.
+- [C] **No kernel-spawned helpers.**
+  - The kernel holds no `/sbin/hotplug`, `/sbin/mdev` or `/sbin/modprobe` path, and none appears in the
+    image either.
+  - No module imports `call_usermodehelper*`.
+- [C] **No code on writable partitions.** Code lives on `/usr` (`nflasha15`, ext2 or cramfs) and
+  `/system` (`dnflasha3`, compressed). `/setting/env.txt`, `/setting/mode/dmode` and `/setting/sen/smode`
+  are read by `/sbin/init`, which runs only on a cold boot.
+- [C] **Bluetooth conflicts with the RAM kit.** `ram_kit_ilce7m3.c` refuses to run when `/tmp_bt` is
+  already a mount point, and Bluetooth mounts its own tmpfs there.
+  - [I] With Bluetooth on, the E0811 RAM kit is expected to exit without loading.
+  - A persistent launcher must use another mount point.
+- [I] **A trigger-based variant of the QEMU-verified hybrid loader is the remaining candidate.**
+  - The hook would act in a permitted trigger process (for example `bsa_server`) instead of `im.elf`, and
+    run the pinned launcher once per power-on.
+  - Because the body never re-executes its start-up processes, a faulting hook would no longer cause the
+    cold-boot reboot loop seen in QEMU (section 4), unless the trigger itself fires on every power-on.
+  - Not built or tested.
+  - Next step, read-only: a RAM-only exec watcher (`inotify` on `/lib` plus a `/proc` scan) during
+    Bluetooth, Wi-Fi and USB actions, to learn which triggers exist and whether one fires on every
+    power-on.
 
