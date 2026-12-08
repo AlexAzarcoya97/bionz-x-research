@@ -11,6 +11,45 @@ observation are kept as written there. Research notes R1-R5 use [W] web and [L] 
 How to keep it current: a worker that writes a record adds one line to section (g), updates its milestone line in (c),
 its opt-in row in (b) and its INVENTORY row; a record that corrects another adds a line to (d) and marks the map claim.
 
+## Live camera state (2026-12-06, E9566): read this before modelling inputs or the Backup volume
+
+Two owner-authorised read-only snapshots of a running body (`a6700_jiritsu_dump --state`; map: `knowledge_map query
+/proc/udm` or `E9566`, frontier F04, hazard H27). The captures are the owner's own and git-ignored
+(`artifacts/dumps/a6700-live-2026-12-06-state-3/state/`); to work with this section, capture your own camera
+([A6700_DUMPING_GUIDE.md](../A6700_DUMPING_GUIDE.md) section 6). State during the runs: Senser service mode, playback
+gallery on the display, mode dial A, power on, lens and card in, 40 to 51 s after power-on.
+
+- **Key table in use = Backup map A [O].** `/proc/udm/input` shows the 6-record map-A table (ADC unit 0 port 0 five
+  bands, GPIO 17.18 key `0x66`, FRONT and VGRIP empty), not the 42-record map-B table. A sim overlay that installs
+  map-B keys (E9448-E9452 `ap-keys`/`cp-front-key` probes) departs from what this body ran in this state [I]; normal
+  non-service operation was not observed [U]. Map claim C9128 links this to the key-overlay claims.
+- **No local flash copy holds a retail map-A value [O].** The 2026-11-29 Setting partition is the `emmc-full-live2`
+  generation already measured in E9311; map A keeps the all-ones sentinels (`0x00FA006C`, `0x00FA007B`, `0x00FA0112`,
+  `0x00FA00AB`) and lacks the `0x029A`/`0x01250003` items. The E9513 value stays [A].
+- **Processes [O]:** 9 user processes (`init2`, `bootin.elf`, `ash`, `im.elf` with 204 threads, `bsa_server`,
+  `sshd`, `wpa_supplicant`, `dhcpcd`, the worker's `busybox`); `im.elf` runs with the same arguments as in the
+  emulator boot, so the service-mode state is a booted application, not a reduced one [I].
+- **`im.elf` maps 25 `/dev/mem` ranges [O].** Reading them through `/proc/<pid>/mem` is still a `/dev/mem` access
+  (E0647); the Backup read from RAM is blocked on identifying the range statically.
+- **GPIO/ADC [O static]:** no gpiolib/IIO in the kernel; `/proc/udm/gpio` gives port registers (captured); raw ADC
+  and front keys need the opt-in `--state-input-modes` (not run, conditions in C9127).
+
+**Work list from the first comparison (E9566 section 8; tool `tools.research.a6700_state_compare`).** The emulator
+side is an AP-only console capture of 2026-11-29 (QEMU 10.0.0, no CP, before the SD, USB and `ldec` models), the only
+`/proc/interrupts` text on the host. Each lead must be re-checked against the current binary before any model change;
+type the same reads on the console of the next run that is made anyway.
+
+| Lead | Camera | Emulator capture | Check |
+| --- | --- | --- | --- |
+| L1 | `liro-264` fires (100/s), `liro-265` never | both fire, identical counts | Why the guest starts PBL-ADC channel 1 in the emulator: key/ADC configuration from Backup (map A scans unit 0 only) or the `adc-complete` model |
+| L2 | `liro-69`, `liro-70`, `alg_boot` 105 are `Edge` | `Level` | Device tree in use against the camera's, or a run-time `set_type`; affects how a model must pulse these lines |
+| L3 | `liro-32/-34/-41/-42/-70`, `330d-0_1` 113, `330d-1_0` 145, `hwtimer1` 233, `hwtimer3` 235, `ldec` 224, `vbus1` 99, `Beets` 103 fire a few times | registered, never fire | Low counts (1 to 156): boot-time events. Find the producer of each; `ldec` is modelled since E9443 |
+| L4 | `mmc2` 210 (114/s), `mmc0` 212, `dwc3` 216, `i2c0` 248 registered and firing; `pl022` 225-229 and `i2c1` 249 registered | not registered | Drivers that did not probe in that build; compare `/proc/modules` and the device tree once a current capture exists |
+| L5 | `pcie_ep_int_hi/lo` 91/92 (60 and 81/s), line 198 (276/s) | silent | Expected without a CP. In a co-sim capture the rates give a target for the link traffic at idle |
+
+Not compared yet: modules, mounts, thread names (camera side parsed: 53 modules, 26 mounts, 152 distinct thread names;
+no complete emulator text on the host).
+
 ## (a) Platform facts
 
 | Fact | Source | Confidence |
@@ -405,4 +444,5 @@ Recipes in force (option files live under `artifacts/a6700-boot/`, git-ignored):
 - [E9551](../evidence/9551-a6700-cosim-mtg-recv-tick-model-unblocks-adf-mode-2-hdmi-parked-frame-drains-and-ap-leaves-init-hdmi-next-boundary-icdt-pcidma-q5-refused.md) opt-in `cp-mtg-recv-tick`: ADF mode 2, parked HDMI frame drains, the AP leaves `init_hdmi`, first screen request and OSD present; rung rebind.
 - [E9552](../evidence/9552-a6700-cosim-icdt-q5-refusal-is-a-side-effect-ap-ui-main-thread-stalls-inside-presenter-process-event-on-type-3-event-0x01000081-not-on-the-present-semaphore.md) the Icdt q=5 refusal is a side effect; the AP UI thread stalls in `process_event` for event `0x01000081`.
 - [E9553](../evidence/9553-a6700-cosim-ap-ui-thread-stall-is-the-process-event-std-function-handler-scr0039-boot-controller-process-power-on-for-type-3-event-0x01000081-not-model-future-wait-last-ungated-wait-open.md) the stall is `scr0039_boot_controller::process_power_on`; `model_future::wait` is not entered; last wait primitive ungated (OPEN).
+- [E9566](../evidence/9566-a6700-live-state-snapshots-and-backup-generation-check.md) live camera: no new Backup generation in the 2026-11-29 dump; `--state` mode; two read-only runs (key table = map A, 9 user processes, `im.elf` `/dev/mem` ranges); first interrupt comparison with an emulator capture (leads L1-L5); cleanup checked only by the next run.
 - Research (not evidence): [PUBLIC_SOURCES_SURVEY.md](PUBLIC_SOURCES_SURVEY.md) (section 7: PCB SY-1131 photos), [R1](research/R1-soc-and-cp-identity.md) SoC/CP/Adam identity, [R2](research/R2-memory-and-flash.md) memory and flash, [R3](research/R3-aux-controllers.md) aux controllers, [R4](research/R4-module-inventory.md) AP blocks and modules (section 9 addendum), [R5](research/R5-ldec-and-missing-modules.md) LDEC and the 9 modules.
