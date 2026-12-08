@@ -44,5 +44,6 @@ Everything stays in RAM. Pulling the battery returns the camera to stock.
 ## Status
 
 - [O] On the owner's ILCE-7M3 the app loaded a v3-based pack and the Mods tab appeared (E0867).
-- [O] The owner also loaded the v4 pack with the app. The reported issues are in E0867: ERR 22 and movie
-  mode.
+- [O] The owner also loaded the v4 pack with the app.
+  - Confirmed: OFF/ON labels, colour-mod exclusivity, and the ERR 22 fix.
+  - Open: movie mode (E0867).
