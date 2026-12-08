@@ -102,6 +102,41 @@ class ResolveTests(unittest.TestCase):
         self.assertEqual(found, [(0x274, 0x304, "constant"), (0x276, 0x304, "constant"),
                                  (0x2E1, 0x308, "return"), (0x326, 0x308, "return")])
 
+    def test_table_index_sink_and_write_check(self):
+        summaries = {
+            0x100: {"messages": [{"opcode": 1, "opcode_site": 0x104, "unit_site": 0x108,
+                                  "value": ("p", 0)}], "calls": [], "returns": []},
+            0x200: {"messages": [], "returns": [], "calls": [
+                {"site": 0x204, "target": 0x100,
+                 "args": [("tbl", 0x5000, 2, 1), None, None, None]}]},
+            0x300: {"messages": [], "returns": [], "calls": [
+                {"site": 0x304, "target": 0x200, "args": [None, C(1), None, None]},
+                {"site": 0x308, "target": 0x200, "args": [None, None, None, None]}]},
+            0x400: {"messages": [], "calls": [], "returns": [], "const_stores": [0x5004]},
+        }
+        result = scanner.resolve(summaries, read_word={0x5004: 0x209}.get)
+        self.assertEqual([(c["unit"], c["site"], c["via"]) for c in result["consumers"]],
+                         [(0x209, 0x304, "table-index 1")])
+        self.assertEqual(result["table_entries"], {0x5000: [0x5004]})
+        self.assertEqual(result["table_writes"], {0x5000: [(0x400, 0x5004)]})
+
+    def test_table_sinks_need_a_word_reader(self):
+        summaries = {
+            0x100: {"messages": [{"opcode": 1, "opcode_site": 0, "unit_site": 0,
+                                  "value": ("p", 0)}], "calls": [], "returns": []},
+            0x200: {"messages": [], "returns": [], "calls": [
+                {"site": 0x204, "target": 0x100,
+                 "args": [("tbl", 0x5000, 2, 1), None, None, None]}]},
+            0x300: {"messages": [], "returns": [], "calls": [
+                {"site": 0x304, "target": 0x200, "args": [None, C(1), None, None]}]},
+        }
+        self.assertEqual(scanner.resolve(summaries)["consumers"], [])
+
+    def test_call_entries(self):
+        functions = [(0x100, 0x20), (0x200, 0x40)]
+        extra = scanner.call_entries(functions, [0x1FC, 0x110, 0x300, 0x100])
+        self.assertEqual(extra, [(0x110, 0x10), (0x1FC, 0x44)])
+
     def test_mixed_return_paths_are_not_constant(self):
         self.assertIsNone(scanner.constant_returns({"returns": [C(1), None]}))
         self.assertEqual(scanner.constant_returns({"returns": [C(1), C(2)]}),
@@ -176,6 +211,47 @@ class ThumbDataflowTests(unittest.TestCase):
         analyzer = scanner.Analyzer(bytes(code), BASE)
         summary = scanner.summarize(analyzer, BASE, len(code))
         self.assertIsNone(scanner.constant_returns(summary))
+
+    def _fold_image(self):
+        image = bytearray(0x60)
+        # 0x00: ldr r3,[pc,#4] -> literal at 0x08; ldr r0,[r3,#4]; bx lr
+        image[0x00:0x06] = _h(0x4B01, 0x6858, 0x4770)
+        struct.pack_into("<I", image, 0x08, BASE + 0x20)
+        struct.pack_into("<2I", image, 0x20, 0x111, 0x2E1)  # read-only table
+        # 0x40: ldr r3,[pc,#8] -> literal at 0x4c; add r3,pc; ldr r0,[r3]; bx lr
+        image[0x40:0x48] = _h(0x4B02, 0x447B, 0x6818, 0x4770)
+        struct.pack_into("<I", image, 0x4C, (BASE + 0x20 - (BASE + 0x46)) & 0xFFFFFFFF)
+        return bytes(image)
+
+    def test_readonly_load_is_folded_only_when_enabled(self):
+        image = self._fold_image()
+        plain = scanner.summarize(scanner.Analyzer(image, BASE), BASE, 6)
+        self.assertIsNone(scanner.constant_returns(plain))
+        folded = scanner.summarize(
+            scanner.Analyzer(image, BASE, [(BASE + 0x20, BASE + 0x28)]), BASE, 6)
+        self.assertEqual(scanner.constant_returns(folded), frozenset({0x2E1}))
+
+    def test_load_outside_readonly_is_not_folded(self):
+        analyzer = scanner.Analyzer(self._fold_image(), BASE, [(BASE + 0x30, BASE + 0x38)])
+        self.assertIsNone(scanner.constant_returns(scanner.summarize(analyzer, BASE, 6)))
+
+    def test_indexed_load_by_parameter_is_a_table_value(self):
+        image = bytearray(0x40)
+        # ldr r3,[pc,#4] -> literal at 0x08; ldr.w r0,[r3,r1,lsl #2]; bx lr
+        image[0x00:0x08] = _h(0x4B01, 0xF853, 0x0021, 0x4770)
+        struct.pack_into("<I", image, 0x08, BASE + 0x20)
+        analyzer = scanner.Analyzer(bytes(image), BASE)
+        analyzer.indexed_tables = [(BASE + 0x20, BASE + 0x30)]
+        result = analyzer.analyze(BASE, 8)
+        self.assertEqual([r["r0"] for r in result["returns"]],
+                         [("tbl", BASE + 0x20, 2, 1)])
+        plain = scanner.Analyzer(bytes(image), BASE).analyze(BASE, 8)
+        self.assertNotEqual(plain["returns"][0]["r0"], ("tbl", BASE + 0x20, 2, 1))
+
+    def test_pc_relative_pointer_is_folded(self):
+        analyzer = scanner.Analyzer(self._fold_image(), BASE, [(BASE + 0x20, BASE + 0x28)])
+        summary = scanner.summarize(analyzer, BASE + 0x40, 8)
+        self.assertEqual(scanner.constant_returns(summary), frozenset({0x111}))
 
     def test_end_to_end_consumers(self):
         result = scanner.resolve(self.summaries)

@@ -104,11 +104,19 @@ def _apply(value, fn):
 class Analyzer:
     """Dataflow over one Thumb-2 function."""
 
-    def __init__(self, image: bytes, base: int):
+    def __init__(self, image: bytes, base: int, readonly=None):
         import capstone  # imported lazily so the module loads without it
 
         self.image = image
         self.base = base
+        # Opt-in (E2772): read-only VA ranges whose words may be folded into
+        # constants when a load's address is a known constant.
+        self.readonly = list(readonly or [])
+        # Opt-in (E2772): VA ranges where an indexed word load with a constant
+        # base and constant index may be folded (tables in writable data; the
+        # caller must check the tables for writers). Folded sites are recorded.
+        self.indexed_tables: list = []
+        self.folded_loads: list = []
         self.md = capstone.Cs(capstone.CS_ARCH_ARM, capstone.CS_MODE_THUMB)
         self.md.detail = True
         self.cs = capstone
@@ -414,6 +422,11 @@ class Analyzer:
             word = self.word_at(((insn.address + 4) & ~3) + src[0].mem.disp)
             write(rd, const(word) if word is not None else token(rd))
             return
+        if self.readonly or self.indexed_tables:
+            folded = self._fold(insn, m, src, state)
+            if folded is not None:
+                write(rd, folded)
+                return
         arith = {"add": lambda a, b: a + b, "sub": lambda a, b: a - b,
                  "orr": lambda a, b: a | b, "bic": lambda a, b: a & ~b,
                  "eor": lambda a, b: a ^ b, "and": lambda a, b: a & b,
@@ -428,6 +441,52 @@ class Analyzer:
             write(rd, _apply(source, lambda v: arith[name](v, imm)))
             return
         self._clobber(insn, state, token)
+
+    def in_readonly(self, address: int, size: int = 4) -> bool:
+        return any(start <= address and address + size <= end
+                   for start, end in self.readonly)
+
+    def _fold(self, insn, m, src, state):
+        """Read-only folding (opt-in): ``add rd, pc`` on a constant, and a word
+        ``ldr`` from a constant address inside a read-only range."""
+        arm = self.cs.arm
+        rd = self.reg(insn, insn.operands[0].reg)
+        if m == "add" and len(src) == 1 and src[0].type == arm.ARM_OP_REG and \
+                self.reg(insn, src[0].reg) == PC:
+            return _apply(state[rd], lambda v: v + insn.address + 4) or ("t", insn.address, rd)
+        if self.indexed_tables and m == "ldr" and len(src) == 1 and \
+                src[0].type == arm.ARM_OP_MEM and src[0].mem.index != 0 and \
+                not insn.writeback and src[0].mem.disp == 0:
+            base = self.reg(insn, src[0].mem.base)
+            index = self.reg(insn, src[0].mem.index)
+            base_value = state[base] if base is not None and base != PC else None
+            index_value = state[index] if index is not None and index != PC else None
+            shift = src[0].shift.value if src[0].shift.type == arm.ARM_SFT_LSL else 0
+            if base_value and index_value and base_value[0] == "c" and \
+                    len(base_value[1]) == 1 and index_value[0] == "p" and \
+                    any(s <= next(iter(base_value[1])) < e for s, e in self.indexed_tables):
+                # A table indexed by an entry register: resolved per call site.
+                return ("tbl", next(iter(base_value[1])), shift, index_value[1])
+            if base_value and index_value and base_value[0] == "c" and \
+                    index_value[0] == "c" and src[0].shift.type in (
+                        arm.ARM_SFT_LSL, arm.ARM_SFT_INVALID):
+                addresses = [(b + (i << shift)) & WORD
+                             for b in base_value[1] for i in index_value[1]]
+                if addresses and all(any(s <= a and a + 4 <= e
+                                         for s, e in self.indexed_tables)
+                                     for a in addresses):
+                    self.folded_loads.append(
+                        {"site": insn.address, "addresses": sorted(set(addresses))})
+                    return const(*[self.word_at(a) for a in addresses])
+        if m == "ldr" and len(src) == 1 and src[0].type == arm.ARM_OP_MEM and \
+                src[0].mem.index == 0 and not insn.writeback:
+            base = self.reg(insn, src[0].mem.base)
+            value = state[base] if base is not None and base != PC else None
+            if value and value[0] == "c":
+                addresses = [(v + src[0].mem.disp) & WORD for v in value[1]]
+                if all(self.in_readonly(a) for a in addresses):
+                    return const(*[self.word_at(a) for a in addresses])
+        return None
 
     def _clobber(self, insn, state, token):
         try:
@@ -478,21 +537,31 @@ def message_sites(stores: list) -> list:
 def summarize(analyzer: "Analyzer", va: int, size: int) -> dict:
     """Return the per-function facts that ``resolve`` consumes."""
     result = analyzer.analyze(va, size)
-    return {
+    summary = {
         "messages": message_sites(result["stores"]),
         "calls": [c for c in result["calls"] if c["target"] is not None],
         "returns": [r["r0"] for r in result["returns"]],
     }
+    const_stores = sorted({(v + store["off"]) & WORD for store in result["stores"]
+                           if store["base"] and store["base"][0] == "c"
+                           for v in store["base"][1]})
+    if const_stores:
+        summary["const_stores"] = const_stores
+    return summary
 
 
 def _worker(args):
-    image_path, base, chunk = args
+    image_path, base, chunk, readonly, tables = args
     image = Path(image_path).read_bytes()
-    analyzer = Analyzer(image, base)
+    analyzer = Analyzer(image, base, readonly)
+    analyzer.indexed_tables = tables
     out = {}
     for va, size in chunk:
+        analyzer.folded_loads = []
         try:
             out[va] = summarize(analyzer, va, size)
+            if analyzer.folded_loads:
+                out[va]["folded"] = analyzer.folded_loads
         except Exception as error:  # recorded and counted as an analysis error
             out[va] = {"error": repr(error)}
     return out
@@ -506,7 +575,7 @@ def constant_returns(summary: dict) -> frozenset | None:
     return union if len(union) <= MAX_SET else None
 
 
-def resolve(summaries: dict) -> dict:
+def resolve(summaries: dict, read_word=None) -> dict:
     """Find sinks, wrappers and constant consumer sites."""
     sinks: dict[tuple[int, int], dict] = {}
     consumers = []
@@ -554,6 +623,39 @@ def resolve(summaries: dict) -> dict:
         if not added:
             break
         sinks.update(added)
+    # Table-index sinks (E2772): a function that passes table[param << shift]
+    # into a sink parameter. A caller's constant index then selects the unit.
+    table_sinks = {}
+    for va, summary in summaries.items():
+        for call in summary.get("calls", []):
+            for arg in range(4):
+                sink = sinks.get((call["target"], arg))
+                value = call["args"][arg]
+                if sink and value and value[0] == "tbl":
+                    table_sinks[(va, value[3])] = {
+                        "table": value[1], "shift": value[2], "opcode": sink["opcode"],
+                        "chain": [{"function": va, "site": call["site"],
+                                   "table": value[1]}] + sink["chain"]}
+    table_indices: dict = {}
+    if read_word is not None:
+        for va, summary in summaries.items():
+            for call in summary.get("calls", []):
+                for arg in range(4):
+                    entry = table_sinks.get((call["target"], arg))
+                    if not entry:
+                        continue
+                    indices = constants_of(call["args"][arg])
+                    if indices is None:
+                        continue
+                    for index in sorted(indices):
+                        address = entry["table"] + (index << entry["shift"])
+                        table_indices.setdefault(entry["table"], set()).add(address)
+                        consumers.append({
+                            "unit": read_word(address), "site": call["site"],
+                            "function": va, "via": f"table-index {index}",
+                            "opcode": entry["opcode"],
+                            "chain": [{"function": va, "site": call["site"]}] +
+                                     entry["chain"]})
     for va, summary in summaries.items():
         for call in summary.get("calls", []):
             for arg in range(4):
@@ -569,7 +671,14 @@ def resolve(summaries: dict) -> dict:
                         "unit": unit, "site": call["site"], "function": va, "via": via,
                         "opcode": sink["opcode"],
                         "chain": [{"function": va, "site": call["site"]}] + sink["chain"]})
-    return {"sinks": sinks, "consumers": consumers, "dynamic_messages": dynamic}
+    writes = {}
+    for table, addresses in table_indices.items():
+        writes[table] = sorted({(va, a) for va, summary in summaries.items()
+                                for a in summary.get("const_stores", [])
+                                if any(a <= x < a + 4 or x <= a < x + 4 for x in addresses)})
+    return {"sinks": sinks, "consumers": consumers, "dynamic_messages": dynamic,
+            "table_sinks": table_sinks, "table_writes": writes,
+            "table_entries": {t: sorted(a) for t, a in table_indices.items()}}
 
 
 def _hex_chain(chain):
@@ -577,7 +686,37 @@ def _hex_chain(chain):
              for k, v in step.items()} for step in chain]
 
 
-def scan(avcam: Path, db: Path, units_path: Path, workers: int) -> dict:
+def call_entries(functions: list, callees) -> list:
+    """Extra entry points (E2772): call targets that are not function starts.
+
+    The shared index starts some functions at their ``push`` and misses a
+    hoisted ``ldr rX, [pc]`` before it, which is where callers enter. Each such
+    target is analyzed from the call target to the end of the function that
+    contains it (or to the next known start)."""
+    import bisect
+
+    starts = [va for va, _ in functions]
+    known = set(starts)
+    extra = []
+    for target in sorted(set(callees) - known):
+        k = bisect.bisect_right(starts, target)
+        if k < len(starts) and k > 0:
+            prev_va, prev_size = functions[k - 1]
+            end = prev_va + prev_size if target < prev_va + prev_size else starts[k]
+        elif k < len(starts):
+            end = starts[k]
+        else:
+            continue
+        if starts[k] - target <= 4 and target not in known:
+            end = max(end, functions[k][0] + functions[k][1])
+        if 0 < end - target <= 0x10000:
+            extra.append((target, end - target))
+    return extra
+
+
+def scan(avcam: Path, db: Path, units_path: Path, workers: int,
+         fold_readonly: bool = False, use_call_entries: bool = False,
+         fold_data_tables: bool = False) -> dict:
     image = avcam.read_bytes()
     digest = hashlib.sha256(image).hexdigest()
     if digest != AVCAM_SHA256:
@@ -588,12 +727,32 @@ def scan(avcam: Path, db: Path, units_path: Path, workers: int) -> dict:
         raise SystemExit("avcam_map.sqlite was built from a different image")
     functions = connection.execute(
         "select va, size from function where region = 'code' order by va").fetchall()
+    extra = []
+    if use_call_entries:
+        code = connection.execute(
+            "select start_va, end_va from region where kind = 'code'").fetchone()
+        callees = [va for (va,) in connection.execute(
+            "select distinct callee_va from call_edge where callee_va >= ? and callee_va < ?",
+            code)]
+        extra = call_entries(functions, callees)
+        functions = sorted(functions + extra)
+    readonly = []
+    if fold_readonly:
+        readonly = [(start, end) for start, end in connection.execute(
+            "select start_va, end_va from region where kind = 'rodata' order by start_va")]
+    tables = []
+    if fold_data_tables:
+        tables = [(start, end) for start, end in connection.execute(
+            "select start_va, end_va from region where kind in ('data', 'rodata') "
+            "order by start_va")]
     chunks = [functions[i::workers * 8] for i in range(workers * 8)]
     summaries = {}
     with ProcessPoolExecutor(workers) as pool:
-        for part in pool.map(_worker, [(str(avcam), ORIL_BASE, c) for c in chunks]):
+        for part in pool.map(_worker, [(str(avcam), ORIL_BASE, c, readonly, tables)
+                                       for c in chunks]):
             summaries.update(part)
-    resolved = resolve(summaries)
+    resolved = resolve(summaries, read_word=lambda va: struct.unpack_from(
+        "<I", image, va - ORIL_BASE)[0])
     shard = json.loads(units_path.read_text(encoding="utf-8"))
     wanted = {int(item["unit"], 16): item["state"] for item in shard["items"]}
     by_unit: dict[int, list] = {}
@@ -603,7 +762,9 @@ def scan(avcam: Path, db: Path, units_path: Path, workers: int) -> dict:
     errors = sorted(va for va, s in summaries.items() if "error" in s)
     return {
         "input": {"avcam_sha256": digest, "functions": len(functions),
-                  "analysis_errors": len(errors)},
+                  "analysis_errors": len(errors), "call_entries": len(extra),
+                  "fold_data_tables": [[f"{a:#x}", f"{b:#x}"] for a, b in tables],
+                  "fold_readonly": [[f"{a:#x}", f"{b:#x}"] for a, b in readonly]},
         "unit_opcodes": {str(k): v for k, v in UNIT_OPCODES.items()},
         "sinks": len(resolved["sinks"]),
         "sink_list": sorted(
@@ -614,6 +775,18 @@ def scan(avcam: Path, db: Path, units_path: Path, workers: int) -> dict:
                               "unit_store": f"{d['unit_store']:#x}"}
                              for d in resolved["dynamic_messages"]],
         "consumer_sites": len(resolved["consumers"]),
+        "table_sinks": [
+            {"function": f"{va:#x}", "param": f"r{arg}", "table": f"{t['table']:#x}",
+             "shift": t["shift"], "opcode": t["opcode"]}
+            for (va, arg), t in sorted(resolved["table_sinks"].items())],
+        "table_entries_used": {
+            f"{t:#x}": [f"{a:#x}" for a in addresses]
+            for t, addresses in resolved["table_entries"].items()},
+        "table_constant_address_writes": {
+            f"{t:#x}": [[f"{va:#x}", f"{a:#x}"] for va, a in w]
+            for t, w in resolved["table_writes"].items()},
+        "folded_indexed_loads_count": sum(len(s.get("folded", []))
+                                          for s in summaries.values()),
         "units_with_consumer": {
             f"{unit:#x}": {
                 "shard_state": wanted[unit],
@@ -635,8 +808,16 @@ def main(argv: list[str] | None = None) -> int:
     run.add_argument("--units", type=Path, required=True)
     run.add_argument("--out", type=Path, required=True)
     run.add_argument("--workers", type=int, default=8)
+    run.add_argument("--fold-readonly", action="store_true",
+                     help="fold word loads from constant addresses in rodata regions")
+    run.add_argument("--call-entries", action="store_true",
+                     help="also analyze call targets that are not indexed function starts")
+    run.add_argument("--fold-data-tables", action="store_true",
+                     help="fold indexed word loads with constant base and index from "
+                          "data and rodata regions (check the tables for writers)")
     args = parser.parse_args(argv)
-    report = scan(args.avcam, args.db, args.units, args.workers)
+    report = scan(args.avcam, args.db, args.units, args.workers, args.fold_readonly,
+                  args.call_entries, args.fold_data_tables)
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(report, indent=1) + "\n", encoding="utf-8")
     decompiled = [u for u, v in report["units_with_consumer"].items()
