@@ -4,7 +4,7 @@
 
 - **Scope:** The QEMU sony-a6400 board: captured four-core boot, av-cam and CamCore sequencing, CXD90045 DFE/DrvSGC0/SyncSeq/SLVS-EC/RdcW0 sensor front-end, SIO/sub-micro, display/rear panel, Ydet/CamPig, live-view frame, contributor scores, Custom OS handover guards and DMA engines.
 - **Evidence span:** see record index; last reviewed 2026-12-01.
-- **Deep review:** 85 of 1203 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 85 of 1207 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -1169,6 +1169,10 @@ Current knowledge:
 - **C2667** `OFFLINE` Three original call sites reproduce signed calibration-row selection, overrides and Q8 blending. Two stock extracts each yield 2,204 selector returns and 2,463 published matrices per observation profile. ([E2667](../evidence/2667-avcam-photographic-matrix-row-selector.md))
 - **C2668** `OFFLINE` Both original caller windows reproduce the stock calculation from 99 staged cells and a reference pair through publication of two lengths and return of the signed exposure adjustment. Directed controls distinguish the single-byte bypass and the averaging threshold. ([E2668](../evidence/2668-avcam-photometric-grid-vectors-through-exposure-adjustment-return.md))
 - **C2669** `OFFLINE` The registered photographic matrix publisher returns through its original epilogue and writes signed gain-scaled matrices in byte order. Each stock extraction reproduces 421 matrices across 44 valid configurations and 15 matrices across two diagnostics, with matching hook-free controls. ([E2669](../evidence/2669-avcam-photographic-matrix-set-publication.md))
+- **C7055** `OFFLINE` Unified 10-binary full-image Linked Unicorn Scale Engine v12 (tools/research/avcam_linked_v12_specs.py, docs/avcam-map/linked-v12-{upgrades,functions,decompiled}-1.jsonl) cold reverse-order verifies 888 Shard 9R contracts across S1..S5 (0 diffs, stub_hits == []): 483 DECOMPILED->SPEC_READY, 215 UNMAPPED->SPEC_READY, and 190 UNMAPPED->DECOMPILED. ([E7055](../evidence/7055-avcam-linked-scale-engine-v12-full-image.md), [E7049](../evidence/7049-avcam-linked-scale-engine-v11-s5-band.md))
+- **C7056** `OFFLINE` 7-binary linked Unicorn closure of 3 Shard 2A tags (DBGCMD 79 fns, RECPin 1 fn, seq_panoramaParallelStitch 1 fn; 102 indexed strings, 0 dead, 81 unique consumers in tests/test_avcam_s2a_7bin_tags_closure.py, forward & reverse order-independent, stub_hits == [], AAPCS preserved) promotes all 3 tags from DECOMPILED to SPEC_READY, while whole-image PIC+SQLite+table census confirms all 23 remaining UNMAPPED tags have 0 live consumers. ([E7056](../evidence/7056-avcam-s2a-7bin-tags-closure.md), [E7048](../evidence/7048-avcam-s9r-7bin-tags-batch4.md))
+- **C7057** `OFFLINE` Linked Unicorn Scale Engine v13 (tools/research/avcam_linked_v13_specs.py, subsystem-booted Cold+Booted coverage accumulation + 1-hop callee_reads 3-deep frontier + max_insns=4096 UNMAPPED closure) cold reverse-order verifies 370 Shard 9R contracts (0 diffs, stub_hits == []): 49 UNMAPPED->SPEC_READY, 72 UNMAPPED->DECOMPILED, and 249 DECOMPILED->SPEC_READY across S1..S5. ([E7057](../evidence/7057-avcam-linked-scale-engine-v13-unmapped-and-booted-upgrades.md), [E7055](../evidence/7055-avcam-linked-scale-engine-v12-full-image.md))
+- **C7058** `OFFLINE` Register-callback (blx rN) & VFP/float Engine v14 (tools/research/avcam_linked_v14_specs.py) cold reverse-order verifies 4 DECOMPILED->SPEC_READY upgrades (0 diffs, stub_hits == []), and whole-image Thumb LDR Rt, [PC, #imm] literal-pool auditing classifies 392 remaining strictly-uncited S9R literal-pool false prologues as UNMAPPED->LOCATED (.text.litpool, byte-exact SHA-256) in docs/avcam-map/linked-v14-litpool-located-1.jsonl. ([E7058](../evidence/7058-avcam-linked-v14-blx-vfp-and-litpool-audit.md), [E7057](../evidence/7057-avcam-linked-scale-engine-v13-unmapped-and-booted-upgrades.md))
 
 Do not rely on:
 
@@ -1274,7 +1278,7 @@ Current knowledge:
 
 - **C2671** `OFFLINE` ILCE-7M3 FW 4.04 EC_REC28_V1 (0x03E7F7E2) and RECORD31_EC_SLOG3 (0x03E7D90C) are u16[96] (192 B) rather than u32[96] (384 B), so a7m3_404.toml stays fail-closed (addresses_known=false) for FilmSimulations while stock_a7m3_404.rs and FilmPost (ilce_7m3_404, WriteStill 0x07E4DD3A 0x603a, EncodeStill 0x07E4DCBC, -mfpu=vfpv3-d16) are wired; cargo test was not run on host. ([E0830](../evidence/0830-ilce-7m3-404-interactive-capture-and-film-sim-target-wiring.md))
 
-## Record index (1203 files)
+## Record index (1207 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -2483,3 +2487,7 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E7048](../evidence/7048-avcam-s9r-7bin-tags-batch4.md) | 2026-11-30 | Shard 9R 7-Binary Linked Unicorn Closure of 6 Disjoint DFE, Debug, EDTSA, NotifyStillInfo, SMOD & Warning Tags (`95.38% -> 95.43%`) |  |  |
 | [E7049](../evidence/7049-avcam-linked-scale-engine-v11-s5-band.md) | 2026-11-30 | Linked Unicorn Function Scale Engine v11 — Slot-5 Band (`0x63c40000..0x63dd6000`) `433` Contracts (`95.81% -> 95.90%`) |  |  |
 | [E7050](../evidence/7050-avcam-s9r-7bin-tags-batch5.md) | 2026-12-02 | Shard 9R 7-Binary Linked Unicorn Closure of the HS, TOP & WARNING Tags, and the Not-Replayable `ddl_jpeg_*` Pair (`95.98% -> 96.00%`) |  |  |
+| [E7055](../evidence/7055-avcam-linked-scale-engine-v12-full-image.md) | 2026-12-07 | Unified 10-Binary Full-Image Linked Unicorn Scale Engine v12 — 895 Cold-Verified Contracts (`95.98% -> 96.25%`) |  |  |
+| [E7056](../evidence/7056-avcam-s2a-7bin-tags-closure.md) | 2026-12-07 | Shard 2A 7-Binary Linked Unicorn Closure of 3 Tags (`DBGCMD`, `RECPin`, `seq_panoramaParallelStitch`) (`96.25% -> 96.28%`) |  |  |
+| [E7057](../evidence/7057-avcam-linked-scale-engine-v13-unmapped-and-booted-upgrades.md) | 2026-12-07 | Linked Unicorn Scale Engine v13 — Subsystem-Booted Cold+Booted Accumulation, `callee_reads` Frontier, & 390 Cold-Verified Contracts (`96.28% -> 96.38%`) |  |  |
+| [E7058](../evidence/7058-avcam-linked-v14-blx-vfp-and-litpool-audit.md) | 2026-12-07 | Register-Callback (`blx rN`) & VFP/Float Engine v14 + 393 Literal-Pool False-Prologue Audit (`96.38% -> 96.43%`) |  |  |

@@ -344,6 +344,10 @@ records = [
   "E7047",
   "E7049",
   "E7050",
+  "E7055",
+  "E7056",
+  "E7057",
+  "E7058",
   "E1888",
   "E1889",
   "E1890:dual-axis",
@@ -8887,3 +8891,31 @@ entities = ["qemu.board"]
 status = "verified-offline"
 text = "On macOS arm64, qemu_tcg_trace.build_plugin compiles libtcg_trace.so natively (-Wl,-undefined,dynamic_lookup + glib-2.0), symbol_index.default_index_dir() defaults to artifacts/cache/symbol-index (12 binaries, 12,452 symbols, 2,440,442 edges across ILCE-6400/ILCE-7M3/DSC-ZV1), and qemu_snapshot create (--env KEY=VAL, --wait-for-log) captures and instant-resumes (<1.6 s) SHA-256-pinned bundles for sony-a6400, sony-a6400 media/imola/ccnr, sony-a7c 2.03, and sony-a7m3 4.04 with live SYSV TCG MMIO tracing."
 evidence = ["E0861"]
+
+[[claim]]
+id = "C7055"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Unified 10-binary full-image Linked Unicorn Scale Engine v12 (tools/research/avcam_linked_v12_specs.py, docs/avcam-map/linked-v12-{upgrades,functions,decompiled}-1.jsonl) cold reverse-order verifies 888 Shard 9R contracts across S1..S5 (0 diffs, stub_hits == []): 483 DECOMPILED->SPEC_READY, 215 UNMAPPED->SPEC_READY, and 190 UNMAPPED->DECOMPILED."
+evidence = ["E7055", "E7049"]
+
+[[claim]]
+id = "C7056"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "7-binary linked Unicorn closure of 3 Shard 2A tags (DBGCMD 79 fns, RECPin 1 fn, seq_panoramaParallelStitch 1 fn; 102 indexed strings, 0 dead, 81 unique consumers in tests/test_avcam_s2a_7bin_tags_closure.py, forward & reverse order-independent, stub_hits == [], AAPCS preserved) promotes all 3 tags from DECOMPILED to SPEC_READY, while whole-image PIC+SQLite+table census confirms all 23 remaining UNMAPPED tags have 0 live consumers."
+evidence = ["E7056", "E7048"]
+
+[[claim]]
+id = "C7057"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Linked Unicorn Scale Engine v13 (tools/research/avcam_linked_v13_specs.py, subsystem-booted Cold+Booted coverage accumulation + 1-hop callee_reads 3-deep frontier + max_insns=4096 UNMAPPED closure) cold reverse-order verifies 370 Shard 9R contracts (0 diffs, stub_hits == []): 49 UNMAPPED->SPEC_READY, 72 UNMAPPED->DECOMPILED, and 249 DECOMPILED->SPEC_READY across S1..S5."
+evidence = ["E7057", "E7055"]
+
+[[claim]]
+id = "C7058"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Register-callback (blx rN) & VFP/float Engine v14 (tools/research/avcam_linked_v14_specs.py) cold reverse-order verifies 4 DECOMPILED->SPEC_READY upgrades (0 diffs, stub_hits == []), and whole-image Thumb LDR Rt, [PC, #imm] literal-pool auditing classifies 392 remaining strictly-uncited S9R literal-pool false prologues as UNMAPPED->LOCATED (.text.litpool, byte-exact SHA-256) in docs/avcam-map/linked-v14-litpool-located-1.jsonl."
+evidence = ["E7058", "E7057"]
