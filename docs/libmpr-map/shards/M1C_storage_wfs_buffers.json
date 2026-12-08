@@ -2096,18 +2096,24 @@
     },
     {
       "symbol": "ff4_l_vurec_write_moov_box",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2878"
+      ]
     },
     {
       "symbol": "ff4_l_vurec_write_sidx_box",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2878"
+      ]
     },
     {
       "symbol": "ff4_l_vurec_write_ssix_box",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2878"
+      ]
     },
     {
       "symbol": "fopen64",

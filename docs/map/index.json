@@ -1992,7 +1992,8 @@
         "C5020",
         "C0813",
         "C2384",
-        "C2556"
+        "C2556",
+        "C8166"
       ],
       "inactive_claims": []
     },
@@ -32245,6 +32246,15 @@
         "status": "verified-offline"
       }
     ],
+    "E2878": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C8166",
+        "file": "2878-libmpr-m1c-box-write-dispatch.md",
+        "status": "verified-offline"
+      }
+    ],
     "E3000": [
       {
         "area": "qemu-a6400",
@@ -52837,6 +52847,9 @@
       "qemu-a6400"
     ],
     "2870-avcam-scanless-zpd-af-gates-and-config-mutability.md": [
+      "imaging-pipeline"
+    ],
+    "2878-libmpr-m1c-box-write-dispatch.md": [
       "imaging-pipeline"
     ],
     "3000-avcam-dma-coherency-abi-closure.md": [

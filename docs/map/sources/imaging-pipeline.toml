@@ -10,6 +10,7 @@ av-cam CC 3D LUT and gamma, the Arrivederci/ARRI color work, debayer/PSF/detail 
 evidence_span = "see record index"
 reviewed = "2026-12-01"
 records = [
+  "E2878",
   "E0505",
   "E2870",
   "E1788",
@@ -6510,3 +6511,10 @@ entities = ["img.cc-lut", "img.photographic-matrix-set"]
 status = "verified-offline"
 text = "The registered photographic matrix publisher returns through its original epilogue and writes signed gain-scaled matrices in byte order. Each stock extraction reproduces 421 matrices across 44 valid configurations and 15 matrices across two diagnostics, with matching hook-free controls."
 evidence = ["E2669"]
+
+[[claim]]
+id = "C8166"
+entities = ["img.recording-paths"]
+status = "verified-offline"
+text = "Three M1C FF4 box write imports have direct callers for moov, sidx and ssix. Nine original caller-window runs distinguish setup failure, an eight-byte output copy and the transfer to each writer PLT. The moov caller tests r11 and the index callers test r8 after successful setup. Provider semantics and serialized dimensions remain open."
+evidence = ["E2878"]
