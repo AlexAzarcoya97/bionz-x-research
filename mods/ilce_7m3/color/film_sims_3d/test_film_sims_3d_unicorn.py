@@ -52,6 +52,40 @@ def main():
 
     mu.mem_write(MOD_BASE, bytes(code))
 
+    # E0869: VPH ch53 register page and an extra OSD buffer (identity /dev/mem maps), and the viewUnified2
+    # Picture Profile API at its reference VAs (this harness runs the code without RLC1 relocation).
+    VPH_PA, XOSD_PA = 0xF3441000, 0x23400000
+    mu.mem_map(VPH_PA, 0x1000)
+    mu.mem_map(XOSD_PA, 0x100000)
+
+    def set_ch53(base, lb=0x500, lines=480):
+        mu.mem_write(VPH_PA + 0x320, struct.pack("<II", base, lb))
+        mu.mem_write(VPH_PA + 0x32C, struct.pack("<I", lines - 1))
+    set_ch53(0x22a80000)
+    VU_INST, VU_VIEW, VU_READ, VU_ATTR = 0x144c8808, 0x144c6c80, 0x144c5c54, 0x144c4758
+    BMU_OBJ = 0x144cf000
+    mu.mem_map(0x144c0000, 0x10000)
+    for a in (VU_INST, VU_VIEW, VU_READ, VU_ATTR):
+        mu.mem_write(a, b"\x1e\xff\x2f\xe1")          # ARM bx lr
+    pp = {"value": 0, "view": 2, "reads": []}
+
+    def on_vu(uc, addr, size, user):
+        if addr == VU_INST:
+            uc.reg_write(UC_ARM_REG_R0, BMU_OBJ)
+        elif addr == VU_VIEW:
+            uc.reg_write(UC_ARM_REG_R0, pp["view"])
+        else:
+            if addr == VU_READ:
+                bid, buf = uc.reg_read(UC_ARM_REG_R0), uc.reg_read(UC_ARM_REG_R1)
+            else:
+                bid, buf = uc.reg_read(UC_ARM_REG_R1), uc.reg_read(UC_ARM_REG_R2)
+            pp["reads"].append(("read" if addr == VU_READ else "attr", bid))
+            assert bytes(uc.mem_read(buf, 4)) == b"\x00\x00\x00\x11"
+            uc.mem_write(buf, struct.pack("<h", pp["value"]))
+            uc.reg_write(UC_ARM_REG_R0, 0)
+    for a in (VU_INST, VU_VIEW, VU_READ, VU_ATTR):
+        mu.hook_add(UC_HOOK_CODE, on_vu, begin=a, end=a + 1)
+
     # Populate stock A7 III 4.04 VTable A, VTable B, EC_DIR in PA
     mu.mem_write(0x04725618, struct.pack("<8I",
         0x63b0d455, 0x63d99b3d, 0x63d99b07, 0x63d99ae9,
@@ -124,7 +158,7 @@ def main():
         if nr == 144:  # msync: 0 if the whole range is a live OSD map, else -ENOMEM
             lo, ln = uc.reg_read(UC_ARM_REG_R0), uc.reg_read(UC_ARM_REG_R1)
             ok = any(b not in OSD_GONE and b <= lo and lo + ln <= b + 0x100000
-                     for b in [OSD_A_VA, OSD_B_VA] + OSD_EXTRA)
+                     for b in [OSD_A_VA, OSD_B_VA, XOSD_PA] + OSD_EXTRA)
             uc.reg_write(UC_ARM_REG_R0, 0 if ok else (-12) & 0xffffffff)
             return True
         if nr == 120:
@@ -185,6 +219,8 @@ def main():
     osd_a_nz = sum(1 for x in struct.unpack(f"<{OSD_SIZE//2}H", mu.mem_read(OSD_A_VA, OSD_SIZE)) if x != 0)
     print(f"OSD_A non-zero px={osd_a_nz}")
     assert banner_ok(osd_a_nz), osd_a_nz
+    assert pp["reads"] == [("read", 0x107031c)], f"PP Off read via Bkup_Read(0x107031c): {pp['reads']}"
+    assert (VPH_PA, 1) in MMAPS and not any(pa == XOSD_PA for pa, _ in MMAPS), "photo: ch53 on OSD_A, no extra map"
     if __import__("os").environ.get("OSD_DUMP"):
         open(__import__("os").environ["OSD_DUMP"], "wb").write(bytes(mu.mem_read(OSD_A_VA, OSD_SIZE)))
 
@@ -772,6 +808,135 @@ def main():
     assert any(l.startswith("cold_reject 5") for l in txt.splitlines()), txt[:400]
     stock_tables()
     print("Cold-boot RAM: noisy 64 KiB repeat installs; exact copy, unrelated, flat and changing data refuse: OK")
+
+
+    # ---------------- E0869: Picture Profile block, preset key, movie OSD plane ----------------
+    ST_HK, ST_HKDOWN, ST_AWAY, ST_HKMSG, ST_PPB, ST_PPRAW, ST_APPLIED = (st + o for o in range(576, 604, 4))
+    ST_SCAN = st + 604
+    WRITE_ZONES = ((0x04860000, 0x04868000), (0x04725000, 0x0472a000))   # kit window, vtables + EC dir
+
+    def writes_since(n):
+        return [(pa, pr) for pa, pr in MMAPS[n:] if pr & 2 and any(lo <= pa < hi for lo, hi in WRITE_ZONES)]
+
+    def caption_rgb(base=OSD_A_VA):
+        out = set()
+        for y in range(336 + 10, 336 + 26):
+            for x in struct.unpack("<460H", mu.mem_read(base + (y * 640 + 90) * 2, 920)):
+                if (x & 15) == 15:
+                    out.add(x >> 4)
+        return out
+
+    def px_count(base):
+        return sum(1 for x in struct.unpack(f"<{OSD_SIZE//2}H", mu.mem_read(base, OSD_SIZE)) if x != 0)
+
+    def logs():
+        return b"".join(LOGW).decode(errors="replace")
+
+    call_thumb(MOD_BASE + off_off, 0)
+    # PP1. PP2 active -> no look, no kit write, red warning card; OFF installs nothing either
+    #      (hook_ready = 0: no kit of ours is live, so a blocked session has nothing to bypass)
+    mu.mem_write(st + 28, struct.pack("<I", 0))
+    pp["value"] = 2
+    n = len(MMAPS)
+    arm()
+    assert u32(ST_PPB) == 1 and u32(ST_PPRAW) == 2 and u32(ST_APPLIED) == 0
+    assert not writes_since(n), f"PP active: kit/vtables untouched ({writes_since(n)})"
+    assert banner_ok(banner_px()) and 0xe44 in caption_rgb() and 0xf60 not in caption_rgb(), "red warning card"
+    assert "pp_block 00000002" in logs()
+    assert key(0x15010102), "core MENU post still retagged and passed"
+    assert not key(0x15010092) and banner_px() == 0 and u32(st + 4) == 0, "Right dismisses (swallowed)"
+    assert not writes_since(n), "dismiss applies nothing"
+    call_thumb(MOD_BASE + off_off, 0)
+    assert not writes_since(n), "blocked session: OFF does not install the kit"
+    pp["view"], pp["value"] = 19, 7
+    pp["reads"].clear()
+    arm()
+    assert pp["reads"] == [("attr", 0x1070ee2)] and u32(ST_PPB) == 1, "rec view 19 reads the attr backup"
+    call_thumb(MOD_BASE + off_off, 0)
+    pp["view"], pp["value"] = 2, 0
+    print("FS3D: PP active -> blocked, no kit/vtable write, red warning card, OFF writes nothing: OK")
+
+    # HK1. Preset key C1 reopens the carousel (nothing applied), second id/releases swallowed, C1 closes
+    arm()
+    assert key(0x15010102)
+    assert u32(ST_PPB) == 0 and u32(ST_APPLIED) == 1
+    assert not key(0x15010062) and not key(0x15010061) and u32(st + 4) == 0, "Center locks"
+    g = shm_gen()
+    n = len(MMAPS)
+    assert not key(0x150102e2), "C1 swallowed"
+    assert u32(st + 4) == 1 and banner_ok(banner_px()) and 0xf60 in caption_rgb(), "carousel reopened"
+    assert shm_gen() == g and not writes_since(n), "reopen applies nothing"
+    assert "hk_open 150102e2" in logs()
+    for e in (0x150103a2, 0x150102e1, 0x150103a1):
+        assert not key(e), f"rest of the C1 press swallowed ({e:#x})"
+    assert u32(st + 4) == 1 and u32(ST_HKDOWN) == 0
+    assert not key(0x15010092), "Right in the reopened carousel is captured"
+    assert not key(0x150102e2) and u32(st + 4) == 0 and banner_px() == 0, "C1 again closes"
+    for e in (0x150103a2, 0x150102e1, 0x150103a1):
+        assert not key(e)
+    assert key(0x15010092), "closed: Right reaches the camera"
+    # HK2. C2 assigned in the carousel, then C1 is stock and C2 reopens; Fn sets OFF
+    assert not key(0x150102e2)
+    for e in (0x150103a2, 0x150102e1, 0x150103a1):
+        key(e)
+    assert not key(0x150103b2) and u32(ST_HK) == 3 and u32(ST_HKMSG) == 1 and u32(st + 4) == 1
+    assert not key(0x150103b1)
+    assert not key(0x15010062) and not key(0x15010061)
+    assert key(0x150102e2) and key(0x150102e1), "C1 no longer the preset key"
+    assert not key(0x150103b2) and u32(st + 4) == 1, "C2 reopens"
+    assert not key(0x150103b1)
+    assert not key(0x15010122) and not key(0x15010121) and u32(ST_HK) == 1, "Fn -> preset key OFF"
+    assert not key(0x15010062) and not key(0x15010061)
+    assert key(0x150103b2) and key(0x150103b1) and u32(st + 4) == 0, "OFF: C2 reaches the camera"
+    mu.mem_write(ST_HK, struct.pack("<I", 0))
+    # HK3. Inside MENU the preset key is stock; a half-press brings it back
+    assert key(0x15010112) and key(0x150102e2) and u32(st + 4) == 0, "MENU: C1 is stock"
+    key(0x150102e1); key(0x150103a2); key(0x150103a1)
+    assert key(0x15010022), "half-press passes"
+    assert not key(0x150102e2) and u32(st + 4) == 1, "live view again: C1 reopens"
+    for e in (0x150103a2, 0x150102e1, 0x150103a1):
+        key(e)
+    assert not key(0x15010062) and not key(0x15010061)
+    assert not key(0x150102e2) and u32(st + 4) == 1
+    for e in (0x150103a2, 0x150102e1, 0x150103a1):
+        key(e)
+    assert key(0x150100f2) and u32(st + 4) == 0, "Playback while open: auto-locks and passes"
+    assert key(0x150102e2) and key(0x150102e1), "in playback the preset key is stock"
+    key(0x150103a2); key(0x150103a1)
+    assert key(0x150100f2) and not key(0x150102e2) and u32(st + 4) == 1, "back from playback: C1 reopens"
+    for e in (0x150103a2, 0x150102e1, 0x150103a1):
+        key(e)
+    assert not key(0x15010062) and not key(0x15010061)
+    # HK4. Preset key under a Picture Profile -> warning card, no write
+    pp["value"] = 5
+    n = len(MMAPS)
+    assert not key(0x150102e2) and u32(ST_PPB) == 1 and 0xe44 in caption_rgb() and not writes_since(n)
+    for e in (0x150103a2, 0x150102e1, 0x150103a1):
+        key(e)
+    assert not key(0x15010092) and u32(st + 4) == 0 and not writes_since(n), "d-pad only dismisses"
+    pp["value"] = 0
+    call_thumb(MOD_BASE + off_off, 0)
+    print("FS3D: preset key reopen/close, C2 assign, Fn OFF, stock in MENU, PP warning: OK")
+
+    # MV. Movie-mode OSD emulation: ch53 scans another 640x480 buffer -> mapped and drawn; other geometry logged
+    mu.mem_write(XOSD_PA, b"\x00" * OSD_SIZE)
+    set_ch53(XOSD_PA)
+    arm()
+    assert any(pa == XOSD_PA and pr == 3 for pa, pr in MMAPS), "extra plane mapped RW"
+    assert "osd53_map 23400000" in logs()
+    assert banner_ok(px_count(XOSD_PA)) and px_count(XOSD_PA) == banner_px(), "banner on the scanned plane"
+    assert not key(0x15010062) and px_count(XOSD_PA) == 0, "lock clears it there too"
+    key(0x15010061)
+    call_thumb(MOD_BASE + off_off, 0)
+    set_ch53(0x23500000, lines=360)
+    n = len(MMAPS)
+    arm()
+    assert not any(pa == 0x23500000 for pa, _ in MMAPS[n:]), "640x360 plane: never mapped"
+    assert "osd53_geom 05000167" in logs()
+    assert not key(0x15010062); key(0x15010061)
+    call_thumb(MOD_BASE + off_off, 0)
+    set_ch53(0x22a80000)
+    print("FS3D: movie OSD plane via VPH ch53 drawn when 640x480, logged only otherwise: OK")
 
     print("\nALL DUAL-SIDE UNICORN TESTS PASSED! FilmSims3D.mod + A7 III LIRO 3D LUT hook verified!")
 

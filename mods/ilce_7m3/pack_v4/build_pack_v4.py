@@ -72,6 +72,7 @@ def main() -> None:
     ap.add_argument("--v3", type=Path, required=True, help="v3 USB-to-RAM tester pack directory")
     ap.add_argument("--out", type=Path, required=True, help="output directory (created)")
     ap.add_argument("--mtf", type=Path, help="optional ILCE-7M3 MenuTouchFull.mod to use instead of the v3 one")
+    ap.add_argument("--version", default="v4-usb-ram", help="manifest version label (default v4-usb-ram)")
     a = ap.parse_args()
 
     src_tar = (a.v3 / "MLV2.TAR").read_bytes()
@@ -113,7 +114,7 @@ def main() -> None:
     a.out.mkdir(parents=True, exist_ok=True)
     (a.out / "MLV2.TAR").write_bytes(tar_bytes)
     (a.out / "libJit.so").write_bytes(lj2)
-    manifest = {"target": "ILCE-7M3", "firmware": "4.04", "version": "v4-usb-ram",
+    manifest = {"target": "ILCE-7M3", "firmware": "4.04", "version": a.version,
                 "files": {"MLV2.TAR": {"bytes": len(tar_bytes), "sha256": tsha},
                           "libJit.so": {"bytes": len(lj2), "sha256": sha(lj2)},
                           "core.bin": {"bytes": len(members["core.bin"]), "sha256": CORE_OUT_SHA}}}

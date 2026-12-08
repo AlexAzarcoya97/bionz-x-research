@@ -4,7 +4,7 @@
 
 - **Scope:** The QEMU sony-a6400 board: captured four-core boot, av-cam and CamCore sequencing, CXD90045 DFE/DrvSGC0/SyncSeq/SLVS-EC/RdcW0 sensor front-end, SIO/sub-micro, display/rear panel, Ydet/CamPig, live-view frame, contributor scores, Custom OS handover guards and DMA engines.
 - **Evidence span:** see record index; last reviewed 2026-12-01.
-- **Deep review:** 84 of 1207 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 84 of 1209 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -1279,7 +1279,7 @@ Current knowledge:
 
 - **C2671** `OFFLINE` ILCE-7M3 FW 4.04 EC_REC28_V1 (0x03E7F7E2) and RECORD31_EC_SLOG3 (0x03E7D90C) are u16[96] (192 B) rather than u32[96] (384 B), so a7m3_404.toml stays fail-closed (addresses_known=false) for FilmSimulations while stock_a7m3_404.rs and FilmPost (ilce_7m3_404, WriteStill 0x07E4DD3A 0x603a, EncodeStill 0x07E4DCBC, -mfpu=vfpv3-d16) are wired; cargo test was not run on host. ([E0830](../evidence/0830-ilce-7m3-404-interactive-capture-and-film-sim-target-wiring.md))
 
-## Record index (1207 files)
+## Record index (1209 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -1459,6 +1459,8 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E0828](../evidence/0828-ilce-7rm4a-one-switch-recipe-and-mod-loader-v2.md) | 2026-12-04 | ILCE-7RM4A 1.13 in QEMU: one-switch `RECIPE=ilce_7rm4a`, Mod Loader v2 target `ilce_7rm4a` with a Mods tab in the emulator, and its SD boot companion on cold boot | yes |  |
 | [E0830](../evidence/0830-ilce-7m3-404-interactive-capture-and-film-sim-target-wiring.md) | 2026-12-05 | ILCE-7M3 FW 4.04 Interactive UI Keys, Watchdog/Snapshot Checks, u16 EC Discovery, and FilmPost Target Wiring | yes |  |
 | [E0867](../evidence/0867-ilce-7m3-404-android-ram-loader-colour-folder-exclusion-and-film-sims-3d-err22.md) | 2026-12-07 | ILCE-7M3 4.04 RAM pack v4: an Android USB-to-RAM loader, OFF/ON action labels, one colour mod at a time in a `Color` folder, a shared OSD banner, and Film Sims 3D ERR 22 |  | from the MT_VT_MENU_TAB correction in `mods/menu_touch_full/ILCE7M3_REAL_BODY.md`) gives the same `MLV2.TAR` (`ef8bd30d…`) as the pack in the owner's APK. |
+| [E0868](../evidence/0868-ilce-7m3-404-cine422-address-audit-and-arrivederci-scope.md) | 2026-12-08 | ILCE-7M3 4.04 Cine422 address audit (no defect) and Arrivederci scope (gamma only, by design) |  |  |
+| [E0869](../evidence/0869-ilce-7m3-404-color-mods-movie-osd-picture-profile-preset-key.md) | 2026-12-07 | ILCE-7M3 4.04 colour mods: movie-mode OSD follower, Picture Profile block, and a preset key |  |  |
 | [E1777](../evidence/1777-avcam-compound-imaging-and-lens-correction.md) |  | Compound imaging and lens correction |  | Five earlier lens correction prefixes share the original policy helper at 0x63bdb02c. Shading, chromatic aberration and distortion setters each write one word before calling it. Lens Correction Data writes four. / Manual Lens Correction writes the override word first and its nine byte parameters after the helper returns. The helper writes current distortion, shading and chromatic aberration policy words at context offsets +0x174,… |
 | [E1784](../evidence/1784-avcam-rectangle-and-fill-diagnostics.md) |  | Image rectangle and fill diagnostics |  |  |
 | [E1785](../evidence/1785-avcam-manual-restoration-and-recall.md) |  | Manual restoration and memory-recall settings |  |  |

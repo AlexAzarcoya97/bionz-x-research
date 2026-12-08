@@ -7,7 +7,11 @@
  * - Up / Down    : jump to previous / next Brand Group (Sony, Fuji Sim, Kodak, ...).
  * - Center       : lock chosen recipe & disarm key capture (recipe persists across reboot).
  * - MENU         : disarm key capture & open MENU normally.
- * - Draws the shared a7_banner.h card (brand, n / 77, recipe name) on OSD_A (0x22A80000) & OSD_B (0x22B16000).
+ * - Draws the shared a7_banner.h card (brand, n / 77, recipe name) on OSD_A (0x22A80000) & OSD_B (0x22B16000),
+ *   and on another 640x480 OSD buffer when VPH ch53 scans one (a7_picker_common.h, E0869).
+ * - Preset key (default C1): reopens the carousel from live view while the mod stays ON. In the open carousel
+ *   C1 / C2 / C3 / AEL choose the preset key (the current one closes it, like Center); Trash sets it OFF.
+ * - Picture Profile PP1..PP10 active: nothing is applied, a red card asks for PP Off (E0869).
  */
 #include <stdint.h>
 #include "recipe_lab_data.h"
@@ -41,6 +45,7 @@
 #define OSD_BYTES       (OSD_W * OSD_H * 2u) /* 0x96000 */
 #define OSD_A_PA        0x22a80000u
 #define OSD_B_PA        0x22b16000u
+#include "a7_picker_common.h"
 
 /* Reference addresses in reference_layout_ilce7m3.txt (viewUnified2.so base = 0x1436c000).
  * Every word in vu_api falls inside viewUnified2.so's reference range, so pack_mod_v2.py
@@ -67,6 +72,10 @@ struct vu_api_table {
     uint32_t pint_ctor;         /* +0x1617cd Thumb   ParamInt::ParamInt(int) */
     uint32_t get_model;         /* +0x161951 Thumb   getModelSingleton() */
     uint32_t model_name;        /* +0x63fc55 rodata  "@M00B" */
+    uint32_t bmu_inst;          /* +0x15c808 ARM PLT CmnViewBigModelUtil::getInstance() */
+    uint32_t bmu_view;          /* +0x15ac80 ARM PLT CmnViewBigModelUtil::getRecViewFromDial(bool) */
+    uint32_t bkup_read;         /* +0x159c54 ARM PLT BackupManager::Bkup_Read(int, void*) */
+    uint32_t bkup_attr;         /* +0x158758 ARM PLT BackupManager::Bkup_Read_Setting_Attr(int, int, void*) */
 };
 
 extern const struct vu_api_table rl_vu_api __attribute__((visibility("hidden")));
@@ -86,9 +95,18 @@ struct rl_state {
     uint32_t mode_evt;    /* first 0x11012xxx (dial position) event seen since on(); a different one = dial turned */
     uint32_t evt_n;       /* armed-event trace: distinct IDs logged since on() */
     uint32_t evt_seen[128]; /* armed-event trace: those IDs (each logged once, max EVT_TRACE_MAX) */
+    /* E0869 (appended: the offsets above are used by the Unicorn test) */
+    uint32_t hk;          /* preset key: 0 = default (A7K_DEFAULT), else A7K_* + 1 */
+    uint32_t hk_down;     /* candidate-key presses swallowed whose releases are still due */
+    uint32_t away;        /* A7K_AWAY_* bits while the carousel is closed */
+    uint32_t hk_msg;      /* 1 = caption shows the preset key until the next d-pad press */
+    uint32_t pp_block;    /* 1 = Picture Profile active: warning card, nothing applied */
+    uint32_t pp_raw;      /* last a7_pp_read() value */
+    uint32_t applied;     /* 1 = this ON session changed a camera setting (OFF then restores the factory look) */
+    a7_scan_t scan;       /* VPH ch53 follower */
 };
 
-_Static_assert(sizeof(struct rl_state) <= 576, "rl_state must fit --bss 576 (build script)");
+_Static_assert(sizeof(struct rl_state) <= 768, "rl_state must fit --bss 768 (build script)");
 extern uint8_t __smod_bss[] __attribute__((visibility("hidden")));
 #define RL_STATE ((volatile struct rl_state *)__smod_bss)
 
@@ -305,6 +323,15 @@ static uint32_t apply_recipe(uint32_t idx) {
     return rc;
 }
 
+/* Picture Profile active? Logs the raw read (E0869). Read-only. */
+static int pp_check(volatile struct rl_state *s) {
+    const volatile struct vu_api_table *api = &rl_vu_api;
+    uint32_t raw = a7_pp_read(api->bmu_inst, api->bmu_view, api->bkup_read, api->bkup_attr);
+    s->pp_raw = raw;
+    log_line("pp", raw);
+    return a7_pp_active(raw);
+}
+
 /* ---------------- OSD banner (shared a7_banner.h card) ---------------- */
 
 /* Banner rows of this OSD map still mapped in this process? msync(MS_ASYNC) (144 on ARM EABI) returns
@@ -339,7 +366,26 @@ static int append_uint(char *buf, int n, uint32_t v) {
     return n;
 }
 
+static void paint_all(volatile struct rl_state *s, const a7_banner_t *b) {
+    paint_banner(s->osd_a, b);
+    paint_banner(s->osd_b, b);
+    for (uint32_t i = 0u; i < 2u; i++) paint_banner(a7s_live(&s->scan, i), b);
+}
+
 static void draw_banner(volatile struct rl_state *s) {
+    if (s->pp_block) {
+        /* Fields assigned one by one: a constant initialiser with two string pointers would be emitted
+         * as a relocated .data.rel.ro object. */
+        a7_banner_t w;
+        w.caption = A7PP_MSG_CAP;
+        __asm__("" : "+m"(w));
+        w.name = A7PP_MSG_NAME;
+        w.pos = 0u;
+        w.total = 0u;
+        w.accent = A7B_RED;
+        paint_all(s, &w);
+        return;
+    }
     if (s->idx >= RL_NUM_RECIPES) return;
     const RecipeEntry *r = &RL_RECIPES[s->idx];
     const char *grp = RL_GROUP_NAMES[r->group];
@@ -356,14 +402,19 @@ static void draw_banner(volatile struct rl_state *s) {
     cap[n++] = ' '; cap[n++] = '/'; cap[n++] = ' ';
     n = append_uint(cap, n, RL_NUM_RECIPES);
     cap[n] = '\0';
+    if (s->hk_msg) {
+        const char *h = "PRESET KEY \x04 ";
+        n = 0;
+        for (int i = 0; h[i]; i++) cap[n++] = h[i];
+        n = a7k_name_put(cap, n, a7k_eff(s->hk));
+        cap[n] = '\0';
+    }
     a7_banner_t b = { cap, r->name, s->idx + 1u, RL_NUM_RECIPES, A7B_ORANGE };
-    paint_banner(s->osd_a, &b);
-    paint_banner(s->osd_b, &b);
+    paint_all(s, &b);
 }
 
 static void clear_banner(volatile struct rl_state *s) {
-    paint_banner(s->osd_a, 0);
-    paint_banner(s->osd_b, 0);
+    paint_all(s, 0);
 }
 
 /* Video diagnostics (E0867, read-only): logs every device mapping of this process ("map " + the
@@ -423,11 +474,13 @@ static int banner_intact(uint32_t addr) {
  * d-pad press, locks the current look (same as Enter: banner off, look kept). The armed state crashed the
  * camera in M mode (HANDOFF 4.17); locked never did. */
 #define AUTOLOCK_TICKS 200u
+#define PP_MSG_TICKS   80u   /* the Picture Profile warning stays ~4 s */
 #define EVT_TRACE_MAX 128u
 static void auto_lock(volatile struct rl_state *s, const char *why, uint32_t v) {
     if (!s->armed) return;
     s->armed = 0u;
     s->skip_first_menu = 0u;
+    s->hk_msg = 0u;
     clear_banner(s);
     log_line(why, v);
 }
@@ -442,7 +495,9 @@ static void rl_keeper(void) {
     sc6(175, 0 /* SIG_BLOCK */, (long)all, 0, 8, 0, 0); /* process signals never land on this thread */
     for (;;) {
         while (keeper_should_run(s)) {
-            if (!banner_intact(s->osd_a) || !banner_intact(s->osd_b)) {
+            a7s_poll(&s->scan);
+            if (!banner_intact(s->osd_a) || !banner_intact(s->osd_b) ||
+                !banner_intact(a7s_live(&s->scan, 0)) || !banner_intact(a7s_live(&s->scan, 1))) {
                 draw_banner(s);
                 if (!keeper_should_run(s)) clear_banner(s); /* disarmed while drawing */
             }
@@ -451,6 +506,7 @@ static void rl_keeper(void) {
             if (keeper_should_run(s)) {
                 ++s->idle;
                 if (s->idle % 20u == 0u) log_line("sec", s->idle / 20u);   /* trace timing marker, ~1 s */
+                if (s->pp_block && s->idle >= PP_MSG_TICKS) auto_lock(s, "pp_msg_end", s->pp_raw);
                 if (s->idle >= AUTOLOCK_TICKS) auto_lock(s, "autolock_idle", s->idx);
             }
         }
@@ -462,7 +518,7 @@ static void rl_keeper(void) {
 }
 
 static void keeper_start(volatile struct rl_state *s) {
-    if (!s->osd_a && !s->osd_b) return;
+    if (!s->osd_a && !s->osd_b && !s->scan.xva[0] && !s->scan.xva[1]) return;
     if (!s->kstack) {
         long m = sc6(192, 0, (long)KEEPER_STACK, 3 /* RW */, 0x22 /* PRIVATE|ANON */, -1, 0);
         if (m < 0 && m > -4096) { log_line("keeper_nomem", (uint32_t)(-m)); return; }
@@ -483,6 +539,56 @@ static void keeper_wait(volatile struct rl_state *s) {
 
 /* ---------------- EventManager::push hook & lifecycle ---------------- */
 
+/* Open the carousel from live view (preset key) without touching any setting: OK keeps the recipe as today.
+ * With a Picture Profile active it shows the warning card instead. */
+static void open_picker(volatile struct rl_state *s, uint32_t why) {
+    s->skip_first_menu = 0u;
+    s->idle = 0u;
+    s->mode_evt = 0u;
+    s->away = 0u;
+    s->hk_msg = 0u;
+    find_osd_maps(s);
+    a7s_poll(&s->scan);
+    s->pp_block = (uint32_t)pp_check(s);
+    __sync_synchronize();
+    s->armed = 1u;
+    draw_banner(s);
+    keeper_start(s);
+    log_line(s->pp_block ? "hk_open_pp" : "hk_open", why);
+}
+
+/* Candidate keys (C1/C2/C3/AEL/Fn) while the carousel is open. Returns 1 = swallow. */
+static int picker_key(volatile struct rl_state *s, uint32_t kc, uint32_t id) {
+    if ((kc & 0xfu) == 2u) {                      /* release: ours only if we swallowed its press */
+        if (!s->hk_down) return 0;
+        s->hk_down--;
+        return 1;
+    }
+    if (s->hk_down) {                             /* second id of the same press (C1 pushes two) */
+        if (s->hk_down < 4u) s->hk_down++;
+        return 1;
+    }
+    s->hk_down = 1u;
+    uint32_t k = kc >> 4;
+    if (s->pp_block) { auto_lock(s, "pp_msg_key", id); return 1; }
+    if (k == A7K_FN) {
+        s->hk = A7K_OFF + 1u;
+    } else if (k == a7k_eff(s->hk)) {
+        s->armed = 0u;                            /* the preset key closes the carousel, like Center */
+        s->skip_first_menu = 0u;
+        s->hk_msg = 0u;
+        clear_banner(s);
+        log_line("hk_close", s->idx);
+        return 1;
+    } else {
+        s->hk = k + 1u;
+    }
+    s->hk_msg = 1u;
+    draw_banner(s);
+    log_line("hk_set", a7k_eff(s->hk));
+    return 1;
+}
+
 uint32_t rl_event_push(void *mgr, void *ev, uint32_t notify) {
     volatile struct rl_state *s = RL_STATE;
     if (s->magic == RL_MAGIC && ev) {
@@ -498,11 +604,25 @@ uint32_t rl_event_push(void *mgr, void *ev, uint32_t notify) {
                 log_line("evt", id);
             }
         }
+        uint32_t kc = a7k_decode(id);
+        if (!kc && (id & 0xffff000fu) == 0x15010002u) s->hk_down = 0u;   /* another key: no press pending */
         if (!s->armed) {
             if (s->swallow_enter_rel && id == KEY_ENTER_REL) {
                 s->swallow_enter_rel = 0u;
                 return 0u;
             }
+            if (kc && s->hk_down) {                   /* rest of a press we swallowed */
+                if ((kc & 0xfu) == 2u) s->hk_down--;
+                else if (s->hk_down < 4u) s->hk_down++;
+                return 0u;
+            }
+            uint32_t hk = a7k_eff(s->hk);
+            if (kc == ((hk << 4) | 1u) && hk != A7K_OFF && hk != A7K_FN && !s->away) {
+                s->hk_down = 1u;
+                open_picker(s, id);
+                return 0u;
+            }
+            s->away = a7k_track_away(s->away, id);
             return rl_original_event_push(mgr, ev, notify);
         }
         if ((id & 0xfffff000u) == 0x11012000u) {
@@ -534,41 +654,69 @@ uint32_t rl_event_push(void *mgr, void *ev, uint32_t notify) {
             s->skip_first_menu = 0u;
             s->armed = 0u;
             clear_banner(s);
+            s->away = A7K_AWAY_MENU;                  /* MENU is opening: the preset key acts as stock there */
             log_line("menu_disarm", s->idx);
+            return rl_original_event_push(mgr, ev, notify);
+        }
+        if (kc) {
+            if (picker_key(s, kc, id)) return 0u;
+            return rl_original_event_push(mgr, ev, notify);
+        }
+        if (s->pp_block) {
+            /* Warning card: Center or the d-pad only dismiss it (nothing is applied); any other key press
+             * dismisses it and reaches the camera. */
+            if (id == KEY_ENTER_PRESS || id == KEY_LEFT_PRESS || id == KEY_RIGHT_PRESS ||
+                id == KEY_UP_PRESS || id == KEY_DOWN_PRESS) {
+                auto_lock(s, "pp_msg_key", id);
+                if (id == KEY_ENTER_PRESS) s->swallow_enter_rel = 1u;
+                return 0u;
+            }
+            if ((id & 0xffff000fu) == 0x15010002u) {
+                auto_lock(s, "pp_msg_key", id);
+                s->away = a7k_track_away(0u, id);
+            }
             return rl_original_event_push(mgr, ev, notify);
         }
         if (id == KEY_LEFT_PRESS) {
             s->skip_first_menu = 0u;
+            s->hk_msg = 0u;
             s->idx = (s->idx == 0u) ? (RL_NUM_RECIPES - 1u) : (s->idx - 1u);
             apply_recipe(s->idx);
+            s->applied = 1u;
             draw_banner(s);
             log_line("recipe", s->idx);
             return 0u;
         }
         if (id == KEY_RIGHT_PRESS) {
             s->skip_first_menu = 0u;
+            s->hk_msg = 0u;
             s->idx = (s->idx + 1u >= RL_NUM_RECIPES) ? 0u : (s->idx + 1u);
             apply_recipe(s->idx);
+            s->applied = 1u;
             draw_banner(s);
             log_line("recipe", s->idx);
             return 0u;
         }
         if (id == KEY_UP_PRESS) {
             s->skip_first_menu = 0u;
+            s->hk_msg = 0u;
             uint32_t g = RL_RECIPES[s->idx].group;
             g = (g == 0u) ? (RL_NUM_GROUPS - 1u) : (g - 1u);
             s->idx = RL_GROUP_START[g];
             apply_recipe(s->idx);
+            s->applied = 1u;
             draw_banner(s);
             log_line("group_prev", s->idx);
             return 0u;
         }
         if (id == KEY_DOWN_PRESS) {
             s->skip_first_menu = 0u;
+            s->hk_msg = 0u;
             uint32_t g = RL_RECIPES[s->idx].group;
             g = (g + 1u >= RL_NUM_GROUPS) ? 0u : (g + 1u);
             s->idx = RL_GROUP_START[g];
             apply_recipe(s->idx);
+            s->applied = 1u;
             draw_banner(s);
             log_line("group_next", s->idx);
             return 0u;
@@ -579,6 +727,7 @@ uint32_t rl_event_push(void *mgr, void *ev, uint32_t notify) {
         }
         if (id == KEY_ENTER_PRESS) {
             s->armed = 0u;
+            s->hk_msg = 0u;
             s->swallow_enter_rel = 1u;
             clear_banner(s);
             log_line("lock", s->idx);
@@ -588,8 +737,10 @@ uint32_t rl_event_push(void *mgr, void *ev, uint32_t notify) {
             draw_banner(s);
         }
         if ((id & 0xffff000fu) == 0x15010002u) {
-            /* Any other key press while armed (dials, shutter, REC, other buttons): lock and pass it on. */
+            /* Any other key press while armed (dials, shutter, REC, other buttons): lock and pass it on.
+             * Playback / MENU-like keys leave live view: the preset key acts as stock there. */
             auto_lock(s, "autolock_key", id);
+            s->away = a7k_track_away(0u, id);
         }
     }
     return rl_original_event_push(mgr, ev, notify);
@@ -608,8 +759,12 @@ void rl_life(int on) {
             clear_banner(s);
         }
         /* Back to the camera's factory look on OFF (user choice 2026-12-08): recipe 0 "FACTORY (ST)" =
-         * Standard 0/0/0, Auto WB, Picture Effect Off, DRO Auto. The chosen recipe idx is kept for the next ON. */
-        apply_recipe(0u);
+         * Standard 0/0/0, Auto WB, Picture Effect Off, DRO Auto. The chosen recipe idx is kept for the next ON.
+         * Only when this ON session applied a recipe: a session blocked by a Picture Profile changed nothing,
+         * so OFF must not reset the user's WB / DRO either (E0869). */
+        if (s->applied) apply_recipe(0u);
+        s->applied = 0u;
+        s->hk_down = 0u;
         log_line("rl_off", s->idx);
         return;
     }
@@ -624,11 +779,22 @@ void rl_life(int on) {
     s->idle = 0u;
     s->evt_n = 0u;
     s->mode_evt = 0u;
+    s->hk_down = 0u;
+    s->hk_msg = 0u;
+    s->away = 0u;
     find_osd_maps(s);
     log_line("osd", (s->osd_a & 0xfffff000u) | (s->osd_mapped & 3u)); /* map address; bits 0-1 = own /dev/mem maps */
     log_line("osd_chk", s->osd_a ? (uint32_t)osd_chk(s->osd_a) : 0xffffffffu);
     maps_diag();
-    log_line("apply_rc", apply_recipe(s->idx));
+    a7s_poll(&s->scan);
+    log_line("hk", a7k_eff(s->hk));
+    s->pp_block = (uint32_t)pp_check(s);
+    if (s->pp_block) {
+        log_line("pp_block", s->pp_raw);               /* nothing applied, the setting is not touched */
+    } else {
+        log_line("apply_rc", apply_recipe(s->idx));
+        s->applied = 1u;
+    }
     draw_banner(s);
     __sync_synchronize();
     s->magic = RL_MAGIC;

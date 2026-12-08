@@ -14,14 +14,15 @@ What changes compared with v3:
 ```bash
 python mods/ilce_7m3/color/film_sims_3d/build_film_sims_3d.py
 python mods/ilce_7m3/color/recipe_lab/build_recipe_lab.py
-python mods/ilce_7m3/pack_v4/build_pack_v4.py --v3 <v3 tester pack dir> --out <out dir> [--mtf MenuTouchFull.mod]
+python mods/ilce_7m3/pack_v4/build_pack_v4.py --v3 <v3 tester pack dir> --out <out dir> [--mtf MenuTouchFull.mod] [--version v5-usb-ram]
 ```
 
-The script prints the manifest and the two app pins. With no `--mtf`, the expected pins are:
+The script prints the manifest and the two app pins. The pins below are for the E0869 colour mods (Film Sims 3D
+`da467de1…`, Recipe Lab `aa3d15f5…`) with no `--mtf`; `--version` only changes the label in `manifest.json`:
 
 ```
-PIN_LIBJIT = "2a4ec58318e406669e436431d54e4b5178af51616e6b3a29ef53cccd79057378"
-PIN_MLV2   = "cffd3500fd1dd25d0fd14438c0d820dd71c07e17f57e91a1a008f95096ea425e"
+PIN_LIBJIT = "944d6cfc2d6a13724157ed6bbd4cd4d88e98ec17366bb57e7df2b3a76f713bac"
+PIN_MLV2   = "81941aa6e26cdeb7415b9b588eb6b14daa83383a5f27f6c62ca0a367cd265dea"
 ```
 
 - `--mtf` swaps in a newer ILCE-7M3 `MenuTouchFull.mod` (see `mods/menu_touch_full/ILCE7M3_REAL_BODY.md`).

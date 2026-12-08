@@ -15,6 +15,11 @@
  * - Up / Down    : jump -5 / +5 looks
  * - Center       : lock look & disarm key capture (look stays active in ISP hardware)
  * - MENU         : disarm key capture & open MENU normally
+ * - Preset key (default C1): reopens the carousel from live view while the mod stays ON; in the open carousel
+ *   C1 / C2 / C3 / AEL choose the preset key (the current one closes it), Fn sets it OFF (E0869).
+ * - Picture Profile PP1..PP10 active: no look is applied, a red card asks for PP Off (the looks are calibrated
+ *   for the non-PP colour pipeline and their gamma would replace the PP gamma, E0869).
+ * - The banner also reaches a 640x480 OSD buffer that VPH ch53 scans besides OSD_A/OSD_B (E0869).
  */
 #include <stdint.h>
 #include "zvp_color_shm.h"
@@ -52,6 +57,7 @@
 #define OSD_BYTES           (OSD_W * OSD_H * 2u)
 #define OSD_A_PA            0x22a80000u
 #define OSD_B_PA            0x22b16000u
+#include "a7_picker_common.h"
 
 /* Expected A7 III 4.04 stock VTable signatures (from verified av-cam.bin disassembly) */
 #define A7M3_ORIG_CAP0      0x63b0d455u
@@ -76,9 +82,21 @@ struct fs3d_state {
     uint32_t mode_evt;    /* first 0x11012xxx (dial position) event seen since on(); a different one = dial turned */
     uint32_t evt_n;       /* armed-event trace: distinct IDs logged since on() */
     uint32_t evt_seen[128]; /* armed-event trace: those IDs (each logged once, max EVT_TRACE_MAX) */
+    /* E0869 (appended: the offsets above are used by the Unicorn test) */
+    uint32_t hk;          /* preset key: 0 = default (A7K_DEFAULT), else A7K_* + 1 */
+    uint32_t hk_down;     /* candidate-key presses swallowed whose releases are still due */
+    uint32_t away;        /* A7K_AWAY_* bits while the carousel is closed */
+    uint32_t hk_msg;      /* 1 = caption shows the preset key until the next d-pad press */
+    uint32_t pp_block;    /* 1 = Picture Profile active: warning card, no look applied */
+    uint32_t pp_raw;      /* last a7_pp_read() value */
+    uint32_t applied;     /* 1 = this ON session tried to apply a look (OFF then writes BYPASS) */
+    a7_scan_t scan;       /* VPH ch53 follower */
 };
 
-_Static_assert(sizeof(struct fs3d_state) <= 576, "fs3d_state must fit --bss 576 (build_film_sims_3d.py)");
+_Static_assert(sizeof(struct fs3d_state) <= 768, "fs3d_state must fit --bss 768 (build_film_sims_3d.py)");
+
+struct fs3d_vu_api_table { uint32_t bmu_inst, bmu_view, bkup_read, bkup_attr; };
+extern const struct fs3d_vu_api_table fs3d_vu_api __attribute__((visibility("hidden")));
 extern uint8_t __smod_bss[] __attribute__((visibility("hidden")));
 #define FS3D_STATE ((volatile struct fs3d_state *)__smod_bss)
 
@@ -797,11 +815,29 @@ static int append_uint(char *buf, int n, uint32_t v) {
     return n;
 }
 
+static void paint_all(volatile struct fs3d_state *s, const a7_banner_t *b) {
+    paint_banner(s->osd_a, b);
+    paint_banner(s->osd_b, b);
+    for (uint32_t i = 0u; i < 2u; i++) paint_banner(a7s_live(&s->scan, i), b);
+}
+
 static void draw_banner(volatile struct fs3d_state *s) {
     if (s->idx >= FS3D_TOTAL_SLOTS) return;
-    char cap[48], name[40];
+    char cap[64], name[40];
     int n = 0;
     a7_banner_t b;
+    if (s->pp_block) {
+        /* Picture Profile active (E0869): nothing applied. Fields assigned one by one (no relocated
+         * .data.rel.ro initialiser). */
+        b.caption = A7PP_MSG_CAP;
+        __asm__("" : "+m"(b));
+        b.name = A7PP_MSG_NAME;
+        b.pos = 0u;
+        b.total = 0u;
+        b.accent = A7B_RED;
+        paint_all(s, &b);
+        return;
+    }
     if (s->install_err) {
         /* Hook refused (RTOS RAM in use or foreign vtables): looks are NOT applied. */
         const char *t = "FILM SIMS 3D \x04 ERROR ";
@@ -826,6 +862,13 @@ static void draw_banner(volatile struct fs3d_state *s) {
             for (int i = 0; t[i]; i++) cap[n++] = t[i];
         }
         cap[n] = '\0';
+        if (s->hk_msg) {
+            const char *h = "PRESET KEY \x04 ";
+            n = 0;
+            for (int i = 0; h[i]; i++) cap[n++] = h[i];
+            n = a7k_name_put(cap, n, a7k_eff(s->hk));
+            cap[n] = '\0';
+        }
         const char *nm = k_look[s->idx].name;
         for (n = 0; nm[n] && n < 39; n++) name[n] = nm[n];
         name[n] = '\0';
@@ -835,13 +878,11 @@ static void draw_banner(volatile struct fs3d_state *s) {
     b.caption = cap;
     b.name = name;
     b.total = ZPLOOK_COUNT;
-    paint_banner(s->osd_a, &b);
-    paint_banner(s->osd_b, &b);
+    paint_all(s, &b);
 }
 
 static void clear_banner(volatile struct fs3d_state *s) {
-    paint_banner(s->osd_a, 0);
-    paint_banner(s->osd_b, 0);
+    paint_all(s, 0);
 }
 
 /* Video diagnostics (E0867, read-only): in movie mode the look and the banner did not show on the camera.
@@ -892,6 +933,15 @@ static void hits_diag(void) {
     uint32_t v = 0u;
     if (phys_read(mfd, ZVP_COLOR_SHM_PA + __builtin_offsetof(zvp_color_shm_t, live_hits), &v, 4u) == 0) log_line("hits_live", v);
     if (phys_read(mfd, ZVP_COLOR_SHM_PA + __builtin_offsetof(zvp_color_shm_t, cap_hits), &v, 4u) == 0) log_line("hits_cap", v);
+    /* Which hooked vtable entries ran (bit i = live_thunks[i] / cap_thunks[i] has hits, E0869): in movie
+     * mode this tells whether the movie pipeline uses the hooked CC objects at all. */
+    uint32_t lh[ZVP_COLOR_LIVE_HOOK_CNT], ch[ZVP_COLOR_CAP_HOOK_CNT], lm = 0u, cm = 0u;
+    if (phys_read(mfd, ZVP_COLOR_SHM_PA + __builtin_offsetof(zvp_color_shm_t, live_hook_hits), lh, sizeof(lh)) == 0 &&
+        phys_read(mfd, ZVP_COLOR_SHM_PA + __builtin_offsetof(zvp_color_shm_t, cap_hook_hits), ch, sizeof(ch)) == 0) {
+        for (uint32_t i = 0u; i < ZVP_COLOR_LIVE_HOOK_CNT; i++) if (lh[i]) lm |= 1u << i;
+        for (uint32_t i = 0u; i < ZVP_COLOR_CAP_HOOK_CNT; i++) if (ch[i]) cm |= 1u << i;
+        log_line("hits_mask", (cm << 16) | lm);
+    }
     sc3(6, mfd, 0, 0);
 }
 
@@ -913,11 +963,13 @@ static int banner_intact(uint32_t addr) {
  * d-pad press, locks the current look (same as Enter: banner off, look kept). The armed state crashed the
  * camera in M mode (HANDOFF 4.17); locked never did. */
 #define AUTOLOCK_TICKS 200u
+#define PP_MSG_TICKS   80u   /* the Picture Profile warning stays ~4 s */
 #define EVT_TRACE_MAX 128u
 static void auto_lock(volatile struct fs3d_state *s, const char *why, uint32_t v) {
     if (!s->armed) return;
     s->armed = 0u;
     s->skip_first_menu = 0u;
+    s->hk_msg = 0u;
     clear_banner(s);
     log_line(why, v);
 }
@@ -932,7 +984,9 @@ static void fs3d_keeper(void) {
     sc6(175, 0 /* SIG_BLOCK */, (long)all, 0, 8, 0, 0); /* process signals never land on this thread */
     for (;;) {
         while (keeper_should_run(s)) {
-            if (!banner_intact(s->osd_a) || !banner_intact(s->osd_b)) {
+            a7s_poll(&s->scan);
+            if (!banner_intact(s->osd_a) || !banner_intact(s->osd_b) ||
+                !banner_intact(a7s_live(&s->scan, 0)) || !banner_intact(a7s_live(&s->scan, 1))) {
                 draw_banner(s);
                 if (!keeper_should_run(s)) clear_banner(s); /* disarmed while drawing */
             }
@@ -944,6 +998,7 @@ static void fs3d_keeper(void) {
                     log_line("sec", s->idle / 20u);   /* trace timing marker, ~1 s */
                     if (s->hook_ready && s->idle % 60u == 0u) hits_diag();
                 }
+                if (s->pp_block && s->idle >= PP_MSG_TICKS) auto_lock(s, "pp_msg_end", s->pp_raw);
                 if (s->idle >= AUTOLOCK_TICKS) auto_lock(s, "autolock_idle", s->idx);
             }
         }
@@ -955,7 +1010,7 @@ static void fs3d_keeper(void) {
 }
 
 static void keeper_start(volatile struct fs3d_state *s) {
-    if (!s->osd_a && !s->osd_b) return;
+    if (!s->osd_a && !s->osd_b && !s->scan.xva[0] && !s->scan.xva[1]) return;
     if (!s->kstack) {
         long m = sc6(192, 0, (long)KEEPER_STACK, 3 /* RW */, 0x22 /* PRIVATE|ANON */, -1, 0);
         if (m < 0 && m > -4096) { log_line("keeper_nomem", (uint32_t)(-m)); return; }
@@ -976,6 +1031,65 @@ static void keeper_wait(volatile struct fs3d_state *s) {
 
 /* ---------------- EventManager::push hook & lifecycle ---------------- */
 
+/* Picture Profile active? Logs the raw read (E0869). Read-only. */
+static int pp_check(volatile struct fs3d_state *s) {
+    const volatile struct fs3d_vu_api_table *api = &fs3d_vu_api;
+    uint32_t raw = a7_pp_read(api->bmu_inst, api->bmu_view, api->bkup_read, api->bkup_attr);
+    s->pp_raw = raw;
+    log_line("pp", raw);
+    return a7_pp_active(raw);
+}
+
+/* Open the carousel from live view (preset key) without applying anything: OK keeps the look as today.
+ * With a Picture Profile active it shows the warning card instead. */
+static void open_picker(volatile struct fs3d_state *s, uint32_t why) {
+    s->skip_first_menu = 0u;
+    s->idle = 0u;
+    s->mode_evt = 0u;
+    s->away = 0u;
+    s->hk_msg = 0u;
+    find_osd_maps(s);
+    a7s_poll(&s->scan);
+    s->pp_block = (uint32_t)pp_check(s);
+    __sync_synchronize();
+    s->armed = 1u;
+    draw_banner(s);
+    keeper_start(s);
+    log_line(s->pp_block ? "hk_open_pp" : "hk_open", why);
+}
+
+/* Candidate keys (C1/C2/C3/AEL/Fn) while the carousel is open. Returns 1 = swallow. */
+static uint32_t picker_key(volatile struct fs3d_state *s, uint32_t kc, uint32_t id) {
+    if ((kc & 0xfu) == 2u) {                      /* release: ours only if we swallowed its press */
+        if (!s->hk_down) return 0u;
+        s->hk_down--;
+        return 1u;
+    }
+    if (s->hk_down) {                             /* second id of the same press (C1 pushes two) */
+        if (s->hk_down < 4u) s->hk_down++;
+        return 1u;
+    }
+    s->hk_down = 1u;
+    uint32_t k = kc >> 4;
+    if (s->pp_block) { auto_lock(s, "pp_msg_key", id); return 1u; }
+    if (k == A7K_FN) {
+        s->hk = A7K_OFF + 1u;
+    } else if (k == a7k_eff(s->hk)) {
+        s->armed = 0u;                            /* the preset key closes the carousel, like Center */
+        s->skip_first_menu = 0u;
+        s->hk_msg = 0u;
+        clear_banner(s);
+        log_line("hk_close", s->idx);
+        return 1u;
+    } else {
+        s->hk = k + 1u;
+    }
+    s->hk_msg = 1u;
+    draw_banner(s);
+    log_line("hk_set", a7k_eff(s->hk));
+    return 1u;
+}
+
 /* Key filter, called by fs3d_hook_entry (trampoline .S) from inside EventManager::push at +0x14.
  * Returns 1 to swallow the event (push returns 0 without queueing it), 0 to let push continue. */
 uint32_t fs3d_event_filter(void *ev) {
@@ -993,11 +1107,25 @@ uint32_t fs3d_event_filter(void *ev) {
                 log_line("evt", id);
             }
         }
+        uint32_t kc = a7k_decode(id);
+        if (!kc && (id & 0xffff000fu) == 0x15010002u) s->hk_down = 0u;   /* another key: no press pending */
         if (!s->armed) {
             if (s->swallow_enter_rel && id == KEY_ENTER_REL) {
                 s->swallow_enter_rel = 0u;
                 return 1u;
             }
+            if (kc && s->hk_down) {                   /* rest of a press we swallowed */
+                if ((kc & 0xfu) == 2u) s->hk_down--;
+                else if (s->hk_down < 4u) s->hk_down++;
+                return 1u;
+            }
+            uint32_t hk = a7k_eff(s->hk);
+            if (kc == ((hk << 4) | 1u) && hk != A7K_OFF && hk != A7K_FN && !s->away) {
+                s->hk_down = 1u;
+                open_picker(s, id);
+                return 1u;
+            }
+            s->away = a7k_track_away(s->away, id);
             return 0u;
         }
         if ((id & 0xfffff000u) == 0x11012000u) {
@@ -1029,13 +1157,32 @@ uint32_t fs3d_event_filter(void *ev) {
             s->skip_first_menu = 0u;
             s->armed = 0u;
             clear_banner(s);
+            s->away = A7K_AWAY_MENU;                  /* MENU is opening: the preset key acts as stock there */
             log_line("menu_disarm", s->idx);
+            return 0u;
+        }
+        if (kc) return picker_key(s, kc, id);
+        if (s->pp_block) {
+            /* Warning card: Center or the d-pad only dismiss it (no look applied); any other key press
+             * dismisses it and reaches the camera. */
+            if (id == KEY_ENTER_PRESS || id == KEY_LEFT_PRESS || id == KEY_RIGHT_PRESS ||
+                id == KEY_UP_PRESS || id == KEY_DOWN_PRESS) {
+                auto_lock(s, "pp_msg_key", id);
+                if (id == KEY_ENTER_PRESS) s->swallow_enter_rel = 1u;
+                return 1u;
+            }
+            if ((id & 0xffff000fu) == 0x15010002u) {
+                auto_lock(s, "pp_msg_key", id);
+                s->away = a7k_track_away(0u, id);
+            }
             return 0u;
         }
         if (id == KEY_LEFT_PRESS) {
             s->skip_first_menu = 0u;
             s->idx = (s->idx == 0u) ? (FS3D_TOTAL_SLOTS - 1u) : (s->idx - 1u);
+            s->hk_msg = 0u;
             apply_3d_look(s->idx);
+            s->applied = 1u;
             draw_banner(s);
             log_line("look", s->idx);
             return 1u;
@@ -1043,7 +1190,9 @@ uint32_t fs3d_event_filter(void *ev) {
         if (id == KEY_RIGHT_PRESS) {
             s->skip_first_menu = 0u;
             s->idx = (s->idx + 1u >= FS3D_TOTAL_SLOTS) ? 0u : (s->idx + 1u);
+            s->hk_msg = 0u;
             apply_3d_look(s->idx);
+            s->applied = 1u;
             draw_banner(s);
             log_line("look", s->idx);
             return 1u;
@@ -1051,7 +1200,9 @@ uint32_t fs3d_event_filter(void *ev) {
         if (id == KEY_UP_PRESS) {
             s->skip_first_menu = 0u;
             s->idx = (s->idx >= 5u) ? (s->idx - 5u) : (FS3D_TOTAL_SLOTS - 5u + s->idx);
+            s->hk_msg = 0u;
             apply_3d_look(s->idx);
+            s->applied = 1u;
             draw_banner(s);
             log_line("look_jump", s->idx);
             return 1u;
@@ -1059,7 +1210,9 @@ uint32_t fs3d_event_filter(void *ev) {
         if (id == KEY_DOWN_PRESS) {
             s->skip_first_menu = 0u;
             s->idx = (s->idx + 5u) % FS3D_TOTAL_SLOTS;
+            s->hk_msg = 0u;
             apply_3d_look(s->idx);
+            s->applied = 1u;
             draw_banner(s);
             log_line("look_jump", s->idx);
             return 1u;
@@ -1070,6 +1223,7 @@ uint32_t fs3d_event_filter(void *ev) {
         }
         if (id == KEY_ENTER_PRESS) {
             s->armed = 0u;
+            s->hk_msg = 0u;
             s->swallow_enter_rel = 1u;
             clear_banner(s);
             log_line("lock", s->idx);
@@ -1079,8 +1233,10 @@ uint32_t fs3d_event_filter(void *ev) {
             draw_banner(s);
         }
         if ((id & 0xffff000fu) == 0x15010002u) {
-            /* Any other key press while armed (dials, shutter, REC, other buttons): lock and pass it on. */
+            /* Any other key press while armed (dials, shutter, REC, other buttons): lock and pass it on.
+             * Playback / MENU-like keys leave live view: the preset key acts as stock there. */
             auto_lock(s, "autolock_key", id);
+            s->away = a7k_track_away(0u, id);
         }
     }
     return 0u;
@@ -1135,7 +1291,11 @@ void fs3d_life(int on) {
         uint32_t was_armed = s->armed;
         s->armed = 0u;
         if (s->hook_ready) shm_diag('a');
-        apply_3d_look(0u); /* Clean bypass when toggled OFF in menu */
+        /* Clean bypass when toggled OFF in menu. A session blocked by a Picture Profile never tried to install
+         * the kit: then OFF does not install it either (E0869). */
+        if (s->hook_ready || s->applied) apply_3d_look(0u);
+        s->applied = 0u;
+        s->hk_down = 0u;
         keeper_wait(s);
         if (s->hook_ready) {
             long ts[2] = {0, 300000000L};
@@ -1163,11 +1323,22 @@ void fs3d_life(int on) {
     s->evt_n = 0u;
     s->mode_evt = 0u;
     s->pmap_due = 1u;
+    s->hk_down = 0u;
+    s->hk_msg = 0u;
+    s->away = 0u;
     find_osd_maps(s);
     log_line("osd", (s->osd_a & 0xfffff000u) | (s->osd_mapped & 3u)); /* map address; bits 0-1 = own /dev/mem maps */
     log_line("osd_chk", s->osd_a ? (uint32_t)osd_chk(s->osd_a) : 0xffffffffu);
     maps_diag();
-    apply_3d_look(s->idx);
+    a7s_poll(&s->scan);
+    log_line("hk", a7k_eff(s->hk));
+    s->pp_block = (uint32_t)pp_check(s);
+    if (s->pp_block) {
+        log_line("pp_block", s->pp_raw);    /* no look applied, kit not installed, the setting is not touched */
+    } else {
+        apply_3d_look(s->idx);
+        s->applied = 1u;
+    }
     s->pmap_due = 0u;
     draw_banner(s);
     __sync_synchronize();
