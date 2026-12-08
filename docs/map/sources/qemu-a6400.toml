@@ -828,6 +828,7 @@ records = [
   "E0808",
   "E0810",
   "E0830",
+  "E0866",
   "E2311",
   "E2312",
   "E2313",
@@ -5979,6 +5980,20 @@ entities = ["qemu.a7m3-boot"]
 status = "verified-offline"
 text = "Validated only in Unicorn and QEMU, nothing run on a camera. A self-contained ILCE-7M3 4.04 RAM kit libJit.so (ram_kit_ilce7m3.c) carries the pinned one-shot launcher and the read-only card reader itself, because the 4.04 /tmp/jiritsu/ramdsk exists only inside SET_FIRM: its constructor forks twice, refuses unless uid is 0 and /tmp_bt is not already a mount point, mounts its own tmpfs on /tmp_bt, creates the two kit files there with O_EXCL and executes the launcher, with no other system call (Unicorn). The launcher now locks itself when /etc/ld.so.preload or the /setting manifest differs before and after the install (sd-disabled, the core switches mods off and restores the stock six tabs), so the seventh Mods tab is the only result signal and no result file is written. In QEMU, with an LD_PRELOAD stand-in for the Jiritsu SET_FILE2 load, run155 showed the Mods tab and Hello A7M3 ON/OFF with the state unchanged and a second trigger doing nothing, run156 (writes to /setting during the install) locked to the stock menu, and /dev/nflasha6 kept the same SHA-256 in both runs."
 evidence = ["E0810", "E0808", "E0807", "E0219"]
+
+[[claim]]
+id = "C966"
+entities = ["qemu.a7m3-boot"]
+status = "verified-physical"
+text = "On a real ILCE-7M3 4.04 the card in SLOT 2 is /dev/mmca1 (mmca10p1, 250:11) and raw reads work, so mlv2_card_read.elf built from card_read.c extracts MLV2.TAR from an exFAT card there and an E0811 RAM pack shows the seventh Mods tab. Boots resume a warm-boot image, including right after an owner-confirmed switch-off and battery pull: uptime 33 s and an empty /tmp_bt, but dmesg [LIRO] liro resume (WBI) and Restarting tasks, with bootin.elf, ash and im.elf at the same pids (155, 162, 163) and start ticks (95, 101, 102) as on every boot seen. A persistent /etc/ld.so.preload install completed (INSTALL_DONE, dosfsck clean, LD_PRELOAD test load mapped) but im.elf never mapped the hook; only processes created after a resume loaded it. The E0806/E0681 preload persistence therefore holds only for QEMU cold boots. The body was restored to stock with a two-pass uninstall (camera receipts, owner statements)."
+evidence = ["E0866", "E0811", "E0806", "E0681"]
+
+[[claim]]
+id = "C967"
+entities = ["qemu.a7m3-boot"]
+status = "verified-offline"
+text = "Offline, no camera: the ILCE-7M3 4.04 firmware package carries a complete WBI1 warm-boot image as nflasha5 (617 sections, 129,376,256 B expanded, resume vector 0x124e1c = cxd900x0_cpu_resume_ssboot), and its decoded memory holds task_struct records for bootin.elf, ash and im.elf with pid and tgid 155, 162 and 163, the pids seen on the real body, so the body resumes Sony's factory snapshot. The kernel registers /sys/power/image_mode, image_dev, image_mem and image_drop (image_mode_store 0x6011b4bc and image_drop_store 0x6011c248, the ZV-E10 addresses); image_drop writes the WBI header sector directly, while backup.ko and upm.ko reach only the exported wbi_drop, which the stock command line (warm.mode=2, warm.ignore_drop=1, warm.boot_drop=0, warm.resume_drop=0) turns into a no-op. No stock user-space file names /sys/power/image_* and only swap_prepare.sh names /proc/ssboot (swapfile); im.elf writes warm to /sys/power/state only for off mode 0x27, and nothing is executed again after a resume. A preload loader would therefore need a dropped image (a boot-image write), and is not pursued."
+evidence = ["E0866", "E0799", "E0043"]
 
 [[claim]]
 id = "C7000"
