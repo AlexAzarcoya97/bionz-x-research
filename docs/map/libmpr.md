@@ -4,7 +4,7 @@
 
 - **Scope:** The ILCE-6400 firmware 2.00 libmpr.so shared library as a subject: its build identity and ELF shape, the tracked ten-shard map and its maturity, the dynamic-linking tables and import providers, the OSAL/UIPC, FeaIf/FeaCore and WFS/MprFileIf contracts, the internal function-row grading, the im.elf process lookup scope, and the user-space MP4/tkhd geometry gates and writers. Covers the updater nflasha15 build (40a86215...) and, where a cited record translates it, the captured camera build (bb31351c...). Not covered: libObj.so analysis (see l3-userspace), av-cam.bin or kernel-side behaviour, physical recording outcomes, the encoder implementation itself, and any libmpr.so build other than those two.
 - **Evidence span:** see record index; last reviewed 2026-12-06.
-- **Deep review:** 24 of 24 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 24 of 25 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -76,6 +76,7 @@ Current knowledge:
 - **MPR34** `OFFLINE` All 890 [TAG] strings in libmpr.so with verified .text PC-relative literal-pool LDR xrefs (876 from E2742 plus 14 prior_LOCATED tags with 69 to 1,454 code_refs) decode in Thumb-2 with owning .ARM.exidx/export functions and nearby BL/BLX consumer callsites (53.51 % tag maturity); 108 tags (102 data-reference-only, 6 unverified) remain UNMAPPED. ([E2742](../evidence/2742-libmpr-libobj-tag-string-xrefs.md), [E0875](../evidence/0875-libmpr-imports-tags-and-export-function-census.md))
 - **MPR35** `OFFLINE` Thumb-2 Capstone disassembly of all 3,020 exported C++ symbols in libmpr.so promotes all remaining LOCATED exports to 549 SPEC_READY (265 prior + 171 pure leaf <=12 insns + 113 single-call wrapper <=12 insns) and 2,471 DECOMPILED (67.27 % export maturity), while full-library .ARM.exidx census across 37,576 regions yields 31,933 decoded_body, 2,832 trivial_leaf, 2,759 short_wrapper, and 52 partial_or_large, advancing #libmpr from 30.91 % to 50.09 %. ([E0875](../evidence/0875-libmpr-imports-tags-and-export-function-census.md))
 - **MPR41** `OFFLINE` Strict-bar recalibration (E0886) preserves E0885 Unicorn object-buffer replay (5,647 DECOMPILED / 21,494 LOCATED in linked-internal-object-index.json) and E0875/E0882 xref censuses while restoring SPEC_READY strictly to symbolically proven E2743/E2745/E2749/E2751 items (5/12 ABI, 549/3,020 exports, 1,423/37,576 functions), restoring imports to 3cde4ed8/E2752 (539 DECOMPILED, 47 LOCATED), and grading all 998 [TAG] entries (including .rel.dyn CLI tokens -c/-f/-options) as LOCATED (52.62 % overall). ([E0882](../evidence/0882-libmpr-spec-ready-consolidation-and-m9r-guardrail-ceiling.md), [E0885](../evidence/0885-libmpr-unicorn-object-replay-and-capstone-m9r-ledger.md), [E0886](../evidence/0886-tier1-strict-bar-grade-recalibration.md))
+- **MPR45** `OFFLINE` MoviePlayer::PbStart, ChangePbSpeed and ChangePbPosition call slots +0x20, +0x2C and +0x24 on the object at this+0x30. After those calls return, the wrappers pass selectors 0x102, 0x104 and 0x106 respectively to 0x374AA8 with the MoviePlayer object and two zero arguments. ([E2886](../evidence/2886-movieplayer-command-dispatch.md))
 
 Do not rely on:
 
@@ -371,7 +372,7 @@ Current knowledge:
 - **MPR29** `OFFLINE` In QEMU sony-a6400 with CODEC_LIMITS=1, XAVC S recording writes C0001.MP4 (12,586,585 B, 90 frames, tkhd 1920x1080, avc1 1920x1080) whose video stream bitrate (49,996,805 bps) matches the IMOLA ENC_START target_bps (50,000,000 bps, ratio 0.999936, size_follows_bitrate=true). ILCE-7C 2.03 libmpr.so (1ea528de...) matches M2D GetPictureSize (0x008a45a0), CnvRecQualityMBtoMPR (0x008dfa98), and EncOpen Gates 1-6 (Gate 6 at 0x00375fb0 selecting 0x1610/0x210/0x1520). ([E0865](../evidence/0865-libmpr-tkhd-clip-close-writer-enc-start-trace-and-a7c-m2d.md))
 - **MPR31** `OFFLINE` 5th-body ZV-E10 2.03 libmpr.so (e68436d1...) matches MprLibCore::GetPictureSize (0x008a4678, 15-entry tbb), MprLibCore::EncOpen (0x008a4930, Gates 1-6 with Gate 6 at 0x008a3f6c covering the 20 resolution/rate cases), and mxfIfo_CommonSequence::CnvRecQualityMBtoMPR (0x008dfb70). ([E0867](../evidence/0867-libmpr-zve10-5th-body-m2d-gate6-and-tkhd-caller-trace.md))
 
-## Record index (24 files)
+## Record index (25 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -397,6 +398,7 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E2751](../evidence/2751-libmpr-libobj-linked-internal-row-replay.md) | 2026-11-30 | Linked replay of the internal function rows of libmpr.so and libObj.so | yes |  |
 | [E2752](../evidence/2752-libmpr-im-elf-process-scope-import-providers.md) | 2026-12-03 | libmpr.so in the im.elf process: lookup scope, 18 more import providers, and `plt-rel-plt-abi` to SPEC_READY | yes |  |
 | [E2753](../evidence/2753-libmpr-tail-branch-entry-witnesses.md) | 2026-12-03 | Tail-branch entry witnesses for the unwitnessed internal rows of libmpr.so | yes |  |
+| [E2886](../evidence/2886-movieplayer-command-dispatch.md) | 2026-12-08 | Trace playback start, speed and position dispatch |  |  |
 | [E9568](../evidence/9568-libmpr-mp4-box-writer-chain.md) | 2026-12-06 | libmpr.so mp4lib box-writer chain, fourcc literals and relocation negatives | yes |  |
 | [E9569](../evidence/9569-libmpr-m2ps-resolution-numbering.md) | 2026-12-06 | libmpr.so M2C resolution category mapping and M2PS numbering mode | yes |  |
 | [E9570](../evidence/9570-libmpr-encoder-picture-size-quality-encopen.md) | 2026-12-06 | libmpr.so M2D picture-size table, quality conversion table and EncOpen gates | yes |  |

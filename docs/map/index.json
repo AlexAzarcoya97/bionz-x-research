@@ -4396,7 +4396,8 @@
         "MPR33",
         "MPR34",
         "MPR35",
-        "MPR41"
+        "MPR41",
+        "MPR45"
       ],
       "inactive_claims": [
         "MPR36",
@@ -37205,6 +37206,15 @@
         "status": "verified-offline"
       }
     ],
+    "E2886": [
+      {
+        "area": "libmpr",
+        "kind": "claim",
+        "id": "MPR45",
+        "file": "2886-movieplayer-command-dispatch.md",
+        "status": "verified-offline"
+      }
+    ],
     "E3000": [
       {
         "area": "qemu-a6400",
@@ -59651,6 +59661,9 @@
     ],
     "2880-libmpr-dvd-picture-attributes.md": [
       "imaging-pipeline"
+    ],
+    "2886-movieplayer-command-dispatch.md": [
+      "libmpr"
     ],
     "3000-avcam-dma-coherency-abi-closure.md": [
       "qemu-a6400"
