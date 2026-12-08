@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">A7M3 RAM Loader</string>
+    <string name="overline">A7M3 · RAM Loader</string>
+    <string name="title">Load Mods</string>
+    <string name="rescan">↻</string>
+    <string name="rescan_desc">Rescan USB</string>
+    <string name="model">ILCE-7M3 v4.04</string>
+    <string name="reminder">Bluetooth OFF  •  USB in Mass Storage</string>
+    <string name="btn_load">Load Mods into RAM</string>
+    <string name="btn_continue">Continue Loading</string>
+    <string name="btn_retry">Retry</string>
+    <string name="btn_auth">Authenticating…</string>
+    <string name="btn_wait">Waiting for service mode…</string>
+    <string name="btn_staging">Sending blocks…</string>
+    <string name="btn_done">Mods Active  ✓</string>
+    <string name="blocks_label">Blocks sent</string>
+    <string name="receipt_title">✓  Mods loaded into RAM</string>
+    <string name="receipt_body">Receipt /tmp_bt/mlv2/receipt OK. You can unplug the USB cable now.</string>
+    <string name="receipt_body_none">Upload finished. The camera exposed no receipt; check the Mods tab before going on.</string>
+    <string name="receipt_next">On the camera: MENU › tab 7 (Mods). Pull the battery to return to stock.</string>
+    <string name="error_title">Could not finish</string>
+    <string name="log_show">Show technical log</string>
+    <string name="log_hide">Hide technical log</string>
+    <string name="log_copy">Copy</string>
+    <string name="log_copied">Log copied</string>
+</resources>
