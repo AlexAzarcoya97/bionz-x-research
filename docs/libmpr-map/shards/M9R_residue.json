@@ -3863,13 +3863,17 @@
     },
     {
       "symbol": "ff4_l_vuplay_get_sidx_entry",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2877"
+      ]
     },
     {
       "symbol": "ff4_l_vuplay_get_sidx_num",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2877"
+      ]
     },
     {
       "symbol": "ff4_l_vuplay_get_ssix_num",
@@ -3928,8 +3932,10 @@
     },
     {
       "symbol": "ff4_l_vuplay_search_sidx",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2877"
+      ]
     },
     {
       "symbol": "ff4_l_vuplay_search_ssix_by_index",
