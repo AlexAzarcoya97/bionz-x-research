@@ -10,6 +10,7 @@ av-cam CC 3D LUT and gamma, the Arrivederci/ARRI color work, debayer/PSF/detail 
 evidence_span = "see record index"
 reviewed = "2026-12-01"
 records = [
+  "E2876",
   "E0505",
   "E2870",
   "E1788",
@@ -6510,3 +6511,10 @@ entities = ["img.cc-lut", "img.photographic-matrix-set"]
 status = "verified-offline"
 text = "The registered photographic matrix publisher returns through its original epilogue and writes signed gain-scaled matrices in byte order. Each stock extraction reproduces 421 matrices across 44 valid configurations and 15 matrices across two diagnostics, with matching hook-free controls."
 evidence = ["E2669"]
+
+[[claim]]
+id = "C8164"
+entities = ["img.recording-paths"]
+status = "verified-offline"
+text = "Five recording-side call sites locate three FF4 segment-index imports. The search callers use record+4 and separate status from the output pointer. Six original-code runs after the subsegment count call at 0x7fdbf6 distinguish unsigned less, equal and greater outcomes and a nonzero status exit. The on-disk box fields and recording selection remain open."
+evidence = ["E2876"]
