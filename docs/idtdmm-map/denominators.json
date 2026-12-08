@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "meta": {
+    "idt": {
+      "path": "firmware/extracted_a6400/firmware.tar_unpacked/0700_part_image/dev/nflasha3_unpacked/sabin/idt_cam.bin",
+      "sha256": "d21e2c0b6b87f49f70ccf451781093037db8093b5a378587ec0029a16dcaef92",
+      "size": 176528
+    },
+    "dmm": {
+      "path": "firmware/extracted_a6400/firmware.tar_unpacked/0800_appli/setting/DmmConfig.bin",
+      "sha256": "3e68b4f482ba24fceea1b572c8e2c5ee132f3fdd93ade64e634df47448bd3abd",
+      "size": 77108
+    },
+    "avcam": {
+      "path": "artifacts/analysis/avcam-map/avcam_map.sqlite",
+      "sha256": "90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e",
+      "size": 16674456,
+      "schema_version": 1
+    }
+  },
+  "idt": {
+    "file_size": 176528,
+    "declared_size": 176528,
+    "directory_offset": 176256,
+    "directory_entries": 68,
+    "directory_used": 37,
+    "first_section": 2432,
+    "last_section": 171520
+  },
+  "dmm": {
+    "file_size": 77108,
+    "unit_table_offset": 66780,
+    "extent_headers": 368,
+    "unit_rows": 592,
+    "unit_extent_refs": 793,
+    "multi_extent_units": 47,
+    "rules_per_extent_header": 64,
+    "trailer_bytes": 44,
+    "trailer_sha256": "18afc9e26944d3e6ef8f8c2be72a7020706761bd427896308d21313782fa1029"
+  },
+  "avcam": {
+    "schema_version": 1,
+    "functions": 58144,
+    "commands": 285,
+    "tags": 748,
+    "mmio_pages": 1385,
+    "strings": 21046
+  }
+}

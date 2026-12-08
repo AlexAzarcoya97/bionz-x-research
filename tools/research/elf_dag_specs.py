@@ -455,7 +455,8 @@ def apply_exports(records: list[dict], map_dir: Path, database: Path) -> dict[st
         for item in shard["exports"]:
             states_at[item["vaddr"]].add(item["state"])
         all_located = sum(1 for states in states_at.values() if states == {"LOCATED"})
-        settled = shard["functions"]["located"] == all_located
+        settled = shard["functions"]["located"] == (
+            all_located + specs.entry_witness_rows(map_dir)[domain])   # E2757 internal rows
         moved_items, moved_addresses = 0, set()
         for item in shard["exports"]:
             record = by_address.get(item["vaddr"])

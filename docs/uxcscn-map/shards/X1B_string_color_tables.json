@@ -1,0 +1,687 @@
+{
+  "schema_version": 1,
+  "shard": "X1B_string_color_tables",
+  "title": "String, color, font-language, and style resource tables",
+  "phase": 1,
+  "summary": "All 34 `string_*.uxc` UTF-8 localization tables (`0x1e` namespace), `color_cmn.uxc` (`0x3a` RGBA8888), `lang_cmn.uxc` (`0x36` font names), and `style_cmn.uxc` (`0x26` text/widget styles).",
+  "owner": "unassigned",
+  "status": "UNMAPPED",
+  "questions": [
+    "What are the remaining fields of the 36-byte `style_cmn.uxc` records beyond `res_id`, `0x08`, and foreground RGBA8888?",
+    "Why does `string_canadianfrench.uxc` use `table_mode=0` while the other 33 `string_*.uxc` files use `table_mode=3`?"
+  ],
+  "deliverable": "Complete record schemas for `0x1e`, `0x3a`, `0x36`, and `0x26` resource tables.",
+  "scope": {
+    "containers": 37,
+    "anchors": 0
+  },
+  "items": {
+    "containers": [
+      {
+        "name": "color_cmn.uxc",
+        "size": 312,
+        "sha256": "0bcce3983df45ac38e888f556e4f359c06e51ff8550e5e69b239d7b486dc485b",
+        "magic": "uxc\\x07",
+        "table_mode": 0,
+        "resource_file_id": "0x004a",
+        "entry_count": 35,
+        "valid_entries": 28,
+        "first_res_id": "0x3a094000",
+        "state": "DECOMPILED",
+        "evidence": [
+          "E0857",
+          "map:uxcscn#UXC04"
+        ],
+        "note": "8-byte (u32 res_id 0x3a094000|idx, u32 rgba8888) record structure decoded."
+      },
+      {
+        "name": "lang_cmn.uxc",
+        "size": 1048,
+        "sha256": "29d40af5c87960629f08addfa2d0f80d0a27490a52672848a5a622f183019337",
+        "magic": "uxc\\x07",
+        "table_mode": 0,
+        "resource_file_id": "0x0033",
+        "entry_count": 47,
+        "valid_entries": 47,
+        "first_res_id": "0x36066000",
+        "state": "DECOMPILED",
+        "evidence": [
+          "E0857",
+          "map:uxcscn#UXC04"
+        ],
+        "note": "(u32 res_id 0x36066000|idx, NUL-terminated ASCII font name) record structure decoded."
+      },
+      {
+        "name": "string_arabic.uxc",
+        "size": 533952,
+        "sha256": "c08b35314d725c88ce8d9b1499fb874715b7f0079a6118706b6c392e96801f85",
+        "magic": "uxc\\x07",
+        "table_mode": 3,
+        "resource_file_id": "0x0027",
+        "entry_count": 7778,
+        "valid_entries": 7216,
+        "first_res_id": "0x1e04e000",
+        "state": "LOCATED",
+        "evidence": [
+          "E0513",
+          "E0857",
+          "index:uxcscn_map"
+        ],
+        "note": "String table header and offset table verified; UTF-8 records match string_english.uxc."
+      },
+      {
+        "name": "string_brazilianportuguese.uxc",
+        "size": 401152,
+        "sha256": "a9f98a4f49f4af0eec3c5658d081bc7d1f01bc32cfd8c3e7fd687346e9133305",
+        "magic": "uxc\\x07",
+        "table_mode": 3,
+        "resource_file_id": "0x0027",
+        "entry_count": 7778,
+        "valid_entries": 7216,
+        "first_res_id": "0x1e04e000",
+        "state": "LOCATED",
+        "evidence": [
+          "E0513",
+          "E0857",
+          "index:uxcscn_map"
+        ],
+        "note": "String table header and offset table verified; UTF-8 records match string_english.uxc."
+      },
+      {
+        "name": "string_bulgarian.uxc",
+        "size": 610544,
+        "sha256": "2c257b07c4bef371e34013f59cabf5e7efc4673a10679f5ed3e926dd405bef3a",
+        "magic": "uxc\\x07",
+        "table_mode": 3,
+        "resource_file_id": "0x0027",
+        "entry_count": 7778,
+        "valid_entries": 7216,
+        "first_res_id": "0x1e04e000",
+        "state": "LOCATED",
+        "evidence": [
+          "E0513",
+          "E0857",
+          "index:uxcscn_map"
+        ],
+        "note": "String table header and offset table verified; UTF-8 records match string_english.uxc."
+      },
+      {
+        "name": "string_canadianfrench.uxc",
+        "size": 269932,
+        "sha256": "8b7e0d22b7caadc7b628af119532a5ed88d16266867b83769e0aea7b6ddfa3d9",
+        "magic": "uxc\\x07",
+        "table_mode": 0,
+        "resource_file_id": "0x0027",
+        "entry_count": 7778,
+        "valid_entries": 7216,
+        "first_res_id": "0x1e04e000",
+        "state": "LOCATED",
+        "evidence": [
+          "E0513",
+          "E0857",
+          "index:uxcscn_map"
+        ],
+        "note": "String table header and offset table verified; UTF-8 records match string_english.uxc."
+      },
+      {
+        "name": "string_croatian.uxc",
+        "size": 385540,
+        "sha256": "5b9810ddc3b37d8df32707ae63ad24d7b1a229655dd0240f9b3503c1bc149b01",
+        "magic": "uxc\\x07",
+        "table_mode": 3,
+        "resource_file_id": "0x0027",
+        "entry_count": 7778,
+        "valid_entries": 7216,
+        "first_res_id": "0x1e04e000",
+        "state": "LOCATED",
+        "evidence": [
+          "E0513",
+          "E0857",
+          "index:uxcscn_map"
+        ],
+        "note": "String table header and offset table verified; UTF-8 records match string_english.uxc."
+      },
+      {
+        "name": "string_czech.uxc",
+        "size": 399708,
+        "sha256": "0934ccb5c65ceb145d2263d4de045205c1bb3bd7d0a4d24c25380dd72ce5e381",
+        "magic": "uxc\\x07",
+        "table_mode": 3,
+        "resource_file_id": "0x0027",
+        "entry_count": 7778,
+        "valid_entries": 7216,
+        "first_res_id": "0x1e04e000",
+        "state": "LOCATED",
+        "evidence": [
+          "E0513",
+          "E0857",
+          "index:uxcscn_map"
+        ],
+        "note": "String table header and offset table verified; UTF-8 records match string_english.uxc."
+      },
+      {
+        "name": "string_danish.uxc",
+        "size": 381124,
+        "sha256": "9ce9db718a0f5a23e967234542b21c56c0fb100d8c758ae12784bdcfb322f9be",
+        "magic": "uxc\\x07",
+        "table_mode": 3,
+        "resource_file_id": "0x0027",
+        "entry_count": 7778,
+        "valid_entries": 7216,
+        "first_res_id": "0x1e04e000",
+        "state": "LOCATED",
+        "evidence": [
+          "E0513",
+          "E0857",
+          "index:uxcscn_map"
+        ],
+        "note": "String table header and offset table verified; UTF-8 records match string_english.uxc."
+      },
+      {
+        "name": "string_dutch.uxc",
+        "size": 398324,
+        "sha256": "b0a14fdf2be409a0270682dd022cadb871f8d9d6eb3af071f6635af0f0394ea0",
+        "magic": "uxc\\x07",
+        "table_mode": 3,
+        "resource_file_id": "0x0027",
+        "entry_count": 7778,
+        "valid_entries": 7216,
+        "first_res_id": "0x1e04e000",
+        "state": "LOCATED",
+        "evidence": [
+          "E0513",
+          "E0857",
+          "index:uxcscn_map"
+        ],
+        "note": "String table header and offset table verified; UTF-8 records match string_english.uxc."
+      },
+      {
+        "name": "string_english.uxc",
+        "size": 375160,
+        "sha256": "b62c58521eca7b0443c5e570aaf8554ae5b05d94f46940dce7d9bc01a94b2921",
+        "magic": "uxc\\x07",
+        "table_mode": 3,
+        "resource_file_id": "0x0027",
+        "entry_count": 7778,
+        "valid_entries": 7216,
+        "first_res_id": "0x1e04e000",
+        "state": "DECOMPILED",
+        "evidence": [
+          "E0513",
+          "E0857",
+          "map:uxcscn#UXC03"
+        ],
+        "note": "Mode-3 offset table and (u32 res_id, UTF-8 NUL-terminated string) schema verified against CautionConfig.so."
+      },
+      {
+        "name": "string_finnish.uxc",
+        "size": 378036,
+        "sha256": "e4fccec82dc8adfc894a82709f013bc74e9cc0ca6e3d6dfb9f0cbca9083bb980",
+        "magic": "uxc\\x07",
+        "table_mode": 3,
+        "resource_file_id": "0x0027",
+        "entry_count": 7778,
+        "valid_entries": 7216,
+        "first_res_id": "0x1e04e000",
+        "state": "LOCATED",
+        "evidence": [
+          "E0513",
+          "E0857",
+          "index:uxcscn_map"
+        ],
+        "note": "String table header and offset table verified; UTF-8 records match string_english.uxc."
+      },
+      {
+        "name": "string_french.uxc",
+        "size": 428312,
+        "sha256": "3f8c2b94c20e6866cd025df81d30579a02039d6835e09f22708521041e3491fd",
+        "magic": "uxc\\x07",
+        "table_mode": 3,
+        "resource_file_id": "0x0027",
+        "entry_count": 7778,
+        "valid_entries": 7216,
+        "first_res_id": "0x1e04e000",
+        "state": "LOCATED",
+        "evidence": [
+          "E0513",
+          "E0857",
+          "index:uxcscn_map"
+        ],
+        "note": "String table header and offset table verified; UTF-8 records match string_english.uxc."
+      },
+      {
+        "name": "string_german.uxc",
+        "size": 407836,
+        "sha256": "1c182f2d4210ea31f6ba13cec60c4b08ffca4c84f20f2613f603254458784922",
+        "magic": "uxc\\x07",
+        "table_mode": 3,
+        "resource_file_id": "0x0027",
+        "entry_count": 7778,
+        "valid_entries": 7216,
+        "first_res_id": "0x1e04e000",
+        "state": "LOCATED",
+        "evidence": [
+          "E0513",
+          "E0857",
+          "index:uxcscn_map"
+        ],
+        "note": "String table header and offset table verified; UTF-8 records match string_english.uxc."
+      },
+      {
+        "name": "string_greek.uxc",
+        "size": 658084,
+        "sha256": "fb958ddb936e599ab8b4f956d3b0d27856d8ec4cf2bcb2931b611eee61cacbc1",
+        "magic": "uxc\\x07",
+        "table_mode": 3,
+        "resource_file_id": "0x0027",
+        "entry_count": 7778,
+        "valid_entries": 7216,
+        "first_res_id": "0x1e04e000",
+        "state": "LOCATED",
+        "evidence": [
+          "E0513",
+          "E0857",
+          "index:uxcscn_map"
+        ],
+        "note": "String table header and offset table verified; UTF-8 records match string_english.uxc."
+      },
+      {
+        "name": "string_hindi.uxc",
+        "size": 807608,
+        "sha256": "0f666f09e5f6b9c390b44377a82a510e3e18392ae57cb2a9c9ebd89a8240ce67",
+        "magic": "uxc\\x07",
+        "table_mode": 3,
+        "resource_file_id": "0x0027",
+        "entry_count": 7778,
+        "valid_entries": 7216,
+        "first_res_id": "0x1e04e000",
+        "state": "LOCATED",
+        "evidence": [
+          "E0513",
+          "E0857",
+          "index:uxcscn_map"
+        ],
+        "note": "String table header and offset table verified; UTF-8 records match string_english.uxc."
+      },
+      {
+        "name": "string_hungarian.uxc",
+        "size": 416416,
+        "sha256": "33e071e5005f2196dacb65c67aadff4835056c5351734c446d86db3d655d4824",
+        "magic": "uxc\\x07",
+        "table_mode": 3,
+        "resource_file_id": "0x0027",
+        "entry_count": 7778,
+        "valid_entries": 7216,
+        "first_res_id": "0x1e04e000",
+        "state": "LOCATED",
+        "evidence": [
+          "E0513",
+          "E0857",
+          "index:uxcscn_map"
+        ],
+        "note": "String table header and offset table verified; UTF-8 records match string_english.uxc."
+      },
+      {
+        "name": "string_indonesia.uxc",
+        "size": 378332,
+        "sha256": "1f1283c518f295c4480cde5f66656b7d7896f2352dd09bdfb9b05b03bf95cc34",
+        "magic": "uxc\\x07",
+        "table_mode": 3,
+        "resource_file_id": "0x0027",
+        "entry_count": 7778,
+        "valid_entries": 7216,
+        "first_res_id": "0x1e04e000",
+        "state": "LOCATED",
+        "evidence": [
+          "E0513",
+          "E0857",
+          "index:uxcscn_map"
+        ],
+        "note": "String table header and offset table verified; UTF-8 records match string_english.uxc."
+      },
+      {
+        "name": "string_italian.uxc",
+        "size": 421400,
+        "sha256": "830a74aad5c7e2703e7545ef72115a7587ee0cb32804042baf99ffcccd8f2d48",
+        "magic": "uxc\\x07",
+        "table_mode": 3,
+        "resource_file_id": "0x0027",
+        "entry_count": 7778,
+        "valid_entries": 7216,
+        "first_res_id": "0x1e04e000",
+        "state": "LOCATED",
+        "evidence": [
+          "E0513",
+          "E0857",
+          "index:uxcscn_map"
+        ],
+        "note": "String table header and offset table verified; UTF-8 records match string_english.uxc."
+      },
+      {
+        "name": "string_japanese.uxc",
+        "size": 458868,
+        "sha256": "d8f785aa820d575a8c4e8428f773fe9e538c05ef37cbfa1594435fc2f9a8fe8f",
+        "magic": "uxc\\x07",
+        "table_mode": 3,
+        "resource_file_id": "0x0027",
+        "entry_count": 7778,
+        "valid_entries": 7216,
+        "first_res_id": "0x1e04e000",
+        "state": "LOCATED",
+        "evidence": [
+          "E0513",
+          "E0857",
+          "index:uxcscn_map"
+        ],
+        "note": "String table header and offset table verified; UTF-8 records match string_english.uxc."
+      },
+      {
+        "name": "string_korean.uxc",
+        "size": 421876,
+        "sha256": "048853bb52b8177974f2f250611ee341b9f308437928a67149a5a4c2044e194b",
+        "magic": "uxc\\x07",
+        "table_mode": 3,
+        "resource_file_id": "0x0027",
+        "entry_count": 7778,
+        "valid_entries": 7216,
+        "first_res_id": "0x1e04e000",
+        "state": "LOCATED",
+        "evidence": [
+          "E0513",
+          "E0857",
+          "index:uxcscn_map"
+        ],
+        "note": "String table header and offset table verified; UTF-8 records match string_english.uxc."
+      },
+      {
+        "name": "string_malay.uxc",
+        "size": 375824,
+        "sha256": "08975cf27ba9323503948461e6b5dd9dae6b201cb702cd0909dee51da102bc26",
+        "magic": "uxc\\x07",
+        "table_mode": 3,
+        "resource_file_id": "0x0027",
+        "entry_count": 7778,
+        "valid_entries": 7216,
+        "first_res_id": "0x1e04e000",
+        "state": "LOCATED",
+        "evidence": [
+          "E0513",
+          "E0857",
+          "index:uxcscn_map"
+        ],
+        "note": "String table header and offset table verified; UTF-8 records match string_english.uxc."
+      },
+      {
+        "name": "string_norwegian.uxc",
+        "size": 371516,
+        "sha256": "cacc59a01167d1747e791eb5f84402b99a9c1c0aec46987cdf0837413bf59ce4",
+        "magic": "uxc\\x07",
+        "table_mode": 3,
+        "resource_file_id": "0x0027",
+        "entry_count": 7778,
+        "valid_entries": 7216,
+        "first_res_id": "0x1e04e000",
+        "state": "LOCATED",
+        "evidence": [
+          "E0513",
+          "E0857",
+          "index:uxcscn_map"
+        ],
+        "note": "String table header and offset table verified; UTF-8 records match string_english.uxc."
+      },
+      {
+        "name": "string_persian.uxc",
+        "size": 579200,
+        "sha256": "d50068cf1aadb7eeefdb5ab0ffd8502955104cfea6bf7639d8d5087c7c28f32b",
+        "magic": "uxc\\x07",
+        "table_mode": 3,
+        "resource_file_id": "0x0027",
+        "entry_count": 7778,
+        "valid_entries": 7216,
+        "first_res_id": "0x1e04e000",
+        "state": "LOCATED",
+        "evidence": [
+          "E0513",
+          "E0857",
+          "index:uxcscn_map"
+        ],
+        "note": "String table header and offset table verified; UTF-8 records match string_english.uxc."
+      },
+      {
+        "name": "string_polish.uxc",
+        "size": 401304,
+        "sha256": "cb7666ac19ef8cdd65e0c076b33976fd6a55c1befaa8086b4e1d93102032fead",
+        "magic": "uxc\\x07",
+        "table_mode": 3,
+        "resource_file_id": "0x0027",
+        "entry_count": 7778,
+        "valid_entries": 7216,
+        "first_res_id": "0x1e04e000",
+        "state": "LOCATED",
+        "evidence": [
+          "E0513",
+          "E0857",
+          "index:uxcscn_map"
+        ],
+        "note": "String table header and offset table verified; UTF-8 records match string_english.uxc."
+      },
+      {
+        "name": "string_portuguese.uxc",
+        "size": 396516,
+        "sha256": "a388efcbc0b016b732508d04b7de923a60e57d1e2fe3fb8c0b3a035874f2f2bc",
+        "magic": "uxc\\x07",
+        "table_mode": 3,
+        "resource_file_id": "0x0027",
+        "entry_count": 7778,
+        "valid_entries": 7216,
+        "first_res_id": "0x1e04e000",
+        "state": "LOCATED",
+        "evidence": [
+          "E0513",
+          "E0857",
+          "index:uxcscn_map"
+        ],
+        "note": "String table header and offset table verified; UTF-8 records match string_english.uxc."
+      },
+      {
+        "name": "string_romanian.uxc",
+        "size": 415932,
+        "sha256": "9c3aff602185ef83ed8995e349c4f119dc22c02e90b98235cc4e2f4f2dd8e856",
+        "magic": "uxc\\x07",
+        "table_mode": 3,
+        "resource_file_id": "0x0027",
+        "entry_count": 7778,
+        "valid_entries": 7216,
+        "first_res_id": "0x1e04e000",
+        "state": "LOCATED",
+        "evidence": [
+          "E0513",
+          "E0857",
+          "index:uxcscn_map"
+        ],
+        "note": "String table header and offset table verified; UTF-8 records match string_english.uxc."
+      },
+      {
+        "name": "string_russian.uxc",
+        "size": 627620,
+        "sha256": "01d88edfcae92196f4b2c9c2d6f5cd24f89c6b40807269c6669ffd836de44238",
+        "magic": "uxc\\x07",
+        "table_mode": 3,
+        "resource_file_id": "0x0027",
+        "entry_count": 7778,
+        "valid_entries": 7216,
+        "first_res_id": "0x1e04e000",
+        "state": "LOCATED",
+        "evidence": [
+          "E0513",
+          "E0857",
+          "index:uxcscn_map"
+        ],
+        "note": "String table header and offset table verified; UTF-8 records match string_english.uxc."
+      },
+      {
+        "name": "string_simplifiedchinese.uxc",
+        "size": 324304,
+        "sha256": "0931a19be4aa598db6169c0cf9fd165981c1d0a7c4e13d6da4a8215cdc63b8d5",
+        "magic": "uxc\\x07",
+        "table_mode": 3,
+        "resource_file_id": "0x0027",
+        "entry_count": 7778,
+        "valid_entries": 7216,
+        "first_res_id": "0x1e04e000",
+        "state": "LOCATED",
+        "evidence": [
+          "E0513",
+          "E0857",
+          "index:uxcscn_map"
+        ],
+        "note": "String table header and offset table verified; UTF-8 records match string_english.uxc."
+      },
+      {
+        "name": "string_spanish.uxc",
+        "size": 408792,
+        "sha256": "1650bb36a60a68e3a4af138a9b5f7007c6085f75311a0fee152299e8638ea2df",
+        "magic": "uxc\\x07",
+        "table_mode": 3,
+        "resource_file_id": "0x0027",
+        "entry_count": 7778,
+        "valid_entries": 7216,
+        "first_res_id": "0x1e04e000",
+        "state": "LOCATED",
+        "evidence": [
+          "E0513",
+          "E0857",
+          "index:uxcscn_map"
+        ],
+        "note": "String table header and offset table verified; UTF-8 records match string_english.uxc."
+      },
+      {
+        "name": "string_swedish.uxc",
+        "size": 375136,
+        "sha256": "e366cdeab44bed22cb06cccf6f8dd4b011aa4b0c0e03ad2b3ce257b79500bc06",
+        "magic": "uxc\\x07",
+        "table_mode": 3,
+        "resource_file_id": "0x0027",
+        "entry_count": 7778,
+        "valid_entries": 7216,
+        "first_res_id": "0x1e04e000",
+        "state": "LOCATED",
+        "evidence": [
+          "E0513",
+          "E0857",
+          "index:uxcscn_map"
+        ],
+        "note": "String table header and offset table verified; UTF-8 records match string_english.uxc."
+      },
+      {
+        "name": "string_thai.uxc",
+        "size": 776316,
+        "sha256": "8be748b25c20bc3d7d65da83acd8e5e11cb01e3c5b987bdb5d0018e364a0765a",
+        "magic": "uxc\\x07",
+        "table_mode": 3,
+        "resource_file_id": "0x0027",
+        "entry_count": 7778,
+        "valid_entries": 7216,
+        "first_res_id": "0x1e04e000",
+        "state": "LOCATED",
+        "evidence": [
+          "E0513",
+          "E0857",
+          "index:uxcscn_map"
+        ],
+        "note": "String table header and offset table verified; UTF-8 records match string_english.uxc."
+      },
+      {
+        "name": "string_traditionalchinese.uxc",
+        "size": 326568,
+        "sha256": "37853dfafc51305600d26815a0bd9f5c0a9a784d4629b1ed9af73ab7b2b0640b",
+        "magic": "uxc\\x07",
+        "table_mode": 3,
+        "resource_file_id": "0x0027",
+        "entry_count": 7778,
+        "valid_entries": 7216,
+        "first_res_id": "0x1e04e000",
+        "state": "LOCATED",
+        "evidence": [
+          "E0513",
+          "E0857",
+          "index:uxcscn_map"
+        ],
+        "note": "String table header and offset table verified; UTF-8 records match string_english.uxc."
+      },
+      {
+        "name": "string_turkish.uxc",
+        "size": 391540,
+        "sha256": "f74ff1e076d16423f3e9037f89480e6c7b6801c9ebac2e6207c9e309e131da0e",
+        "magic": "uxc\\x07",
+        "table_mode": 3,
+        "resource_file_id": "0x0027",
+        "entry_count": 7778,
+        "valid_entries": 7216,
+        "first_res_id": "0x1e04e000",
+        "state": "LOCATED",
+        "evidence": [
+          "E0513",
+          "E0857",
+          "index:uxcscn_map"
+        ],
+        "note": "String table header and offset table verified; UTF-8 records match string_english.uxc."
+      },
+      {
+        "name": "string_ukrainian.uxc",
+        "size": 624996,
+        "sha256": "b5637ef5c075645db366e08d40d31849e28504cb1264e99846efe440e1e7093e",
+        "magic": "uxc\\x07",
+        "table_mode": 3,
+        "resource_file_id": "0x0027",
+        "entry_count": 7778,
+        "valid_entries": 7216,
+        "first_res_id": "0x1e04e000",
+        "state": "LOCATED",
+        "evidence": [
+          "E0513",
+          "E0857",
+          "index:uxcscn_map"
+        ],
+        "note": "String table header and offset table verified; UTF-8 records match string_english.uxc."
+      },
+      {
+        "name": "string_vietnamese.uxc",
+        "size": 455664,
+        "sha256": "3ced27d4b0ff4fd3ae8d3b60e432d2b061cd4a78c068f797c1615d3c800b3a0c",
+        "magic": "uxc\\x07",
+        "table_mode": 3,
+        "resource_file_id": "0x0027",
+        "entry_count": 7778,
+        "valid_entries": 7216,
+        "first_res_id": "0x1e04e000",
+        "state": "LOCATED",
+        "evidence": [
+          "E0513",
+          "E0857",
+          "index:uxcscn_map"
+        ],
+        "note": "String table header and offset table verified; UTF-8 records match string_english.uxc."
+      },
+      {
+        "name": "style_cmn.uxc",
+        "size": 1864,
+        "sha256": "23cd955b043de1ac5717ba110f6f8c98e8e69e046b625cbdfe6d9a9ae6069f32",
+        "magic": "uxc\\x07",
+        "table_mode": 0,
+        "resource_file_id": "0x003d",
+        "entry_count": 59,
+        "valid_entries": 59,
+        "first_res_id": "0x2607a000",
+        "state": "LOCATED",
+        "evidence": [
+          "E0857",
+          "map:uxcscn#UXC04"
+        ],
+        "note": "36-byte style records with 0x2607a000|idx and RGBA8888 color located; remaining style fields unverified."
+      }
+    ],
+    "anchors": []
+  },
+  "notes": []
+}

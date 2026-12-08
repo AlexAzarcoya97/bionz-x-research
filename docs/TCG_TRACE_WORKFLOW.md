@@ -4,7 +4,7 @@ Use this four-pillar workflow instead of iterative cold-boot trial-and-error, ha
 
 ## 1. QEMU Snapshot / Instant-Resume (`savevm` / `loadvm`)
 
-Every `sony-a6400` peripheral device model implements deterministic `VMStateDescription` serialization. Capture booted machine + device state once, then iterate in `< 1-2 s`:
+Every `sony-a6400` peripheral device model implements deterministic `VMStateDescription` serialization. Capture booted machine + device state once (supporting `--env KEY=VAL` overrides and `--wait-for-log` for packaged boots on macOS and WSL2), then iterate in `< 1-2 s`:
 
 - **Capture a snapshot bundle (WSL2):**
   ```bash
@@ -28,7 +28,7 @@ Every `sony-a6400` peripheral device model implements deterministic `VMStateDesc
 
 ## 2. Tier-1 SQLite Index & Tier-2 Persistent WSL2 Headless Ghidra (`symbol_index`)
 
-Static lookups use an indexed WAL SQLite database (default `/home/administrator/a6400-ghidra-index/symbol_index.sqlite3`) and a resident `systemd --user` Headless Ghidra RPC daemon (`tools/research/ghidra/PersistentSymbolDaemon.java`, loopback `127.0.0.1:47640`):
+Static lookups use an indexed WAL SQLite database (default `artifacts/cache/symbol-index/symbol_index.sqlite3` on macOS/Windows, `/home/administrator/a6400-ghidra-index/symbol_index.sqlite3` on Linux/WSL2) and a resident `systemd --user` Headless Ghidra RPC daemon (`tools/research/ghidra/PersistentSymbolDaemon.java`, loopback `127.0.0.1:47640`):
 
 - **Build / update Tier-1 index (ELF symbols, Thumb-2 direct callgraph, IPC queues, `.rodata` strings):**
   ```bash
@@ -50,7 +50,7 @@ Static lookups use an indexed WAL SQLite database (default `/home/administrator/
 `emulators/qemu-a6400/tools/tcg_trace.c` is a parameterized QEMU Plugin API v7 observer emitting structured JSONL with zero guest modification:
 
 - Supported plugin parameters: `out=`, `ring=<N>`, `ring_range=<lo>:<hi>`, `probe=<id>:<va>[+<base>]`, `deref=<id>:r<0-14>+<off>:<len>`, `mem=<pa_lo>:<pa_hi>` (poll-loop coalesced), `vmem=<va_lo>:<va_hi>`, `max_events=<N>`, `dump_ring=1`, `exit_on_hit=1`.
-- **Single-shot snapshot + probe + MMIO capture + auto-symbolization (WSL2):**
+- **Single-shot snapshot + probe + MMIO capture + auto-symbolization (macOS / WSL2):**
   ```bash
   python3 -m tools.research.qemu_tcg_trace run \
     --from-snapshot /tmp/a6400-snap-ready \

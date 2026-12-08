@@ -8,7 +8,11 @@ title = "ILCE-6000 (CXD90014) sony-a6000 emulator"
 scope = """
 The sony-a6000 QEMU machine for the ILCE-6000 (CXD90014, firmware 3.21): boot from the owner's NAND dump or from a NAND built from Sony's updater alone, what such a NAND lacks, and the factory calibration paths. Not a CXD90045 body; nothing here is an a6400 claim."""
 evidence_span = "see record index"
-reviewed = "2026-11-28"
+reviewed = "2026-12-07"
+deep_reviewed = [
+  "external-a6000-emulator/*",
+  "external-a5100-kernel-bringup/*",
+]
 records = [
   "external-a6000-emulator/*",
   "external-a5100-kernel-bringup/*",
@@ -149,3 +153,17 @@ title = "Hot resume leaves the panel black"
 effect = "Clicking the camui power ring during a run powered the camera off; the wake did a hot resume (DDR kept) but the panel stayed black, so the run had to be restarted."
 evidence = ["doc:external-a6000-emulator/README.md"]
 rule = "After a power-off (camui power ring), restart the emulator instead of waking it; the hot resume runs but the panel stays black."
+
+[[entity]]
+id = "a6000.a5100-bringup"
+kind = "source"
+name = "ILCE-5100 (CXD90014, firmware 3.10) kernel bring-up data"
+aliases = ["ILCE-5100", "a5100", "kemco_cmdline.txt", "0x3F0E7728"]
+summary = "Read-only adb shell (uid 2000) and unpacked 3.10 updater data for CXD90014: kernel cmdline, memory map, /proc/iomem, /proc/interrupts, 41 modules, and watchdog parameters."
+
+[[claim]]
+id = "A6K01"
+entities = ["a6000.board", "a6000.a5100-bringup"]
+status = "verified-physical"
+text = "Read-only adb shell (uid 2000) and unpacked 3.10 updater data for the ILCE-5100 (CXD90014) record Linux 3.0.27_nl-rt106 (4x Cortex-A5, 41 modules), memory map (mem=256M@0x80000000@0, mem=576M@0x9C000000@2, av-cam at 0x83541000), klog.addr=0x834E0000 (0x20000), and watchdog (wdt.timeout=500, wdt.mode=1); the 3.10 firmware boots to its shooting screen in sony-a6000 with only DMM_BSS = 0x3F0E7728 differing from 3.21."
+evidence = ["doc:external-a5100-kernel-bringup/README.md"]

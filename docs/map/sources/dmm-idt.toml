@@ -1,0 +1,571 @@
+# Knowledge-map source: DMM pools and the IDT_CAM/DMM coupling.
+# One area for the Tier 1 greenfield streams Discord #dmm-ko and #idtdmm.
+#
+# This file is the hand-curated source of truth. `docs/map/dmm-idt.md` and
+# `docs/map/index.json` are generated from it by
+#     python -m tools.research.knowledge_map build
+# and `python -m tools.research.knowledge_map check` fails when they drift or
+# when any evidence reference, entity link, or supersession link is invalid.
+#
+# Every claim cites evidence records. The map summarises; the evidence records
+# remain authoritative. When a claim changes, do not edit it in place: add the
+# new claim, then set `superseded_by` on the old one and `status` to
+# "retracted" or "refuted" so the history stays visible.
+#
+# Evidence references are E-IDs ("E0148"). Where two records share a number,
+# qualify with a filename fragment: "E0532:a6400a", "E0795:ilce-7m3".
+
+[meta]
+area = "dmm-idt"
+title = "DMM pools and the IDT_CAM/DMM coupling (Discord #dmm-ko + #idtdmm)"
+scope = """
+DMM memory-pool configuration and service: dmm.ko's reading of setting/DmmConfig.bin
+into extent and unit tables, the 64 AllocRule activation bytes per extent, the
+AllocUnitNew/Share/Free/Open/Close/GetUnitHandle/SetAllocRule protocol on OSAL queue
+0x0061003c, the /proc/udm/dmm_* diagnostics, rule 5 and the unit allocation observed
+on a live ILCE-6400, the A6400A 1.01 metadata and share-lifetime controls, the captured
+OSD A/B unit 0x4092e, the ILCE-7M3 4.04 config parse and its ERR_DMM 0xe0b00 loop, the
+per-body extent/rule matrix for the ILCE-6400 2.00, ZV-1 2.01 and ZV-E10 2.03 pairs, the
+static AllocNew caller scan on the ILCE-6400 and ILCE-7C av-cam images, the
+sabin/idt_cam.bin preload and the 0xF3030000 IDT/RCRAW read-back that couples to that
+allocation failure, and the ILCE-6000 synthetic DmmConfig.bin rebuild. Not covered:
+the semantic meanings of idt_cam.bin's +0x20..+0x7C header words and 37 section payloads beyond structural header/directory layout (E0849), av-cam's
+allocation consumers that are not statically resolved here (the 4.04 call site is not
+imaged on this host), GRM allocator internals (see the
+l3-userspace area), DMM code on the CXD90057 (BIONZ XR) bodies, the /setting writer or
+any DmmConfig.bin serializer, and the sensor/live-view models themselves."""
+evidence_span = "see record index"
+reviewed = "2026-12-07"
+records = [
+  "E0035",
+  "E0047",
+  "E0146",
+  "E0147",
+  "E0148",
+  "E0532:a6400a",
+  "E0795:ilce-7m3",
+  "E0796",
+  "E0847",
+  "E0849",
+  "E0852",
+  "E0864",
+  "E0866:dmm",
+  "E0870",
+  "E0871",
+  "E0872",
+  "E0876",
+  "E0878",
+  "E0883",
+  "E0884",
+  "E0886",
+  "E2759",
+  "E2767",
+  "E2769",
+  "E2771",
+  "E2772",
+  "E9006",
+  "external-a6000-emulator/*",
+]
+# Read in full and checked claim by claim (see docs/map/CURATION_PLAN.md).
+deep_reviewed = [
+  "E0035",
+  "E0047",
+  "E0146",
+  "E0147",
+  "E0148",
+  "E0532:a6400a",
+  "E0795:ilce-7m3",
+  "E0796",
+  "E0847",
+  "E0849",
+  "E0852",
+  "E0864",
+  "E0866:dmm",
+  "E0870",
+  "E0871",
+  "E0872",
+  "E0876",
+  "E0878",
+  "E0883",
+  "E0884",
+  "E0886",
+  "E9006",
+]
+not_covered = """
+The ILCE-6700 (CXD90057) AP/CP work reads a different 167,312-byte sabin/idt_cam.bin as a
+CP preload; that is the bionz-xr area's subject and its hashes do not transfer here. The
+0x20200000 GRM-facing extents are mapped in l3-userspace, and the a7m3 live-view chain
+(front-end models, VPH scan-out) belongs to qemu-a6400."""
+
+# ---------------------------------------------------------------- entities
+
+[[entity]]
+id = "dmm.ko"
+kind = "module"
+name = "dmm.ko DMM kernel module"
+aliases = ["kmod/dmm.ko", "dmm_module_InitModule", "QUEUE_DMM 0x0061003c", "c5cb6257", "f0df6a0e", "4560112c", "845bad66", "7c5e7a64"]
+summary = """
+Sony's DMM memory-pool service module. It parses setting/DmmConfig.bin into extent and
+unit tables, serves AllocUnitNew/Share/Free/Open/Close/GetUnitHandle/SetAllocRule on OSAL
+UIPC queue 0x0061003c, and backs the /proc/udm/dmm_* interfaces. Known builds: ILCE-6400
+2.00 c5cb62579f4719bed9248b8e3dabe4d95c6fa57481e07908f10b68098e54a74f (77,108-byte config,
+367 extent headers, 592 units); ZV-1 2.01 845bad66157b4c3792b0f1d0445a871fd8bff7dc29ad2c8e8e3c8d6c17802d0c
+(79,232-byte config, 362 extent headers, 605 units); ZV-E10 2.03 7c5e7a64ebf6f5e7ed22b33e09810d9854ed905b309def78792b69de82bd62d4
+(78,120-byte config, 367 extent headers, 610 units); ILCE-7M3 4.04 f0df6a0e335e8a1bf71c01b9a7d1caeefdb8c7353f96ec8c699a0b3c8d6e1ae6
+(363 extents, 588 units); A6400A 1.01 4560112c05abeb5588950c9adac5a0bb5fc4cbb13cd44bdf8ad46a904ce14f01 (84,896 B)."""
+
+[[entity]]
+id = "dmm.config"
+kind = "source"
+name = "setting/DmmConfig.bin"
+aliases = ["DmmConfig.bin", "ilc8g-astra", "3e68b4f4", "3de50aea", "9e9e53a7", "7dbc9e7b"]
+summary = """
+Per-body package DMM configuration. ILCE-6400 2.00 is 77,108 bytes (sha256
+3e68b4f482ba24fceea1b572c8e2c5ee132f3fdd93ade64e634df47448bd3abd): one root header,
+80-byte extent headers whose +0x10..+0x4f bytes are the activation flags for rules 0..63,
+and 592 unit records. ZV-1 2.01 is 79,232 bytes (sha256 9e9e53a789b20bdb7a648e10d99e11a299643811f181aa463f6a6f8aed74e3c7;
+362 extent headers, 605 units); ZV-E10 2.03 is 78,120 bytes (sha256
+7dbc9e7b7633fd49f11b68a8d10462cc75c9b48f43f81885e1cdb66870f896fd; 367 extent headers, 610 units).
+ILCE-7M3 4.04 (sha256 3de50aead57d7ceb4d39e0ba75073d0c8c316707d65cbeb42c46faa326685262) parses as
+363 extent headers and 588 unit records."""
+
+[[entity]]
+id = "dmm.pool"
+kind = "device"
+name = "DMM physical memory pools (root extents)"
+aliases = ["root extent 0005", "0x14000000", "0x20200000", "CodecDDR"]
+summary = """
+The DDR regions DMM carves into extents. Root extent 0005 (type 0x4EC) sits at PA
+0x14000000 with 96 MiB (0x06000000) and holds the JPEG/codec buffers; a second parent at
+0x20200000 spans 60 MiB and holds unit 0x280 and the two OSD surfaces. /proc/udm/dmm_extents
+reports each extent's base, size and type, and dmm_powersave reports pool power state."""
+
+[[entity]]
+id = "dmm.rule"
+kind = "field"
+name = "DMM AllocRule (0..63) and /proc/udm/dmm_rule"
+aliases = ["AllocRule", "dmm_rule", "rule 5", "SetAllocRule"]
+summary = """
+Active allocation rule that decides which extents each unit may carve. Extent-header bytes
++0x10..+0x4f hold one flag per rule; a zero flag rejects the extent. The kernel reports
+the current rule stack in /proc/udm/dmm_rule as [rule] < parent < ...; Mass Storage standby
+holds rule 0, while live view and shooting use rule 5 (SetAllocRule mode 0 replaces, 0x100
+pushes, 0x101 pops)."""
+
+[[entity]]
+id = "dmm.unit"
+kind = "field"
+name = "DMM unit types and handles"
+aliases = ["UnitType", "AllocUnitNew", "dmm_units", "0x274", "0x276", "0x280", "0x4092e", "0xE0B00"]
+summary = """
+DMM allocation unit types and the per-open handles the service hands out. A handle is
+(0x400 | record index) plus generation bits (captured MakeHandle: 0x280 -> 0x0417,
+0x4092e -> 0x041C/0x0420); 0xffff means a rejected request. A /proc/udm/dmm_units row lists
+handle, type, state, share and open counts, the extent chain and physical base/size. Unit
+0xE0B00 references extent 0xE4 on all three parsed bodies, but its leaf is per-body:
+ILCE-6400 0x24A (2 MiB), ZV-E10 0x24C (2 MiB), ZV-1 two 0x41F rows (0x20000 each)."""
+
+[[entity]]
+id = "dmm.uipc"
+kind = "field"
+name = "DMM OSAL UIPC message protocol (queue 0x0061003c)"
+aliases = ["0x0061003c", "dmm_ctrl_AllocUnitNewHdlr", "msg_hdlr"]
+summary = """
+Binary service protocol on OSAL queue 0x0061003c with a dynamic reply queue allocated by
+ioctl op 0x2a. Twenty-four-byte requests carry the opcode at +0 (0x01 AllocUnitNew, 0x02
+AllocUnitShare, 0x04 FreeUnit, 0x05 OpenUnit, 0x06 CloseUnit, 0x14 SetAllocRule, 0x1A
+GetUnitHandle), rule or handle at +2, unit type at +4 and mode/flags at +0x16."""
+
+[[entity]]
+id = "dmm.proc-udm"
+kind = "source"
+name = "/proc/udm DMM diagnostics"
+aliases = ["/proc/udm/dmm_units", "/proc/udm/dmm_extents", "/proc/udm/dmm_rule", "dmm_powersave"]
+summary = """
+Read-only kernel interfaces used to observe DMM state without guessing: dmm_rule (rule
+stack), dmm_units (live handles, extents and physical addresses), dmm_extents (extent tree
+with base/size/type) and dmm_powersave (pool power state)."""
+
+[[entity]]
+id = "dmm.idt-cam"
+kind = "module"
+name = "sabin/idt_cam.bin (IDT_CAM preload)"
+aliases = ["idt_cam.bin", "IDT_CAM", "0x20152000", "d21e2c0b"]
+summary = """
+Firmware data file loaded at PA 0x20152000; av-cam logs "IDT : Init NG : address =
+20152000" when it is absent. The ILCE-6400 2.00 and ILCE-7M3 4.04 copies are byte-identical
+at 176,528 bytes, sha256 d21e2c0b6b87f49f70ccf451781093037db8093b5a378587ec0029a16dcaef92."""
+
+[[entity]]
+id = "dmm.idt-f303"
+kind = "address"
+name = "RCRAW/IDT register page 0xF3030000"
+aliases = ["0xF30317C4", "cxd90045_f303_rules", "idt-reg-readback", "0x16796000"]
+summary = """
+The 4 KiB MMIO page at PA 0xF3030000 shared by the RCRAW/IDT driver. The ILCE-6400 rule
+table marks +0x17C4 write-only (the firmware writes 0x16796000); the ILCE-7M3 4.04 av-cam
+reads that word back as a buffer address, so a zero read becomes a NULL base at 0xB0."""
+
+[[entity]]
+id = "dmm.err-dmm"
+kind = "problem"
+name = "ERR_DMM 0xe0b00 live-view allocation failure"
+aliases = ["ERR_DMM", "0xe0b00", "ERR_DMM_RET_CODE", "AllocNew"]
+summary = """
+"AllocNew: ERR_DMM_RET_CODE!: -1, 0xe0b00" printed per frame on the ILCE-7M3 4.04 shooting
+screen, followed by "Can't get sds face mem" and "FATAL! ImageParam_Sync.cpp:203". 0xE0B00
+is the DMM unit-type argument, not a status code; the unit maps to extent 0xE4, leaf 0x246
+(1 MiB), under root extent 0x5."""
+
+# ------------------------------------------------------------------ claims
+
+[[claim]]
+id = "DMM01"
+entities = ["dmm.ko", "dmm.config"]
+status = "verified-offline"
+text = "Isolated original ARM execution of ILCE-6400 2.00 dmm.ko (c5cb6257...) over the preserved 77,108-byte setting/DmmConfig.bin (3e68b4f4...) builds one root header, 367 extent headers and 592 unit mappings. Graphics unit 0x280 references extent 0x35d, configured at 32 MiB under parent 0x21, whose configuration begins at 0x20200000 and spans 60 MiB; that parent address is not a demonstrated allocation address. The two table parsers run 1,023,000 and 211,252 instructions and finish at input cursors 66,780 and 77,108."
+evidence = ["E0035"]
+
+[[claim]]
+id = "DMM02"
+entities = ["dmm.ko"]
+status = "verified-offline"
+text = "Original dmm_unit_ctrl_Init returns 0 after 1,401,064 instructions. Initializing the first boot extent (unit 0x116) stops after 8,381 instructions at osal_snd_sync_direct(0x00910042, request) inside dmm_timer_GetSyscnt (dmm.ko .text+0x50e0), with a 32-byte request (word 0x20 then zeros) and no reply. The timer reply (status at +20, 64-bit counter at +24) and the shared reservation log buffer are prerequisites that were not supplied, so boot reservations, Alloc(0x280) and Open are never reached."
+evidence = ["E0035"]
+
+[[claim]]
+id = "DMM03"
+entities = ["dmm.unit", "dmm.pool"]
+status = "verified-offline"
+text = "The captured ILCE-6400 nflasha5 DMM table holds 0x580 records of 336 bytes. Unit 0x280 has two records (index 8 state 0, index 23 state 2) sharing a first-extent pointer, and original SearchUnitTypeToHandle/MakeHandle skip index 8 and return 0x0417 for index 23/generation 1 after 224 instructions. The extent's captured words are base 0x20200000, offset 0xe0000, size 0x02000000, id 0x35d, owner record 0x5f172810; base plus offset 0x202e0000 agrees with the captured GRM base. This is a read-only lookup, not an allocation."
+evidence = ["E0047", "E9006"]
+
+[[claim]]
+id = "DMM04"
+entities = ["dmm.proc-udm", "dmm.rule", "dmm.pool", "dmm.unit"]
+status = "verified-physical"
+text = "On a live ILCE-6400 (2.00, Mass Storage mode) /proc/udm/dmm_rule reads only [0000] < ffff ... and unit types 0x276 and 0x274 are absent from /proc/udm/dmm_units, while /proc/udm/dmm_extents shows root extent 0005 (type 0x000004EC) at PA 0x14000000 with 96 MiB (0x06000000). Allocating 0x276 in this mode deterministically returns status -3 (0xfffd) with handle 0xffff. The config cross-check puts 0x274 on extent 0x32e (12 slots of 256 KiB) and 0x276 on extent 0x333 (2 MiB), both under 0x32f -> 0x41d -> root 0x4ec."
+evidence = ["E0146", "E0147"]
+
+[[claim]]
+id = "DMM05"
+entities = ["dmm.rule", "dmm.config", "dmm.ko"]
+status = "retracted"
+superseded_by = "DMM16"
+text = "Every extent header is 80 bytes and its bytes +0x10..+0x4f are activation flags for rules 0..63. dmm_ext_ctrl_AllocExtent (0xA658) loads header[0x10+rule] and rejects the extent when the byte is zero, returning -1 so dmm_unit_ctrl_Alloc returns -3 (ERR_DMM_HANDLE) with handle 0xffff; in Mass Storage standby rule 0 leaves root 0005 with exactly zero allocated sub-extents."
+evidence = ["E0147"]
+
+[[claim]]
+id = "DMM06"
+entities = ["dmm.rule", "dmm.unit", "dmm.pool", "dmm.uipc", "dmm.proc-udm"]
+status = "verified-physical"
+text = "On a live ILCE-6400, SetAllocRule(5,0) over queue 0x0061003c returns 0 and /proc/udm/dmm_rule becomes [0005]; AllocUnitNew(0x276,0) returns handle 0x08d0 at PA 0x14300000 (2 MiB) and AllocUnitNew(0x274,0) returns 0x08cd at PA 0x14000000 (256 KiB), both under root extent 0005. FreeUnit of both handles and SetAllocRule(0,0) restore a clean /proc/udm/dmm_units and [0000], with no leaked unit."
+evidence = ["E0148"]
+
+[[claim]]
+id = "DMM07"
+entities = ["dmm.uipc", "dmm.ko"]
+status = "verified-offline"
+text = "The dmm.ko msg_hdlr table (rodata offset 0x80) maps opcodes 0x01 AllocUnitNew, 0x02 AllocUnitShare, 0x04 FreeUnit, 0x05 OpenUnit, 0x06 CloseUnit, 0x14 SetAllocRule and 0x1A GetUnitHandle. Twenty-four-byte requests carry the opcode at +0, rule or handle at +2, unit type at +4 and mode/flags at +0x16; replies go to a dynamic queue allocated with ioctl 0x8000000c op 0x2a and the request points at it through msg[-4]."
+evidence = ["E0148", "E0532:a6400a"]
+
+[[claim]]
+id = "DMM08"
+entities = ["dmm.ko", "dmm.unit"]
+status = "verified-offline"
+text = "The A6400A 1.01 dmm.ko (4560112c..., 84,896 B) uses 0x150-byte unit rows: type +0, share count byte +8, open-access count byte +9, gate +0xA, generation +0xB, state halfword +0xC, extent count halfword +0xE, extent pointers from +0x10. Original MakeHandle(0x278,0x15) returns 0x5678; a wrong unit type returns -3 and a generation-mismatched handle returns -0x205 without counter changes. Original Open returns (0x04000020,0x23) with extent count 1 from a declared five-word extent (base 0x04000000, offset 0x20, capacity 0x23, flags 0)."
+evidence = ["E0532:a6400a"]
+
+[[claim]]
+id = "DMM09"
+entities = ["dmm.uipc", "dmm.unit"]
+status = "verified-offline"
+text = "The Jiritsu/libsencore share path sends a 24-byte request on queue 0x0061003c: operation 2 allocates a unit share (mode 1 also opens access) and operation 4 frees a share (mode 2 closes access first, then frees the share; it is not a bare Close or unconditional backing-store destruction). A 24-byte completion admits exactly one extent, and the library helper copies space for one extent only, so multi-extent replies and capacity validation remain unestablished. The share/open/close/free counter sequence leaves the declared owner's share and access intact."
+evidence = ["E0532:a6400a"]
+
+[[claim]]
+id = "DMM10"
+entities = ["dmm.unit", "dmm.pool"]
+status = "verified-offline"
+text = "Captured ILCE-6400 DMM records 28 and 32 of unit 0x4092e are OSD A/B: extents 0x20200000+0x3880000 = 0x23A80000 and +0x3916000 = 0x23B16000, size 0x96000, extent id 0x62, handles 0x041C and 0x0420. With an opt-in policy answering the opcode-1 open with record 28, the app receives (0, 0x23A80000, 0x96000, 0x041C), allocates the full 0x96000, maps /dev/stream at 0x1BCD0000 to it and writes all 614,400 bytes between instructions 195,765,033 and 196,125,861. The surface reads all zero, so the write is a clear/black frame; UI content and the draw trigger are not established."
+evidence = ["E9006"]
+
+[[claim]]
+id = "DMM11"
+entities = ["dmm.ko", "dmm.config", "dmm.unit"]
+status = "verified-offline"
+text = "The ILCE-7M3 4.04 dmm.ko (f0df6a0e...) parses its own DmmConfig.bin (3de50aea...) as 363 extent headers and 588 unit records, both table parsers returning 0. Unit 0xE0B00, the first argument of the per-frame 'AllocNew: ERR_DMM_RET_CODE!: -1, 0xe0b00', maps to extent 0xE4, a parent whose single leaf 0x246 is 1 MiB, under root extent 0x5."
+evidence = ["E0796"]
+
+[[claim]]
+id = "DMM12"
+entities = ["dmm.idt-f303", "dmm.pool", "dmm.rule", "dmm.unit", "dmm.proc-udm"]
+status = "verified-offline"
+text = "On QEMU sony-a7m3 (ILCE-7M3 4.04) with the opt-in idt-reg-readback contract, words of the 0xF3030000 page written by the guest read back (the av-cam write 0x16796000 to +0x17C4 reappears), the 0x637C6B6E NULL fault is gone, and the firmware programs VPH channel 51 with DMM extents 0038 = 0x14E90000 and 0039 = 0x14FBC000, type 0x3A, 0x12C000 bytes each, under root 0005 (0x14000000, 0x06000000); /proc/udm/dmm_rule still reads [0000]. Without the option 7 of 7 boots fault and channel 51 is never programmed; with it 4 of 4 boots scan out the bars chart under the stock OSD."
+evidence = ["E0796"]
+
+[[claim]]
+id = "DMM13"
+entities = ["dmm.err-dmm", "dmm.unit", "dmm.idt-f303"]
+status = "inference"
+text = "The per-frame 'AllocNew: ERR_DMM_RET_CODE!: -1, 0xe0b00' / 'Can't get sds face mem' / 'FATAL! ImageParam_Sync.cpp:203' loop and the VD_Post timeouts are read as a consequence of the 0x637C6B6E fault: they appear after the fault in 3 of its 5 runs and in none of the 4 runs with idt-reg-readback. The contract does not touch unit 0xE0B00 itself, so this is a correlation the record interprets, not a proven causal chain."
+evidence = ["E0796"]
+
+[[claim]]
+id = "DMM14"
+entities = ["dmm.idt-cam"]
+status = "verified-offline"
+text = "sabin/idt_cam.bin is 176,528 bytes, sha256 d21e2c0b6b87f49f70ccf451781093037db8093b5a378587ec0029a16dcaef92, byte-identical between the ILCE-6400 2.00 inputs and the ILCE-7M3 4.04 package. av-cam logs 'IDT : Init NG : address = 20152000' without it, and run.sh loads it at PA 0x20152000 with -device loader; the gate admits the ILCE-7M3 4.04 av-cam/kernel pair with no other check changed."
+evidence = ["E0795:ilce-7m3"]
+
+[[claim]]
+id = "DMM15"
+entities = ["dmm.config"]
+status = "verified-offline"
+text = "The sony-a6000 synthetic-NAND tool (mknand_synth.py) rebuilds DmmConfig.bin and ulogio.bin from tables in the factory warm-boot image of Sony's public ILCE-6000 (CXD90014) updater, so the emulator boots to the shooting screen and menus with no camera NAND dump on disk; the NAND file's SHA-256 does not change across the run."
+evidence = ["doc:external-a6000-emulator/README.md"]
+
+[[claim]]
+id = "DMM16"
+entities = ["dmm.rule", "dmm.config", "dmm.ko"]
+status = "verified-offline"
+text = "dmm_ext_ctrl_AllocExtent is dmm.ko .text+0xb6fc (108 B), not 0xa658: it calls GetCurrentAllocRule (0xb6bc) which reaches the unnamed walker at 0xa658. The walker resolves the extent id through dmm_ext_tbl_GetExtentTblNameIndex (0xbe9c; bound 0x400; ldrh from table+0x644+2*index, literal 0x0315f110) to an 80-byte row and reads row[0x10+rule]; zero rejects, and a nonzero byte below dmm_ext_tbl_GetRuleAttribute(rule) (0xc108; bound 0x3f; ldrb from table+0x510+rule, literal 0x0313b1a0) also rejects. 0xa23c is a different name-indexed table (bound 0x400; table+0x5f842; literal pair 0x031175ac/0xfffff842) called from the rule>0x3f branch, not the minimum lookup. This supersedes DMM05's function attribution while the zero-reject and -3/0xffff behaviour stand."
+evidence = ["E0847"]
+
+[[claim]]
+id = "DMM17"
+entities = ["dmm.ko", "dmm.config", "dmm.rule"]
+status = "verified-offline"
+text = "Original dmm.ko parsing of three package pairs gives: ILCE-6400 2.00 (c5cb6257.../3e68b4f4...) 368 headers (1 root, 367 extents), 592 units, 25 root children, cursors 66,780/77,108 and 1,023,000/211,252 instructions; ZV-1 2.01 (845bad66.../9e9e53a7...) 363 (1/362), 605 units, 26 root children, 68,380/79,232 and 1,052,009/222,587; ZV-E10 2.03 (7c5e7a64.../7dbc9e7b...) 368 (1/367), 610 units, 25 root children, 67,420/78,120 and 1,033,873/218,992. Every parser call returns 0 at a full input cursor. Rule bytes take 16 values; ILCE-6400 and ZV-E10 share {0x00..0x08,0x0a,0x0c,0x12,0x18,0x30,0x60,0xc0}, ZV-1 substitutes 0x16 for 0x12. Active-header counts and rule-0 histograms are in E0847."
+evidence = ["E0847"]
+
+[[claim]]
+id = "DMM18"
+entities = ["dmm.ko", "dmm.config", "dmm.proc-udm"]
+status = "verified-offline"
+text = "Each 80-byte extent header stores its own id at word[3] and its parent id at word[2]; the root is id 0 with parent 0. A parent naming a header is followed as a header, one naming only a child-row leaf branches to each distinct owning header, and an id naming both keeps the header reading; word[2] = 0xffffffff is the loader's table-end sentinel, not a root marker. All three parsed bodies resolve every parent: ILCE-6400/ZV-E10 212 header + 155 leaf links, ZV-1 216 + 146, zero unresolved. The dmm.ko /proc/udm/dmm_extents format string (rodata 0x4ed) labels the second row field 'parent', matching the word[2] reading."
+evidence = ["E0847"]
+
+[[claim]]
+id = "DMM19"
+entities = ["dmm.unit", "dmm.config", "dmm.pool"]
+status = "verified-offline"
+text = "Unit extent closure over the three pairs yields ILCE-6400 793 refs -> 1,810 root-0 chains (29,258 chain-rule paths, 19 unresolved, 0 cycles, depth 10), ZV-E10 832 -> 1,120 (23,853; 22 unresolved; 0 cycles; depth 10), and ZV-1 885 -> 1,251 (26,632; 91 unresolved; 108 cycles; depth 13). ZV-1's cycles are config data: header 0x22 names parent 0x2AD, leaf 0x2AD is owned by header 0x15 (parent 0x2B2), leaf 0x2B2 is owned by header 0x14 (parent 0x22), and all three headers have all 64 rules active; the resolver stays fail-closed and yields no chain for the affected units. The same numeric ids do not cycle on ILCE-6400 or ZV-E10."
+evidence = ["E0847"]
+
+[[claim]]
+id = "DMM20"
+entities = ["dmm.unit", "dmm.config"]
+status = "verified-offline"
+text = "Unit 0xE0B00 references extent 0xE4 on all three parsed bodies, with per-body shapes: ILCE-6400 header 0xE4 parent 0x263, one 2 MiB leaf 0x24A, and 8 child rows of 0xE4 in header 0x005 (size 0x1000); ZV-E10 parent 0x263, one 2 MiB leaf 0x24C, 8 child rows in header 0x006; ZV-1 parent 0x266, two 0x20000 leaves 0x41F, 10 child rows (8 in 0x006, 2 in 0x007, size 0x1400). ILCE-6400 gives four chains via 0x263[row 0xC0] -> 0x44C[row 0x8F] (rules 0..5) or 0x44C[row 0x5A] (rules 12,13), ZV-E10 two via 0x44C rows 0x91/0x5C, and ZV-1 three via the 0x266 -> 0x265 -> 0x264 -> 0x263 -> 0x262 climb. No chain crosses bodies."
+evidence = ["E0847"]
+
+[[claim]]
+id = "DMM21"
+entities = ["dmm.err-dmm", "dmm.unit"]
+status = "verified-offline"
+text = "Static Thumb-2 scan of the available av-cam images finds 33 BL sites to AllocNew 0x63940284 in 28 ILCE-6400 2.00 functions and 37 BL sites to AllocNew 0x63986B44 in ILCE-7C 2.03 (same 24-byte prologue); every statically resolved r0 is one of 0x292,0x2fa,0x218,0x324,0x2b6,0x29d,0x3ac,0x3af,0x3a8,0x275,0x20f,0x1b6,0x80203264,0x80170417,0x170571,0x80170572,0x5056e or 0x50505, plus 0x50a on ILCE-7C, and all ILCE-6400 values are existing unit types. No site passes 0xE0B00: the raw value occurs 103 times in ILCE-6400 av-cam (86 code, 17 data), zero inside any of the 28 caller functions, and there is no movw/movt or literal-reference producer. The scan excludes a direct immediate/PC-literal 0xE0B00 at these sites only; parameter, table and computed producers remain open, and the ILCE-7M3 4.04 consumer is not imaged on this host."
+evidence = ["E0847"]
+
+[[claim]]
+id = "DMM22"
+entities = ["dmm.idt-cam"]
+status = "verified-offline"
+text = "The sabin/idt_cam.bin image (176,528 B, 0x2B190) is byte-identical between ILCE-6400 2.00 and ILCE-7M3 4.04 (d21e2c0b...) and shares its 0x80-byte header, 0x900-byte pre-slot-1 block (0x80..0x980), 68-slot directory at 0x2B080 (37 non-zero 0x80-aligned offsets partitioning [0x980, 0x2B080) with sub-header word[0]&0xFFFF == 0x003D and word[2] == 0x20000004 | (slot<<8)), and 36 of 37 section payloads with ZV-1 2.01 (45ffdff1...); only Slot 15 (0x10F00..0x11B80, 3,200 B) differs. Static search of ILCE-6400 2.00 av-cam.bin finds zero occurrences of 0xB03B003D, 0x20152000, idt_cam, or IDT_CAM."
+evidence = ["E0849"]
+
+[[claim]]
+id = "DMM23"
+entities = ["dmm.pool", "dmm.config", "dmm.unit"]
+status = "verified-offline"
+text = "Original dmm.ko table parses across ILCE-6400 2.00, ILCE-7M3 4.04, and ZV-1 2.01 give 563/554/455 Rule-0 units and 399/395/311 Rule-5 units, with root 0x14000000 at 96 MiB (100,663,296 B) and top leaf entries 0x2bc/0x321/0x336 configured at 240 MiB (ZV-1 0x344 at 512 MiB; 0x344 has 0 child rows on ILCE-6400). Static ceilings exceed RAM-app (2-16 MiB), UVC 1080p YUY2 double-buffer (7.91 MiB), and Open Gate 4K/6K frame footprints (14.06-34.33 MiB); live occupancy remains unmeasured."
+evidence = ["E0852"]
+
+[[claim]]
+id = "DMM24"
+entities = ["dmm.err-dmm", "dmm.unit"]
+status = "verified-offline"
+text = "Both ILCE-7M3 4.04 (0x6396ae2c, 40 direct bl) and ILCE-7C 2.03 (0x63986b44, 37 direct bl) route 0xE0B00 through a 47-caller C++ AllocNew wrapper (0x6396b78c on 4.04; 0x639874a4 on 2.03), with 4 0xE0B00 sites each (0x6392f892/8ac/8da and 0x6395751e on 4.04; 0x63936d9a/db4/de2 and 0x6396ff2a on 2.03). At 0x639574e4 / 0x6396fef0, sds_face_mem passes (unit=0xE0B00, count=1, flag=0, rule=5) and logs Can't get sds face mem on error."
+evidence = ["E0864"]
+
+[[claim]]
+id = "DMM25"
+entities = ["dmm.err-dmm", "dmm.unit", "dmm.idt-f303"]
+status = "verified-offline"
+text = "With IDT_REG_READBACK=1 on sony-a7m3 shooting live view ([VPH] ch51 en144=0x1000233), AllocNew hits 91 times (66 for 0x000e0b00, 48 from sds_face_alloc 0x6395751e) with 0 sds_face_err hits and 0 LOGB ERR_DMM 0xe0b00 lines, proving healthy per-frame Rule-5 allocation and confirming that E0796's 0x637C6B6E fault stalls frame sync so unfreed 0xE0B00 handles exhaust extent 0xE4's single 1 MiB leaf 0x246."
+evidence = ["E0864"]
+
+[[claim]]
+id = "DMM26"
+entities = ["dmm.err-dmm", "dmm.unit"]
+status = "verified-offline"
+text = "On sony-a7c 2.03 [VPH] ch51 shooting live view (en144=0x1000233), AllocNew 0x63986b44 hits 188 times (164 for 0x000e0b00, 84 from sds_face_alloc 0x6396ff2a) with 0 sds_face_err hits and 0 LOGB ERR_DMM 0xe0b00 lines; healthy sony-a6400 live view likewise hits AllocNew(0x000e0b00) 110 times in 6.524 s."
+evidence = ["E0864"]
+
+[[claim]]
+id = "DMM27"
+entities = ["dmm.proc-udm", "dmm.pool", "dmm.rule"]
+status = "verified-offline"
+text = "Reading /proc/udm/dmm_info, dmm_rule, and dmm_extents from live QEMU snap-media-ready (-M sony-a6400 idle live view, rule [0000]) observes 326 total rows across 25 root extents: root 0004 (0x10000000, 64 MiB) has 60.87 MiB allocated / 3.12 MiB free split; root 0005 (0x14000000, 96 MiB) has 88.85 MiB allocated / 5.32 MiB free split; root 0008 (0x20200000, 60 MiB) has 59.44 MiB allocated / 0.56 MiB free split; root 0015 (0x3e000000, 32 MiB) has 11.81 MiB allocated / 20.01 MiB free split; and root 0003 (96 MiB) / root 0013 (384 MiB) remain unsplit."
+evidence = ["E0866:dmm"]
+
+[[claim]]
+id = "DMM28"
+entities = ["dmm.ko", "dmm.unit"]
+status = "verified-offline"
+text = "Capstone disassembly of dmm.ko .text decodes dmm_unit_ctrl_MakeHandle (0x94c8) packing bits[9:0]=idx[9:0], bit[15]=idx[10], bits[14:10]=gen[4:0] (verifying 0x0417 -> idx=23,gen=1; 0x08cd -> idx=205,gen=2; 0x08d0 -> idx=208,gen=2; 0x041c/0x0420 -> idx=28/32,gen=1) and dmm_unit_ctrl_Open (0x88e8) validating [unit+0xb23]==gen and emitting (base+off, size) extent pairs."
+evidence = ["E0866:dmm"]
+
+[[claim]]
+id = "DMM29"
+entities = ["dmm.idt-cam", "dmm.ko"]
+status = "verified-offline"
+text = "E0795:ilce-7m3 run36 vs run37 proves the DFE Denali low-power handshake (0x637A75B8 -> pollingWait_Denali_060 0x637A68C4, cleared by dfe-ddr-lp=on) and sabin/idt_cam.bin PA 0x20152000 preload (IDT : Init NG) are independent prerequisites with no shared hardware gate."
+evidence = ["E0795:ilce-7m3", "E0866:dmm"]
+
+[[claim]]
+id = "DMM30"
+entities = ["dmm.config", "dmm.ko", "dmm.pool", "dmm.rule"]
+status = "verified-offline"
+text = "4th-body original dmm.ko (f0df6a0e...) parse over ILCE-7M3 4.04 DmmConfig.bin (3de50aea...) returns 0 at full cursors (66,260 and 76,524): 364 headers (1 root + 363 extent headers), 588 unit records, 204 header + 159 leaf parent links (0 unresolved), and 789 unit refs -> 1,806 root-terminating chains (28,733 rule paths, depth 10, 0 cycles, 21 unresolved config refs) with the identical 16-value rule set as ILCE-6400."
+evidence = ["E0870"]
+
+[[claim]]
+id = "DMM31"
+entities = ["dmm.config", "dmm.unit", "dmm.pool"]
+status = "verified-offline"
+text = "Running dmm_bodies over all 592 ILCE-6400 2.00 D2B units resolves full configured extent chains, owning roots, and Rule-0/Rule-5 eligibility for all 592 rows (553 LOCATED, 39 DECOMPILED, 0 UNMAPPED; 19 config-unresolved extent refs recorded)."
+evidence = ["E0870"]
+
+[[claim]]
+id = "DMM32"
+entities = ["dmm.proc-udm", "dmm.unit", "dmm.pool"]
+status = "verified-offline"
+text = "Live QEMU /proc/udm/dmm_units and dmm_units2 from snap-media-ready observe 55 active handles across 37 distinct unit types (all 37 present in D2B), confirming runtime PA/size allocations for 0x4092e (0x041c/0x0420 at 0x23a80000/0x23b16000, 0x96000 B), 0x280 (0x0417 at 0x202e0000, 32 MiB), 0x296 (0x0479 at 0x14e90000, 0x10a400 B), and 0xe0b00 (0x0477/0x047a/0x047f at 0x10971700/2700/3700, 0x1000 B)."
+evidence = ["E0870"]
+
+[[claim]]
+id = "DMM33"
+entities = ["dmm.ko", "dmm.rule", "dmm.pool"]
+status = "verified-offline"
+text = "Capstone ARM disassembly of dmm.ko .text decodes dmm_ext_ctrl_SetAllocRule (0xb25c: 8-slot rule stack, mode 0x100 push 0..63, 0x101 pop, 0 clear via 0xa1fc) and dmm_ext_ctrl_AllocExtent (0xb6fc: rule check 0xb724, extent alloc 0xa658, commit 0xa058)."
+evidence = ["E0870"]
+
+[[claim]]
+id = "DMM34"
+entities = ["dmm.err-dmm", "dmm.unit"]
+status = "verified-offline"
+text = "Scanning ILCE-6400 av-cam.bin (90d515cf...) discovers the 47-caller C++ AllocNew wrapper 0x63940be4 (calling 0x63940284 at 0x63940bfa); decoding all 47 wrapper + 33 direct callers resolves 35 distinct DMM units (25 in D2B, promoting 23 additional D2B units to DECOMPILED and D9R avcam-allocnew-0xe0b00-negative to DECOMPILED)."
+evidence = ["E0871"]
+
+[[claim]]
+id = "DMM35"
+entities = ["dmm.idt-f303", "dmm.idt-cam"]
+status = "verified-offline"
+text = "Both ILCE-6400 2.00 and ILCE-7M3 4.04 av-cam.bin contain 9 0xF3030000 literals and 5 0xF30317C4 literals including str r0,[r3] write (0x63b3aa3e / 0x63b52d46) and ldr r3,[r3] read-back (0x63b37f46), advancing D1B to 3/3 DECOMPILED; IDT_Init check 0x63b41356..0x63b4138c calls validator 0x63b41270 on [r4]=0x20152000 and logs Init NG (0x63f774df / 0x63f86c06) on -1."
+evidence = ["E0871"]
+
+[[claim]]
+id = "DMM36"
+entities = ["dmm.idt-cam"]
+status = "verified-offline"
+text = "In ILCE-6400 2.00 av-cam.bin, 0x635dd834 is OSAL pa_to_va(pa); 0x63b4114c fetches idt_cam.bin PA via 0x635dd754(0x00fa0074), 0x63b41158 checks only word[0]&0xffff==0x003d, and 0x63b41270/0x63b41284 are the [IDT] TOP state-machine tables (0x63e3bfa0/0x64562c0c). Zero reads of +0x18 (0x2b190), +0x1c (0x2b080), or 0x20152000 exist in av-cam.bin or nflasha3_unpacked, keeping D1A idt-header-words and idt-section-directory LOCATED (1/3 DECOMPILED)."
+evidence = ["E0872"]
+
+[[claim]]
+id = "DMM37"
+entities = ["dmm.ko", "dmm.config", "dmm.rule"]
+status = "verified-offline"
+text = "ARM32 disassembly of ILCE-6400 2.00 dmm.ko decodes dmm_ext_tbl_Init (0xb8cc: up to 3 root + 0x400 80-byte extent headers terminated by word[2]==0xffffffff, 20-byte leaf rows), dmm_ext_tbl_InitExtra (0xbc60: IDs 0x3b6..0x3e7), dmm_unit_tbl_Init (0x9dc4: up to 0x400 8-byte unit rows + 0xffffffff-terminated extent lists), and 0xa658 (header[0x10+rule] activation & active_count quota check), promoting D2A to 20/20 DECOMPILED."
+evidence = ["E0872"]
+
+[[claim]]
+id = "DMM38"
+entities = ["dmm.ko", "dmm.unit"]
+status = "verified-offline"
+text = "Multi-consumer D2B census across dmm.ko (s_UnitInit 0xdb8 empty: 0 boot units; dmm_ctrl_PoweronUnitHdlr 0x5494 dynamic msg+0xe), 19 user-space .so libraries on OSAL queue 0x0061003c (31 D2B units), and av-cam.bin secondary DMM APIs (0x63940c50 AllocShare/Reuse wrapper & 0x63940dc8 AllocNewWait: 10 D2B units) resolves 41 distinct D2B units and promotes 35 LOCATED units to DECOMPILED (D2B: 97 DECOMPILED, 495 LOCATED, 0 UNMAPPED)."
+evidence = ["E0872"]
+
+[[claim]]
+id = "DMM39"
+entities = ["dmm.ko", "dmm.unit", "dmm.config"]
+status = "verified-offline"
+text = "Exhaustive av-cam.bin DMM wrapper/IT-block/switch/table census (0x638e7830, 0x638e67a4, 0x63d3681a, 0x63d36734, 0x63ac570c, 0x638b6f92, and .data/.rodata descriptor tables at 0x63ddf410, 0x63e2e88c, 0x63e419fc, 0x64525f80: +65 D2B units) plus nflasha15_unpacked user-space PLT/internal DMM callers and libmprctrl.so UnitTypeTableSelect (.data 0x45da4..0x46a20, 53 units) + libObj.so tables (+60 D2B units) promotes 125 LOCATED D2B units to DECOMPILED (D2B: 222/592 DECOMPILED, 370 LOCATED; overall 252/624 DECOMPILED, 39.13%), establishing a static-consumer ceiling at 222/592 for av-cam.bin + nflasha15_unpacked."
+evidence = ["E0876"]
+
+[[claim]]
+id = "DMM40"
+entities = ["dmm.ko", "dmm.unit", "dmm.config", "dmm.idt-cam", "dmm.idt-f303"]
+status = "retracted"
+superseded_by = "DMM44"
+text = "Consolidated contract verification receipt (artifacts/tests/tier1-dmm-e0878/receipt.json, sha256 6b46623b05993e3536cd1bebb4c7fc7fd7eec2965e05195b29be837c92ccc005) cross-verifies all 30 non-D2B DECOMPILED items (D1A 1, D1B 3, D1C 1, D2A 20, D2C 4, D9R 1) and all 222 consumer-verified D2B units against Unicorn-executed dmm.ko DmmConfig.bin extent/rule-mask contracts and exact binary consumer VA/table or live QEMU /proc/udm/dmm_units runtime observations, promoting all 252 items to SPEC_READY (D1A 50.00%, D1B/D1C/D2A/D2C/D9R 100.00%, D2B 53.12%; overall 55.29% across 624 items, keeping 370 unattributed D2B units and 2 D1A header/directory items LOCATED)."
+evidence = ["E0878"]
+
+[[claim]]
+id = "DMM41"
+entities = ["dmm.ko", "dmm.unit", "dmm.config", "dmm.idt-cam"]
+status = "retracted"
+superseded_by = "DMM44"
+text = "Deep consumer, Backup table, and multi-body census (artifacts/tests/tier1-dmm-e0883/receipt.json, sha256 61268746f03e1ceeb44becd3de5170f22d7b0e796daa03e5ec026b70db48bec8) promotes 98 additional LOCATED D2B units to SPEC_READY (D2B: 222 -> 320 SPEC_READY, 370 -> 272 LOCATED, 65.54%; overall: 252 -> 350 SPEC_READY, 372 -> 274 LOCATED, 67.07% across 624 items) via ILCE-6400 av-cam.bin 59-case tbh switch 0x636c9004, 1/2-hop 0x0061003c callers and descriptor tables, libObj.so 0x0061003c callers (0x9640c8, 0x83f4c0, 0x30cd5c), CX62600_ALLLANG.bin Backup DMM table 0xadbc0..0xadc70 (0x1c3c00..0x1c4500, 0x801c4300, 0x39c), and ILCE-7M3 4.04 cross-body AllocNew callers (0x2c7, 0x339, 0x344 with shared DmmConfig.bin extent shapes). CX62600_ALLLANG.bin (0x20152000 at 0xb4dc0..0xb4df8) and sabin/*.bin (0 hits) confirm D1A idt-header-words and idt-section-directory remain LOCATED."
+evidence = ["E0883"]
+
+[[claim]]
+id = "DMM42"
+entities = ["dmm.ko", "dmm.unit", "dmm.config"]
+status = "retracted"
+superseded_by = "DMM44"
+text = "Cross-body 5-firmware (ILCE-6400, ILCE-7M3, ZV-1, ILCE-7C, ZV-E10) forward-CFG AllocNew/DMM wrapper hunt, libObj.so b->bl tail-merged callers (0x9640c8, 0x50d2e0), and 0x28-byte (0x63e29e68..0x63e2aa48) + 0x38-byte (0x64525f80..0x64527260) + 0x63e2e880 av-cam.bin descriptor tables promote 59 additional LOCATED D2B units to SPEC_READY (D2B: 320 -> 379 SPEC_READY)."
+evidence = ["E0884"]
+
+[[claim]]
+id = "DMM43"
+entities = ["dmm.ko", "dmm.unit", "dmm.config", "dmm.rule"]
+status = "retracted"
+superseded_by = "DMM44"
+text = "Original dmm.ko Unicorn execution (dmm_ext_tbl_Init, dmm_unit_tbl_Init, and 0xa658/0xa484/0xa7ac extent/rule-mask helper) across all 4 staged DmmConfig.bin files (ILCE-6400 2.00, ILCE-7M3 4.04, ZV-1 2.01, ZV-E10 2.03) in artifacts/tests/tier1-dmm-e0884/receipt.json (sha256 4e2530ccb296041012ee999bd64f1ec1b8b0cd3c3d1d5f79e176759e40dab8a2) decodes exact extent chains, Rule-0..63 bitmasks, leaf byte budgets, and 4-body parity for all 213 remaining unattributed D2B units, promoting them from LOCATED to DECOMPILED (D2B: 379 SPEC_READY, 213 DECOMPILED, 0 LOCATED, 85.61%; overall 409 SPEC_READY, 213 DECOMPILED, 2 D1A LOCATED, 86.11% across 624 items)."
+evidence = ["E0884"]
+
+[[claim]]
+id = "DMM44"
+entities = ["dmm.ko", "dmm.unit", "dmm.config", "dmm.idt-cam", "dmm.idt-f303"]
+status = "verified-offline"
+text = "Strict-bar recalibration (E0886) preserves all E0878/E0883/E0884 4-body dmm.ko Unicorn budget/rule-mask decodes and 5-body consumer CFG callers, keeping D2A (20/20), D2C (4/4), and 37 live-QEMU non-zero D2B units (E0870) at SPEC_READY (61 total), grading D1A IDT_Init, D1B (3), D1C (1), D9R (1), and static-only/4-body-budget D2B units as DECOMPILED (468), and downgrading 6 cross-body-only D2B units (0x2c7, 0x339, 0x344, 0x1ee, 0x1fd, 0x240) and 87 unattributed 0B-budget D2B leaves to LOCATED (95 total with 2 D1A items; 58.58% overall across 624 items)."
+evidence = ["E0878", "E0883", "E0884", "E0886"]
+
+# --------------------------------------------------------------- frontier
+
+[[frontier]]
+id = "F01"
+title = "A per-body DMM map of rules, extents and unit types"
+state = "in-progress"
+entities = ["dmm.config", "dmm.ko", "dmm.rule", "dmm.unit", "dmm.pool"]
+evidence = ["E0035", "E0147", "E0796", "E0847", "E0532:a6400a", "E0870"]
+next = "ILCE-6400 2.00, ZV-1 2.01, ZV-E10 2.03 (E0847), and ILCE-7M3 4.04 (E0870) are parsed and mapped, and live QEMU /proc/udm/dmm_units + dmm_units2 readback is verified for 37 unit types (E0870). Remaining: ILCE-6400A 1.01 and ILCE-7C 2.03 DmmConfig.bin pairs."
+read_in_result = "Four-body config matrix and live QEMU /proc/udm/dmm_units readback complete (E0870); ILCE-6400A / ILCE-7C config pairs remain open."
+
+[[frontier]]
+id = "F02"
+title = "Root-cause ERR_DMM 0xe0b00 on sony-a7m3 and sony-a7c"
+state = "in-progress"
+entities = ["dmm.err-dmm", "dmm.unit", "dmm.idt-f303", "dmm.pool"]
+evidence = ["E0795:ilce-7m3", "E0796", "E0847", "E0864"]
+next = "E0864 identifies sds_face_mem (0x639574e4 / 0x6396fef0 -> AllocNew wrapper 0x6396b78c / 0x639874a4, rule=5) as the per-frame 0xE0B00 consumer and observes healthy live-view allocation on sony-a7m3 (with IDT_REG_READBACK=1) and sony-a7c (0 LOGB ERR_DMM 0xe0b00 lines). Remaining: decrypted ILCE-7C 2.03 DmmConfig.bin/dmm.ko comparison and post-capture sony-a7c checks once qemu-a7c:F2 is unblocked."
+read_in_result = "Consumer and causal chain closed for sony-a7m3; sony-a7c shooting screen verified free of ERR_DMM 0xe0b00."
+
+[[frontier]]
+id = "F03"
+title = "Pool sizing for Open Gate/10-bit frames, RAM apps and native UVC buffers"
+state = "in-progress"
+entities = ["dmm.pool", "dmm.config", "dmm.rule"]
+evidence = ["E0146", "E0147", "E0148", "E0852", "E0866:dmm", "E0870", "E0872", "E0876"]
+next = "E0866, E0870, E0872, and E0876 measure live QEMU /proc/udm/dmm_extents + dmm_units occupancy (55 active handles, 37 unit types), decode dmm.ko table parsers & header[0x10+rule] quota (D2A 20/20 DECOMPILED), and exhaustively classify all 592 DmmConfig.bin units across av-cam.bin and nflasha15_unpacked (222 DECOMPILED, 370 LOCATED static-consumer ceiling, 0 UNMAPPED; 39.13% overall). Remaining: physical camera SetAllocRule(5) and active Open Gate / 10-bit / UVC free-margin readback under real services (candidate work only)."
+read_in_result = "Live QEMU Rule-0 occupancy measured (E0866), D2A 20/20 & D2B 222/592 decoded (E0872, E0876); physical camera Rule-5 active-service headroom remains open."
+
+# ----------------------------------------------------------------- hazards
+
+[[hazard]]
+id = "H01"
+title = "SET_PATH(OPEN) without an allocated DMM unit stalls the live camera for hours"
+effect = "ScalarJpegOpen loops on AllocUnitNew(0x276) every 2000 ms, logs MEMORY SHORTAGE at 20 attempts and exits only beyond 15,000 attempts (over 8 hours). In Mass Storage/rule 0 that allocation always returns -3, so an unverified 0x8120 SET_PATH(OPEN) would wedge ScalarInfraAsyncMain."
+rule = "Do not send 0x8120 to a live camera before /proc/udm/dmm_rule shows rule 5 and AllocUnitNew(0x276) and (0x274) both succeed; free both handles and restore rule 0 afterwards, as in the E0148 sequence."
+evidence = ["E0146", "E0148"]

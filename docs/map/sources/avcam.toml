@@ -1,0 +1,164 @@
+# Knowledge-map source: av-cam.bin (ORIL RTOS) static & cross-build mapping.
+# See docs/map/README.md for the schema.
+
+[meta]
+area = "avcam"
+title = "av-cam.bin (ORIL RTOS) static index, cross-build translation, and shard maturity"
+scope = """
+The Sony BIONZ X (CXD90045) av-cam.bin ORIL v4 flat RTOS image across ILCE-6400 2.00
+(indexed updater build 90d515cf... at 96.07 % dashboard maturity and physical camera build
+dd8f8d0c... with cross-build translation, indirect call edges, and reverse-translated
+Open Gate findings) and ILCE-7M3 4.04 (e1b0f84e..., 322 commands, cc_buf_idx_pa and
+real-body mod validation, and S1C/S2A static decode reaching 64.50 % overall maturity)."""
+evidence_span = "see record index"
+reviewed = "2026-12-07"
+records = [
+  "E0759",
+  "E0765",
+  "E0842",
+  "E0843",
+  "E0859",
+  "E1880",
+  "E1881",
+  "E1882",
+  "E1883",
+]
+deep_reviewed = [
+  "E0759",
+  "E0765",
+  "E0842",
+  "E0843",
+  "E0859",
+  "E1880",
+  "E1881",
+  "E1882",
+  "E1883",
+]
+not_covered = """
+DMM kernel driver internals (dmm-idt area), per-mod FilmSimulations/SLog3Ext userland
+injection details (mods area), and live QEMU/physical-body av-cam boot loops (qemu-a6400
+and hardware-live areas)."""
+
+# ---------------------------------------------------------------- entities
+
+[[entity]]
+id = "avcam.a6400_map_build"
+kind = "source"
+name = "ILCE-6400 2.00 av-cam.bin (updater / map build)"
+aliases = ["90d515cf", "90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e"]
+summary = "16,674,456-byte ORIL v4 image at VA 0x635c6000 (58,144 candidate functions, 285 commands, 748 tags); indexed in docs/avcam-map/ at 96.07 % overall maturity."
+
+[[entity]]
+id = "avcam.a6400_camera_build"
+kind = "source"
+name = "ILCE-6400 av-cam.bin (physical camera build)"
+aliases = ["dd8f8d0c", "av-cam-camera-original.bin"]
+summary = "16,803,048-byte ORIL v4 image running on the physical ILCE-6400; differs in header/descriptor layout from 90d515cf..., requiring cross-build translation before live reads."
+
+[[entity]]
+id = "avcam.a7m3_404"
+kind = "source"
+name = "ILCE-7M3 4.04 av-cam.bin"
+aliases = ["e1b0f84e", "e1b0f84e8323005a34b43de6dd0083fca712d2c654f0d9716512e0a54631bbe7"]
+summary = "18,449,784-byte ORIL v4 image at VA 0x635c6000 (57,567 candidate functions, 322 commands at 0x1173ca0, 759 tags, 177 MMIO pages); tracked in docs/avcam-map-a7m3/ at 64.50 % overall maturity."
+
+[[entity]]
+id = "avcam.oril_header"
+kind = "field"
+name = "ORIL v4 header, ARM stub, and service table"
+address = "0x635c6000"
+aliases = ["0x635c6030", "0x635c60b4", "0x635c60d8"]
+summary = "9 vector words (+0x0c..+0x2c), 20-byte ARM entry stub (+0x30..+0x44), loader descriptor (+0x14 -> 0x635c60b4), and 209-word runtime service table at 0x635c60d8."
+
+[[entity]]
+id = "avcam.xbuild"
+kind = "tool"
+name = "avcam_xbuild / avcam_indirect"
+aliases = ["tools/research/avcam_xbuild.py", "tools/research/avcam_indirect.py", "camera-build-xrefs.jsonl"]
+summary = "Cross-build Thumb function/data translator (88.4 % function pairing) and indirect-call/table resolver (19,058 indirect edges, 6,117 return-preceded unindexed starts)."
+
+[[entity]]
+id = "avcam.a7m3_cc_buf_idx"
+kind = "address"
+name = "ILCE-7M3 4.04 cc_buf_idx_pa ping-pong byte"
+address = "0x0468D498"
+aliases = ["0x6468D498", "0x63ae887c"]
+summary = "Double-buffer bank index byte (0 <-> 1) for ILCE-7M3 4.04 color-correction output buffers, read by Thumb getter 0x63ae887c..0x63ae8898 with bank stride 0x1144."
+
+[[entity]]
+id = "avcam.a7m3_s1c_s2a"
+kind = "module"
+name = "ILCE-7M3 4.04 Shards S1C (DMM/DMA) and S2A (Mode Sequencer)"
+aliases = ["S1C_memory_dma.json", "S2A_mode_sequencer.json"]
+summary = "Shard 1C (8 functions, 3 tags, 5 MMIO pages; 58.75 %) and Shard 2A (27 functions, 25 tags; 53.56 %) in docs/avcam-map-a7m3/."
+
+# ---------------------------------------------------------------- claims
+
+[[claim]]
+id = "AVC01"
+entities = ["avcam.a6400_map_build", "avcam.oril_header"]
+status = "verified-offline"
+text = "ILCE-6400 2.00 av-cam.bin (90d515cf..., 16,674,456 B at VA 0x635c6000) indexes 58,144 candidate functions, 301,722 direct call edges, 21,046 strings, 748 tags, 1,220 MMIO pages, and 285 commands at 0x645773c8; the Phase 0 Ghidra raw import (ARM:LE:32:v7) and pointer-flow string pass (10,837 refs) pass deterministically, and the overall ILCE-6400 2.00 dashboard maturity is 96.07 %."
+evidence = ["E0759"]
+
+[[claim]]
+id = "AVC02"
+entities = ["avcam.oril_header"]
+status = "verified-offline"
+text = "The ORIL v4 header at 0x635c6000 carries 9 ARM vector words (+0x0c..+0x2c) for entry(pre), entry(main), descriptor (0x635c60b4), suspend, resume, exit, and three ARM BX LR leaves (func1..func3); suspend (0x635dca88) clears BSS and copies 0xcee64 bytes from 0x645acf00 down to 0x644d3380, and liro.ko copies 0x344 service-table bytes to 0x635c60d8."
+evidence = ["E0765"]
+
+[[claim]]
+id = "AVC03"
+entities = ["avcam.a6400_camera_build", "avcam.a6400_map_build", "avcam.oril_header"]
+status = "verified-physical"
+text = "The physical ILCE-6400 runs av-cam build dd8f8d0c... (16,803,048 B) rather than the indexed updater build 90d515cf..., shifting ARM stub BLX targets by +0x88 bytes and moving RAM/BSS descriptor bases; live /dev/mem reads confirmed 202 of 209 runtime service-table words at 0x635c60d8 (0 mismatches against liro.ko relocations) and 95 forwarded liro-N GIC IRQs across CPUs 0..2."
+evidence = ["E1880"]
+
+[[claim]]
+id = "AVC04"
+entities = ["avcam.xbuild", "avcam.a6400_map_build", "avcam.a6400_camera_build"]
+status = "verified-offline"
+text = "avcam_xbuild pairs 51,387 / 58,144 (88.4 %) functions and 34,720 data anchors between 90d515cf... and dd8f8d0c..., validating 285/285 held-out command handlers and all 5 live ARM stub BLX targets; reverse translation carries 635 of 672 (94.5 %) Open Gate camera-build citations into docs/avcam-map/camera-build-xrefs.jsonl."
+evidence = ["E1881", "E1883"]
+
+[[claim]]
+id = "AVC05"
+entities = ["avcam.xbuild", "avcam.a6400_map_build"]
+status = "verified-offline"
+text = "avcam_indirect resolves 2,274 pointer tables and 19,058 indirect call edges on 90d515cf..., reaching 4,988 previously orphaned functions and uncovering 6,117 return-preceded unindexed Thumb code targets inside pointer tables (showing the prologue-based function denominator omits leaf/merged functions)."
+evidence = ["E1882"]
+
+[[claim]]
+id = "AVC06"
+entities = ["avcam.a7m3_404", "avcam.a7m3_cc_buf_idx"]
+status = "verified-physical"
+text = "ILCE-7M3 FW 4.04 av-cam.bin (e1b0f84e..., 322 commands) exposes cc_buf_idx_pa at PA 0x0468D498 (VA 0x6468D498) via getter 0x63ae887c..0x63ae8898 (bank stride 0x1144), verified by QEMU pmemsave ping-pong dumps (0 <-> 1) and physical ILCE-7M3 FW 4.04 body execution of mlv2 and mods (HelloA7M3, HelloAction, RearLcd60fps, SLog3Ext, MovieNR, BitrateBoost, MenuTouchFull, and FilmSimulations)."
+evidence = ["E0842", "E0843"]
+
+[[claim]]
+id = "AVC07"
+entities = ["avcam.a7m3_404", "avcam.a7m3_s1c_s2a"]
+status = "verified-offline"
+text = "Offline Capstone Thumb-2 audit on ILCE-7M3 4.04 av-cam.bin (e1b0f84e...) promotes 6 real S1C functions (0x635e2c28, 0x63a82f3c..0x63a83284; keeping 0x63853244 UNMAPPED as a literal-pool false-positive prologue) and all 3 MemAreaMSDebug_* tags to DECOMPILED (S1C 34.38 % -> 58.75 %), and promotes all 25 remaining S2A functions (22 STATECACHE cluster, Release, seq_brcEncode, seqSRotateCallBack) plus 5 tags (RESTART, rev_af_mode, seqClippingDecCallback, seqStitchCallBack, seq_panoramaClippingDecode) to DECOMPILED (S2A 30.48 % -> 53.56 %; overall avcam-map-a7m3 maturity 64.40 % -> 64.50 %)."
+evidence = ["E0859"]
+
+# ---------------------------------------------------------------- frontier
+
+[[frontier]]
+id = "F01"
+title = "ILCE-7M3 4.04 avcam-map-a7m3 remaining shards (2B..2F, 9R)"
+state = "in-progress"
+next = "Decompile and replay remaining S2B..S2F and S9R functions and resolve the 5 unreferenced seq_* tags in S2A."
+notes = "Overall avcam-map-a7m3 maturity is 64.50 % after S1C (58.75 %) and S2A (53.56 %) static decode; 5 unreferenced seq_* tags in S2A and remaining shards await deeper decode or Unicorn replay."
+evidence = ["E0859"]
+
+# ---------------------------------------------------------------- hazards
+
+[[hazard]]
+id = "H01"
+title = "Cross-build VA mismatch between ILCE-6400 updater and physical camera"
+severity = "high"
+effect = "Reading 90d515cf... map VAs directly from physical ILCE-6400 /dev/mem lands on unrelated static data or shifted code."
+rule = "Translate 90d515cf... VAs to dd8f8d0c... via tools.research.avcam_xbuild before live reads, and read only on function-exact, function-aligned, data-anchor, or data-bracketed + bytes-equal."
+evidence = ["E1880", "E1881", "E1883"]

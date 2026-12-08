@@ -1,0 +1,174 @@
+{
+  "schema_version": 1,
+  "meta": {
+    "image_sha256": "90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e",
+    "image_size": 16674456,
+    "oril_base": "0x635c6000",
+    "avcam_index_schema_version": "1",
+    "source_tool": "tools.research.spica_indexer"
+  },
+  "windows": [
+    {
+      "id": "spica-unit0",
+      "shard": "P1A_spica_core",
+      "start": "0xf3810000",
+      "end": "0xf3811fff",
+      "title": "SPICA unit 0",
+      "evidence": [
+        "map:spica#SPC01"
+      ],
+      "note": "unit base and +0x100..+0x148 monomial block"
+    },
+    {
+      "id": "spica-unit1",
+      "shard": "P1A_spica_core",
+      "start": "0xf3910000",
+      "end": "0xf3911fff",
+      "title": "SPICA unit 1",
+      "evidence": [
+        "map:spica#SPC01"
+      ],
+      "note": "second unit, same offset layout as unit 0"
+    },
+    {
+      "id": "ccnr-apl0",
+      "shard": "P1B_ccnr_block",
+      "start": "0xf3850000",
+      "end": "0xf3851fff",
+      "title": "CCNR engine / APL units 0 and 1",
+      "evidence": [
+        "map:spica#SPC03",
+        "map:spica#SPC05"
+      ],
+      "note": "one base, two firmware names; identity is open (SPC07)"
+    },
+    {
+      "id": "apl1",
+      "shard": "P1B_ccnr_block",
+      "start": "0xf3950000",
+      "end": "0xf3951fff",
+      "title": "APL unit pair 1",
+      "evidence": [
+        "map:spica#SPC03"
+      ],
+      "note": "0xF3950000/0xF3951000"
+    },
+    {
+      "id": "apl2",
+      "shard": "P1B_ccnr_block",
+      "start": "0xf3a50000",
+      "end": "0xf3a51fff",
+      "title": "APL selector 2",
+      "evidence": [
+        "map:spica#SPC03"
+      ],
+      "note": "0xF3A50000/0xF3A51000"
+    },
+    {
+      "id": "stripe-left",
+      "shard": "P2A_dual_stripe_split",
+      "start": "0xf3011000",
+      "end": "0xf3011fff",
+      "title": "dual-stripe 4K left tile",
+      "evidence": [
+        "handoff:open-gate#2"
+      ],
+      "note": "left stripe geometry, 0xF3011204..10 in the handoff"
+    },
+    {
+      "id": "stripe-right",
+      "shard": "P2A_dual_stripe_split",
+      "start": "0xf3111000",
+      "end": "0xf3111fff",
+      "title": "dual-stripe 4K right tile",
+      "evidence": [
+        "handoff:open-gate#2"
+      ],
+      "note": "right stripe geometry, 0xF3111204..10 in the handoff"
+    }
+  ],
+  "shards": [
+    "P1A_spica_core",
+    "P1B_ccnr_block",
+    "P1C_open_scope",
+    "P2A_dual_stripe_split",
+    "P2B_yc_pin_handoff",
+    "P2C_open_scope",
+    "P9R_residue"
+  ],
+  "mmio": [
+    "0xf3011000",
+    "0xf3111000",
+    "0xf3810000",
+    "0xf3811000",
+    "0xf3850000",
+    "0xf3851000",
+    "0xf3910000",
+    "0xf3911000",
+    "0xf3950000",
+    "0xf3951000",
+    "0xf3a50000",
+    "0xf3a51000"
+  ],
+  "tags": [
+    "Vol",
+    "Zoom"
+  ],
+  "anchors": [
+    "spica.unit0.pbl_clkctl",
+    "spica.unit0.sysv_slot",
+    "spica.unit0.monomials.start",
+    "spica.unit0.monomials.end",
+    "spica.unit1.pbl_clkctl",
+    "spica.unit1.sysv_slot",
+    "spica.unit1.monomials.start",
+    "spica.unit1.monomials.end",
+    "spica.base_table",
+    "ccnr.out_width",
+    "ccnr.out_height",
+    "ccnr.out_pitch",
+    "ccnr.luma_plane",
+    "ccnr.sram_in0",
+    "ccnr.sram_in1",
+    "ccnr.frame0",
+    "ccnr.frame1",
+    "ccnr.aux",
+    "apl.subfn_range",
+    "apl.subfn_block",
+    "stripe.left.in_h",
+    "stripe.left.v_step",
+    "stripe.left.mode_word",
+    "stripe.right.in_h",
+    "stripe.right.v_step",
+    "stripe.right.mode_word",
+    "yc-pin",
+    "yc-pin.vdf-update",
+    "yc-pin.api-wrapper",
+    "tap.4k.record",
+    "loader.global",
+    "loader.spica_4k_sizes",
+    "report.tap.format",
+    "report.noise.format",
+    "report.logger"
+  ],
+  "functions": {
+    "0x6374f870": "P1B_ccnr_block",
+    "0x63751296": "P1B_ccnr_block",
+    "0x6375144a": "P1B_ccnr_block",
+    "0x63751492": "P1B_ccnr_block",
+    "0x637514de": "P1B_ccnr_block",
+    "0x6375152a": "P1B_ccnr_block",
+    "0x63751572": "P1B_ccnr_block",
+    "0x637515be": "P1B_ccnr_block",
+    "0x6375160a": "P1B_ccnr_block",
+    "0x6395103a": "P2A_dual_stripe_split",
+    "0x63951512": "P2A_dual_stripe_split",
+    "0x6395162a": "P2A_dual_stripe_split",
+    "0x6398e8a8": "P9R_residue",
+    "0x63992540": "P9R_residue",
+    "0x63993c14": "P9R_residue",
+    "0x63a1b210": "P1A_spica_core",
+    "0x63a1b9f4": "P1A_spica_core",
+    "0x63d709c4": "P1A_spica_core"
+  }
+}

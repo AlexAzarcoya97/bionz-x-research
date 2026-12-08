@@ -12,6 +12,7 @@ from unittest import mock
 from project_paths import PROJECT_ROOT
 from src.a6400.mod_manager import usb_driver
 from src.a6400.mod_manager.camera_service import LiveCameraTransport
+from src.a6400.mod_manager.tools_bundle import save_settings
 from src.a6400.mod_manager.usb_driver import (
     DriverMissing,
     UsbDeviceRecord,
@@ -45,6 +46,50 @@ def _write_helper(base: Path, *, good_hash: bool = True) -> Path:
         "\ufeff" + json.dumps({"sha256": digest, "libwdi_commit": "30df0c0e"}), encoding="utf-8"
     )
     return exe
+
+
+class SdBootBodyKeepsStorageDriverTests(unittest.TestCase):
+    """SD-boot bodies talk to the camera through USBSTOR; the card must stay browsable."""
+
+    def _install(self, target_id, pid, records):
+        calls = []
+        with tempfile.TemporaryDirectory() as tmp:
+            save_settings(Path(tmp), {"target_id": target_id})
+            _write_helper(Path(tmp))
+            try:
+                install_winusb(pid, data_dir=Path(tmp), helper_base=Path(tmp), scanner=lambda: records,
+                               runner=lambda *a: calls.append(a) or 0, rebind_wait_s=0)
+            except ValueError as exc:
+                return calls, str(exc)
+        return calls, None
+
+    def test_a6100_mass_storage_is_never_rebound(self):
+        calls, error = self._install("ilce_6100", MSC.pid, [MSC])
+        self.assertEqual(calls, [])
+        self.assertIn("mass-storage driver", error or "")
+
+    def test_senser_bodies_can_still_rebind_mass_storage(self):
+        calls, error = self._install("ilce_6400", MSC.pid, [MSC])
+        self.assertIsNone(error)
+        self.assertEqual(len(calls), 1)
+
+    def test_a6100_service_mode_device_is_unaffected(self):
+        calls, error = self._install("ilce_6100", SENSER_NONE.pid, [SENSER_NONE])
+        self.assertIsNone(error)
+        self.assertEqual(len(calls), 1)
+
+    def test_a6100_status_offers_no_button_for_mass_storage(self):
+        status = {"platform_supported": True, "devices": [
+            {**classify_device(MSC), "instance_id": MSC.instance_id, "mi": None, "service": "USBSTOR",
+             "description": MSC.description, "inf_path": MSC.inf_path}]}
+        with tempfile.TemporaryDirectory() as tmp:
+            save_settings(Path(tmp), {"target_id": "ilce_6100"})
+            api = ModManagerApi(data_dir=Path(tmp))
+            with mock.patch.object(usb_driver, "driver_status", return_value=status), \
+                    mock.patch.object(usb_driver, "our_driver_packages", return_value=[]):
+                device = api.usb_driver_status()["devices"][0]
+        self.assertFalse(device["needs_driver"])
+        self.assertFalse(device["eligible"])
 
 
 class ClassificationTests(unittest.TestCase):

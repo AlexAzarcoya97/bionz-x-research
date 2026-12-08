@@ -15,7 +15,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: status-assets
+  group: discord-status-dfeout
   cancel-in-progress: false
 
 jobs:
@@ -39,16 +39,35 @@ jobs:
       - name: Publish dfeout-status.svg to status-assets branch
         run: |
           set -euo pipefail
-          STAGE=$(mktemp -d)
-          cp /tmp/dfeout-status.svg "$STAGE/dfeout-status.svg"
-          cd "$STAGE"
-          git init -b status-assets
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add dfeout-status.svg
-          git commit -m "chore(dfeout): publish DFE output-path status svg"
-          git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
-          git push --force origin status-assets:refs/heads/status-assets
+          REMOTE="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          for attempt in 1 2 3 4 5; do
+            STAGE=$(mktemp -d)
+            if git ls-remote --exit-code --heads "$REMOTE" status-assets >/dev/null 2>&1; then
+              git clone --depth 1 --branch status-assets "$REMOTE" "$STAGE"
+            else
+              git init -b status-assets "$STAGE"
+            fi
+            cp "/tmp/dfeout-status.svg" "$STAGE/dfeout-status.svg"
+            cd "$STAGE"
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add "dfeout-status.svg"
+            if git diff --cached --quiet; then
+              echo "dfeout-status.svg unchanged on status-assets"
+              break
+            fi
+            git commit -m "chore(dfeout): publish dfeout status svg"
+            if git push "$REMOTE" HEAD:refs/heads/status-assets; then
+              break
+            fi
+            cd /
+            rm -rf "$STAGE"
+            if [ "$attempt" -eq 5 ]; then
+              echo "::error::Failed to push dfeout-status.svg to status-assets after 5 attempts"
+              exit 1
+            fi
+            sleep $((attempt * 2))
+          done
 
       - name: Convert SVG to PNG
         run: |

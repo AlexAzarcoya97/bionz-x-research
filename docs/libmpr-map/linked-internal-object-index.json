@@ -1,0 +1,59 @@
+{
+ "evidence": "E0885",
+ "library": "libmpr",
+ "shard": "M9R",
+ "image_sha256": "40a86215a4a03d30be0f12a492739898c509a5eb221586e774478c545b09bb12",
+ "linked_set_sha256": "cd3000234aeb8f8b2b6e782d3993cb91f3fbde75d897023cb47b26bceb8797d7",
+ "run_linked_set_sha256": "ac5c0ea1f1bb1764bb265ccda3a3e76f95a39f0d47a73f188d671c7383414a71",
+ "rows": 27141,
+ "totals": {
+  "DECOMPILED": 5647,
+  "LOCATED": 21494
+ },
+ "profiles": [
+  "args-zero",
+  "this-obj-zero",
+  "obj-zero",
+  "obj-self"
+ ],
+ "columns": [
+  "va",
+  "state",
+  "size",
+  "insns",
+  "mode",
+  "callees",
+  "ret_status",
+  "body_sha256",
+  "outcomes"
+ ],
+ "parts": [
+  {
+   "file": "linked-internal-object-01.jsonl",
+   "shard": "M9R",
+   "rows": 10346,
+   "bytes": 1399954,
+   "sha256": "5c5d6c6d387a161f53eea8d647c568016a40205209b2582c539aaa7642762f8f",
+   "first": "0x00193578",
+   "last": "0x004e4aac"
+  },
+  {
+   "file": "linked-internal-object-02.jsonl",
+   "shard": "M9R",
+   "rows": 10899,
+   "bytes": 1399971,
+   "sha256": "7bbc9bfb296056fa0fb576b0db86e42c051fb6bbdf8c03034586a209b1a19df8",
+   "first": "0x004e4be0",
+   "last": "0x007e1e1c"
+  },
+  {
+   "file": "linked-internal-object-03.jsonl",
+   "shard": "M9R",
+   "rows": 5896,
+   "bytes": 674518,
+   "sha256": "49bb8a36a9fbe03dff86e2d4f1968b2f6f4a868008fa2ff22dda1e15bcf92024",
+   "first": "0x007e1f0c",
+   "last": "0x0095dd5c"
+  }
+ ]
+}

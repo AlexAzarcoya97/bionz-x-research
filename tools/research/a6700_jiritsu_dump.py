@@ -152,6 +152,127 @@ INFO_JOB = (
     b"$(busybox cat $p/size); done; busybox ls -l /dev/nflasha*; busybox df\n"
 )
 
+# --state mode: a fixed list of read-only text queries. No partition, no /dev node and no
+# process memory is read; nothing is written except the worker's own output file in the
+# nonce RAM directory. The list is data, not user input: ``validate_state_command`` checks
+# every entry and the per-pid template before a job is sent.
+STATE_INTERRUPTS_GAP_S = 5.0
+STATE_MAX_PIDS = 96
+STATE_QUERIES = (
+    ("uptime_start", "busybox cat /proc/uptime"),
+    ("interrupts_1", "busybox cat /proc/interrupts"),
+    # interrupts_2 is sent STATE_INTERRUPTS_GAP_S seconds after interrupts_1 (host wait).
+    ("interrupts_2", "busybox cat /proc/interrupts"),
+    ("version", "busybox cat /proc/version /proc/cmdline"),
+    ("cpuinfo", "busybox cat /proc/cpuinfo /proc/stat /proc/loadavg"),
+    ("modules", "busybox cat /proc/modules"),
+    ("iomem", "busybox cat /proc/iomem"),
+    ("devices", "busybox cat /proc/devices /proc/misc /proc/filesystems"),
+    ("mounts", "busybox cat /proc/mounts /proc/partitions /proc/meminfo"),
+    # dmesg without -c/-C reads the ring buffer non-destructively (syslog READ_ALL).
+    ("dmesg", "busybox dmesg"),
+    # One stat line per task: pid, (comm), state, ..., vsize (field 23; 0 for kernel threads).
+    ("proc_stat", "for d in /proc/[0-9]*; do busybox cat $d/stat; done"),
+    ("sys_class", "busybox ls /sys/class"),
+    # The A6700 kernel has no gpiolib and no IIO (kallsyms: no gpiochip_add, gpiolib_sysfs_init or
+    # iio_device_register); GPIO and key/ADC state are exposed by the Sony UDIF proc directory.
+    ("udm_list", "busybox ls -l /proc/udm"),
+    # gpio-sn.c gpio_read_proc: DIR/RDATA/IEN/PORT/WDATA of every port the driver probed, read
+    # through the driver's own mapping (GPL source, ilce-6700-v200 drivers/char/gpio-sn.c).
+    ("udm_gpio", "busybox cat /proc/udm/gpio"),
+    # input.ko proc read in whatever print mode is current (module default 0 = "table").
+    ("udm_input", "busybox cat /proc/udm/input"),
+    ("sys_input", "busybox cat /proc/bus/input/devices"),
+    ("sys_platform", "busybox ls /sys/bus/platform/devices"),
+    ("debugfs_list", "busybox ls /sys/kernel/debug"),
+)
+STATE_PID_TEMPLATE = "busybox cat /proc/{pid}/cmdline /proc/{pid}/status /proc/{pid}/maps"
+# One stat line per thread of the process: tid, (thread name), state, ..., processor (field 39).
+STATE_PID_TASKS_TEMPLATE = "busybox cat /proc/{pid}/task/*/stat"
+STATE_END_QUERY = ("uptime_end", "busybox cat /proc/uptime")
+# --state-input-modes (separate opt-in): input.ko returns raw ADC values, GPIO key bits, the
+# current key state and the sub-micro front keys only after its print mode is selected by a write
+# to /proc/udm/input. The write handler (input.ko .text 0x1d8) only parses the word and stores a
+# mode index (table 0, get 1, adc 2, front 3, gpio 4, vgrip 5); the read handler (0x33f8) then
+# queries the key path. These are the only writes of the --state mode. Each command is matched
+# exactly; "table" (the module default) is restored at the end even when a mode read fails.
+INPUT_MODE_QUERIES = (
+    ("input_adc", "echo adc >/proc/udm/input; busybox cat /proc/udm/input"),
+    ("input_gpio", "echo gpio >/proc/udm/input; busybox cat /proc/udm/input"),
+    ("input_get", "echo get >/proc/udm/input; busybox cat /proc/udm/input"),
+    # front sends a synchronous message to the sub-micro (power switch, play, menu): last.
+    ("input_front", "echo front >/proc/udm/input; busybox cat /proc/udm/input"),
+)
+INPUT_MODE_RESTORE = ("input_restore", "echo table >/proc/udm/input; busybox cat /proc/udm/input")
+_STATE_APPLETS = ("busybox cat ", "busybox ls ", "busybox dmesg", "for d in /proc/[0-9]*; do busybox cat ")
+_STATE_FORBIDDEN = (">", "|", "`", "$(", "&&", "||", "/dev/", "kmsg", "kcore", "pagemap",
+                    "dmesg -", " dd", "rm ", "mv ", "cp ", "echo", "printf", "busybox mount", "umount", "insmod",
+                    "rmmod", "modprobe", "kill", "reboot", "nflasha", "sysrq", "/setting", "/tmp")
+
+
+def validate_state_command(command: str) -> str:
+    """Refuse anything but a read-only ``cat``/``ls``/``dmesg`` of /proc or /sys text."""
+    if not command.isascii() or "\n" in command or not command.startswith(_STATE_APPLETS):
+        raise ValueError(f"State query outside the read-only applet list: {command!r}")
+    loop = "for d in /proc/[0-9]*; do busybox cat $d/stat; done"
+    if (";" in command or "&" in command) and command != loop:
+        raise ValueError(f"State query chains commands: {command!r}")
+    for token in _STATE_FORBIDDEN:
+        if token in command:
+            raise ValueError(f"State query contains {token!r}: {command!r}")
+    if re.search(r"/(mem|kmem|environ)(\s|;|$)", command):
+        raise ValueError(f"State query reads process memory or environment: {command!r}")
+    for path in re.findall(r"(?:^|\s)(/\S+)", command):
+        if not path.startswith(("/proc/", "/sys/")):
+            raise ValueError(f"State query reads outside /proc and /sys: {path!r}")
+    return command
+
+
+def _check_pid(pid) -> int:
+    if not isinstance(pid, int) or isinstance(pid, bool) or not 1 <= pid < 1 << 22:
+        raise ValueError(f"Invalid pid {pid!r}")
+    return pid
+
+
+def state_pid_command(pid: int) -> str:
+    return validate_state_command(STATE_PID_TEMPLATE.format(pid=_check_pid(pid)))
+
+
+def state_pid_tasks_command(pid: int) -> str:
+    return validate_state_command(STATE_PID_TASKS_TEMPLATE.format(pid=_check_pid(pid)))
+
+
+def user_pids(proc_stat_text: str) -> list[tuple[int, str]]:
+    """Pids with a non-zero vsize (user processes) from the ``proc_stat`` query output."""
+    found = []
+    for line in proc_stat_text.splitlines():
+        match = re.match(r"^(\d+) \((.*)\) (\S) (.*)$", line)
+        if not match:
+            continue
+        rest = match.group(4).split()
+        # rest[0] is field 4 (ppid), so vsize (field 23) is rest[19]; rest[18] is starttime
+        # (field 22), which is non-zero for kernel threads too (E9566 run state-2 receipt).
+        if len(rest) > 19 and rest[19].isdigit() and int(rest[19]) > 0:
+            found.append((int(match.group(1)), match.group(2)))
+    return sorted(set(found))
+
+
+def tool_provenance(argv) -> dict:
+    """Command line, tool blob hash and Git state, recorded in report.json (E9324 gap 2)."""
+    here = Path(__file__).resolve()
+    result = {"argv": list(argv) if argv is not None else sys.argv[1:],
+              "tool_sha256": hashlib.sha256(here.read_bytes()).hexdigest()}
+    root = here.parents[2]
+    for key, cmd in (("git_head", ["git", "rev-parse", "HEAD"]),
+                     ("git_tool_status", ["git", "status", "--porcelain", "--", str(here)])):
+        try:
+            done = subprocess.run(cmd, cwd=root, capture_output=True, text=True, timeout=20)
+            result[key] = done.stdout.strip() if done.returncode == 0 else f"rc={done.returncode}"
+        except Exception as error:  # noqa: BLE001 - provenance is best effort, recorded
+            result[key] = repr(error)
+    result["tool_dirty"] = bool(result.get("git_tool_status"))
+    return result
+
 
 class Channel:
     """Senser Jiritsu exchanges over an authenticated 054C:0336 handle."""
@@ -335,9 +456,10 @@ def diagnose_reads(channel, ram_dir) -> list:
     return results
 
 
-def acquire(args) -> int:
+def acquire(args, argv=None) -> int:
+    state_mode = bool(getattr(args, "state", False))
     try:
-        selected = expand_partitions(args.partitions)
+        selected = [] if state_mode else expand_partitions(args.partitions)
     except ValueError as error:
         print(f"Refusing: {error}", file=sys.stderr)
         return 2
@@ -347,6 +469,8 @@ def acquire(args) -> int:
     channel_log: list = []
     ram_dir = f"{RAM_PARENT}/a6700-{uuid.uuid4().hex}"
     report = {"tool": "a6700_jiritsu_dump", "started": now(), "events": events,
+              "mode": "state" if state_mode else "dump",
+              "provenance": tool_provenance(argv),
               "partitions": {}, "ram_dir": ram_dir,
               "coverage": {"selected": selected, "allowed": list(ALL_PARTITIONS),
                            "excluded": sorted(EXCLUDED), "captured": [],
@@ -387,6 +511,9 @@ def acquire(args) -> int:
         report["info"] = info
         if info["memfree_kib"] is None or info["memfree_kib"] < MIN_MEMFREE_KIB:
             raise RuntimeError(f"MemFree below guard: {info['memfree_kib']}")
+        if state_mode:
+            capture_state(channel, ram_dir, out, report,
+                          input_modes=bool(getattr(args, "state_input_modes", False)))
         if args.diagnose or args.diagnose_first:
             report["diagnose"] = diagnose_reads(channel, ram_dir)
             if args.diagnose:
@@ -409,6 +536,8 @@ def acquire(args) -> int:
         events.append({"t": now(), "event": "failure", "error": repr(error)})
     finally:
         report["cleanup"] = cleanup(channel, ram_dir, uploaded)
+        report["cleanup"]["verified"] = bool(report["cleanup"].get("run_sh_absent")
+                                             and report["cleanup"].get("loader_absent"))
         try:
             if auth is not None:
                 auth.stop()
@@ -436,6 +565,8 @@ def acquire(args) -> int:
         print(f"captured {len(report['coverage']['captured'])}/{len(selected)} partitions; "
               f"excluded={sorted(EXCLUDED)}; skipped={sorted(skipped)}; missing={missing}",
               file=sys.stderr)
+    if state_mode and uploaded and not report["cleanup"]["verified"]:
+        return 1
     return 1 if ("failure" in report or report["coverage"].get("missing")) else 0
 
 
@@ -495,6 +626,71 @@ def capture_partition(channel, ram_dir, name, size, out, report, max_chunks):
         entry["file"] = target.name
 
 
+def validate_input_mode_command(command: str) -> str:
+    """Only the exact /proc/udm/input mode commands above are accepted."""
+    allowed = {cmd for _, cmd in INPUT_MODE_QUERIES} | {INPUT_MODE_RESTORE[1]}
+    if command not in allowed:
+        raise ValueError(f"Input-mode command outside the fixed list: {command!r}")
+    return command
+
+
+def capture_state(channel, ram_dir, out: Path, report: dict, input_modes: bool = False) -> None:
+    """Run the fixed read-only query list; a failed query is recorded and the list continues."""
+    state_dir = out / "state"
+    state_dir.mkdir()
+    rows: list = []
+    report["state"] = {"queries": rows}
+
+    def one(name: str, command: str, validator=validate_state_command) -> str:
+        validator(command)
+        row = {"name": name, "command": command, "t": now()}
+        rows.append(row)
+        try:
+            text = run_job(channel, ram_dir, (command + "\n").encode("ascii"))
+        except Exception as error:  # noqa: BLE001 - recorded; read-only, the list continues
+            row["error"] = repr(error)
+            return ""
+        rc = re.search(r"^__RC__:(\d+)$", text, re.M)
+        row["rc"] = int(rc.group(1)) if rc else None
+        data = text.encode("utf-8")
+        row["bytes"] = len(data)
+        row["sha256"] = hashlib.sha256(data).hexdigest()
+        (state_dir / f"{name}.txt").write_bytes(data)
+        return text
+
+    stat_text = ""
+    for name, command in STATE_QUERIES:
+        if name == "interrupts_2":
+            time.sleep(STATE_INTERRUPTS_GAP_S)
+        text = one(name, command)
+        if name == "proc_stat":
+            stat_text = text
+    pids = user_pids(stat_text)
+    report["state"]["user_pids"] = [{"pid": pid, "comm": comm} for pid, comm in pids]
+    if len(pids) > STATE_MAX_PIDS:
+        report["state"]["pids_truncated"] = len(pids) - STATE_MAX_PIDS
+    for pid, _comm in pids[:STATE_MAX_PIDS]:
+        one(f"pid_{pid}", state_pid_command(pid))
+        one(f"pid_{pid}_tasks", state_pid_tasks_command(pid))
+    if input_modes:
+        report["state"]["input_modes"] = True
+        try:
+            for name, command in INPUT_MODE_QUERIES:
+                one(name, command, validate_input_mode_command)
+        finally:
+            one(*INPUT_MODE_RESTORE, validate_input_mode_command)
+    one(*STATE_END_QUERY)
+    starts = [r for r in rows if r["name"] in ("uptime_start", "uptime_end") and r.get("sha256")]
+    values = {}
+    for row in starts:
+        text = (state_dir / f"{row['name']}.txt").read_text(encoding="utf-8")
+        match = re.match(r"^(\d+\.\d+) ", text)
+        values[row["name"]] = float(match.group(1)) if match else None
+    report["state"]["uptime"] = values
+    if values.get("uptime_start") is not None and values.get("uptime_end") is not None:
+        report["state"]["uptime_monotonic"] = values["uptime_end"] > values["uptime_start"]
+
+
 def cleanup(channel, ram_dir, uploaded) -> dict:
     result = {"attempted": uploaded}
     if channel is None or not uploaded:
@@ -524,13 +720,30 @@ def main(argv=None) -> int:
                         help="Run the read diagnostics, then continue with the partitions")
     parser.add_argument("--diagnose", action="store_true",
                         help="Only test which GET_FILE reads of small RAM files succeed")
+    parser.add_argument("--state", action="store_true",
+                        help="Only run the fixed read-only /proc and /sys query list; read no "
+                             "partition (cannot be combined with --partitions or --diagnose*)")
+    parser.add_argument("--state-input-modes", action="store_true",
+                        help="With --state: also select the input.ko print modes adc/gpio/get/front "
+                             "by writing /proc/udm/input, read each, and restore 'table'")
+    parser.add_argument("--confirm-input-mode-write", action="store_true",
+                        help="Required with --state-input-modes: acknowledges the /proc/udm/input writes")
     parser.add_argument("--confirm-helper-upload", action="store_true",
                         help="Required: acknowledges the owned run.sh/libJit.so upload")
     args = parser.parse_args(argv)
+    if args.state and (args.partitions != list(DEFAULT_PARTITIONS) or args.max_chunks is not None
+                       or args.diagnose or args.diagnose_first):
+        print("Refusing: --state reads no partition and takes no partition or diagnose option",
+              file=sys.stderr)
+        return 2
+    if args.state_input_modes and not (args.state and args.confirm_input_mode_write):
+        print("Refusing: --state-input-modes needs --state and --confirm-input-mode-write",
+              file=sys.stderr)
+        return 2
     if not args.confirm_helper_upload:
         print("Refusing to contact the camera without --confirm-helper-upload", file=sys.stderr)
         return 2
-    return acquire(args)
+    return acquire(args, argv)
 
 
 if __name__ == "__main__":

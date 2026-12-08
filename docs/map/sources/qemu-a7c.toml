@@ -12,8 +12,17 @@ the S-Ele Refresh limit and its forced exception, the 0xF3040110 DRO/RCRAW stop-
 IIF0 SGC3 (0xF3120410), VPH and front-end AIF busy bits, the SG raster clock, FW 2.03 bringup
 (fe_xram, PCIe SD card-detect, cakey_latch), and Mod Loader v2 core loading on this machine."""
 evidence_span = "E0828-E0839, E9317-E9318"
-reviewed = "2026-12-06"
-deep_reviewed = ["E0828:ilce-7c", "E0829:ilce-7c", "E0833", "E0839", "E9317:ilce-7c", "E9318:ilce-7c"]
+reviewed = "2026-12-07"
+deep_reviewed = [
+  "E0828:ilce-7c",
+  "E0829:ilce-7c",
+  "E0833",
+  "E0839",
+  "E9317:ilce-7c",
+  "E9318:ilce-7c",
+  "notes/ilce-7c-fw200-serviceshell-telemetry.md",
+  "notes/ilce-7c-fw200-usb-and-sd-ground-truth.md",
+]
 records = [
   "E0828:ilce-7c",
   "E0829:ilce-7c",
@@ -166,3 +175,24 @@ entities = ["a7c.film-sim-203"]
 status = "verified-offline"
 text = "QEMU pmemsave diffs on -M sony-a7m3 (PP8 active) and -M sony-a7c resolve pp_mode_pa / pp_color_mode_pa / pp_gamma_type_pa (0x045FF904/0x045FF908/0x045FF929 on a7m3_404; 0x044B62E8/0x044B62EC/0x044B630D on a7c_203) and double-buffered cc_out* PAs (0x043AB8A0/0x043ABDCE/0x043AC9E4/0x043ACF12 on a7m3_404; 0x04457EA0/0x044584A2/0x04459120/0x04459722 on a7c_203; cc_buf_idx_pa and pa_to_va_va kept 0). MovieNR.mod (TARGET_ILCE7C_203, TARGET_ILCE7M3_404; phys_read_u8 for unaligned CS_IS_PAL_PA) and lvqguard (ScalarInfraSequenceJpeg 0x0444FF58 / 0x043A43DC) build in WSL with zero NEON and pass Unicorn install/ON+remove/OFF byte-for-byte restore tests."
 evidence = ["E0839"]
+
+[[claim]]
+id = "QA701"
+entities = ["qemu.a7c-board"]
+status = "verified-physical"
+text = "Physical ILCE-7C FW 2.00 (code=0032852226) host-observed USB descriptors and formatted 16 GB SDHC ground truth: MTP enumerates as 054C:0D28 (rather than 054C:0D2A), Mass Storage as 054C:0D29 (2 LUNs: SD + PMHOME), PC Remote as 054C:0D2B, and USB Streaming as 054C:0DE6 (UVC MI_00 + UAC MI_02); in-camera format plus 1 RAW+JPEG still and 1 XAVC S 50p clip produces PRIVATE/SONY/SONYCARD.IND, PRIVATE/M4ROOT/{STATUS.BIN,MEDIAPRO.XML,CLIP/C0001.MP4,C0001M01.XML,THMBNL/C0001T01.JPG}, AVF_INFO/{AVIN0001.{INT,BNP,INP},PRV00001.BIN}, and DCIM/100MSDCF/DSC00001.{JPG,ARW}."
+evidence = ["doc:notes/ilce-7c-fw200-usb-and-sd-ground-truth.md"]
+
+[[claim]]
+id = "QA702"
+entities = ["qemu.a7c-board"]
+status = "verified-physical"
+text = "On stock ILCE-7C FW 2.00 (Linux 3.0.27_nl-rt106+, 2021-11-15), Senser pulls of /usr/kmod/usb_extcmd.ko and /usr/lib/libusbcmd.so match ilce_7c in usb_debugger_compat.py, and libtestcmd.so / im.elf SHA-256s match a7c_layout.py; deploying /etc/ld.so.preload + usb_debug_launcher.so via Senser persists across cold battery-pull reboots but does not execute (0644 vfat fmask=0022 on /etc = /dev/nflasha10 and im.elf/launch_shell.el startup timing); all three test files were deleted and verified absent (error 130)."
+evidence = ["doc:notes/ilce-7c-fw200-usb-and-sd-ground-truth.md", "doc:notes/ilce-7c-fw200-serviceshell-telemetry.md"]
+
+[[claim]]
+id = "QA703"
+entities = ["qemu.a7c-board"]
+status = "verified-physical"
+text = "Read-only serviceshell + cam.readMemory telemetry on stock ILCE-7C FW 2.00 captures /proc/iomem, /proc/udm/{input,dmm_info,ma_memspace_info,gpio}, /proc/osal/uipc (OSAL Version 4.2), FW 2.00 /proc/kallsyms (usb_gadgetcore_register_driver 0x602bc7e0, usb_gadgetcore_ioctl 0x602bca2c, differing from FW 2.03), and 64-byte physical MMIO/XRAM snapshots (GPIO 0xF2910000, SGC 0xF3120200, VPH AIF59 0xF3441300, DMP SMAPH-S30 0xF1000000, fe_xram 0xFE5F0000)."
+evidence = ["doc:notes/ilce-7c-fw200-serviceshell-telemetry.md"]

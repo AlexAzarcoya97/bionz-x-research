@@ -1951,8 +1951,24 @@ class TestIlce6100Support(unittest.TestCase):
     def test_parses_ilce_6100_shipped_mods_and_catalog(self):
         a6100_dir = PROJECT_ROOT / "mods" / "ilce_6100"
         mod_files = sorted(a6100_dir.glob("*.mod"), key=lambda p: p.name)
-        self.assertEqual([p.name for p in mod_files], ["PhotonBin6MP.mod"])
-        info = parse_smod(mod_files[0].read_bytes(), filename=mod_files[0].name)
+        self.assertEqual(
+            [p.name for p in mod_files],
+            [
+                "Arrivederci.mod",
+                "BitrateBoost.mod",
+                "Cine422.mod",
+                "DcvSoft.mod",
+                "MenuTouchFull.mod",
+                "ModsTabLook.mod",
+                "PhotonBin6MP.mod",
+                "PictureProfileUnlock.mod",
+                "RearLcd60fps.mod",
+                "SLog3Ext.mod",
+                "SilentShutterUnlock.mod",
+            ],
+        )
+        pb = a6100_dir / "PhotonBin6MP.mod"
+        info = parse_smod(pb.read_bytes(), filename=pb.name)
         self.assertEqual(info.version, 2)
         self.assertGreater(info.code_size, 0)
         self.assertEqual(info.hook_count, 1)
@@ -1967,9 +1983,8 @@ class TestIlce6100Support(unittest.TestCase):
             self.assertTrue(mods_by_id["photon_bin_6mp"]["available"])
             self.assertTrue(mods_by_id["photon_bin_6mp"]["default_enabled"])
             self.assertTrue(str(mods_by_id["photon_bin_6mp"]["path"]).endswith("PhotonBin6MP.mod"))
-            for pending_id in ("menu_touch_full", "arrivederci"):
-                self.assertFalse(mods_by_id[pending_id]["available"])
-                self.assertIn("not ported", str(mods_by_id[pending_id]["unavailable_reason"]))
+            for ported_id in ("menu_touch_full", "arrivederci"):
+                self.assertTrue(mods_by_id[ported_id]["available"])
             # No a6100 Open Gate binary ships until one is tested on hardware.
             for og_id in ("open_gate_32", "open_gate_sensor"):
                 self.assertFalse(mods_by_id[og_id]["available"])

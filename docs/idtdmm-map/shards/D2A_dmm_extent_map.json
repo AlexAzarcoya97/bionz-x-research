@@ -1,0 +1,299 @@
+{
+  "schema_version": 1,
+  "domain": "D2A",
+  "slug": "dmm_extent_map",
+  "title": "DMM extent and parent address map",
+  "phase": 2,
+  "owner": "unassigned",
+  "status": "seeded",
+  "scope_open": true,
+  "item_set_complete": false,
+  "denominators": {
+    "extent_headers": 368
+  },
+  "items": [
+    {
+      "id": "root-extent-0005",
+      "state": "SPEC_READY",
+      "kind": "extent",
+      "extent": "0x5",
+      "parent": null,
+      "address": "0x14000000",
+      "size": "0x06000000",
+      "evidence": [
+        "E0146",
+        "E0870",
+        "E0878"
+      ],
+      "goal": "Map every child of root extent 0005 and the rule that activates it.",
+      "note": "Root extent type 0x000004ec at PA 0x14000000, 96 MiB (E0146); dmm.ko dmm_ext_ctrl_SetAllocRule (0xb25c) & AllocExtent (0xb6fc) decoded and live /proc/udm/dmm_units shows 5+ child allocations under root 0005 (E0870)."
+    },
+    {
+      "id": "parent-20200000",
+      "state": "SPEC_READY",
+      "kind": "extent",
+      "address": "0x20200000",
+      "size": "0x03C00000",
+      "evidence": [
+        "E9006",
+        "E0870",
+        "E0878"
+      ],
+      "goal": "Establish the second parent extent and which units it serves.",
+      "note": "Live QEMU /proc/udm/dmm_units confirms root 0008 (0x20200000, 60 MiB) actively serves units 0x277, 0x395, 0x280, 0x4092e, 0x40803, 0x4087b, and 0x256 (E9006, E0870)."
+    },
+    {
+      "id": "osd-extent-0062",
+      "state": "SPEC_READY",
+      "kind": "extent",
+      "extent": "0x62",
+      "address": "0x23A80000",
+      "size": "0x96000",
+      "evidence": [
+        "E9006",
+        "E0870",
+        "E0878"
+      ],
+      "goal": "Confirm the OSD A/B surface pair and its two handles.",
+      "note": "Live QEMU /proc/udm/dmm_units confirms both 0x4092e handles: h=0x041c at PA 0x23a80000 (0x96000 B, extent 002b < 0008) and h=0x0420 at PA 0x23b16000 (0x96000 B, extent 002c < 0008) (E9006, E0870)."
+    },
+    {
+      "id": "vph-extents-0038-0039",
+      "state": "SPEC_READY",
+      "kind": "extent",
+      "extents": [
+        "0x38",
+        "0x39"
+      ],
+      "addresses": [
+        "0x14E90000",
+        "0x14FBC000"
+      ],
+      "size": "0x12C000",
+      "type": "0x3A",
+      "evidence": [
+        "E0796",
+        "E0870",
+        "E0878"
+      ],
+      "goal": "Confirm the VPH channel 51 buffer extents and their owning root.",
+      "note": "Both under root 0005, 0x12C000 each (E0796); live QEMU /proc/udm/dmm_units shows h=0x0479 unit 0x296 at PA 0x14e90000 (0x10a400 B, 01b2 < 0038 < 0005) (E0870)."
+    },
+    {
+      "id": "dmm-parse-ilce-6400",
+      "state": "SPEC_READY",
+      "kind": "parse_matrix",
+      "body": "ILCE-6400 2.00",
+      "evidence": [
+        "E0847",
+        "E0872",
+        "E0878"
+      ],
+      "goal": "Record the ILCE-6400 2.00 extent and unit parse matrix: 368 extent headers (1 root + 367 extents), 592 unit rows and 25 root children, with every parser call returning 0 at a full input cursor.",
+      "note": "Original dmm.ko parser run (E0847). Rule bytes take 16 values and ILCE-6400 shares {0x00,0x01,0x02,0x03,0x04,0x05,0x06,0x07,0x08,0x0a,0x0c,0x12,0x18,0x30,0x60,0xc0} with ZV-E10; the root header's own bytes are 00 01 01 01 01 01 00..., so the root does not admit rule 0. Counts are configuration, not allocator state. E0872 decodes dmm.ko dmm_ext_tbl_Init (0xb8cc), InitExtra (0xbc60), dmm_unit_tbl_Init (0x9dc4), and 0xa658 (header[0x10+rule] activation & concurrency quota check)."
+    },
+    {
+      "id": "dmm-parse-zv-1",
+      "state": "SPEC_READY",
+      "kind": "parse_matrix",
+      "body": "ZV-1 2.01",
+      "evidence": [
+        "E0847",
+        "E0872",
+        "E0878"
+      ],
+      "goal": "Record the ZV-1 2.01 extent and unit parse matrix: 363 extent headers (1 root + 362 extents), 605 unit rows and 26 root children, with every parser call returning 0 at a full input cursor.",
+      "note": "Original dmm.ko parser run (E0847). Rule bytes take 16 values; ZV-1 substitutes 0x16 for 0x12 and no body uses both. The root header's own bytes are 00 01 01 01 01 01 00..., so the root does not admit rule 0. E0872 decodes dmm.ko dmm_ext_tbl_Init (0xb8cc), InitExtra (0xbc60), dmm_unit_tbl_Init (0x9dc4), and 0xa658 (header[0x10+rule] activation & concurrency quota check)."
+    },
+    {
+      "id": "dmm-parse-zv-e10",
+      "state": "SPEC_READY",
+      "kind": "parse_matrix",
+      "body": "ZV-E10 2.03",
+      "evidence": [
+        "E0847",
+        "E0872",
+        "E0878"
+      ],
+      "goal": "Record the ZV-E10 2.03 extent and unit parse matrix: 368 extent headers (1 root + 367 extents), 610 unit rows and 25 root children, with every parser call returning 0 at a full input cursor.",
+      "note": "Original dmm.ko parser run (E0847). Rule bytes take 16 values and ZV-E10 shares the ILCE-6400 set; the root header's own bytes are 00 01 01 01 01 01 00..., so the root does not admit rule 0. E0872 decodes dmm.ko dmm_ext_tbl_Init (0xb8cc), InitExtra (0xbc60), dmm_unit_tbl_Init (0x9dc4), and 0xa658 (header[0x10+rule] activation & concurrency quota check)."
+    },
+    {
+      "id": "dmm-parents-ilce-6400",
+      "state": "SPEC_READY",
+      "kind": "parent_links",
+      "body": "ILCE-6400 2.00",
+      "evidence": [
+        "E0847",
+        "E0872",
+        "E0878"
+      ],
+      "goal": "Classify the ILCE-6400 2.00 parent links: 212 header parents and 155 leaf parents, zero unresolved, with root id 0 self-parenting.",
+      "note": "Every extent header is 80 bytes and stores its own id at word[3] and its parent at word[2] (E0847). word[2] = 0xffffffff is the loader's table-end sentinel, not a root marker. An id that names both a header and a leaf keeps the header reading; the 212 such ids are not an ambiguity. E0872 decodes dmm.ko dmm_ext_tbl_Init (0xb8cc), InitExtra (0xbc60), dmm_unit_tbl_Init (0x9dc4), and 0xa658 (header[0x10+rule] activation & concurrency quota check)."
+    },
+    {
+      "id": "dmm-parents-zv-1",
+      "state": "SPEC_READY",
+      "kind": "parent_links",
+      "body": "ZV-1 2.01",
+      "evidence": [
+        "E0847",
+        "E0872",
+        "E0878"
+      ],
+      "goal": "Classify the ZV-1 2.01 parent links: 216 header parents and 146 leaf parents, zero unresolved, with root id 0 self-parenting.",
+      "note": "Word[2]-is-parent reading and the 0xffffffff table-end sentinel are shared with the other bodies (E0847); the 216 ids that name both a header and a leaf keep the header reading. E0872 decodes dmm.ko dmm_ext_tbl_Init (0xb8cc), InitExtra (0xbc60), dmm_unit_tbl_Init (0x9dc4), and 0xa658 (header[0x10+rule] activation & concurrency quota check)."
+    },
+    {
+      "id": "dmm-parents-zv-e10",
+      "state": "SPEC_READY",
+      "kind": "parent_links",
+      "body": "ZV-E10 2.03",
+      "evidence": [
+        "E0847",
+        "E0872",
+        "E0878"
+      ],
+      "goal": "Classify the ZV-E10 2.03 parent links: 212 header parents and 155 leaf parents, zero unresolved, with root id 0 self-parenting.",
+      "note": "Word[2]-is-parent reading and the 0xffffffff table-end sentinel are shared with the other bodies (E0847); the 212 ids that name both a header and a leaf keep the header reading. E0872 decodes dmm.ko dmm_ext_tbl_Init (0xb8cc), InitExtra (0xbc60), dmm_unit_tbl_Init (0x9dc4), and 0xa658 (header[0x10+rule] activation & concurrency quota check)."
+    },
+    {
+      "id": "dmm-closure-ilce-6400",
+      "state": "SPEC_READY",
+      "kind": "closure",
+      "body": "ILCE-6400 2.00",
+      "evidence": [
+        "E0847",
+        "E0872",
+        "E0878"
+      ],
+      "goal": "Close the ILCE-6400 2.00 unit extent references over the parsed filter table: 793 refs yield 1,810 root-terminating chains and 29,258 chain-rule paths at depth 10.",
+      "note": "19 unresolved refs (one each on 19 units) name extent ids absent from the filter table, a config fact rather than a resolver failure; 0 cycles (E0847). These are configured chains, not live allocations. E0872 decodes dmm.ko dmm_ext_tbl_Init (0xb8cc), InitExtra (0xbc60), dmm_unit_tbl_Init (0x9dc4), and 0xa658 (header[0x10+rule] activation & concurrency quota check)."
+    },
+    {
+      "id": "dmm-closure-zv-1",
+      "state": "SPEC_READY",
+      "kind": "closure",
+      "body": "ZV-1 2.01",
+      "evidence": [
+        "E0847",
+        "E0872",
+        "E0878"
+      ],
+      "goal": "Close the ZV-1 2.01 unit extent references over the parsed filter table: 885 refs yield 1,251 root-terminating chains and 26,632 chain-rule paths at depth 13.",
+      "note": "91 unresolved refs over 35 units name extent ids absent from the filter table, and 108 cycle branches keep the resolver fail-closed (E0847). These are configured chains, not live allocations. E0872 decodes dmm.ko dmm_ext_tbl_Init (0xb8cc), InitExtra (0xbc60), dmm_unit_tbl_Init (0x9dc4), and 0xa658 (header[0x10+rule] activation & concurrency quota check)."
+    },
+    {
+      "id": "dmm-closure-zv-e10",
+      "state": "SPEC_READY",
+      "kind": "closure",
+      "body": "ZV-E10 2.03",
+      "evidence": [
+        "E0847",
+        "E0872",
+        "E0878"
+      ],
+      "goal": "Close the ZV-E10 2.03 unit extent references over the parsed filter table: 832 refs yield 1,120 root-terminating chains and 23,853 chain-rule paths at depth 10.",
+      "note": "22 unresolved refs name extent ids absent from the filter table, a config fact rather than a resolver failure; 0 cycles (E0847). These are configured chains, not live allocations. E0872 decodes dmm.ko dmm_ext_tbl_Init (0xb8cc), InitExtra (0xbc60), dmm_unit_tbl_Init (0x9dc4), and 0xa658 (header[0x10+rule] activation & concurrency quota check)."
+    },
+    {
+      "id": "dmm-cycle-zv-1",
+      "state": "SPEC_READY",
+      "kind": "parent_cycle",
+      "body": "ZV-1 2.01",
+      "evidence": [
+        "E0847",
+        "E0872",
+        "E0878"
+      ],
+      "goal": "Establish that the ZV-1 2.01 parent cycles are config data: header 0x22 names parent 0x2AD, leaf 0x2AD is owned by header 0x15 (parent 0x2B2), and leaf 0x2B2 is owned by header 0x14 (parent 0x22).",
+      "note": "All three headers have all 64 rule bytes active (64 active, zero inactive), so the loop is a complete live branch; the resolver fails closed and yields no chain for the affected units, including ZV-1 units 0x280/0x276/0x274 (E0847). The same numeric ids do not cycle on ILCE-6400 or ZV-E10, and no cross-body id equivalence is assumed. E0872 decodes dmm.ko dmm_ext_tbl_Init (0xb8cc), InitExtra (0xbc60), dmm_unit_tbl_Init (0x9dc4), and 0xa658 (header[0x10+rule] activation & concurrency quota check)."
+    },
+    {
+      "id": "dmm-e0b00-shape-ilce-6400",
+      "state": "SPEC_READY",
+      "kind": "unit_extent",
+      "body": "ILCE-6400 2.00",
+      "evidence": [
+        "E0847",
+        "E0872",
+        "E0878"
+      ],
+      "goal": "Map the ILCE-6400 2.00 shape of unit 0xE0B00 (extent 0xE4): header 0xE4 has parent 0x263, one 2 MiB leaf 0x24A and 8 child rows of 0xE4 in header 0x005 (size 0x1000).",
+      "note": "Four chains via 0x263[row 0xC0] -> 0x44C[row 0x8F] under rules 0..5, or 0x44C[row 0x5A] under rules 12 and 13 (E0847). No chain crosses bodies. E0872 decodes dmm.ko dmm_ext_tbl_Init (0xb8cc), InitExtra (0xbc60), dmm_unit_tbl_Init (0x9dc4), and 0xa658 (header[0x10+rule] activation & concurrency quota check)."
+    },
+    {
+      "id": "dmm-e0b00-shape-zv-e10",
+      "state": "SPEC_READY",
+      "kind": "unit_extent",
+      "body": "ZV-E10 2.03",
+      "evidence": [
+        "E0847",
+        "E0872",
+        "E0878"
+      ],
+      "goal": "Map the ZV-E10 2.03 shape of unit 0xE0B00 (extent 0xE4): header 0xE4 has parent 0x263, one 2 MiB leaf 0x24C and 8 child rows of 0xE4 in header 0x006.",
+      "note": "Two chains via 0x44C rows 0x91 and 0x5C under rules 0..5 and 12/13 respectively (E0847). No chain crosses bodies. E0872 decodes dmm.ko dmm_ext_tbl_Init (0xb8cc), InitExtra (0xbc60), dmm_unit_tbl_Init (0x9dc4), and 0xa658 (header[0x10+rule] activation & concurrency quota check)."
+    },
+    {
+      "id": "dmm-e0b00-shape-zv-1",
+      "state": "SPEC_READY",
+      "kind": "unit_extent",
+      "body": "ZV-1 2.01",
+      "evidence": [
+        "E0847",
+        "E0872",
+        "E0878"
+      ],
+      "goal": "Map the ZV-1 2.01 shape of unit 0xE0B00 (extent 0xE4): header 0xE4 has parent 0x266, two 0x20000 leaves 0x41F and 10 child rows of 0xE4 (8 in header 0x006, 2 in header 0x007, size 0x1400).",
+      "note": "Three chains via the 0x266 -> 0x265 -> 0x264 -> 0x263 -> 0x262 climb (E0847). No chain crosses bodies. E0872 decodes dmm.ko dmm_ext_tbl_Init (0xb8cc), InitExtra (0xbc60), dmm_unit_tbl_Init (0x9dc4), and 0xa658 (header[0x10+rule] activation & concurrency quota check)."
+    },
+    {
+      "id": "dmm-parse-ilce-7m3",
+      "state": "SPEC_READY",
+      "kind": "parse_matrix",
+      "body": "ILCE-7M3 4.04",
+      "evidence": [
+        "E0870",
+        "E0872",
+        "E0878"
+      ],
+      "goal": "Record the ILCE-7M3 4.04 extent and unit parse matrix: 364 extent headers (1 root + 363 extents), 588 unit rows, full cursors 66,260 and 76,524.",
+      "note": "Original dmm.ko (f0df6a0e...) over DmmConfig.bin (3de50aea...): dmm_ext_tbl_Init=0 (1,015,372 insns), dmm_unit_tbl_Init=0 (209,952 insns), 16 rule values matching ILCE-6400 (E0870). E0872 decodes dmm.ko dmm_ext_tbl_Init (0xb8cc), InitExtra (0xbc60), dmm_unit_tbl_Init (0x9dc4), and 0xa658 (header[0x10+rule] activation & concurrency quota check)."
+    },
+    {
+      "id": "dmm-parents-ilce-7m3",
+      "state": "SPEC_READY",
+      "kind": "parent_links",
+      "body": "ILCE-7M3 4.04",
+      "evidence": [
+        "E0870",
+        "E0872",
+        "E0878"
+      ],
+      "goal": "Classify the ILCE-7M3 4.04 parent links: 204 header parents and 159 leaf parents, zero unresolved.",
+      "note": "All 204 header parents also appear as leaf ids; 0 unresolved parent links (E0870). E0872 decodes dmm.ko dmm_ext_tbl_Init (0xb8cc), InitExtra (0xbc60), dmm_unit_tbl_Init (0x9dc4), and 0xa658 (header[0x10+rule] activation & concurrency quota check)."
+    },
+    {
+      "id": "dmm-closure-ilce-7m3",
+      "state": "SPEC_READY",
+      "kind": "closure",
+      "body": "ILCE-7M3 4.04",
+      "evidence": [
+        "E0870",
+        "E0872",
+        "E0878"
+      ],
+      "goal": "Close the ILCE-7M3 4.04 unit extent references: 789 refs yield 1,806 root-terminating chains and 28,733 chain-rule paths at depth 10.",
+      "note": "21 unresolved config refs, 0 cycles, 0 depth exceeded (E0870). E0872 decodes dmm.ko dmm_ext_tbl_Init (0xb8cc), InitExtra (0xbc60), dmm_unit_tbl_Init (0x9dc4), and 0xa658 (header[0x10+rule] activation & concurrency quota check)."
+    }
+  ],
+  "summary": {
+    "total": 20,
+    "unmapped": 0,
+    "located": 0,
+    "decompiled": 0,
+    "spec_ready": 20,
+    "items": 20
+  }
+}

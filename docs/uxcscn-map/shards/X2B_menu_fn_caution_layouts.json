@@ -1,0 +1,382 @@
+{
+  "schema_version": 1,
+  "shard": "X2B_menu_fn_caution_layouts",
+  "title": "Menu, Fn, QuickNavi, Caution, Help, and dialog layouts",
+  "phase": 2,
+  "summary": "`LayoutMaster_Menu.uxc`, `viewBaseMenu.uxc`, `viewGlobalMenu.uxc`, `viewSettingMenu.uxc`, `viewFnMenu.uxc`, `viewQuickNavi.uxc`, `viewCaution.uxc`, `viewRichHelpGuide.uxc`, keyboard, confirm dialogs, and menu-reset/save scenes.",
+  "owner": "unassigned",
+  "status": "UNMAPPED",
+  "questions": [
+    "How do `LayoutMaster_Menu.uxc` and `viewSettingMenu.uxc` bind `PAS_MenuListTab` (`0xa056f604`) and `PAS_MenuListCategorizedItem` (`0xdabd8bcb`)?",
+    "How are `CautionConfig.so` caution IDs mapped into `viewCaution.uxc` and `viewRichHelpGuide.uxc`?"
+  ],
+  "deliverable": "Widget-binding map for Menu/Fn/Caution/Help `.uxc` layouts.",
+  "scope": {
+    "containers": 21,
+    "anchors": 0
+  },
+  "items": {
+    "containers": [
+      {
+        "name": "LayoutMaster_Menu.uxc",
+        "size": 3512,
+        "sha256": "2979f6a373bd63757ce587fef1e2e7c35406874cd76539d6712b426cb9efe484",
+        "magic": "uxc\\x07",
+        "table_mode": 0,
+        "resource_file_id": "0x008f",
+        "entry_count": 15,
+        "valid_entries": 15,
+        "first_res_id": "0x7e11e000",
+        "state": "DECOMPILED",
+        "evidence": [
+          "E0511",
+          "E0857",
+          "map:uxcscn#UXC05"
+        ],
+        "note": "64-byte scene header, 640x480 bounds, and PAS_MenuListTab/PAS_MenuListCategorizedItem IDs decoded."
+      },
+      {
+        "name": "viewBaseMenu.uxc",
+        "size": 84,
+        "sha256": "113716bfcb2e1dfbff02074282e2263359154c46e7d0ea3029d123f8172369bd",
+        "magic": "uxc\\x07",
+        "table_mode": 0,
+        "resource_file_id": "0x008d",
+        "entry_count": 1,
+        "valid_entries": 1,
+        "first_res_id": "0x7e11a000",
+        "state": "LOCATED",
+        "evidence": [
+          "E0511",
+          "E0857"
+        ],
+        "note": "Base menu layout (id=0x008d, root 0x7e11a000) located."
+      },
+      {
+        "name": "viewCaution.uxc",
+        "size": 7292,
+        "sha256": "55ae1e3a858621536bdc2ee3d5406f4db30f9bb1687118b8eef046b23b5cd603",
+        "magic": "uxc\\x07",
+        "table_mode": 0,
+        "resource_file_id": "0x0053",
+        "entry_count": 21,
+        "valid_entries": 19,
+        "first_res_id": "0x7e0a6001",
+        "state": "UNMAPPED",
+        "evidence": [
+          "E0857",
+          "index:uxcscn_map"
+        ],
+        "note": "Outer header and offset table parsed; internal scene/widget payload unverified."
+      },
+      {
+        "name": "viewCommonDedicatedScreenBase.uxc",
+        "size": 132,
+        "sha256": "acb52b1902699f25ce575d0881b10f526d680fd9591823b13a07e07eebbe8347",
+        "magic": "uxc\\x07",
+        "table_mode": 0,
+        "resource_file_id": "0x00bf",
+        "entry_count": 1,
+        "valid_entries": 1,
+        "first_res_id": "0x7e17e000",
+        "state": "UNMAPPED",
+        "evidence": [
+          "E0857",
+          "index:uxcscn_map"
+        ],
+        "note": "Outer header and offset table parsed; internal scene/widget payload unverified."
+      },
+      {
+        "name": "viewCommonDedicatedScreenFunc.uxc",
+        "size": 1228,
+        "sha256": "8118197aa22b9ee5f4404ce438b6d53443cba319fbfbe66a17f688acd83904e2",
+        "magic": "uxc\\x07",
+        "table_mode": 0,
+        "resource_file_id": "0x00be",
+        "entry_count": 6,
+        "valid_entries": 4,
+        "first_res_id": "0x7e17c000",
+        "state": "UNMAPPED",
+        "evidence": [
+          "E0857",
+          "index:uxcscn_map"
+        ],
+        "note": "Outer header and offset table parsed; internal scene/widget payload unverified."
+      },
+      {
+        "name": "viewCopyrightInformation.uxc",
+        "size": 992,
+        "sha256": "87b910d76548d5e6f14eda15ac8ab73289ebfb9ed9672052a68cf89d252067b9",
+        "magic": "uxc\\x07",
+        "table_mode": 0,
+        "resource_file_id": "0x0045",
+        "entry_count": 4,
+        "valid_entries": 2,
+        "first_res_id": "0x7e08a001",
+        "state": "UNMAPPED",
+        "evidence": [
+          "E0857",
+          "index:uxcscn_map"
+        ],
+        "note": "Outer header and offset table parsed; internal scene/widget payload unverified."
+      },
+      {
+        "name": "viewEditPrefixFileName.uxc",
+        "size": 1224,
+        "sha256": "f669215314eb1fc2c20bc3ecc19a5c5aa793dbe571afdb19d8cfe0dc95a33d32",
+        "magic": "uxc\\x07",
+        "table_mode": 0,
+        "resource_file_id": "0x00b7",
+        "entry_count": 2,
+        "valid_entries": 1,
+        "first_res_id": "0x7e16e000",
+        "state": "UNMAPPED",
+        "evidence": [
+          "E0857",
+          "index:uxcscn_map"
+        ],
+        "note": "Outer header and offset table parsed; internal scene/widget payload unverified."
+      },
+      {
+        "name": "viewExecuteConfirmDlg.uxc",
+        "size": 700,
+        "sha256": "dfac45377d1b9515f5a04bd16b9b9c5e79efbd202f06a8500236a35aaa3a21b2",
+        "magic": "uxc\\x07",
+        "table_mode": 0,
+        "resource_file_id": "0x00bd",
+        "entry_count": 1,
+        "valid_entries": 1,
+        "first_res_id": "0x7e17a000",
+        "state": "UNMAPPED",
+        "evidence": [
+          "E0857",
+          "index:uxcscn_map"
+        ],
+        "note": "Outer header and offset table parsed; internal scene/widget payload unverified."
+      },
+      {
+        "name": "viewFnMenu.uxc",
+        "size": 6868,
+        "sha256": "2094c01ca7a67db22e3df80084e2ae8783483c279a92182a1f5a4acf5547eb5a",
+        "magic": "uxc\\x07",
+        "table_mode": 0,
+        "resource_file_id": "0x003c",
+        "entry_count": 17,
+        "valid_entries": 12,
+        "first_res_id": "0x7e078000",
+        "state": "LOCATED",
+        "evidence": [
+          "E0511",
+          "E0857"
+        ],
+        "note": "Fn menu layout (id=0x003c, root 0x7e078000) located."
+      },
+      {
+        "name": "viewGenKeyboard.uxc",
+        "size": 11900,
+        "sha256": "e2dd98cdd08df0cd7edc65deb0602943ef4471fd73fe3797f5c8e4f4b907c8ba",
+        "magic": "uxc\\x07",
+        "table_mode": 0,
+        "resource_file_id": "0x00ae",
+        "entry_count": 8,
+        "valid_entries": 7,
+        "first_res_id": "0x7e15c000",
+        "state": "UNMAPPED",
+        "evidence": [
+          "E0857",
+          "index:uxcscn_map"
+        ],
+        "note": "Outer header and offset table parsed; internal scene/widget payload unverified."
+      },
+      {
+        "name": "viewGlobalMenu.uxc",
+        "size": 3316,
+        "sha256": "3e711d9051b499475b2faa1f82b1a27a5c333a29b8dd43ec1b89d66f08857ae6",
+        "magic": "uxc\\x07",
+        "table_mode": 0,
+        "resource_file_id": "0x008e",
+        "entry_count": 5,
+        "valid_entries": 5,
+        "first_res_id": "0x7e11c000",
+        "state": "LOCATED",
+        "evidence": [
+          "E0511",
+          "E0857"
+        ],
+        "note": "Global menu layout (id=0x008e, root 0x7e11c000) located."
+      },
+      {
+        "name": "viewKeyboard.uxc",
+        "size": 13816,
+        "sha256": "884627dc7b47e36a821c036457950f0cfa9b84f5d11adbc4a5c4869bb2527015",
+        "magic": "uxc\\x07",
+        "table_mode": 0,
+        "resource_file_id": "0x009d",
+        "entry_count": 18,
+        "valid_entries": 7,
+        "first_res_id": "0x7e13a001",
+        "state": "UNMAPPED",
+        "evidence": [
+          "E0857",
+          "index:uxcscn_map"
+        ],
+        "note": "Outer header and offset table parsed; internal scene/widget payload unverified."
+      },
+      {
+        "name": "viewModeDialGuide.uxc",
+        "size": 1332,
+        "sha256": "7676862dbdcc758b5973ac9bf5609b52c063bcd7a3415c27e141e31d575151ac",
+        "magic": "uxc\\x07",
+        "table_mode": 0,
+        "resource_file_id": "0x0023",
+        "entry_count": 2,
+        "valid_entries": 2,
+        "first_res_id": "0x7e046000",
+        "state": "UNMAPPED",
+        "evidence": [
+          "E0857",
+          "index:uxcscn_map"
+        ],
+        "note": "Outer header and offset table parsed; internal scene/widget payload unverified."
+      },
+      {
+        "name": "viewQuickNavi.uxc",
+        "size": 9132,
+        "sha256": "0e8b04b425823fda4f0f93d61670bd712d6fab039bfa49628a45cb017fe549a7",
+        "magic": "uxc\\x07",
+        "table_mode": 0,
+        "resource_file_id": "0x0076",
+        "entry_count": 7,
+        "valid_entries": 4,
+        "first_res_id": "0x7e0ec002",
+        "state": "UNMAPPED",
+        "evidence": [
+          "E0857",
+          "index:uxcscn_map"
+        ],
+        "note": "Outer header and offset table parsed; internal scene/widget payload unverified."
+      },
+      {
+        "name": "viewRecCustomReset.uxc",
+        "size": 192,
+        "sha256": "0ad30e8911ed9ccbc9655a6f8124dd9b1ac12c63558a44eef9bea7bd45f30e67",
+        "magic": "uxc\\x07",
+        "table_mode": 0,
+        "resource_file_id": "0x005f",
+        "entry_count": 1,
+        "valid_entries": 1,
+        "first_res_id": "0x7e0be000",
+        "state": "UNMAPPED",
+        "evidence": [
+          "E0857",
+          "index:uxcscn_map"
+        ],
+        "note": "Outer header and offset table parsed; internal scene/widget payload unverified."
+      },
+      {
+        "name": "viewRecallShootSet.uxc",
+        "size": 3084,
+        "sha256": "f9080d51bfbb202c804fd87038614c5243548b5688764bedf5b1eb040512e30e",
+        "magic": "uxc\\x07",
+        "table_mode": 0,
+        "resource_file_id": "0x00ce",
+        "entry_count": 4,
+        "valid_entries": 4,
+        "first_res_id": "0x7e19c000",
+        "state": "UNMAPPED",
+        "evidence": [
+          "E0857",
+          "index:uxcscn_map"
+        ],
+        "note": "Outer header and offset table parsed; internal scene/widget payload unverified."
+      },
+      {
+        "name": "viewRichHelpGuide.uxc",
+        "size": 2552,
+        "sha256": "133193da1a6e8d1f66a54713555e6d2f8ed62b378fa3e0cba0bf5682d16c182b",
+        "magic": "uxc\\x07",
+        "table_mode": 0,
+        "resource_file_id": "0x000f",
+        "entry_count": 3,
+        "valid_entries": 3,
+        "first_res_id": "0x7e01e000",
+        "state": "UNMAPPED",
+        "evidence": [
+          "E0857",
+          "index:uxcscn_map"
+        ],
+        "note": "Outer header and offset table parsed; internal scene/widget payload unverified."
+      },
+      {
+        "name": "viewSettingMenu.uxc",
+        "size": 13940,
+        "sha256": "af3ca5e6ad68c45ca73f340ac52f9a0120cd1f8bc4da53491759e9667c01e554",
+        "magic": "uxc\\x07",
+        "table_mode": 0,
+        "resource_file_id": "0x004c",
+        "entry_count": 17,
+        "valid_entries": 17,
+        "first_res_id": "0x7e098000",
+        "state": "LOCATED",
+        "evidence": [
+          "E0511",
+          "E0857"
+        ],
+        "note": "Main ViewSettingMenu layout (id=0x004c, root 0x7e098000, PAS_MenuListTab 0xa056f604)."
+      },
+      {
+        "name": "viewSettingReset.uxc",
+        "size": 1844,
+        "sha256": "0f7fcd7136097243d3d759f05c62dce1cc7258a9341157912a68878d35964f2d",
+        "magic": "uxc\\x07",
+        "table_mode": 0,
+        "resource_file_id": "0x0032",
+        "entry_count": 7,
+        "valid_entries": 6,
+        "first_res_id": "0x7e064000",
+        "state": "UNMAPPED",
+        "evidence": [
+          "E0857",
+          "index:uxcscn_map"
+        ],
+        "note": "Outer header and offset table parsed; internal scene/widget payload unverified."
+      },
+      {
+        "name": "viewSettingSave.uxc",
+        "size": 7984,
+        "sha256": "3e865cc326813c76d7243551e8ecc960e63660eb1b9d5e548e8df010f6839b0c",
+        "magic": "uxc\\x07",
+        "table_mode": 0,
+        "resource_file_id": "0x0012",
+        "entry_count": 6,
+        "valid_entries": 6,
+        "first_res_id": "0x7e024000",
+        "state": "UNMAPPED",
+        "evidence": [
+          "E0857",
+          "index:uxcscn_map"
+        ],
+        "note": "Outer header and offset table parsed; internal scene/widget payload unverified."
+      },
+      {
+        "name": "viewSettingSaveRemote.uxc",
+        "size": 132,
+        "sha256": "af6e643b1f8e260b046eb24dd3ea2e5f6f6a598c718db3212f9d64a61ebb5e59",
+        "magic": "uxc\\x07",
+        "table_mode": 0,
+        "resource_file_id": "0x0051",
+        "entry_count": 2,
+        "valid_entries": 1,
+        "first_res_id": "0x7e0a2001",
+        "state": "UNMAPPED",
+        "evidence": [
+          "E0857",
+          "index:uxcscn_map"
+        ],
+        "note": "Outer header and offset table parsed; internal scene/widget payload unverified."
+      }
+    ],
+    "anchors": []
+  },
+  "notes": []
+}

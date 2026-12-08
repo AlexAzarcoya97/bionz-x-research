@@ -1,0 +1,101 @@
+name: Update VCD Codec & ZIMA SABIN Discord Status Image
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'docs/vcdcodec-map/**'
+      - 'tools/research/vcdcodec_dashboard.py'
+      - 'tools/research/render_tier1_svg.py'
+      - '.github/workflows/update-vcdcodec-discord-status.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: discord-status-vcdcodec
+  cancel-in-progress: false
+
+jobs:
+  update-discord:
+    name: Refresh VCD Codec SVG & Post to Discord
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7.0.1
+
+      - name: Set up Python
+        uses: actions/setup-python@v7.1.0
+        with:
+          python-version: "3.15.2"
+
+      - name: Validate shards and render fresh vcdcodec-status.svg
+        run: |
+          python -m tools.research.render_tier1_svg --map vcdcodec --write --out /tmp/vcdcodec-status.svg
+
+      - name: Publish vcdcodec-status.svg to status-assets branch
+        run: |
+          set -euo pipefail
+          REMOTE="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          for attempt in 1 2 3 4 5; do
+            STAGE=$(mktemp -d)
+            if git ls-remote --exit-code --heads "$REMOTE" status-assets >/dev/null 2>&1; then
+              git clone --depth 1 --branch status-assets "$REMOTE" "$STAGE"
+            else
+              git init -b status-assets "$STAGE"
+            fi
+            cp "/tmp/vcdcodec-status.svg" "$STAGE/vcdcodec-status.svg"
+            cd "$STAGE"
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add "vcdcodec-status.svg"
+            if git diff --cached --quiet; then
+              echo "vcdcodec-status.svg unchanged on status-assets"
+              break
+            fi
+            git commit -m "chore(vcdcodec): publish vcdcodec status svg"
+            if git push "$REMOTE" HEAD:refs/heads/status-assets; then
+              break
+            fi
+            cd /
+            rm -rf "$STAGE"
+            if [ "$attempt" -eq 5 ]; then
+              echo "::error::Failed to push vcdcodec-status.svg to status-assets after 5 attempts"
+              exit 1
+            fi
+            sleep $((attempt * 2))
+          done
+
+      - name: Convert SVG to PNG
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends librsvg2-bin
+          rsvg-convert -z 2 /tmp/vcdcodec-status.svg -o /tmp/vcdcodec-status.png
+
+      - name: Update or post Discord message
+        env:
+          WEBHOOK_URL: ${{ secrets.VCDCODEC_DISCORD_WEBHOOK_URL }}
+          MESSAGE_ID: ${{ secrets.VCDCODEC_DISCORD_MESSAGE_ID }}
+        run: |
+          set -euo pipefail
+          if [ -z "${WEBHOOK_URL}" ]; then
+            echo "::error::VCDCODEC_DISCORD_WEBHOOK_URL secret is not set."
+            exit 1
+          fi
+
+          WEBHOOK_URL="${WEBHOOK_URL%/}"
+          TIMESTAMP=$(date -u +"%Y-%m-%d %H:%M UTC")
+          PAYLOAD="{\"content\":\"**VCD Codec Status** (updated: ${TIMESTAMP})\",\"attachments\":[{\"id\":0,\"filename\":\"vcdcodec-status.png\"}]}"
+
+          if [ -n "${MESSAGE_ID}" ]; then
+            curl --fail-with-body -sS -X PATCH "${WEBHOOK_URL}/messages/${MESSAGE_ID}" \
+              -F "payload_json=${PAYLOAD}" \
+              -F "files[0]=@/tmp/vcdcodec-status.png;type=image/png"
+          else
+            RESPONSE=$(curl --fail-with-body -sS -X POST "${WEBHOOK_URL}?wait=true" \
+              -F "payload_json=${PAYLOAD}" \
+              -F "files[0]=@/tmp/vcdcodec-status.png;type=image/png")
+            echo "Posted new Discord message. Set VCDCODEC_DISCORD_MESSAGE_ID to:"
+            python3 -c 'import json, sys; print(json.loads(sys.argv[1]).get("id", ""))' "$RESPONSE"
+          fi

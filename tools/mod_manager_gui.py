@@ -492,6 +492,11 @@ class ModManagerApi:
             "instance_id", "vid", "pid", "mi", "service", "description", "inf_path")}) for d in status["devices"]]
         status["our_packages"] = [p.__dict__ for p in packages]
         status["needs_restore"] = usb_driver.needs_restore(records, packages)
+        if usb_driver.keeps_stock_storage_driver(self.data_dir):
+            status["devices"] = [
+                {**d, "needs_driver": False, "eligible": False} if d.get("role") == "mass_storage" else d
+                for d in status["devices"]
+            ]
         return status
 
     def restore_windows_drivers(self) -> dict[str, Any]:

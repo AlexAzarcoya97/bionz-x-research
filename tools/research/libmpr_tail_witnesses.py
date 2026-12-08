@@ -103,14 +103,18 @@ def _transfers(va: int) -> tuple[int, dict, dict, str | None]:
 
 
 def witness_closure(tree: Path, database: Path, jobs: int,
-                    library: str = LIBRARY) -> tuple[dict, dict]:
-    """``(witnesses, stats)``: ``va -> (kind, site, caller, level)`` for unwitnessed rows."""
+                    library: str = LIBRARY, maps: tuple | None = None) -> tuple[dict, dict]:
+    """``(witnesses, stats)``: ``va -> (kind, site, caller, level)`` for unwitnessed rows.
+
+    ``maps`` is ``linked._witness_maps``'s result when the caller already has it (E2757).
+    """
     lib = specs.LIBRARIES[library]
     image = linked.LinkedImage(tree, linked.TARGETS[library])
     if image.target.sha256 != lib.image_sha256:
         raise SystemExit("target image is not the mapped library")
     index = specs.RowIndex(lib, image.target.data, database)
-    bl, pointers, _loads, _failures = linked._witness_maps(lib, image, index, database, jobs)
+    bl, pointers, _loads, _failures = (maps if maps is not None else
+                                       linked._witness_maps(lib, image, index, database, jobs))
     internal = {va for va in index.starts if index.internal(va)}
     exports = {va for va, entry in index.entries.items() if entry.thumb and entry.size > 0}
     known = set(bl) | set(pointers) | exports
@@ -295,6 +299,7 @@ def apply(map_dir: Path, database: Path) -> dict[str, dict]:
     e2751 = specs.linked_internal_rows(map_dir)
     lines = read_ledger(map_dir)
     graded = check_lines(lines)
+    obj = specs.object_replay_rows(map_dir)
     for line in lines:
         name, domain = table.get(int(line[0], 16), ("?", None))
         if name is not None or domain != line[10]:
@@ -309,7 +314,7 @@ def apply(map_dir: Path, database: Path) -> dict[str, dict]:
         block = shard["functions"]
         before = unnamed[domain] - e2745[domain] - e2751[domain]
         after = before - graded[domain]
-        if block["unmapped"] == after:
+        if block["unmapped"] in (after, after - obj[domain], after - specs.entry_witness_rows(map_dir)[domain]):
             report[domain] = {"decompiled": 0}
             continue
         if block["unmapped"] != before:
@@ -328,14 +333,17 @@ def check_shards(map_dir: Path, database: Path) -> None:
     e2745 = Counter(record["shard"] for record in specs.internal_rows_of(map_dir))
     e2751 = specs.linked_internal_rows(map_dir)
     graded = specs.tail_witness_rows(map_dir)
+    obj = specs.object_replay_rows(map_dir)
     for path in sorted((Path(map_dir) / "shards").glob("*.json")):
         shard = json.loads(path.read_text(encoding="utf-8"))
         domain = shard["domain"]
         if graded[domain]:
-            want = unnamed[domain] - e2745[domain] - e2751[domain] - graded[domain]
-            if shard["functions"]["unmapped"] != want:
+            want_base = unnamed[domain] - e2745[domain] - e2751[domain] - graded[domain]
+            ew = specs.entry_witness_rows(map_dir)[domain]
+            allowed = {want_base - obj[domain], want_base - ew}
+            if shard["functions"]["unmapped"] not in allowed:
                 raise SystemExit(f"{domain}: unmapped {shard['functions']['unmapped']}, "
-                                 f"expected {want}")
+                                 f"expected one of {sorted(allowed)}")
 
 
 def summary(rows: list[dict], meta: dict) -> dict:

@@ -55,6 +55,8 @@ The app opens in a simple mode that shows only Guided Setup. **Show advanced opt
 
 ## Camera USB Driver (replaces Zadig)
 
+SD-boot bodies such as `ILCE-6100` keep the Windows mass-storage driver: the manager refuses to bind WinUSB to their mass-storage device and offers no button for it, so the memory card stays browsable.
+
 PMCA's Senser path (`senserShellCommand(driverName="libusb")`) needs WinUSB (or libusbK) on two devices: the camera's mass-storage device, to send the service-mode switch, and the service-mode device (`054C:0336` / `054C:02A9`, mirrored from Sony-PMCA-RE `SONY_ID_PRODUCT_SENSER`).
 
 - When a Senser session fails and a present Sony device lacks a libusb-capable driver, the app raises `DriverMissing` and opens **Tools & Setup → Camera USB Driver...**. The dialog lists every present `054C:*` device with its bound driver service (read through SetupAPI).

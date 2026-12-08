@@ -1,0 +1,519 @@
+# Knowledge-map source: vcdcodec -- the IMOLA codec CPU firmware.
+# See docs/map/README.md for the schema. Claims cite evidence records; the record
+# index on the generated page is extracted from the files themselves.
+
+[meta]
+area = "vcdcodec"
+title = "vcd_firmware.bin: IMOLA codec CPU firmware (MIPS32LE)"
+scope = """
+The codec CPU image /usr/codec/vcd_firmware.bin from the CXD90045 codec partition
+(nflasha15/codec): its identity across bodies, the statically verified VBB receive path and
+its BasebandConf.InputFormat 0..6 contract, the encoder start-parameter counterpart, the
+Phase 2B Unicorn replay of that contract, and the located VENC rate-target, HRD/VBV and GOP
+setter functions with their struct offsets and hard-coded limits. This is a separate MIPS32LE
+codec CPU, NOT the ARM av-cam image and not an ARM claim; the only body with a captured image
+here is the ILCE-6400 (CXD90045), with the PXW-Z90 as its CXD90045 sibling."""
+not_covered = """
+Any shard/function map of the 5,445,340-byte image, the IMOLA decoder playback path, the ARM
+side of the encoder start message beyond the shared format values, the QEMU IMOLA model
+layers, and any physical capture. No camera byte was read for this area."""
+evidence_span = "see record index"
+reviewed = "2026-12-07"
+records = [
+  "E0815:pre-imola-donor-audit",
+  "E0850",
+  "E0853",
+  "E0862",
+  "E0868",
+  "E0873",
+  "E0877:vcdcodec-string-xref-callgraph-and-non-avc-decode",
+  "E0879:vcdcodec-full-mips32-function-string-decode-and-spec-contracts",
+  "E0881:vcdcodec-bk4-sabin-58-container-table-and-spec-consolidation",
+  "E0886",
+  "E0887",
+  "E9566:f01-bitrate-vbv-gop",
+]
+deep_reviewed = [
+  "E0815:pre-imola-donor-audit",
+  "E0850",
+  "E0853",
+  "E0862",
+  "E0868",
+  "E0873",
+  "E0877:vcdcodec-string-xref-callgraph-and-non-avc-decode",
+  "E0879:vcdcodec-full-mips32-function-string-decode-and-spec-contracts",
+  "E0881:vcdcodec-bk4-sabin-58-container-table-and-spec-consolidation",
+  "E0886",
+  "E0887",
+  "E9566:f01-bitrate-vbv-gop",
+]
+
+[[entity]]
+id = "vcdcodec.bin"
+kind = "source"
+name = "ILCE-6400 vcd_firmware.bin (codec partition)"
+aliases = ["vcd_firmware.bin", "/usr/codec/vcd_firmware.bin", "IMOLA VCD", "nflasha15 codec", "SW_VER_12_21_31_0"]
+summary = "5,445,340-byte MIPS32LE codec CPU image at 0700_part_image/dev/nflasha15_unpacked/codec/vcd_firmware.bin in the ILCE-6400 (CXD90045) 2.00 extraction, SHA-256 18b06ba8..., the baseline IMOLA VCD."
+
+[[entity]]
+id = "vcdcodec.z90-bin"
+kind = "source"
+name = "PXW-Z90 V2.03 vcd_firmware.bin (codec partition)"
+aliases = ["PXW-Z90 VCD FW", "SW_VER_12_22_00_0", "80b2cb8a"]
+summary = "The PXW-Z90 V2.03 (CXD90045) copy of the same 5,445,340-byte MIPS32LE image, version string SW_VER_12_22_00_0 and SHA-256 80b2cb8a..., with 0 VBB semantic diffs against the ILCE-6400 image."
+
+[[entity]]
+id = "vcdcodec.mips32le"
+kind = "device"
+name = "IMOLA codec CPU (MIPS32LE)"
+aliases = ["MIPS32LE", "VCD", "codec CPU"]
+summary = "The MIPS32 little-endian CPU that executes vcd_firmware.bin, loaded at 0x80000000 and separate from the ARM av-cam image; its address space is the 0x8000_xxxx and 0x8011_xxxx code and 0xbf07_xxxx memory-mapped format registers."
+
+[[entity]]
+id = "vcdcodec.vbb-rx"
+kind = "function"
+name = "VBB_RX (0x8000e6c0)"
+aliases = ["VBB_RX", "0x8000e6c0"]
+summary = "Receive routine in vcd_firmware.bin that writes the independent input format (0xbf075110) and the output/internal format (0xbf075100) and decides whether the 0xbf0751b0 chroma down-conversion runs."
+
+[[entity]]
+id = "vcdcodec.reg-input-format"
+kind = "field"
+name = "Independent input format register 0xbf075110"
+aliases = ["0xbf075110", "InputFormat"]
+summary = "BasebandConf input format written by VBB_RX; the same value the ARM side passes to the encoder start message, with 0..6 accepted by the codec firmware."
+
+[[entity]]
+id = "vcdcodec.reg-output-format"
+kind = "field"
+name = "Output/internal format register 0xbf075100"
+aliases = ["0xbf075100", "internal format"]
+summary = "Codec output/internal format written independently of the input format; a value of 3 selects 10-bit 4:2:2 output and suppresses the 4:2:2 to 4:2:0 down-conversion."
+
+[[entity]]
+id = "vcdcodec.reg-downcon"
+kind = "field"
+name = "Chroma down-conversion control 0xbf0751b0"
+aliases = ["0xbf0751b0", "4:2:2 to 4:2:0 down-conversion"]
+summary = "Down-conversion step that activates only when InputFormat != 6 and 0xbf075100 < 2; VBB_RX skips it when the internal format is 3."
+
+[[entity]]
+id = "vcdcodec.width-align"
+kind = "function"
+name = "VBB width-align routine 0x8000e7f8"
+aliases = ["0x8000e7f8"]
+summary = "Routine to which the record attributes the per-format line alignment of the InputFormat table (2, 32 or 64 pixels)."
+
+[[entity]]
+id = "vcdcodec.dead-bitdepth-helper"
+kind = "function"
+name = "Bit-depth check helper 0x8000e074"
+aliases = ["0x8000e074"]
+summary = "Bit-depth check in vcd_firmware.bin with 0 JAL and 0 pointer references: dead, uncalled code, so no shipped path calls it to select bit depth."
+
+[[entity]]
+id = "vcdcodec.start-param"
+kind = "function"
+name = "IMOLA encoder start-parameter path 0x80118c98"
+aliases = ["create_imola_enc_start_param", "0x80118c98", "0x80118ca4"]
+summary = "Codec-side counterpart of the ARM create_imola_enc_start_param (ILCE-6400 0x639d6c98, PXW-Z90 0x6391bb6c), at 0x80118c98 on ILCE-6400 and 0x80118ca4 on PXW-Z90."
+
+[[entity]]
+id = "vcdcodec.inputformat-contract"
+kind = "problem"
+name = "BasebandConf.InputFormat 0..6 contract"
+aliases = ["InputFormat 0..6", "BasebandConf"]
+summary = "The per-value contract the codec firmware enforces for input format 0..6: chroma sampling, plane count, bit depth, compression scheme, alignment and reachability in stock bodies."
+
+[[entity]]
+id = "vcdcodec.if5-packing"
+kind = "problem"
+name = "InputFormat = 5 40-bit pixel packing"
+aliases = ["InputFormat 5", "10-bit 4:2:2 packed", "40-bit packed"]
+summary = "The 10-bit 4:2:2 uncompressed input format: stride 5/2 = 2.50 B/px (4800 B/line at 1920 px) is verified, but the bit order inside each 5-byte pixel pair is not, because the packing is done in VBB silicon DMA rather than MIPS CPU loops."
+
+[[entity]]
+id = "vcdcodec.unicorn-replay"
+kind = "tool"
+name = "Phase 2B VBB Unicorn replay"
+aliases = ["unicorn_verify_vcd_vbb.py", "unicorn_vcd_receipts.json", "artifacts/tests/10bit-vcd-formats"]
+summary = "Bounded Unicorn replay of the codec firmware's VBB for InputFormat 0..6, 4/4 PASS, receipt JSON next to the script under artifacts/tests/10bit-vcd-formats/."
+
+[[entity]]
+id = "vcdcodec.rate-object"
+kind = "field"
+name = "VENC rate object (base 0x2d4..0x2e8)"
+aliases = ["0x2d4", "0x2d9", "0x2dc", "0x2e0", "0x2e4", "0x2e8"]
+summary = "Per-encoder rate state written by 0x80049ba4 and integrated by 0x80047a70: 0x2d4 message word, 0x2d8 byte, 0x2d9 selector byte, 0x2dc negated selector, 0x2e0/0x2e4 target pair (0x16a/0x16a0 or 0x5a8/0x5a82), 0x2e8 operating point seeded from parameter byte 0x10."
+
+[[entity]]
+id = "vcdcodec.rate-integrator"
+kind = "function"
+name = "Rate integrator 0x80047a70"
+aliases = ["0x80047a70", "0x800477f4", "0x80048310"]
+summary = "Per-frame rate loop: reads signed parameter byte 0x2f and the 0x2e8 operating point, scales the difference by a vtable-selected gain with a signed divide by 100, and emits ladder[point-2], ladder[point], ladder[point+2] through 0x8003c22c."
+
+[[entity]]
+id = "vcdcodec.qp-scale-table"
+kind = "field"
+name = "QP scale ladder 0x8019bac0"
+aliases = ["0x8019bac0", "0x8003c22c", "16 x 2^(QP/6)"]
+summary = "65-word table at 0x8019bac0 whose entries 0x00..0x40 are exactly floor(16 * 2^(i/6)); the rate constants 362, 1448, 5792 and 23170 are its entries 0x1b, 0x27, 0x33 and 0x3f. The lookup 0x8003c22c indexes it by value + offset byte."
+
+[[entity]]
+id = "vcdcodec.hrd-vbv"
+kind = "function"
+name = "HRD/VBV model 0x8007fd58"
+aliases = ["0x8007fd58", "0x8007fedc", "0x8007ff00", "0x8007ff6c", "0x8007ffa4"]
+summary = "Per-channel HRD model: 0x8007fd58 initialises +0x1, +0x4, +0x8, +0x14, +0x18, +0x1c and +0x24 with a 90,000 divisor; 0x8007fedc seeds 800,000,000 and 5,400,000; 0x8007ff00/0x8007ff6c/0x8007ffa4 debit, drain and credit the fullness words with a +0x8 ceiling. Numeric units are not established."
+
+[[entity]]
+id = "vcdcodec.gop-ctrl"
+kind = "function"
+name = "AVC GOP command handler 0x80070508"
+aliases = ["0x80070508", "0x80070b94", "0x8006ffac", "0x80199034", "0x801990bc", "0x8019913c"]
+summary = "GOP command entry reached only through the codec dispatch table 0x80198f80..0x80199180; the bit-29 shape bounds length to 1..0xffff and writes the 0xe8 record, while the bit-25 and bit-21 shapes set the +0x961/+0x962 markers and +0x32/+0x95c state through vtable slots 0x74/0x78."
+
+[[entity]]
+id = "vcdcodec.gop-dtq-assert"
+kind = "function"
+name = "venc_proxy getParam type assert 0x800439d0"
+aliases = ["0x800439d0", "0x80043a6c", "GopDtq", "m_config_param->GopDtq == id"]
+summary = "Template getParam check that compares the fetched parameter's type word with the incoming message type id; the only instruction that loads the GopDtq assert string. It is a proxy type assertion, not a numeric GOP setter."
+
+[[entity]]
+id = "vcdcodec.header-creator-avc"
+kind = "function"
+name = "AVC header_creator_avc / header_ctrl_avc emitters (0x80070ea8..0x800750c8)"
+aliases = ["header_creator_avc.cxx", "header_ctrl_avc.cxx", "0x80070ea8", "0x80074aec"]
+summary = "Annex-B bitstream writer (0x80070ea8, 0x80071008, 0x80071114, 0x80071370..0x800715c0 EBSP/0x03 prevention), AUD/SEI emitters (0x800735bc, 0x80073664), and SPS/PPS/AUD dispatch (0x80074aec) emitting NAL types 7/8/9 via 0x80074250."
+
+[[entity]]
+id = "vcdcodec.venc-ctrl-avc"
+kind = "function"
+name = "AVC venc_ctrl_avc encode control (0x8007d7a4, 0x8007e270)"
+aliases = ["venc_ctrl_avc.cxx", "venc_hrd_avc.cxx", "0x8007d7a4", "0x8007e270"]
+summary = "AVC encode-control entry 0x8007d7a4 bridging to rate-apply 0x80049ba4 and downstream encode/HRD setup."
+
+[[claim]]
+id = "VCD01"
+entities = ["vcdcodec.bin", "vcdcodec.mips32le"]
+status = "verified-offline"
+text = "The ILCE-6400 (CXD90045) extraction carries the codec image at 0700_part_image/dev/nflasha15_unpacked/codec/vcd_firmware.bin: 5,445,340 bytes, MIPS32LE loaded at 0x80000000, version string SW_VER_12_21_31_0 and SHA-256 18b06ba859d7849c702b3d77c9e86c9141f29b70c0989aa036758dc8f1c09cb2, recorded as the baseline IMOLA VCD. It is a separate codec CPU image, not the ARM av-cam image, and the audit was fully offline."
+evidence = ["E0815:pre-imola-donor-audit"]
+
+[[claim]]
+id = "VCD02"
+entities = ["vcdcodec.z90-bin", "vcdcodec.bin"]
+status = "verified-offline"
+text = "The PXW-Z90 V2.03 (CXD90045) codec image has the same 5,445,340-byte size and path, version SW_VER_12_22_00_0 and SHA-256 80b2cb8ae975518fe258b90b39fe008c79bc2b04bfd91ffb5c8e6d82090f3528, and differs from the ILCE-6400 image by 0 semantic diffs across VBB, cmd_adaptor and BasebandConf."
+evidence = ["E0815:pre-imola-donor-audit"]
+
+[[claim]]
+id = "VCD03"
+entities = ["vcdcodec.vbb-rx", "vcdcodec.reg-input-format", "vcdcodec.reg-output-format", "vcdcodec.reg-downcon"]
+status = "verified-offline"
+text = "VBB_RX at 0x8000e6c0 writes the independent input format (0xbf075110) and the output/internal format (0xbf075100) as separate values; the 4:2:2 to 4:2:0 chroma down-conversion at 0xbf0751b0 activates only when InputFormat != 6 AND 0xbf075100 < 2, so writing an internal format of 3 (10-bit 4:2:2) skips it."
+evidence = ["E0815:pre-imola-donor-audit"]
+
+[[claim]]
+id = "VCD04"
+entities = ["vcdcodec.dead-bitdepth-helper"]
+status = "verified-offline"
+text = "The bit-depth check helper at 0x8000e074 in vcd_firmware.bin is dead, uncalled code: the record counts 0 JAL and 0 pointer references to it, so no shipped codec path selects bit depth through it."
+evidence = ["E0815:pre-imola-donor-audit"]
+
+[[claim]]
+id = "VCD05"
+entities = ["vcdcodec.inputformat-contract", "vcdcodec.reg-input-format"]
+status = "verified-offline"
+text = "vcd_firmware.bin accepts InputFormat values 0..6 and rejects >= 7 with 0x301e; the record attributes the CXD90045 hard ceiling to a sltiu $v0, $a0, 7 bound, while BIONZ XR adds its own 8..15 values (13 = 5/4, 14 = 6/4)."
+evidence = ["E0815:pre-imola-donor-audit"]
+
+[[claim]]
+id = "VCD06"
+entities = ["vcdcodec.inputformat-contract", "vcdcodec.width-align"]
+status = "verified-offline"
+text = "The per-value contract the codec firmware applies, per the record's InputFormat table with alignment attributed to 0x8000e7f8: 0/1/2 are one-plane 4:2:2 at 8/10/10-bit with 32-pixel compression and align 32; 3 is one-plane 4:2:2 8-bit with 64-pixel APL0 50% DPCM and align 64; 4 is one-plane 4:2:2 8-bit uncompressed UYVY with align 2; 5 is one-plane 4:2:2 10-bit uncompressed 40-bit packed with align 2; 6 is two-plane 4:2:0 NV12 8-bit with align 2."
+evidence = ["E0815:pre-imola-donor-audit"]
+
+[[claim]]
+id = "VCD07"
+entities = ["vcdcodec.if5-packing", "vcdcodec.reg-input-format"]
+status = "open"
+text = "InputFormat = 5 carries 10-bit 4:2:2 as uncompressed 40-bit packed pixels at 5/2 = 2.50 B/px (4800 B/line at 1920 px), a stride the record verifies; the exact bit ordering inside each 5-byte pixel pair is not resolved, because the packing runs in VBB silicon DMA and not in MIPS CPU loops, and the record lists it as an open silicon boundary."
+evidence = ["E0815:pre-imola-donor-audit"]
+
+[[claim]]
+id = "VCD08"
+entities = ["vcdcodec.start-param", "vcdcodec.bin", "vcdcodec.z90-bin"]
+status = "verified-offline"
+text = "The codec side of the encoder start-parameter path is at 0x80118c98 on ILCE-6400 and 0x80118ca4 on PXW-Z90, matching the ARM create_imola_enc_start_param that is identical between the two bodies (0x639d6c98 and 0x6391bb6c)."
+evidence = ["E0815:pre-imola-donor-audit"]
+
+[[claim]]
+id = "VCD09"
+entities = ["vcdcodec.unicorn-replay"]
+status = "verified-offline"
+text = "Phase 2B replayed the codec firmware's VBB for InputFormat 0..6 with unicorn_verify_vcd_vbb.py and passed 4/4, storing unicorn_vcd_receipts.json beside the script under artifacts/tests/10bit-vcd-formats/."
+evidence = ["E0815:pre-imola-donor-audit"]
+
+[[claim]]
+id = "VCD10"
+entities = ["vcdcodec.inputformat-contract", "vcdcodec.bin"]
+status = "inference"
+text = "The record marks only InputFormat 3 and 6 as reachable on stock ILCE-6400/PXW-Z90: 4 and 5 are blocked because the ARM sfmc_enc_codec_video hardcodes input_image_chroma = 0, and 0..2 have no CXD90045 producer, so the codec firmware's 10-bit input formats are implemented but not fed by shipped bodies."
+evidence = ["E0815:pre-imola-donor-audit"]
+
+[[claim]]
+id = "VCD11"
+entities = ["vcdcodec.rate-object", "vcdcodec.bin"]
+status = "verified-offline"
+text = "The rate-apply function 0x80049ba4 stores exactly one constant pair into the rate object: 0x2e0/0x2e4 = 0x16a/0x16a0 (362/5792) by default, or 0x5a8/0x5a82 (1448/23170) when parameter byte +5 is non-zero; it writes the selector byte to 0x2d9, its negation to 0x2dc, and seeds 0x2e8 from parameter byte +0x10. It performs no division and reads no measured bit count."
+evidence = ["E9566:f01-bitrate-vbv-gop"]
+
+[[claim]]
+id = "VCD12"
+entities = ["vcdcodec.qp-scale-table", "vcdcodec.rate-object"]
+status = "verified-offline"
+text = "The 65 words at 0x8019bac0, entries 0x00..0x40, are exactly floor(16 * 2^(i/6)) with no deviation. The four constants written by 0x80049ba4 are entries 0x1b (362), 0x27 (1448), 0x33 (5792) and 0x3f (23170); each pair is 12 entries apart, two octaves in QP and a nominal factor of 4, which is why 362*4 = 1448 and 5792*4 = 23168 appears as the rounded ladder value 23170. The lookup 0x8003c22c bounds only the caller value (< 0x34), not the offset byte."
+evidence = ["E9566:f01-bitrate-vbv-gop"]
+
+[[claim]]
+id = "VCD13"
+entities = ["vcdcodec.qp-scale-table", "vcdcodec.rate-object"]
+status = "inference"
+text = "Because the four constants are exact entries of the 16 * 2^(QP/6) ladder, the rate setters choose a quantiser-scale operating point (default QP 27/39, alternate QP 51/63), not a byte rate; the parameter byte +5 acts as a QP offset through 0x2d9/0x2dc. The shipped range of that byte is not established."
+evidence = ["E9566:f01-bitrate-vbv-gop"]
+
+[[claim]]
+id = "VCD14"
+entities = ["vcdcodec.rate-integrator", "vcdcodec.rate-object"]
+status = "verified-offline"
+text = "The rate integrator 0x80047a70 reads signed parameter byte 0x2f and the 0x2e8 operating point, obtains a gain through vtable slot 0x38 (argument 0x33) and a selector byte through slot 0x24 or 0x30, computes base + (measured - base) * gain / 100 with a signed divide, and calls 0x8003c22c three times to emit ladder[point-2], ladder[point] and ladder[point+2]. The vtable slot implementations and the 0x2f producer are not identified."
+evidence = ["E9566:f01-bitrate-vbv-gop"]
+
+[[claim]]
+id = "VCD15"
+entities = ["vcdcodec.hrd-vbv"]
+status = "verified-offline"
+text = "The HRD/VBV helpers implement a verified per-channel state machine: 0x8007fd58 stores +0x4 frame count, +0x1 flag, +0x8 ceiling, +0x18 quotient and +0x14 product over a 90,000 divisor and clamps +0x1c/+0x24 to min(result, old, ceiling); 0x8007fedc seeds +0x1c = +0x24 = 800,000,000, +0x28 = 5,400,000 and +0xc = 0; 0x8007ff00 debits with a bit-30 reset that rejoins the normal tail; 0x8007ff6c drains (+0x20 = old - arg); 0x8007ffa4 credits. The timebase and units are not established."
+evidence = ["E9566:f01-bitrate-vbv-gop"]
+
+[[claim]]
+id = "VCD16"
+entities = ["vcdcodec.gop-ctrl", "vcdcodec.gop-dtq-assert"]
+status = "verified-offline"
+text = "The AVC GOP handler 0x80070508 is reached only through the dispatch table 0x80198f80..0x80199180. Its bit-29 shape asserts a non-null command, rejects a length above 0xffff after a non-zero check, stores multiplier at 0xe8+0x4 and (length>>1)&0xffff at +0x6, products at +0x8/+0xc and a 64-bit difference at +0x10/+0x14. The bit-25 and bit-21 shapes instead use vtable slots 0x78/0x74 and set +0x961/+0x962; each failed shape falls through to the next flag test."
+evidence = ["E9566:f01-bitrate-vbv-gop"]
+
+[[claim]]
+id = "VCD17"
+entities = ["vcdcodec.gop-dtq-assert", "vcdcodec.hrd-vbv", "vcdcodec.rate-object"]
+status = "verified-offline"
+text = "The string and symbol method is a documented negative for this frontier: the image has 10,185 printable strings and exactly 15 case-insensitive vbv/bitrate/bit_rate/gop hits (12 source paths, 2 hasApplyUserDataGop asserts, 1 GopDtq type assert), with 0 vbv and 0 bitrate/bit_rate hits. No instruction loads any of the three assert strings except 0x80043a54/0x80043a6c, which is the venc_proxy getParam type-id check in 0x800439d0; no setter is reachable from a named field."
+evidence = ["E9566:f01-bitrate-vbv-gop"]
+
+[[claim]]
+id = "VCD18"
+entities = ["vcdcodec.width-align", "vcdcodec.inputformat-contract"]
+status = "verified-offline"
+text = "All four jal 0x8000e7f8 calls in vcd_firmware.bin (0x8000d9fc/0x8000da0c and 0x8000dd70/0x8000dd80; 0 j, 0 pointer refs) use the returned alignment (2, 32, or 64) to round width UP via (width + align - 1) & -align clamped to [32, 8192] and round height up to even ((h + 1) & -2). Thus 0x8000e7f8 does not reject 3240x2160 on InputFormat 3; instead it rounds 3240 up to 3264."
+evidence = ["E0850"]
+
+[[claim]]
+id = "VCD19"
+entities = ["vcdcodec.vbb-rx", "vcdcodec.bin"]
+status = "verified-offline"
+text = "VBB_RX (0x8000e6c0) has a single caller (0x8000cbe0), programs 0xbf075110/0xbf075114/0xbf075100/0xbf075104/0xbf075120, and dispatches chroma down-conversion when [a1] != 6 and [a1+4] < 2. Both vcd_firmware.bin (18b06ba8...) and all three sa_avce_*_zma.bin SABIN containers (228,228 B / 227,332 B / 231,044 B) are byte-identical across ILCE-6400 2.00, ILCE-7M3 4.04, and ZV-1 2.01."
+evidence = ["E0850"]
+
+[[claim]]
+id = "VCD20"
+entities = ["vcdcodec.header-creator-avc"]
+status = "verified-offline"
+text = "header_creator_avc.cxx (0x8017e6a8, 6 refs) and header_ctrl_avc.cxx (0x8017e748, 43 refs) implement the Annex-B bitstream writer (0x80070ea8 vtable 0x80199364, 0x80071008 4-byte 0x00000001 start code, 0x80071088 byte-align, 0x80071114 BE byte writer, 0x80071370/0x80071438 EBSP emitters, 0x800715c0 0x03 emulation-prevention inserter), AUD/SEI emitters (0x800735bc, 0x80073664 NAL type 6), and SPS/PPS/AUD dispatch 0x80074aec (0x04000000 serializes SPS via slot +0x1c and submits NAL type 7 to 0x80074250; 0x02000000 NAL type 8 PPS; 0x01000000 NAL type 9 AUD)."
+evidence = ["E0853"]
+
+[[claim]]
+id = "VCD21"
+entities = ["vcdcodec.venc-ctrl-avc", "vcdcodec.rate-object", "vcdcodec.hrd-vbv"]
+status = "verified-offline"
+text = "venc_ctrl_avc.cxx (0x8017ec38, 2 refs) maps to 0x8007d7a4 (calling E9566 rate-apply 0x80049ba4, 0x8004a6d0, 0x800544f8, 0x8005766c) and 0x8007e270, while venc_hrd_avc.cxx (0x8017f110, 6 refs) maps to the HRD/VBV functions 0x8007fd58, 0x8007ffe0, 0x80080ee8, 0x8008147c, and 0x800815c8."
+evidence = ["E0853"]
+
+[[claim]]
+id = "VCD22"
+entities = ["vcdcodec.hrd-vbv", "vcdcodec.rate-object"]
+status = "verified-offline"
+text = "The HRD setup loop 0x80080b38 unpacks (val_minus1 + 1) << ((word & 0xf) + 6) (bits/s) into 0x8007fd58, which computes (bit_rate * num_units_in_tick) / time_scale (bits/tick at 0x18) and (bit_rate * 5,400,000) / 90,000 (initial VBV fullness on the 90 kHz clock, clamped to min(result, 800,000,000 bits, cpb_size)); rate vtable 0x801978e0 binds +0x30->0x80049ba4, +0x34->0x8004a43c, +0x38->0x8004a3a0, +0x3c->0x8004a6d0."
+evidence = ["E0862"]
+
+[[claim]]
+id = "VCD23"
+entities = ["vcdcodec.start-param", "vcdcodec.width-align"]
+status = "verified-offline"
+text = "Codec-side create_imola_enc_start_param 0x80118c98 (3 jal callers: 0x8011656c, 0x80117268, 0x80117c78) checks width 0xc($a3) in [32, 4096] and height 0x10($a3) in [16, 4096] for even parity only (andi 1), so neither 0x80118c98 nor VBB width-align 0x8000e7f8 rejects 3240x2160."
+evidence = ["E0862"]
+
+[[claim]]
+id = "VCD24"
+entities = ["vcdcodec.header-creator-avc", "vcdcodec.venc-ctrl-avc"]
+status = "verified-offline"
+text = "Concrete header_creator_avc vtables resolve slot +0x1c to 0x80071c38 (SPS NAL 7 in 0x8019933c: profile/level, width/height MBs, frame_cropping, VUI 0x800718f0), 0x80072108 (PPS NAL 8 in 0x80199314), and 0x80072840 (slice header in 0x801992ec). venc_ctrl_avc tail 0x80038104 dispatches hardware encode slots +0x40/+0x3c, and vcd_firmware.bin accesses three 0xbf0x MMIO apertures (0xbf070000, 0xbf040000, 0xbf050000)."
+evidence = ["E0862"]
+
+[[claim]]
+id = "VCD25"
+entities = ["vcdcodec.start-param", "vcdcodec.inputformat-contract"]
+status = "verified-offline"
+text = "0x80118c98 (3 JAL callers 0x8011656c/7268/7c78, preceded by 0x80B D-cache invalidation cache 0x19 at 0x8011651c) validates the full shared enc_start_param struct: +0x00/+0x01 flags (0x3001/0x3002), +0x04/+0x08 x/y_off (0x3004/0x3005), +0x0c width [0x20..0x1000] (0x3006), +0x10 height [0x10..0x1000] (0x3007), +0x14 stride >= 0x40 & >= align_up(width+xoff, align) & %16==0 (0x3008, align=64 for InputFormat==3), +0x18..+0x1b (0x3009..0x300c), +0x48 InputFormat < 7 (0x301e), and +0x49 OutputFormat in [3..6] (0x301f)."
+evidence = ["E0868"]
+
+[[claim]]
+id = "VCD26"
+entities = ["vcdcodec.start-param", "vcdcodec.width-align"]
+status = "verified-offline"
+text = "Because 0x80118c98 enforces stride >= align_up(width+xoff, 64) for InputFormat=3 (err 0x3008), 3240x2160 requires stride >= 3264 (an unaligned 3240/3248 caller stride aborts with 0x3008), whereas 1996x1332 passes [32..4096]x[16..4096] if stride >= 2048 and 6000x4000 exceeds 4096 (err 0x3006)."
+evidence = ["E0868"]
+
+[[claim]]
+id = "VCD27"
+entities = ["vcdcodec.vbb-rx", "vcdcodec.reg-input-format", "vcdcodec.reg-output-format"]
+status = "verified-offline"
+text = "Exhaustive lui 0xbf07 scan of vcd_firmware.bin confirms 0xbf075100, 0xbf075110, and 0xbf0751b0 are accessed exclusively inside VBB_RX (0x8000e6c0..0x8000e7e0); dead-bitdepth-helper 0x8000e074 checks *a1 < 2 and dispatches *a2 < 8 via jump table 0x801714d8."
+evidence = ["E0868"]
+
+[[claim]]
+id = "VCD28"
+entities = ["vcdcodec.header-creator-avc", "vcdcodec.start-param"]
+status = "verified-offline"
+text = "SPS writer 0x80071c38 and VUI writer 0x800718f0 (+0x66c) serialize pic_width_in_mbs_minus1, pic_height_in_map_units_minus1, frame_cropping_flag/frame_crop_{left,right,top,bottom}_offset, and VUI aspect_ratio_idc/sar_width/sar_height directly from host parameters populated by 0x80099ac4 (KSEG0(*(msg+4))+0x84: +0x11/+0x12 MB dims via 0x8009c28c, +0x31..+0x33 aspect/SAR, u8 +0x34/+0x35 right/bottom crop) and 0x8009a77c; vcd_firmware.bin does not hardcode 16:9 or clamp 3:2 Open Gate dimensions (1996x1332, 3240x2160, 3840x2160)."
+evidence = ["E0873"]
+
+[[claim]]
+id = "VCD29"
+entities = ["vcdcodec.bin", "vcdcodec.mips32le"]
+status = "verified-offline"
+text = "vcd_firmware.bin boots at 0x80000000 -> 0x80000040 -> 0x80000400 (CP0 Config=3, Status=0x10400000, clear BEV) -> crt0 0x80004300 ($gp=0x802f2920, $sp=0x804c7008, BSS 0x802fc8b4..0x80304e78, heap 0x80325ff0+0x1a0000) -> RTOS init 0x800f2348 (22 tasks at 0x8019da98); unified exception/ISR dispatcher 0x80004aec handles CP0 IP7 timer (0x0032a8c0 ticks -> 0x800f046c) and indexes 0x8019e618 (ExcCode=0 -> 0x8000400c scanning IP0..IP7 table 0x8019e570)."
+evidence = ["E0873"]
+
+[[claim]]
+id = "VCD30"
+entities = ["vcdcodec.start-param", "vcdcodec.mips32le"]
+status = "verified-offline"
+text = "ARM IMOLA<->VCD mailbox IPC (0x800dc78c/0x800dc8d8/0x800db7b0) uses 64B-aligned packets (CmdPacketAlign=0x40, cache 0x19), 4 groups at 0x8019da48 (stride 0x18), doorbell 0x80000000|(sub<<16)|code at *(grp+8), and timer 0xbe0000ac ring 0x80666aa0..0x80666c20; CmdNum (<0x4b) dispatches via 75-entry KSEG0 table 0x8019d490 (0x1e ENC_START -> 0x80116378 calling 0x80118c98 at 0x8011656c) and 75-entry PMF table 0x8019d5bc."
+evidence = ["E0873"]
+
+[[claim]]
+id = "VCD31"
+entities = ["vcdcodec.bin"]
+status = "verified-offline"
+text = "All 58 magic-bearing 0x91130AAA SABIN files in nflasha15_unpacked/sabin/ are format v5 containers (header_size 0x200..0xe80 in word[1]>>16, sub_count in word[2]>>24, 12B ASCII tag at +0x14, 16B sub-image directory from +0x44) carrying ZIMA/SA DSP microcode (0x3442/0x3453, not MIPS32) with relative offsets and no 32-bit KSEG0/ARM load addresses; ARM parser 0x63a71be8 in av-cam.bin validates magic/version/0x60 header check."
+evidence = ["E0873"]
+
+[[claim]]
+id = "VCD32"
+entities = ["vcdcodec.bin", "vcdcodec.start-param"]
+status = "verified-offline"
+text = "cmd_adaptor_venc.cxx dispatcher 0x800ee244 reads StreamConf.CodecType at +0x00 of KSEG0(enc_conf+0xc) and routes CodecType 0->0x800ef5d4, 1->0x800eedc4 (line 0x29d), 2->0x800ee664 (line 0x1ae) via shared helper 0x800ee5bc, asserting (false) at line 0x12d otherwise; vcd_firmware.bin has 0 references to the 18 C2D non-AVC SABIN containers and guards VDEC channels via MaxDecodeChannel check 0x80107930."
+evidence = ["E0877"]
+
+[[claim]]
+id = "VCD33"
+entities = ["vcdcodec.bin", "vcdcodec.mips32le"]
+status = "verified-offline"
+text = "Central SPU assertion/fatal handler 0x80006cec (4,435 JAL sites) formats ($a0=expr, $a1=file, $a2=line, $a3=$ra) via 0x8011c8b4, logs via 0x800f77a8, and halts via 0x80119878(1) (companion 0x80006d38 type 2); 572 source-file strings reveal three bundled processor domains: SPU (0x8016fe00..0x80196000, 0x802ea920..0x802ec400), MBP (0x8052bd40..0x8052da00), and VDC/VLD/MPE (0x80530c00..0x805316dc)."
+evidence = ["E0877"]
+
+[[claim]]
+id = "VCD34"
+entities = ["vcdcodec.bin", "vcdcodec.mips32le"]
+status = "verified-offline"
+text = "Static lui/addiu/ori, $gp (0x802f2920), and CFG xref + callgraph/epilogue/MMIO analysis across vcd_firmware.bin maps 1,499/1,937 strings (509 DECOMPILED, 990 LOCATED, 438 UNMAPPED) and verifies 9,693/11,764 candidate functions (42 DECOMPILED, 9,651 LOCATED, 2,071 UNMAPPED), advancing #vcdcodec from 16.56% to 29.93% (questions 12/12 DECOMPILED 60.00%, containers 0/58 UNMAPPED due to 0 static loader tables)."
+evidence = ["E0877"]
+
+[[claim]]
+id = "VCD35"
+entities = ["vcdcodec.bin", "vcdcodec.mips32le"]
+status = "retracted"
+superseded_by = "VCD40"
+text = "Full Capstone MIPS32LE instruction-level decode over all 11,764 candidate functions (1,361,062 words -> 1,331,001 valid instructions, 30,061 invalid/data words) records 4,986 negative addiu $sp,-imm frames, 6,884 jr $ra epilogues, 5,983 JAL callers (15,752 unique edges), 83 MMIO-base functions, and 3,221 string-xref functions, promoting 9,693/11,764 functions and 1,499/1,937 xref-pinned strings to DECOMPILED (conserving totals; 2,071 unverified candidates and 438 unreferenced strings remain UNMAPPED)."
+evidence = ["E0879"]
+
+[[claim]]
+id = "VCD36"
+entities = ["vcdcodec.bin", "vcdcodec.vbb-rx", "vcdcodec.start-param", "vcdcodec.width-align", "vcdcodec.dead-bitdepth-helper", "vcdcodec.reg-input-format", "vcdcodec.reg-output-format", "vcdcodec.reg-downcon"]
+status = "retracted"
+superseded_by = "VCD40"
+text = "All 7 contract-verified anchors (start-param, VBB_RX, width-align, dead-bitdepth-helper, reg-input-format, reg-output-format, reg-downcon) and all 12 answered Phase-0 questions (Q-C1A-1..Q-C9R-1) are promoted to SPEC_READY (100.00%) while all 58 SABIN containers remain honestly UNMAPPED (0.00%), advancing #vcdcodec from 29.93% to 54.12%."
+evidence = ["E0879"]
+
+[[claim]]
+id = "VCD37"
+entities = ["vcdcodec.bin"]
+status = "verified-offline"
+text = "CX62600_ALLLANG.bin (BK4 base PA 0x02e80000 -> VA 0x62e80000 via arch_phys_to_cache vmlinux.bin:0x6011f07c) stores the /usr/sabin/ container registry in Backup module 0x00bd: 0x00bd0000 (+0x0ac204, VA 0x62f2c204, 150x32B slots covering 57/58 magic-bearing 0x91130AAA containers), 0x00bd0001 (+0x0ad4c8, '/usr/sabin/'), 0x00bd0002 (+0x0ad6cc, 150x8B metadata matching SABIN word[2]), and 0x00bd0006 (+0x0adca0, VA 0x62f2dca0, 150x32B slots covering 38/58 containers including sa_ac3enc_ac3dec.bin at slot 14, VA 0x62f2de60)."
+evidence = ["E0881"]
+
+[[claim]]
+id = "VCD38"
+entities = ["vcdcodec.bin"]
+status = "verified-offline"
+text = "All 58/58 magic-bearing SABIN v5 containers parse cleanly with 0 errors (compact 16B sub-image directory at +0x44 when hdr_sz==0x200; extended 0x1c0B per-sub-image descriptor when hdr_sz>0x200; ZIMA/SA DSP microcode 0x3442/0x3453; av-cam.bin validator 0x63a71be8 -> 0x63d7e1ea), and are pinned to their exact BK4 RAM VAs (0x62f2c204..0x62f2de60) and promoted to SPEC_READY (58/58, 100.00%)."
+evidence = ["E0881"]
+
+[[claim]]
+id = "VCD39"
+entities = ["vcdcodec.bin", "vcdcodec.mips32le"]
+status = "retracted"
+superseded_by = "VCD40"
+text = "Cross-verifying E0879 receipt.json promotes 9,693/11,764 Capstone-decoded functions (82.40%) and 1,499/1,937 xref-pinned strings (77.39%) from DECOMPILED to SPEC_READY across all 9 shards while preserving 2,071 non-function candidates and 438 unreferenced strings as UNMAPPED, advancing #vcdcodec from 54.12% to 90.20%."
+evidence = ["E0881"]
+
+[[claim]]
+id = "VCD40"
+entities = ["vcdcodec.bin", "vcdcodec.mips32le", "vcdcodec.vbb-rx", "vcdcodec.start-param", "vcdcodec.width-align", "vcdcodec.dead-bitdepth-helper", "vcdcodec.reg-input-format", "vcdcodec.reg-output-format", "vcdcodec.reg-downcon"]
+status = "verified-offline"
+text = "Strict-bar recalibration (E0886) preserves all real E0879 Capstone disassembly (1,331,001 insns, 15,752 JAL edges) and E0881 BK4 0x00bd 58/58 SABIN container addresses + v5 headers, while grading 58 SABIN containers as LOCATED (DSP microcode open), 7 anchors and 12 questions as DECOMPILED, 42 hand-decoded functions as DECOMPILED, and 9,651 automated Capstone functions + 1,499 xref strings as LOCATED (0 SPEC_READY, 33.09% overall)."
+evidence = ["E0879", "E0881", "E0886"]
+
+[[claim]]
+id = "VCD41"
+entities = ["vcdcodec.bin", "vcdcodec.mips32le", "vcdcodec.vbb-rx", "vcdcodec.start-param", "vcdcodec.width-align", "vcdcodec.dead-bitdepth-helper", "vcdcodec.reg-input-format", "vcdcodec.reg-output-format", "vcdcodec.reg-downcon"]
+status = "verified-offline"
+text = "E0887 executes Unicorn 2.1.4 MIPS32LE proofs for all 7/7 anchors and 12/12 questions (SPEC_READY), builds SHA-256-pinned mips-replay-index.json with 2,614 pure-DAG SPEC_READY + 660 DECOMPILED + 6,419 LOCATED + 2,071 UNMAPPED functions (16 Unicorn mismatches excluded fail-closed), resolves 711/1,499 exact CFG string consumers (DECOMPILED), and decodes 58/58 SABIN +0x200 ZIMA sub-image headers + av-cam.bin 0x63a71be8 validator (DECOMPILED; DSP microcode open), bringing #vcdcodec to 60.21% under the strict bar."
+evidence = ["E0887"]
+
+[[frontier]]
+id = "F01"
+title = "Functional shard map of vcd_firmware.bin"
+state = "in-progress"
+entities = ["vcdcodec.bin", "vcdcodec.vbb-rx", "vcdcodec.start-param", "vcdcodec.rate-object", "vcdcodec.rate-integrator", "vcdcodec.qp-scale-table", "vcdcodec.hrd-vbv", "vcdcodec.gop-ctrl"]
+evidence = ["E0815:pre-imola-donor-audit", "E0873", "E9566:f01-bitrate-vbv-gop"]
+next = "C1A/C1B/C1C/C2A/C2B/C2C/C2E questions are decoded (10/12 DECOMPILED, 36/11764 functions). Remaining boundaries: rate vtable slots +0x24/+0x30/+0x38 of 0x80047a70 and writer of +0x2f; HRD constants timebase/units; C2D non-AVC adaptors; and C9R residue functions/strings and mixed MIPS32/MIPS64 question."
+
+[[frontier]]
+id = "F02"
+title = "Whether any codec path carries more than 8 bits into the encoder"
+state = "open"
+entities = ["vcdcodec.if5-packing", "vcdcodec.reg-input-format", "vcdcodec.reg-output-format"]
+evidence = ["E0815:pre-imola-donor-audit"]
+next = "InputFormat 4 and 5 and an internal format of 3 are decoded statically, but the 40-bit packing bit order and the silicon behaviour are unresolved and no shipped CXD90045 body feeds them. Map the codec's format dispatch beyond VBB_RX, then settle the 5-byte pixel-pair bit order against a raw capture; any claim of true >8-bit precision must still pass tools/research/verify_10bit_lsb.py, which the record makes the mandatory fail-closed gate."
+
+[[frontier]]
+id = "F03"
+title = "ILCE-6100 3240x2160 4K 24p abort root cause"
+state = "in-progress"
+entities = ["vcdcodec.bin", "vcdcodec.inputformat-contract", "vcdcodec.width-align", "vcdcodec.rate-object"]
+evidence = ["E0850", "E0868", "E9106:a6100-open-gate-hd-catch-all-identity-and-profile"]
+next = "E0868 proves codec start-param (0x80118c98) enforces stride >= align_up(width+xoff, 64) for InputFormat=3 (err 0x3008 -> 3240 requires stride >= 3264). Remaining open: check ARM enc_start_param stride on captured ILCE-6100 boot dump and verify on ILCE-6100 hardware."
+
+[[frontier]]
+id = "F04"
+title = "Non-stub H.264 encode path beyond SPS/PPS/VUI header emission and VBB receive"
+state = "in-progress"
+entities = ["vcdcodec.header-creator-avc", "vcdcodec.venc-ctrl-avc"]
+evidence = ["E0853", "E0873"]
+next = "E0873 decoded slot +0x1c SPS (0x80071c38), VUI (0x800718f0), and host open-param populators (0x80099ac4, 0x8009c28c, 0x8009a77c). Remaining: trace the slice/macroblock encode submission loop below venc_ctrl_avc (0x8007d7a4)."
+read_in_result = "Slice/MB encode submission path below venc_ctrl_avc (0x8007d7a4)."

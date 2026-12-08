@@ -1552,7 +1552,8 @@ def apply(records: list[dict], map_dir: Path, database: Path) -> dict[str, dict]
         for item in shard["exports"]:
             states_at.setdefault(item["vaddr"], set()).add(item["state"])
         settled = shard["functions"]["located"] == sum(
-            1 for states in states_at.values() if states == {"LOCATED"})
+            1 for states in states_at.values() if states == {"LOCATED"}) + (
+            specs.entry_witness_rows(map_dir)[domain])   # E2757 internal rows
         moved: dict[str, set] = {STATE_SPEC: set(), STATE_DECOMPILED: set()}
         items = 0
         for item in shard["exports"]:
@@ -2219,6 +2220,7 @@ def apply_internal(map_dir: Path, database: Path) -> dict[str, dict]:
     _index, lines = read_internal_ledger(map_dir)
     check_internal_lines(lines)
     tail = specs.tail_witness_rows(map_dir)
+    obj = specs.object_replay_rows(map_dir)
     graded: dict[str, Counter] = {}
     for line in lines:
         name, domain = table.get(int(line[0], 16), ("?", None))
@@ -2235,7 +2237,10 @@ def apply_internal(map_dir: Path, database: Path) -> dict[str, dict]:
         moved_d, moved_s = graded[domain]["D"], graded[domain]["S"]
         before = unnamed[domain] - e2745[domain]
         after = before - moved_d - moved_s
-        if block["unmapped"] in (after, after - tail[domain]):   # after E2751 (and E2753)
+        located = specs.entry_witness_rows(map_dir)
+        if block["unmapped"] in (after, after - tail[domain],     # after E2751 (and E2753)
+                                 after - tail[domain] - obj[domain],
+                                 after - tail[domain] - located[domain]):   # (and E2757 / E0885)
             report[domain] = {"decompiled": 0, "spec_ready": 0}
             continue
         if block["unmapped"] != before:
@@ -2333,9 +2338,10 @@ def _canonical(image: LinkedImage, decoded: dict) -> dict:
 
 
 def check_internal_shards(map_dir: Path, index: dict, lines: list[list]) -> None:
-    """The residue shard counts hold the E2745, E2751 and E2753 rows out of ``unmapped``."""
+    """The residue shard counts hold the E2745, E2751, E2753 and E0885 rows out of ``unmapped``."""
     e2745 = Counter(record["shard"] for record in specs.internal_rows_of(map_dir))
     tail = specs.tail_witness_rows(map_dir)
+    obj = specs.object_replay_rows(map_dir)
     graded = Counter()
     for part in index["parts"]:
         graded[part["shard"]] += part["rows"]
@@ -2345,10 +2351,12 @@ def check_internal_shards(map_dir: Path, index: dict, lines: list[list]) -> None
         shard = json.loads(path.read_text(encoding="utf-8"))
         domain = shard["domain"]
         if domain in graded:
-            want = index["internal_rows"] - e2745[domain] - graded[domain] - tail[domain]
-            if shard["functions"]["unmapped"] != want:
+            want_base = index["internal_rows"] - e2745[domain] - graded[domain] - tail[domain]
+            ew = specs.entry_witness_rows(map_dir)[domain]
+            allowed = {want_base - obj[domain], want_base - ew}
+            if shard["functions"]["unmapped"] not in allowed:
                 raise SystemExit(f"{domain}: unmapped {shard['functions']['unmapped']}, "
-                                 f"expected {want}")
+                                 f"expected one of {sorted(allowed)}")
 
 
 def verify_internal(library: str, tree: Path, map_dir: Path, database: Path, base_rev: str,

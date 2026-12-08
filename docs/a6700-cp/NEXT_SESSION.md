@@ -8,11 +8,34 @@ Evidence labels: [O] observed, [I] inference, [A] assumption, [U] unknown. [READ
 Strategy: two-process AP+CP co-sim with the critical path M0..M9 (FINDINGS section (c)). Progress metric: the M0 gate list and
 the scanout draw count, not the ring head.
 
+## Live camera data (E9566, 2026-12-06): start here for live-state work
+
+Summary: [FINDINGS.md](FINDINGS.md) section "Live camera state"; map: `python -m tools.research.knowledge_map query E9566`
+(entity `source.a6700-live-state`, claims C9123-C9128, frontier F04, hazard H27). The captures are the owner's own
+and git-ignored (`artifacts/dumps/a6700-live-2026-12-06-state-3/state/`; state-2 is the earlier run without
+app-process maps); another researcher captures their own body with `a6700_jiritsu_dump --state`
+([A6700_DUMPING_GUIDE.md](../A6700_DUMPING_GUIDE.md) section 6). Compare with an emulator console capture:
+`python -m tools.research.a6700_state_compare` (first result: E9566 section 8, leads L1-L5 in FINDINGS).
+The next emulator run made for any question also types `cat /proc/interrupts /proc/modules /proc/mounts` and
+`cat /proc/<im.elf pid>/task/*/stat` on its console so the comparison is like for like (no run for this alone).
+
 ## Owner rules for the next session
 
 - Swarm agents: the orchestrator assigns slots (no QEMU concurrency limit on the Windows/WSL PC; keep to the assigned slots). Subagents are Sonnet 5.5 at medium effort (Haiku small, Opus hard).
 - **Model assignment for the CP census (owner rule 2026-12-03, E9525/E9526):** Haiku handles register- and function-level census work and its verifiers; page-level contract synthesis (promoting a page to CONTRACT) needs a stronger model: in E9525 the Haiku page workers lost all 13 CONTRACT claims at verification (pages 4/16) and E9526 left page-level synthesis undone. Escalate a page only after two failed verifications (list in E9525 section 4).
-- Never run the full test suite; focused test modules only. No real camera access for now.
+- Never run the full test suite; focused test modules only.
+- **No real camera access without a new owner go-ahead recorded here with date and wording.** Each go-ahead covers one
+  run; power-cycle the camera before every run and never start a second run in the same boot (hazard H27).
+  - Used, 2026-12-06 (given in German, English rendering): "One run of `a6700_jiritsu_dump --state` on the ILCE-6700
+    authorised, without `--state-input-modes`. No further camera access." Run state-2 (E9566 section 6).
+  - Used, 2026-12-06 (given in German, English rendering): "While the dump runs the gallery is shown with a photo; you
+    may start the second run, then I will look again." Run state-3 (E9566 section 7).
+  - Open after state-3: its helper-file cleanup is confirmed only by the pre-check of a further run (E9566 section 9).
+    The tool's own cleanup check has never succeeded on this body; `cleanup.verified: false` and exit 1 are expected.
+  - `--state-input-modes` (writes the `input.ko` print mode) needs its own go-ahead, and only after the timeout of the
+    `liro_adc`/sub-micro synchronous requests is decoded or a hung query can no longer block the worker's stop file
+    (E9566 section 4.1). A Backup read from process memory is a separate step with its own go-ahead; `im.elf` maps
+    its large ranges from `/dev/mem`, so that path is not exempt from E0647 (C9126).
 - Make as few emulator runs as possible (owner, 2026-12-02): they cost the most wall time. Answer
   from existing data first (earlier rundirs: `uart0.log`, runctl and gate logs, CP/AP logs;
   `artifacts/a6700-boot/analysis/notes/<E-ID>/`; evidence records; Ghidra; `cpmap_query`). When a
@@ -77,7 +100,8 @@ the scanout draw count, not the ring head.
 
 State: with the E9513 [A] map-A value `0x8_09000000` for Backup item `0x00FA006C` and the opt-in `cp-mtg-recv-tick=on` (E9551), the AP leaves `init_hdmi`, reaches the first screen request and presents the OSD. Its UI main thread then stalls inside `scr0039_boot_controller::process_power_on` for type-3 event `0x01000081` (E9552, E9553); the Icdt q=5 refusal is a side effect and not on the critical path. Chain E9516 -> E9553 and the superseded intermediate hypotheses (router drop E9517, Backup item `0x5E028A` E9518, `INT_NO_ZPD_GENERAL` E9519): FINDINGS (c) and (d).
 
-1. **E9553 open boundary (the next run; one combined run, no separate verify):** load rung **`e9553-e29500`** (saved by `bins/mtg-e9552-25e5b486`; about 8.4 GB; about 70 M plugin instructions before the third `process_event` entry [I]; the loading run must show `D1` hit 3 at about 69 M plugin icount after the load, which is the check of that placement). Fallbacks: `e9553-e29250` (earlier), `e9518-e28500` (older; needs the E9551 rebind variables, see below). With the same binary and CP arguments as the saving run no rebind should be needed [I]; if the loader asks, use `A6700_REBIND_QEMU` / `A6700_REBIND_CP_ARGS` as in `artifacts/a6700-boot/analysis/notes/e9552/cosim_from_e9518.sh`. Launcher to copy: `artifacts/a6700-boot/analysis/notes/e9553/cosim.sh` (E9553 section 6: `GATES=1 .../cosim.sh <run> 120 --load-pair e9553-e29500 --stop-at-epoch 30500 --pair-save e9553b ...`). Gate in that run (E9553 section 4):
+1. **Update 2026-12-06 (E9567):** the E9553 boundary is closed by six gated runs: the UI thread waits for the `sequence_boot` promise; `sequence_boot::run` never runs because it is queued behind a queue-0 sequence whose worker waits forever in `osal_rcv_msg_tmo(0x81cf61cf, -1)` inside `send_and_wait_cmp_i` (AP request #104 to `0x92840747`, no CP reply). Next run: gate the CP receiver for `0x92840747` and decode request #104 (E9567 section 6). The gate recipe below is superseded.
+   **E9553 open boundary (the next run; one combined run, no separate verify):** load rung **`e9553-e29500`** (saved by `bins/mtg-e9552-25e5b486`; about 8.4 GB; about 70 M plugin instructions before the third `process_event` entry [I]; the loading run must show `D1` hit 3 at about 69 M plugin icount after the load, which is the check of that placement). Fallbacks: `e9553-e29250` (earlier), `e9518-e28500` (older; needs the E9551 rebind variables, see below). With the same binary and CP arguments as the saving run no rebind should be needed [I]; if the loader asks, use `A6700_REBIND_QEMU` / `A6700_REBIND_CP_ARGS` as in `artifacts/a6700-boot/analysis/notes/e9552/cosim_from_e9518.sh`. Launcher to copy: `artifacts/a6700-boot/analysis/notes/e9553/cosim.sh` (E9553 section 6: `GATES=1 .../cosim.sh <run> 120 --load-pair e9553-e29500 --stop-at-epoch 30500 --pair-save e9553b ...`). Gate in that run (E9553 section 4):
    - `process_power_on` entry (ELF `0x28d6aa8`, `regs=x0`, `tkey`), `FUN_01a0b00c`, and the returns of `FUN_0306f680` / `FUN_0306f630`, to learn the branch;
    - the model_api calls `FUN_02f3a648`, `FUN_02f3b3d8`, `FUN_02f3d9e8`, `FUN_02f3dcb0`, `FUN_02ec9378`, `FUN_01ace098`, `FUN_01ad7488` (last callee);
    - the libc wait entries (`pthread_cond_wait`, futex wrappers, `sem_wait`, `nanosleep`) by symbol-resolved signature in the libc/libstdc++ mappings, or the kernel futex entry with the PID (gate lines take at most 8 tokens; `max=` on `tkey regs deref deref2` lines is too many: E9553 r1);

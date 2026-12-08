@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Sony VID 0x054C = 1356 -->
+    <!-- ILCE-7M3 Mass Storage 0x0C02 = 3074 -->
+    <usb-device vendor-id="1356" product-id="3074" />
+    <!-- ILCE-7M3 Service mode 0x0336 = 822 -->
+    <usb-device vendor-id="1356" product-id="822" />
+</resources>

@@ -11,6 +11,8 @@ This note covers the first-generation Sony ZV-E10 running firmware 2.02 and comp
 
 See the [ZV-E10 development notes](https://github.com/dino2048/ZV-E10-Custom-LUT/blob/main/docs/bionz-x-dev-notes.en.md) for the still and live-view observations and [the offline model](https://github.com/dino2048/ZV-E10-Custom-LUT/blob/main/training/pipeline_model.py) for the fitting conventions.
 
+The native stages can apply custom looks to still photos and recorded video in the camera, with live-view preview. The current runtime reference describes the shared Gamma selection path in v0.3.3.
+
 ## Implementation references
 
 - [Native color parameter and porting reference](zve10-native-color-porting-reference.md) maps the v0.3.2 patch sites, descriptor layouts and validation boundaries.

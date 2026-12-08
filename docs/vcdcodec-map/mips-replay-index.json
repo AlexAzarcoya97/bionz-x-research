@@ -1,0 +1,86 @@
+{
+  "schema": "vcdcodec-mips-replay-v1",
+  "evidence": "E0887",
+  "image_sha256": "18b06ba859d7849c702b3d77c9e86c9141f29b70c0989aa036758dc8f1c09cb2",
+  "rows": 3257,
+  "unicorn_mismatches_excluded": 16,
+  "totals": {
+    "SPEC_READY": 2614,
+    "DECOMPILED": 660,
+    "LOCATED": 6419,
+    "UNMAPPED": 2071
+  },
+  "by_shard": {
+    "C1A": {
+      "total": 18,
+      "unmapped": 0,
+      "located": 12,
+      "decompiled": 4,
+      "spec_ready": 2
+    },
+    "C1B": {
+      "total": 65,
+      "unmapped": 0,
+      "located": 63,
+      "decompiled": 2,
+      "spec_ready": 0
+    },
+    "C1C": {
+      "total": 533,
+      "unmapped": 0,
+      "located": 513,
+      "decompiled": 11,
+      "spec_ready": 9
+    },
+    "C2A": {
+      "total": 98,
+      "unmapped": 0,
+      "located": 93,
+      "decompiled": 1,
+      "spec_ready": 4
+    },
+    "C2B": {
+      "total": 245,
+      "unmapped": 0,
+      "located": 227,
+      "decompiled": 7,
+      "spec_ready": 11
+    },
+    "C2C": {
+      "total": 20,
+      "unmapped": 0,
+      "located": 19,
+      "decompiled": 0,
+      "spec_ready": 1
+    },
+    "C2D": {
+      "total": 331,
+      "unmapped": 0,
+      "located": 297,
+      "decompiled": 13,
+      "spec_ready": 21
+    },
+    "C2E": {
+      "total": 277,
+      "unmapped": 0,
+      "located": 258,
+      "decompiled": 12,
+      "spec_ready": 7
+    },
+    "C9R": {
+      "total": 10177,
+      "unmapped": 2071,
+      "located": 4937,
+      "decompiled": 610,
+      "spec_ready": 2559
+    }
+  },
+  "parts": [
+    {
+      "file": "mips-replay-01.jsonl",
+      "rows": 3257,
+      "bytes": 249776,
+      "sha256": "4a68f0cd7f1c123704939e6fe6cc885015efe59bf721926d2da25c9321175629"
+    }
+  ]
+}

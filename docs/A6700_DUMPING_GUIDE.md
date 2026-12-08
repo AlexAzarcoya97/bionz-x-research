@@ -25,7 +25,9 @@ Every step carries one status tag:
 - [ ] Set the camera's USB connection mode so that your host shows `054C:0E76` (step 4); select the mode by that USB ID, not by its menu name.
 - [ ] Run the tool's `--help` and read its refusal message. This needs no camera (step 6).
 - [ ] Run the full capture once, into a new empty folder (step 8).
-- [ ] Check that the completeness file says `"complete": true` and that cleanup reports no error (step 9).
+- [ ] Check that the completeness file says `"complete": true`, and read the cleanup entry: an error there means
+      cleanup is unconfirmed until your next run (step 9).
+- [ ] Optional: take a runtime state snapshot with `--state` after a power cycle (section 6).
 - [ ] Hash every file and keep the list. Never publish the files (section 4.3, 4.8).
 - [ ] Place the boot inputs for the emulator, run the preflight, then start QEMU (section 4).
 
@@ -86,7 +88,7 @@ No single source gives the emulator everything. The repository's records say so.
 | --- | --- | --- |
 | Official 2.00 update, decrypted offline | `nflasha3`, `5`, `7`, `8`, `15` (5 partitions) | [E9200](evidence/9200-a6700-bionz-xr-offline-firmware-decrypt.md) |
 | Camera read, one pass, service mode | `nflasha1`, `2`, `4`, `6`, `10`, `11`, `12`, `13`, `18`, `22` (10 partitions, 547,291,136 bytes) | [E9201](evidence/9201-a6700-camera-partition-capture-via-jiritsu.md) |
-| Full tool run, all readable partitions | Adds `nflasha30` (optional). The tool re-reads all 16 | NO RECORD (section 3, step 8) |
+| Full tool run, all readable partitions | Adds `nflasha30` (optional). The tool re-reads all 16 | [E9324](evidence/9324-a6700-live-full-dump-2026-11-29.md) |
 | Excluded | `nflasha23` (PMBP, 64 MiB). Never read | [AGENTS.md](../AGENTS.MD) section 2 (E0222); open owner decision F02 in the [firmware-dumps map](map/firmware-dumps.md) |
 
 Why the update alone is not enough:
@@ -290,7 +292,8 @@ section 5.
 ```
 
 **You should see:** The usage text. It lists `--output-dir`, `--loader`, `--pmca-source`,
-`--partitions`, `--max-chunks`, `--diagnose-first`, `--diagnose` and `--confirm-helper-upload`.
+`--partitions`, `--max-chunks`, `--diagnose-first`, `--diagnose`, `--state`, `--state-input-modes`,
+`--confirm-input-mode-write` and `--confirm-helper-upload`.
 
 **Check it worked:** The help text names `--confirm-helper-upload` as required.
 
@@ -380,10 +383,14 @@ folder (section 4.1 describes them).
   records `run_sh_absent`, `loader_absent` and `ram_dir_absent` as `true`.
 
 **Status:** The cleanup check was VERIFIED once in E9201 (a separate session found the helper
-files gone). **NO RECORD** for the run that was done for this repository: its cleanup entry
-shows an error and no absence checks. Treat cleanup as **unverified** until you see the fields.
+files gone). In the three later recorded runs (E9324, E9566) the stop file was written and the
+check then failed with a USB error, so `report.json` shows `"error"` under `"cleanup"` and none of
+the three fields. On that body the helper files were gone each time: the next run's start check
+found neither file (E9566 section 9). Expect the same on your camera, but do not rely on it.
 
-**If not:** Read section 5 for "cleanup error". Do not assume the helper files are gone.
+**If not:** Treat cleanup as **unconfirmed**. Power-cycle the camera. Your next run confirms it,
+because the tool refuses to upload when either helper file is still present. Never start a second
+run in the same boot (section 6.4).
 
 ### Step 10. After the run: power and cleanup
 
@@ -391,11 +398,13 @@ shows an error and no absence checks. Treat cleanup as **unverified** until you 
 service mode by itself. E9201 power-cycled the camera (battery out) before its repeat. Confirm that
 the camera boots normally and that it shows its normal USB identity.
 
-**Status:** VERIFIED for E9201. Whether files left on `nflasha6` are gone after a failed cleanup is
-**NOT DOCUMENTED**.
+**Status:** VERIFIED for E9201. After a cleanup check that failed with a USB error the files were
+gone in three recorded cases (E9566 section 9). What happens to them after a worker that hangs or
+is interrupted is **NOT DOCUMENTED**.
 
-**If not:** Stop. Open an issue in the repository before any further camera access to check leftover
-helper files. Do not run the capture again on the same camera until that question is answered.
+**If not:** Stop. If the tool reports `Pre-existing /tmp/jiritsu/run.sh; refusing to overwrite`,
+open an issue in the repository before any further camera access. Do not try to remove the files
+by hand.
 
 ---
 
@@ -622,8 +631,8 @@ not in the 10-partition camera read in E9201.
 Do not publish it. Share hashes, sizes and your observations (section 4.8).
 
 **Does the repository have a record of a full dump?**
-A full run exists, but it has **no evidence record yet**. Its procedure is reconstructed from the
-tool source. Do not cite it as evidence. A record will be added later.
+Yes: [E9324](evidence/9324-a6700-live-full-dump-2026-11-29.md) (16 of 17 non-zero partitions, one
+pass). It carries hashes and sizes only. The images are not in the repository; read your own camera.
 
 **The camera shows no USB menu. What now?**
 Not documented. No tracked source records where the USB connection setting is on the ILCE-6700 or
@@ -667,13 +676,86 @@ Do not run the capture again until that is resolved.
 | `loader must be a small AArch64 ELF` | Wrong loader file | Rebuild `libJit.so` (step 3) |
 | `job failed` or `transferred chunk differs from camera SHA-1` | Transfer error | Stop. Do not patch the output. Report the error |
 | `captured N/16` with `complete: false` | A partition missing or failed | Read `missing` in `coverage.json` |
-| Cleanup shows an `error` field | The stop command failed | Do not assume helper files are gone. Open an issue (step 10) |
+| Cleanup shows an `error` field | The check after the stop failed (seen in every recent recorded run) | Cleanup is unconfirmed. Power-cycle; the next run's start check confirms it (step 9, section 6.4) |
 | Preflight shows FAIL for an input | File missing at its path | Place it (section 4.4) |
 | First boot: FAT mount `EINVAL` | Image built without `nflasha3`/`nflasha8` (E9209) | Rebuild the image with all images present |
 
 ---
 
-## 6. Appendix: evidence summary
+## 6. Runtime state snapshot (`--state`)
+
+The partition images show what is stored. They do not show what the running camera does: which
+interrupts fire, which modules and threads exist, which key table the input driver uses. The
+`--state` mode collects that as text, for comparison with an emulator boot.
+
+### 6.1 What it does
+
+It uses the same session as the capture in step 8 (same two helper files on `nflasha6`, same
+checks), but it reads **no partition**. It runs a fixed list of read-only commands and saves each
+output as a text file:
+
+- `/proc/uptime` at the start and the end, `/proc/interrupts` twice about five seconds apart;
+- `/proc/version`, `/proc/cmdline`, `/proc/cpuinfo`, `/proc/modules`, `/proc/iomem`, `/proc/mounts`,
+  the kernel log (`dmesg`, not cleared), one status line per task;
+- the vendor directory `/proc/udm`: its listing, `gpio` (port registers) and `input` (key table);
+- for each user process: command line, status, memory map and one line per thread.
+
+The list is fixed in the tool and each command is checked before it is sent. The mode reads no
+process memory, no `/dev/mem`, no device node and no debugfs file.
+
+### 6.2 Run it
+
+Same preparation as steps 1 to 7. **Power-cycle the camera first** (section 6.4).
+
+```sh
+./venv/bin/python -m tools.research.a6700_jiritsu_dump --state \
+  --output-dir <NEW-EMPTY-OUTPUT-DIR> \
+  --loader <OUT-DIR>/libJit.so \
+  --pmca-source <PMCA-DIR> \
+  --confirm-helper-upload
+```
+
+Write down the positions of the mode dial, the power switch and the display, what is on the
+display, and whether a lens and a card are inserted. Without them the values cannot be assigned.
+
+**You should see:** a run of well under a minute, a folder `state/` with about 40 text files, and
+`report.json` with `"mode": "state"`, a `"provenance"` block (command line, tool hash) and one entry
+per query with `"rc": 0`.
+
+**Exit code 1 is expected** when the cleanup check fails (step 9). Judge the run by the query
+entries, not by the exit code.
+
+**Status:** VERIFIED twice on one body (E9566 sections 6 and 7).
+
+### 6.3 Compare with an emulator boot
+
+On the serial console of your own emulator run, capture the same reads into text files (for example
+`cat /proc/interrupts`). Then:
+
+```sh
+./venv/bin/python -m tools.research.a6700_state_compare \
+  --live-state <OUTPUT-DIR>/state \
+  --sim-interrupts <FILE> [--sim-modules <FILE>] [--sim-mounts <FILE>] [--sim-tasks <FILE>] \
+  --out artifacts/<your-folder>/state-vs-sim.md
+```
+
+The report lists, per interrupt, whether it fires on the camera, in the emulator, or both, and where
+the trigger type differs. Read it as a list of leads. Two snapshots taken in different states differ
+for that reason alone. Keep the report untracked: it is built from your captures.
+
+### 6.4 Limits and risks
+
+| Point | What it means |
+| --- | --- |
+| One launch per power cycle | The camera keeps the uploaded loader mapped. A second upload in the same boot does not start the worker, and its files would stay on `nflasha6`. Power-cycle before every run. |
+| Cleanup cannot be confirmed by the same run | See step 9. Only the next run's start check confirms it. |
+| Service mode | The snapshot shows the camera in Senser service mode. In the recorded runs the application was fully started and showed the playback screen, not the shooting screen. |
+| Personal data | The kernel log, the process list and the maps hold network identifiers and device data. Keep the whole folder private (section 4.8). |
+| `--state-input-modes` | A separate opt-in that **writes** a print mode to `/proc/udm/input` to read raw ADC and key values. NOT RUN in any record. A request that hangs would block the worker and leave the helper files on `nflasha6`. Do not use it until a record shows it is safe. |
+
+---
+
+## 7. Appendix: evidence summary
 
 The records below are tracked. Open them to check each claim.
 
@@ -685,6 +767,8 @@ The records below are tracked. Open them to check each claim.
 | eMMC build defect | [E9209](evidence/9209-a6700-emmc-partitions-and-gpe-service-boundary.md) | Missing FAT images give `EINVAL`. The guest writes boot sectors, so use overlays. |
 | CP firmware identity | [E9230](evidence/9230-a6700-cp-loader-stage.md) | `cpapp-b.bin` identity from the update's `nflasha8`. |
 | Ghidra import | [E9318](evidence/9318-ghidra-headless-import-and-language.md) | Headless import of copies. |
+| Full dump, 16 partitions | [E9324](evidence/9324-a6700-live-full-dump-2026-11-29.md) | One pass, coverage complete, hashes and sizes. Cleanup check failed with a USB error. |
+| Runtime state snapshot | [E9566](evidence/9566-a6700-live-state-snapshots-and-backup-generation-check.md) | Two `--state` runs, the key table in use, a first interrupt comparison with an emulator capture, and what is known about cleanup. |
 | Safety rules | [AGENTS.md](../AGENTS.MD), section 2 | Read-only camera work, bulk `/dev/mem` exclusion (E0314), `nflasha23` exclusion (E0222), no service-mode backup in ordinary tests. |
 
 **Open points (not resolved here):**
@@ -696,12 +780,13 @@ The records below are tracked. Open them to check each claim.
    including `nflasha30`.
 3. **Second pass.** Two-pass agreement is open (F02).
 4. **nflasha23.** Excluded by AGENTS.md (E0222). Owner decision open (F02).
-5. **Cleanup.** E9201 verified cleanup once. The run with a cleanup error has no record yet.
+5. **Cleanup.** E9201 verified cleanup once. In E9324 and E9566 the check failed with a USB error each
+   time; the files were gone at the next run's start check. The cause of the error is not known.
 6. **Loader hash.** The tool does not enforce the loader's hash. Only the header and size are checked.
 7. **Backup.bin origin** and **kemco.txt hash** are not recorded.
 8. **libusb-package.** Not in `requirements-tools.txt`, which the bootstrap installs.
-9. **The full run** exists, but has no evidence record yet. It will be documented in an evidence
-   record, which will be added later.
+9. **The full run** is recorded in E9324. Its command line and tool revision are inferred there; from
+   E9566 on the tool writes both into `report.json`.
 10. **Step 4 menu entry.** The name and position of the connection mode that yields `054C:0E76` are
    not recorded; the guide selects it by USB ID. The Windows driver route used here (WinUSB through
    Zadig, with the service-mode device `054C:0336` created in Zadig beforehand) differs from the

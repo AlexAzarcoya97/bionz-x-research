@@ -2,13 +2,13 @@
 
 Central navigation map for the Sony BIONZ X (`CXD90045`) universal emulator and reverse-engineering platform.
 
-For subject lookups (an address, symbol, device, or "is E0xxx still valid?") use the [knowledge map](map/README.md) first: `python -m tools.research.knowledge_map query <term>`. All evidence records are indexed across 21 subject areas; see the area table in the map README and [CODE_STRUCTURE.md](CODE_STRUCTURE.md) for the full agentic codebase & mass-research orientation map.
+For subject lookups (an address, symbol, device, or "is E0xxx still valid?") use the [knowledge map](map/README.md) first: `python -m tools.research.knowledge_map query <term>`. All evidence records are indexed across 31 areas; see the area table in the map README and [CODE_STRUCTURE.md](CODE_STRUCTURE.md) for the full agentic codebase & mass-research orientation map.
 
 ## 1. Architecture & Multi-Device Platform
 
 | Document | Purpose |
 | --- | --- |
-| [CODE_STRUCTURE.md](CODE_STRUCTURE.md) | Agentic codebase & mass-research map: mandatory lookup sequence, 7 binary shard maps, tools, emulators, SMOD v2 wiring, hardware red lines, and CI guardrails |
+| [CODE_STRUCTURE.md](CODE_STRUCTURE.md) | Agentic codebase & mass-research map: mandatory lookup sequence, 31 knowledge-map areas, 11 binary/subsystem shard maps, tools, emulators, SMOD v2 wiring, hardware red lines, and CI guardrails |
 | [ARCHITECTURE.md](ARCHITECTURE.md) | Layered system architecture (`targets/`, `machine/`, `devices/`, `execution/`, `images/`, `trace/`, `frontend/`) and L0–L3 emulation levels |
 | [PLATFORM_MODEL.md](PLATFORM_MODEL.md) | Cross-model `CXD90045` evidence across 13 bodies and 9 kernels (`E0477–E0489`) |
 | [ADDING_A_BIONZX_CAMERA.md](ADDING_A_BIONZX_CAMERA.md) | Step-by-step L0–L3 guide for adding support for a new camera body |
@@ -27,10 +27,18 @@ For subject lookups (an address, symbol, device, or "is E0xxx still valid?") use
 | [AVCAM_RESEARCH_MAP.md](AVCAM_RESEARCH_MAP.md) | `av-cam.bin` Phase 0 output: measured ORIL profile, ten domain shards, and the deep research required per area (`E0759`) |
 | [DFEOUT_RESEARCH_MAP.md](DFEOUT_RESEARCH_MAP.md) | DFE output-path (formatter → Mwrap → RdcW0) static mass research: register-site census over `av-cam.bin`, nine domain shards, 21 research contracts and the per-area next phases |
 | [A6700_CP_RESEARCH_MAP.md](A6700_CP_RESEARCH_MAP.md) | ILCE-6700 CP (`cpapp-b.bin`) static mass research: 13 domain shards over device pages, registers, accessor functions, INTIDs, tasks and 22 contracts with a fail-closed dashboard, verifier marks, simulator-priority classes and a ranked list of the next unmodelled stops (`E9510`, `E9520`) |
-| [LIBMPR_RESEARCH_MAP.md](LIBMPR_RESEARCH_MAP.md) | `libmpr.so` static mass research: 10 domain shards, JSONL ledgers, and bounded ABI replay contracts |
-| [LIBOBJ_RESEARCH_MAP.md](LIBOBJ_RESEARCH_MAP.md) | `libObj.so` static mass research: 10 domain shards, 67 JSONL ledgers, and `Obj*` IPC/state contracts |
-| [VIEWUNIFIED2_RESEARCH_MAP.md](VIEWUNIFIED2_RESEARCH_MAP.md) | `viewUnified2.so` static mass research: 10 UI, menu, and widget domain shards |
-| [avcam-map-a7m3/](avcam-map-a7m3/) | `ILCE-7M3` FW 4.04 `av-cam.bin` 11-shard cross-body static census and progress dashboards |
+| [VCDCODEC_RESEARCH_MAP.md](VCDCODEC_RESEARCH_MAP.md) | VCD codec CPU (IMOLA, MIPS32LE) static mass research: shards over boot/runtime, exception and ISR tasks, the Imola mailbox IPC, AVCE encoder limits, VBB input format, SPS/PPS/VUI framing and codec containers, with a fail-closed dashboard |
+| [SPICA_RESEARCH_MAP.md](SPICA_RESEARCH_MAP.md) | SPICA/CCNR imaging and display block static mass research: core and CCNR block shards, the dual-stripe split and the YC pin handoff, with a fail-closed dashboard |
+| [IDTDMM_RESEARCH_MAP.md](IDTDMM_RESEARCH_MAP.md) | IDT_CAM and DMM pool static mass research: IDT header/directory, mode geometry and init boundary, DMM extent map, open-gate budgets and handle ABI, with a fail-closed dashboard |
+| [LIBMPR_RESEARCH_MAP.md](LIBMPR_RESEARCH_MAP.md) | `libmpr.so` (`ILCE-6400` 2.00) static mass research: 10 domain shards (`M1A`–`M9R`), ELF ABI/imports/exports/tags/functions, with a fail-closed dashboard |
+| [LIBOBJ_RESEARCH_MAP.md](LIBOBJ_RESEARCH_MAP.md) | `libObj.so` (`ILCE-6400` 2.00) static mass research: 10 domain shards (`O1A`–`O9R`), `DefRootView`, `WidgetLayouter`, `InfMovieEncoder`, with a fail-closed dashboard |
+| [UXCSCN_RESEARCH_MAP.md](UXCSCN_RESEARCH_MAP.md) | `.uxc` / `.uxd` UI scene & resource containers (`#uxcscn`): 7 domain shards (`X1A`–`X9R`) over 228 containers and 12 `libObj.so`/`viewUnified2.so` anchors, with a fail-closed dashboard |
+| [VIEWUNIFIED2_RESEARCH_MAP.md](VIEWUNIFIED2_RESEARCH_MAP.md) | `viewUnified2.so` (`ILCE-6400` 2.00) static mass research: 10 domain shards (`V1A`–`V9R`), panel aspect, Movie REC, and external UI, with a fail-closed dashboard |
+| [avcam-map-a7m3/](avcam-map-a7m3/) | `ILCE-7M3` FW 4.04 `av-cam.bin` 10-shard cross-body static census and progress dashboards |
+| [mass_research_backlog.md](mass_research_backlog.md) | Tier 1–4 mass-research backlog, 12-row binary maturity dashboard, and per-shard backlog breakdown |
+| [remaining_opens.md](remaining_opens.md) | Remaining open items across Tiers 1–4 (`U-01`–`U-14` coverage ledger + Streams 1–4) tagged by QEMU / hardware dependencies (`QEMU-NONE`, `QEMU-READY`, `QEMU-MODEL-GAP`, `HW-ONLY`) |
+| [Tier-0 QEMU baseline & Tier-1 strict-bar recalibration (E0861, E0884–E0887)](evidence/0886-tier1-strict-bar-grade-recalibration.md) | macOS QEMU 11.1.3 snapshots & TCG plugin ([E0861](evidence/0861-macos-qemu-tier0-baseline-snapshots-tcg-trace-and-multibody-boot.md)), 4-body `dmm.ko` & `libmpr.so` Unicorn replays ([E0884](evidence/0884-dmm-4body-unicorn-budget-matrix-and-cross-body-consumer-census.md), [E0885](evidence/0885-libmpr-unicorn-object-replay-and-capstone-m9r-ledger.md)), MIPS32 `vcd_firmware.bin` replay ledger ([E0887](evidence/0887-vcdcodec-mips32-unicorn-replay-ledger-and-sabin-subimage-decode.md)), and strict-bar recalibration (`E0886`) |
+| [ILCE-6700 AP queue-0 stall & snapshots (E9566, E9567)](evidence/9567-a6700-ap-ui-stall-is-a-queue-0-sequence-blocked-in-a-cp-request.md) | Co-sim `process_power_on` stall root cause (`sequence_boot` queued behind queue-0 `send_and_wait_cmp_i` waiting on CP reply; closes `E9553` boundary) and Setting Backup-generation check ([E9566](evidence/9566-a6700-live-state-snapshots-and-backup-generation-check.md)) |
 | [DFEOUT_CALL_CONTEXT.md](DFEOUT_CALL_CONTEXT.md) | DFE output-path call-context and register-sequencing reference companion to `DFEOUT_RESEARCH_MAP.md` |
 | [DEVELOPERS.md](DEVELOPERS.md) | Developer entry point: quick start, the two emulators, what does not work yet, and where to go next |
 | [REPOSITORY.md](REPOSITORY.md) | Repository layout, module launch paths, and structural CI checks |
@@ -41,6 +49,7 @@ For subject lookups (an address, symbol, device, or "is E0xxx still valid?") use
 | [plans/](plans/) | Research and feature plans, including the [open-gate rounds](plans/open-gate/README.md); plans are not evidence |
 | [evidence/notes/](evidence/notes/README.md) | Unnumbered dated notes with findings (motion sensor, L3 OSD progress, a6100 Picture Profiles, FW 2.00 builds, menu inventory), listed in the knowledge map |
 | [STATUS_LABELS.md](STATUS_LABELS.md) | The three status labels for mods, kits and cameras, and the standard mod README header |
+| [map/CLAIM_DISCIPLINE.md](map/CLAIM_DISCIPLINE.md) | What counts as delivering a backlog outcome: the [claim-coverage ledger](map/coverage.toml), its verdicts and gaps, and the `claim_coverage --check` gate that rejects a status claim the evidence does not support |
 | [porting/PORT_NOTES_TEMPLATE.md](porting/PORT_NOTES_TEMPLATE.md) | Record to fill when porting a mod or kit to another body |
 | [RELATED_REPOSITORIES.md](RELATED_REPOSITORIES.md) | Agent-facing catalog of related Sony research repositories, starting points, provenance rules and cross-model transfer limits |
 | [Adapted ZV-E10 menu integration](ZVE10_ADAPTED_MENU.md) | Explicit upstream QEMU boot profile, checked inputs, native UART replay and VPH scanout checks |
@@ -103,12 +112,14 @@ For subject lookups (an address, symbol, device, or "is E0xxx still valid?") use
 | [A6400_VIDEO_QUALITY_GOALS.md](A6400_VIDEO_QUALITY_GOALS.md) | Video bitrate, noise reduction, log profile, and sensor-readout targets |
 | [MOD_OPPORTUNITIES_CXD90045.md](MOD_OPPORTUNITIES_CXD90045.md) | Ranked `CXD90045` multi-body runtime mod opportunities and feasibility boundaries |
 | [MAIN_MENU_TOUCH_PROTOTYPE.md](MAIN_MENU_TOUCH_PROTOTYPE.md) | Main-menu touch navigation prototype and `viewUnified2.so` hook design |
+| [ILCE-6100 FW 1.00 Mod Pack](../mods/ilce_6100/README.md) | Full 11-mod `SMOD v2` parity pack (`Arrivederci`, `Cine422`, `PhotonBin6MP`, [`PictureProfileUnlock`](../mods/pp_unlock/README.md)), `EXC1` mutual exclusion, and REA firmware-path Unicorn suites (`E9101`–`E9104`) |
+| [ILCE-7M3 4.04 Colour Mods & Pack v4](../mods/ilce_7m3/color/README.md) | `FilmSims3D` & `RecipeLab` (`Color/` mutual exclusion), [`pack_v4`](../mods/ilce_7m3/pack_v4/README.md) `OFF`/`ON` labels & ERR 22 recovery, [`a7m3_ram_loader`](../apps/android/a7m3_ram_loader/README.md) Android USB-OTG loader, and WBI resume findings ([E0866](evidence/0866-ilce-7m3-404-slot2-card-reader-and-preload-loader-not-reached-after-resume.md), [E0867](evidence/0867-ilce-7m3-404-android-ram-loader-colour-folder-exclusion-and-film-sims-3d-err22.md)) |
 
 ## 4. Evidence, Decisions & Archives
 
 | Directory / File | Purpose |
 | --- | --- |
-| [evidence/](evidence/) | Dated, hash-pinned evidence records (`0001`–`9565+`; qualify shared IDs with a slug fragment such as `E0386:runb16`) |
+| [evidence/](evidence/) | Dated, hash-pinned evidence records (`0001`–`9571`, `2,511` numbered records / `2,405` distinct IDs; qualify shared IDs such as `E0386:runb16`, `E0866:a7m3`, `E0867:a7m3`) |
 | [Local a6400A E0667](evidence/0667-a6400a-debugger-abi-and-live-channel-boundary.md) | a6400A debugger ABI fixtures, live channel refusal and remaining bootstrap gates |
 | [Local a6400A E0668](evidence/0668-a6400a-live-senser-entry-and-recovery.md) | Repeated authenticated Senser entry, working drivers and live file-read status 0x80/zero payload; no capture |
 | [Local a6400A E0669](evidence/0669-a6400a-offline-senser-dispatch-and-native-read-gates.md) | Original missing-handler/terminal/adjustment gates, native extcmd declarations and unsafe getter cleanup; own 1.01 L3 prefix |
@@ -118,7 +129,7 @@ For subject lookups (an address, symbol, device, or "is E0xxx still valid?") use
 | [Local a6400A E0673](evidence/0673-a6400a-first-actual-nflasha5-capture.md) | Actual 60 MiB nflasha5 capture, independent host hash, failed idle handoff, unacknowledged exit/recovery boundary and remaining-partition research |
 | [Local a6400A E0674](evidence/0674-a6400a-readonly-msc-lun-capture-and-flash-boundary.md) | Actual read-only 2 MiB MSC LUN 1 capture, unverified nflasha23 backing, native postflight, unchanged guards and blocked remaining firmware scope |
 | [Local a6400A E0675](evidence/0675-a6400a-expanded-bootstrap-review-and-full-dump-boundary.md) | Expanded-scope bootstrap investigation, fresh identity/postflight, existing capture integrity, Jiritsu internal-flash and MPR file-write effects; no new partition capture |
-| [ILCE-6100 E9103](evidence/9103-a6100-mod-loader-port.md) & [E9104](evidence/9104-a6100-photonbin-6mp-port.md) | `ILCE-6100` 1.00 `Mod Loader v2` port and `PhotonBin 6MP` hardware verification (`_DSC5765.ARW`, `Force HCG`, `SMNU` `v4` `core.bin`, `/setting/mlv2_sd_boot.sh` SHA-256 pinning) |
+| [ILCE-6100 E9101](evidence/9101-a6100-picture-profile-gate.md), [E9103](evidence/9103-a6100-mod-loader-port.md) & [E9104](evidence/9104-a6100-photonbin-6mp-port.md) | `ILCE-6100` 1.00 `Mod Loader v2` port, RAM-only [`PictureProfileUnlock`](../mods/pp_unlock/README.md) (`E9101`), 11-mod parity pack, and `PhotonBin 6MP` hardware verification (`_DSC5765.ARW`, `Force HCG`, `SMNU` `v4` `core.bin`, `/setting/mlv2_sd_boot.sh` SHA-256 pinning) |
 | [decisions/](decisions/) | Architectural decision records (ADRs) |
 | [archives/agent-notes-2026-11-13-e0210-to-e0476.md](archives/agent-notes-2026-11-13-e0210-to-e0476.md) | Complete verbatim archive of `AGENTS.md` experiment logs `E0210–E0476` |
 | [archives/agent-notes-2026-11-09.md](archives/agent-notes-2026-11-09.md) | Earlier `AGENTS.md` historical notes (prior to 2026-11-09) |

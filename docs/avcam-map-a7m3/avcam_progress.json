@@ -9,7 +9,7 @@
     "functions": 0.3,
     "mmio": 0.2
   },
-  "overall": 0.644034,
+  "overall": 0.64504,
   "metrics": {
     "abi": {
       "weight": 0.15,
@@ -31,23 +31,23 @@
     },
     "tags": {
       "weight": 0.15,
-      "score": 0.4176548089591568,
+      "score": 0.4239789196310936,
       "total": 759,
       "states": {
-        "DECOMPILED": 515,
+        "DECOMPILED": 523,
         "LOCATED": 16,
-        "UNMAPPED": 224,
+        "UNMAPPED": 216,
         "SPEC_READY": 4
       }
     },
     "functions": {
       "weight": 0.3,
-      "score": 0.5136380217833133,
+      "score": 0.5138308405857522,
       "total": 57567,
       "states": {
-        "UNMAPPED": 7703,
-        "LOCATED": 22732,
-        "DECOMPILED": 8116,
+        "UNMAPPED": 7702,
+        "LOCATED": 22702,
+        "DECOMPILED": 8147,
         "SPEC_READY": 19016
       }
     },
@@ -125,11 +125,11 @@
       "milestone": "M1",
       "owner": "unassigned",
       "status": "UNMAPPED",
-      "maturity": 0.34375,
+      "maturity": 0.5874999999999999,
       "items": {
         "commands": {},
         "tags": {
-          "UNMAPPED": 3
+          "DECOMPILED": 3
         },
         "mmio": {
           "DECOMPILED": 5
@@ -138,8 +138,8 @@
       },
       "functions": {
         "UNMAPPED": 1,
-        "LOCATED": 6,
-        "DECOMPILED": 0,
+        "LOCATED": 0,
+        "DECOMPILED": 6,
         "SPEC_READY": 1
       }
     },
@@ -150,21 +150,21 @@
       "milestone": "M3",
       "owner": "unassigned",
       "status": "UNMAPPED",
-      "maturity": 0.30480769230769234,
+      "maturity": 0.5355769230769231,
       "items": {
         "commands": {},
         "tags": {
-          "DECOMPILED": 14,
-          "UNMAPPED": 10,
-          "LOCATED": 1
+          "DECOMPILED": 19,
+          "LOCATED": 1,
+          "UNMAPPED": 5
         },
         "mmio": {},
         "abi": {}
       },
       "functions": {
-        "UNMAPPED": 1,
-        "LOCATED": 24,
-        "DECOMPILED": 2,
+        "UNMAPPED": 0,
+        "LOCATED": 0,
+        "DECOMPILED": 27,
         "SPEC_READY": 0
       }
     },
