@@ -4128,7 +4128,7 @@
     },
     {
       "id": "dmm-unit-0x209",
-      "state": "DECOMPILED",
+      "state": "SPEC_READY",
       "kind": "unit",
       "unit": "0x209",
       "extents": [
@@ -4137,10 +4137,11 @@
       "evidence": [
         "E0035",
         "E0870",
-        "E0884"
+        "E0884",
+        "E2772"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x209 (extent id(s) 0x277).",
-      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (655360B, mask=0xffffffffffffffff, 4/4 bodies)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (655360B, mask=0xffffffffffffffff, 4/4 bodies). E2772 consumer (av-cam.bin, scan with --call-entries --fold-data-tables): 0x639ae0c4 (entered at its hoisted ldr, two bytes before the indexed start 0x639ae0c6) loads table[r1 << 2] from 0x63e220dc and passes it to AllocUnitNew 0x63940dc8 (opcode 1); both callers, 0x639a78b8 in 0x639a7818 and 0x639a7a0a in 0x639a79c8, pass r1 = 1, which selects entry 0x63e220e0 = 0x209. No constant-address store to that entry was found."
     },
     {
       "id": "dmm-unit-0x20f",
@@ -9914,7 +9915,7 @@
     "total": 592,
     "unmapped": 0,
     "located": 0,
-    "decompiled": 194,
-    "spec_ready": 398
+    "decompiled": 193,
+    "spec_ready": 399
   }
 }

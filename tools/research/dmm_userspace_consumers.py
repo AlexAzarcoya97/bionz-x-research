@@ -149,7 +149,8 @@ def load_elf(path: Path) -> dict | None:
                for r in relocations.iter_relocations()}
         plt = parse_plt(raw, base, plt_section["sh_addr"],
                         plt_section["sh_addr"] + plt_section["sh_size"], got)
-    return {"raw": raw, "base": base, "limit": limit,
+    readonly = (base, limit) if not loads[0]["p_flags"] & 2 else None
+    return {"raw": raw, "base": base, "limit": limit, "readonly": readonly,
             "text": (text["sh_addr"], text["sh_addr"] + text["sh_size"]),
             "exports": exports, "functions": functions, "plt": plt,
             "arm_mode_symbols": arm_mode}
@@ -219,13 +220,14 @@ _CACHE: dict = {}
 
 
 def _worker(task):
-    path, chunk, seed_vas = task
+    path, chunk, seed_vas, fold = task
     info = _CACHE.get(path)
     if info is None:
         info = load_elf(Path(path))
         _CACHE.clear()
         _CACHE[path] = info
-    analyzer = core.Analyzer(info["raw"], info["base"])
+    readonly = [info["readonly"]] if fold and info.get("readonly") else []
+    analyzer = core.Analyzer(info["raw"], info["base"], readonly)
     out = {}
     for va, size in chunk:
         try:
@@ -347,7 +349,7 @@ def _hex(step: dict) -> dict:
     return {k: (f"{v:#x}" if isinstance(v, int) else v) for k, v in step.items()}
 
 
-def scan(root: Path, units_path: Path, workers: int) -> dict:
+def scan(root: Path, units_path: Path, workers: int, fold_readonly: bool = False) -> dict:
     files, skipped = {}, {}
     for path in sorted(p for p in root.rglob("*") if p.is_file()):
         rel = path.relative_to(root).as_posix()
@@ -378,7 +380,7 @@ def scan(root: Path, units_path: Path, workers: int) -> dict:
         seed_vas = {s["va"] for s in seeds if s["file"] == rel}
         step = max(1, len(functions) // (workers * 4) + 1)
         for k in range(0, len(functions), step):
-            tasks.append((str(root / rel), functions[k:k + step], seed_vas))
+            tasks.append((str(root / rel), functions[k:k + step], seed_vas, fold_readonly))
     summaries: dict = {rel: {} for rel in files}
     with ProcessPoolExecutor(workers) as pool:
         for path, part in pool.map(_worker, tasks, chunksize=1):
@@ -416,6 +418,7 @@ def scan(root: Path, units_path: Path, workers: int) -> dict:
                           "param": f"r{key[-1]}", "depth": sink["depth"]})
     return {
         "input": {"root_files": len(files), "functions": sum(totals.values()),
+                  "fold_readonly": fold_readonly,
                   "analysis_errors": errors, "skipped": skipped,
                   "files": {rel: {"sha256": info["sha256"], "functions": totals[rel],
                                   "arm_mode_symbols": info["arm_mode_symbols"]}
@@ -448,8 +451,10 @@ def main(argv: list[str] | None = None) -> int:
     run.add_argument("--units", type=Path, required=True)
     run.add_argument("--out", type=Path, required=True)
     run.add_argument("--workers", type=int, default=8)
+    run.add_argument("--fold-readonly", action="store_true",
+                     help="fold word loads from constant addresses in the read-only segment")
     args = parser.parse_args(argv)
-    report = scan(args.root, args.units, args.workers)
+    report = scan(args.root, args.units, args.workers, args.fold_readonly)
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(report, indent=1) + "\n", encoding="utf-8")
     decompiled = [u for u, v in report["units_with_consumer"].items()
