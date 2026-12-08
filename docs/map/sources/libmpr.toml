@@ -16,6 +16,7 @@ records = [
   "E2886",
   "E2891",
   "E2887",
+  "E2888",
   "E0795:a6400-libmpr",
   "E0803",
   "E0813:a6400",
@@ -591,3 +592,8 @@ entities = ["libmpr.so"]
 status = "verified-offline"
 text = "MprIfLog classifies an unsigned API identifier against 0x41000000 for AsyncApiCall and 0x20000000 for SyncApiCall. Below the threshold the first output register is 0xE1, otherwise 0xE2. Both retain only the low byte of the identifier in the packed header."
 evidence = ["E2887"]
+id = "MPR47"
+entities = ["libmpr.so"]
+status = "verified-offline"
+text = "AviMMgrIf::CreateAppStructure, CheckAppStructureExist and GetLastTimeCode call 0x7728DC, 0x772700 and 0x76F1A4 respectively with the object at this+0x2C. Each forwards the resulting r0 in r2 to 0x785664 and returns that helper's result."
+evidence = ["E2888"]
