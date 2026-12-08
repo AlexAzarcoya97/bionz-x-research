@@ -4032,8 +4032,10 @@
     },
     {
       "symbol": "ff4_l_vurec_set_audio_track",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2874"
+      ]
     },
     {
       "symbol": "ff4_l_vurec_set_cff_subtitle_info",
@@ -4047,28 +4049,38 @@
     },
     {
       "symbol": "ff4_l_vurec_set_moof_box",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2874"
+      ]
     },
     {
       "symbol": "ff4_l_vurec_set_moov_box",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2874"
+      ]
     },
     {
       "symbol": "ff4_l_vurec_set_sidx_box",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2874"
+      ]
     },
     {
       "symbol": "ff4_l_vurec_set_ssix_box",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2874"
+      ]
     },
     {
       "symbol": "ff4_l_vurec_set_video_track",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2874"
+      ]
     },
     {
       "symbol": "ff4_l_vurec_smpl_add_sgpd",
