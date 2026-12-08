@@ -18,6 +18,13 @@ object DebuggerTargets {
         DebuggerTarget("ilce_7c", "ILCE-7C", listOf("2.00"), "verified", "senser_ff01"),
         DebuggerTarget("ilce_6400a", "ILCE-6400A", listOf("1.01"), "reference", "jiritsu_ram_only"),
         DebuggerTarget("zv_e10", "ZV-E10", listOf("2.00", "2.01", "2.02", "2.03"), "verified", "senser_ff01"),
+        // The 7M3 (FW 4.04) has no persistent USB debugger, so the SCSI Senser FileControl
+        // installer never applies: its only route is the RAM-only Jiritsu SET_FILE2 launch in
+        // service mode (054C:0336), implemented separately in SonySenser.kt (SenserRamLauncher).
+        // Detection runs in Mass Storage mode and only recognizes the body here; it does not
+        // itself enter service mode, so a 7M3 reports as jiritsu_ram_only (MSC-blocked), like the
+        // 6400A, until the Senser transport is wired into the install plan.
+        DebuggerTarget("ilce_7m3", "ILCE-7M3", listOf("4.04"), "reference", "jiritsu_ram_only"),
     )
 
     /** find_debugger_target_by_model(). */

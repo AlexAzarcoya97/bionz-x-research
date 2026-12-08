@@ -829,6 +829,7 @@ records = [
   "E0810",
   "E0830",
   "E0866",
+  "E0867",
   "E2311",
   "E2312",
   "E2313",
@@ -5994,6 +5995,20 @@ entities = ["qemu.a7m3-boot"]
 status = "verified-offline"
 text = "Offline, no camera: the ILCE-7M3 4.04 firmware package carries a complete WBI1 warm-boot image as nflasha5 (617 sections, 129,376,256 B expanded, resume vector 0x124e1c = cxd900x0_cpu_resume_ssboot), and its decoded memory holds task_struct records for bootin.elf, ash and im.elf with pid and tgid 155, 162 and 163, the pids seen on the real body, so the body resumes Sony's factory snapshot. The kernel registers /sys/power/image_mode, image_dev, image_mem and image_drop (image_mode_store 0x6011b4bc and image_drop_store 0x6011c248, the ZV-E10 addresses); image_drop writes the WBI header sector directly, while backup.ko and upm.ko reach only the exported wbi_drop, which the stock command line (warm.mode=2, warm.ignore_drop=1, warm.boot_drop=0, warm.resume_drop=0) turns into a no-op. No stock user-space file names /sys/power/image_* and only swap_prepare.sh names /proc/ssboot (swapfile); im.elf writes warm to /sys/power/state only for off mode 0x27, and nothing is executed again after a resume. A preload loader would therefore need a dropped image (a boot-image write), and is not pursued."
 evidence = ["E0866", "E0799", "E0043"]
+
+[[claim]]
+id = "C968"
+entities = ["qemu.a7m3-boot"]
+status = "verified-physical"
+text = "A native Android app (apps/android/a7m3_ram_loader, Kotlin, no AndroidX) runs the E0811 ILCE-7M3 4.04 RAM launch from a phone: it ports execute_ram_launch and the Senser/Jiritsu protocol over UsbDeviceConnection, requests USB permission for 054C:0C02 and again for 054C:0336, checks pinned SHA-256 of the libJit.so and MLV2.TAR assets, stages the archive in 20,480 B chunks and reads the receipt. On the owner's body it loaded a v3 pack and the Mods tab appeared (owner statement). The repository ships no camera binaries; mods/ilce_7m3/pack_v4/build_pack_v4.py generates the assets from the v3 tester pack."
+evidence = ["E0867", "E0811"]
+
+[[claim]]
+id = "C969"
+entities = ["qemu.a7m3-boot"]
+status = "verified-physical"
+text = "Checked in Unicorn and host builds, and on the owner's camera (owner statement): the OFF/ON labels, the colour-mod exclusivity and the ERR 22 fix work there. The ILCE-7M3 pack v4 patches the pack core.bin (3795031f to e56481bf) so action mods read OFF/ON, and its launcher moves Arrivederci, FilmSims3D and RecipeLab into /tmp_bt/mods/Color, where the existing core folder rule keeps at most one of them ON (scenario 10: enabling the action switches the other mod OFF). Film Sims 3D and Recipe Lab share a new 460x74 anti-aliased OSD banner (a7_banner.h, Inter atlas, no divides), and Film Sims 3D now reinstalls a dead kit of ours (SHM proto 1 and CODE header ZPCH, stock vtables) instead of ERR 22, which the owner saw on every activation in v3 and v4; with the recovery build it no longer appears. Movie mode stays open: the owner saw no colour change and no banner there; both mods now log /dev mappings, hook hits and requestModelExecute results for a movie-mode log."
+evidence = ["E0867", "E0811"]
 
 [[claim]]
 id = "C7000"
