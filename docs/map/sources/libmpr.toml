@@ -11,6 +11,7 @@ evidence_span = "see record index"
 reviewed = "2026-12-06"
 note = "E2756 (libmpr/libObj [TAG] data tables, upstream PR #1267) is excluded from records: the backlog's Active upstream PRs line (docs/mass_research_backlog.md:43) names it, but no E2756 record file exists under docs/evidence in this checkout, so there is nothing to read or cite."
 records = [
+  "E2891",
   "E0795:a6400-libmpr",
   "E0803",
   "E0813:a6400",
@@ -291,8 +292,8 @@ evidence = ["E0803"]
 id = "MPR13"
 entities = ["libmpr.camera-build", "libmpr.m2b", "libmpr.tkhd-serializer"]
 status = "verified-offline"
-text = "All seven tkhd (0x746b6864) literal sites in libmpr.so are located and cross-translated from the updater to the captured build (-0xF480): the box builder +0x837238 (+0x827DB8) calls +0x836FA4 (+0x827B24), which copies the 0x60-byte payload, writes 16.16 width from [r5+0x5C] and height from [r5+0x60] big-endian at payload +0x24 and +0x28, and has the unique 16-byte PIC prologue 2de9f04fb7b004af4ff000084ff00009. Unicorn execution of both builds with synthetic descriptors emits the 84-byte (0x54) payload with tails 0654000004380000 for 1620x1080 and 0ca8000008700000 for 3240x2160; the cross-translated callers are 0x7F9580 to 0x7EA100 and 0x83069C to 0x82121C, and the companion avc1 writer is 0x83FAF4 to 0x830674."
-evidence = ["E0813:a6400", "E0814"]
+text = "All seven tkhd (0x746b6864) literal sites in libmpr.so are located and cross-translated from the updater to the captured build (-0xF480): the box builder +0x837238 (+0x827DB8) calls +0x836FA4 (+0x827B24), which copies the 0x60-byte payload, writes 16.16 width from [r5+0x5C] and height from [r5+0x60] big-endian at payload +0x24 and +0x28, and has the unique 16-byte PIC prologue 2de9f04fb7b004af4ff000084ff00009. Unicorn execution of both builds with synthetic descriptors emits the 84-byte (0x54) payload with tails 0654000004380000 for 1620x1080 and 0ca8000008700000 for 3240x2160; the cross-translated callers are 0x7F9580 to 0x7EA100 and 0x83069C to 0x82121C, and 0x83FAF4 translates to 0x830674. E2891 identifies an avc1 comparison and metadata-property stores at the updater site. Sample-entry serialization at this site is unverified."
+evidence = ["E0813:a6400", "E0814", "E2891"]
 
 [[claim]]
 id = "MPR14"
@@ -549,3 +550,10 @@ text = "Strict-bar recalibration (E0886) preserves E0885 Unicorn object-buffer r
 entities = ["libmpr.so", "libmpr.shard-map", "libmpr.m9r"]
 evidence = ["E0882", "E0885", "E0886"]
 status = "verified-offline"
+
+[[claim]]
+id = "MPR50"
+entities = ["libmpr.m2b"]
+status = "verified-offline"
+text = "At updater 0x83FAF4, previously labeled an avc1 writer in MPR13, the inspected branch compares an incoming FourCC to avc1. It writes the enum 3 on a match or 2 otherwise to output-record offset +4. It copies two host-order words from frame+0x10/+0x14 to output+0x2C/+0x34. This branch classifies an input property; it does not encode an MP4 sample-entry header."
+evidence = ["E2891"]
