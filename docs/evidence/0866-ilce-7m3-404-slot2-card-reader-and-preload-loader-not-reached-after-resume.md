@@ -38,7 +38,7 @@ Labels: [C] confirmed by a camera receipt or a QEMU run, [I] inference, [A] assu
   - an `LD_PRELOAD` test load mapped the hook, and only then was `/etc/ld.so.preload` written;
   - the installer reported `INSTALL_DONE`.
 - [C] **A battery pull resumes a warm-boot image.** On the stock body, about 33 s after an owner-confirmed
-  battery pull ([O]):
+  battery pull ([O]; the camera was switched off with the power switch first, then the battery was removed):
   - `/proc/uptime` read 33 s and `/tmp_bt` was empty;
   - `dmesg` showed `[LIRO]: liro resume (WBI)`, `PM: resume of devices complete` and
     `Restarting tasks ... done.`;
@@ -48,6 +48,9 @@ Labels: [C] confirmed by a camera receipt or a QEMU run, [I] inference, [A] assu
   [I] The firmware restores a stored image of user space. `im.elf` is never executed again, so a preload line
   written after the image was made never reaches it. The empty tmpfs and the reset uptime show that the
   restored image predates every tmpfs this work created.
+  - The switch-off just before the pull did not save the running state: `/tmp_bt`, mounted by the previous
+    uninstall run in that session, was gone.
+  - [A] A pull with the camera switched on was not tested separately. It ends in the same power loss.
 - [C] **The boot after the install was the same kind of resume.** The owner did not restart the camera
   ([O]). [I] It most likely went to sleep on its own (power save or USB disconnect) and was woken.
   - On that boot `/tmp_bt` was empty and uptime read 163 s.
@@ -124,7 +127,8 @@ Its safety design was QEMU-verified. It is described here so it need not be redi
 7. **Uninstall.**
    - Pass 1, at uptime 373 s: `UNINSTALL_PARTIAL`.
    - Battery pull, then pass 2 at 01:50:34 (uptime 41 s): `UNINSTALL_DONE`.
-8. **Battery-pull probe on the stock body** at 02:06:57, right after an owner-confirmed battery pull ([O]):
+8. **Battery-pull probe on the stock body** at 02:06:57. The owner switched the camera off, removed the
+   battery, refitted it and powered on ([O]):
    - uptime 33 s, `tmp_bt_was_mounted=no`, no `/etc/ld.so.preload`;
    - `dmesg`: `liro resume (WBI)`, `PM: resume of devices complete after 1.100 msecs`,
      `Restarting tasks ... done.`;
