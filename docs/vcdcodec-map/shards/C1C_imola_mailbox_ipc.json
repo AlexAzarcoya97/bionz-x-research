@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "shard": "C1C",
+  "title": "ARM IMOLA<->VCD command mailbox and encoder open-parameter IPC",
+  "phase": "C1",
+  "milestone": "IMOLA-1",
+  "owner": "unassigned",
+  "status": "DECOMPILED",
+  "scope": {
+    "anchors": 1,
+    "containers": 0,
+    "questions": 3
+  },
+  "items": {
+    "anchors": [
+      {
+        "id": "start-param",
+        "kind": "function",
+        "address": "0x80118c98",
+        "file_offset": 1150104,
+        "state": "SPEC_READY",
+        "goal": "Recover the encoder open-parameter struct shared with the ARM create_imola_enc_start_param (fields, offsets, width/height/chroma/bit depth).",
+        "note": "E0868 decodes 0x80118c98 (3 JAL callers 0x8011656c/7268/7c78, D-cache invalidation 0x80B at 0x8011651c): validates +0x00..+0x1b, +0x0c width [32..4096], +0x10 height [16..4096], +0x14 stride >= align_up(width+xoff, align) (64 for InputFormat==3, 32 for <3, 2 else), +0x48 InputFormat (<7 -> 0x301e), +0x49 OutputFormat ([3..6] -> 0x301f). E0886 strict-bar recalibration: static MIPS32 decode complete; replayable VCD execution contract still open. E0887 Unicorn 2.1.4 MIPS32LE replay verified (width-align 0x8000e7f8, dead-bitdepth 0x8000e074, VBB_RX 0x8000e6c0 + 0xbf075100/5110/51b0, start-param 0x80118c98).",
+        "source": [
+          "E0815",
+          "E0868",
+          "E0879"
+        ],
+        "auto": {
+          "address_pinned": true,
+          "in_image": true,
+          "shard": "C1C"
+        },
+        "evidence": [
+          "E0886",
+          "E0887"
+        ]
+      }
+    ],
+    "containers": [],
+    "questions": [
+      {
+        "id": "Q-C1C-1",
+        "kind": "question",
+        "address": "0x800dc78c",
+        "state": "SPEC_READY",
+        "goal": "Map the ARM IMOLA<->VCD command mailbox: ring/queue framing, request/response headers, ownership and acknowledgement.",
+        "note": "E0873 decodes mailbox framing (0x800dc78c/0x800dc8d8/0x800db7b0): CmdPacketAlign=0x40 (cache 0x19), mailbox_grp_num=4 at 0x8019da48 (stride 0x18), doorbell 0x80000000|(sub<<16)|code written to *(grp+8), timer 0xbe0000ac logged to 0x80666aa0..0x80666c20. E0886 strict-bar recalibration: static answer verified; full runtime replay proof open. E0887 Unicorn 2.1.4 MIPS32LE + structural proof verified (crt0 0x80004368, assert_pkt 0x8011c8b4, CmdNum 0x8019d490 75/75, start-param 3240x2160 stride=3240->0x3008 vs 3264->0x0).",
+        "source": [
+          "recipe/vcdcodec-phase0",
+          "E0873",
+          "E0879"
+        ],
+        "auto": {
+          "shard": "C1C"
+        },
+        "evidence": [
+          "E0886",
+          "E0887"
+        ]
+      },
+      {
+        "id": "Q-C1C-2",
+        "kind": "question",
+        "address": "0x80118c98",
+        "state": "SPEC_READY",
+        "goal": "Recover the encoder open-parameter struct shared by ARM create_imola_enc_start_param and VCD 0x80118c98: field order, offsets and units.",
+        "note": "Decoded in E0868: +0x00/+0x01 flags, +0x04/+0x08 x/y_off, +0x0c width [0x20..0x1000], +0x10 height [0x10..0x1000], +0x14 stride, +0x18..+0x1b rate/mode flags, +0x48 InputFormat, +0x49 OutputFormat. E0886 strict-bar recalibration: static answer verified; full runtime replay proof open. E0887 Unicorn 2.1.4 MIPS32LE + structural proof verified (crt0 0x80004368, assert_pkt 0x8011c8b4, CmdNum 0x8019d490 75/75, start-param 3240x2160 stride=3240->0x3008 vs 3264->0x0).",
+        "source": [
+          "recipe/vcdcodec-phase0",
+          "E0815",
+          "E0868",
+          "E0879"
+        ],
+        "auto": {
+          "shard": "C1C"
+        },
+        "evidence": [
+          "E0886",
+          "E0887"
+        ]
+      },
+      {
+        "id": "Q-C1C-3",
+        "kind": "question",
+        "address": "0x8019d490",
+        "state": "SPEC_READY",
+        "goal": "Enumerate the MIPS32 KSEG0 dispatch tables (command id -> handler, function pointers) and their static/virtual targets.",
+        "note": "E0873 enumerates primary 75-entry KSEG0 CmdNum table 0x8019d490 (stride 4, dispatcher 0x800e3900: 0x1e ENC_START -> 0x80116378 calling start-param at 0x8011656c, 0x20 -> 0x801170bc calling 0x80117268, 0x28 -> 0x80117a1c calling 0x80117c78) and secondary 75-entry PMF table 0x8019d5bc (stride 0x10, 0x800e4934/0x800e4a00) + 41-entry cache-inv jump table 0x8018f1fc. E0886 strict-bar recalibration: static answer verified; full runtime replay proof open. E0887 Unicorn 2.1.4 MIPS32LE + structural proof verified (crt0 0x80004368, assert_pkt 0x8011c8b4, CmdNum 0x8019d490 75/75, start-param 3240x2160 stride=3240->0x3008 vs 3264->0x0).",
+        "source": [
+          "recipe/vcdcodec-phase0",
+          "E0873",
+          "E0879"
+        ],
+        "auto": {
+          "shard": "C1C"
+        },
+        "evidence": [
+          "E0886",
+          "E0887"
+        ]
+      }
+    ]
+  },
+  "coverage": {
+    "functions": {
+      "total": 533,
+      "unmapped": 0,
+      "located": 513,
+      "decompiled": 11,
+      "spec_ready": 9
+    },
+    "strings": {
+      "total": 171,
+      "unmapped": 44,
+      "located": 62,
+      "decompiled": 65,
+      "spec_ready": 0
+    }
+  },
+  "notes": [
+    "Generated by tools.research.vcdcodec_indexer; seeded from E0815, the committed vcdcodec map source and the Phase-0 recipe."
+  ]
+}

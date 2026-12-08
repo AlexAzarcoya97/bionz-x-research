@@ -289,5 +289,14 @@ mod tests {
         assert_eq!(t.color_b8_pa, 0x0462_8356);
         assert_eq!(t.record31_ec_pa, 0x03E7_D90C);
         assert_eq!(t.movie_cc_dispatch_va, 0x63D9_348A);
+        assert_eq!(t.pa_to_va_va, 0x0646_2761);
+        assert_eq!(t.pp_mode_pa, Some(0x045F_F904));
+        assert_eq!(t.pp_color_mode_pa, Some(0x045F_F908));
+        assert_eq!(t.pp_gamma_type_pa, Some(0x045F_F929));
+        assert_eq!(t.cc_out0_idx_pa, 0x043A_B8A0);
+        assert_eq!(t.cc_out0_copy2_pa, 0x043A_BDCE);
+        assert_eq!(t.cc_out1_idx_pa, 0x043A_C9E4);
+        assert_eq!(t.cc_out1_copy2_pa, 0x043A_CF12);
+        assert_eq!(t.cc_buf_idx_pa, 0x0468_D498);
     }
 }

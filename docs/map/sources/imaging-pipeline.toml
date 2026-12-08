@@ -10,6 +10,16 @@ av-cam CC 3D LUT and gamma, the Arrivederci/ARRI color work, debayer/PSF/detail 
 evidence_span = "see record index"
 reviewed = "2026-12-01"
 records = [
+  "E2871",
+  "E2872",
+  "E2873",
+  "E2874",
+  "E2875",
+  "E2876",
+  "E2877",
+  "E2878",
+  "E2879",
+  "E2880",
   "E0505",
   "E2870",
   "E1788",
@@ -6510,3 +6520,81 @@ entities = ["img.cc-lut", "img.photographic-matrix-set"]
 status = "verified-offline"
 text = "The registered photographic matrix publisher returns through its original epilogue and writes signed gain-scaled matrices in byte order. Each stock extraction reproduces 421 matrices across 44 valid configurations and 15 matrices across two diagnostics, with matching hook-free controls."
 evidence = ["E2669"]
+
+[[entity]]
+id = "img.mpr-muxer-input-imports"
+kind = "process"
+name = "libmpr M2D muxer input-plug imports"
+aliases = ["DvdMultiplexFilter", "DvAviMultiplexFilter", "DvdIpicMultiplexFilter", "ConnectVINFOInputPlug", "ConnectAINFOInputPlug"]
+related = ["img.opengate-user-space-gates"]
+summary = "Five updater imports with located PLT/GOT slots and static caller leads; provider and runtime selection remain open."
+
+[[claim]]
+id = "C8159"
+entities = ["img.mpr-muxer-input-imports"]
+status = "verified-offline"
+text = "The pinned a6400 2.00 libmpr.so has five undefined DVD/DV AVI/I-picture input-plug symbols with R_ARM_JUMP_SLOT relocations. ARM PLT decoding locates their GOT slots; Thumb scanning yields 11 BLX candidates across six indexed ranges, also aligned under forward decoding. No defined exact-name provider occurs in the 342 dynamic-symbol ELF files under the unpacked dev tree. This is static linkage evidence, not caller reachability or an XAVC S geometry contract; all five M2D imports are LOCATED."
+evidence = ["E2871"]
+
+[[entity]]
+id = "img.mpr-metadata-imports"
+kind = "process"
+name = "libmpr M2E playback and MXF metadata imports"
+aliases = ["metaCtrlKlvPacketCheckClipTransit", "metaCtrlKlvPacketCheckRecStartMark", "metaRelatedToSet", "metaSetFirstPlayBackStreamNumberOfTake", "metaTakeUmidRefGet", "MbpAccessRecExternalInfo"]
+related = ["img.opengate-user-space-gates"]
+summary = "Five located metadata imports with playback/MXF callers and two bounded UMID argument-load replays; providers and XML geometry remain open."
+
+[[claim]]
+id = "C8160"
+entities = ["img.mpr-metadata-imports"]
+status = "verified-offline"
+text = "Five M2E metadata imports have six Thumb BLX sites: three in PlaybackManager::updateMetaInfo, one in MxfMovieWriterFilter::MbpAccessRecExternalInfo and two internal UMID-reference callers. Packet checks share a frame output word at +0x408f8 and a 0x108 record stride; the MXF call stages a 0x24-byte record. Four hook-free original-code runs confirm the two UMID callers load input+0xaea8/+0xaeac and stop before the unresolved PLT at 0x192378. No provider occurs in 342 unpacked ELF dynamic symbol tables; all five imports are LOCATED, with no XML geometry or completed import execution claimed."
+evidence = ["E2872"]
+[[claim]]
+id = "C8161"
+entities = ["img.recording-paths"]
+status = "verified-offline"
+text = "Three mxfIfo_CommonSequence timestamp imports have one direct caller each. Six original caller-window runs reach the corresponding ARM PLT entries with a receiver loaded at +4. The setContCreateTime window supplies seven 32-bit words, three in registers and four on the stack. The timestamp units and downstream MXF layout remain open."
+evidence = ["E2873"]
+[[claim]]
+id = "C8162"
+entities = ["img.opengate-user-space-gates"]
+status = "verified-offline"
+text = "The updater FF4 track caller 0x7fc7b2 selects ff4_l_vurec_set_video_track for record selector 1 and the audio setter for 2. Six bounded original-code runs verify video record+4, audio record+0x5c, the shared +0xfc/+0x10c arguments and the selector-zero bypass. Seven direct sites locate these two imports and the moov, moof, sidx and ssix setters. Runtime XAVC S selection and dimension fields remain open."
+evidence = ["E2874"]
+[[claim]]
+id = "C8163"
+entities = ["img.recording-paths"]
+status = "verified-offline"
+text = "Six FF4 recording-side ssix count and search imports have ten Thumb BLX sites. Six count-window runs verify the conditional output stores at three list levels. Three runs after the subsegment lookup distinguish a missing record, a nonzero status and a range lookup with index 1. The imports are LOCATED and the on-disk layout remains open."
+evidence = ["E2875"]
+[[claim]]
+id = "C8164"
+entities = ["img.recording-paths"]
+status = "verified-offline"
+text = "Five recording-side call sites locate three FF4 segment-index imports. The search callers use record+4 and separate status from the output pointer. Six original-code runs after the subsegment count call at 0x7fdbf6 distinguish unsigned less, equal and greater outcomes and a nonzero status exit. The on-disk box fields and recording selection remain open."
+evidence = ["E2876"]
+[[claim]]
+id = "C8165"
+entities = ["img.recording-paths"]
+status = "verified-offline"
+text = "Three FF4 playback segment-index imports have four direct call sites. The entry caller rejects index zero before its search and admits a nonzero index up to the unsigned halfword at result+0x38. Six original-code runs from the upper-bound check verify the equality and out-of-range cases, including 65535 and 65536. The serialized entry layout remains open."
+evidence = ["E2877"]
+[[claim]]
+id = "C8166"
+entities = ["img.recording-paths"]
+status = "verified-offline"
+text = "Three M1C FF4 box write imports have direct callers for moov, sidx and ssix. Nine original caller-window runs distinguish setup failure, an eight-byte output copy and the transfer to each writer PLT. The moov caller tests r11 and the index callers test r8 after successful setup. Provider semantics and serialized dimensions remain open."
+evidence = ["E2878"]
+[[claim]]
+id = "C8167"
+entities = ["img.recording-paths"]
+status = "verified-offline"
+text = "Five FF4 recording index cleanup imports in M1A have one direct caller each. Ten original caller-window runs reach their PLT entries with a context word in r0, zero in r1 and the saved caller status in r4. The listed continuations return the saved status under the ARM calling convention. The provider implementations remain open."
+evidence = ["E2879"]
+[[claim]]
+id = "C8168"
+entities = ["img.recording-paths"]
+status = "verified-offline"
+text = "Five direct calls locate three DVD I-picture writer imports. On successful preceding setup, the aspect setter takes zero at 0x39618e, r5 at 0x396378, and a frame byte at +0x2d at 0x396e16. Eight bounded caller replays verify the aspect arguments and bypass branches plus still and menu argument assembly. Aspect enum values and XAVC S reachability remain open."
+evidence = ["E2880"]

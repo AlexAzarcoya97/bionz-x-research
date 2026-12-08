@@ -680,6 +680,33 @@ TAIL_WITNESS_SHA256 = {
     "libmpr": "74953cab22b15d2f7f025578039c6be1fff632a545a39d80edd8cf8843ec4c60",
     "libobj": "1cc0ad94d2a8e888de6e5a84491337a9b9b08f2f9814413cacc855d5c649268c",
 }
+#: Index of the E0885 object-buffer concrete replay + Capstone disassembly ledger
+#: (``libmpr_object_replay``); its rows are counted out of ``unmapped`` after E2753.
+OBJECT_REPLAY_INDEX = "linked-internal-object-index.json"
+#: SHA-256 (LF line ends) of each tracked E0885 index, by its ``library`` field.
+OBJECT_REPLAY_INDEX_SHA256 = {
+    "libmpr": "c03e758ff83c0adbb552e6ca77d5b4dcc3d8d76125fc06cec8dfa33760034421",
+}
+#: Ledger of the E2757 entry-witness rows (``elf_entry_witness_located``): internal rows
+#: counted out of ``unmapped`` into ``located`` after the E2753 rows.
+ENTRY_WITNESS_LEDGER = "entry-witness-located.jsonl"
+#: SHA-256 (LF line ends) of each tracked E2757 ledger, by library.
+ENTRY_WITNESS_SHA256 = {
+    "libmpr": "6cc4b69d3e30e0acb261eef92ee067ee464c66c5b5c1bd18404836b362659ba0",
+    "libobj": "8e7df8b14ef6f56414a8f40c6b543da642242cd40ae90032b730b1caf55bc9b9",
+}
+#: Ledger of the E2758 rows: E2757's rule with the cited set narrowed to repository text
+#: that names the library. Counted into ``located`` after the E2757 rows.
+ENTRY_WITNESS_CITED_LEDGER = "entry-witness-located-cited.jsonl"
+ENTRY_WITNESS_CITED_SHA256 = {
+    "libmpr": "a8550f042890107678a57684d6c2be3de02d2a4f73cf7e042a7821df156ea74e",
+    "libobj": "5417a02cc214c37527190d6588b3d181639f75875fb18452820f6700bbe9b811",
+}
+#: ``record -> (ledger file, pinned SHA-256 by library)`` of the entry-witness records.
+ENTRY_WITNESS_LEDGERS = {
+    "E2757": (ENTRY_WITNESS_LEDGER, ENTRY_WITNESS_SHA256),
+    "E2758": (ENTRY_WITNESS_CITED_LEDGER, ENTRY_WITNESS_CITED_SHA256),
+}
 #: Short on purpose: it is repeated on every ledger line (tracked files stay under 2 MiB).
 INTERNAL_METHOD = "E1966 leaf method from the row entry, Unicorn replay of the original bytes"
 #: Code addresses written in repository text: ``0x`` and 1-8 hex digits, a bare
@@ -1007,9 +1034,72 @@ def tail_witness_rows(map_dir: Path, pins: dict[str, str] | None = None) -> Coun
     return rows
 
 
+def object_replay_rows(map_dir: Path, pins: dict[str, str] | None = None) -> Counter:
+    """Rows per shard that E0885 counts out of ``unmapped`` (from ``OBJECT_REPLAY_INDEX``).
+
+    Empty when the map has no E0885 index. Validates the index SHA-256 (LF line ends)
+    and every part file's SHA-256 and row count before returning per-shard totals.
+    """
+    rows: Counter = Counter()
+    index_path = Path(map_dir) / OBJECT_REPLAY_INDEX
+    if not index_path.is_file():
+        return rows
+    raw = index_path.read_bytes()
+    doc = json.loads(raw.decode("utf-8"))
+    library = doc.get("library")
+    expected = (OBJECT_REPLAY_INDEX_SHA256 if pins is None else pins).get(library)
+    digest = hashlib.sha256(raw.replace(b"\r\n", b"\n")).hexdigest()
+    if digest != expected:
+        raise SystemExit(
+            f"{index_path}: SHA-256 {digest} is not the pinned E0885 index of {library!r} ({expected})"
+        )
+    for part in doc["parts"]:
+        part_path = Path(map_dir) / part["file"]
+        part_raw = part_path.read_bytes()
+        part_digest = hashlib.sha256(part_raw.replace(b"\r\n", b"\n")).hexdigest()
+        if part_digest != part["sha256"]:
+            raise SystemExit(f"{part_path}: SHA-256 {part_digest} differs from {OBJECT_REPLAY_INDEX}")
+        rows[part["shard"]] += part["rows"]
+    return rows
+
+
+def entry_witness_record_rows(map_dir: Path, record: str,
+                              pins: dict[str, str] | None = None) -> Counter:
+    """Rows per shard that one entry-witness record (E2757 or E2758) counts into ``located``.
+
+    Read from the record's ledger (``ENTRY_WITNESS_LEDGERS``); empty when the map has none.
+    The ledger must hash (LF line ends) to one of the record's pinned SHA-256 values (or
+    ``pins``); any other file is refused. Its first line is a header; each later line is
+    ``[va, witness, shard]``.
+    """
+    name, pinned = ENTRY_WITNESS_LEDGERS[record]
+    rows: Counter = Counter()
+    path = Path(map_dir) / name
+    if not path.is_file():
+        return rows
+    raw = path.read_bytes()
+    digest = hashlib.sha256(raw.replace(b"\r\n", b"\n")).hexdigest()
+    if digest not in set((pinned if pins is None else pins).values()):
+        raise SystemExit(f"{path}: SHA-256 {digest} is not a pinned {record} ledger")
+    for text in raw.decode("utf-8").splitlines()[1:]:
+        if text.strip():
+            rows[json.loads(text)[2]] += 1
+    return rows
+
+
+def entry_witness_rows(map_dir: Path, pins: dict[str, str] | None = None) -> Counter:
+    """Rows per shard that E2757 and E2758 count out of ``unmapped`` into ``located``.
+
+    ``pins`` replaces the E2757 pins only (tests); E2758's ledger keeps its own.
+    """
+    return (entry_witness_record_rows(map_dir, "E2757", pins)
+            + entry_witness_record_rows(map_dir, "E2758"))
+
+
 def apply_internal(map_dir: Path, database: Path,
                    linked_pins: dict[str, str] | None = None,
-                   tail_pins: dict[str, str] | None = None) -> dict[str, dict]:
+                   tail_pins: dict[str, str] | None = None,
+                   object_pins: dict[str, str] | None = None) -> dict[str, dict]:
     """Move the function rows of every E2745 internal row ``unmapped -> spec_ready``.
 
     The unnamed rows of a shard are exactly its ``unmapped`` ones (checked when
@@ -1030,6 +1120,7 @@ def apply_internal(map_dir: Path, database: Path,
         counts[domain] += 1
     later = linked_internal_rows(map_dir, linked_pins)
     tail = tail_witness_rows(map_dir, tail_pins)
+    obj = object_replay_rows(map_dir, object_pins)
     report: dict[str, dict] = {}
     for path in sorted((Path(map_dir) / "shards").glob("*.json")):
         shard = json.loads(path.read_text(encoding="utf-8"))
@@ -1043,6 +1134,10 @@ def apply_internal(map_dir: Path, database: Path,
             moved = 0
         elif later[domain] and tail[domain] and block["unmapped"] == after_e2751 - tail[domain]:
             moved = 0           # after E2753 as well
+        elif later[domain] and (obj[domain] or tail[domain]) and block["unmapped"] in (
+                after_e2751 - tail[domain] - obj[domain],
+                after_e2751 - tail[domain] - entry_witness_rows(map_dir)[domain]):
+            moved = 0           # after E0885 or E2757 as well
         elif target <= block["unmapped"] <= unnamed[domain]:
             moved = block["unmapped"] - target
         else:

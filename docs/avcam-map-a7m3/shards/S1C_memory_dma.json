@@ -31,8 +31,8 @@
       {
         "tag": "MemAreaMSDebug_MiniRAW",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "E0859 (e1b0f84e...): PIC ldr+add pc at 0x6391a21a/0x6391a222 (pool 0x6391a240) -> 0x63f17429 inside 0x6391a1a8.",
         "auto": {
           "domain": "1C"
         }
@@ -40,8 +40,8 @@
       {
         "tag": "MemAreaMSDebug_RAW",
         "strings": 2,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "E0859 (e1b0f84e...): 2 PIC ldr+add pc sites inside 0x63919cc8: 0x63919e3c/0x63919e42 (-> 0x63f172fb) and 0x63919ec0/0x63919ec6 (-> 0x63f17358).",
         "auto": {
           "domain": "1C"
         }
@@ -49,8 +49,8 @@
       {
         "tag": "MemAreaMSDebug_YC",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "E0859 (e1b0f84e...): PIC ldr+add pc at 0x63919fa4/0x63919faa (pool 0x63919fd0) -> 0x63f173c1 inside 0x63919f48.",
         "auto": {
           "domain": "1C"
         }
@@ -107,10 +107,12 @@
   },
   "functions": {
     "unmapped": 1,
-    "located": 6,
-    "decompiled": 0,
+    "located": 0,
+    "decompiled": 6,
     "spec_ready": 1,
     "total": 8
   },
-  "notes": []
+  "notes": [
+    "E0859: 6 real S1C functions (0x635e2c28, 0x63a82f3c, 0x63a83030, 0x63a830c4, 0x63a831a4, 0x63a83284) promoted to DECOMPILED via Capstone Thumb-2 audit; 0x63a3818a remains SPEC_READY; 0x63853244 kept UNMAPPED (false-positive prologue 0x00e2b590 inside literal pool after 0x63853230 b #0x638532a0)."
+  ]
 }

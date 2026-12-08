@@ -34,21 +34,20 @@ for optional_mod in (
     # One package for both catalog targets (ilce_6400 and ilce_6400a).
     ROOT / "mods" / "wifisync" / "WiFiSync.mod",
     ROOT / "mods" / "film_sims" / "FilmSimulations.mod",
-    ROOT / "mods" / "film_sims" / "MovieFilmSims.mod",
     ROOT / "mods" / "film_sims" / "film_post_mod" / "FilmPost.mod",
 ):
     if optional_mod.is_file():
         datas.append((str(optional_mod), "bundled_mods"))
 
-a6400a_mods_dir = ROOT / "mods" / "ilce_6400a"
-if a6400a_mods_dir.is_dir():
-    for mod_file in sorted(a6400a_mods_dir.glob("*.mod")):
-        datas.append((str(mod_file), "bundled_mods/ilce_6400a"))
+for _target_sub in ("ilce_6400_8257", "ilce_6400a", "ilce_6100", "ilce_7c_203", "ilce_7m3"):
+    _target_mods_dir = ROOT / "mods" / _target_sub
+    if _target_mods_dir.is_dir():
+        for mod_file in sorted(_target_mods_dir.glob("*.mod")):
+            datas.append((str(mod_file), f"bundled_mods/{_target_sub}"))
 
-a6100_mods_dir = ROOT / "mods" / "ilce_6100"
-if a6100_mods_dir.is_dir():
-    for mod_file in sorted(a6100_mods_dir.glob("*.mod")):
-        datas.append((str(mod_file), "bundled_mods/ilce_6100"))
+_cine422_7m3 = ROOT / "mods" / "cine422" / "ilce_7m3" / "Cine422.mod"
+if _cine422_7m3.is_file():
+    datas.append((str(_cine422_7m3), "bundled_mods/ilce_7m3"))
 binaries = []
 hiddenimports = [
     "src.a6400.mod_manager",

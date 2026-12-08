@@ -128,23 +128,27 @@ class TestUsbDebuggerCompat(unittest.TestCase):
         self.assertEqual(find_debugger_target_by_model("ILCE-7C", "2.00").target_id, "ilce_7c")
         self.assertEqual(find_debugger_target_by_model("ILCE-7C", "2.03").target_id, "ilce_7c_203")
         spec_203 = get_debugger_target("ilce_7c_203")
+        spec_zve10 = get_debugger_target("zv_e10")
         self.assertEqual(spec_203.qualification, "reference")
         self.assertEqual(spec_203.bootstrap_mode, "sd_boot_only")
-        self.assertEqual(spec_203.usb_extcmd_normalized_sha256, "unverified")
+        self.assertEqual(spec_203.usb_extcmd_normalized_sha256, spec_zve10.usb_extcmd_normalized_sha256)
+        self.assertEqual(spec_203.libusbcmd_sha256, spec_zve10.libusbcmd_sha256)
+        self.assertEqual(spec_203.payload_daemon, spec_zve10.payload_daemon)
+        self.assertEqual(spec_203.payload_launcher, spec_zve10.payload_launcher)
 
     @unittest.skipUnless(
         (ILCE_7C_203_UNPACKED / "usb_extcmd.ko").is_file()
         and (ILCE_7C_203_UNPACKED / "libusbcmd.so").is_file(),
         "ILCE-7C FW 2.03 unpacked binaries not present",
     )
-    def test_ilce_7c_203_unpacked_binaries_stay_fail_closed_for_senser(self):
+    def test_ilce_7c_203_unpacked_binaries_match_zve10_debugger_abi(self):
         spec = get_debugger_target("ilce_7c_203")
         actual_ko = (ILCE_7C_203_UNPACKED / "usb_extcmd.ko").read_bytes()
         actual_lib = (ILCE_7C_203_UNPACKED / "libusbcmd.so").read_bytes()
         res = verify_camera_debugger_compatibility(spec, actual_ko, actual_lib, None)
         self.assertTrue(res["libusbcmd_match"])
-        self.assertFalse(res["usb_extcmd_match"])
-        self.assertFalse(res["compatible"])
+        self.assertTrue(res["usb_extcmd_match"])
+        self.assertTrue(res["compatible"])
         self.assertTrue(res["exact_usb_extcmd_match"])
 
     def test_ilce_7m3_registry_and_model_firmware_dispatch(self):

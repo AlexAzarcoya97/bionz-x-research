@@ -418,13 +418,17 @@ a.badge:hover { color: var(--text); }
   border: 1px solid var(--border); border-radius: var(--radius-lg);
 }
 .feature-camera { border-top: 2px solid var(--ok); }
+.feature-flagship { border-top: 2px solid var(--accent); }
 .feature h3 { font-size: 1.125rem; letter-spacing: -0.015em; }
 .feature p { font-size: 0.9375rem; }
 .feature-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: auto; padding-top: 8px; font-size: 0.8125rem; color: var(--text-3); }
 .feature-bodies { font-family: var(--mono); font-size: 0.75rem; }
 .feature-chip { padding: 2px 7px; border-radius: 4px; font-size: 0.75rem; font-weight: 500; }
+.chip-flagship { background: var(--accent-soft); color: var(--accent); }
 .chip-testing { background: var(--warn-soft); color: var(--warn); }
 .chip-emulator { background: var(--surface-2); color: var(--text-2); }
+.feature-author { font-size: 0.75rem; color: var(--text-3); }
+.feature-author a { color: inherit; }
 .proof { font-size: 0.8125rem; color: var(--text-3); text-decoration: none; white-space: nowrap; }
 .proof:hover { color: var(--text); }
 .proof::after { content: " \2192"; }

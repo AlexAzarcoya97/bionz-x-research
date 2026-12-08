@@ -302,6 +302,16 @@
   ],
   "home_milestones": [
     {
+      "id": "ft-film-sims",
+      "label": "Fujifilm film simulations",
+      "summary": "13 in-camera film looks with grain and halation.",
+      "bodies": "a6400 (device tested)",
+      "state": "camera",
+      "flagship": true,
+      "author": "taylptrsn",
+      "proof": "mods/film_sims/README.md"
+    },
+    {
       "id": "ft-touch-menu",
       "label": "Touch the whole menu",
       "summary": "Tap and swipe through every menu page.",

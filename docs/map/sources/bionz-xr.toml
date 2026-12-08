@@ -12,7 +12,8 @@ not_covered = """
 Any live camera service-mode entry, partition reads from the camera, emulation of BIONZ XR,
 and the ext file contents beyond the Jiritsu and Senser libraries."""
 evidence_span = "see record index"
-reviewed = "2026-11-27"
+reviewed = "2026-12-07"
+deep_reviewed = ["E9200"]
 records = [
   "E9200",
 ]

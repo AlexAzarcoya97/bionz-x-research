@@ -58,6 +58,9 @@ class BuiltinModSpec:
     warning: str | None = None
     unavailable_reason: str | None = None
     default_enabled: bool = False
+    flagship: bool = False
+    device_tested: bool = False
+    author: str | None = None
 
 
 BUILTIN_RUNTIME_MODS: tuple[BuiltinModSpec, ...] = (
@@ -220,7 +223,7 @@ BUILTIN_RUNTIME_MODS: tuple[BuiltinModSpec, ...] = (
             "Publishes /tmp_bt/mods/fuji_recipe_state.bin for FilmPost.mod Follow mode."
         ),
         status="verified",
-        target_note="ILCE-6400 (FW 2.00, 8.2.5.7) · Photo & Movie (PP Off + S-Log3 PP8)",
+        target_note="ILCE-6400 (FW 2.00, 8.2.5.7) · Device tested (E0822/E0823) · Photo & Movie (PP Off + S-Log3 PP8)",
         candidate_paths=(
             "bundled_mods/FilmSimulations.mod",
             "mods/film_sims/FilmSimulations.mod",
@@ -231,6 +234,9 @@ BUILTIN_RUNTIME_MODS: tuple[BuiltinModSpec, ...] = (
             "and restores stock Photo + Movie tables when turned OFF or on KEY_POWER_OFF (H01). "
             "Pairs with FilmPost.mod Follow mode."
         ),
+        flagship=True,
+        device_tested=True,
+        author="taylptrsn",
     ),
     BuiltinModSpec(
         id="film_post",
@@ -247,8 +253,8 @@ BUILTIN_RUNTIME_MODS: tuple[BuiltinModSpec, ...] = (
             "FilmSimulations.mod is on STOCK (OFF) or Grain/Halation are Off. Includes an optional "
             "Mods-tab submenu (Follow FilmSim | Manual | Off)."
         ),
-        status="usable",
-        target_note="ILCE-6400 (FW 2.00, 8.2.5.7) · Companion to FilmSimulations.mod",
+        status="verified",
+        target_note="ILCE-6400 (FW 2.00, 8.2.5.7) · Device tested (E0822) · Companion to FilmSimulations.mod",
         candidate_paths=(
             "bundled_mods/FilmPost.mod",
             "mods/film_sims/film_post_mod/FilmPost.mod",
@@ -259,6 +265,9 @@ BUILTIN_RUNTIME_MODS: tuple[BuiltinModSpec, ...] = (
             "when FilmSimulations.mod is on STOCK/Off). Hardware-verified on ILCE-6400 8.2.5.7 across "
             "Follow-mode single shots, RAW+JPEG bursts, and fp_off detach (E0822)."
         ),
+        flagship=True,
+        device_tested=True,
+        author="taylptrsn",
     ),
     BuiltinModSpec(
         id="mods_ui",
@@ -774,6 +783,8 @@ BUILTIN_RUNTIME_MODS_ILCE7C_203: tuple[BuiltinModSpec, ...] = (
             "bundled_mods/ilce_7c_203/FilmSimulations.mod",
             "mods/ilce_7c_203/FilmSimulations.mod",
         ),
+        flagship=True,
+        author="taylptrsn",
     ),
     BuiltinModSpec(
         id="film_post",
@@ -790,6 +801,8 @@ BUILTIN_RUNTIME_MODS_ILCE7C_203: tuple[BuiltinModSpec, ...] = (
             "bundled_mods/FilmPost.mod",
             "mods/film_sims/film_post_mod/FilmPost.mod",
         ),
+        flagship=True,
+        author="taylptrsn",
     ),
     BuiltinModSpec(
         id="slog3_ext",
@@ -924,6 +937,70 @@ BUILTIN_RUNTIME_MODS_ILCE7C_203: tuple[BuiltinModSpec, ...] = (
         warning="Turn MovieNR OFF in MENU -> Mods before power-off (modifies live CamShadow/work memory).",
         default_enabled=False,
     ),
+    BuiltinModSpec(
+        id="cine422",
+        title="Cine422 (4K 10-bit / 6K-1080p / DCV / NR)",
+        filename="Cine422.mod",
+        summary="All-in-one cinema video suite: 4K 10b 4:2:0/4:2:2 All-I, 6K->1080p 10b, up to 240 Mbps, DCV Soft 50%, Movie NR Off.",
+        details=(
+            "SMOD v2 + 5-row SMNU submenu mod for ILCE-7C FW 2.03 (av-cam.bin 0c77df57..., "
+            "Unicorn-verified): patches config_start_param_avc, create_ch, SSYC/APL0/IMOLA (6K-1080p), "
+            "DCV Soft 50% bind-mounts, and CAMNRMOV with CamShadow Backup-redirect guard."
+        ),
+        status="experimental",
+        target_note="ILCE-7C (FW 2.03) · Unicorn-verified",
+        candidate_paths=(
+            "bundled_mods/ilce_7c_203/Cine422.mod",
+            "mods/ilce_7c_203/Cine422.mod",
+        ),
+        requires_ack=True,
+        warning=(
+            "ILCE-7C FW 2.03 Unicorn-verified (not yet tested on physical hardware). "
+            "Turn Cine422 OFF in MENU -> Mods before power-off."
+        ),
+        default_enabled=False,
+    ),
+    BuiltinModSpec(
+        id="silent_shutter_unlock",
+        title="Silent Shutter Unlock (PP / Flash / HDR / MFNR / Auto)",
+        filename="SilentShutterUnlock.mod",
+        summary=(
+            "Unlocks Picture Profile, Picture Effect, Auto HDR/DRO, Multi Frame NR, P/A/S/M, "
+            "and Flash/Strobe while Silent Shooting is active."
+        ),
+        details=(
+            "RAM-only SMOD v2 port for ILCE-7C FW 2.03 (ExcMgr libObj.so + 0x00c8bd80, "
+            "strobe gate + 0x00b4de34, DefInh::sm_refTbl + 0x00021e98, Unicorn-verified): bypasses ExcMgr "
+            "exclusion checks, clears 341 DefInh grey-out bits, and opens the libObj.so strobe-OFF gate. "
+            "Restores all DefInh bits and the strobe gate on OFF."
+        ),
+        status="experimental",
+        target_note="ILCE-7C (FW 2.03) · Unicorn-verified",
+        candidate_paths=(
+            "bundled_mods/ilce_7c_203/SilentShutterUnlock.mod",
+            "mods/ilce_7c_203/SilentShutterUnlock.mod",
+        ),
+        requires_ack=True,
+        warning=(
+            "ILCE-7C FW 2.03 Unicorn-verified (not yet tested on physical hardware). "
+            "Do not load together with SilentFlashUnlock."
+        ),
+        default_enabled=False,
+    ),
+    BuiltinModSpec(
+        id="wifisync",
+        title="WiFiSync (Auto 5 GHz Photo Transfer)",
+        filename="WiFiSync.mod",
+        summary=_WIFISYNC_SUMMARY,
+        details=_WIFISYNC_DETAILS,
+        status="experimental",
+        target_note="ILCE-7C (FW 2.03) · Profile verified offline",
+        candidate_paths=_WIFISYNC_PATHS,
+        artifact_globs=_WIFISYNC_BUILD_GLOBS,
+        requires_ack=True,
+        warning=_WIFISYNC_WARNING,
+        default_enabled=False,
+    ),
 )
 
 BUILTIN_RUNTIME_MODS_ILCE7M3: tuple[BuiltinModSpec, ...] = (
@@ -942,6 +1019,8 @@ BUILTIN_RUNTIME_MODS_ILCE7M3: tuple[BuiltinModSpec, ...] = (
             "bundled_mods/ilce_7m3/FilmSimulations.mod",
             "mods/ilce_7m3/FilmSimulations.mod",
         ),
+        flagship=True,
+        author="taylptrsn",
     ),
     BuiltinModSpec(
         id="film_post",
@@ -958,6 +1037,8 @@ BUILTIN_RUNTIME_MODS_ILCE7M3: tuple[BuiltinModSpec, ...] = (
             "bundled_mods/FilmPost.mod",
             "mods/film_sims/film_post_mod/FilmPost.mod",
         ),
+        flagship=True,
+        author="taylptrsn",
     ),
     BuiltinModSpec(
         id="slog3_ext",
@@ -1104,6 +1185,43 @@ BUILTIN_RUNTIME_MODS_ILCE7M3: tuple[BuiltinModSpec, ...] = (
         ),
         requires_ack=True,
         warning="Turn MovieNR OFF in MENU -> Mods before power-off (modifies live CamShadow/work memory).",
+        default_enabled=False,
+    ),
+    BuiltinModSpec(
+        id="cine422",
+        title="Cine422 (4K 4:2:2 / HD 4:2:2 Uncompressed / DCV)",
+        filename="Cine422.mod",
+        summary="Cinema video mod for ILCE-7M3 4.04: 4K 4:2:2, HD 1080p uncompressed 4:2:2, 4K bitrate up to 240 Mbps, GOP, and DCV Soft 50%.",
+        details=(
+            "SMOD v2 + 4-row SMNU submenu mod for ILCE-7M3 FW 4.04 (av-cam.bin e1b0f84e..., E0822/E0824): "
+            "patches config_start_param_avc, create_ch, HD comp=0 4:2:2 (SSYC/VFX/AIC/SAIC/IMOLA/APL0), "
+            "and DCV Soft 50% bind-mounts (YC sizer is 8-bit hardware; Movie NR omitted)."
+        ),
+        status="experimental",
+        target_note="ILCE-7M3 (FW 4.04) · Unicorn-verified",
+        candidate_paths=(
+            "bundled_mods/ilce_7m3/Cine422.mod",
+            "mods/cine422/ilce_7m3/Cine422.mod",
+        ),
+        requires_ack=True,
+        warning=(
+            "ILCE-7M3 FW 4.04 Unicorn-verified (not yet tested on physical hardware). "
+            "Turn Cine422 OFF in MENU -> Mods before power-off."
+        ),
+        default_enabled=False,
+    ),
+    BuiltinModSpec(
+        id="wifisync",
+        title="WiFiSync (Auto 5 GHz Photo Transfer)",
+        filename="WiFiSync.mod",
+        summary=_WIFISYNC_SUMMARY,
+        details=_WIFISYNC_DETAILS,
+        status="experimental",
+        target_note="ILCE-7M3 (FW 4.04) · Profile verified offline",
+        candidate_paths=_WIFISYNC_PATHS,
+        artifact_globs=_WIFISYNC_BUILD_GLOBS,
+        requires_ack=True,
+        warning=_WIFISYNC_WARNING,
         default_enabled=False,
     ),
 )
@@ -1304,6 +1422,9 @@ def _custom_entry(path: Path, info) -> dict[str, object]:
         "requires_ack": False,
         "warning": None,
         "default_enabled": False,
+        "flagship": False,
+        "device_tested": False,
+        "author": None,
         "available": True,
         "unavailable_reason": None,
         "path": str(path.resolve()),
@@ -1386,6 +1507,9 @@ def build_catalog(
                 "release_version": release_version,
                 "update_available": update_available,
                 "default_enabled": bool(spec.default_enabled and available),
+                "flagship": spec.flagship,
+                "device_tested": spec.device_tested,
+                "author": spec.author,
                 "available": available,
                 "unavailable_reason": unavailable_reason,
                 "path": str(resolved) if resolved else None,

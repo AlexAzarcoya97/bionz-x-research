@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "shard": "P1C_open_scope",
+  "title": "SPICA/CCNR ingest and loader path (scope open)",
+  "phase": 1,
+  "summary": "Tap-table ingest, the shared loader state and the arithmetic between a /usr/sabin file and a window. E0846 pins the 4K tap descriptor record at 0x64351e44: the loader writes it and no statically encoded instruction reads it, so the ingest-to-engine connection is an open boundary rather than an untested gap.",
+  "owner": "unassigned",
+  "status": "UNMAPPED",
+  "questions": [
+    "Does the 4K tap loader write the four /usr/sabin sizes into spica_4k_sizes before or after the engine is armed, and who reads the table afterwards?",
+    "Which shard owns the shared dcv_psf/spica loader global at 0x6435cc38: this one or the imaging pipeline?",
+    "Is the polynomial input on 0xF3810100..0xF3810148 fed from the tap tables at all (SPC16 shows the record is stored at 0x64351e44 and has no statically encoded reader)?"
+  ],
+  "deliverable": "A scoped ingest/loader note, or a reviewed decision that this shard has no items and should be merged into another.",
+  "scope": {
+    "mmio": 0,
+    "tags": 0,
+    "anchors": 1,
+    "functions": 0
+  },
+  "items": {
+    "mmio": [],
+    "tags": [],
+    "anchors": [
+      {
+        "id": "tap.4k.record",
+        "address": "0x64351e44",
+        "kind": "field",
+        "title": "16-byte 4K SPICA tap descriptor record (0x64350f04 + 0xf40)",
+        "state": "DECOMPILED",
+        "evidence": [
+          "E0846",
+          "E0863",
+          "E0869",
+          "E0880",
+          "E0886"
+        ],
+        "goal": "Who reads the 16-byte 4K SPICA tap descriptor record at 0x64351e44, and how does the loaded four-file record reach an engine input?",
+        "note": "stm.w at 0x639295a0 stores the 16 bytes; E0863 captured 0x63d3d5da (ldm r3, {r0..r3}) reading 0x64351e44 every frame in QEMU, and E0869 decoded its enclosing struct-copy routine 0x63d3d2c2 copying +0x5ac from r5=0x64351898 into [r4+0x5ac]. Downstream consumer of [r4+0x5ac] stays open. E0886 strict-bar recalibration: ARM Thumb-2 disassembly verified (E0874); SPEC_READY requires closing the 21 open hardware questions across P1A-P9R."
+      }
+    ]
+  },
+  "functions": {
+    "total": 0,
+    "unmapped": 0,
+    "located": 0,
+    "decompiled": 0,
+    "spec_ready": 0,
+    "entry_points": [],
+    "credit": []
+  },
+  "notes": []
+}

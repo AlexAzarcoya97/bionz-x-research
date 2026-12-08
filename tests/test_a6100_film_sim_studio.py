@@ -146,7 +146,7 @@ class TestFilmSimStudioCore(unittest.TestCase):
         ):
             self.assertIn(name, RECIPES_3D)
 
-        r = RECIPES_3D["ETERNA"]
+        r = RECIPES_3D["Classic Chrome"]
         self.assertGreater(r.shoulder, 0.0)
         x = np.linspace(0.0, 1.0, 2001)
         y = _filmic_tone_vec(x, r)

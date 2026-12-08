@@ -8,8 +8,8 @@ title = "USB stack inside the emulators"
 scope = """
 Original UsbControl/OSAL message paths, SETCONFIG delivery, bus-power lanes, QEMU USB cable, VBUS, FUSB, DWC3 and EP0 models, the USB key inhibit and ModelCamera readiness."""
 evidence_span = "see record index"
-reviewed = "2026-11-22"
-# Reviewed from each record's lead / result sections.
+reviewed = "2026-12-07"
+# Reviewed from each record's lead / result sections (plus full deep-review of E0818, E0820:qemu-pc-remote, E0825:keypad, E0826:lvq).
 deep_reviewed = [
   "E0303",
   "E0304",
@@ -28,6 +28,10 @@ deep_reviewed = [
   "E0619",
   "E0654",
   "E0655",
+  "E0818",
+  "E0820:qemu-pc-remote",
+  "E0825:keypad",
+  "E0826:lvq",
 ]
 records = [
   "E0303",
@@ -218,3 +222,31 @@ state = "open"
 entities = ["proc.usb-key-inhibit", "proc.usbcontrol"]
 evidence = ["E0613", "E0619", "E0654", "E0655", "E0818"]
 next = "E0818: on the packaged inputs with IDT_CAM and PC Remote chosen in the stock menu, the original gadget starts and a full Sony PTP session runs (C940 in qemu-a6400). Observe the reason-0x11 inhibit release itself (libObj base under ASLR, setPhysicalKeyInh), then MSC/MTP modes, SETCONFIG teardown and the captured profile. No injected USB event or ready flag."
+
+[[claim]]
+id = "UEM01"
+entities = ["qemu.usb-models", "proc.usbcontrol"]
+status = "verified-offline"
+text = "With packaged ILCE-6400 2.00 inputs, sabin/idt_cam.bin (IDT_CAM), and PC Remote selected via the stock menu, the original firmware starts the PC Remote gadget (054C:0CAA) on VBUS in QEMU sony-a6400 after cxd90045_dwc3.c strict_bulk_out accepts an odd physical resource (resource 3) when DALEPENA enables USB OUT endpoint 0x02. Two cold-boot runs pass 10/10 PTP session checks (GetDeviceInfo, OpenSession, SDIOConnect 1/2/3, 0x9202, 0x9209 62 properties, SetControlDeviceA white balance 0x5005, GetObject 0xFFFFC002 live-view JPEG); QEMU only, no camera, live-view content is LIVEVIEW_SOURCE=bars."
+evidence = ["E0818"]
+
+[[claim]]
+id = "UEM02"
+entities = ["qemu.usb-models", "proc.usbcontrol"]
+status = "verified-offline"
+text = "In the QEMU sony-a6400 PC Remote session, stock SetControlDeviceB (0x9207) always returns 0x2001 (ControlDevice 0xde28), uses value 2 = press / 1 = release except for remote arrows 0xD2CD-0xD2D0 which act only on value 1 (handler 0xbbfc), and hits a 256 KiB QEMU transfer cap on still GetObject(0xFFFFC001) (0xD2C1+0xD2C2 produces DSC00001.JPG 799,297 B in RAM, while 0xD2C2 alone or 0xD2C7 blanks the LCD and stops the session). QEMU only; never run on a camera."
+evidence = ["E0820:qemu-pc-remote"]
+
+[[claim]]
+id = "UEM03"
+entities = ["qemu.usb-models", "proc.usbcontrol"]
+status = "verified-offline"
+text = "Remote Keypad v3 (mods/remote_keypad, kpguard3) replaces v2 with a text-only patch of libInfraRemote.so (274 B in CtrlCode2InputKey + 2x4 B in MakeSupportedCodeList, no heap writes) that posts {phys, 0, state, 0} directly to InfraInput for 13 codes 0xD2F1-0xD2FD (including wheel 0xD2FC, dial 0xD2FD, DISP 0xD2FB, C2 0xD2F4), survives VBUS cycles, and advertises 31 controls in 0x9202. Stock 0xD232 posts {0x1A000019, x<<16|y, 1/0, 0} (KEY_REMOTE_AF_AREA_POINT). QEMU only; no lens or SD card; never run on a camera."
+evidence = ["E0825:keypad"]
+
+[[claim]]
+id = "UEM04"
+entities = ["qemu.usb-models"]
+status = "verified-offline"
+text = "In QEMU sony-a6400, the PC Remote live-view JPEG (0xFFFFC002) is produced by av-cam from a SET_PATH (0x2009) request at IPC PA 0x0883480c into the static JPEG object at PA 0x043A6C8C (0x63A8293C) from the 1024x684 monitor plane (widths 1280/1920 produce no AIF copy/frame), with rate controller 0x63A834A8 capping quality index at 40 (+0x244) and encoder extent 256,000 B. lvqguard writes ratio 5->6 and cap 40->80 via /dev/mem, growing med1.5 1024x680 frames from 164,986 B to 192,628-200,500 B (luma quant sum 825->556, 26/26 decoded) and restoring stock on remove (requires re-install after USB reconnect). QEMU only; never run on a camera."
+evidence = ["E0826:lvq"]

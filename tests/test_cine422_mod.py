@@ -511,5 +511,123 @@ class TestCine422Mod8257(unittest.TestCase):
         self.assertEqual(bytes(m.avcam), snap)
 
 
+MOD_A7C203_PATH = PROJECT_ROOT / "mods/ilce_7c_203/Cine422.mod"
+AVCAM_A7C203_PATH = PROJECT_ROOT / "artifacts/ilce7c-203/av-cam.bin"
+AVCAM_A7C203_SHA = "0c77df5708ce672306a431ec26f4bce41765598b487402fe32eb887f3169c3b9"
+SABIN_A7C203 = PROJECT_ROOT / "artifacts/tests/a7c-203-dcv"
+NR_WORK_A7C203_PA = 0x043EC99C
+CS_PTR_NR_A7C203_PA = 0x045FB0F0
+BK_LIVE_NTSC_A7C203_PA = BK_RAM_PA + 0x38348
+SSYC_A7C203_PAS = (0x043E3AF4, 0x043E3B3C, 0x043E3B60)
+DCV_CORR_FNV_A7C203 = {
+    "dcv_psf_table_movie.bin": 0x156F910C,
+    "dcv_psf_table_movie_4k.bin": 0x5D72D40E,
+    "dcv_psf_table_movie_bayer.bin": 0x37046986,
+}
+
+
+class TestCine422ModA7c203(unittest.TestCase):
+    def test_smod_header_and_submenu_a7c203(self) -> None:
+        blob = MOD_A7C203_PATH.read_bytes()
+        raw = _RawSmodV2(blob)
+        meta = parse_smod(blob)
+        self.assertEqual(meta.name, "Cine422")
+        self.assertEqual(meta.version, 2)
+        self.assertEqual(meta.hook_count, 0)
+        self.assertEqual(
+            raw.item_labels,
+            ["Video Mode", "4K Bitrate", "GOP", "Debayer", "Movie NR"],
+        )
+
+    @unittest.skipUnless(
+        AVCAM_A7C203_PATH.is_file() and SABIN_A7C203.is_dir(),
+        "Packaged ILCE-7C 2.03 av-cam.bin and extracted DCV tables required for Unicorn replay",
+    )
+    def test_all_modes_dcv_nr_and_restore_a7c203(self) -> None:
+        avcam_orig = AVCAM_A7C203_PATH.read_bytes()
+        self.assertEqual(hashlib.sha256(avcam_orig).hexdigest(), AVCAM_A7C203_SHA)
+        sabin = {n: (SABIN_A7C203 / n).read_bytes() for n in DCV_NAMES}
+        m = Cine422Machine(
+            MOD_A7C203_PATH.read_bytes(),
+            bytearray(avcam_orig),
+            sabin,
+            nr_work_pa=NR_WORK_A7C203_PA,
+            bk_live_ntsc_pa=BK_LIVE_NTSC_A7C203_PA,
+            ssyc_pas=SSYC_A7C203_PAS,
+        )
+        stock_snapshot = bytes(m.avcam)
+
+        # 1. ON default: 4K 10b 420 (200M, Short no-B, DCV Soft 50%, NR Off)
+        m.set_cfg(0, 2, 0, 0, 0)
+        m.call(m.smod.on_off, 1)
+        log = m.files["/tmp_bt/mods/cine422.log"].decode("ascii")
+        self.assertIn("CINE_ON rsn=1 cfg=02000 st=ok dcv=mmm nr=o", log)
+        for r in range(6):
+            self.assertEqual(m.read_avcam_bytes(0x03EA59A8 + r * 0x64 + 0x25, 6), b"\x6e\x33\x01\x01\x04\x06")
+            self.assertEqual(m.read_avcam_bytes(0x03EAA348 + r * 0x28, 6), b"\x01\x01\x01\x01\x04\x06")
+        self.assertEqual(m.read_avcam_u32(0x03EA59A8 + 0x38), 0x002E40D1)  # 200M
+        self.assertEqual(m.read_avcam_u32(0x03EA59A8 + 0x1C), 0x00060001)  # M=1, N=6
+        self.assertEqual(m.read_avcam_u32(0x03EA59A8 + 0x20), 0x0800000C)  # Nd=12, 8 slices
+        for k in range(5):
+            self.assertEqual(m.read_avcam_bytes(0x03EA5D90 + k * 0x64 + 0x25, 6), b"\x7a\x33\x02\x01\x04\x06")
+            self.assertEqual(m.read_avcam_bytes(0x03EAA4D8 + k * 0x28, 6), b"\x01\x02\x01\x03\x04\x06")
+            self.assertEqual(m.read_avcam_u32(0x03EA5D90 + k * 0x64 + 0x38), 0x00172068)
+        self.assertEqual(m.read_avcam_u32(0x043E3AF4), 0x00000295)
+        self.assertEqual(m.read_avcam_bytes(0x03691ACE, 2), b"\x00\x23")
+        for n in DCV_NAMES:
+            self.assertEqual(_fnv1a(m.files[m.mounts[f"/usr/sabin/{n}"]]), DCV_CORR_FNV_A7C203[n])
+        self.assertEqual(m.read_avcam_bytes(NR_WORK_A7C203_PA, 6), b"\x00\x00\x00\x00\x00\x00")
+        self.assertEqual(m.read_avcam_u32(CS_PTR_NR_A7C203_PA), BK_LIVE_NTSC_A7C203_PA + 0x60000000)
+
+        # 2. Switch to 4K 10b 422 I (All-Intra, capped at 100M)
+        m.set_cfg(1, 3, 2, 0, 0)
+        m.call(m.smod.cfg_off, 2)
+        self.assertEqual(m.read_avcam_u32(0x03EA59A8 + 0x38), 0x00172068)
+        self.assertEqual(m.read_avcam_u32(0x03EA59A8 + 0x1C), 0x00010001)
+
+        # 3. Switch to 4K 8b 422 (capped at 100M, M=1 on 4K rows)
+        m.set_cfg(2, 2, 2, 0, 0)
+        m.call(m.smod.cfg_off, 2)
+        self.assertEqual(m.read_avcam_u32(0x03EA59A8 + 0x38), 0x00172068)
+        self.assertEqual(m.read_avcam_u32(0x03EA59A8 + 0x1C), 0x000F0001)
+
+        # 4. Switch to 6K->1080p 10b (mode=3), Stock GOP, DCV Stock, NR Stock
+        m.set_cfg(3, 2, 2, 1, 1)
+        m.call(m.smod.cfg_off, 2)
+        self.assertEqual(m.read_avcam_u32(0x043E3AF4), 0x000002D9)
+        self.assertEqual(m.read_avcam_u32(0x043E3AF8), 0x00000000)
+        self.assertEqual(m.read_avcam_bytes(0x03691ACE, 2), b"\x01\x23")
+        self.assertEqual(len(m.mounts), 0)
+        self.assertEqual(m.read_avcam_bytes(NR_WORK_A7C203_PA, 6), b"\x01\x01\x01\x01\x01\x00")
+        self.assertEqual(m.read_avcam_u32(CS_PTR_NR_A7C203_PA), NR_WORK_A7C203_PA + 0x60000000)
+
+        # 5. OFF -> 100% bit-exact restore
+        m.call(m.smod.off_off, 1)
+        self.assertEqual(bytes(m.avcam), stock_snapshot)
+        self.assertEqual(len(m.mounts), 0)
+
+    @unittest.skipUnless(
+        AVCAM_A7C203_PATH.is_file() and SABIN_A7C203.is_dir(),
+        "Packaged ILCE-7C 2.03 av-cam.bin and extracted DCV tables required for Unicorn replay",
+    )
+    def test_wrong_oril_header_refused_a7c203(self) -> None:
+        avcam = bytearray(AVCAM_A7C203_PATH.read_bytes())
+        struct.pack_into("<I", avcam, 0xB8, 0x644F1000)
+        sabin = {n: (SABIN_A7C203 / n).read_bytes() for n in DCV_NAMES}
+        m = Cine422Machine(
+            MOD_A7C203_PATH.read_bytes(),
+            avcam,
+            sabin,
+            nr_work_pa=NR_WORK_A7C203_PA,
+            ssyc_pas=SSYC_A7C203_PAS,
+        )
+        snap = bytes(m.avcam)
+        m.set_cfg(0, 2, 0, 0, 0)
+        m.call(m.smod.on_off, 1)
+        log = m.files["/tmp_bt/mods/cine422.log"].decode("ascii")
+        self.assertIn("st=oril_err", log)
+        self.assertEqual(bytes(m.avcam), snap)
+
+
 if __name__ == "__main__":
     unittest.main()

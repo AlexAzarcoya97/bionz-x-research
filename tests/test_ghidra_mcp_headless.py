@@ -306,20 +306,25 @@ class InstalledJdkTests(unittest.TestCase):
 
 class WindowsProcessProbeTests(unittest.TestCase):
     def test_tasklist_match_means_alive(self):
-        listing = Mock(stdout='"java.exe","4242","Console","1","9,000 K"\n')
+        listing = Mock(stdout=b'"java.exe","4242","Console","1","9,000 K"\n')
         with patch.object(mcp.subprocess, "run", return_value=listing) as run:
             self.assertTrue(mcp._windows_task_listed(4242))
         self.assertEqual(run.call_args.args[0][:2], ["tasklist", "/FI"])
 
     def test_quoted_pid_is_exact_not_a_prefix(self):
-        listing = Mock(stdout='"java.exe","42424","Console","1","9,000 K"\n')
+        listing = Mock(stdout=b'"java.exe","42424","Console","1","9,000 K"\n')
         with patch.object(mcp.subprocess, "run", return_value=listing):
             self.assertFalse(mcp._windows_task_listed(4242))
 
     def test_no_task_message_means_gone(self):
-        listing = Mock(stdout="INFO: No tasks are running which match the specified criteria.\n")
+        listing = Mock(stdout=b"INFO: No tasks are running which match the specified criteria.\n")
         with patch.object(mcp.subprocess, "run", return_value=listing):
             self.assertFalse(mcp._windows_task_listed(4242))
+
+    def test_non_utf8_console_output_is_decoded_leniently(self):
+        listing = Mock(stdout=b'"java.exe","4242","Console","1","9.000 K\xe4"\n')
+        with patch.object(mcp.subprocess, "run", return_value=listing):
+            self.assertTrue(mcp._windows_task_listed(4242))
 
     def test_failed_query_fails_closed(self):
         with patch.object(mcp.subprocess, "run", side_effect=OSError("no tasklist")):
