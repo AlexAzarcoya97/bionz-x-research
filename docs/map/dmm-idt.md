@@ -4,7 +4,7 @@
 
 - **Scope:** DMM memory-pool configuration and service: dmm.ko's reading of setting/DmmConfig.bin into extent and unit tables, the 64 AllocRule activation bytes per extent, the AllocUnitNew/Share/Free/Open/Close/GetUnitHandle/SetAllocRule protocol on OSAL queue 0x0061003c, the /proc/udm/dmm_* diagnostics, rule 5 and the unit allocation observed on a live ILCE-6400, the A6400A 1.01 metadata and share-lifetime controls, the captured OSD A/B unit 0x4092e, the ILCE-7M3 4.04 config parse and its ERR_DMM 0xe0b00 loop, the per-body extent/rule matrix for the ILCE-6400 2.00, ZV-1 2.01 and ZV-E10 2.03 pairs, the static AllocNew caller scan on the ILCE-6400 and ILCE-7C av-cam images, the sabin/idt_cam.bin preload and the 0xF3030000 IDT/RCRAW read-back that couples to that allocation failure, and the ILCE-6000 synthetic DmmConfig.bin rebuild. Not covered: the semantic meanings of idt_cam.bin's +0x20..+0x7C header words and 37 section payloads beyond structural header/directory layout (E0849), av-cam's allocation consumers that are not statically resolved here (the 4.04 call site is not imaged on this host), GRM allocator internals (see the l3-userspace area), DMM code on the CXD90057 (BIONZ XR) bodies, the /setting writer or any DmmConfig.bin serializer, and the sensor/live-view models themselves.
 - **Evidence span:** see record index; last reviewed 2026-12-07.
-- **Deep review:** 21 of 23 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 21 of 24 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Not covered here:** The ILCE-6700 (CXD90057) AP/CP work reads a different 167,312-byte sabin/idt_cam.bin as a CP preload; that is the bionz-xr area's subject and its hashes do not transfer here. The 0x20200000 GRM-facing extents are mapped in l3-userspace, and the a7m3 live-view chain (front-end models, VPH scan-out) belongs to qemu-a6400.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
@@ -274,7 +274,7 @@ Current knowledge:
 - **DMM26** `OFFLINE` On sony-a7c 2.03 [VPH] ch51 shooting live view (en144=0x1000233), AllocNew 0x63986b44 hits 188 times (164 for 0x000e0b00, 84 from sds_face_alloc 0x6396ff2a) with 0 sds_face_err hits and 0 LOGB ERR_DMM 0xe0b00 lines; healthy sony-a6400 live view likewise hits AllocNew(0x000e0b00) 110 times in 6.524 s. ([E0864](../evidence/0864-dmm-a7m3-a7c-0xe0b00-consumer-chain-and-live-pool-trace.md))
 - **DMM34** `OFFLINE` Scanning ILCE-6400 av-cam.bin (90d515cf...) discovers the 47-caller C++ AllocNew wrapper 0x63940be4 (calling 0x63940284 at 0x63940bfa); decoding all 47 wrapper + 33 direct callers resolves 35 distinct DMM units (25 in D2B, promoting 23 additional D2B units to DECOMPILED and D9R avcam-allocnew-0xe0b00-negative to DECOMPILED). ([E0871](../evidence/0871-dmm-avcam-allocnew-wrapper-census-and-d1a-d1b-idt-decode.md))
 
-## Record index (23 files)
+## Record index (24 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -301,5 +301,6 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E0883](../evidence/0883-dmm-deep-consumer-bk4-userspace-and-multibody-census.md) | 2026-12-07 | DMM/IDT Deep Consumer, Backup Table & Multi-Body Cross-Verification Census (`D2B`: `320/592 SPEC_READY`, `67.07%`) | yes |  |
 | [E0884](../evidence/0884-dmm-4body-unicorn-budget-matrix-and-cross-body-consumer-census.md) | 2026-12-07 | 4-Body `dmm.ko` Unicorn Allocator Budget Matrix & Cross-Body Consumer Census (`D2B`: `379/592 SPEC_READY`, `213/592 DECOMPILED`, `86.11%`) | yes |  |
 | [E2759](../evidence/2759-idtdmm-d1a-idt-cam-segment-tables-and-header-classes.md) | 2026-12-07 | idt_cam.bin block headers, segment tables and header classes (D1A) |  |  |
+| [E2767](../evidence/2767-idtdmm-d2b-avcam-dmm-unit-consumer-dataflow-scan.md) | 2026-12-07 | av-cam.bin DMM unit consumers by dataflow scan (D2B) |  | \| Superseded run \| A first version decoded each instruction separately and so lost Thumb `IT` block conditions: conditional moves overwrote values instead of merging. It reported 7 units and receipt `84b3b985…`. That r… |
 | [E9006](../evidence/9006-captured-dmm-unit-4092e-authentic-osd-surface.md) | 2026-11-21 | Captured DMM unit 0x4092e is OSD A/B; an opt-in mapping opens the authentic 640x480 surface | yes |  |
 | [README.md](../evidence/external-a6000-emulator/README.md) | 2026-11-27 | External ILCE-6000 emulator receipt |  |  |
