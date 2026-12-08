@@ -186,24 +186,31 @@ Open on a body:
   channel and the matrix, not the `+0x64` RefAdr channel, so that bypass does not by itself disable it [I].
 - `hits_mask` from a movie log with PP Off now shows which of the 17 live slots ran.
 
-## Addendum: stock QEMU movie trace (p26a, p26b, p26c)
+## Addendum: stock QEMU movie trace (p26a..p26e)
 
 A TCG probe trace of the stock 4.04 firmware (no mods) logged the mode word at `0x63b0df56`, the selector
-at `0x63b0dfb6`, every `blx B[state]` at `0x63b0db10` and the shared CC dispatcher `0x63d9348a`.
+at `0x63b0dfb6`, every `blx B[state]` at `0x63b0db10` (r6 = index, r3 = entry) and the shared CC
+dispatcher `0x63d9348a`. Recording needs three run settings: the card attached during boot (a hot insert
+after the shooting screen leaves the LCD black), `-global sd-card.speed-class=10` with `CODEC_LIMITS=1`
+`NFC_RFDET_IDLE=1` (as E0823), and Setup6 > Rec. Media Settings > Prioritize Rec. Media = Slot 2 (the QEMU
+card is the camera's slot 2; with Slot 1 the camera says "No memory card. Cannot record movie. Slot 1").
 
-| Phase | Mode | B state | CC dispatcher |
-|---|---|---|---|
-| Boot, before live view | `0x400` | 0 | no |
-| Start-up | `0x480` → `0x481` | 1, 2, 19, 3 | yes (once per state) |
-| Still live view | `0x405` | 5 | every frame (lr `0x63d9a2e5`) |
-| LCD black after a hot card insert (p26a, p26b) | `0x402` → `0x401` | 0 | no |
-| MOVIE pressed, card attached at boot (p26c) | `0x405` | 5 | every frame |
+| Phase (run) | Mode | B state | B entry | CC dispatcher |
+|---|---|---|---|---|
+| Boot, before live view | `0x400` | 0 | `0x63d9a40f` | no |
+| Start-up | `0x480` → `0x481` | 1, 2, 19, 3 | | once per state |
+| Still live view | `0x405` | 5 | `0x63d9a293` | every frame, lr `0x63d9a2e5` |
+| LCD black after a hot card insert (p26a, p26b) | `0x402` → `0x401` | 0 | `0x63d9a40f` | no |
+| **Movie REC, XAVC S HD 60p 50M, slot 2 (p26e)** | `0x403` → `0x404` | **4** | `0x63d9a293` | every frame, lr `0x63d9a2e5` |
 
-- In p26c the camera answered MOVIE with "No memory card. Cannot record movie. Slot 1". The QEMU model has
-  only the removable slot that the firmware sees as slot 2, so recording never started.
-- No trace shows `0x400`..`0x402` during movie recording. In these runs they belong to boot and to a dark LCD.
-  Hooking `B[0]` is harmless, but the claim in the summary that modes `0x400`..`0x402` are the movie modes
-  is not proven. The movie colour path is still unobserved.
-- Next: set Recording Media to slot 2 in the menu and repeat, or take a camera `film_sims_3d.log` in movie
-  mode with PP Off and read `hits_mask`.
-- Scripts: `scripts_locales/sesion-26/qemu/run26.sh`, `run26c.sh`, `drive26*.sh` (outside the repo).
+- Movie recording uses `B[4]`. Its entry is the same function as `B[5]` (`0x63d9a293`). It calls the
+  same dispatcher from the same return address and writes both `cc_out` structs (`0x643ab8a0`, `0x643ac9e4`)
+  with the same writer PCs as still live view (`0x63aea4e6`, `0x63aea4f4`, `0x63aebcb6`).
+- `B[4]` was already redirected in pack v5 (`live_thunks[2]`, shared with `B[5]`). The statement in the
+  summary that movie sits in modes `0x400`..`0x402` / state 0 is **wrong**. Those modes are boot and a dark LCD.
+  Hooking `B[0]` stays harmless.
+- So in QEMU, FS3D's hook is on the movie colour path. If the look still does not show in movie on the
+  camera, the cause is outside table B (Picture Profile block, OSD/state handling in the mod, or the
+  encoder taking colour after `cc_out`). The QEMU codec is HLE and does not use the pixels, so QEMU cannot
+  check the encoder input.
+- Scripts (outside the repo): `scripts_locales/sesion-26/qemu/run26d.sh`, `menu26.sh`, `drive26e.sh`.
