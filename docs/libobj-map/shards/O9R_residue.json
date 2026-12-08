@@ -26823,8 +26823,8 @@
   ],
   "functions": {
     "total": 58992,
-    "unmapped": 41393,
-    "located": 354,
+    "unmapped": 18123,
+    "located": 23624,
     "decompiled": 14515,
     "spec_ready": 2730,
     "sample_entries": [

@@ -103,14 +103,18 @@ def _transfers(va: int) -> tuple[int, dict, dict, str | None]:
 
 
 def witness_closure(tree: Path, database: Path, jobs: int,
-                    library: str = LIBRARY) -> tuple[dict, dict]:
-    """``(witnesses, stats)``: ``va -> (kind, site, caller, level)`` for unwitnessed rows."""
+                    library: str = LIBRARY, maps: tuple | None = None) -> tuple[dict, dict]:
+    """``(witnesses, stats)``: ``va -> (kind, site, caller, level)`` for unwitnessed rows.
+
+    ``maps`` is ``linked._witness_maps``'s result when the caller already has it (E2757).
+    """
     lib = specs.LIBRARIES[library]
     image = linked.LinkedImage(tree, linked.TARGETS[library])
     if image.target.sha256 != lib.image_sha256:
         raise SystemExit("target image is not the mapped library")
     index = specs.RowIndex(lib, image.target.data, database)
-    bl, pointers, _loads, _failures = linked._witness_maps(lib, image, index, database, jobs)
+    bl, pointers, _loads, _failures = (maps if maps is not None else
+                                       linked._witness_maps(lib, image, index, database, jobs))
     internal = {va for va in index.starts if index.internal(va)}
     exports = {va for va, entry in index.entries.items() if entry.thumb and entry.size > 0}
     known = set(bl) | set(pointers) | exports
@@ -310,7 +314,7 @@ def apply(map_dir: Path, database: Path) -> dict[str, dict]:
         block = shard["functions"]
         before = unnamed[domain] - e2745[domain] - e2751[domain]
         after = before - graded[domain]
-        if block["unmapped"] in (after, after - obj[domain]):
+        if block["unmapped"] in (after, after - obj[domain], after - specs.entry_witness_rows(map_dir)[domain]):
             report[domain] = {"decompiled": 0}
             continue
         if block["unmapped"] != before:
