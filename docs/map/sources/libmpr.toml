@@ -17,6 +17,7 @@ records = [
   "E2891",
   "E2887",
   "E2888",
+  "E2889",
   "E0795:a6400-libmpr",
   "E0803",
   "E0813:a6400",
@@ -597,3 +598,8 @@ entities = ["libmpr.so"]
 status = "verified-offline"
 text = "AviMMgrIf::CreateAppStructure, CheckAppStructureExist and GetLastTimeCode call 0x7728DC, 0x772700 and 0x76F1A4 respectively with the object at this+0x2C. Each forwards the resulting r0 in r2 to 0x785664 and returns that helper's result."
 evidence = ["E2888"]
+id = "MPR48"
+entities = ["libmpr.so"]
+status = "verified-offline"
+text = "The AVCHD and M2PS UpdateParams functions clear the byte at this+0x18 and call 0x33F554 with this+0x18, the incoming character pointer, and 12. Both store 1 at this+0x25 when the incoming TV system equals 1, and 0 otherwise."
+evidence = ["E2889"]
