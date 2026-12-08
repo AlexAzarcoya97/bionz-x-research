@@ -13,6 +13,7 @@ records = [
   "E2871",
   "E2872",
   "E2873",
+  "E2874",
   "E0505",
   "E2870",
   "E1788",
@@ -6547,3 +6548,9 @@ entities = ["img.recording-paths"]
 status = "verified-offline"
 text = "Three mxfIfo_CommonSequence timestamp imports have one direct caller each. Six original caller-window runs reach the corresponding ARM PLT entries with a receiver loaded at +4. The setContCreateTime window supplies seven 32-bit words, three in registers and four on the stack. The timestamp units and downstream MXF layout remain open."
 evidence = ["E2873"]
+[[claim]]
+id = "C8162"
+entities = ["img.opengate-user-space-gates"]
+status = "verified-offline"
+text = "The updater FF4 track caller 0x7fc7b2 selects ff4_l_vurec_set_video_track for record selector 1 and the audio setter for 2. Six bounded original-code runs verify video record+4, audio record+0x5c, the shared +0xfc/+0x10c arguments and the selector-zero bypass. Seven direct sites locate these two imports and the moov, moof, sidx and ssix setters. Runtime XAVC S selection and dimension fields remain open."
+evidence = ["E2874"]
