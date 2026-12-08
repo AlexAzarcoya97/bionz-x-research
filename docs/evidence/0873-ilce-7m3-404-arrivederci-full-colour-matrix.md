@@ -1,0 +1,149 @@
+# E0873: ILCE-7M3 4.04 Arrivederci with the colour matrix (cc_out hook kit), pack v7
+
+Date: 2026-12-08. Offline build, Unicorn and QEMU only: no camera, no USB. Labels: [S] static analysis of the
+4.04 `av-cam.bin` (`e1b0f84e…`, PA `0x035C6000`, VA = PA + `0x60000000`), [U] Unicorn, [Q] QEMU (`sony-a7m3`
+model, firmware 4.04), [I] inference.
+
+## 0. Short answer
+
+- The 7M3 Arrivederci was gamma only (E0868): the a6400 swaps the colour matrix in B8, but on the 7M3 the
+  same S-Gamut3.Cine matrix lives in the settings object that Sony's backup saves, so writing it there would be
+  an indirect persistent change.
+- The full build keeps the gamma swap and adds the ARRI Classic matrix at the point where the CC pipeline
+  consumes it: after each CC_MonLV state function (table B, 23 entries) has filled `cc_out`. Nothing that the
+  backup saves is written.
+- [U] 21 lifecycle cases and 6 thunk cases pass.
+- [Q] PP8 (S-Log3 / S-Gamut3.Cine) in live view and in movie REC: every frame's `cc_out` matrix becomes ARRI.
+  Between the 600 s and 820 s probes during REC: 2002 thunk calls, 2002 replacements, 0 other matrices.
+- Not yet seen on a body: whether the recorded clip carries the matrix (the same open point as Film Sims 3D,
+  E0870), and the cold-boot RAM case.
+
+## 1. Where the matrix is taken
+
+- [S] Selector `0x63aec8b0` (r0 dst, r1 index, r2 ctx) copies 9 Q10 `int16` from the settings object
+  `P = *(GOT + 0x4b2c)` (VA `0x646271C6`).
+  - Index 23 (S-Gamut3.Cine) is `P + 0x1190`, PA `0x04628356`.
+  - That table is the one Sony's backup saves (it is also in the backup default images `CH6220x_*.bin`, offset
+    `0x2cddc`).
+  - Values `{1181,-188,31,51,1024,-51,118,-356,1263}`: identical to the a6400's `COLOR_STOCK`.
+  - Only index 5 is blended. Index 23 is copied unchanged.
+- [S] Each table-B entry is `fn(param1, param2)`.
+  - `cc_out = *(param2 + 0x64)` (the Film Sims 3D `coord_out`), matrix at `cc_out + 0x50`.
+  - The aux mirror is at `**(param2 + 0x58) + 0xAE` (CC_3x3Matrix `0x63B01E48..0x63B01E76`, as in Film Sims 3D).
+- [Q] Correction during this work: the first build read `cc_out` at `param2 + 0x0C`, which is the LUT-enable
+  offset inside `cc_out`, not the pointer.
+  - p27a: `hits` 2885, `seen_other` 2885 (garbage words), `replaced` 0.
+  - Fixed to `+0x64`. The Unicorn test now has a decoy at `+0x0C` that must stay untouched.
+
+## 2. The kit (`mods/ilce_7m3/color/arrivederci_full`)
+
+| Part | Where | What |
+| --- | --- | --- |
+| `arri_hook.c` → blob 564 B | CODE VA `0x648A1000` (PA `0x048A1000`) | 23 thunks |
+| control block 180 B | SHM VA `0x648A0000` (PA `0x048A0000`) | magic, `enabled`, counters, `orig_b[23]`, stock and ARRI matrices, last other matrix |
+| `arri_cc_kit.h` | included by `mods/arri_isp/arrivederci/arrivederci.c` under `ARRI_CC_KIT` (7M3 only) | install / remove |
+
+**Thunk behaviour**
+
+- Each thunk calls the stock entry first.
+- `enabled == 1`: a matrix equal to stock S-Gamut3.Cine becomes ARRI, in both `cc_out` and aux. A matrix that
+  is already ARRI is left alone, so it is never applied twice. Any other matrix (other gamut, PP off) is left
+  untouched and counted in `seen_other`.
+- `enabled == 2` (the OFF drain): ARRI goes back to stock.
+- Any other value: pass through.
+
+**Window**
+
+- The window sits in free LIRO tail RAM (runtime tail `0x6481B300`, limit `0x648C5FFC`), apart from Film Sims 3D
+  (`0x04850000..0x04878000` with guards).
+- Its guards are `0x04890000..0x048B2000`. The cold-boot comparison reads up to `0x048C2000`.
+
+**ON**
+
+1. Table B must hold only stock words or our thunks. Anything else gives `color=x` and nothing is written; that
+   is the Film Sims 3D mutual exclusion.
+2. The window must hold one of:
+   - boot fill only (0, or ≤ 10 bits from `0xAAAAAAAA`);
+   - the cold-boot DRAM pattern (the Film Sims 3D E0867 rule);
+   - this kit;
+   - a decayed copy of this kit (≤ 16 words differ, ≤ 10 bits each).
+
+   Otherwise `color=r`.
+3. Blob and control block are written and read back, with the magic written last.
+4. Each stock table-B word is pointed at its thunk and read back. On any mismatch all 23 go back to stock and the
+   result is `color=v`.
+5. If the thunks are live but the code is not ours byte for byte: `color=k`, nothing touched.
+
+**OFF**
+
+1. Set `enabled = 2` and sleep 0.3 s.
+2. Our table-B words go back to stock, then `enabled = 0`.
+3. Each of the two known `cc_out` banks (PA `0x043AB8F0`, `0x043ACA34`) gets the stock matrix if it still holds
+   ARRI.
+4. Code and control block stay in RAM; nothing points at them.
+
+**Logs**
+
+- The log line is unchanged: `arrivederci on=N gamma=C color=C sabin=n lut3d=n`.
+- A second line, `arri_cc st= b= hits= rep= aux= rev= oth= m0=`, carries the counters.
+
+**Build**
+
+- `build_macos.sh` uses ziglang, because llvm@22 is not installed. It produces PIE SMOD v2 with no absolute or GOT
+  relocations, no runtime helpers and no NEON.
+- `Arrivederci.mod` `fed21c8e…`, 5212 B. Same name and lifecycle entry (`arri_life`), so the Mods menu row is the
+  same.
+
+## 3. Unicorn (`test_arrivederci_full_unicorn.py`) [U]
+
+**Lifecycle cases**
+
+- ON fresh, repeated ON, OFF (including the drain and a bank left in ARRI), repeated OFF.
+- ON again with reused kit and counter reset.
+- Film Sims 3D in table B: ON gives `color=x`, OFF leaves its word.
+- Data in the low guard, the SHM page or the high guard: `color=r`, nothing of the kit written.
+- Zeroed RAM (QEMU), cold-boot pattern, stale kit.
+- Thunks live with foreign code: `color=k`.
+- Our magic with other code: `color=r`.
+- ON/OFF/ON/OFF.
+
+Every byte outside record 31, table B, the kit and the two bank matrices is checked unchanged.
+
+**Thunk cases** (blob run at its link address)
+
+- All 23 call their stock entry, then stock → ARRI in `cc_out` and aux.
+- Other matrix untouched and copied.
+- ARRI kept, with no second application.
+- Drain.
+- Pass-through.
+- Bad `param2`.
+
+## 4. QEMU [Q]
+
+Pack v7 (only `Arrivederci.mod` differs from v6). QEMU card with Arrivederci auto-ON. Movie recipe as in E0870
+(card at boot, speed class 10, `CODEC_LIMITS`, `NFC_RFDET_IDLE`, Rec. Media = Slot 2). Picture Profile set to PP8
+in the menu. Scripts: `scripts_locales/sesion-26/qemu/drive27{a,b,c,d}.sh`, `auto27.sh`, `pp8_27.sh`.
+
+| Run | Setup | Result |
+| --- | --- | --- |
+| p27a | first build (`+0x0C`) | installed, `color=w`, no replacement (section 1); stopped |
+| p27b | fixed build, PP8, REC pressed at ~770 s (after the 600 s probe) | live view: `rep` 813 = `aux`, both banks ARRI. REC went to modes 0x402 → 0x401 (B[0]) with a dark LCD; thunks kept replacing (`rep` 2690) |
+| p27c | control: same pack, Arrivederci present but OFF, PP8, REC at ~460 s | REC 0x403 → 0x404, OSD `REC 0:03`; stop key not honoured by the model |
+| p27d | Arrivederci ON, PP8, REC at ~460 s (same timing as p27c) | REC 0x403 → 0x404 → B[4] thunk `0x648a10d5`. 600 s: `rep` 679, banks ARRI. 820 s: `hits` 4658, `rep` 2681, `oth` unchanged at 1977 (all from before PP8) |
+
+- All runs: `A7M3_RAM_INSTALLED`, `PERSISTENT_UNCHANGED`.
+- The `/setting` manifest changes after the menu changes (Rec. Media, PP8), as in v5 and v6: that is the camera's
+  own save of those settings.
+- [I] p27b's dark REC is not explained:
+  - p27d with the mod ON records normally, so the kit does not by itself block REC.
+  - A late REC without the mod was not run, so a timing or model effect is the likely but unproven cause.
+- `last_other` before PP8 was `{1024,-88,88,51,1024,-51,48,-289,1264}`, the PP Off matrix. It is left alone by
+  design.
+
+## 5. Open points
+
+- Camera: install with PP8, check `arrivederci.log` (`color=w`, `rep` grows in REC with `oth` flat) and whether
+  the clip shows the ARRI colour. If the clip is stock while `rep` grows, the encoder takes the image outside
+  `cc_out`, as for Film Sims 3D (E0870).
+- Camera: the window check on a body (boot fill or cold-boot pattern), as for Film Sims 3D.
+- Repeat a late REC (~770 s) with no mod in QEMU to settle p27b.

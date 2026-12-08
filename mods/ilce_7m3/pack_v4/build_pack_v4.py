@@ -13,6 +13,8 @@ Changes against v3:
   - FilmSims3D.mod and RecipeLab.mod added from their build directories (mods/ilce_7m3/color/*/build); build them
     first with their build_*.py scripts.
   - Optional --mtf: replace MenuTouchFull.mod with a newer ILCE-7M3 build (mods/menu_touch_full).
+  - Optional --arrivederci: replace Arrivederci.mod (gamma only in v3) with another ILCE-7M3 build, e.g. the full
+    build with the colour matrix through the cc_out kit (mods/ilce_7m3/color/arrivederci_full).
   - Optional --extra MOD.mod (repeatable) / --extra-set NAME: append more ILCE-7M3 SMOD v2 mods (E0871). They land in
     /tmp_bt/mods next to the others (not in the Color folder). Without these options the output is unchanged.
 
@@ -105,6 +107,9 @@ def main() -> None:
     ap.add_argument("--v3", type=Path, required=True, help="v3 USB-to-RAM tester pack directory")
     ap.add_argument("--out", type=Path, required=True, help="output directory (created)")
     ap.add_argument("--mtf", type=Path, help="optional ILCE-7M3 MenuTouchFull.mod to use instead of the v3 one")
+    ap.add_argument("--arrivederci", type=Path,
+                    help="optional ILCE-7M3 Arrivederci.mod (SMOD name 'Arrivederci') to use instead of the v3 one, "
+                         "e.g. the full build with the colour matrix (mods/ilce_7m3/color/arrivederci_full)")
     ap.add_argument("--version", default="v4-usb-ram", help="manifest version label (default v4-usb-ram)")
     ap.add_argument("--extra", type=Path, action="append", default=[],
                     help="extra ILCE-7M3 SMOD v2 .mod to add (repeatable; E0871)")
@@ -139,6 +144,10 @@ def main() -> None:
             assert sha(data) == CORE_OUT_SHA, sha(data)
         elif m.name == "MenuTouchFull.mod" and a.mtf:
             data = smod(a.mtf)
+        elif m.name == "Arrivederci.mod" and a.arrivederci:
+            data = smod(a.arrivederci)
+            if data[12:44].rstrip(b"\0") != b"Arrivederci":
+                raise SystemExit("--arrivederci: SMOD name is not 'Arrivederci'")
         add(m.name, data, m.mode)
     for name, path in ADD.items():
         add(name, smod(path), 0o644)
