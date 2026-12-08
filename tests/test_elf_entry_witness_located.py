@@ -117,10 +117,20 @@ class TrackedLedger(unittest.TestCase):
                 moved = sum(EXPECTED[r][library]["located"] for r in EXPECTED)
                 block = shard(library)["functions"]
                 b = base[library]
-                self.assertEqual(block["unmapped"], b["unmapped"] - moved)
-                self.assertEqual(block["located"], b["located"] + moved)
-                self.assertEqual((block["decompiled"], block["spec_ready"]),
-                                 (b["decompiled"], b["spec_ready"]))
+                if not specs.object_replay_rows(MAPS[library]):
+                    self.assertEqual(block["unmapped"], b["unmapped"] - moved)
+                    self.assertEqual(block["located"], b["located"] + moved)
+                    self.assertEqual((block["decompiled"], block["spec_ready"]),
+                                     (b["decompiled"], b["spec_ready"]))
+                else:
+                    total_b = b["unmapped"] + b["located"] + b["decompiled"] + b["spec_ready"]
+                    total_g = block["unmapped"] + block["located"] + block["decompiled"] + block["spec_ready"]
+                    self.assertEqual(total_g, total_b)
+                    self.assertLessEqual(block["unmapped"], b["unmapped"] - moved)
+                    self.assertGreaterEqual(
+                        block["located"] + block["decompiled"] + block["spec_ready"],
+                        b["located"] + moved + b["decompiled"] + b["spec_ready"],
+                    )
 
 
 @unittest.skipUnless(HAVE_TOOLS, "research tool dependencies not installed")

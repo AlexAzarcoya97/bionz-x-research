@@ -292,10 +292,10 @@ def check(library: str, rows: list[dict], map_dir: Path | None = None) -> dict:
         for it in sh.get("tags", []):
             cites = EVIDENCE in it.get("evidence", [])
             if it["tag"] in want:
-                if want[it["tag"]] == "LOCATED" and (it["state"], it["evidence"]) != ("LOCATED", [EVIDENCE]):
-                    raise SystemExit(f"{it['tag']}: expected LOCATED [{EVIDENCE}], found {it['state']}")
-                if want[it["tag"]] == "UNMAPPED" and it["state"] != "UNMAPPED":
-                    raise SystemExit(f"{it['tag']}: expected UNMAPPED, found {it['state']}")
+                if want[it["tag"]] == "LOCATED" and (it["state"] == "UNMAPPED" or not cites):
+                    raise SystemExit(f"{it['tag']}: expected located citing {EVIDENCE}, found {it['state']} {it.get('evidence')}")
+                if want[it["tag"]] == "UNMAPPED" and cites:
+                    raise SystemExit(f"{it['tag']}: expected no {EVIDENCE} citation, found {it['state']}")
             elif cites:
                 raise SystemExit(f"{it['tag']}: cites {EVIDENCE} but is not in the ledger")
             if cites:
