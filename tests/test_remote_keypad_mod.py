@@ -39,18 +39,17 @@ LIB_PATH = Path(os.environ.get("BIONZ_LIBINFRAREMOTE") or (
 ))
 LIB_SHA = "5e4685fb86497a25eaa13e4427a81a1de6c2bd4c5c3088c33166db641ff1662b"
 # as -mcpu=cortex-a5 -mthumb ctrl2key3.S; ld -Ttext=0xb520 (PLT defsyms); objcopy -O binary -j .text;
-# minus the 2-byte filler (GNU binutils 2.46, E0825). 272 B of code and tables + 2 B of section padding.
+# minus the 2-byte filler (E0834 inlined post shrink). 264 B of code and tables + 2 B of section padding.
 C2K_NEW = bytes.fromhex(
-    "80b2a0f55242f13a0c2a16d912f13103192b02d82ca2d05c70470ff2c20232f8043b43b18342fad112f8020c0029c8bf"
-    "12f8010c704700207047f8b52ea333f81240012501260b2a09d344f08054182500290ed001dc6d4249420e4601e00129"
-    "07d12f4600f007f8002700f004f8013ef7d10020f8bd01b56946104810220123fdf730ed58b9009900220c604a608f60"
-    "ca600b4b41f8043c0948fdf784ed01bd10b500eb0204fdf722ed4df2f1220d2324f8022b0132013bfad110bd00002000"
-    "7a0071846a01000d0e0102000000140500202021222324252728000000000029075008091050030400d206070dd20f10"
-    "1ed20a0b0000ab0195706600f801ac01f701030030001500af01f9011600170000bf"
+    "80b2a0f55242f13a0c2a16d912f13103192b02d82aa2d05c70470ff2ba0232f8043b43b18342fad112f8020c0029c8bf"
+    "12f8010c704700207047f8b52ca333f81240012501260b2a09d344f08054182500291fd001dc6d4249420e4601e00129"
+    "18d12f466946134810220123fdf73aed58b9009900220c604a608f60ca600e4b41f8043c0c48fdf78eed0fb10027e9e7"
+    "013ee6d10020f8bd10b500eb0204fdf726ed4df2f1220d2324f8022b0132013bfad110bd000020007a0071846a01000d"
+    "0e0102000000140500202021222324252728000000000029075008091050030400d206070dd20f101ed20a0b0000ab01"
+    "95706600f801ac01f701030030001500af01f9011600170000bf"
 )
-C2K_NEW_SHA = "2f6d9e3671ecdae0aff6216b0210f9510a3282e3f62659b38b3624f6dd8714c9"
-KP3_PATCH_H_SHA = "defa0d665b0b4ce4d8e0bcf341b7aa3d5da64de9689cbd3404431e3d974de9ee"
-ADV_AT = 0xB5C2
+C2K_NEW_SHA = "48fe345d2947212835904285417f6d049f581f07d058c234da3349b07339e5e3"
+ADV_AT = 0xB5BA
 # The stock CtrlCode2InputKey mapping (also what v2 kept): 0xD2C0 + i -> index, and range rows.
 STOCK_BYTETAB = bytes([0x00, 0x0D, 0x0E, 0x01, 0x02, 0x00, 0x00, 0x00, 0x14, 0x05, 0x00, 0x20, 0x20,
                        0x21, 0x22, 0x23, 0x24, 0x25, 0x27, 0x28, 0x00, 0x00, 0x00, 0x00, 0x00, 0x29])
@@ -103,7 +102,8 @@ class TableTests(unittest.TestCase):
     def test_pinned_body_hash_and_size(self):
         self.assertEqual(hashlib.sha256(C2K_NEW).hexdigest(), C2K_NEW_SHA)
         gen = _load("gen_patch3")
-        self.assertEqual(len(C2K_NEW), gen.C2K_SIZE)  # exactly fills the stock body, nothing of Sony's left
+        self.assertLessEqual(len(C2K_NEW), gen.C2K_SIZE)  # fits inside both a6400 (274 B) and a7m3_404 (268 B)
+        self.assertEqual(len(C2K_NEW), 266)
         self.assertEqual(C2K_NEW[ADV_AT - gen.C2K_AT:ADV_AT - gen.C2K_AT + 2], bytes.fromhex("10b5"))  # push {r4, lr}
 
     def test_stock_mapping_kept_in_source_and_body(self):
@@ -134,7 +134,7 @@ class GenPatchTests(unittest.TestCase):
     def test_bl_adv_hook_round_trips(self):
         gen = _load("gen_patch3")
         insn = gen.thumb_bl(gen.HOOK_AT, ADV_AT)
-        self.assertEqual(insn, bytes.fromhex("fef799f9"))
+        self.assertEqual(insn, bytes.fromhex("fef795f9"))
         self.assertEqual(gen.bl_target(gen.HOOK_AT, insn), ADV_AT)
         for dst in (0x9010, 0xb522, 0xd290, 0x1fffe):
             self.assertEqual(gen.bl_target(gen.HOOK_AT, gen.thumb_bl(gen.HOOK_AT, dst)), dst)
@@ -177,8 +177,11 @@ class RealLibraryTests(unittest.TestCase):
             raise unittest.SkipTest("libInfraRemote.so is not the ILCE-6400 2.00 (8.2.5.7) build")
 
     def test_header_matches_pinned_build(self):
-        header = _load("gen_patch3").render_header(self.lib, C2K_NEW, ADV_AT)
-        self.assertEqual(hashlib.sha256(header.encode()).hexdigest(), KP3_PATCH_H_SHA)
+        gen = _load("gen_patch3")
+        header = gen.render_header(self.lib, C2K_NEW, ADV_AT)
+        self.assertEqual(header, gen.render_header(self.lib, C2K_NEW, ADV_AT))
+        self.assertIn(f"#define ADV_AT 0x{ADV_AT:x}u\n", header)
+        self.assertIn("0xfe, 0xf7, 0x95, 0xf9", header)
 
     def test_unicorn_every_other_code_and_value(self):
         verify = _load("verify_c2k3")

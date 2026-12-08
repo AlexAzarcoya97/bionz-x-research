@@ -41,6 +41,20 @@ HMP_ERROR_MARKERS = (
 )
 
 
+def parse_env_overrides(entries: list[str] | tuple[str, ...] | None) -> dict[str, str]:
+    """Parse ``KEY=VALUE`` overrides for ``machine_env``, failing closed on bad entries."""
+    out: dict[str, str] = {}
+    for raw_env in entries or ():
+        if "=" not in raw_env:
+            raise ValueError(f"Invalid --env {raw_env!r}; expected KEY=VALUE")
+        key, val = raw_env.split("=", 1)
+        key = key.strip()
+        if not key:
+            raise ValueError(f"Invalid --env {raw_env!r}; empty KEY")
+        out[key] = val
+    return out
+
+
 def validate_tag(tag: str) -> str:
     """Validate a QEMU savevm/loadvm snapshot tag."""
     if not tag or not TAG_RE.match(tag):
@@ -259,6 +273,7 @@ def create_snapshot_bundle(args: argparse.Namespace) -> dict:
         machine_env["SUBMICRO_FRAMES"] = str(args.submicro_frames)
     if args.submicro_frames_sha is not None:
         machine_env["SUBMICRO_FRAMES_SHA"] = args.submicro_frames_sha
+    machine_env.update(parse_env_overrides(getattr(args, "env", None)))
 
     run_script = PROJECT_ROOT / "emulators/qemu-a6400" / "run.sh"
     qemu_bin = default_qemu_dir() / "build" / "qemu-system-arm"
@@ -288,11 +303,22 @@ def create_snapshot_bundle(args: argparse.Namespace) -> dict:
             try:
                 deadline = time.monotonic() + args.seconds
                 qmp = _connect_qmp(qmp_sock, proc, deadline)
+                if getattr(args, "wait_for_log", None):
+                    needle = args.wait_for_log
+                    while time.monotonic() < deadline:
+                        if proc.poll() is not None:
+                            raise RuntimeError(f"QEMU exited early with code {proc.returncode}")
+                        if needle in boot_log.read_text(encoding="utf-8", errors="replace"):
+                            break
+                        time.sleep(0.25)
+                    else:
+                        raise TimeoutError(f"Timed out waiting for {needle!r} in {boot_log}")
                 serial_text, statuses = _run_serial_commands(
                     serial_sock,
                     args.guest_command,
                     deadline,
                     wait_for=args.wait_for,
+                    need_shell=bool(args.guest_command),
                 )
                 save_info = save_live(qmp, tag)
                 if args.screendump:
@@ -423,6 +449,7 @@ def main(argv: list[str] | None = None) -> int:
     c.add_argument("--bundle-dir", type=Path, required=True, help="New output directory")
     c.add_argument("--tag", default="ready", help="Snapshot tag (default: ready)")
     c.add_argument("--wait-for", default=None, help="Serial marker to wait for before saving")
+    c.add_argument("--wait-for-log", default=None, help="Boot log marker to wait for before saving")
     c.add_argument("--seconds", type=float, default=180.0, help="Timeout in seconds")
     c.add_argument("--rear-controls", action="store_true")
     c.add_argument("--liveview-source", default="")
@@ -430,6 +457,12 @@ def main(argv: list[str] | None = None) -> int:
     c.add_argument("--ulogio", default=None)
     c.add_argument("--submicro-frames", default=None)
     c.add_argument("--submicro-frames-sha", default=None)
+    c.add_argument(
+        "--env",
+        action="append",
+        default=[],
+        help="Extra QEMU/run.sh environment override (KEY=VALUE), persisted in snapshot-manifest.json",
+    )
     c.add_argument("--guest-command", action="append", default=[])
     c.add_argument("--screendump", action="store_true")
 

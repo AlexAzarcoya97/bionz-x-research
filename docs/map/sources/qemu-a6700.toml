@@ -248,6 +248,8 @@ records = [
   "E9552",
   # E9553 (co-sim): the AP UI-thread stall of E9552 is the std::function handler scr0039_boot_controller::process_power_on for type-3 event 0x01000081 (same invoker as E9415); model_future::wait not entered; last ungated wait open; pre-stall rung e9553-e29500
   "E9553",
+  # E9567 (co-sim, six gated runs): the E9553 stall is sequence_boot queued behind a queue-0 sequence whose worker waits forever for a CP reply (claims C9130-C9131).
+  "E9567",
   # E9510 (static, CP census): swarm census of cpapp-b.bin: INTNO table 0x00E8B658 (194 INTIDs, 34 modelled), task table 0x00E9049C (280 tasks), MMIO page leads with verifier precision; ranked next-stop prediction (claims C8690-C8694).
   "E9510",
   # E9520/E9521 (static, CP census): cpmap tooling (claim C8710) and round 1 verified findings (C8711-C8713).
@@ -3292,6 +3294,13 @@ text = "E9448 [O runs nav1-nav3, LOOKAHEAD]: opt-in ap-keys=<file> ('<guest_ms> 
 evidence = ["E9448"]
 
 [[claim]]
+id = "C9128"
+entities = ["qemu.a6700-adc", "qemu.a6700-gpio", "qemu.a6700-appfw"]
+status = "verified-physical"
+text = "E9566 [O two live --state runs, Senser service mode, playback gallery]: the running body's input.ko key table (/proc/udm/input) is the 6-record Backup map-A table (ADC unit 0 port 0 with five bands, one GPIO key on port 17 pin 18, FRONT and VGRIP empty), not the 42-record map-B table. The hash-pinned key-table overlay and the ap-keys / cp-front-key probes of E9448-E9452 (C1989, C1994) therefore drive a table this body did not run in that state [I]; they stay PROBE stand-ins. Normal non-service operation was not observed [U]. The same runs show liro-264 (PBL-ADC channel 0) firing and liro-265 (channel 1) never, where an AP-only emulator capture has both at equal counts (firmware-dumps C9129, lead L1)."
+evidence = ["E9566:a6700", "E9448", "E9451"]
+
+[[claim]]
 id = "C1990"
 entities = ["qemu.a6700-cp-peer", "qemu.a6700-appfw"]
 status = "verified-offline"
@@ -4546,3 +4555,17 @@ entities = ["qemu.a6700-cp-machine"]
 status = "verified-offline"
 text = "E9565 [O, verifier PASS 55/55, Unicorn trace]: 55 read-only field accessor accessor functions (0x00b7c0a2..0x00bef6dc; registers 0xf1388f58..0xf5412044) DECODED with traced store fields per function (table in E9565)."
 evidence = ["E9565"]
+
+[[claim]]
+id = "C9130"
+entities = ["qemu.a6700-cp-machine"]
+status = "open"
+text = "E9567 [O]: the AP UI main thread waits in model::model_future::wait (appFw ELF 0x3137d14, return ELF 0x2e48814 inside boot_start_seq FUN_02f4783c) on the sequence_boot (type 0x20) promise via a single pthread_cond_wait; sequence_boot is created and enqueued (ctor FUN_033db620 at plugin icount 559.96 M) but sequence_boot::run (FUN_03330fd8) and the promise set FUN_03237150 have 0 hits to 1.0 G. This corrects C8859 (model_future::wait 0 hits) and refutes a sem_wait or osal_snd_sync_direct(0x910042) block (0x910042 is the utimer clock-read queue). [E9567, E9553, E9420]"
+evidence = ["E9567", "E9553", "E9420"]
+
+[[claim]]
+id = "C9131"
+entities = ["qemu.a6700-cp-machine"]
+status = "open"
+text = "E9567 [O + I]: types >= 30 share the serial queue 0 (SeqQueueCommon); its worker thread (TPIDR 0x7f5524d8d0) has 11 run calls and 10 returns, and its last run, started at about icount 979 M, ends in osal_rcv_msg_tmo(0x81cf61cf, -1) from send_and_wait_cmp_i (ELF 0x34AD2B4); the last AP request is #104 to 0x92840747, len 0xa, with no CP reply, so sequence_boot is never dequeued [I]. The sequence that holds queue 0 and the id of request #104 are [U]; the E9426 AP-machine PROBE properties cannot answer in two-process co-sim (the CP machine rejects them). [E9567, E9516, E9426]"
+evidence = ["E9567", "E9516", "E9426"]

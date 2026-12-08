@@ -43,7 +43,7 @@ def default_index_dir() -> Path:
     env = os.environ.get("A6400_SYMBOL_INDEX_DIR")
     if env:
         return Path(env)
-    if os.name == "posix":
+    if sys.platform.startswith("linux"):
         return DEFAULT_WSL_INDEX_DIR
     return PROJECT_ROOT / "artifacts" / "cache" / "symbol-index"
 

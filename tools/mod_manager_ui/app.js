@@ -251,7 +251,12 @@
     const activeCount = mods.filter((m) => state.runtimeSelection[m.id] && m.available).length;
     document.getElementById("runtime-counter").textContent = `${activeCount} / ${maxMods} active`;
 
-    container.innerHTML = mods.map((mod) => {
+    const orderedMods = [
+      ...mods.filter((m) => m.flagship),
+      ...mods.filter((m) => !m.flagship),
+    ];
+
+    container.innerHTML = orderedMods.map((mod) => {
       const isOn = Boolean(state.runtimeSelection[mod.id] && mod.available);
       const smod = mod.smod || {};
       const hookStr = smod.hook_count !== undefined ? `${smod.hook_count} hook(s)` : "N/A";
@@ -261,18 +266,24 @@
       const releasePill = mod.release_version === "v5"
         ? `<span class="pill pill-verified">v5</span>`
         : (mod.update_available ? `<span class="pill pill-flash" title="${esc(mod.update_available)}">Update: v5</span>` : "");
+      const flagshipPill = mod.flagship ? `<span class="pill pill-flagship">Flagship</span>` : "";
+      const deviceTestedPill = mod.device_tested ? `<span class="pill pill-verified">Device Tested</span>` : "";
+      const authorPill = mod.author ? `<span class="pill pill-muted">by ${esc(mod.author)}</span>` : "";
       const removeBtn = mod.builtin
         ? ""
         : `<button class="btn btn-danger-sm" data-remove-mod="${esc(mod.id)}" type="button">Remove</button>`;
 
       return `
-        <article class="mod-card ${isOn ? "is-on" : ""} ${mod.available ? "" : "is-unavailable"}" data-mod-card="${esc(mod.id)}">
+        <article class="mod-card ${isOn ? "is-on" : ""} ${mod.flagship ? "is-flagship" : ""} ${mod.available ? "" : "is-unavailable"}" data-mod-card="${esc(mod.id)}">
           <div class="mod-main">
             <div class="mod-info">
               <div class="mod-title-row">
                 <span class="mod-title">${esc(mod.title)}</span>
+                ${flagshipPill}
                 ${statusPill(mod.status)}
+                ${deviceTestedPill}
                 ${releasePill}
+                ${authorPill}
                 <span class="pill pill-muted mono">${esc(mod.filename)}</span>
               </div>
               <div class="mod-summary">${esc(mod.available ? mod.summary : mod.unavailable_reason)}</div>
@@ -292,6 +303,7 @@
             <div>${esc(mod.details)}</div>
             <div class="meta-grid">
               <div class="meta-item"><strong>Target</strong><span>${esc(mod.target_note)}</span></div>
+              ${mod.author ? `<div class="meta-item"><strong>Author</strong><span>${esc(mod.author)}</span></div>` : ""}
               <div class="meta-item"><strong>Format</strong><span>${esc(verStr)} · ${esc(hookStr)} · ${esc(sizeStr)}</span></div>
               <div class="meta-item"><strong>SHA-256</strong><span class="mono">${esc(shaShort)}</span></div>
               <div class="meta-item"><strong>Persistence</strong><span>RAM-only (cleared on reboot)</span></div>
@@ -1340,11 +1352,23 @@
   }
 
   // ---- Guided Setup wizard ----
+  function flagshipMods(catalog) {
+    return (catalog.runtime_mods || []).filter((m) => m.flagship && m.available);
+  }
+
   const PRESETS = {
     ram: {
       title: "Recommended",
       badge: "Gone after restart",
       describe: (c) => `${presetMods(c).map((m) => m.title).join(", ") || "Verified runtime mods"}. Runs in camera memory only; turning the camera off restores stock.`,
+      tweaks: {},
+    },
+    fuji_flagship: {
+      title: "Flagship: Fujifilm Film Simulations",
+      badge: (c) => (flagshipMods(c).some((m) => m.device_tested) ? "Device tested · by taylptrsn" : "Flagship · by taylptrsn"),
+      describe: (c) => `${flagshipMods(c).map((m) => m.title).join(" + ") || "Fujifilm Film Simulations"}. Runs in camera memory only; turning the camera off restores stock.`,
+      selectMods: (c) => flagshipMods(c),
+      available: (c) => flagshipMods(c).length > 0,
       tweaks: {},
     },
     ram_rec: {
@@ -1360,10 +1384,10 @@
   }
 
   function applyPreset(key) {
-    const preset = PRESETS[key];
-    const verified = new Set(presetMods(state.catalog).map((m) => m.id));
+    const preset = PRESETS[key] || PRESETS.ram;
+    const selected = new Set((preset.selectMods ? preset.selectMods(state.catalog) : presetMods(state.catalog)).map((m) => m.id));
     for (const mod of state.catalog.runtime_mods || []) {
-      state.runtimeSelection[mod.id] = verified.has(mod.id);
+      state.runtimeSelection[mod.id] = selected.has(mod.id);
     }
     for (const tw of state.catalog.pmca_tweaks || []) {
       state.tweakSelection[tw.id] = tw.id in preset.tweaks ? preset.tweaks[tw.id] : null;
@@ -1373,11 +1397,19 @@
   function renderWizard() {
     const box = document.getElementById("wiz-presets");
     if (!box) return;
-    box.innerHTML = Object.entries(PRESETS).map(([key, p]) => `
+    const entries = Object.entries(PRESETS).filter(([, p]) => !p.available || p.available(state.catalog));
+    if (!entries.some(([key]) => key === state.wizard.preset)) {
+      state.wizard.preset = "ram";
+    }
+    box.innerHTML = entries.map(([key, p]) => {
+      const badgeText = typeof p.badge === "function" ? p.badge(state.catalog) : p.badge;
+      const badgeCls = key === "ram" ? "pill-verified" : (key === "fuji_flagship" ? "pill-flagship" : "pill-experimental");
+      return `
       <button class="preset-card ${state.wizard.preset === key ? "selected" : ""}" type="button" data-preset="${key}">
-        <div class="preset-card-title">${esc(p.title)} <span class="pill ${key === "ram" ? "pill-verified" : "pill-experimental"}">${esc(p.badge)}</span></div>
+        <div class="preset-card-title">${esc(p.title)} <span class="pill ${badgeCls}">${esc(badgeText)}</span></div>
         <div class="tool-card-detail">${esc(p.describe(state.catalog))}</div>
-      </button>`).join("");
+      </button>`;
+    }).join("");
     box.querySelectorAll("[data-preset]").forEach((el) => el.addEventListener("click", () => {
       state.wizard.preset = el.getAttribute("data-preset");
       renderWizard();

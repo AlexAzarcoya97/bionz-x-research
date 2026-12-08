@@ -76,8 +76,8 @@
       {
         "tag": "RESTART",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "E0859 (e1b0f84e...): PIC ldr+add pc at 0x639fdc78/0x639fdc7a (pool 0x639fdc88) -> 0x63f5adfe inside 0x639fd180.",
         "auto": {
           "domain": "2A"
         }
@@ -148,8 +148,8 @@
       {
         "tag": "rev_af_mode",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "E0859 (e1b0f84e...): PIC ldr+add pc at 0x63be6f52/0x63be6f56 (pool 0x63be6f74) -> 0x63f8eded inside 0x63be6f0c.",
         "auto": {
           "domain": "2A"
         }
@@ -157,8 +157,8 @@
       {
         "tag": "seqClippingDecCallback",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "E0859 (e1b0f84e...): PIC ldr+add pc at 0x638f9588/0x638f958a (pool 0x638f959c) -> 0x63f122a1 inside 0x638f956e.",
         "auto": {
           "domain": "2A"
         }
@@ -175,8 +175,8 @@
       {
         "tag": "seqStitchCallBack",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "E0859 (e1b0f84e...): PIC ldr+add pc at 0x638f9558/0x638f955a (pool 0x638f9568) -> 0x63f12280 inside 0x638f953c.",
         "auto": {
           "domain": "2A"
         }
@@ -229,8 +229,8 @@
       {
         "tag": "seq_panoramaClippingDecode",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "E0859 (e1b0f84e...): PIC ldr+add pc at 0x638f9fbc/0x638f9fc6 (pool 0x638f9fe4) -> 0x63f122c7 inside 0x638f9f4c.",
         "auto": {
           "domain": "2A"
         }
@@ -258,11 +258,13 @@
     "abi": []
   },
   "functions": {
-    "unmapped": 1,
-    "located": 24,
-    "decompiled": 2,
+    "unmapped": 0,
+    "located": 0,
+    "decompiled": 27,
     "spec_ready": 0,
     "total": 27
   },
-  "notes": []
+  "notes": [
+    "E0859: All 25 remaining S2A functions (22 STATECACHE cluster 0x6369dc5c..0x636a151c, 0x637a333a Release, 0x638f9150 seq_brcEncode, 0x638f950c seqSRotateCallBack) promoted to DECOMPILED via Capstone Thumb-2 audit; 0x63be683c and 0x63be9304 already DECOMPILED. 5 tags promoted to DECOMPILED; RecLevel stays LOCATED and 5 unreferenced seq_* tags stay UNMAPPED."
+  ]
 }

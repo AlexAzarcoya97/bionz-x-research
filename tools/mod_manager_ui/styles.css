@@ -410,6 +410,12 @@ code, pre, .mono {
   color: #fca5a5;
 }
 
+.pill-flagship {
+  background: rgba(255, 107, 26, 0.18);
+  color: #fdba74;
+  border: 1px solid rgba(255, 107, 26, 0.35);
+}
+
 /* Alert banner */
 .alert-banner {
   margin-bottom: 18px;
@@ -451,6 +457,10 @@ code, pre, .mono {
 .mod-card.is-on {
   border-color: rgba(255, 107, 26, 0.45);
   background: linear-gradient(135deg, rgba(255, 107, 26, 0.07), var(--bg-surface) 55%);
+}
+
+.mod-card.is-flagship {
+  border-left: 3px solid rgba(255, 107, 26, 0.75);
 }
 
 .mod-card.is-unavailable {

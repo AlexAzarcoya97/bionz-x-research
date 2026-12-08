@@ -81,10 +81,33 @@ def parse_result(text: str) -> tuple[str, int] | None:
     return parts[0], int(parts[1], 16)
 
 
+def resolve_im_pid(exec_fn, explicit_pid: int | None = None) -> tuple[int | None, str]:
+    """Resolve the live ``im.elf`` PID via ``/proc/*/comm`` (or verify ``explicit_pid``)."""
+    if explicit_pid is not None:
+        comm = exec_fn(f"cat /proc/{explicit_pid}/comm 2>/dev/null").strip()
+        if comm != "im.elf":
+            return None, f"PID {explicit_pid} is not im.elf (comm={comm!r}); nothing changed"
+        return explicit_pid, "im.elf"
+    out = exec_fn(
+        'for c in /proc/[0-9]*/comm; do [ "$(cat "$c" 2>/dev/null)" = im.elf ] && echo "${c#/proc/}"; done'
+    )
+    pids = []
+    for line in out.splitlines():
+        head = line.strip().split("/", 1)[0]
+        if head.isdigit():
+            pids.append(int(head))
+    if not pids:
+        return None, "im.elf process not found in /proc; nothing changed"
+    if len(pids) > 1:
+        return None, f"multiple im.elf PIDs found ({pids}); pass --pid explicitly"
+    return pids[0], "im.elf"
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--mod", required=True, type=Path)
     ap.add_argument("--core", type=Path, help="reload-capable core.bin to stage first (optional)")
+    ap.add_argument("--pid", type=int, default=None, help="explicit im.elf PID (default: auto-detect via /proc/*/comm)")
     ap.add_argument("--timeout", type=float, default=120.0)
     a = ap.parse_args()
     data = a.mod.read_bytes()
@@ -110,10 +133,15 @@ def main():
 
     with connect("extcmd") as d:
         R["uptime_before"] = ex(d, "cat /proc/uptime").strip()
-        R["comm"] = ex(d, f"cat /proc/{IM_PID}/comm").strip()
-        R["hooks_before"] = {f"{h['target']:#x}": d.memory(IM_PID, h["target"], h["size"]).hex() for h in smod["hooks"]}
-        if R["comm"] != "im.elf":
-            R["stopped"] = f"PID {IM_PID} is not im.elf; nothing changed"
+        im_pid, comm_or_err = resolve_im_pid(lambda cmd: ex(d, cmd), explicit_pid=a.pid)
+        R["im_pid"] = im_pid
+        R["comm"] = comm_or_err if im_pid is not None else ""
+        if im_pid is None:
+            R["stopped"] = comm_or_err
+        else:
+            R["hooks_before"] = {f"{h['target']:#x}": d.memory(im_pid, h["target"], h["size"]).hex() for h in smod["hooks"]}
+        if im_pid is None:
+            pass
         elif ex(d, "test -f /tmp_bt/mlv2/core.bin && echo CORE_PRESENT").strip() != "CORE_PRESENT":
             R["stopped"] = "no Mod Loader v2 core staged; install the loader first"
         else:
@@ -142,10 +170,10 @@ def main():
                 R["hooks_after"] = {}
                 ok = True
                 for h in smod["hooks"]:
-                    live = d.memory(IM_PID, h["target"], h["size"])
+                    live = d.memory(im_pid, h["target"], h["size"])
                     R["hooks_after"][f"{h['target']:#x}"] = live.hex()
                     ok &= live == hook_bytes(h, base)
-                code = b"".join(d.memory(IM_PID, base + o, min(4096, smod["code_size"] - o))
+                code = b"".join(d.memory(im_pid, base + o, min(4096, smod["code_size"] - o))
                                 for o in range(0, smod["code_size"], 4096))
                 R["hooks_point_to_new_copy"] = ok
                 R["resident_code_matches_file"] = code == smod["code"]

@@ -18,7 +18,7 @@ from tools.research.qemu_tcg_trace import (
     parse_proc_maps,
     symbolize_trace,
 )
-from tools.research.symbol_index import index_elf, open_db
+from tools.research.symbol_index import default_index_dir, index_elf, open_db
 from tools.research.toolchain import toolchain_config
 
 QEMU_VERSION = toolchain_config()["qemu"]["version"]
@@ -123,6 +123,17 @@ class QemuTcgTraceUnitTests(unittest.TestCase):
             events = symbolize_trace(jsonl, maps_path=maps_file, db_path=db_path)
             self.assertEqual(events[0]["pc_sym"], "viewUnified2.so!set_root+0x4")
             self.assertEqual(events[0]["lr_sym"], "viewUnified2.so!set_root")
+
+    def test_symbol_index_default_dir_per_platform(self):
+        from unittest.mock import patch
+        with patch.dict(os.environ, {}, clear=False):
+            os.environ.pop("A6400_SYMBOL_INDEX_DIR", None)
+            with patch("tools.research.symbol_index.sys.platform", "darwin"):
+                self.assertEqual(default_index_dir().parts[-3:], ("artifacts", "cache", "symbol-index"))
+            with patch("tools.research.symbol_index.sys.platform", "linux"):
+                self.assertEqual(default_index_dir().as_posix(), "/home/administrator/a6400-ghidra-index")
+            with patch.dict(os.environ, {"A6400_SYMBOL_INDEX_DIR": "/tmp/custom-idx"}):
+                self.assertEqual(default_index_dir().as_posix(), "/tmp/custom-idx")
 
 
 @unittest.skipUnless(NATIVE_TCG_AVAILABLE, "Requires WSL/Linux gcc and sony-a6400 QEMU build")

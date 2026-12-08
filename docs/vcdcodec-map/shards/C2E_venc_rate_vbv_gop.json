@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "shard": "C2E",
+  "title": "VENC rate, VBV and GOP parameter setters",
+  "phase": "C2",
+  "milestone": "IMOLA-2",
+  "owner": "unassigned",
+  "status": "DECOMPILED",
+  "scope": {
+    "anchors": 0,
+    "containers": 0,
+    "questions": 0
+  },
+  "items": {
+    "anchors": [],
+    "containers": [],
+    "questions": []
+  },
+  "coverage": {
+    "functions": {
+      "total": 277,
+      "unmapped": 0,
+      "located": 258,
+      "decompiled": 12,
+      "spec_ready": 7
+    },
+    "strings": {
+      "total": 36,
+      "unmapped": 3,
+      "located": 8,
+      "decompiled": 25,
+      "spec_ready": 0
+    }
+  },
+  "notes": [
+    "Seeded by E9566 (F01: VENC rate, VBV and GOP setters), which records instruction-level decodes and a documented string/symbol negative for the 5,445,340-byte vcd_firmware.bin.",
+    "DECOMPILED functions (written contract plus byte-range receipt in E9566): 0x80049ba4 rate apply, 0x80047a70 rate integrator, 0x8003c22c QP ladder lookup, 0x8007fd58 HRD init, 0x8007fedc HRD reset, 0x8007ff00 VBV debit, 0x8007ff6c VBV drain, 0x8007ffa4 VBV credit, 0x80070508 GOP apply, 0x80070b94 GOP forwarding, 0x8006ffac GOP parameter copy.",
+    "LOCATED only: 0x80080b38, whose caller contract (channel loop, 0x8007fd58 arguments, +0x6cc/+0xa98 tables) is recorded but whose full body is not decoded in E9566.",
+    "Open boundaries carried from E9566: rate vtable slots +0x24/+0x30/+0x38, the parameter +0x2f producer, HRD timebase/units, the shipped range of the +5 selector byte, the bit-25/bit-21 GOP payload formats, the 0x80053f70 call at 0x80049bf4, and the mixed MIPS32/MIPS64 question."
+  ]
+}

@@ -2,8 +2,9 @@
 # Every address below is verified against the extracted FW 4.04 binaries (`~/a7m3-404-bins/`)
 # and live `-M sony-a7m3` LIRO `pmemsave` dumps (`liro_dump_a.bin` / `liro_dump_b.bin`).
 #
-# Verified `u16[96]` EC (`ec_is_u16 = true`) plus live QEMU `pmemsave` PP8 (`pp_*`) and
-# double-buffered `cc_out*` PAs (E0839). Unverified `pa_to_va_va` and `cc_buf_idx_pa` stay 0 (fail-closed).
+# Verified `u16[96]` EC (`ec_is_u16 = true`), live QEMU `pmemsave` PP8 (`pp_*`) and
+# double-buffered `cc_out*` PAs (E0839), `pa_to_va_va` (`find_pa_to_va --unicorn`), and
+# `cc_buf_idx_pa` (`av-cam.bin` `0x63ae887c` stride `0x1144`, `buf0 0x043AB590` + live ping-pong, E0842).
 
 key = "a7m3_404"
 label = "ILCE-7M3 Ver.4.04"
@@ -30,7 +31,7 @@ render_end_resume_va = 0x063D2E0B
 ppf_submit_va = 0x06452100
 ppf_submit_orig_bytes = "2de9f04184b0054604af036b"
 ppf_submit_resume_va = 0x0645210D
-pa_to_va_va = 0
+pa_to_va_va = 0x06462761
 view_mgr_va = 0x070409F4
 id_gen_get_va = 0x05E5D18D
 
@@ -58,4 +59,4 @@ cc_out0_idx_pa = 0x043AB8A0
 cc_out0_copy2_pa = 0x043ABDCE
 cc_out1_idx_pa = 0x043AC9E4
 cc_out1_copy2_pa = 0x043ACF12
-cc_buf_idx_pa = 0
+cc_buf_idx_pa = 0x0468D498

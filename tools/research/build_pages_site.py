@@ -592,14 +592,25 @@ def collect_site_data(
 def _render_feature_card(ms: dict[str, Any], repo: str, show_state: bool) -> str:
     state = ms["state"]
     proof = html.escape(ms.get("proof", ""), quote=True)
+    flagship = bool(ms.get("flagship"))
+    author = ms.get("author")
+    flagship_cls = " feature-flagship" if flagship else ""
+    flagship_chip = '<span class="feature-chip chip-flagship">Flagship</span>' if flagship else ""
     chip = f'<span class="feature-chip chip-{state}">{FEATURE_STATES[state]}</span>' if show_state else ""
+    author_html = ""
+    if author:
+        author_esc = html.escape(str(author))
+        author_url = html.escape(f"https://github.com/{author}", quote=True)
+        author_html = f'<span class="feature-author">by <a href="{author_url}" target="_blank" rel="noopener">{author_esc}</a></span>'
     return (
-        f'<li class="feature feature-{state}">'
+        f'<li class="feature feature-{state}{flagship_cls}">'
         f'<h3>{html.escape(ms.get("label", ""))}</h3>'
         f'<p>{html.escape(ms.get("summary", ""))}</p>'
         f'<div class="feature-meta">'
         f'<span class="feature-bodies">{html.escape(ms.get("bodies", ""))}</span>'
+        f"{flagship_chip}"
         f"{chip}"
+        f"{author_html}"
         f'<a class="proof" href="{repo}/blob/main/{proof}" target="_blank" rel="noopener">Details</a>'
         f"</div></li>"
     )

@@ -1,0 +1,380 @@
+{
+  "schema_version": 1,
+  "shard": "X9R_residue",
+  "title": "Residue: remaining specialized and connectivity scenes",
+  "phase": 2,
+  "summary": "Specialized `0x7e` `.uxc` scenes not yet assigned to core boot, menu, or shooting/playback flows (e.g., remote camera control, Wi-Fi/BT/LAN setup, GPS/EPO, timecode, motion/waterproof).",
+  "owner": "unassigned",
+  "status": "UNMAPPED",
+  "questions": [
+    "Which residue `.uxc` scenes are active on ILCE-6400 vs shared CXD90045 platform leftovers?"
+  ],
+  "deliverable": "Each residue `.uxc` scene either assigned to a consumer shard or documented as inactive.",
+  "scope": {
+    "containers": 21,
+    "anchors": 0
+  },
+  "items": {
+    "containers": [
+      {
+        "name": "view24pMode.uxc",
+        "size": 748,
+        "sha256": "8997e97b1f09eabe976622f8fc782eaeda7dbb8a69a08502d077a949999671af",
+        "magic": "uxc\\x07",
+        "table_mode": 0,
+        "resource_file_id": "0x0090",
+        "entry_count": 1,
+        "valid_entries": 1,
+        "first_res_id": "0x7e120000",
+        "state": "UNMAPPED",
+        "evidence": [
+          "E0857",
+          "index:uxcscn_map"
+        ],
+        "note": "Outer header and offset table parsed; internal scene/widget payload unverified."
+      },
+      {
+        "name": "viewAccessPoint.uxc",
+        "size": 26392,
+        "sha256": "46ba0624dc4b7a814636b068400cd9c3e9e0748bb17b1c6074fc7cb222025d30",
+        "magic": "uxc\\x07",
+        "table_mode": 0,
+        "resource_file_id": "0x009f",
+        "entry_count": 47,
+        "valid_entries": 36,
+        "first_res_id": "0x7e13e000",
+        "state": "UNMAPPED",
+        "evidence": [
+          "E0857",
+          "index:uxcscn_map"
+        ],
+        "note": "Outer header and offset table parsed; internal scene/widget payload unverified."
+      },
+      {
+        "name": "viewAnimation360.uxc",
+        "size": 588,
+        "sha256": "4f700fb726c373620b2c98d7af26c3c6ec438e44fa3a108f7bb18048bff47d9f",
+        "magic": "uxc\\x07",
+        "table_mode": 0,
+        "resource_file_id": "0x00a8",
+        "entry_count": 2,
+        "valid_entries": 2,
+        "first_res_id": "0x7e150000",
+        "state": "UNMAPPED",
+        "evidence": [
+          "E0857",
+          "index:uxcscn_map"
+        ],
+        "note": "Outer header and offset table parsed; internal scene/widget payload unverified."
+      },
+      {
+        "name": "viewBluetoothPairing.uxc",
+        "size": 6284,
+        "sha256": "d546e49070db6c7dc8b9e67778ac4302bb1cbab68086ab16c57515381055dd9b",
+        "magic": "uxc\\x07",
+        "table_mode": 0,
+        "resource_file_id": "0x00c0",
+        "entry_count": 7,
+        "valid_entries": 7,
+        "first_res_id": "0x7e180000",
+        "state": "UNMAPPED",
+        "evidence": [
+          "E0857",
+          "index:uxcscn_map"
+        ],
+        "note": "Outer header and offset table parsed; internal scene/widget payload unverified."
+      },
+      {
+        "name": "viewEpo.uxc",
+        "size": 2620,
+        "sha256": "63fbdfa0405bb92623588b2446ddeb17ee316a0b040452ffbf9d628b8d9976c6",
+        "magic": "uxc\\x07",
+        "table_mode": 0,
+        "resource_file_id": "0x002a",
+        "entry_count": 4,
+        "valid_entries": 4,
+        "first_res_id": "0x7e054000",
+        "state": "UNMAPPED",
+        "evidence": [
+          "E0857",
+          "index:uxcscn_map"
+        ],
+        "note": "Outer header and offset table parsed; internal scene/widget payload unverified."
+      },
+      {
+        "name": "viewGenLockSyncScreen.uxc",
+        "size": 376,
+        "sha256": "22bb35c82b5dfcbcc1f4b0d0ddb3ad92c82983a0d86f50b8b514d08dcaecd5f7",
+        "magic": "uxc\\x07",
+        "table_mode": 0,
+        "resource_file_id": "0x00d3",
+        "entry_count": 1,
+        "valid_entries": 1,
+        "first_res_id": "0x7e1a6000",
+        "state": "UNMAPPED",
+        "evidence": [
+          "E0857",
+          "index:uxcscn_map"
+        ],
+        "note": "Outer header and offset table parsed; internal scene/widget payload unverified."
+      },
+      {
+        "name": "viewGpsInfo.uxc",
+        "size": 5380,
+        "sha256": "bd40b417dfa0c36b1feb1536a6a9854f6605049166db2c5b7ad2b2983e6925a9",
+        "magic": "uxc\\x07",
+        "table_mode": 0,
+        "resource_file_id": "0x005e",
+        "entry_count": 1,
+        "valid_entries": 1,
+        "first_res_id": "0x7e0bc000",
+        "state": "UNMAPPED",
+        "evidence": [
+          "E0857",
+          "index:uxcscn_map"
+        ],
+        "note": "Outer header and offset table parsed; internal scene/widget payload unverified."
+      },
+      {
+        "name": "viewGpsTracker.uxc",
+        "size": 4344,
+        "sha256": "171fe41588a813946bd7cb6bb7fb2a7c4bfc2def2b57e979fec9a86c6168731f",
+        "magic": "uxc\\x07",
+        "table_mode": 0,
+        "resource_file_id": "0x00a7",
+        "entry_count": 21,
+        "valid_entries": 6,
+        "first_res_id": "0x7e14e00e",
+        "state": "UNMAPPED",
+        "evidence": [
+          "E0857",
+          "index:uxcscn_map"
+        ],
+        "note": "Outer header and offset table parsed; internal scene/widget payload unverified."
+      },
+      {
+        "name": "viewIroiroCon.uxc",
+        "size": 25596,
+        "sha256": "8cff64a79020458c48ee8f06937afcb4eebb3616ab36ae317477c5fd85bb96cc",
+        "magic": "uxc\\x07",
+        "table_mode": 0,
+        "resource_file_id": "0x006d",
+        "entry_count": 51,
+        "valid_entries": 29,
+        "first_res_id": "0x7e0da000",
+        "state": "UNMAPPED",
+        "evidence": [
+          "E0857",
+          "index:uxcscn_map"
+        ],
+        "note": "Outer header and offset table parsed; internal scene/widget payload unverified."
+      },
+      {
+        "name": "viewMotionAdjustment.uxc",
+        "size": 1512,
+        "sha256": "5176ff0fea46b2d37dfc2367bd00b5a7c4ae4ae82dcf643122cefa3ebbe45d5b",
+        "magic": "uxc\\x07",
+        "table_mode": 0,
+        "resource_file_id": "0x00aa",
+        "entry_count": 6,
+        "valid_entries": 2,
+        "first_res_id": "0x7e154004",
+        "state": "UNMAPPED",
+        "evidence": [
+          "E0857",
+          "index:uxcscn_map"
+        ],
+        "note": "Outer header and offset table parsed; internal scene/widget payload unverified."
+      },
+      {
+        "name": "viewMotionVideo.uxc",
+        "size": 3528,
+        "sha256": "308481143f024cf4cc2ac8a63d291aa61ebcb6c58e9932a61bb4641826a0e61e",
+        "magic": "uxc\\x07",
+        "table_mode": 0,
+        "resource_file_id": "0x00a9",
+        "entry_count": 5,
+        "valid_entries": 5,
+        "first_res_id": "0x7e152000",
+        "state": "UNMAPPED",
+        "evidence": [
+          "E0857",
+          "index:uxcscn_map"
+        ],
+        "note": "Outer header and offset table parsed; internal scene/widget payload unverified."
+      },
+      {
+        "name": "viewMultiConnectionClient.uxc",
+        "size": 1548,
+        "sha256": "75a59ffdd5d88f192335fe27fa0a7d744545698db98fe6e8aaa60439b9771fbd",
+        "magic": "uxc\\x07",
+        "table_mode": 0,
+        "resource_file_id": "0x0047",
+        "entry_count": 4,
+        "valid_entries": 2,
+        "first_res_id": "0x7e08e001",
+        "state": "UNMAPPED",
+        "evidence": [
+          "E0857",
+          "index:uxcscn_map"
+        ],
+        "note": "Outer header and offset table parsed; internal scene/widget payload unverified."
+      },
+      {
+        "name": "viewRemoteCameraControl.uxc",
+        "size": 13300,
+        "sha256": "65dbe86762be59fb6c70dc445a8ecd54e374e549ecff696a2382b698b7d882a4",
+        "magic": "uxc\\x07",
+        "table_mode": 0,
+        "resource_file_id": "0x00a2",
+        "entry_count": 61,
+        "valid_entries": 18,
+        "first_res_id": "0x7e144023",
+        "state": "UNMAPPED",
+        "evidence": [
+          "E0857",
+          "index:uxcscn_map"
+        ],
+        "note": "Outer header and offset table parsed; internal scene/widget payload unverified."
+      },
+      {
+        "name": "viewRemoteCameraControlMulti.uxc",
+        "size": 13724,
+        "sha256": "966abfee77ccdffb5940112bac9d8751a86c4dd7236960992dde76386b950c9a",
+        "magic": "uxc\\x07",
+        "table_mode": 0,
+        "resource_file_id": "0x0050",
+        "entry_count": 18,
+        "valid_entries": 18,
+        "first_res_id": "0x7e0a0000",
+        "state": "UNMAPPED",
+        "evidence": [
+          "E0857",
+          "index:uxcscn_map"
+        ],
+        "note": "Outer header and offset table parsed; internal scene/widget payload unverified."
+      },
+      {
+        "name": "viewTcPreset.uxc",
+        "size": 936,
+        "sha256": "bc9369e979de6aad93d8f729db36d3720ea4fb8d9c6617ed152392c1e0096254",
+        "magic": "uxc\\x07",
+        "table_mode": 0,
+        "resource_file_id": "0x00b0",
+        "entry_count": 1,
+        "valid_entries": 1,
+        "first_res_id": "0x7e160000",
+        "state": "UNMAPPED",
+        "evidence": [
+          "E0857",
+          "index:uxcscn_map"
+        ],
+        "note": "Outer header and offset table parsed; internal scene/widget payload unverified."
+      },
+      {
+        "name": "viewTcUbReset.uxc",
+        "size": 196,
+        "sha256": "aeb06afbd2dfa36ec5a35fb942801f14ab43870b918e6dffc5755c006cc37721",
+        "magic": "uxc\\x07",
+        "table_mode": 0,
+        "resource_file_id": "0x00c1",
+        "entry_count": 1,
+        "valid_entries": 1,
+        "first_res_id": "0x7e182000",
+        "state": "UNMAPPED",
+        "evidence": [
+          "E0857",
+          "index:uxcscn_map"
+        ],
+        "note": "Outer header and offset table parsed; internal scene/widget payload unverified."
+      },
+      {
+        "name": "viewUbPreset.uxc",
+        "size": 644,
+        "sha256": "ef204c612a6f10e4b5903f37beb1f83fae5a94afe5cdca1887c5ad07c5268e9f",
+        "magic": "uxc\\x07",
+        "table_mode": 0,
+        "resource_file_id": "0x00b1",
+        "entry_count": 1,
+        "valid_entries": 1,
+        "first_res_id": "0x7e162000",
+        "state": "UNMAPPED",
+        "evidence": [
+          "E0857",
+          "index:uxcscn_map"
+        ],
+        "note": "Outer header and offset table parsed; internal scene/widget payload unverified."
+      },
+      {
+        "name": "viewWaterProof.uxc",
+        "size": 1256,
+        "sha256": "132d46b18892ce13f42848e2e7b1f56ebf068306f9fd78e902e653475b27d695",
+        "magic": "uxc\\x07",
+        "table_mode": 0,
+        "resource_file_id": "0x00a6",
+        "entry_count": 2,
+        "valid_entries": 2,
+        "first_res_id": "0x7e14c000",
+        "state": "UNMAPPED",
+        "evidence": [
+          "E0857",
+          "index:uxcscn_map"
+        ],
+        "note": "Outer header and offset table parsed; internal scene/widget payload unverified."
+      },
+      {
+        "name": "viewWiredLanSetting.uxc",
+        "size": 5448,
+        "sha256": "4dbbbd4a1a49cb4ca3b04667c07413d03307571e96ac978a01ce7020ec7ac755",
+        "magic": "uxc\\x07",
+        "table_mode": 0,
+        "resource_file_id": "0x00c5",
+        "entry_count": 8,
+        "valid_entries": 6,
+        "first_res_id": "0x7e18a000",
+        "state": "UNMAPPED",
+        "evidence": [
+          "E0857",
+          "index:uxcscn_map"
+        ],
+        "note": "Outer header and offset table parsed; internal scene/widget payload unverified."
+      },
+      {
+        "name": "viewWlanTest.uxc",
+        "size": 1968,
+        "sha256": "2804a8e665b175d8e2aa357c685b3bc91770f63c6057331f0cb57ef7809ec471",
+        "magic": "uxc\\x07",
+        "table_mode": 0,
+        "resource_file_id": "0x00a0",
+        "entry_count": 2,
+        "valid_entries": 1,
+        "first_res_id": "0x7e140001",
+        "state": "UNMAPPED",
+        "evidence": [
+          "E0857",
+          "index:uxcscn_map"
+        ],
+        "note": "Outer header and offset table parsed; internal scene/widget payload unverified."
+      },
+      {
+        "name": "viewWpsMultiAp.uxc",
+        "size": 4040,
+        "sha256": "99fe6f7df3ace2920d4b249d9969650c4bed8bec3bfae56875fda874a59c838a",
+        "magic": "uxc\\x07",
+        "table_mode": 0,
+        "resource_file_id": "0x0028",
+        "entry_count": 11,
+        "valid_entries": 6,
+        "first_res_id": "0x7e050002",
+        "state": "UNMAPPED",
+        "evidence": [
+          "E0857",
+          "index:uxcscn_map"
+        ],
+        "note": "Outer header and offset table parsed; internal scene/widget payload unverified."
+      }
+    ],
+    "anchors": []
+  },
+  "notes": []
+}
