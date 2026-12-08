@@ -16,6 +16,7 @@ records = [
   "E2874",
   "E2875",
   "E2876",
+  "E2877",
   "E0505",
   "E2870",
   "E1788",
@@ -6568,3 +6569,9 @@ entities = ["img.recording-paths"]
 status = "verified-offline"
 text = "Five recording-side call sites locate three FF4 segment-index imports. The search callers use record+4 and separate status from the output pointer. Six original-code runs after the subsegment count call at 0x7fdbf6 distinguish unsigned less, equal and greater outcomes and a nonzero status exit. The on-disk box fields and recording selection remain open."
 evidence = ["E2876"]
+[[claim]]
+id = "C8165"
+entities = ["img.recording-paths"]
+status = "verified-offline"
+text = "Three FF4 playback segment-index imports have four direct call sites. The entry caller rejects index zero before its search and admits a nonzero index up to the unsigned halfword at result+0x38. Six original-code runs from the upper-bound check verify the equality and out-of-range cases, including 65535 and 65536. The serialized entry layout remains open."
+evidence = ["E2877"]
