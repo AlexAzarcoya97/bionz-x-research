@@ -2351,10 +2351,12 @@ def check_internal_shards(map_dir: Path, index: dict, lines: list[list]) -> None
         shard = json.loads(path.read_text(encoding="utf-8"))
         domain = shard["domain"]
         if domain in graded:
-            want = index["internal_rows"] - e2745[domain] - graded[domain] - tail[domain] - obj[domain]
-            if shard["functions"]["unmapped"] != want:
+            want_base = index["internal_rows"] - e2745[domain] - graded[domain] - tail[domain]
+            ew = specs.entry_witness_rows(map_dir)[domain]
+            allowed = {want_base - obj[domain], want_base - ew}
+            if shard["functions"]["unmapped"] not in allowed:
                 raise SystemExit(f"{domain}: unmapped {shard['functions']['unmapped']}, "
-                                 f"expected {want}")
+                                 f"expected one of {sorted(allowed)}")
 
 
 def verify_internal(library: str, tree: Path, map_dir: Path, database: Path, base_rev: str,

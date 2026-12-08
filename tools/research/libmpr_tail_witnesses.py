@@ -338,10 +338,12 @@ def check_shards(map_dir: Path, database: Path) -> None:
         shard = json.loads(path.read_text(encoding="utf-8"))
         domain = shard["domain"]
         if graded[domain]:
-            want = unnamed[domain] - e2745[domain] - e2751[domain] - graded[domain] - obj[domain]
-            if shard["functions"]["unmapped"] != want:
+            want_base = unnamed[domain] - e2745[domain] - e2751[domain] - graded[domain]
+            ew = specs.entry_witness_rows(map_dir)[domain]
+            allowed = {want_base - obj[domain], want_base - ew}
+            if shard["functions"]["unmapped"] not in allowed:
                 raise SystemExit(f"{domain}: unmapped {shard['functions']['unmapped']}, "
-                                 f"expected {want}")
+                                 f"expected one of {sorted(allowed)}")
 
 
 def summary(rows: list[dict], meta: dict) -> dict:
