@@ -3840,6 +3840,24 @@
       ],
       "inactive_claims": []
     },
+    "img.mpr-muxer-input-imports": {
+      "area": "imaging-pipeline",
+      "name": "libmpr M2D muxer input-plug imports",
+      "kind": "process",
+      "address": null,
+      "aliases": [
+        "DvdMultiplexFilter",
+        "DvAviMultiplexFilter",
+        "DvdIpicMultiplexFilter",
+        "ConnectVINFOInputPlug",
+        "ConnectAINFOInputPlug"
+      ],
+      "anchor": "imaging-pipeline.md#img-mpr-muxer-input-imports",
+      "active_claims": [
+        "C8159"
+      ],
+      "inactive_claims": []
+    },
     "tool.unicorn-machine": {
       "area": "l2-kernel-boot",
       "name": "UnicornMachine (L2 full-system executor)",
@@ -36841,6 +36859,15 @@
         "status": "verified-offline"
       }
     ],
+    "E2871": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C8159",
+        "file": "2871-libmpr-m2d-muxer-input-imports.md",
+        "status": "verified-offline"
+      }
+    ],
     "E3000": [
       {
         "area": "qemu-a6400",
@@ -59076,6 +59103,9 @@
       "qemu-a6400"
     ],
     "2870-avcam-scanless-zpd-af-gates-and-config-mutability.md": [
+      "imaging-pipeline"
+    ],
+    "2871-libmpr-m2d-muxer-input-imports.md": [
       "imaging-pipeline"
     ],
     "3000-avcam-dma-coherency-abi-closure.md": [
