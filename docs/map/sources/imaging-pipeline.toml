@@ -15,6 +15,7 @@ records = [
   "E2873",
   "E2874",
   "E2875",
+  "E2876",
   "E0505",
   "E2870",
   "E1788",
@@ -6561,3 +6562,9 @@ entities = ["img.recording-paths"]
 status = "verified-offline"
 text = "Six FF4 recording-side ssix count and search imports have ten Thumb BLX sites. Six count-window runs verify the conditional output stores at three list levels. Three runs after the subsegment lookup distinguish a missing record, a nonzero status and a range lookup with index 1. The imports are LOCATED and the on-disk layout remains open."
 evidence = ["E2875"]
+[[claim]]
+id = "C8164"
+entities = ["img.recording-paths"]
+status = "verified-offline"
+text = "Five recording-side call sites locate three FF4 segment-index imports. The search callers use record+4 and separate status from the output pointer. Six original-code runs after the subsegment count call at 0x7fdbf6 distinguish unsigned less, equal and greater outcomes and a nonzero status exit. The on-disk box fields and recording selection remain open."
+evidence = ["E2876"]
