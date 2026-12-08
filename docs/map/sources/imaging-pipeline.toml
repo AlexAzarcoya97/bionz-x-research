@@ -11,6 +11,7 @@ evidence_span = "see record index"
 reviewed = "2026-12-01"
 records = [
   "E2871",
+  "E2872",
   "E0505",
   "E2870",
   "E1788",
@@ -6526,3 +6527,16 @@ entities = ["img.mpr-muxer-input-imports"]
 status = "verified-offline"
 text = "The pinned a6400 2.00 libmpr.so has five undefined DVD/DV AVI/I-picture input-plug symbols with R_ARM_JUMP_SLOT relocations. ARM PLT decoding locates their GOT slots; Thumb scanning yields 11 BLX candidates across six indexed ranges, also aligned under forward decoding. No defined exact-name provider occurs in the 342 dynamic-symbol ELF files under the unpacked dev tree. This is static linkage evidence, not caller reachability or an XAVC S geometry contract; all five M2D imports are LOCATED."
 evidence = ["E2871"]
+id = "img.mpr-metadata-imports"
+kind = "process"
+name = "libmpr M2E playback and MXF metadata imports"
+aliases = ["metaCtrlKlvPacketCheckClipTransit", "metaCtrlKlvPacketCheckRecStartMark", "metaRelatedToSet", "metaSetFirstPlayBackStreamNumberOfTake", "metaTakeUmidRefGet", "MbpAccessRecExternalInfo"]
+related = ["img.opengate-user-space-gates"]
+summary = "Five located metadata imports with playback/MXF callers and two bounded UMID argument-load replays; providers and XML geometry remain open."
+
+[[claim]]
+id = "C8160"
+entities = ["img.mpr-metadata-imports"]
+status = "verified-offline"
+text = "Five M2E metadata imports have six Thumb BLX sites: three in PlaybackManager::updateMetaInfo, one in MxfMovieWriterFilter::MbpAccessRecExternalInfo and two internal UMID-reference callers. Packet checks share a frame output word at +0x408f8 and a 0x108 record stride; the MXF call stages a 0x24-byte record. Four hook-free original-code runs confirm the two UMID callers load input+0xaea8/+0xaeac and stop before the unresolved PLT at 0x192378. No provider occurs in 342 unpacked ELF dynamic symbol tables; all five imports are LOCATED, with no XML geometry or completed import execution claimed."
+evidence = ["E2872"]
