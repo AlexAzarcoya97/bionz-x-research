@@ -4396,7 +4396,15 @@
         "MPR33",
         "MPR34",
         "MPR35",
-        "MPR41"
+        "MPR41",
+        "MPR42",
+        "MPR43",
+        "MPR44",
+        "MPR45",
+        "MPR46",
+        "MPR47",
+        "MPR48",
+        "MPR49"
       ],
       "inactive_claims": [
         "MPR36",
@@ -4486,7 +4494,8 @@
         "MPR19",
         "MPR26",
         "MPR30",
-        "MPR32"
+        "MPR32",
+        "MPR50"
       ],
       "inactive_claims": []
     },
@@ -37228,6 +37237,103 @@
         "status": "verified-offline"
       }
     ],
+    "E2882": [
+      {
+        "area": "libmpr",
+        "kind": "claim",
+        "id": "MPR25",
+        "file": "2882-libmpr-codec-selector-replay.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2883": [
+      {
+        "area": "libmpr",
+        "kind": "claim",
+        "id": "MPR42",
+        "file": "2883-libmpr-mxf-ifo-format-properties.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2884": [
+      {
+        "area": "libmpr",
+        "kind": "claim",
+        "id": "MPR43",
+        "file": "2884-mprif-rec-target-handoff.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2885": [
+      {
+        "area": "libmpr",
+        "kind": "claim",
+        "id": "MPR44",
+        "file": "2885-mprfileif-write-seek-dispatch.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2886": [
+      {
+        "area": "libmpr",
+        "kind": "claim",
+        "id": "MPR45",
+        "file": "2886-movieplayer-command-dispatch.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2887": [
+      {
+        "area": "libmpr",
+        "kind": "claim",
+        "id": "MPR46",
+        "file": "2887-mprif-api-log-headers.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2888": [
+      {
+        "area": "libmpr",
+        "kind": "claim",
+        "id": "MPR47",
+        "file": "2888-avimmgrif-structure-timecode-results.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2889": [
+      {
+        "area": "libmpr",
+        "kind": "claim",
+        "id": "MPR48",
+        "file": "2889-ifo-tv-system-fields.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2890": [
+      {
+        "area": "libmpr",
+        "kind": "claim",
+        "id": "MPR49",
+        "file": "2890-mprmon-display-enum-bounds.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2891": [
+      {
+        "area": "libmpr",
+        "kind": "claim",
+        "id": "MPR13",
+        "file": "2891-avc1-ifo-field-direction.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "libmpr",
+        "kind": "claim",
+        "id": "MPR50",
+        "file": "2891-avc1-ifo-field-direction.md",
+        "status": "verified-offline"
+      }
+    ],
     "E3000": [
       {
         "area": "qemu-a6400",
@@ -59676,6 +59782,36 @@
       "imaging-pipeline"
     ],
     "2881-libmpr-tkhd-dimension-offsets.md": [
+      "libmpr"
+    ],
+    "2882-libmpr-codec-selector-replay.md": [
+      "libmpr"
+    ],
+    "2883-libmpr-mxf-ifo-format-properties.md": [
+      "libmpr"
+    ],
+    "2884-mprif-rec-target-handoff.md": [
+      "libmpr"
+    ],
+    "2885-mprfileif-write-seek-dispatch.md": [
+      "libmpr"
+    ],
+    "2886-movieplayer-command-dispatch.md": [
+      "libmpr"
+    ],
+    "2887-mprif-api-log-headers.md": [
+      "libmpr"
+    ],
+    "2888-avimmgrif-structure-timecode-results.md": [
+      "libmpr"
+    ],
+    "2889-ifo-tv-system-fields.md": [
+      "libmpr"
+    ],
+    "2890-mprmon-display-enum-bounds.md": [
+      "libmpr"
+    ],
+    "2891-avc1-ifo-field-direction.md": [
       "libmpr"
     ],
     "3000-avcam-dma-coherency-abi-closure.md": [

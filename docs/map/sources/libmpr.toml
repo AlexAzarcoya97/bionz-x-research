@@ -302,10 +302,8 @@ evidence = ["E0803"]
 id = "MPR13"
 entities = ["libmpr.camera-build", "libmpr.m2b", "libmpr.tkhd-serializer"]
 status = "verified-offline"
-text = "All seven tkhd (0x746b6864) literal sites in libmpr.so are located and cross-translated from the updater to the captured build (-0xF480): the box builder +0x837238 (+0x827DB8) calls +0x836FA4 (+0x827B24), which copies the 0x60-byte descriptor body, writes 16.16 width from [r5+0x5C] and height from [r5+0x60] big-endian at matrix +0x24 and +0x28 (payload +0x4C/+0x50 in version 0, +0x58/+0x5C in version 1 on the updater), and has the unique 16-byte PIC prologue 2de9f04fb7b004af4ff000084ff00009. Unicorn execution of both builds with synthetic descriptors emits the 84-byte (0x54) payload with tails 0654000004380000 for 1620x1080 and 0ca8000008700000 for 3240x2160; the cross-translated callers are 0x7F9580 to 0x7EA100 and 0x83069C to 0x82121C, and the companion avc1 writer is 0x83FAF4 to 0x830674."
-evidence = ["E0813:a6400", "E0814", "E2881"]
-text = "All seven tkhd (0x746b6864) literal sites in libmpr.so are located and cross-translated from the updater to the captured build (-0xF480): the box builder +0x837238 (+0x827DB8) calls +0x836FA4 (+0x827B24), which copies the 0x60-byte payload, writes 16.16 width from [r5+0x5C] and height from [r5+0x60] big-endian at payload +0x24 and +0x28, and has the unique 16-byte PIC prologue 2de9f04fb7b004af4ff000084ff00009. Unicorn execution of both builds with synthetic descriptors emits the 84-byte (0x54) payload with tails 0654000004380000 for 1620x1080 and 0ca8000008700000 for 3240x2160; the cross-translated callers are 0x7F9580 to 0x7EA100 and 0x83069C to 0x82121C, and 0x83FAF4 translates to 0x830674. E2891 identifies an avc1 comparison and metadata-property stores at the updater site. Sample-entry serialization at this site is unverified."
-evidence = ["E0813:a6400", "E0814", "E2891"]
+text = "All seven tkhd (0x746b6864) literal sites in libmpr.so are located and cross-translated from the updater to the captured build (-0xF480): the box builder +0x837238 (+0x827DB8) calls +0x836FA4 (+0x827B24), which copies the 0x60-byte descriptor body, writes 16.16 width from [r5+0x5C] and height from [r5+0x60] big-endian at matrix +0x24 and +0x28 (payload +0x4C/+0x50 in version 0, +0x58/+0x5C in version 1 on the updater), and has the unique 16-byte PIC prologue 2de9f04fb7b004af4ff000084ff00009. Unicorn execution of both builds with synthetic descriptors emits the 84-byte (0x54) payload with tails 0654000004380000 for 1620x1080 and 0ca8000008700000 for 3240x2160; the cross-translated callers are 0x7F9580 to 0x7EA100 and 0x83069C to 0x82121C, and 0x83FAF4 translates to 0x830674. E2891 identifies an avc1 comparison and metadata-property stores at the updater site; sample-entry serialization at this site is unverified."
+evidence = ["E0813:a6400", "E0814", "E2881", "E2891"]
 
 [[claim]]
 id = "MPR14"
@@ -569,41 +567,57 @@ entities = ["libmpr.so"]
 status = "verified-offline"
 text = "Three mxfIfo_CommonSequence converters write 32-bit aspect, video codec and depth properties on the ILCE-6400 updater. CnvAspectRatioMBtoMPR maps inputs 0..8 to 0,3,4,5,6,7,8,1,9 and larger unsigned values to 10. CnvVideoCodecMBtoMPR maps clip formats 13 and 14 to codec 14 while CnvVideoDepthMBtoMPR distinguishes them as depth 1 and 2. Unicorn verified the output stores for 259 selectors per export."
 evidence = ["E2883"]
+
+[[claim]]
 id = "MPR43"
 entities = ["libmpr.so"]
 status = "verified-offline"
 text = "MprIf::RecStart forwards the target pointer and count to 0x552CB4. Both RecStop overloads forward them to 0x552B98. The two-argument stop sets r3 to zero at 0x8A12B4, while the three-argument stop restores the caller's boolean from r8 at 0x8A1272."
 evidence = ["E2884"]
+
+[[claim]]
 id = "MPR44"
 entities = ["libmpr.so"]
 status = "verified-offline"
 text = "MprFileIfCore::Write and WriteAndFlush use vtable slots +0x2F8 and +0x2FC respectively. Both zero the 32-bit result count before resolving the file handle through 0x881030. Seek clears the 64-bit result position and dispatches through slot +0x2C0."
 evidence = ["E2885"]
+
+[[claim]]
 id = "MPR45"
 entities = ["libmpr.so"]
 status = "verified-offline"
 text = "MoviePlayer::PbStart, ChangePbSpeed and ChangePbPosition call slots +0x20, +0x2C and +0x24 on the object at this+0x30. After those calls return, the wrappers pass selectors 0x102, 0x104 and 0x106 respectively to 0x374AA8 with the MoviePlayer object and two zero arguments."
 evidence = ["E2886"]
+
+[[claim]]
 id = "MPR50"
 entities = ["libmpr.m2b"]
 status = "verified-offline"
 text = "At updater 0x83FAF4, previously labeled an avc1 writer in MPR13, the inspected branch compares an incoming FourCC to avc1. It writes the enum 3 on a match or 2 otherwise to output-record offset +4. It copies two host-order words from frame+0x10/+0x14 to output+0x2C/+0x34. This branch classifies an input property; it does not encode an MP4 sample-entry header."
 evidence = ["E2891"]
+
+[[claim]]
 id = "MPR46"
 entities = ["libmpr.so"]
 status = "verified-offline"
 text = "MprIfLog classifies an unsigned API identifier against 0x41000000 for AsyncApiCall and 0x20000000 for SyncApiCall. Below the threshold the first output register is 0xE1, otherwise 0xE2. Both retain only the low byte of the identifier in the packed header."
 evidence = ["E2887"]
+
+[[claim]]
 id = "MPR47"
 entities = ["libmpr.so"]
 status = "verified-offline"
 text = "AviMMgrIf::CreateAppStructure, CheckAppStructureExist and GetLastTimeCode call 0x7728DC, 0x772700 and 0x76F1A4 respectively with the object at this+0x2C. Each forwards the resulting r0 in r2 to 0x785664 and returns that helper's result."
 evidence = ["E2888"]
+
+[[claim]]
 id = "MPR48"
 entities = ["libmpr.so"]
 status = "verified-offline"
 text = "The AVCHD and M2PS UpdateParams functions clear the byte at this+0x18 and call 0x33F554 with this+0x18, the incoming character pointer, and 12. Both store 1 at this+0x25 when the incoming TV system equals 1, and 0 otherwise."
 evidence = ["E2889"]
+
+[[claim]]
 id = "MPR49"
 entities = ["libmpr.so"]
 status = "verified-offline"
