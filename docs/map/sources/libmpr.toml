@@ -13,6 +13,7 @@ note = "E2756 (libmpr/libObj [TAG] data tables, upstream PR #1267) is excluded f
 records = [
   "E2884",
   "E2885",
+  "E2886",
   "E0795:a6400-libmpr",
   "E0803",
   "E0813:a6400",
@@ -571,3 +572,8 @@ entities = ["libmpr.so"]
 status = "verified-offline"
 text = "MprFileIfCore::Write and WriteAndFlush use vtable slots +0x2F8 and +0x2FC respectively. Both zero the 32-bit result count before resolving the file handle through 0x881030. Seek clears the 64-bit result position and dispatches through slot +0x2C0."
 evidence = ["E2885"]
+id = "MPR45"
+entities = ["libmpr.so"]
+status = "verified-offline"
+text = "MoviePlayer::PbStart, ChangePbSpeed and ChangePbPosition call slots +0x20, +0x2C and +0x24 on the object at this+0x30. After those calls return, the wrappers pass selectors 0x102, 0x104 and 0x106 respectively to 0x374AA8 with the MoviePlayer object and two zero arguments."
+evidence = ["E2886"]
