@@ -17,6 +17,7 @@ records = [
   "E2875",
   "E2876",
   "E2877",
+  "E2878",
   "E0505",
   "E2870",
   "E1788",
@@ -6575,3 +6576,9 @@ entities = ["img.recording-paths"]
 status = "verified-offline"
 text = "Three FF4 playback segment-index imports have four direct call sites. The entry caller rejects index zero before its search and admits a nonzero index up to the unsigned halfword at result+0x38. Six original-code runs from the upper-bound check verify the equality and out-of-range cases, including 65535 and 65536. The serialized entry layout remains open."
 evidence = ["E2877"]
+[[claim]]
+id = "C8166"
+entities = ["img.recording-paths"]
+status = "verified-offline"
+text = "Three M1C FF4 box write imports have direct callers for moov, sidx and ssix. Nine original caller-window runs distinguish setup failure, an eight-byte output copy and the transfer to each writer PLT. The moov caller tests r11 and the index callers test r8 after successful setup. Provider semantics and serialized dimensions remain open."
+evidence = ["E2878"]
