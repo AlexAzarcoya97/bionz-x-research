@@ -12,6 +12,7 @@ reviewed = "2026-12-01"
 records = [
   "E2871",
   "E2872",
+  "E2873",
   "E0505",
   "E2870",
   "E1788",
@@ -6540,3 +6541,9 @@ entities = ["img.mpr-metadata-imports"]
 status = "verified-offline"
 text = "Five M2E metadata imports have six Thumb BLX sites: three in PlaybackManager::updateMetaInfo, one in MxfMovieWriterFilter::MbpAccessRecExternalInfo and two internal UMID-reference callers. Packet checks share a frame output word at +0x408f8 and a 0x108 record stride; the MXF call stages a 0x24-byte record. Four hook-free original-code runs confirm the two UMID callers load input+0xaea8/+0xaeac and stop before the unresolved PLT at 0x192378. No provider occurs in 342 unpacked ELF dynamic symbol tables; all five imports are LOCATED, with no XML geometry or completed import execution claimed."
 evidence = ["E2872"]
+[[claim]]
+id = "C8161"
+entities = ["img.recording-paths"]
+status = "verified-offline"
+text = "Three mxfIfo_CommonSequence timestamp imports have one direct caller each. Six original caller-window runs reach the corresponding ARM PLT entries with a receiver loaded at +4. The setContCreateTime window supplies seven 32-bit words, three in registers and four on the stack. The timestamp units and downstream MXF layout remain open."
+evidence = ["E2873"]
