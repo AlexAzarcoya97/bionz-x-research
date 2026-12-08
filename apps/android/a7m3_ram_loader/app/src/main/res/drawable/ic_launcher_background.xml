@@ -1,32 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Launcher background: brushed steel (top) over black leatherette (bottom) with a stitch line. -->
+<!-- Launcher icon background: the app's dark field with a soft orange glow behind the lens. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:aapt="http://schemas.android.com/aapt"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <path android:fillColor="#141517" android:pathData="M0,0h108v108h-108z" />
-    <!-- leather pebbles -->
-    <path android:fillColor="#0A0B0C"
-        android:pathData="M10,70m-1.4,0a1.4,1.4 0,1 1,2.8 0a1.4,1.4 0,1 1,-2.8 0M22,82m-1.2,0a1.2,1.2 0,1 1,2.4 0a1.2,1.2 0,1 1,-2.4 0M84,74m-1.5,0a1.5,1.5 0,1 1,3 0a1.5,1.5 0,1 1,-3 0M96,90m-1.2,0a1.2,1.2 0,1 1,2.4 0a1.2,1.2 0,1 1,-2.4 0M16,96m-1.3,0a1.3,1.3 0,1 1,2.6 0a1.3,1.3 0,1 1,-2.6 0M90,100m-1.1,0a1.1,1.1 0,1 1,2.2 0a1.1,1.1 0,1 1,-2.2 0" />
-    <!-- steel plate -->
-    <path android:pathData="M0,0h108v34h-108z">
-        <aapt:attr name="android:fillColor">
-            <gradient android:type="linear" android:startX="0" android:startY="0" android:endX="0" android:endY="34">
-                <item android:offset="0" android:color="#FFD8DCE0" />
-                <item android:offset="0.6" android:color="#FF8E959E" />
-                <item android:offset="1" android:color="#FFB5BBC2" />
-            </gradient>
-        </aapt:attr>
-    </path>
-    <!-- brushing -->
-    <path android:strokeColor="#33FFFFFF" android:strokeWidth="0.4"
-        android:pathData="M0,6h108M0,11h80M20,15h88M0,20h108M10,25h70M0,29h108" />
-    <path android:strokeColor="#22000000" android:strokeWidth="0.4"
-        android:pathData="M0,8h90M14,13h94M0,18h70M30,23h78M0,27h108" />
-    <path android:fillColor="#99000000" android:pathData="M0,34h108v1.6h-108z" />
-    <!-- stitching -->
-    <path android:strokeColor="#8C7B5A" android:strokeWidth="1" android:strokeLineCap="round"
-        android:pathData="M4,40h4M12,40h4M20,40h4M28,40h4M36,40h4M44,40h4M52,40h4M60,40h4M68,40h4M76,40h4M84,40h4M92,40h4M100,40h4" />
+    <path android:fillColor="#0E0F12" android:pathData="M0,0h108v108h-108z" />
+    <path android:fillColor="#1A1205" android:pathData="M54,58m-34,0a34,34 0,1 1,68 0a34,34 0,1 1,-68 0" />
+    <path android:fillColor="#24170A" android:pathData="M54,58m-24,0a24,24 0,1 1,48 0a24,24 0,1 1,-48 0" />
 </vector>
