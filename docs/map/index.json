@@ -18981,7 +18981,7 @@
         "area": "qemu-a6400",
         "kind": "claim",
         "id": "C966",
-        "file": "0866-ilce-7m3-404-slot2-card-reader-and-wbi-resume-defeats-preload.md",
+        "file": "0866-ilce-7m3-404-slot2-card-reader-and-preload-loader-not-reached-after-resume.md",
         "status": "verified-physical"
       }
     ],
@@ -49570,7 +49570,7 @@
     "0840-a7c-203-a7m3-404-lvm2-filmsim-and-movienr-packages.md": [
       "mods"
     ],
-    "0866-ilce-7m3-404-slot2-card-reader-and-wbi-resume-defeats-preload.md": [
+    "0866-ilce-7m3-404-slot2-card-reader-and-preload-loader-not-reached-after-resume.md": [
       "qemu-a6400"
     ],
     "1777-avcam-compound-imaging-and-lens-correction.md": [
