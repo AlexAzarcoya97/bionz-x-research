@@ -966,8 +966,7 @@
         "DMM40",
         "DMM41",
         "DMM42",
-        "DMM43",
-        "DMM45"
+        "DMM43"
       ],
       "inactive_claims": [
         "DMM05"
@@ -1108,8 +1107,7 @@
         "DMM40",
         "DMM41",
         "DMM42",
-        "DMM43",
-        "DMM45"
+        "DMM43"
       ],
       "inactive_claims": []
     },
@@ -1172,8 +1170,7 @@
         "DMM35",
         "DMM36",
         "DMM40",
-        "DMM41",
-        "DMM44"
+        "DMM41"
       ],
       "inactive_claims": []
     },
@@ -36501,15 +36498,6 @@
         "status": "verified-offline"
       }
     ],
-    "E2759": [
-      {
-        "area": "dmm-idt",
-        "kind": "claim",
-        "id": "DMM44",
-        "file": "2759-idtdmm-d1a-idt-cam-segment-tables-and-header-classes.md",
-        "status": "verified-offline"
-      }
-    ],
     "E2760": [
       {
         "area": "mods",
@@ -36622,15 +36610,6 @@
         "kind": "claim",
         "id": "C31",
         "file": "2766-mlv2-a7c-settextdirect-and-setmode-plt-offsets.md",
-        "status": "verified-offline"
-      }
-    ],
-    "E2767": [
-      {
-        "area": "dmm-idt",
-        "kind": "claim",
-        "id": "DMM45",
-        "file": "2767-idtdmm-d2b-avcam-dmm-unit-consumer-dataflow-scan.md",
         "status": "verified-offline"
       }
     ],
@@ -58829,9 +58808,6 @@
     ],
     "2766-mlv2-a7c-settextdirect-and-setmode-plt-offsets.md": [
       "mods"
-    ],
-    "2767-idtdmm-d2b-avcam-dmm-unit-consumer-dataflow-scan.md": [
-      "dmm-idt"
     ],
     "2768-ilce-7rm3a-mod-loader-v2-port.md": [
       "mods"
