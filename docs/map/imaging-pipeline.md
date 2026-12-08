@@ -4,7 +4,7 @@
 
 - **Scope:** av-cam CC 3D LUT and gamma, the Arrivederci/ARRI color work, debayer/PSF/detail stages, RAW develop, IMX284, CXD90045 DFE sensor front-end (DrvSGC0, SyncSeq, DfeTop, SLVS-EC, RdcW0), Open Gate and high-bit-depth paths, AIF DMA, the RCRAW probes, and the candidate mobile GPU 36-exposure ARW roll pipelines (SpektraFilm and fotufilm-engine).
 - **Evidence span:** see record index; last reviewed 2026-12-01.
-- **Deep review:** 0 of 784 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 0 of 793 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -987,6 +987,13 @@ Current knowledge:
 - **C0813** `PHYSICAL` The RAM-only camera_lab kit (sd_clip_read_arm 6,424 B on /dev/mmca1 O_RDONLY, ram_patch_ctl_arm 5,496 B, ptp_cli.py 0xD2C8 MovieRec + 1024x576 liveview JPEG over USB PC Remote + Wi-Fi tcp_debugd) was verified on live ILCE-6400 2.00 (C0075.MP4 8,392,334 B probe pull and C0079.MP4 4,197,995 B full pull, 148 SD files listed without MSC, 5 dd8f8d0c specs including 19-site hd_comp0.spec checked STATE=STOCK). Applying og_hd_m10_only.spec (HD Mode 10 0x44 + PA_T10_NTSC 1820->2275 without ExlHelper) produced a 1024x576 liveview JPEG with top ~35% black + 1 px green tear and bottom ~65% stock 16:9 framing, followed by a WPD shutdown and TCP timeout during b_rec. ([E0813](../evidence/0813-a6400-camera-lab-opengate-hd-m10-and-tkhd-writers.md))
 - **C2384** `OFFLINE` The original still-image diagnostic formats both admitted file-format values when the MakerNote pointer is zero. It supplies the 73-byte message length, channel 1 and the terminated buffer at the first output handoff. ([E2384](../evidence/2384-avcam-still-makernote-diagnostic-text.md))
 - **C2556** `OFFLINE` With all four packaged recording slots idle, the stock consumer returns with the original stack and eight callee-saved registers preserved. E2535 verifies the two recording geometry report layouts from a prepared later state. The original source of report-producing readiness remains open. ([E2556](../evidence/2556-avcam-recording-geometry-tag-at-packaged-reset.md))
+- **C8161** `OFFLINE` Three mxfIfo_CommonSequence timestamp imports have one direct caller each. Six original caller-window runs reach the corresponding ARM PLT entries with a receiver loaded at +4. The setContCreateTime window supplies seven 32-bit words, three in registers and four on the stack. The timestamp units and downstream MXF layout remain open. ([E2873](../evidence/2873-libmpr-mxf-sequence-timestamps.md))
+- **C8163** `OFFLINE` Six FF4 recording-side ssix count and search imports have ten Thumb BLX sites. Six count-window runs verify the conditional output stores at three list levels. Three runs after the subsegment lookup distinguish a missing record, a nonzero status and a range lookup with index 1. The imports are LOCATED and the on-disk layout remains open. ([E2875](../evidence/2875-libmpr-ssix-counts-and-range-selection.md))
+- **C8164** `OFFLINE` Five recording-side call sites locate three FF4 segment-index imports. The search callers use record+4 and separate status from the output pointer. Six original-code runs after the subsegment count call at 0x7fdbf6 distinguish unsigned less, equal and greater outcomes and a nonzero status exit. The on-disk box fields and recording selection remain open. ([E2876](../evidence/2876-libmpr-sidx-lookup-and-subsegment-count.md))
+- **C8165** `OFFLINE` Three FF4 playback segment-index imports have four direct call sites. The entry caller rejects index zero before its search and admits a nonzero index up to the unsigned halfword at result+0x38. Six original-code runs from the upper-bound check verify the equality and out-of-range cases, including 65535 and 65536. The serialized entry layout remains open. ([E2877](../evidence/2877-libmpr-playback-sidx-entry-bounds.md))
+- **C8166** `OFFLINE` Three M1C FF4 box write imports have direct callers for moov, sidx and ssix. Nine original caller-window runs distinguish setup failure, an eight-byte output copy and the transfer to each writer PLT. The moov caller tests r11 and the index callers test r8 after successful setup. Provider semantics and serialized dimensions remain open. ([E2878](../evidence/2878-libmpr-m1c-box-write-dispatch.md))
+- **C8167** `OFFLINE` Five FF4 recording index cleanup imports in M1A have one direct caller each. Ten original caller-window runs reach their PLT entries with a context word in r0, zero in r1 and the saved caller status in r4. The listed continuations return the saved status under the ARM calling convention. The provider implementations remain open. ([E2879](../evidence/2879-libmpr-recording-index-cleanup.md))
+- **C8168** `OFFLINE` Five direct calls locate three DVD I-picture writer imports. On successful preceding setup, the aspect setter takes zero at 0x39618e, r5 at 0x396378, and a frame byte at +0x2d at 0x396e16. Eight bounded caller replays verify the aspect arguments and bypass branches plus still and menu argument assembly. Aspect enum values and XAVC S reachability remain open. ([E2880](../evidence/2880-libmpr-dvd-picture-attributes.md))
 
 ### <a id="img-rcraw"></a>RCRAW block (0xF3031xxx) and its probes
 
@@ -1716,6 +1723,7 @@ Current knowledge:
 - **C492** `OFFLINE` Narrows E0795: libmpr +0x87072C (the video hdlr name writer) has no bl caller but one b.w tail call at +0x858260, inside a wrapper reached only through a table; and on the live XAVC S path in QEMU the E0795 tkhd emitter +0x86F4D4/+0x86F558 and the track builder +0x8705D4 did not execute in any recording that closed a clip, so another path writes the stock tkhd. Of the seven tkhd-literal writers, +0x7F4FF4 and +0x82F258 ran right after MarkDcfContentRecStart; the writer that runs at file close is not observed. ([E0803](../evidence/0803-a6400-frame-size-gates-capability-gate-sgc0-timing.md), [E0795](../evidence/0795-a6400-libmpr-libobj-opengate-swarm.md))
 - **C0813-2** `OFFLINE` Capstone disassembly and cross-build translation of all 7 tkhd (0x746b6864) literal sites in ILCE-6400 2.00 libmpr.so (updater 40a86215... -> captured bb31351c..., -0xF480) shows E0803's active writers +0x7F4FF4 (+0x7E5B74) and +0x82F258 (+0x81FDD8) belong to the 0x7Fxxxx..0x83xxxx MP4 box module, where +0x837238 (+0x827DB8, callers 0x7F9736 and 0x8306E0) builds the 0x54/0x60-byte tkhd box and calls +0x836FA4 (+0x827B24, unique 16-byte PIC prologue 2de9f04fb7b004af4ff000084ff00009), which serializes 16.16 width [r5+0x5C] and height [r5+0x60] into big-endian offsets +0x24 and +0x28. ([E0813](../evidence/0813-a6400-camera-lab-opengate-hd-m10-and-tkhd-writers.md), [E0803](../evidence/0803-a6400-frame-size-gates-capability-gate-sgc0-timing.md))
 - **C8106** `OFFLINE` Bounded Unicorn execution of libmpr.so tkhd payload serializer +0x836FA4 (updater 40a86215...) and +0x827B24 (captured bb31351c...) with stubbed box I/O helpers emits exact 84-byte (0x54) tkhd boxes with big-endian 16.16 dimensions 0654000004380000 (1620x1080) and 0ca8000008700000 (3240x2160) at offsets +0x24/+0x28 (4/4 PASS); E0753's dd8f8d0c 4K output descriptor tables (0xAC 0x03E11D28, 0x34 0x03E11890, 0xA0 0x03E0E664, 0x1A4 0x03E0F384) are cross-mapped to 90d515cf. ([E0814](../evidence/0814-a6400-opengate-longterm-hd32-10bit-and-tkhd-unicorn.md), [E0753](../evidence/0753-a6400-open-gate-rec-format-id-contract-and-a12.md))
+- **C8162** `OFFLINE` The updater FF4 track caller 0x7fc7b2 selects ff4_l_vurec_set_video_track for record selector 1 and the audio setter for 2. Six bounded original-code runs verify video record+4, audio record+0x5c, the shared +0xfc/+0x10c arguments and the selector-zero bypass. Seven direct sites locate these two imports and the moov, moof, sidx and ssix setters. Runtime XAVC S selection and dimension fields remain open. ([E2874](../evidence/2874-libmpr-ff4-track-and-box-setup.md))
 
 Related: [Open Gate, high-bit-depth and RAW video paths](#img-recording-paths)
 
@@ -1776,7 +1784,21 @@ Current knowledge:
 
 Related: [Open Gate user-space recording gates and XAVC S muxer](#img-opengate-user-space-gates)
 
-## Record index (784 files)
+### <a id="img-mpr-metadata-imports"></a>libmpr M2E playback and MXF metadata imports
+
+`img.mpr-metadata-imports` | process
+
+Five located metadata imports with playback/MXF callers and two bounded UMID argument-load replays; providers and XML geometry remain open.
+
+Aliases: `metaCtrlKlvPacketCheckClipTransit`, `metaCtrlKlvPacketCheckRecStartMark`, `metaRelatedToSet`, `metaSetFirstPlayBackStreamNumberOfTake`, `metaTakeUmidRefGet`, `MbpAccessRecExternalInfo`
+
+Current knowledge:
+
+- **C8160** `OFFLINE` Five M2E metadata imports have six Thumb BLX sites: three in PlaybackManager::updateMetaInfo, one in MxfMovieWriterFilter::MbpAccessRecExternalInfo and two internal UMID-reference callers. Packet checks share a frame output word at +0x408f8 and a 0x108 record stride; the MXF call stages a 0x24-byte record. Four hook-free original-code runs confirm the two UMID callers load input+0xaea8/+0xaeac and stop before the unresolved PLT at 0x192378. No provider occurs in 342 unpacked ELF dynamic symbol tables; all five imports are LOCATED, with no XML geometry or completed import execution claimed. ([E2872](../evidence/2872-libmpr-m2e-metadata-callers.md))
+
+Related: [Open Gate user-space recording gates and XAVC S muxer](#img-opengate-user-space-gates)
+
+## Record index (793 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -2476,6 +2498,15 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E2669](../evidence/2669-avcam-photographic-matrix-set-publication.md) |  | Photographic matrix-set publication through the registered stock entry |  | The corrected [E2450](../evidence/2450-avcam-makernote-parent-field-windows.md) index gives one Shard 9R code/prologue row at `0x63aeb44e`, 362 bytes through the exclusive end `0x63aeb5b8`. The genuine Thumb entry is `0x`… / The stock registration table starts at `0x64560f48`. Item 21 at `0x64560ff0` contains key `0x00127800` and Thumb pointer `0x63aeb449` at `0x64560ff4`. All 77 same-stride entries have Thumb pointers within the indexed tex… |
 | [E2870](../evidence/2870-avcam-scanless-zpd-af-gates-and-config-mutability.md) | 2026-12-03 | `av-cam.bin` Scanless AF gates, `0x6442fa48` config mutability, and ZPD fallback boundaries (offline) |  |  |
 | [E2871](../evidence/2871-libmpr-m2d-muxer-input-imports.md) | 2026-12-07 | Five M2D muxer input-plug imports located in the a6400 updater |  |  |
+| [E2872](../evidence/2872-libmpr-m2e-metadata-callers.md) | 2026-12-07 | M2E metadata import callers and UMID argument boundaries |  |  |
+| [E2873](../evidence/2873-libmpr-mxf-sequence-timestamps.md) | 2026-12-07 | MXF sequence timestamp calls in libmpr |  |  |
+| [E2874](../evidence/2874-libmpr-ff4-track-and-box-setup.md) | 2026-12-07 | FF4 recording track selection and MP4 box setup calls |  |  |
+| [E2875](../evidence/2875-libmpr-ssix-counts-and-range-selection.md) | 2026-12-07 | MP4 subsegment index counts and range selection in libmpr |  |  |
+| [E2876](../evidence/2876-libmpr-sidx-lookup-and-subsegment-count.md) | 2026-12-07 | Recording-side segment index lookup and subsegment count comparison |  |  |
+| [E2877](../evidence/2877-libmpr-playback-sidx-entry-bounds.md) | 2026-12-08 | Playback segment-index entry bounds in libmpr |  |  |
+| [E2878](../evidence/2878-libmpr-m1c-box-write-dispatch.md) | 2026-12-08 | MP4 box write calls and their output-copy alternatives |  |  |
+| [E2879](../evidence/2879-libmpr-recording-index-cleanup.md) | 2026-12-08 | Recording index cleanup calls in libmpr |  |  |
+| [E2880](../evidence/2880-libmpr-dvd-picture-attributes.md) | 2026-12-08 | DVD I-picture aspect, menu and still-image attribute arguments |  |  |
 | [E5000](../evidence/5000-avcam-s2c-mif-pages-and-isp-contracts.md) | 2026-11-29 | S2C MIF0/MIF1 register pages (`0xF3122000`, `0xF3123000`) and 13 ISP/checker function contracts |  |  |
 | [E5001](../evidence/5001-avcam-s2c-aif-pqd-pages-and-trk-contracts.md) | 2026-11-29 | S2C AIF0/AIF1 (`0xF3002000`, `0xF3102000`) & PQD0/PQD1 (`0xF3015000`, `0xF3115000`) register contracts and 9 S2C functions |  |  |
 | [E5002](../evidence/5002-avcam-s2c-iif-arc-and-camcore-subblock-contracts.md) | 2026-11-29 | S2C IIF0/IIF1 (`0xF3120000`, `0xF3121000`), ARC0/ARC1 (`0xF3011000`, `0xF3111000`), & CamCore Sub-Block (`0xF300C000`, `0xF300D000`) Contracts and 8 S2C Functions |  |  |

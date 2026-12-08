@@ -19,7 +19,7 @@ records = [
   "E9201",
   "E9202",
   "E9324",
-  "E9566",
+  "E9566:a6700",
   "E0414",
   "E0415",
   "E0524:reproducible",
@@ -62,7 +62,7 @@ summary = "Ten nflash partitions absent from the ILCE-6700 2.00 update (547,291,
 id = "source.a6700-live-state"
 kind = "source"
 name = "ILCE-6700 live state snapshots (a6700_jiritsu_dump --state)"
-aliases = ["a6700-live-2026-12-06-state-2", "a6700-live-2026-12-06-state-3", "--state", "state mode", "/proc/udm", "/proc/udm/input", "/proc/udm/gpio", "live camera state", "E9566"]
+aliases = ["a6700-live-2026-12-06-state-2", "a6700-live-2026-12-06-state-3", "--state", "state mode", "/proc/udm", "/proc/udm/input", "/proc/udm/gpio", "live camera state", "E9566:a6700"]
 summary = "Read-only /proc and /sys text snapshots of the running ILCE-6700 (interrupts, modules, iomem, mounts, dmesg, task list, /proc/udm, per-process maps, status and threads), taken through the Jiritsu RAM worker without reading any partition. Outputs under artifacts/dumps/a6700-live-2026-12-06-state-*/state/ (git-ignored)."
 
 [[entity]]
@@ -168,42 +168,42 @@ id = "C9123"
 entities = ["source.a6700-camera-dump"]
 status = "verified-offline"
 text = "The 2026-11-29 Setting partition (nflasha2, SHA-256 269092c5...) holds the same two BK4 Backup volumes as emmc-full-live2.img: block-0 hashes df2aa6fd/23d8799c with update counters 0x111B/0x111C and block 1 fc9b2df7, all already measured in E9311. Map A still carries the all-ones sentinel for 0x00FA006C, 0x00FA007B, 0x00FA0112 and 0x00FA00AB, and lacks the 0x01250003, 0x029A and 0x01120000 items. No local flash copy holds a retail map-A value for the overlaid items; the remaining source is the running camera."
-evidence = ["E9566", "E9311", "E9324"]
+evidence = ["E9566:a6700", "E9311", "E9324"]
 
 [[claim]]
 id = "C9124"
 entities = ["source.a6700-live-state"]
 status = "verified-physical"
 text = "Two authorised --state runs on 2026-12-06 completed every query with rc 0: run state-2 (uptime 6625 s, 1350 exchanges; its app processes lack maps because of a fixed user_pids field defect) and run state-3 after a power cycle (uptime 39.6 to 50.7 s, 259 exchanges, 9 user processes init2, bootin.elf 520, ash, im.elf 534 with 204 threads, bsa_server, sshd, wpa_supplicant, dhcpcd and the worker). During the runs the display showed the playback gallery with one photo, not the shooting screen. Positions: mode dial A, power on, display folded but readable, 16-50 mm lens and card inserted. Use state-3 for process data and state-2 or state-3 for kernel-wide data."
-evidence = ["E9566"]
+evidence = ["E9566:a6700"]
 
 [[claim]]
 id = "C9125"
 entities = ["source.a6700-live-state"]
 status = "verified-physical"
 text = "/proc/udm/input (input.ko, print mode table) on the running body lists the 6-record key table of Backup map A: ADC unit 0 port 0 bands 0/5b key 1ac, 5c/111 key 3, 112/1b7 key 15, 1b8/257 key 30, 258/304 key 1af, and GPIO port 17 pin 18 active low key 66; the FRONT and VGRIP sections are empty. Identical in both runs. The running AP input.ko therefore uses map A as stored on flash, not the 42-record map-B table (inference; normal non-service operation not observed)."
-evidence = ["E9566", "E9448"]
+evidence = ["E9566:a6700", "E9448"]
 
 [[claim]]
 id = "C9126"
 entities = ["source.a6700-live-state"]
 status = "verified-physical"
 text = "im.elf (pid 534 in run state-3) maps 25 /dev/mem ranges, for example 0x410008000, 0x410268000, 0x410524000 (0x54C000), 0x410A70000, 0x410DB0000, 0x437216000, 0x438FB4000, 0x4FCA28000, 0x4FCAA8000, 0x405778000 and device pages 0xF3400000, 0xF3090000, 0xF13B8000, 0xF340F000, 0xFFFFB000. A read of these through /proc/534/mem goes through the /dev/mem mapping, so it is not a safer path than /dev/mem (E0647); which range, if any, holds the CP Backup volume (CP PA 0x04000000) is undetermined."
-evidence = ["E9566", "E0647"]
+evidence = ["E9566:a6700", "E0647"]
 
 [[claim]]
 id = "C9127"
 entities = ["source.a6700-live-state"]
 status = "verified-offline"
 text = "The A6700 kernel exposes no GPIO or ADC values under /sys: kallsyms has no gpiochip_add, gpiolib_sysfs_init or iio_device_register. GPIO register state is read-only in /proc/udm/gpio (gpio-sn.c gpio_read_proc, probed ports only). Raw ADC values, key state and front keys come from /proc/udm/input only after a write that selects the print mode (adc, gpio, get, front); this is the opt-in --state-input-modes, not yet run. The owner's condition before it runs: decode the timeout of the liro_adc and sub-micro synchronous requests, or make a hung query unable to block the worker's stop file. The owner has not checked these static statements."
-evidence = ["E9566"]
+evidence = ["E9566:a6700"]
 
 [[claim]]
 id = "C9129"
 entities = ["source.a6700-live-state"]
 status = "verified-offline"
 text = "tools.research.a6700_state_compare on run state-3 against the only emulator /proc/interrupts text on the host (AP-only QEMU 10.0.0 console capture of 2026-11-29, no CP, before the SD, USB and ldec models): 107 camera lines, 97 emulator lines, 96 shared. liro-265 fires only in the emulator with the same count as liro-264 (camera: liro-264 at about 100 per second, liro-265 zero); liro-69, liro-70 and alg_boot 105 are Edge on the camera and Level in the capture; mmc2 210, mmc0 212, dwc3 216 and i2c0 248 fire on the camera and are not registered in the capture; pcie_ep_int_hi/lo 91/92 and the shared line 198 fire at 60, 81 and 276 per second on the camera and are silent without a CP. All rows are leads to re-check against the current binary, not defects of it; modules, mounts and thread names are not compared (no emulator text)."
-evidence = ["E9566"]
+evidence = ["E9566:a6700"]
 
 [[frontier]]
 id = "F01"
@@ -226,7 +226,7 @@ id = "F03"
 title = "Cleanup and camera state after the 2026-11-29 full run"
 state = "done"
 entities = ["source.a6700-camera-dump"]
-evidence = ["E9324", "E9566"]
+evidence = ["E9324", "E9566:a6700"]
 next = "Done by E9566: the pre-upload check of both 2026-12-06 state runs found neither helper file, and the camera enumerated as 054C:0E76 again. The stop-time existence check still raises GenericUsbException, so every run is confirmed only by the pre-check of the next run."
 
 [[frontier]]
@@ -234,7 +234,7 @@ id = "F04"
 title = "Use the 2026-12-06 live state: sim comparison, input modes, item-1 Backup read"
 state = "open"
 entities = ["source.a6700-live-state"]
-evidence = ["E9566"]
+evidence = ["E9566:a6700"]
 next = "First interrupt comparison done (C9129, leads L1-L5 in docs/a6700-cp/FINDINGS.md). Next, offline: re-check L1 (liro-265 fires only in the emulator) and L2 (Edge/Level on liro-69, liro-70, alg_boot) against the current machine source, and have the next emulator run that is made anyway type /proc/interrupts, /proc/modules, /proc/mounts and the im.elf task stat list on its console for a like-for-like run of tools.research.a6700_state_compare. Camera work needs a new owner go-ahead each time: --state-input-modes only after the timeout condition in C9127; the item-1 Backup read only after a static analysis shows which im.elf /dev/mem range holds the volume and the access is cleared against E0647 and tools/devmem_policy.py."
 
 [[hazard]]

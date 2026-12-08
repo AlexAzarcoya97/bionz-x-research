@@ -30,7 +30,7 @@ records = [
   "E0854",
   "E0855",
   "E0865",
-  "E0867",
+  "E0867:libmpr",
   "E0875",
   "E0882",
   "E0885",
@@ -56,7 +56,7 @@ deep_reviewed = [
   "E0854",
   "E0855",
   "E0865",
-  "E0867",
+  "E0867:libmpr",
   "E0875",
   "E0882",
   "E0885",
@@ -418,14 +418,14 @@ id = "MPR31"
 entities = ["libmpr.m2d", "libmpr.get-picture-size"]
 status = "verified-offline"
 text = "5th-body ZV-E10 2.03 libmpr.so (e68436d1...) matches MprLibCore::GetPictureSize (0x008a4678, 15-entry tbb), MprLibCore::EncOpen (0x008a4930, Gates 1-6 with Gate 6 at 0x008a3f6c covering the 20 resolution/rate cases), and mxfIfo_CommonSequence::CnvRecQualityMBtoMPR (0x008dfb70)."
-evidence = ["E0867"]
+evidence = ["E0867:libmpr"]
 
 [[claim]]
 id = "MPR32"
 entities = ["libmpr.tkhd-serializer", "libmpr.m2b"]
 status = "verified-offline"
 text = "In ILCE-6400 libmpr.so (40a86215...), the +0x87072c tkhd writer has a sole direct caller +0x858256 (null-check wrapper tail-calling b.w #0x87072c), invoked from +0x851758 (mp4libIf.cpp:916, setting mode r3=5) alongside +0x85173e (mp4libIf.cpp:903 -> +0x8581f0 -> +0x8705d4 avc1/stsd writer)."
-evidence = ["E0867"]
+evidence = ["E0867:libmpr"]
 
 [[claim]]
 id = "MPR33"
@@ -517,7 +517,7 @@ id = "F05"
 title = "Cross-body encoder parameters beyond the 5-body M2D matrix and Gate 6"
 state = "in-progress"
 entities = ["libmpr.m2d", "libmpr.get-picture-size"]
-evidence = ["E9570", "E0848", "E0855", "E0865", "E0867"]
+evidence = ["E9570", "E0848", "E0855", "E0865", "E0867:libmpr"]
 next = "E0865 and E0867 extend M2D + Gate 6 to ILCE-7C 2.03 and ZV-E10 2.03 (5 bodies total: ILCE-6400, ILCE-7M3, DSC-ZV1, ILCE-7C, ZV-E10) and verify ENC_START bitrate/CPB/GOP propagation in QEMU sony-a6400 (CODEC_LIMITS=1, ratio 0.999936). Extend M2D comparison to remaining CXD90045 bodies (e.g. ILCE-6100) once their libmpr.so binaries are staged."
 read_in_result = "Cross-body M2D parameter tables for remaining CXD90045 bodies."
 

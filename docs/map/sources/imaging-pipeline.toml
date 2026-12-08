@@ -6535,6 +6535,8 @@ entities = ["img.mpr-muxer-input-imports"]
 status = "verified-offline"
 text = "The pinned a6400 2.00 libmpr.so has five undefined DVD/DV AVI/I-picture input-plug symbols with R_ARM_JUMP_SLOT relocations. ARM PLT decoding locates their GOT slots; Thumb scanning yields 11 BLX candidates across six indexed ranges, also aligned under forward decoding. No defined exact-name provider occurs in the 342 dynamic-symbol ELF files under the unpacked dev tree. This is static linkage evidence, not caller reachability or an XAVC S geometry contract; all five M2D imports are LOCATED."
 evidence = ["E2871"]
+
+[[entity]]
 id = "img.mpr-metadata-imports"
 kind = "process"
 name = "libmpr M2E playback and MXF metadata imports"

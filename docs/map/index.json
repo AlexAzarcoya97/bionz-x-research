@@ -1284,7 +1284,34 @@
         "C10",
         "C11",
         "C12",
-        "C13"
+        "C13",
+        "C9123"
+      ],
+      "inactive_claims": []
+    },
+    "source.a6700-live-state": {
+      "area": "firmware-dumps",
+      "name": "ILCE-6700 live state snapshots (a6700_jiritsu_dump --state)",
+      "kind": "source",
+      "address": null,
+      "aliases": [
+        "a6700-live-2026-12-06-state-2",
+        "a6700-live-2026-12-06-state-3",
+        "--state",
+        "state mode",
+        "/proc/udm",
+        "/proc/udm/input",
+        "/proc/udm/gpio",
+        "live camera state",
+        "E9566:a6700"
+      ],
+      "anchor": "firmware-dumps.md#source-a6700-live-state",
+      "active_claims": [
+        "C9124",
+        "C9125",
+        "C9126",
+        "C9127",
+        "C9129"
       ],
       "inactive_claims": []
     },
@@ -1701,6 +1728,9 @@
         "C1252",
         "C1254",
         "C1255",
+        "C1256",
+        "C1257",
+        "C1258",
         "C8503",
         "C8501",
         "C8502",
@@ -2901,7 +2931,14 @@
         "C5020",
         "C0813",
         "C2384",
-        "C2556"
+        "C2556",
+        "C8161",
+        "C8163",
+        "C8164",
+        "C8165",
+        "C8166",
+        "C8167",
+        "C8168"
       ],
       "inactive_claims": []
     },
@@ -3771,7 +3808,8 @@
         "C491",
         "C492",
         "C0813-2",
-        "C8106"
+        "C8106",
+        "C8162"
       ],
       "inactive_claims": []
     },
@@ -3855,6 +3893,25 @@
       "anchor": "imaging-pipeline.md#img-mpr-muxer-input-imports",
       "active_claims": [
         "C8159"
+      ],
+      "inactive_claims": []
+    },
+    "img.mpr-metadata-imports": {
+      "area": "imaging-pipeline",
+      "name": "libmpr M2E playback and MXF metadata imports",
+      "kind": "process",
+      "address": null,
+      "aliases": [
+        "metaCtrlKlvPacketCheckClipTransit",
+        "metaCtrlKlvPacketCheckRecStartMark",
+        "metaRelatedToSet",
+        "metaSetFirstPlayBackStreamNumberOfTake",
+        "metaTakeUmidRefGet",
+        "MbpAccessRecExternalInfo"
+      ],
+      "anchor": "imaging-pipeline.md#img-mpr-metadata-imports",
+      "active_claims": [
+        "C8160"
       ],
       "inactive_claims": []
     },
@@ -4105,7 +4162,10 @@
         "C1249",
         "C1251",
         "C1252",
-        "C1253"
+        "C1253",
+        "C1256",
+        "C1257",
+        "C1258"
       ],
       "inactive_claims": []
     },
@@ -5173,14 +5233,16 @@
         "C9115",
         "C9116",
         "C9117",
-        "C9123",
-        "C9124",
-        "C9125",
-        "C9126",
-        "C9127"
+        "C9132",
+        "C9133",
+        "C9134",
+        "C9135",
+        "C9137",
+        "C9138"
       ],
       "inactive_claims": [
-        "C18"
+        "C18",
+        "C9136"
       ]
     },
     "mod.movie-film-sims": {
@@ -5524,9 +5586,12 @@
         "C9110",
         "C9113",
         "C9114",
-        "C9127"
+        "C9137",
+        "C9138"
       ],
-      "inactive_claims": []
+      "inactive_claims": [
+        "C9136"
+      ]
     },
     "mod.ilce-7m3-catalog": {
       "area": "mods",
@@ -5544,9 +5609,10 @@
         "C9112",
         "C9113",
         "C9117",
-        "C9123",
-        "C9125",
-        "C9126"
+        "C9132",
+        "C9134",
+        "C9135",
+        "C9137"
       ],
       "inactive_claims": []
     },
@@ -7010,7 +7076,11 @@
         "C934",
         "C935",
         "C936",
-        "C937"
+        "C937",
+        "C966",
+        "C967",
+        "C968",
+        "C969"
       ],
       "inactive_claims": [
         "C916",
@@ -7495,7 +7565,9 @@
         "C8871",
         "C8872",
         "C8873",
-        "C8874"
+        "C8874",
+        "C9130",
+        "C9131"
       ],
       "inactive_claims": [
         "C49",
@@ -7636,6 +7708,7 @@
         "C16",
         "C1988",
         "C1989",
+        "C9128",
         "C1994"
       ],
       "inactive_claims": [
@@ -7678,7 +7751,8 @@
         "C28",
         "C1151",
         "C1988",
-        "C1989"
+        "C1989",
+        "C9128"
       ],
       "inactive_claims": []
     },
@@ -7789,6 +7863,7 @@
         "C1983",
         "C1986",
         "C1989",
+        "C9128",
         "C1990",
         "C1992",
         "C1993",
@@ -10911,6 +10986,13 @@
         "area": "l3-userspace",
         "kind": "claim",
         "id": "C19",
+        "file": "0043-wbi-memory-and-recovered-logging-input.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C967",
         "file": "0043-wbi-memory-and-recovered-logging-input.md",
         "status": "verified-offline"
       }
@@ -18960,6 +19042,13 @@
     ],
     "E0647": [
       {
+        "area": "firmware-dumps",
+        "kind": "claim",
+        "id": "C9126",
+        "file": "0647-ilce6400-devmem-reboot-root-cause-and-policy.md",
+        "status": "verified-physical"
+      },
+      {
         "area": "hardware-live",
         "kind": "claim",
         "id": "C07",
@@ -19564,6 +19653,13 @@
         "id": "C936",
         "file": "0681-ilce-6400a-standalone-sd-boot-and-exfat-reader.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C966",
+        "file": "0681-ilce-6400a-standalone-sd-boot-and-exfat-reader.md",
+        "status": "verified-physical"
       }
     ],
     "E0688": [
@@ -20879,6 +20975,13 @@
         "status": "verified-offline"
       },
       {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C967",
+        "file": "0799-ilce-7m3-avcam-suspend-ter-tsk-stall-and-power-lever-chain.md",
+        "status": "verified-offline"
+      },
+      {
         "area": "wifi-and-remote",
         "kind": "claim",
         "id": "C08",
@@ -21057,6 +21160,13 @@
         "id": "C935",
         "file": "0806-ilce-7m3-persistent-sd-boot-companion-in-qemu.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C966",
+        "file": "0806-ilce-7m3-persistent-sd-boot-companion-in-qemu.md",
+        "status": "verified-physical"
       }
     ],
     "E0807": [
@@ -21177,6 +21287,27 @@
         "kind": "hazard",
         "id": "H02",
         "file": "0811-ilce-7m3-jiritsu-ram-route-and-read-only-partition-capture-on-the-camera.md"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C966",
+        "file": "0811-ilce-7m3-jiritsu-ram-route-and-read-only-partition-capture-on-the-camera.md",
+        "status": "verified-physical"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C968",
+        "file": "0811-ilce-7m3-jiritsu-ram-route-and-read-only-partition-capture-on-the-camera.md",
+        "status": "verified-physical"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C969",
+        "file": "0811-ilce-7m3-jiritsu-ram-route-and-read-only-partition-capture-on-the-camera.md",
+        "status": "verified-physical"
       }
     ],
     "E0812": [
@@ -22036,14 +22167,14 @@
       {
         "area": "mods",
         "kind": "claim",
-        "id": "C9123",
+        "id": "C9132",
         "file": "0841-a7c-203-cine422-silent-wifisync-and-qemu-e2e.md",
         "status": "verified-offline"
       },
       {
         "area": "mods",
         "kind": "claim",
-        "id": "C9124",
+        "id": "C9133",
         "file": "0841-a7c-203-cine422-silent-wifisync-and-qemu-e2e.md",
         "status": "verified-offline"
       }
@@ -22059,7 +22190,7 @@
       {
         "area": "mods",
         "kind": "claim",
-        "id": "C9125",
+        "id": "C9134",
         "file": "0842-a7m3-404-pa-to-va-and-cc-buf-idx.md",
         "status": "verified-offline"
       }
@@ -22075,7 +22206,7 @@
       {
         "area": "mods",
         "kind": "claim",
-        "id": "C9126",
+        "id": "C9135",
         "file": "0843-ilce-7m3-404-real-body-mlv2-and-mods-validation.md",
         "status": "verified-physical"
       }
@@ -22084,12 +22215,19 @@
       {
         "area": "mods",
         "kind": "claim",
-        "id": "C9127",
+        "id": "C9136",
         "file": "0844-ilce-7c-203-usb-senser-boundary-and-mtf-key-fix.md",
-        "status": "verified-offline"
+        "status": "retracted"
       }
     ],
     "E0845": [
+      {
+        "area": "mods",
+        "kind": "claim",
+        "id": "C9137",
+        "file": "0845-menu-touch-full-video-mode-mods-tab-and-back-swipe.md",
+        "status": "verified-physical"
+      },
       {
         "area": "spica",
         "kind": "claim",
@@ -22105,6 +22243,13 @@
       }
     ],
     "E0846": [
+      {
+        "area": "mods",
+        "kind": "claim",
+        "id": "C9138",
+        "file": "0846-ilce-7c-203-live-mlv2-mtf-and-mods.md",
+        "status": "verified-physical"
+      },
       {
         "area": "spica",
         "kind": "claim",
@@ -22684,6 +22829,20 @@
         "kind": "frontier",
         "id": "F03",
         "file": "0866-dmm-live-proc-udm-extents-margins-and-d1c-d2c-decode.md"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C966",
+        "file": "0866-ilce-7m3-404-slot2-card-reader-and-preload-loader-not-reached-after-resume.md",
+        "status": "verified-physical"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C967",
+        "file": "0866-ilce-7m3-404-slot2-card-reader-and-preload-loader-not-reached-after-resume.md",
+        "status": "verified-offline"
       }
     ],
     "E0867": [
@@ -22706,6 +22865,20 @@
         "kind": "frontier",
         "id": "F05",
         "file": "0867-libmpr-zve10-5th-body-m2d-gate6-and-tkhd-caller-trace.md"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C968",
+        "file": "0867-ilce-7m3-404-android-ram-loader-colour-folder-exclusion-and-film-sims-3d-err22.md",
+        "status": "verified-physical"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C969",
+        "file": "0867-ilce-7m3-404-android-ram-loader-colour-folder-exclusion-and-film-sims-3d-err22.md",
+        "status": "verified-physical"
       }
     ],
     "E0868": [
@@ -36266,6 +36439,20 @@
         "status": "verified-offline"
       },
       {
+        "area": "l3-userspace",
+        "kind": "claim",
+        "id": "C1256",
+        "file": "2742-libmpr-libobj-tag-string-xrefs.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "l3-userspace",
+        "kind": "claim",
+        "id": "C1257",
+        "file": "2742-libmpr-libobj-tag-string-xrefs.md",
+        "status": "verified-offline"
+      },
+      {
         "area": "libmpr",
         "kind": "claim",
         "id": "MPR01",
@@ -36372,6 +36559,13 @@
         "area": "l3-userspace",
         "kind": "claim",
         "id": "C1254",
+        "file": "2745-libmpr-libobj-internal-leaf-and-call-dag-function-contracts.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "l3-userspace",
+        "kind": "claim",
+        "id": "C1257",
         "file": "2745-libmpr-libobj-internal-leaf-and-call-dag-function-contracts.md",
         "status": "verified-offline"
       }
@@ -36544,6 +36738,20 @@
         "status": "verified-offline"
       },
       {
+        "area": "l3-userspace",
+        "kind": "claim",
+        "id": "C1257",
+        "file": "2751-libmpr-libobj-linked-internal-row-replay.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "l3-userspace",
+        "kind": "claim",
+        "id": "C1258",
+        "file": "2751-libmpr-libobj-linked-internal-row-replay.md",
+        "status": "verified-offline"
+      },
+      {
         "area": "libmpr",
         "kind": "claim",
         "id": "MPR05",
@@ -36609,6 +36817,13 @@
         "status": "verified-offline"
       },
       {
+        "area": "l3-userspace",
+        "kind": "claim",
+        "id": "C1257",
+        "file": "2753-libmpr-tail-branch-entry-witnesses.md",
+        "status": "verified-offline"
+      },
+      {
         "area": "libmpr",
         "kind": "claim",
         "id": "MPR06",
@@ -36627,6 +36842,13 @@
         "area": "l3-userspace",
         "kind": "claim",
         "id": "C1254",
+        "file": "2754-libobj-tail-branch-entry-witnesses.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "l3-userspace",
+        "kind": "claim",
+        "id": "C1257",
         "file": "2754-libobj-tail-branch-entry-witnesses.md",
         "status": "verified-offline"
       },
@@ -36664,6 +36886,40 @@
         "kind": "claim",
         "id": "VWU01",
         "file": "2755-viewunified2-im-elf-process-scope-import-providers.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2756": [
+      {
+        "area": "l3-userspace",
+        "kind": "claim",
+        "id": "C1256",
+        "file": "2756-libmpr-libobj-tag-strings-in-code-loaded-tables.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2757": [
+      {
+        "area": "l3-userspace",
+        "kind": "claim",
+        "id": "C1257",
+        "file": "2757-libmpr-libobj-entry-witnessed-internal-rows-located.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "l3-userspace",
+        "kind": "claim",
+        "id": "C1258",
+        "file": "2757-libmpr-libobj-entry-witnessed-internal-rows-located.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2758": [
+      {
+        "area": "l3-userspace",
+        "kind": "claim",
+        "id": "C1258",
+        "file": "2758-libmpr-libobj-entry-witness-located-library-cited-set.md",
         "status": "verified-offline"
       }
     ],
@@ -36865,6 +37121,87 @@
         "kind": "claim",
         "id": "C8159",
         "file": "2871-libmpr-m2d-muxer-input-imports.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2872": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C8160",
+        "file": "2872-libmpr-m2e-metadata-callers.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2873": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C8161",
+        "file": "2873-libmpr-mxf-sequence-timestamps.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2874": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C8162",
+        "file": "2874-libmpr-ff4-track-and-box-setup.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2875": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C8163",
+        "file": "2875-libmpr-ssix-counts-and-range-selection.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2876": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C8164",
+        "file": "2876-libmpr-sidx-lookup-and-subsegment-count.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2877": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C8165",
+        "file": "2877-libmpr-playback-sidx-entry-bounds.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2878": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C8166",
+        "file": "2878-libmpr-m1c-box-write-dispatch.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2879": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C8167",
+        "file": "2879-libmpr-recording-index-cleanup.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2880": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C8168",
+        "file": "2880-libmpr-dvd-picture-attributes.md",
         "status": "verified-offline"
       }
     ],
@@ -41659,6 +41996,13 @@
       {
         "area": "l3-userspace",
         "kind": "claim",
+        "id": "C1256",
+        "file": "8504-libobj-o2c-getstillremain.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "l3-userspace",
+        "kind": "claim",
         "id": "C8504",
         "file": "8504-libobj-o2c-getstillremain.md",
         "status": "verified-offline"
@@ -45257,6 +45601,13 @@
     ],
     "E9311": [
       {
+        "area": "firmware-dumps",
+        "kind": "claim",
+        "id": "C9123",
+        "file": "9311-a6700-bk4-retail-7b-values.md",
+        "status": "verified-offline"
+      },
+      {
         "area": "qemu-a6700",
         "kind": "claim",
         "id": "C127",
@@ -45606,8 +45957,21 @@
       },
       {
         "area": "firmware-dumps",
+        "kind": "claim",
+        "id": "C9123",
+        "file": "9324-a6700-live-full-dump-2026-11-29.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "firmware-dumps",
         "kind": "frontier",
         "id": "F03",
+        "file": "9324-a6700-live-full-dump-2026-11-29.md"
+      },
+      {
+        "area": "firmware-dumps",
+        "kind": "hazard",
+        "id": "H27",
         "file": "9324-a6700-live-full-dump-2026-11-29.md"
       }
     ],
@@ -48522,6 +48886,13 @@
         "id": "C8859",
         "file": "9420-a6700-m0-process-power-on-condvar-predicate-and-notifier.md",
         "status": "open"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "claim",
+        "id": "C9130",
+        "file": "9420-a6700-m0-process-power-on-condvar-predicate-and-notifier.md",
+        "status": "open"
       }
     ],
     "E9421": [
@@ -48863,6 +49234,13 @@
         "id": "C1172",
         "file": "9426-a6700-m0-probe-hdmi-0329-0327-sequence-boot-completion-run-i-passes-hdmi-and-stops-at-0x905a0048.md",
         "status": "inference"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "claim",
+        "id": "C9131",
+        "file": "9426-a6700-m0-probe-hdmi-0329-0327-sequence-boot-completion-run-i-passes-hdmi-and-stops-at-0x905a0048.md",
+        "status": "open"
       }
     ],
     "E9427": [
@@ -49427,6 +49805,13 @@
     ],
     "E9448": [
       {
+        "area": "firmware-dumps",
+        "kind": "claim",
+        "id": "C9125",
+        "file": "9448-a6700-m0-input-ap-keys-adc-gpio-levels-reach-infrainput-and-the-app-ui-frame-loop-parks-on-the-ninth-osd-present.md",
+        "status": "verified-physical"
+      },
+      {
         "area": "qemu-a6700",
         "kind": "claim",
         "id": "C1988",
@@ -49439,6 +49824,13 @@
         "id": "C1989",
         "file": "9448-a6700-m0-input-ap-keys-adc-gpio-levels-reach-infrainput-and-the-app-ui-frame-loop-parks-on-the-ninth-osd-present.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "claim",
+        "id": "C9128",
+        "file": "9448-a6700-m0-input-ap-keys-adc-gpio-levels-reach-infrainput-and-the-app-ui-frame-loop-parks-on-the-ninth-osd-present.md",
+        "status": "verified-physical"
       },
       {
         "area": "qemu-a6700",
@@ -49488,6 +49880,13 @@
       }
     ],
     "E9451": [
+      {
+        "area": "qemu-a6700",
+        "kind": "claim",
+        "id": "C9128",
+        "file": "9451-a6700-m0-input-front-key-0x90280132-sync-query-contract-backup-key-overlay-and-cp-front-key-stand-in-menu-opens-then-a-wrapped-texture-sprite-is-refused.md",
+        "status": "verified-physical"
+      },
       {
         "area": "qemu-a6700",
         "kind": "claim",
@@ -50901,6 +51300,13 @@
         "id": "C8850",
         "file": "9516-a6700-cosim-init-hdmi-adf-set-hdmi-format-0x032f-reply-never-arrives.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "claim",
+        "id": "C9131",
+        "file": "9516-a6700-cosim-init-hdmi-adf-set-hdmi-format-0x032f-reply-never-arrives.md",
+        "status": "open"
       }
     ],
     "E9517": [
@@ -51919,6 +52325,13 @@
         "id": "C8861",
         "file": "9553-a6700-cosim-ap-ui-thread-stall-is-the-process-event-std-function-handler-scr0039-boot-controller-process-power-on-for-type-3-event-0x01000081-not-model-future-wait-last-ungated-wait-open.md",
         "status": "open"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "claim",
+        "id": "C9130",
+        "file": "9553-a6700-cosim-ap-ui-thread-stall-is-the-process-event-std-function-handler-scr0039-boot-controller-process-power-on-for-type-3-event-0x01000081-not-model-future-wait-last-ungated-wait-open.md",
+        "status": "open"
       }
     ],
     "E9554": [
@@ -52176,6 +52589,73 @@
     ],
     "E9566": [
       {
+        "area": "firmware-dumps",
+        "kind": "claim",
+        "id": "C9123",
+        "file": "9566-a6700-live-state-snapshots-and-backup-generation-check.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "firmware-dumps",
+        "kind": "claim",
+        "id": "C9124",
+        "file": "9566-a6700-live-state-snapshots-and-backup-generation-check.md",
+        "status": "verified-physical"
+      },
+      {
+        "area": "firmware-dumps",
+        "kind": "claim",
+        "id": "C9125",
+        "file": "9566-a6700-live-state-snapshots-and-backup-generation-check.md",
+        "status": "verified-physical"
+      },
+      {
+        "area": "firmware-dumps",
+        "kind": "claim",
+        "id": "C9126",
+        "file": "9566-a6700-live-state-snapshots-and-backup-generation-check.md",
+        "status": "verified-physical"
+      },
+      {
+        "area": "firmware-dumps",
+        "kind": "claim",
+        "id": "C9127",
+        "file": "9566-a6700-live-state-snapshots-and-backup-generation-check.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "firmware-dumps",
+        "kind": "claim",
+        "id": "C9129",
+        "file": "9566-a6700-live-state-snapshots-and-backup-generation-check.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "firmware-dumps",
+        "kind": "frontier",
+        "id": "F03",
+        "file": "9566-a6700-live-state-snapshots-and-backup-generation-check.md"
+      },
+      {
+        "area": "firmware-dumps",
+        "kind": "frontier",
+        "id": "F04",
+        "file": "9566-a6700-live-state-snapshots-and-backup-generation-check.md"
+      },
+      {
+        "area": "firmware-dumps",
+        "kind": "hazard",
+        "id": "H27",
+        "file": "9566-a6700-live-state-snapshots-and-backup-generation-check.md"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "claim",
+        "id": "C9128",
+        "file": "9566-a6700-live-state-snapshots-and-backup-generation-check.md",
+        "status": "verified-physical"
+      },
+      {
         "area": "vcdcodec",
         "kind": "claim",
         "id": "VCD11",
@@ -52229,6 +52709,22 @@
         "kind": "frontier",
         "id": "F01",
         "file": "9566-vcdcodec-f01-bitrate-vbv-gop.md"
+      }
+    ],
+    "E9567": [
+      {
+        "area": "qemu-a6700",
+        "kind": "claim",
+        "id": "C9130",
+        "file": "9567-a6700-ap-ui-stall-is-a-queue-0-sequence-blocked-in-a-cp-request.md",
+        "status": "open"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "claim",
+        "id": "C9131",
+        "file": "9567-a6700-ap-ui-stall-is-a-queue-0-sequence-blocked-in-a-cp-request.md",
+        "status": "open"
       }
     ],
     "E9568": [
@@ -55641,8 +56137,14 @@
     "0845-avcam-yc-pin-token-scan-and-callers.md": [
       "spica"
     ],
+    "0845-menu-touch-full-video-mode-mods-tab-and-back-swipe.md": [
+      "mods"
+    ],
     "0846-avcam-spica-4k-tap-descriptor-boundary.md": [
       "spica"
+    ],
+    "0846-ilce-7c-203-live-mlv2-mtf-and-mods.md": [
+      "mods"
     ],
     "0847-per-body-dmm-matrix-and-av-cam-allocnew-consumer-negative.md": [
       "dmm-idt"
@@ -55703,6 +56205,12 @@
     ],
     "0866-dmm-live-proc-udm-extents-margins-and-d1c-d2c-decode.md": [
       "dmm-idt"
+    ],
+    "0866-ilce-7m3-404-slot2-card-reader-and-preload-loader-not-reached-after-resume.md": [
+      "qemu-a6400"
+    ],
+    "0867-ilce-7m3-404-android-ram-loader-colour-folder-exclusion-and-film-sims-3d-err22.md": [
+      "qemu-a6400"
     ],
     "0867-libmpr-zve10-5th-body-m2d-gate6-and-tkhd-caller-trace.md": [
       "libmpr"
@@ -59035,6 +59543,15 @@
       "l3-userspace",
       "viewunified2"
     ],
+    "2756-libmpr-libobj-tag-strings-in-code-loaded-tables.md": [
+      "l3-userspace"
+    ],
+    "2757-libmpr-libobj-entry-witnessed-internal-rows-located.md": [
+      "l3-userspace"
+    ],
+    "2758-libmpr-libobj-entry-witness-located-library-cited-set.md": [
+      "l3-userspace"
+    ],
     "2759-idtdmm-d1a-idt-cam-segment-tables-and-header-classes.md": [
       "dmm-idt"
     ],
@@ -59106,6 +59623,33 @@
       "imaging-pipeline"
     ],
     "2871-libmpr-m2d-muxer-input-imports.md": [
+      "imaging-pipeline"
+    ],
+    "2872-libmpr-m2e-metadata-callers.md": [
+      "imaging-pipeline"
+    ],
+    "2873-libmpr-mxf-sequence-timestamps.md": [
+      "imaging-pipeline"
+    ],
+    "2874-libmpr-ff4-track-and-box-setup.md": [
+      "imaging-pipeline"
+    ],
+    "2875-libmpr-ssix-counts-and-range-selection.md": [
+      "imaging-pipeline"
+    ],
+    "2876-libmpr-sidx-lookup-and-subsegment-count.md": [
+      "imaging-pipeline"
+    ],
+    "2877-libmpr-playback-sidx-entry-bounds.md": [
+      "imaging-pipeline"
+    ],
+    "2878-libmpr-m1c-box-write-dispatch.md": [
+      "imaging-pipeline"
+    ],
+    "2879-libmpr-recording-index-cleanup.md": [
+      "imaging-pipeline"
+    ],
+    "2880-libmpr-dvd-picture-attributes.md": [
       "imaging-pipeline"
     ],
     "3000-avcam-dma-coherency-abi-closure.md": [
@@ -61205,8 +61749,14 @@
       "a6700-cp",
       "qemu-a6700"
     ],
+    "9566-a6700-live-state-snapshots-and-backup-generation-check.md": [
+      "firmware-dumps"
+    ],
     "9566-vcdcodec-f01-bitrate-vbv-gop.md": [
       "vcdcodec"
+    ],
+    "9567-a6700-ap-ui-stall-is-a-queue-0-sequence-blocked-in-a-cp-request.md": [
+      "qemu-a6700"
     ],
     "9568-libmpr-mp4-box-writer-chain.md": [
       "libmpr"
