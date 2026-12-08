@@ -1677,28 +1677,38 @@
     },
     {
       "symbol": "ff4_l_vurec_free_sidx",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2879"
+      ]
     },
     {
       "symbol": "ff4_l_vurec_free_sidx_ref",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2879"
+      ]
     },
     {
       "symbol": "ff4_l_vurec_free_ssix",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2879"
+      ]
     },
     {
       "symbol": "ff4_l_vurec_free_ssix_range",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2879"
+      ]
     },
     {
       "symbol": "ff4_l_vurec_free_ssix_subseg",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2879"
+      ]
     },
     {
       "symbol": "free",
