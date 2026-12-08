@@ -10,6 +10,7 @@ av-cam CC 3D LUT and gamma, the Arrivederci/ARRI color work, debayer/PSF/detail 
 evidence_span = "see record index"
 reviewed = "2026-12-01"
 records = [
+  "E2873",
   "E0505",
   "E2870",
   "E1788",
@@ -6510,3 +6511,10 @@ entities = ["img.cc-lut", "img.photographic-matrix-set"]
 status = "verified-offline"
 text = "The registered photographic matrix publisher returns through its original epilogue and writes signed gain-scaled matrices in byte order. Each stock extraction reproduces 421 matrices across 44 valid configurations and 15 matrices across two diagnostics, with matching hook-free controls."
 evidence = ["E2669"]
+
+[[claim]]
+id = "C8161"
+entities = ["img.recording-paths"]
+status = "verified-offline"
+text = "Three mxfIfo_CommonSequence timestamp imports have one direct caller each. Six original caller-window runs reach the corresponding ARM PLT entries with a receiver loaded at +4. The setContCreateTime window supplies seven 32-bit words, three in registers and four on the stack. The timestamp units and downstream MXF layout remain open."
+evidence = ["E2873"]

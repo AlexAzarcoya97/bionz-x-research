@@ -417,18 +417,24 @@
     },
     {
       "symbol": "_ZN21mxfIfo_CommonSequence14setCurrentTimeEv",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2873"
+      ]
     },
     {
       "symbol": "_ZN21mxfIfo_CommonSequence17setContCreateTimeEmmmmmmm",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2873"
+      ]
     },
     {
       "symbol": "_ZN21mxfIfo_CommonSequence25setContTimeToRecAttributeEv",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2873"
+      ]
     },
     {
       "symbol": "_ZN22DvdIpicMultiplexFilter21ConnectVINFOInputPlugEP25EncodeVideoInfoOutputPlug",
