@@ -107,6 +107,7 @@ def main():
     ).encode()
     maps_pos = [0]
     LOGW = []      # bytes written to /tmp_bt/mods/film_sims_3d.log
+    CLK = {"ms": 0}  # monotonic clock seen by a7k_now_ms() (C4 long press)
     MMAPS = []     # (pa, prot) of every /dev/mem mmap2
 
     def on_svc(uc, intno, user_data):
@@ -136,6 +137,10 @@ def main():
             pa = pgoff << 12
             MMAPS.append((pa, uc.reg_read(UC_ARM_REG_R2)))
             uc.reg_write(UC_ARM_REG_R0, pa)
+        elif nr == 263:  # clock_gettime(CLOCK_MONOTONIC): CLK["ms"] as the mod rebuilds it (ns >> 20)
+            ms = CLK["ms"]
+            uc.mem_write(uc.reg_read(UC_ARM_REG_R1), struct.pack("<II", ms // 1000, (ms % 1000) << 20))
+            uc.reg_write(UC_ARM_REG_R0, 0)
         elif nr in (4, 6, 91):  # write, close, munmap
             if nr == 4 and uc.reg_read(UC_ARM_REG_R0) == 30:
                 LOGW.append(bytes(uc.mem_read(uc.reg_read(UC_ARM_REG_R1), uc.reg_read(UC_ARM_REG_R2))))
@@ -381,7 +386,9 @@ def main():
     assert banner_ok(banner_px())
     assert key(0x15010102), "core MENU post passes through and does not disarm"
     assert struct.unpack("<I", mu.mem_read(EV + 4, 4))[0] == 0x15010112, "core post retagged to A7 III MENU"
-    assert key(0x15010102) and struct.unpack("<I", mu.mem_read(EV + 4, 4))[0] == 0x15010102, "later 0x15010102 untouched"
+    # A later 0x15010102 is a real C4 press: the preset-key candidate C4 LARGO (HK5). A C4 release whose press
+    # was not ours passes untouched and keeps the carousel open.
+    assert key(0x15010101) and struct.unpack("<I", mu.mem_read(EV + 4, 4))[0] == 0x15010101, "C4 release untouched"
     assert banner_ok(banner_px())
     g0 = shm_gen()
     for ev_id, what in ((0x15010092, "Right"), (0x150100a2, "Left"), (0x15010082, "Down"), (0x15010072, "Up")):
@@ -898,7 +905,9 @@ def main():
     print("FS3D: PP active -> blocked, no kit/vtable write, red warning card, OFF writes nothing: OK")
 
     # HK1. Preset key C1 reopens the carousel (nothing applied), second id/releases swallowed, C1 closes
+    #      (the default is C4 LARGO since the C4 long press, HK5; these cases set C1 = stored 2)
     arm()
+    mu.mem_write(ST_HK, struct.pack("<I", 2))
     assert key(0x15010102)
     assert u32(ST_PPB) == 0 and u32(ST_APPLIED) == 1
     assert not key(0x15010062) and not key(0x15010061) and u32(st + 4) == 0, "Center locks"
@@ -929,7 +938,7 @@ def main():
     assert not key(0x15010122) and not key(0x15010121) and u32(ST_HK) == 1, "Fn -> preset key OFF"
     assert not key(0x15010062) and not key(0x15010061)
     assert key(0x150103b2) and key(0x150103b1) and u32(st + 4) == 0, "OFF: C2 reaches the camera"
-    mu.mem_write(ST_HK, struct.pack("<I", 0))
+    mu.mem_write(ST_HK, struct.pack("<I", 2))
     # HK3. Inside MENU the preset key is stock; a half-press brings it back
     assert key(0x15010112) and key(0x150102e2) and u32(st + 4) == 0, "MENU: C1 is stock"
     key(0x150102e1); key(0x150103a2); key(0x150103a1)
@@ -958,6 +967,59 @@ def main():
     pp["value"] = 0
     call_thumb(MOD_BASE + off_off, 0)
     print("FS3D: preset key reopen/close, C2 assign, Fn OFF, stock in MENU, PP warning: OK")
+
+    # HK5. Default preset key = C4 LARGO: the press reaches the camera, the release opens after 600 ms
+    ST_C4DOWN, ST_C4T0 = ST_SCAN + 44, ST_SCAN + 48
+    mu.mem_write(ST_HK, struct.pack("<I", 0))
+    arm()
+    assert key(0x15010102), "core MENU post at ON: retagged, passes"
+    assert u32(ST_HK) == 0, "C4 at ON is the core post, not a preset-key choice"
+    assert not key(0x15010062) and not key(0x15010061) and u32(st + 4) == 0, "Center locks"
+    g = shm_gen()
+    n = len(MMAPS)
+    CLK["ms"] = 10000
+    assert key(0x15010102) and u32(ST_C4DOWN) == 1 and u32(st + 4) == 0, "C4 press reaches the camera"
+    CLK["ms"] = 10250
+    assert key(0x15010101) and u32(ST_C4DOWN) == 0 and u32(st + 4) == 0, "short C4: stock, no carousel"
+    CLK["ms"] = 20000
+    assert key(0x15010102)
+    CLK["ms"] = 20300
+    assert key(0x15010102) and u32(ST_C4T0) == 20000, "a repeated press keeps the first time"
+    CLK["ms"] = 20700
+    assert not key(0x15010101) and u32(st + 4) == 1, "held 700 ms: the release opens the carousel"
+    assert banner_ok(banner_px()) and shm_gen() == g and not writes_since(n), "reopen applies nothing"
+    assert "hk_open 15010101" in logs()
+    assert not key(0x15010102) and u32(st + 4) == 0 and banner_px() == 0, "C4 in the carousel closes it"
+    assert not key(0x15010101), "its release is swallowed"
+    CLK["ms"] = 30000
+    assert key(0x15010102)
+    assert key(0x15010092), "another key while C4 is down passes"
+    CLK["ms"] = 31000
+    assert key(0x15010101) and u32(st + 4) == 0, "another key in between cancels the hold"
+    assert key(0x150102e2) and key(0x150102e1), "C1 is stock while C4 LARGO is the preset key"
+    key(0x150103a2); key(0x150103a1)
+    assert key(0x15010112), "MENU passes"
+    CLK["ms"] = 40000
+    assert key(0x15010102)
+    CLK["ms"] = 41000
+    assert key(0x15010101) and u32(st + 4) == 0, "in MENU a long C4 stays stock"
+    assert key(0x15010022), "half-press: back in live view"
+    # C4 chosen inside the carousel when another key is the preset key
+    mu.mem_write(ST_HK, struct.pack("<I", 2))
+    assert not key(0x150102e2) and u32(st + 4) == 1
+    for e in (0x150103a2, 0x150102e1, 0x150103a1):
+        key(e)
+    assert not key(0x15010102) and u32(ST_HK) == 7 and u32(ST_HKMSG) == 1 and u32(st + 4) == 1, "C4 -> C4 LARGO"
+    assert not key(0x15010101)
+    assert "hk_set 00000006" in logs()
+    assert not key(0x15010062) and not key(0x15010061) and u32(st + 4) == 0
+    CLK["ms"] = 50000
+    key(0x15010102)
+    CLK["ms"] = 50650
+    assert not key(0x15010101) and u32(st + 4) == 1, "C4 LARGO reopens"
+    assert not key(0x15010062) and not key(0x15010061)
+    call_thumb(MOD_BASE + off_off, 0)
+    print("FS3D: C4 long press (default): short = stock, 600 ms = carousel, C4 closes, cancel, MENU stock, set: OK")
 
     # MV. Movie-mode OSD emulation: ch53 scans another 640x480 buffer -> mapped and drawn; other geometry logged
     mu.mem_write(XOSD_PA, b"\x00" * OSD_SIZE)

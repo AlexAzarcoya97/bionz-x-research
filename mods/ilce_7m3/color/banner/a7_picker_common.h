@@ -23,8 +23,11 @@ static void log_line(const char *tag, uint32_t v);
  *   KEY_TACT_CUSTOM2 (0x70e7) -> 0x150103b0                 C2
  *   KEY_TACT_CUSTOM3 (0x70ec) -> 0x150103e0                 C3
  *   KEY_TACT_AEL     (0x7090) -> 0x15010140                 AEL
- *   KEY_TACT_DELETE  (0x1f8)  -> 0x15010100                 C4 / trash: NOT offered, its press id 0x15010102 is
- *                                                           the id core.bin posts to close MENU (post_menu_key)
+ *   KEY_TACT_DELETE  (0x1f8)  -> 0x15010100                 C4 / trash: offered only as a LONG press (A7K_C4L).
+ *       Its press id 0x15010102 is also the id core.bin posts to close MENU (post_menu_key); that post comes
+ *       with MENU open (away) or is retagged by skip_first_menu, and a bare press never opens anything: the
+ *       carousel opens on the release, only after A7K_HOLD_MS. The press itself still reaches the camera, so a
+ *       stock C4 function (if one is assigned in shooting) fires too; leave C4 "Not set" for a clean hold.
  * Static table only: the ILCE-6400 analogue of C1 and AEL was logged on a body; these 7M3 ids were not. */
 #define A7K_OFF   0u
 #define A7K_C1    1u
@@ -32,7 +35,9 @@ static void log_line(const char *tag, uint32_t v);
 #define A7K_C3    3u
 #define A7K_AEL   4u
 #define A7K_FN    5u   /* never a preset key: in the open carousel Fn sets the preset key OFF */
-#define A7K_DEFAULT A7K_C1   /* stored value 0 = never set = this default */
+#define A7K_C4L   6u   /* C4 (trash) held for A7K_HOLD_MS, opens on the release */
+#define A7K_DEFAULT A7K_C4L  /* stored value 0 = never set = this default */
+#define A7K_HOLD_MS 600u
 #define A7K_TRASH_PRESS 0x15010102u
 #define A7K_TRASH_REL   0x15010101u
 #define A7K_MENU_PRESS  0x15010112u
@@ -40,7 +45,7 @@ static void log_line(const char *tag, uint32_t v);
 #define A7K_PLAY_PRESS  0x150100f2u
 #define A7K_PLAY_RETURN 0x150702a2u   /* ILCE-6400 playback -> shooting marker (E9276); unverified on 7M3 */
 
-/* Candidate key of an event (C1, C2, C3, AEL, Fn): (key << 4) | kind, kind 1 = press, 2 = release; 0 = other. */
+/* Candidate key of an event (C1, C2, C3, AEL, Fn, C4): (key << 4) | kind, kind 1 = press, 2 = release; 0 = other. */
 static inline uint32_t a7k_decode(uint32_t id) {
     uint32_t k;
     switch (id & ~0xfu) {
@@ -49,6 +54,7 @@ static inline uint32_t a7k_decode(uint32_t id) {
     case 0x150103e0u: k = A7K_C3; break;
     case 0x15010140u: k = A7K_AEL; break;
     case 0x15010120u: k = A7K_FN; break;   /* KEY_TACT_FN (0x7095) */
+    case 0x15010100u: k = A7K_C4L; break;  /* KEY_TACT_DELETE (0x1f8), C4 */
     default: return 0u;
     }
     uint32_t t = id & 0xfu;
@@ -60,7 +66,7 @@ static inline uint32_t a7k_decode(uint32_t id) {
 /* Effective preset key from the stored byte (0 = default, else key + 1). */
 static inline uint32_t a7k_eff(uint32_t stored) { return stored ? stored - 1u : A7K_DEFAULT; }
 
-/* Appends the key name ("C1", "C2", "C3", "AEL" or "OFF") at buf[n]; returns the new length. Built from
+/* Appends the key name ("C1", "C2", "C3", "AEL", "C4 LARGO" or "OFF") at buf[n]; returns the new length. Built from
  * characters, not a string table: a switch over literals becomes a relocated pointer table. */
 static int a7k_name_put(char *buf, int n, uint32_t k) {
     if (k >= A7K_C1 && k <= A7K_C3) {
@@ -68,10 +74,35 @@ static int a7k_name_put(char *buf, int n, uint32_t k) {
         buf[n++] = (char)('0' + (int)k);
     } else if (k == A7K_AEL) {
         buf[n++] = 'A'; buf[n++] = 'E'; buf[n++] = 'L';
+    } else if (k == A7K_C4L) {
+        buf[n++] = 'C'; buf[n++] = '4'; buf[n++] = ' ';
+        buf[n++] = 'L'; buf[n++] = 'A'; buf[n++] = 'R'; buf[n++] = 'G'; buf[n++] = 'O';
     } else {
         buf[n++] = 'O'; buf[n++] = 'F'; buf[n++] = 'F';
     }
     return n;
+}
+
+/* Monotonic clock in ~ms (seconds * 1000 + nanoseconds >> 20: no divide, monotonic, < 50 ms short per second). */
+static inline uint32_t a7k_now_ms(void) {
+    volatile long ts[2];
+    ts[0] = 0; ts[1] = 0;
+    sc3(263 /* clock_gettime */, 1 /* CLOCK_MONOTONIC */, (long)ts, 0);
+    return (uint32_t)ts[0] * 1000u + ((uint32_t)ts[1] >> 20);
+}
+
+/* C4 long press while the carousel is closed and C4L is the preset key. kc = a7k_decode(id).
+ * Returns 0 = not a C4 event, 1 = let it reach the camera, 2 = held long enough: open the carousel and
+ * swallow this release. A press that repeats while held keeps the first time stamp. */
+static inline uint32_t a7k_c4_hold(volatile uint32_t *down, volatile uint32_t *t0, uint32_t kc) {
+    if ((kc >> 4) != A7K_C4L) return 0u;
+    if ((kc & 0xfu) == 1u) {
+        if (!*down) { *t0 = a7k_now_ms(); *down = 1u; }
+        return 1u;
+    }
+    if (!*down) return 1u;
+    *down = 0u;
+    return a7k_now_ms() - *t0 >= A7K_HOLD_MS ? 2u : 1u;
 }
 
 /* Shutter half/full press ids (KEY_TACT_LOCK 0x15010020 / 0x15010250 / 0x150102b0, KEY_TACT_CAP 0x15010030):

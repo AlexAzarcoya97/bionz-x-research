@@ -168,3 +168,20 @@ in the menu. Scripts: `scripts_locales/sesion-26/qemu/drive27{a,b,c,d}.sh`, `aut
   420, and then stayed the same across all four switches. The menu shows S-Log3 Ext only inside Color.
 - [Q] p28a: the LCD went dark about a minute after the last key and keys no longer reached the menu (power save in
   the model). The same effect may explain p27b's dark late REC (section 4); not tested.
+
+## 7. Addendum: C4 long press opens the Film Sims 3D / Recipe Lab carousel (pack v7)
+
+- `a7_picker_common.h`: new preset key `A7K_C4L` ("C4 LARGO"), now the default (stored 0). C4 events are
+  `0x15010102` press / `0x15010101` release (`KEY_TACT_DELETE`). While the carousel is closed and the camera is in
+  live view, the press passes to the camera; the release opens the carousel when C4 was held ≥ 600 ms
+  (`clock_gettime(CLOCK_MONOTONIC)`, ms = s·1000 + ns>>20, no divide). Another key press in between cancels the hold.
+  Inside the open carousel C4 picks C4 LARGO, or closes the carousel if it already is the preset key. C1/C2/C3/AEL/OFF
+  stay selectable as before.
+- The core's MENU-close post is the same id `0x15010102`: it is still retagged once by `skip_first_menu` at ON;
+  outside that it only arrives with MENU open (`away`), where C4 stays stock.
+- [U] Film Sims 3D and Recipe Lab Unicorn tests (HK5): short press stock, 700 ms opens, repeated press keeps the first
+  time, C4 closes, cancel by another key, stock in MENU, C4 chosen in the carousel, reopen after the choice.
+- [Q] p28c (`scripts_locales/sesion-26/qemu/drive28c.sh`, `auto28c.sh`): QEMU's `delete` key posts the C4 ids on this
+  body. C4 held 900 ms → carousel shown, log `hk_open 15010101`; Center → `lock`; C4 tapped 150 ms → no carousel,
+  the camera's own C4 function ran (OSD "Touch Operation: Off"). The stock C4 function also runs on a long press.
+- Pack: Film Sims 3D `8367ad4e…`, Recipe Lab `c8578ea6…`, `MLV2.TAR` `7dd7bbf9…`, `libJit.so` `50485a57…`.

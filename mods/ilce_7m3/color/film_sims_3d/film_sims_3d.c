@@ -110,6 +110,9 @@ struct fs3d_state {
     uint32_t pp_raw;      /* last a7_pp_read() value */
     uint32_t applied;     /* 1 = this ON session tried to apply a look (OFF then writes BYPASS) */
     a7_scan_t scan;       /* VPH ch53 follower */
+    /* C4 long press (appended after scan, whose offset the Unicorn test uses) */
+    uint32_t c4_down;     /* 1 = a C4 press passed to the camera, its release still due */
+    uint32_t c4_t0;       /* a7k_now_ms() of that press */
 };
 
 _Static_assert(sizeof(struct fs3d_state) <= 768, "fs3d_state must fit --bss 768 (build_film_sims_3d.py)");
@@ -1135,7 +1138,10 @@ uint32_t fs3d_event_filter(void *ev) {
             }
         }
         uint32_t kc = a7k_decode(id);
-        if (!kc && (id & 0xffff000fu) == 0x15010002u) s->hk_down = 0u;   /* another key: no press pending */
+        if (!kc && (id & 0xffff000fu) == 0x15010002u) {   /* another key: no press pending */
+            s->hk_down = 0u;
+            s->c4_down = 0u;
+        }
         if (!s->armed) {
             if (s->swallow_enter_rel && id == KEY_ENTER_REL) {
                 s->swallow_enter_rel = 0u;
@@ -1147,7 +1153,16 @@ uint32_t fs3d_event_filter(void *ev) {
                 return 1u;
             }
             uint32_t hk = a7k_eff(s->hk);
-            if (kc == ((hk << 4) | 1u) && hk != A7K_OFF && hk != A7K_FN && !s->away) {
+            if (hk == A7K_C4L && !s->away) {
+                /* C4 held: the press reaches the camera, the release opens the carousel after A7K_HOLD_MS */
+                uint32_t r = a7k_c4_hold(&s->c4_down, &s->c4_t0, kc);
+                if (r == 2u) {
+                    open_picker(s, id);
+                    return 1u;
+                }
+                if (r == 1u) return 0u;
+            }
+            if (kc == ((hk << 4) | 1u) && hk != A7K_OFF && hk != A7K_FN && hk != A7K_C4L && !s->away) {
                 s->hk_down = 1u;
                 open_picker(s, id);
                 return 1u;
@@ -1168,18 +1183,17 @@ uint32_t fs3d_event_filter(void *ev) {
         if (!s->armed) return 0u;
         if (id == KEY_LEFT_PRESS || id == KEY_RIGHT_PRESS || id == KEY_UP_PRESS || id == KEY_DOWN_PRESS)
             s->idle = 0u;
-        if (id == KEY_CORE_MENU_POST) {
+        if (id == KEY_CORE_MENU_POST && s->skip_first_menu) {
             /* core.bin posts 0x15010102 right after starting the action to close MENU, but the
              * A7 III 4.04 MENU key is 0x15010112. Retag only that first post (skip_first_menu is
              * set by on() and the core posts synchronously after it); later 0x15010102 events are
-             * some other real input and pass through untouched. Never a disarm. */
-            if (s->skip_first_menu) {
-                *(volatile uint32_t *)((uintptr_t)ev + 4u) = KEY_MENU_EVENT;
-                log_line("menu_close", s->idx);
-            }
+             * a real C4 press (candidate key C4 LARGO in the carousel). Never a disarm. */
+            *(volatile uint32_t *)((uintptr_t)ev + 4u) = KEY_MENU_EVENT;
+            log_line("menu_close", s->idx);
             s->skip_first_menu = 0u;
             return 0u;
         }
+        if (id == KEY_CORE_MENU_POST) s->skip_first_menu = 0u;   /* a real C4 press: candidate key below */
         if (id == KEY_MENU_EVENT) {
             s->skip_first_menu = 0u;
             s->armed = 0u;

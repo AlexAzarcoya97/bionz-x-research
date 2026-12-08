@@ -193,6 +193,7 @@ def main():
     set_ch53(0x22a80000)                      # photo: ch53 scans OSD_A, nothing extra to map
     MMAPS = []
     LOG = []
+    CLK = {"ms": 0}  # monotonic clock seen by a7k_now_ms() (C4 long press)
 
     def on_svc(uc, intno, user_data):
         nr = uc.reg_read(UC_ARM_REG_R7)
@@ -228,6 +229,10 @@ def main():
                 uc.reg_write(UC_ARM_REG_R0, XOSD_VA)
             else:
                 uc.reg_write(UC_ARM_REG_R0, 0)
+        elif nr == 263:  # clock_gettime(CLOCK_MONOTONIC): CLK["ms"] as the mod rebuilds it (ns >> 20)
+            ms = CLK["ms"]
+            uc.mem_write(uc.reg_read(UC_ARM_REG_R1), struct.pack("<II", ms // 1000, (ms % 1000) << 20))
+            uc.reg_write(UC_ARM_REG_R0, 0)
         elif nr == 6:  # close
             uc.reg_write(UC_ARM_REG_R0, 0)
         else:
@@ -307,9 +312,11 @@ def main():
     call_thumb(MOD_BASE + handler_off, 0xdeadbeef, EV_BUF, 1)
     assert len(orig_push_calls) == 1, "core MENU post must pass through to close menu"
     assert struct.unpack("<I", mu.mem_read(EV_BUF + 4, 4))[0] == 0x15010112, "core post retagged to A7 III MENU"
-    mu.mem_write(EV_BUF, struct.pack("<II", 0, 0x15010102))
+    # A later 0x15010102 is a real C4 press (preset-key candidate C4 LARGO, HK5); a C4 release whose press was
+    # not ours passes untouched
+    mu.mem_write(EV_BUF, struct.pack("<II", 0, 0x15010101))
     call_thumb(MOD_BASE + handler_off, 0xdeadbeef, EV_BUF, 1)
-    assert len(orig_push_calls) == 2 and struct.unpack("<I", mu.mem_read(EV_BUF + 4, 4))[0] == 0x15010102, "later 0x15010102 untouched"
+    assert len(orig_push_calls) == 2 and struct.unpack("<I", mu.mem_read(EV_BUF + 4, 4))[0] == 0x15010101, "C4 release untouched"
 
     # 3. Send KEY_RIGHT_PRESS -> Classic Negative (idx=12: STD, sat=-3, con=+3, sharp=+1, ab=-1, gm=+1 -> -1)
     recorded_execs.clear()
@@ -526,7 +533,8 @@ def main():
     fresh_on()
     assert ev(0x15010062) is False and u32(st + 4) == 0, "Center locks"
     assert not ev(0x15010061), "Center release swallowed"
-    assert u32(ST_HK) == 0, "never set = default C1"
+    assert u32(ST_HK) == 0, "never set = default (C4 LARGO, HK5)"
+    mu.mem_write(ST_HK, struct.pack("<I", 2))           # these cases use C1 (stored 2)
     recorded_execs.clear()
     assert not ev(0x150102e2), "C1 press swallowed"
     assert u32(st + 4) == 1 and card_px(OSD_A_VA) > 5000 and not recorded_execs, "carousel reopened, nothing applied"
@@ -557,7 +565,7 @@ def main():
     assert not ev(0x15010121)
     assert not ev(0x15010062); ev(0x15010061)
     assert ev(0x150103b2) and ev(0x150103b1) and u32(st + 4) == 0, "preset key OFF: C2 reaches the camera"
-    mu.mem_write(ST_HK, struct.pack("<I", 0))           # back to the default (C1)
+    mu.mem_write(ST_HK, struct.pack("<I", 2))           # back to C1
     print("Preset key setting in the carousel: C2 assigned, C1 freed, Fn -> OFF: OK")
 
     # HK3. Away from live view: after MENU (or Fn/Playback) the preset key is stock until a shutter press
@@ -600,6 +608,58 @@ def main():
     pp["value"] = 0
     print("Preset key under a Picture Profile: warning card, nothing applied: OK")
     call_thumb(MOD_BASE + off_off, 0)
+
+    # HK5. Default preset key = C4 LARGO: the press reaches the camera, the release opens after 600 ms
+    ST_C4DOWN, ST_C4T0 = ST_SCAN + 44, ST_SCAN + 48
+    mu.mem_write(ST_HK, struct.pack("<I", 0))
+    fresh_on()
+    assert u32(ST_HK) == 0, "C4 at ON is the core post, not a preset-key choice"
+    assert not ev(0x15010062) and u32(st + 4) == 0, "Center locks"
+    ev(0x15010061)
+    recorded_execs.clear()
+    CLK["ms"] = 10000
+    assert ev(0x15010102) and u32(ST_C4DOWN) == 1 and u32(st + 4) == 0, "C4 press reaches the camera"
+    CLK["ms"] = 10250
+    assert ev(0x15010101) and u32(ST_C4DOWN) == 0 and u32(st + 4) == 0, "short C4: stock, no carousel"
+    CLK["ms"] = 20000
+    assert ev(0x15010102)
+    CLK["ms"] = 20300
+    assert ev(0x15010102) and u32(ST_C4T0) == 20000, "a repeated press keeps the first time"
+    CLK["ms"] = 20700
+    assert not ev(0x15010101) and u32(st + 4) == 1, "held 700 ms: the release opens the carousel"
+    assert card_px(OSD_A_VA) > 5000 and not recorded_execs, "reopen applies nothing"
+    assert any(l.startswith("hk_open 15010101") for l in LOG), LOG[-4:]
+    assert not ev(0x15010102) and u32(st + 4) == 0 and card_px(OSD_A_VA) == 0, "C4 in the carousel closes it"
+    assert not ev(0x15010101), "its release is swallowed"
+    CLK["ms"] = 30000
+    assert ev(0x15010102)
+    assert ev(0x15010092), "another key while C4 is down passes"
+    CLK["ms"] = 31000
+    assert ev(0x15010101) and u32(st + 4) == 0, "another key in between cancels the hold"
+    assert ev(0x150102e2) and ev(0x150102e1), "C1 is stock while C4 LARGO is the preset key"
+    ev(0x150103a2); ev(0x150103a1)
+    assert ev(0x15010112), "MENU passes"
+    CLK["ms"] = 40000
+    assert ev(0x15010102)
+    CLK["ms"] = 41000
+    assert ev(0x15010101) and u32(st + 4) == 0, "in MENU a long C4 stays stock"
+    assert ev(0x15010022), "half-press: back in live view"
+    mu.mem_write(ST_HK, struct.pack("<I", 2))
+    assert not ev(0x150102e2) and u32(st + 4) == 1
+    for e in (0x150103a2, 0x150102e1, 0x150103a1):
+        ev(e)
+    assert not ev(0x15010102) and u32(ST_HK) == 7 and u32(ST_HKMSG) == 1 and u32(st + 4) == 1, "C4 -> C4 LARGO"
+    assert not ev(0x15010101)
+    assert any(l.startswith("hk_set 00000006") for l in LOG)
+    assert not ev(0x15010062) and u32(st + 4) == 0
+    ev(0x15010061)
+    CLK["ms"] = 50000
+    ev(0x15010102)
+    CLK["ms"] = 50650
+    assert not ev(0x15010101) and u32(st + 4) == 1, "C4 LARGO reopens"
+    assert not ev(0x15010062); ev(0x15010061)
+    call_thumb(MOD_BASE + off_off, 0)
+    print("C4 long press (default): short = stock, 600 ms = carousel, C4 closes, cancel, MENU stock, set: OK")
 
     # MV1. Movie-mode OSD emulation: ch53 scans another 640x480 buffer -> mapped and drawn there too
     mu.mem_write(XOSD_VA, b"\x00" * OSD_SIZE)
