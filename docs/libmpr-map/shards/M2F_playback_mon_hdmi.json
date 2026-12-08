@@ -15,7 +15,9 @@
       "cpp_class": "CcEntryIdConv",
       "state": "DECOMPILED",
       "evidence": [
-        "E2749"
+        "E2749",
+        "E0882",
+        "E0886"
       ]
     },
     {
@@ -35,7 +37,9 @@
       "cpp_class": "DubbingBase",
       "state": "DECOMPILED",
       "evidence": [
-        "E2749"
+        "E2749",
+        "E0882",
+        "E0886"
       ]
     },
     {
@@ -43,8 +47,12 @@
       "vaddr": "0x00378330",
       "size": 204,
       "cpp_class": "DubbingBase",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E0875",
+        "E0882",
+        "E0886"
+      ]
     },
     {
       "symbol": "_ZN9DubbingIf20SetDubbingParametersEmhPN3MPR15DownConRecParamE",
@@ -61,24 +69,36 @@
       "vaddr": "0x00379f20",
       "size": 100,
       "cpp_class": "DubMon",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E0875",
+        "E0882",
+        "E0886"
+      ]
     },
     {
       "symbol": "_ZN6DubMon27Dubbing_CallbackExitDubbingEN3MPR5ErrCdE",
       "vaddr": "0x00379f84",
       "size": 100,
       "cpp_class": "DubMon",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E0875",
+        "E0882",
+        "E0886"
+      ]
     },
     {
       "symbol": "_ZN6DubMon28Dubbing_CallbackDubbingStartEN3MPR5ErrCdE",
       "vaddr": "0x00379fe8",
       "size": 100,
       "cpp_class": "DubMon",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E0875",
+        "E0882",
+        "E0886"
+      ]
     },
     {
       "symbol": "_ZN7Dubbing20SetDubbingParametersEmhPN3MPR15DownConRecParamE",
@@ -95,80 +115,118 @@
       "vaddr": "0x0037a54c",
       "size": 48,
       "cpp_class": "Dubbing",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E0875",
+        "E0882",
+        "E0886"
+      ]
     },
     {
       "symbol": "_ZN7Dubbing19CallbackExitDubbingEN3MPR5ErrCdE",
       "vaddr": "0x0037a57c",
       "size": 48,
       "cpp_class": "Dubbing",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E0875",
+        "E0882",
+        "E0886"
+      ]
     },
     {
       "symbol": "_ZN7Dubbing20CallbackDubbingStartEN3MPR5ErrCdE",
       "vaddr": "0x0037a5ac",
       "size": 48,
       "cpp_class": "Dubbing",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E0875",
+        "E0882",
+        "E0886"
+      ]
     },
     {
       "symbol": "_ZN10DubPlayRec24AudioPlayerChangePbSpeedEN3MPR9PlaySpeedE",
       "vaddr": "0x003839d0",
       "size": 44,
       "cpp_class": "DubPlayRec",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E0875",
+        "E0882",
+        "E0886"
+      ]
     },
     {
       "symbol": "_ZN10DubPlayRec18AudioPlayerPbStartEN3MPR9PlaySpeedE",
       "vaddr": "0x003839fc",
       "size": 104,
       "cpp_class": "DubPlayRec",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E0875",
+        "E0882",
+        "E0886"
+      ]
     },
     {
       "symbol": "_ZN13AudioPlayerIf7PbStartEN11pub_EntryId7EntryIdEN3MPR9PlaySpeedEb",
       "vaddr": "0x003982b4",
       "size": 220,
       "cpp_class": "AudioPlayerIf",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E0875",
+        "E0882",
+        "E0886"
+      ]
     },
     {
       "symbol": "_ZN13AudioPlayerIf7PbStartEN11pub_EntryId7EntryIdEN3MPR9PlaySpeedEbbS1_",
       "vaddr": "0x00398390",
       "size": 320,
       "cpp_class": "AudioPlayerIf",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E0875",
+        "E0882",
+        "E0886"
+      ]
     },
     {
       "symbol": "_ZN13AudioPlayerIf13ChangePbSpeedEN3MPR9PlaySpeedE",
       "vaddr": "0x00398528",
       "size": 92,
       "cpp_class": "AudioPlayerIf",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E0875",
+        "E0882",
+        "E0886"
+      ]
     },
     {
       "symbol": "_ZN13IndexPlayerIf5EnterEN3MPR11ContentTypeE",
       "vaddr": "0x0039f37e",
       "size": 24,
       "cpp_class": "IndexPlayerIf",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E0875"
+      ]
     },
     {
       "symbol": "_ZN13IndexPlayerIf44SetIndexReadStartParamListForDBJpegThumbnailEPN11pub_EntryId7EntryIdEPN3MPR10BufferAreaEm",
       "vaddr": "0x0039f7bc",
       "size": 208,
       "cpp_class": "IndexPlayerIf",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E0875",
+        "E0882",
+        "E0886"
+      ]
     },
     {
       "symbol": "_ZN11IndexPlayer44SetIndexReadStartParamListForDBJpegThumbnailEPN11pub_EntryId7EntryIdEPN3MPR10BufferAreaEm",
@@ -177,7 +235,9 @@
       "cpp_class": "IndexPlayer",
       "state": "DECOMPILED",
       "evidence": [
-        "E2749"
+        "E2749",
+        "E0882",
+        "E0886"
       ]
     },
     {
@@ -185,96 +245,144 @@
       "vaddr": "0x003a74ac",
       "size": 184,
       "cpp_class": "PlayJpegThum",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E0875",
+        "E0882",
+        "E0886"
+      ]
     },
     {
       "symbol": "_ZN12PlayJpegThum19CopyReadStillStreamEPN3MPR14BufferAreaInfoE",
       "vaddr": "0x003a7870",
       "size": 196,
       "cpp_class": "PlayJpegThum",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E0875",
+        "E0882",
+        "E0886"
+      ]
     },
     {
       "symbol": "_ZN13MoviePlayerIf5EnterEN9PlayerDef15ColorDiffSignalEN3MPR8PlayModeENS2_11MoviePbTypeEP12MultiConvEtcNS2_19StillPlayOutputModeEb",
       "vaddr": "0x003aaa14",
       "size": 176,
       "cpp_class": "MoviePlayerIf",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E0875",
+        "E0882",
+        "E0886"
+      ]
     },
     {
       "symbol": "_ZN13MoviePlayerIf7PbStartEN11pub_EntryId7EntryIdEPN9PubResume10ResumeInfoEN3MPR9PlaySpeedEmbbbS1_bS1_bbbbb",
       "vaddr": "0x003aaae0",
       "size": 816,
       "cpp_class": "MoviePlayerIf",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E0875",
+        "E0882",
+        "E0886"
+      ]
     },
     {
       "symbol": "_ZN13MoviePlayerIf7PbStartEPcN3MPR9PlaySpeedEm",
       "vaddr": "0x003aae10",
       "size": 132,
       "cpp_class": "MoviePlayerIf",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E0875",
+        "E0882",
+        "E0886"
+      ]
     },
     {
       "symbol": "_ZN13MoviePlayerIf13ChangePbSpeedEN3MPR9PlaySpeedE",
       "vaddr": "0x003aaee4",
       "size": 52,
       "cpp_class": "MoviePlayerIf",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E0875",
+        "E0882",
+        "E0886"
+      ]
     },
     {
       "symbol": "_ZN13MoviePlayerIf16ChangePbPositionEPcN3MPR9PlaySpeedEm",
       "vaddr": "0x003aaf28",
       "size": 100,
       "cpp_class": "MoviePlayerIf",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E0875",
+        "E0882",
+        "E0886"
+      ]
     },
     {
       "symbol": "_ZN11MoviePlayer5EnterEN9PlayerDef15ColorDiffSignalEN3MPR8PlayModeENS2_11MoviePbTypeEP12MultiConvEtcNS2_19StillPlayOutputModeEb",
       "vaddr": "0x003ab3e4",
       "size": 54,
       "cpp_class": "MoviePlayer",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E0875",
+        "E0882",
+        "E0886"
+      ]
     },
     {
       "symbol": "_ZN11MoviePlayer7PbStartEN11pub_EntryId7EntryIdEPN9PubResume10ResumeInfoEN3MPR9PlaySpeedEmbbbS1_bS1_bbbbb",
       "vaddr": "0x003ab446",
       "size": 202,
       "cpp_class": "MoviePlayer",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E0875",
+        "E0882",
+        "E0886"
+      ]
     },
     {
       "symbol": "_ZN11MoviePlayer7PbStartEPcN3MPR9PlaySpeedEm",
       "vaddr": "0x003ab510",
       "size": 32,
       "cpp_class": "MoviePlayer",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E0875",
+        "E0882",
+        "E0886"
+      ]
     },
     {
       "symbol": "_ZN11MoviePlayer13ChangePbSpeedEN3MPR9PlaySpeedE",
       "vaddr": "0x003ab590",
       "size": 32,
       "cpp_class": "MoviePlayer",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E0875",
+        "E0882",
+        "E0886"
+      ]
     },
     {
       "symbol": "_ZN11MoviePlayer16ChangePbPositionEPcN3MPR9PlaySpeedEm",
       "vaddr": "0x003ab5d0",
       "size": 32,
       "cpp_class": "MoviePlayer",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E0875",
+        "E0882",
+        "E0886"
+      ]
     },
     {
       "symbol": "_ZN12PlayMovieCam15SetPbStartParamEN11pub_EntryId7EntryIdEPN9PubResume10ResumeInfoEN3MPR9PlaySpeedEmbbbS1_bS1_bbbbb",
@@ -283,7 +391,9 @@
       "cpp_class": "PlayMovieCam",
       "state": "DECOMPILED",
       "evidence": [
-        "E2749"
+        "E2749",
+        "E0882",
+        "E0886"
       ]
     },
     {
@@ -293,7 +403,9 @@
       "cpp_class": "PlayMovieCam",
       "state": "DECOMPILED",
       "evidence": [
-        "E2749"
+        "E2749",
+        "E0882",
+        "E0886"
       ]
     },
     {
@@ -301,16 +413,24 @@
       "vaddr": "0x003b05b4",
       "size": 528,
       "cpp_class": "PlayMovieCam",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E0875",
+        "E0882",
+        "E0886"
+      ]
     },
     {
       "symbol": "_ZN12PlayMovieCamC2EPvPFbmmS0_mbS0_EN3MPR8TvSystemE",
       "vaddr": "0x003b05b4",
       "size": 528,
       "cpp_class": "PlayMovieCam",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E0875",
+        "E0882",
+        "E0886"
+      ]
     },
     {
       "symbol": "_ZN12PlayMovieCam13SetEnterParamEN9PlayerDef15ColorDiffSignalEN3MPR8PlayModeENS2_11MoviePbTypeEP12MultiConvEtcNS2_19StillPlayOutputModeEb",
@@ -327,9 +447,10 @@
       "vaddr": "0x003c24c8",
       "size": 24,
       "cpp_class": "PlayMovieFtCtrlMovie",
-      "state": "DECOMPILED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E2749"
+        "E2749",
+        "E0875"
       ]
     },
     {
@@ -337,9 +458,10 @@
       "vaddr": "0x003c24e0",
       "size": 24,
       "cpp_class": "PlayMovieFtCtrlMovie",
-      "state": "DECOMPILED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E2749"
+        "E2749",
+        "E0875"
       ]
     },
     {
@@ -357,17 +479,22 @@
       "vaddr": "0x003c4794",
       "size": 564,
       "cpp_class": "PlayMovieFtCtrl",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E0875",
+        "E0882",
+        "E0886"
+      ]
     },
     {
       "symbol": "_ZN20PlayMovieFtCtrlStill23ConvPlayModeMprToFilterEN3MPR8PlayModeE",
       "vaddr": "0x003c5f38",
       "size": 24,
       "cpp_class": "PlayMovieFtCtrlStill",
-      "state": "DECOMPILED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E2749"
+        "E2749",
+        "E0875"
       ]
     },
     {
@@ -375,9 +502,10 @@
       "vaddr": "0x003c6444",
       "size": 24,
       "cpp_class": "PlayMovieFtCtrlStill",
-      "state": "DECOMPILED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E2749"
+        "E2749",
+        "E0875"
       ]
     },
     {
@@ -387,7 +515,9 @@
       "cpp_class": "PlayMovieFtCtrlStill",
       "state": "DECOMPILED",
       "evidence": [
-        "E2749"
+        "E2749",
+        "E0882",
+        "E0886"
       ]
     },
     {
@@ -395,9 +525,10 @@
       "vaddr": "0x003c7ab8",
       "size": 24,
       "cpp_class": "PlayMovie",
-      "state": "DECOMPILED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E2749"
+        "E2749",
+        "E0875"
       ]
     },
     {
@@ -427,7 +558,9 @@
       "cpp_class": "PlayStill",
       "state": "DECOMPILED",
       "evidence": [
-        "E2749"
+        "E2749",
+        "E0882",
+        "E0886"
       ]
     },
     {
@@ -437,7 +570,9 @@
       "cpp_class": "PlayStill",
       "state": "DECOMPILED",
       "evidence": [
-        "E2749"
+        "E2749",
+        "E0882",
+        "E0886"
       ]
     },
     {
@@ -445,16 +580,24 @@
       "vaddr": "0x003c8bdc",
       "size": 144,
       "cpp_class": "PlayStill",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E0875",
+        "E0882",
+        "E0886"
+      ]
     },
     {
       "symbol": "_ZN9PlayStill19SetPreLoadStillListEN11pub_EntryId16ContentConditionEN3MPR9StillTypeENS0_7EntryIdEm",
       "vaddr": "0x003c8e20",
       "size": 76,
       "cpp_class": "PlayStill",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E0875",
+        "E0882",
+        "E0886"
+      ]
     },
     {
       "symbol": "_ZN9PlayStill20SetChangeRotateParamEN11pub_EntryId7EntryIdEN3MPR12RotateDegreeE",
@@ -471,153 +614,226 @@
       "vaddr": "0x003c9638",
       "size": 376,
       "cpp_class": "PlayStill",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E0875",
+        "E0882",
+        "E0886"
+      ]
     },
     {
       "symbol": "_ZN9PlayStill16GetStillFileInfoEPmPN3MPR5T_LTMEPc",
       "vaddr": "0x003c985c",
       "size": 188,
       "cpp_class": "PlayStill",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E0875",
+        "E0882",
+        "E0886"
+      ]
     },
     {
       "symbol": "_ZN9PlayStill28GetStillFileInfoForUnconformEPmPN3MPR5T_LTMEPc",
       "vaddr": "0x003c9918",
       "size": 184,
       "cpp_class": "PlayStill",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E0875",
+        "E0882",
+        "E0886"
+      ]
     },
     {
       "symbol": "_ZN9PlayStill30GetStillDateInfoAndExifCamInfoEPmPN3MPR5T_LTMES3_S0_PNS1_7CamInfoE",
       "vaddr": "0x003c99d0",
       "size": 244,
       "cpp_class": "PlayStill",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E0875",
+        "E0882",
+        "E0886"
+      ]
     },
     {
       "symbol": "_ZN9PlayStill16GetStillDateInfoEPN3MPR5T_LTMES2_",
       "vaddr": "0x003c9ac4",
       "size": 156,
       "cpp_class": "PlayStill",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E0875",
+        "E0882",
+        "E0886"
+      ]
     },
     {
       "symbol": "_ZN9PlayStill14GetExifCamInfoEPN3MPR7CamInfoE",
       "vaddr": "0x003c9ba8",
       "size": 108,
       "cpp_class": "PlayStill",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E0875",
+        "E0882",
+        "E0886"
+      ]
     },
     {
       "symbol": "_ZN9PlayStill10GetGpsInfoEPbPN3MPR7GpsInfoE",
       "vaddr": "0x003c9c14",
       "size": 116,
       "cpp_class": "PlayStill",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E0875",
+        "E0882",
+        "E0886"
+      ]
     },
     {
       "symbol": "_ZN9PlayStill22GetContinuousShootInfoEPN3MPR12CategoryTypeEPb",
       "vaddr": "0x003c9cc4",
       "size": 116,
       "cpp_class": "PlayStill",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E0875",
+        "E0882",
+        "E0886"
+      ]
     },
     {
       "symbol": "_ZN9PlayStill15GetPanoramaInfoEPN3MPR12PanoramaInfoE",
       "vaddr": "0x003c9d38",
       "size": 160,
       "cpp_class": "PlayStill",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E0875",
+        "E0882",
+        "E0886"
+      ]
     },
     {
       "symbol": "_ZN9PlayStill13GetAppOneDataEPN3MPR10BufferAreaE",
       "vaddr": "0x003c9dd8",
       "size": 104,
       "cpp_class": "PlayStill",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E0875",
+        "E0882",
+        "E0886"
+      ]
     },
     {
       "symbol": "_ZN9PlayStill16GetStillFileTypeEPN3MPR13StillFileTypeE",
       "vaddr": "0x003c9e88",
       "size": 88,
       "cpp_class": "PlayStill",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E0875",
+        "E0882",
+        "E0886"
+      ]
     },
     {
       "symbol": "_ZN9PlayStill17GetImageCountInfoEPN3MPR14ImageCountInfoE",
       "vaddr": "0x003c9ee0",
       "size": 80,
       "cpp_class": "PlayStill",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E0875",
+        "E0882",
+        "E0886"
+      ]
     },
     {
       "symbol": "_ZN9PlayStill12GetColorInfoEPN3MPR15StillColorSpaceE",
       "vaddr": "0x003c9f30",
       "size": 84,
       "cpp_class": "PlayStill",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E0875",
+        "E0882",
+        "E0886"
+      ]
     },
     {
       "symbol": "_ZN9PlayStill19CopyReadStillStreamEPN3MPR14BufferAreaInfoE",
       "vaddr": "0x003c9ff0",
       "size": 300,
       "cpp_class": "PlayStill",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E0875",
+        "E0882",
+        "E0886"
+      ]
     },
     {
       "symbol": "_ZN9PlayStill11GetDpofInfoEPN3MPR8DPOFInfoE",
       "vaddr": "0x003cad38",
       "size": 184,
       "cpp_class": "PlayStill",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E0875",
+        "E0882",
+        "E0886"
+      ]
     },
     {
       "symbol": "_ZN9PlayStill24GetHighlightMarkExistentEPN3MPR12MarkExistentE",
       "vaddr": "0x003caee4",
       "size": 100,
       "cpp_class": "PlayStill",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E0875",
+        "E0882",
+        "E0886"
+      ]
     },
     {
       "symbol": "_ZN9PlayStill15GetRawMakerNoteEPN3MPR10BufferInfoE",
       "vaddr": "0x003caf9c",
       "size": 120,
       "cpp_class": "PlayStill",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E0875",
+        "E0882",
+        "E0886"
+      ]
     },
     {
       "symbol": "_ZN9PlayStill17GetRawMainSrcDataEPN3MPR10BufferInfoE",
       "vaddr": "0x003cb014",
       "size": 120,
       "cpp_class": "PlayStill",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E0875",
+        "E0882",
+        "E0886"
+      ]
     },
     {
       "symbol": "_ZN9PlayStill25convertRotateInfoForMprIfEN17StillReaderFilter13T_ROTATE_INFOE",
       "vaddr": "0x003cb08c",
       "size": 24,
       "cpp_class": "PlayStill",
-      "state": "DECOMPILED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E2749"
+        "E2749",
+        "E0875"
       ]
     },
     {
@@ -625,8 +841,12 @@
       "vaddr": "0x003cb9e4",
       "size": 604,
       "cpp_class": "PlayStill",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E0875",
+        "E0882",
+        "E0886"
+      ]
     },
     {
       "symbol": "_ZN9PlayStill16printExifCamInfoEPN3MPR7CamInfoE",
@@ -635,7 +855,9 @@
       "cpp_class": "PlayStill",
       "state": "DECOMPILED",
       "evidence": [
-        "E2749"
+        "E2749",
+        "E0882",
+        "E0886"
       ]
     },
     {
@@ -643,96 +865,144 @@
       "vaddr": "0x003d238c",
       "size": 884,
       "cpp_class": "StillPlayerIf",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E0875",
+        "E0882",
+        "E0886"
+      ]
     },
     {
       "symbol": "_ZN13StillPlayerIf15PlayStillSingleEPN3MPR9StillTypeEmN11pub_EntryId7EntryIdEN11PubBaseband15PixelBufferAreaENS_23PlayStillSingleCtrlInfoE",
       "vaddr": "0x003d2700",
       "size": 604,
       "cpp_class": "StillPlayerIf",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E0875",
+        "E0882",
+        "E0886"
+      ]
     },
     {
       "symbol": "_ZN13StillPlayerIf15ReadStillSingleEPN3MPR9StillTypeEmN11pub_EntryId7EntryIdEmPNS0_10BufferAreaE",
       "vaddr": "0x003d2980",
       "size": 416,
       "cpp_class": "StillPlayerIf",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E0875",
+        "E0882",
+        "E0886"
+      ]
     },
     {
       "symbol": "_ZN13StillPlayerIf14PlayStillMultiEPN3MPR9StillTypeEmPN11pub_EntryId7EntryIdEPmPNS_22PlayStillMultiCtrlInfoEm",
       "vaddr": "0x003d2c64",
       "size": 424,
       "cpp_class": "StillPlayerIf",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E0875",
+        "E0882",
+        "E0886"
+      ]
     },
     {
       "symbol": "_ZN13StillPlayerIf19SetPreLoadStillListEN11pub_EntryId16ContentConditionEN3MPR9StillTypeENS0_7EntryIdEm",
       "vaddr": "0x003d2e30",
       "size": 272,
       "cpp_class": "StillPlayerIf",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E0875",
+        "E0882",
+        "E0886"
+      ]
     },
     {
       "symbol": "_ZN13StillPlayerIf21ChangeStillRotateInfoEN11pub_EntryId7EntryIdEN3MPR12RotateDegreeE",
       "vaddr": "0x003d3218",
       "size": 76,
       "cpp_class": "StillPlayerIf",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E0875",
+        "E0882",
+        "E0886"
+      ]
     },
     {
       "symbol": "_ZN11StillPlayer15PlayStillSingleEPN3MPR9StillTypeEmN11pub_EntryId7EntryIdEmN12PlayerGlobal13OutputPosInfoEN13StillPlayerIf23PlayStillSingleCtrlInfoEPNS0_10BufferAreaEbPNS0_14RawDevelopInfoE",
       "vaddr": "0x003d37b8",
       "size": 324,
       "cpp_class": "StillPlayer",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E0875",
+        "E0882",
+        "E0886"
+      ]
     },
     {
       "symbol": "_ZN11StillPlayer15ReadStillSingleEPN3MPR9StillTypeEmN11pub_EntryId7EntryIdEmPNS0_10BufferAreaE",
       "vaddr": "0x003d3928",
       "size": 156,
       "cpp_class": "StillPlayer",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E0875",
+        "E0882",
+        "E0886"
+      ]
     },
     {
       "symbol": "_ZN11StillPlayer14PlayStillMultiEPN3MPR9StillTypeEmPN11pub_EntryId7EntryIdEPmPN13StillPlayerIf22PlayStillMultiCtrlInfoEm",
       "vaddr": "0x003d3a94",
       "size": 204,
       "cpp_class": "StillPlayer",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E0875",
+        "E0882",
+        "E0886"
+      ]
     },
     {
       "symbol": "_ZN11StillPlayer19SetPreLoadStillListEN11pub_EntryId16ContentConditionEN3MPR9StillTypeENS0_7EntryIdEm",
       "vaddr": "0x003d3b8c",
       "size": 84,
       "cpp_class": "StillPlayer",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E0875",
+        "E0882",
+        "E0886"
+      ]
     },
     {
       "symbol": "_ZN11StillPlayer21ChangeStillRotateInfoEN11pub_EntryId7EntryIdEN3MPR12RotateDegreeE",
       "vaddr": "0x003d3f88",
       "size": 88,
       "cpp_class": "StillPlayer",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E0875",
+        "E0882",
+        "E0886"
+      ]
     },
     {
       "symbol": "_ZN11StillPlayer16printExifCamInfoEPN3MPR7CamInfoE",
       "vaddr": "0x003d430c",
       "size": 1940,
       "cpp_class": "StillPlayer",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E0875",
+        "E0882",
+        "E0886"
+      ]
     },
     {
       "symbol": "_ZN11StillPlayer13PrintTimeInfoEPN3MPR5T_LTME",
@@ -741,7 +1011,9 @@
       "cpp_class": "StillPlayer",
       "state": "DECOMPILED",
       "evidence": [
-        "E2749"
+        "E2749",
+        "E0882",
+        "E0886"
       ]
     },
     {
@@ -749,40 +1021,60 @@
       "vaddr": "0x004b2f30",
       "size": 48,
       "cpp_class": "DirectEngCnv",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E0875",
+        "E0882",
+        "E0886"
+      ]
     },
     {
       "symbol": "_ZN12DirectEngCnv31CnvHighlightMovieStatusAviToMprEN9AviGlobal23HighlightPlaylistStatusEPN3MPR20HighlightMovieStatusE",
       "vaddr": "0x004b2f60",
       "size": 48,
       "cpp_class": "DirectEngCnv",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E0875",
+        "E0882",
+        "E0886"
+      ]
     },
     {
       "symbol": "_ZN17DirectEngPlaylist22SetHighlightCommonInfoERK5T_LTMS2_N3MPR14HighlightThemeEb",
       "vaddr": "0x004bc63c",
       "size": 80,
       "cpp_class": "DirectEngPlaylist",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E0875",
+        "E0882",
+        "E0886"
+      ]
     },
     {
       "symbol": "_ZN17DirectEngPlaylist22GetHighlightCommonInfoEP5T_LTMS1_PN3MPR14HighlightThemeEPb",
       "vaddr": "0x004bc68c",
       "size": 76,
       "cpp_class": "DirectEngPlaylist",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E0875",
+        "E0882",
+        "E0886"
+      ]
     },
     {
       "symbol": "_ZN18DEngScenarioWriter18MakeHighlightMovieEN11pub_EntryId7EntryIdES1_N3MPR14HighlightThemeENS2_17HighlightDurationEbP17DirectEngPlaylist",
       "vaddr": "0x004bf278",
       "size": 312,
       "cpp_class": "DEngScenarioWriter",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E0875",
+        "E0882",
+        "E0886"
+      ]
     },
     {
       "symbol": "_ZN8DubErrCd5toMPREv",
@@ -801,7 +1093,9 @@
       "cpp_class": "DubbingUtil",
       "state": "DECOMPILED",
       "evidence": [
-        "E2749"
+        "E2749",
+        "E0882",
+        "E0886"
       ]
     },
     {
@@ -811,7 +1105,9 @@
       "cpp_class": "DubbingUtil",
       "state": "DECOMPILED",
       "evidence": [
-        "E2749"
+        "E2749",
+        "E0882",
+        "E0886"
       ]
     },
     {
@@ -819,192 +1115,288 @@
       "vaddr": "0x004cfe20",
       "size": 224,
       "cpp_class": "DubLoadLib",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E0875",
+        "E0882",
+        "E0886"
+      ]
     },
     {
       "symbol": "_ZN10DubLoadLibC1EP4MMgrS1_S1_mmN3MPR11DubbingTypeENS2_14FileSystemTypeE",
       "vaddr": "0x004cff00",
       "size": 112,
       "cpp_class": "DubLoadLib",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E0875",
+        "E0882",
+        "E0886"
+      ]
     },
     {
       "symbol": "_ZN10DubLoadLibC2EP4MMgrS1_S1_mmN3MPR11DubbingTypeENS2_14FileSystemTypeE",
       "vaddr": "0x004cff00",
       "size": 112,
       "cpp_class": "DubLoadLib",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E0875",
+        "E0882",
+        "E0886"
+      ]
     },
     {
       "symbol": "_ZN10DubLoadLib6CreateEP4MMgrS1_S1_mmN3MPR11DubbingTypeENS2_14FileSystemTypeEPPS_",
       "vaddr": "0x004cff70",
       "size": 448,
       "cpp_class": "DubLoadLib",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E0875",
+        "E0882",
+        "E0886"
+      ]
     },
     {
       "symbol": "_ZN10DubLoadLib14CheckMMgrStateEP4MMgrmNS0_8LoadTypeEPmPN3MPR7FmtTypeE",
       "vaddr": "0x004d02ce",
       "size": 222,
       "cpp_class": "DubLoadLib",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E0875",
+        "E0882",
+        "E0886"
+      ]
     },
     {
       "symbol": "_ZN10DubLoadLib6UnloadEP4MMgrN3MPR11ContentTypeE",
       "vaddr": "0x004d1338",
       "size": 212,
       "cpp_class": "DubLoadLib",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E0875",
+        "E0882",
+        "E0886"
+      ]
     },
     {
       "symbol": "_ZN10DubLoadLib4LoadEP4MMgrN3MPR11ContentTypeE",
       "vaddr": "0x004d140c",
       "size": 244,
       "cpp_class": "DubLoadLib",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E0875",
+        "E0882",
+        "E0886"
+      ]
     },
     {
       "symbol": "_ZN6DubMgr18SetDubbingDateCodeEN3MPR8DateCodeE",
       "vaddr": "0x004d1e74",
       "size": 212,
       "cpp_class": "DubMgr",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E0875",
+        "E0882",
+        "E0886"
+      ]
     },
     {
       "symbol": "_ZN6DubMgr14NewDubbingListEmmmmmmN3MPR11DubbingTypeEbNS0_14FileSystemTypeEPNS0_15DownConRecParamEbbb",
       "vaddr": "0x004d3bd8",
       "size": 600,
       "cpp_class": "DubMgr",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E0875",
+        "E0882",
+        "E0886"
+      ]
     },
     {
       "symbol": "_ZN6DubMgr14NewDubbingListEmmmmmmN3MPR11DubbingTypeEbNS0_14FileSystemTypeEPNS0_15DownConRecParamE",
       "vaddr": "0x0051fdf8",
       "size": 52,
       "cpp_class": "DubMgr",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E0875",
+        "E0882",
+        "E0886"
+      ]
     },
     {
       "symbol": "_ZN6DubMgr14NewDubbingListEmmmmmN3MPR11DubbingTypeEbbbb",
       "vaddr": "0x0051fe2c",
       "size": 64,
       "cpp_class": "DubMgr",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E0875",
+        "E0882",
+        "E0886"
+      ]
     },
     {
       "symbol": "_ZN12FeaHighlight16EnterHighlightPbEmmN3MPR8PlayModeEmPNS0_10VMuteColorEmPN7MemInfo6MemTblENS0_11MoviePbTypeE",
       "vaddr": "0x00526790",
       "size": 376,
       "cpp_class": "FeaHighlight",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E0875",
+        "E0882",
+        "E0886"
+      ]
     },
     {
       "symbol": "_ZN12FeaHighlight18MakeHighlightMovieEmmN3MPR8PlayModeEmN11pub_EntryId7EntryIdES3_NS0_14HighlightThemeEmbNS0_17HighlightDurationEmmbmbPS3_m",
       "vaddr": "0x00526988",
       "size": 392,
       "cpp_class": "FeaHighlight",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E0875",
+        "E0882",
+        "E0886"
+      ]
     },
     {
       "symbol": "_ZN12FeaHighlight15SetScenarioInfoEPvmmmN3MPR8PlayModeEmmm",
       "vaddr": "0x00526b2c",
       "size": 368,
       "cpp_class": "FeaHighlight",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E0875",
+        "E0882",
+        "E0886"
+      ]
     },
     {
       "symbol": "_ZN12FeaHighlight18PlayHighlightMovieEmN11pub_EntryId7EntryIdEPN5MprIf22PlayHighlightMovieCtrlE",
       "vaddr": "0x00526d4c",
       "size": 388,
       "cpp_class": "FeaHighlight",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E0875",
+        "E0882",
+        "E0886"
+      ]
     },
     {
       "symbol": "_ZN12FeaHighlight22ChangeHighlightPbSpeedEN3MPR9PlaySpeedE",
       "vaddr": "0x00526ed0",
       "size": 144,
       "cpp_class": "FeaHighlight",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E0875",
+        "E0882",
+        "E0886"
+      ]
     },
     {
       "symbol": "_ZN12FeaHighlight20ChangeHighlightEntryEN11pub_EntryId7EntryIdEN3MPR9PlaySpeedE",
       "vaddr": "0x00527064",
       "size": 296,
       "cpp_class": "FeaHighlight",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E0875",
+        "E0882",
+        "E0886"
+      ]
     },
     {
       "symbol": "_ZN12FeaHighlight16PlayHighlightBgmEN11pub_EntryId7EntryIdEPN5MprIf20PlayHighlightBgmCtrlE",
       "vaddr": "0x0052718c",
       "size": 164,
       "cpp_class": "FeaHighlight",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E0875",
+        "E0882",
+        "E0886"
+      ]
     },
     {
       "symbol": "_ZN12FeaHighlight18LoadHighlightMovieEmmN3MPR8PlayModeEmN11pub_EntryId7EntryIdEm",
       "vaddr": "0x0052735c",
       "size": 316,
       "cpp_class": "FeaHighlight",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E0875",
+        "E0882",
+        "E0886"
+      ]
     },
     {
       "symbol": "_ZN12FeaHighlight10MovieEnterEN9PlayerDef15ColorDiffSignalEN3MPR8PlayModeENS2_11MoviePbTypeE",
       "vaddr": "0x00528900",
       "size": 88,
       "cpp_class": "FeaHighlight",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E0875",
+        "E0882",
+        "E0886"
+      ]
     },
     {
       "symbol": "_ZN12FeaHighlight12MoviePbStartEN11pub_EntryId7EntryIdEN3MPR9PlaySpeedEmbbbbb",
       "vaddr": "0x00528998",
       "size": 212,
       "cpp_class": "FeaHighlight",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E0875",
+        "E0882",
+        "E0886"
+      ]
     },
     {
       "symbol": "_ZN12FeaHighlight18MovieChangePbSpeedEN3MPR9PlaySpeedE",
       "vaddr": "0x00528c34",
       "size": 64,
       "cpp_class": "FeaHighlight",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E0875",
+        "E0882",
+        "E0886"
+      ]
     },
     {
       "symbol": "_ZN12FeaHighlight12AudioPbStartEN11pub_EntryId7EntryIdEN3MPR9PlaySpeedEbbS1_",
       "vaddr": "0x00528d7c",
       "size": 136,
       "cpp_class": "FeaHighlight",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E0875",
+        "E0882",
+        "E0886"
+      ]
     },
     {
       "symbol": "_ZN12FeaHighlight18AudioChangePbSpeedEN3MPR9PlaySpeedE",
       "vaddr": "0x00528f6c",
       "size": 64,
       "cpp_class": "FeaHighlight",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E0875",
+        "E0882",
+        "E0886"
+      ]
     },
     {
       "symbol": "_ZN12FeaHighlight22GetHighlightTopEntryIdEN3MPR8PlayModeEPKN11pub_EntryId7EntryIdEPS3_",
@@ -1013,7 +1405,9 @@
       "cpp_class": "FeaHighlight",
       "state": "DECOMPILED",
       "evidence": [
-        "E2749"
+        "E2749",
+        "E0882",
+        "E0886"
       ]
     },
     {
@@ -1021,9 +1415,10 @@
       "vaddr": "0x005be2dc",
       "size": 20,
       "cpp_class": "PlaybackManager",
-      "state": "DECOMPILED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E2749"
+        "E2749",
+        "E0875"
       ]
     },
     {
@@ -1031,9 +1426,10 @@
       "vaddr": "0x005be390",
       "size": 24,
       "cpp_class": "PlaybackManager",
-      "state": "DECOMPILED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E2749"
+        "E2749",
+        "E0875"
       ]
     },
     {
@@ -1043,7 +1439,9 @@
       "cpp_class": "PlaybackManager",
       "state": "DECOMPILED",
       "evidence": [
-        "E2749"
+        "E2749",
+        "E0882",
+        "E0886"
       ]
     },
     {
@@ -1051,8 +1449,12 @@
       "vaddr": "0x005bf698",
       "size": 272,
       "cpp_class": "PlaybackManager",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E0875",
+        "E0882",
+        "E0886"
+      ]
     },
     {
       "symbol": "_ZN15PlaybackManager14isSeamlessClipERKNS_8ClipInfoEN3MPR9PlaySpeedEm",
@@ -1061,7 +1463,9 @@
       "cpp_class": "PlaybackManager",
       "state": "DECOMPILED",
       "evidence": [
-        "E2749"
+        "E2749",
+        "E0882",
+        "E0886"
       ]
     },
     {
@@ -1071,7 +1475,9 @@
       "cpp_class": "PlaybackManager",
       "state": "DECOMPILED",
       "evidence": [
-        "E2749"
+        "E2749",
+        "E0882",
+        "E0886"
       ]
     },
     {
@@ -1079,16 +1485,24 @@
       "vaddr": "0x005c02ac",
       "size": 604,
       "cpp_class": "PlaybackManager",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E0875",
+        "E0882",
+        "E0886"
+      ]
     },
     {
       "symbol": "_ZN15PlaybackManager10setPbSpeedEN3MPR9PlaySpeedE",
       "vaddr": "0x005c1ac8",
       "size": 248,
       "cpp_class": "PlaybackManager",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E0875",
+        "E0882",
+        "E0886"
+      ]
     },
     {
       "symbol": "_ZN15PlaybackManager13isTakeContentEmN3MPR9PlaySpeedEb",
@@ -1097,7 +1511,9 @@
       "cpp_class": "PlaybackManager",
       "state": "DECOMPILED",
       "evidence": [
-        "E2749"
+        "E2749",
+        "E0882",
+        "E0886"
       ]
     },
     {
@@ -1105,64 +1521,96 @@
       "vaddr": "0x005c2be0",
       "size": 132,
       "cpp_class": "PlaybackManager",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E0875",
+        "E0882",
+        "E0886"
+      ]
     },
     {
       "symbol": "_ZN7AviMMgr14LoadForDubbingEN3MPR11ContentTypeEN4MMgr8LoadTypeEPvNS0_14FileSystemTypeE",
       "vaddr": "0x0073e4c4",
       "size": 712,
       "cpp_class": "AviMMgr",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E0875",
+        "E0882",
+        "E0886"
+      ]
     },
     {
       "symbol": "_ZN7AviMMgr16UnloadForDubbingEN3MPR11ContentTypeEN4MMgr10UnloadTypeEb",
       "vaddr": "0x0073e78c",
       "size": 452,
       "cpp_class": "AviMMgr",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E0875",
+        "E0882",
+        "E0886"
+      ]
     },
     {
       "symbol": "_ZN7AviMMgr29ConvPlayPositionToResumePointEN11pub_EntryId16ContentConditionENS0_7EntryIdEN3MPR16PlayPositionTypeEym",
       "vaddr": "0x007611e8",
       "size": 312,
       "cpp_class": "AviMMgr",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E0875",
+        "E0882",
+        "E0886"
+      ]
     },
     {
       "symbol": "_ZN7AviMMgr18GetPlayMovieStatusEN3MPR11ContentTypeE",
       "vaddr": "0x0076509c",
       "size": 1008,
       "cpp_class": "AviMMgr",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E0875",
+        "E0882",
+        "E0886"
+      ]
     },
     {
       "symbol": "_ZN7AviMMgr17GetPlaylistRemainEN3MPR11ContentTypeE",
       "vaddr": "0x0076b744",
       "size": 236,
       "cpp_class": "AviMMgr",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E0875",
+        "E0882",
+        "E0886"
+      ]
     },
     {
       "symbol": "_ZN7AviMMgr27ClearDifferenceDubbingPointEN3MPR11ContentTypeENS0_10DeviceTypeE",
       "vaddr": "0x0077165c",
       "size": 240,
       "cpp_class": "AviMMgr",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E0875",
+        "E0882",
+        "E0886"
+      ]
     },
     {
       "symbol": "_ZN7AviMMgr28UpdateDifferenceDubbingPointEN3MPR11ContentTypeENS0_10DeviceTypeE",
       "vaddr": "0x007718d8",
       "size": 240,
       "cpp_class": "AviMMgr",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E0875",
+        "E0882",
+        "E0886"
+      ]
     },
     {
       "symbol": "_ZN4MMgr18GetPlayMovieStatusEN3MPR11ContentTypeE",
@@ -1219,32 +1667,48 @@
       "vaddr": "0x007a3450",
       "size": 140,
       "cpp_class": "AviMMgrIf",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E0875",
+        "E0882",
+        "E0886"
+      ]
     },
     {
       "symbol": "_ZN9AviMMgrIf28UpdateDifferenceDubbingPointEN3MPR11ContentTypeENS0_10DeviceTypeE",
       "vaddr": "0x007a459c",
       "size": 56,
       "cpp_class": "AviMMgrIf",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E0875",
+        "E0882",
+        "E0886"
+      ]
     },
     {
       "symbol": "_ZN9AviMMgrIf27ClearDifferenceDubbingPointEN3MPR11ContentTypeENS0_10DeviceTypeE",
       "vaddr": "0x007a4648",
       "size": 56,
       "cpp_class": "AviMMgrIf",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E0875",
+        "E0882",
+        "E0886"
+      ]
     },
     {
       "symbol": "_ZN9AviMMgrIf17GetPlaylistRemainEN3MPR11ContentTypeE",
       "vaddr": "0x007a6f74",
       "size": 56,
       "cpp_class": "AviMMgrIf",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E0875",
+        "E0882",
+        "E0886"
+      ]
     },
     {
       "symbol": "_ZN6MMgrIf17GetPlaylistRemainEN3MPR11ContentTypeE",
@@ -1293,7 +1757,9 @@
       "cpp_class": "MMgrAviAcsr",
       "state": "DECOMPILED",
       "evidence": [
-        "E2749"
+        "E2749",
+        "E0882",
+        "E0886"
       ]
     },
     {
@@ -1303,7 +1769,9 @@
       "cpp_class": "MMgrAviAcsr",
       "state": "DECOMPILED",
       "evidence": [
-        "E2749"
+        "E2749",
+        "E0882",
+        "E0886"
       ]
     },
     {
@@ -1313,7 +1781,9 @@
       "cpp_class": "MMgrAviAcsr",
       "state": "DECOMPILED",
       "evidence": [
-        "E2749"
+        "E2749",
+        "E0882",
+        "E0886"
       ]
     },
     {
@@ -1323,7 +1793,9 @@
       "cpp_class": "K10MprMonCtrl18CnvPlayContentTypeEN3MPR15PlayContentTypeE",
       "state": "DECOMPILED",
       "evidence": [
-        "E2749"
+        "E2749",
+        "E0882",
+        "E0886"
       ]
     },
     {
@@ -1331,9 +1803,10 @@
       "vaddr": "0x00877348",
       "size": 28,
       "cpp_class": "K10MprMonCtrl14CnvDubbingTypeEN3MPR11DubbingTypeE",
-      "state": "DECOMPILED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E2749"
+        "E2749",
+        "E0875"
       ]
     },
     {
@@ -1341,32 +1814,48 @@
       "vaddr": "0x00877880",
       "size": 500,
       "cpp_class": "K10MprMonCtrl21ConPutPlayStillSingleEPN5MprIf18Cb_PlayStillSingleE",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E0875",
+        "E0882",
+        "E0886"
+      ]
     },
     {
       "symbol": "_ZNK10MprMonCtrl22ConPutEvtPlayThumbnailEPN5MprIf17Evt_PlayThumbnailE",
       "vaddr": "0x00877bc4",
       "size": 428,
       "cpp_class": "K10MprMonCtrl22ConPutEvtPlayThumbnailEPN5MprIf17Evt_PlayThumbnailE",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E0875",
+        "E0882",
+        "E0886"
+      ]
     },
     {
       "symbol": "_ZNK10MprMonCtrl23ConPutEvtPlayStillMultiEPN5MprIf18Evt_PlayStillMultiE",
       "vaddr": "0x0087879c",
       "size": 784,
       "cpp_class": "K10MprMonCtrl23ConPutEvtPlayStillMultiEPN5MprIf18Evt_PlayStillMultiE",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E0875",
+        "E0882",
+        "E0886"
+      ]
     },
     {
       "symbol": "_ZNK10MprMonCtrl25ConPutEvtPlayAviThumbnailEPN5MprIf20Evt_PlayAviThumbnailE",
       "vaddr": "0x00879cc4",
       "size": 1724,
       "cpp_class": "K10MprMonCtrl25ConPutEvtPlayAviThumbnailEPN5MprIf20Evt_PlayAviThumbnailE",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E0875",
+        "E0882",
+        "E0886"
+      ]
     },
     {
       "symbol": "_ZN5MsmIf21SetDiscRecommendationEN3MPR7RcmDiscE",
@@ -1393,32 +1882,40 @@
       "vaddr": "0x008a6f28",
       "size": 32,
       "cpp_class": "MsmAvi",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E0875"
+      ]
     },
     {
       "symbol": "_ZN6MsmAvi18SetPxstyleTvSystemEN3MPR8TvSystemE",
       "vaddr": "0x008a6f48",
       "size": 32,
       "cpp_class": "MsmAvi",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E0875"
+      ]
     },
     {
       "symbol": "_ZN6MsmAvi13SetDvTvSystemEN3MPR8TvSystemE",
       "vaddr": "0x008a6f88",
       "size": 32,
       "cpp_class": "MsmAvi",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E0875"
+      ]
     },
     {
       "symbol": "_ZN6MsmAvi12SetMediaTypeEN3MPR9MediaTypeE",
       "vaddr": "0x008a7034",
       "size": 32,
       "cpp_class": "MsmAvi",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E0875"
+      ]
     },
     {
       "symbol": "_ZN5MsmIf12SetMediaTypeEN3MPR9MediaTypeE",
@@ -1465,8 +1962,10 @@
       "vaddr": "0x008a9c1c",
       "size": 32,
       "cpp_class": "MsmIf",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E0875"
+      ]
     }
   ],
   "imports": [],
@@ -1476,29 +1975,41 @@
       "occurrences": 486,
       "sample_vaddr": "0x00967d1b",
       "state": "LOCATED",
-      "evidence": []
+      "evidence": [
+        "E0875",
+        "E0882",
+        "E0886"
+      ]
     },
     {
       "tag": "Mon",
       "occurrences": 155,
       "sample_vaddr": "0x00968eae",
       "state": "LOCATED",
-      "evidence": []
+      "evidence": [
+        "E0875",
+        "E0882",
+        "E0886"
+      ]
     },
     {
       "tag": "PLAY",
       "occurrences": 1,
       "sample_vaddr": "0x00976bb3",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E0882:rel-relative",
+        "E0885",
+        "E0886"
+      ]
     }
   ],
   "functions": {
     "total": 167,
     "unmapped": 0,
-    "located": 113,
-    "decompiled": 30,
-    "spec_ready": 24,
+    "located": 0,
+    "decompiled": 128,
+    "spec_ready": 39,
     "sample_entries": [
       {
         "vaddr": "0x003750ac",

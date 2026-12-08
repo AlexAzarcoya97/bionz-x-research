@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "shard": "P2C_open_scope",
+  "title": "SPICA/CCNR reporting and diagnostics (scope open)",
+  "phase": 2,
+  "summary": "The two YC SPICA diagnostic windows and the values they expose. Scope is explicitly open: the report tags live in the residue shard until a reviewed move names their owner.",
+  "owner": "unassigned",
+  "status": "UNMAPPED",
+  "questions": [
+    "Which caller stages the live zoom, threshold and noise values that the two report windows format?",
+    "Do the TapStep and noise reports gate a hardware path, or only a log line?",
+    "Should the report windows, the formats and the logger move here from P9R, or stay in the residue with the tags?"
+  ],
+  "deliverable": "A scoped reporting note, or a reviewed decision that this shard has no items.",
+  "scope": {
+    "mmio": 0,
+    "tags": 0,
+    "anchors": 0,
+    "functions": 0
+  },
+  "items": {
+    "mmio": [],
+    "tags": [],
+    "anchors": []
+  },
+  "functions": {
+    "total": 0,
+    "unmapped": 0,
+    "located": 0,
+    "decompiled": 0,
+    "spec_ready": 0,
+    "entry_points": [],
+    "credit": []
+  },
+  "notes": []
+}

@@ -18,6 +18,7 @@ from tools.research.qemu_snapshot import (
     _build_env,
     check_manifest,
     load_live,
+    parse_env_overrides,
     parse_hmp_result,
     save_live,
     sha256_file,
@@ -218,6 +219,13 @@ class QemuSnapshotUnitTests(unittest.TestCase):
         self.assertEqual(env["SNAPSHOT_OVERLAY"], str(Path("/tmp/snap.qcow2")))
         self.assertEqual(env["LOADVM"], "ready")
         self.assertEqual(env["REAR_CONTROLS"], "1")
+
+    def test_parse_env_overrides_accepts_and_rejects(self):
+        parsed = parse_env_overrides(["MOVIE_CODEC_HLE=1", "CODEC_REPORT=/tmp/a=b.json"])
+        self.assertEqual(parsed, {"MOVIE_CODEC_HLE": "1", "CODEC_REPORT": "/tmp/a=b.json"})
+        for bad in ("NO_EQUALS", "=val", "  =val"):
+            with self.assertRaises(ValueError):
+                parse_env_overrides([bad])
 
 
 @unittest.skipUnless(NATIVE_SNAPSHOT_AVAILABLE, "Requires WSL/Linux sony-a6400 QEMU build")

@@ -219,27 +219,23 @@ class StatusSnapshot:
 
 STATUS_SNAPSHOT = StatusSnapshot(
     schema_version=1,
-    as_of="2026-12-04",
+    as_of="2026-12-06",
     latest=EvidenceRef(
-        evidence_id="E9565",
-        path="docs/evidence/9565-a6700-cp-static-census-local-model-batch-10-read-only-field-accessor-unicorn-verified.md",
-        date="2026-12-04",
-        title="ILCE-6700 CP static census: local-model batch 10 decodes 55 read-only field accessor functions, verified by an independent Unicorn trace",
+        evidence_id="E9571",
+        path="docs/evidence/9571-libmpr-m1c-handle-list-fileif-dispatch.md",
+        date="2026-12-06",
+        title="libmpr.so M1C handle list, MprFileIf dispatch, 22-slot forwarder table, and Tier 1 E0862-E0865 traces",
         demonstrated=(
-            "In AP+CP co-sim with an assumed map-A overlay (the camera's own map-B value for Backup item 0x00FA006C) the real CP capsrv and "
-            "mpr::Init pass (E9513). The AP blocked in init_hdmi because the CP ADF readiness callbacks need a SYS_EVENT class-5 tick (E9516-E9519); "
-            "CP INTID 0xFB is the MTG RECV sync tick (E9550), and the opt-in cp-mtg-recv-tick model, derived from the guest-written period register, "
-            "lets the CP reply so that the AP leaves init_hdmi, reaches the first screen request, the boot presenter, the redraw and the OSD present "
-            "(E9551). Also recorded: AP-only firmware-rendered OSD, hardware-key input and MENU navigation with stand-in CP replies (E9452), the "
-            "cold-boot determinism fix (E9498) and the Windows/WSL host (E9478, E9490-E9505); the CP static census reached 41.31 % (E9520-E9526, E9556-E9565)."
+            "Tier 1 execution across four tracks (E0862-E0885, plus E9566-E9571): vcdcodec 7/7 anchors, 12/12 questions, 58/58 SABIN (BK4 0x00bd), 9,693/11,764 fns + 1,499/1,937 strings SPEC_READY (90.20%, E0862, E0868, E0873, E0877, E0879, E0881); "
+            "spica 65/67 SPEC_READY across P1A/P1B/P1C/P2A/P2B/P9R, live QEMU IRQ 74/75, 3-body YC_PIN (97.76%, F02 done, E0863, E0869, E0874, E0880); "
+            "dmm/idt 592/592 units (409 SPEC_READY, 213 DECOMPILED, 2 LOCATED, 0 UNMAPPED) via 4-body dmm.ko Unicorn budgets & 5-body consumers (86.11%, E0864, E0866, E0870-E0872, E0876, E0878, E0883, E0884); and "
+            "libmpr 100% ABI/exports/imports/TAGs, 37,576/37,576 fns mapped via object-replay ledger (85.33%, E0865, E0867, E0875, E0882, E0885)."
         ),
         boundary=(
-            "Offline QEMU contract with opt-in models and an assumed (not retail) Backup value, not firmware compatibility. The AP UI thread then "
-            "stalls inside process_power_on for event 0x01000081 on a blocking primitive that is not yet gated (E9553 open); the AP Icdt PCIe DMA "
-            "refusal is a side effect (E9552). No playback decode runs on the CP JPEG model (built, not run by firmware), no VPH/VFXMIX model "
-            "exists, and AP-only runs use stand-in CP replies. No camera, USB, SD or /dev/mem access."
+            "Offline static disassembly and macOS QEMU traces; no camera, USB, SD, or /dev/mem access. Claim coverage is tracked fail-closed in "
+            "docs/map/coverage.toml (0 delivered, 14 partial, 0 untouched across 14 Tier 1 outcomes); ILCE-6700 AP UI still stalls in process_power_on (E9553)."
         ),
-        tier="PACKAGED QEMU (TECHNICAL CONTRACT)",
+        tier="OFFLINE RE + PACKAGED QEMU (TECHNICAL CONTRACT)",
     ),
     headline="ILCE-6700 kernel boot & partitions | ILCE-6400A SD boot & 10 mods | ILCE-6100 MLCR & Film Sims",
     cards=(

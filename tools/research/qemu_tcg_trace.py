@@ -15,6 +15,7 @@ from pathlib import Path
 import re
 import sqlite3
 import subprocess
+import sys
 import tempfile
 import time
 from typing import Any
@@ -71,7 +72,7 @@ def parse_proc_maps(text: str) -> list[MapRegion]:
 def build_plugin(out_so: Path = DEFAULT_PLUGIN_SO, qemu_dir: Path | None = None) -> Path:
     """Compile ``emulators/qemu-a6400/tools/tcg_trace.c`` as a QEMU v7 shared plugin."""
     if os.name != "posix":
-        raise RuntimeError("TCG plugin compilation runs on WSL2/Linux")
+        raise RuntimeError("TCG plugin compilation runs on macOS/WSL2/Linux")
     qdir = qemu_dir or default_qemu_dir()
     src = PROJECT_ROOT / "emulators/qemu-a6400" / "tools" / "tcg_trace.c"
     inc_plugins = qdir / "include" / "plugins"
@@ -82,6 +83,12 @@ def build_plugin(out_so: Path = DEFAULT_PLUGIN_SO, qemu_dir: Path | None = None)
     glib_cflags = subprocess.check_output(
         ["pkg-config", "--cflags", "glib-2.0"], text=True
     ).split()
+    extra_ldflags: list[str] = []
+    if sys.platform == "darwin":
+        glib_libs = subprocess.check_output(
+            ["pkg-config", "--libs", "glib-2.0"], text=True
+        ).split()
+        extra_ldflags = ["-Wl,-undefined,dynamic_lookup", *glib_libs]
     cmd = [
         "gcc",
         "-O2",
@@ -94,6 +101,7 @@ def build_plugin(out_so: Path = DEFAULT_PLUGIN_SO, qemu_dir: Path | None = None)
         f"-I{inc_plugins}",
         *glib_cflags,
         str(src),
+        *extra_ldflags,
         "-o",
         str(out_so),
     ]
@@ -214,7 +222,7 @@ def symbolize_trace(
 def run_trace(args: argparse.Namespace) -> dict[str, Any]:
     """Run QEMU (from snapshot or cold boot) with ``tcg_trace`` attached."""
     if os.name != "posix":
-        raise RuntimeError("QEMU TCG trace runs must execute inside WSL2/Linux")
+        raise RuntimeError("QEMU TCG trace runs require a POSIX host (macOS/WSL2/Linux)")
     report_dir = args.report_dir.resolve()
     if report_dir.exists() and any(report_dir.iterdir()):
         raise FileExistsError(f"Refusing to overwrite non-empty report dir: {report_dir}")

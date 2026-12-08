@@ -35,6 +35,16 @@ unassigned file. Each page ends with a record index extracted from the files the
 | ILCE-6400A qualification and firmware acquisition | [a6400a-acquisition.md](a6400a-acquisition.md) |
 | Captured firmware dump sets and cross-body partition identity | [firmware-dumps.md](firmware-dumps.md) |
 | BIONZ XR (CXD90057) ILCE-6700 offline firmware | [bionz-xr.md](bionz-xr.md) |
+| VCD codec CPU: IMOLA codec firmware (MIPS32LE) | [vcdcodec.md](vcdcodec.md) |
+| SPICA and CCNR imaging/display blocks | [spica.md](spica.md) |
+| DMM pools and the IDT_CAM/DMM coupling | [dmm-idt.md](dmm-idt.md) |
+| libmpr.so: the ILCE-6400 2.00 media-processing library | [libmpr.md](libmpr.md) |
+| libObj.so: the ILCE-6400 2.00 controller/UI/encoder bridge | [libobj.md](libobj.md) |
+| cpapp-b.bin: ILCE-6700 CP static census | [a6700-cp.md](a6700-cp.md) |
+| av-cam.bin: ILCE-6400 2.00 and ILCE-7M3 4.04 ORIL RTOS maps | [avcam.md](avcam.md) |
+| .uxc / .uxd UI scene and resource containers (`#uxcscn`) | [uxcscn.md](uxcscn.md) |
+| viewUnified2.so: ILCE-6400 2.00 UI/aspect/playback library | [viewunified2.md](viewunified2.md) |
+| DFE output path (`Ofmt` / `Mwrap` / `RdcW0` / `IIF` / `MIF`) | [dfeout.md](dfeout.md) |
 
 ## Use
 
@@ -92,6 +102,17 @@ figure, and unmapped items are only not yet summarised.
 The kallsyms and ELF sources are local and not tracked in Git. Their totals are recorded in
 `inventories.toml` and re-verified, together with the source SHA-256 and every symbol that
 an entity names, whenever the source file is present.
+
+## Delivery claims
+
+The map says what is known about a binary. It does not say that a backlog unlock was
+reached. [coverage.toml](coverage.toml) is the delivery ledger: one row per Tier 1
+outcome in [docs/mass_research_backlog.md](../mass_research_backlog.md), with a verdict of
+`delivered`, `partial`, `untouched` or `blocked`, the evidence records and map claims or
+frontiers that support it, and its remaining gap. "Mapped", "covered" and "spot-checked"
+are not delivery. The rules and a worked example are in [CLAIM_DISCIPLINE.md](CLAIM_DISCIPLINE.md);
+`python -m tools.research.claim_coverage --check` validates the ledger and fails a row
+that claims more than its evidence, claims or gap allow.
 
 ## Deep curation
 
