@@ -8,7 +8,7 @@ What changes compared with v3:
 | Change | Tool |
 | --- | --- |
 | Action mods read `OFF`/`ON` like switches; they used to read empty/`Active`. Three literal-pool words are retargeted in the pack `core.bin` (`3795031f…` → `e56481bf…`) and the FNV is recomputed. | `patch_core_onoff.py` |
-| The launcher embedded in `libJit.so` moves Arrivederci, FilmSims3D and RecipeLab into `/tmp_bt/mods/Color`, where the core keeps one ON. Same-length edit; the MLV2 digest pin is updated. | `patch_launcher_color.py` |
+| The launcher embedded in `libJit.so` moves Arrivederci, FilmSims3D, RecipeLab and SLog3Ext (when present) into `/tmp_bt/mods/Color`, where the core keeps one ON. Same-length edit; the MLV2 digest pin is updated. | `patch_launcher_color.py` |
 | `HelloA7M3.mod` is removed. `Cine422.mod`, `FilmSims3D.mod` and `RecipeLab.mod` are added. | `build_pack_v4.py` |
 
 ```bash
@@ -33,14 +33,14 @@ Any other option set changes both pins: copy the new `MLV2.TAR`, `libJit.so` and
   This changes both pins.
 - `--extra MOD.mod` (repeatable) and `--extra-set video|unlock` add more ILCE-7M3 SMOD v2 mods to `MLV2.TAR`
   ([E0871](../../../docs/evidence/0871-ilce-7m3-404-video-unlock-mods.md)). Without them the output is byte-identical
-  to the pins above. Extras go to `/tmp_bt/mods` (not the Color folder). The script refuses a name already in the
+  to the pins above. Extras go to `/tmp_bt/mods`, except SLog3Ext, which the launcher puts in the Color folder (E0873 addendum). The script refuses a name already in the
   pack, a Color-folder name, a non-v2 file, more than 16 mods, an extra whose hook bytes overlap another mod's hook,
   and a TAR too large for the 4096k `/tmp_bt` staging. `manifest.json` then lists them under `extras`, and both pins
   change.
 
   | Set | Files | Notes |
   | --- | --- | --- |
-  | `video` | `mods/ilce_7m3/SLog3Ext.mod`, `mods/ilce_7m3/MovieNR.mod` | av-cam RAM through `/dev/mem`, no hooks. SLog3Ext writes the same EC record 31 as Arrivederci and refuses (`err=record`) while Arrivederci has changed it. |
+  | `video` | `mods/ilce_7m3/SLog3Ext.mod`, `mods/ilce_7m3/MovieNR.mod` | av-cam RAM through `/dev/mem`, no hooks. SLog3Ext writes the same EC record 31 as Arrivederci, so it lives in the Color folder: switching it ON switches Arrivederci (or any other colour mod) OFF first. |
   | `unlock` | `mods/silent_shutter_unlock/ilce_7m3/SilentShutterUnlock.mod` | stills: ExcMgr bypass hook `libObj.so +0xb3f520` and the strobe gate `+0xaee45a`; no DefInh (menu grey-out) change on 4.04. |
 
   ```bash

@@ -147,3 +147,24 @@ in the menu. Scripts: `scripts_locales/sesion-26/qemu/drive27{a,b,c,d}.sh`, `aut
   `cc_out`, as for Film Sims 3D (E0870).
 - Camera: the window check on a body (boot fill or cold-boot pattern), as for Film Sims 3D.
 - Repeat a late REC (~770 s) with no mod in QEMU to settle p27b.
+
+## 6. Addendum: SLog3Ext in the Color folder (pack v7, launcher only)
+
+- SLog3Ext and Arrivederci both write EC record 31 (S-Log3 tone), so SLog3Ext used to refuse with `err=record`
+  while Arrivederci was ON. The launcher patch (`patch_launcher_color.py`) now also moves `SLog3Ext.mod` into
+  `/tmp_bt/mods/Color`, where the core keeps one mod ON: switching one ON switches the other OFF first.
+- Only `libJit.so` changes (`3a63fc72…`); `MLV2.TAR` stays `c2785d4e…`.
+- [Q] p28b (`scripts_locales/sesion-26/qemu/drive28b.sh`, `auto28b.sh`), Mods > Color by keys, record 31 knots
+  88..95 read at PA `0x03E7D9BC`+16:
+
+  | Probe | Action before it | Knots 88..95 | Logs |
+  | --- | --- | --- | --- |
+  | 420 | none | stock `803` ×8 | – |
+  | 500 | S-Log3 Ext ON (after Arrivederci ON at 443) | `816 828 839 …` (SLog3Ext) | `arrivederci on=0`, `SL3X_ON st=ok` |
+  | 580 | Arrivederci ON | Arrivederci curve | `SL3X_OFF st=ok`, `arrivederci on=1 gamma=w color=w` |
+  | 660 | S-Log3 Ext ON | SLog3Ext again | `arrivederci on=0`, `SL3X_ON st=ok` |
+
+  No `err=record` in any cycle. The `/setting` manifest changed once, at the first-boot wizard's own save before
+  420, and then stayed the same across all four switches. The menu shows S-Log3 Ext only inside Color.
+- [Q] p28a: the LCD went dark about a minute after the last key and keys no longer reached the menu (power save in
+  the model). The same effect may explain p27b's dark late REC (section 4); not tested.

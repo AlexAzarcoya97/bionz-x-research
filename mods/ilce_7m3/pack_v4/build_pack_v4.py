@@ -7,7 +7,7 @@ Input: the v3 tester pack directory (README "USB-to-RAM Tester Pack (v3)"), pinn
 
 Changes against v3:
   - core.bin: action mods read OFF / ON in the Mods tab like switches (patch_core_onoff.py).
-  - libJit.so: the embedded launcher moves Arrivederci, FilmSims3D and RecipeLab into /tmp_bt/mods/Color, where
+  - libJit.so: the embedded launcher moves Arrivederci, FilmSims3D, RecipeLab and SLog3Ext into /tmp_bt/mods/Color, where
     core.bin keeps at most one of them ON (patch_launcher_color.py), and it pins the new MLV2.TAR digest.
   - HelloA7M3.mod removed; Cine422.mod (mods/cine422/ilce_7m3) added.
   - FilmSims3D.mod and RecipeLab.mod added from their build directories (mods/ilce_7m3/color/*/build); build them
@@ -16,7 +16,7 @@ Changes against v3:
   - Optional --arrivederci: replace Arrivederci.mod (gamma only in v3) with another ILCE-7M3 build, e.g. the full
     build with the colour matrix through the cc_out kit (mods/ilce_7m3/color/arrivederci_full).
   - Optional --extra MOD.mod (repeatable) / --extra-set NAME: append more ILCE-7M3 SMOD v2 mods (E0871). They land in
-    /tmp_bt/mods next to the others (not in the Color folder). Without these options the output is unchanged.
+    /tmp_bt/mods next to the others, except SLog3Ext, which the launcher puts in the Color folder. Without these options the output is unchanged.
 
 Writes only to --out. Touches no camera, no USB. The result is what apps/android/a7m3_ram_loader loads
 (copy MLV2.TAR, libJit.so and manifest.json into app/src/main/assets/ and set PIN_LIBJIT / PIN_MLV2), or what
@@ -57,7 +57,10 @@ EXTRA_SETS = {
     "video": ["mods/ilce_7m3/SLog3Ext.mod", "mods/ilce_7m3/MovieNR.mod"],
     "unlock": ["mods/silent_shutter_unlock/ilce_7m3/SilentShutterUnlock.mod"],
 }
-COLOR = {"Arrivederci.mod", "FilmSims3D.mod", "RecipeLab.mod"}  # moved into /tmp_bt/mods/Color by the launcher
+# Moved into /tmp_bt/mods/Color by the launcher (patch_launcher_color.py), where core.bin keeps one ON. SLog3Ext
+# writes the same EC record 31 as Arrivederci, so it is a colour mod too; it still comes in through --extra-set video.
+COLOR = {"Arrivederci.mod", "FilmSims3D.mod", "RecipeLab.mod", "SLog3Ext.mod"}
+COLOR_EXTRAS = {"SLog3Ext.mod"}
 MAX_MODS = 16      # core.c MAX_MODS
 TMPFS = 4096 * 1024  # launcher mounts /tmp_bt with size=4096k; chunks + card.tar + extracted files must fit
 
@@ -153,7 +156,8 @@ def main() -> None:
         add(name, smod(path), 0o644)
     for path in extras:
         name = path.name
-        if not name.endswith(".mod") or "/" in name or name.startswith(".") or name in members or name in COLOR \
+        in_color = name in COLOR and name not in COLOR_EXTRAS
+        if not name.endswith(".mod") or "/" in name or name.startswith(".") or name in members or in_color \
                 or name in DROP:
             raise SystemExit(f"--extra {path}: name {name!r} is not allowed or already in the pack")
         add(name, smod(path), 0o644)
