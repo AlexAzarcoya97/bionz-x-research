@@ -3982,18 +3982,24 @@
     },
     {
       "symbol": "ff4_l_vurec_get_ssix_num",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2875"
+      ]
     },
     {
       "symbol": "ff4_l_vurec_get_ssix_range_num",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2875"
+      ]
     },
     {
       "symbol": "ff4_l_vurec_get_ssix_subseg_num",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2875"
+      ]
     },
     {
       "symbol": "ff4_l_vurec_get_subsegment_num",
@@ -4017,18 +4023,24 @@
     },
     {
       "symbol": "ff4_l_vurec_search_ssix",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2875"
+      ]
     },
     {
       "symbol": "ff4_l_vurec_search_ssix_range",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2875"
+      ]
     },
     {
       "symbol": "ff4_l_vurec_search_ssix_subseg",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2875"
+      ]
     },
     {
       "symbol": "ff4_l_vurec_set_audio_track",
