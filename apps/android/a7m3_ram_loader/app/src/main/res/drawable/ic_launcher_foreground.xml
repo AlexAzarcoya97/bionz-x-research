@@ -1,33 +1,71 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Launcher icon foreground (inside the 66 dp safe zone): mirrorless body, orange lens ring and a
-     "load into RAM" arrow in the lens. -->
+<!-- Launcher foreground (inside the 66 dp safe zone): a vintage lens with a machined steel ring,
+     graduated scale, knurled black ring and a coated glass element (magenta / violet / amber). -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <group android:pivotX="54" android:pivotY="54" android:scaleX="1.3" android:scaleY="1.3">
-    <!-- body with the viewfinder hump -->
-    <path
-        android:fillColor="#ECEDEF"
-        android:pathData="M37,40h7l3,-6h14l3,6h7a6,6 0,0 1,6 6v22a6,6 0,0 1,-6 6h-34a6,6 0,0 1,-6 -6v-22a6,6 0,0 1,6 -6z" />
-    <!-- lens well -->
-    <path
-        android:fillColor="#0E0F12"
-        android:pathData="M54,57m-13,0a13,13 0,1 1,26 0a13,13 0,1 1,-26 0" />
-    <!-- orange lens ring -->
-    <path
-        android:strokeColor="#FF6B00"
-        android:strokeWidth="3"
-        android:fillColor="#00000000"
-        android:pathData="M54,57m-9.5,0a9.5,9.5 0,1 1,19 0a9.5,9.5 0,1 1,-19 0" />
-    <!-- load arrow -->
-    <path
-        android:fillColor="#FF6B00"
-        android:pathData="M52.4,51h3.2v5.4h3.1l-4.7,5.4l-4.7,-5.4h3.1z" />
-    <!-- shutter button -->
-    <path
-        android:fillColor="#FF6B00"
-        android:pathData="M68,36.5h5a1.5,1.5 0,0 1,1.5 1.5v2h-8v-2a1.5,1.5 0,0 1,1.5 -1.5z" />
-    </group>
+    <!-- shadow -->
+    <path android:fillColor="#66000000"
+        android:pathData="M54,57m-31,0a31,31 0,1 1,62 0a31,31 0,1 1,-62 0" />
+    <!-- outer steel ring -->
+    <path android:pathData="M54,55m-30,0a30,30 0,1 1,60 0a30,30 0,1 1,-60 0">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="linear" android:startX="28" android:startY="28" android:endX="80" android:endY="82">
+                <item android:offset="0" android:color="#FFF2F4F6" />
+                <item android:offset="0.5" android:color="#FF8E959E" />
+                <item android:offset="1" android:color="#FF4B5158" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <!-- scale ticks (every 30 degrees), one lit in amber -->
+    <path android:strokeColor="#2F343A" android:strokeWidth="1.2" android:strokeLineCap="round"
+        android:pathData="M54,27v4M68,30.8l-2,3.5M78.2,41l-3.5,2M82,55h-4M78.2,69l-3.5,-2M68,79.2l-2,-3.5M54,83v-4M40,79.2l2,-3.5M29.8,69l3.5,-2M26,55h4M29.8,41l3.5,2" />
+    <path android:strokeColor="#FFB547" android:strokeWidth="1.8" android:strokeLineCap="round"
+        android:pathData="M40,30.8l2,3.5" />
+    <!-- knurled black ring -->
+    <path android:fillColor="#1C1E21"
+        android:pathData="M54,55m-22,0a22,22 0,1 1,44 0a22,22 0,1 1,-44 0" />
+    <path android:strokeColor="#40FFFFFF" android:strokeWidth="0.7"
+        android:pathData="M54,33v3M65,36l-1.5,2.6M73,44l-2.6,1.5M76,55h-3M73,66l-2.6,-1.5M65,74l-1.5,-2.6M54,77v-3M43,74l1.5,-2.6M35,66l2.6,-1.5M32,55h3M35,44l2.6,1.5M43,36l1.5,2.6" />
+    <!-- retaining ring -->
+    <path android:pathData="M54,55m-16,0a16,16 0,1 1,32 0a16,16 0,1 1,-32 0">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="linear" android:startX="38" android:startY="39" android:endX="70" android:endY="71">
+                <item android:offset="0" android:color="#FFDDE1E5" />
+                <item android:offset="1" android:color="#FF2C3035" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <!-- coated glass -->
+    <path android:pathData="M54,55m-14.5,0a14.5,14.5 0,1 1,29 0a14.5,14.5 0,1 1,-29 0">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="radial" android:centerX="59" android:centerY="61" android:gradientRadius="17">
+                <item android:offset="0" android:color="#FFD62484" />
+                <item android:offset="0.45" android:color="#FF5A2AA8" />
+                <item android:offset="1" android:color="#FF0B0716" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <path android:pathData="M54,55m-14.5,0a14.5,14.5 0,1 1,29 0a14.5,14.5 0,1 1,-29 0">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="radial" android:centerX="49" android:centerY="51" android:gradientRadius="11">
+                <item android:offset="0" android:color="#AA7648E6" />
+                <item android:offset="1" android:color="#007648E6" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <!-- amber crescent -->
+    <path android:strokeColor="#CCFFB000" android:strokeWidth="1.4" android:strokeLineCap="round"
+        android:pathData="M45,62a11,11 0,0 0,16 3" />
+    <!-- specular highlight -->
+    <path android:fillColor="#D0FFFFFF"
+        android:pathData="M48.5,49.5m-4,0a4,2.6 0,1 1,8 0a4,2.6 0,1 1,-8 0" />
+    <path android:fillColor="#80FFFFFF"
+        android:pathData="M60.5,62m-1.3,0a1.3,1.3 0,1 1,2.6 0a1.3,1.3 0,1 1,-2.6 0" />
+    <!-- red index dot -->
+    <path android:fillColor="#C93B2B"
+        android:pathData="M54,29.5m-1.3,0a1.3,1.3 0,1 1,2.6 0a1.3,1.3 0,1 1,-2.6 0" />
 </vector>

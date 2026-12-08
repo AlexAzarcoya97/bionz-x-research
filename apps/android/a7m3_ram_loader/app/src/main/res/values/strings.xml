@@ -1,27 +1,111 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">A7M3 RAM Loader</string>
-    <string name="overline">A7M3 · RAM Loader</string>
-    <string name="title">Load Mods</string>
-    <string name="rescan">↻</string>
-    <string name="rescan_desc">Rescan USB</string>
-    <string name="model">ILCE-7M3 v4.04</string>
-    <string name="reminder">Bluetooth OFF  •  USB in Mass Storage</string>
-    <string name="btn_load">Load Mods into RAM</string>
-    <string name="btn_continue">Continue Loading</string>
-    <string name="btn_retry">Retry</string>
-    <string name="btn_auth">Authenticating…</string>
-    <string name="btn_wait">Waiting for service mode…</string>
-    <string name="btn_staging">Sending blocks…</string>
-    <string name="btn_done">Mods Active  ✓</string>
-    <string name="blocks_label">Blocks sent</string>
-    <string name="receipt_title">✓  Mods loaded into RAM</string>
-    <string name="receipt_body">Receipt /tmp_bt/mlv2/receipt OK. You can unplug the USB cable now.</string>
-    <string name="receipt_body_none">Upload finished. The camera exposed no receipt; check the Mods tab before going on.</string>
-    <string name="receipt_next">On the camera: MENU › tab 7 (Mods). Pull the battery to return to stock.</string>
-    <string name="error_title">Could not finish</string>
-    <string name="log_show">Show technical log</string>
-    <string name="log_hide">Hide technical log</string>
-    <string name="log_copy">Copy</string>
+    <string name="app_name" translatable="false">A7M3 RAM Loader</string>
+
+    <!-- Engravings on the drawn camera body (model names, not translated) -->
+    <string name="nameplate_line1" translatable="false">A7 III • MLV2</string>
+    <string name="nameplate_line2" translatable="false">RAM LOADER</string>
+    <string name="lens_engraving_top" translatable="false">ILCE-7M3 • FW 4.04</string>
+    <string name="lens_engraving_bottom" translatable="false">RAM INJECTION</string>
+    <string name="nameplate_desc">A7 III MLV2 RAM loader</string>
+
+    <!-- Viewfinder window -->
+    <string name="checklist">BT OFF • USB MSC</string>
+    <string name="receipt_path" translatable="false">/tmp_bt/mlv2/receipt</string>
+    <string name="vf_receipt">RCPT %1$s</string>
+    <string name="vf_receipt_pending">—</string>
+    <string name="vf_receipt_ok">OK</string>
+    <string name="vf_receipt_none">NONE</string>
+    <string name="vf_receipt_locked">LOCKED</string>
+    <string name="vf_receipt_refused">REFUSED</string>
+    <string name="vf_receipt_unknown">READ</string>
+    <string name="vf_blocks">BLK %1$02d/%2$02d</string>
+
+    <!-- USB mode shown by the pilot lamp -->
+    <string name="mode_off">Disconnected</string>
+    <string name="mode_mass">Mass Storage 0C02</string>
+    <string name="mode_service">Service Mode 0336</string>
+    <string name="mode_done">Loaded OK</string>
+    <string name="mode_locked">Loaded · mods locked</string>
+    <string name="mode_error">Error</string>
+    <string name="mode_auto">USB Auto 0C01 · use Mass Storage</string>
+    <string name="mode_unsupported">Unsupported PID %1$s</string>
+    <string name="led_desc">Pilot lamp: %1$s</string>
+
+    <!-- Text on the lens (keep short: it is drawn inside the glass) -->
+    <string name="act_inject">INJECT</string>
+    <string name="act_continue">CONTINUE</string>
+    <string name="act_done">DONE</string>
+    <string name="act_check">CHECK</string>
+    <string name="act_retry">RETRY</string>
+    <string name="act_auth">AUTH</string>
+    <string name="act_wait">WAIT</string>
+    <string name="act_sending">SENDING</string>
+    <string name="act_searching">SEARCH</string>
+    <string name="lens_blocks">%1$d / %2$d</string>
+    <string name="lens_working">…</string>
+
+    <!-- Step caption under the lens -->
+    <string name="step_prepare">Step 1 of 2 · Preparation</string>
+    <string name="step_auth">Step 1 of 2 · Authentication</string>
+    <string name="step_switch">Step 1 of 2 · Mode switch 0C02 → 0336</string>
+    <string name="step_ready">Step 2 of 2 · Ready to upload</string>
+    <string name="step_upload">Step 2 of 2 · Upload to RAM</string>
+    <string name="step_done">Completed</string>
+    <string name="step_warning">Completed · check the camera</string>
+    <string name="step_stopped">Stopped</string>
+
+    <!-- Hint under the step caption, one per phase -->
+    <string name="hint_idle">Camera on firmware 4.04, USB Connection set to Mass Storage, Bluetooth OFF. Connect it over USB-OTG and press the lens. Android asks for USB permission twice.</string>
+    <string name="hint_looking">Looking for the camera on USB… allow USB access if Android asks.</string>
+    <string name="hint_entry">Authenticating in Mass Storage mode (054C:0C02)…</string>
+    <string name="hint_wait">Waiting for the camera to come back in service mode (054C:0336). Allow USB access again when Android asks.</string>
+    <string name="hint_ready">Service mode authorized. Press the lens (CONTINUE) to send MLV2.TAR to the camera\'s RAM.</string>
+    <string name="hint_staging">Sending MLV2.TAR to the camera\'s RAM. Keep the cable connected.</string>
+    <string name="hint_done">Receipt OK. Unplug USB, then on the camera: MENU › tab 7 (Mods). Pull the battery to return to stock.</string>
+    <string name="hint_done_none">Upload finished, but the camera exposed no receipt. Check the Mods tab before going on.</string>
+    <string name="hint_done_unknown">Upload finished. The receipt has no install marker yet: open the technical tape and check the Mods tab before going on.</string>
+    <string name="hint_done_locked">Warning: the camera saw a change in its persistent state during the load (A7M3_RAM_PERSISTENT_CHANGED). The mod core locked every mod off. Do not use the mods; pull the battery and check the technical tape.</string>
+    <string name="hint_done_refused">The camera refused the install (see the receipt on the technical tape). Nothing was enabled. Pull the battery before trying again.</string>
+
+    <!-- Errors (RamLoadController messages, classified by the UI) -->
+    <string name="err_permission">USB permission denied. Press the lens to ask again.</string>
+    <string name="err_usb_auto">The camera is in USB Auto (054C:0C01). Set Setup › USB Connection › Mass Storage and reconnect.</string>
+    <string name="err_not_found">Camera not found (054C:0C02). Set USB Connection to Mass Storage and plug in the cable.</string>
+    <string name="err_unsupported">Unsupported Sony USB mode: %1$s.</string>
+    <string name="err_entry_auth">Authentication in Mass Storage mode failed: %1$s</string>
+    <string name="err_no_service">The camera did not switch to service mode (054C:0336). Reconnect the cable and try again.</string>
+    <string name="err_upload">Upload to RAM failed: %1$s</string>
+    <string name="busy">The camera is busy. Wait for this step to finish.</string>
+
+    <!-- Bottom plate keys and the retry button -->
+    <string name="key_modules">MODS</string>
+    <string name="key_load">LOAD</string>
+    <string name="key_log">LOG</string>
+    <string name="shutter_caption">RETRY</string>
+    <string name="modules_desc">Show the modules in this pack</string>
+    <string name="load_desc">Load the mods into the camera\'s RAM</string>
+    <string name="log_show_desc">Show the technical tape</string>
+    <string name="log_hide_desc">Hide the technical tape</string>
+    <string name="retry_desc">Retry or reset the load. Long press rescans USB.</string>
+
+    <!-- Technical tape -->
+    <string name="tape_title">TECHNICAL TAPE</string>
+    <string name="receipt_label">RECEIPT /tmp_bt/mlv2/receipt</string>
+    <string name="receipt_none_yet">— not read yet —</string>
+    <string name="receipt_none">— the camera exposed no receipt —</string>
+    <string name="log_label">LIVE LOG</string>
+    <string name="log_copy">COPY</string>
+    <string name="log_copy_desc">Copy the log and the receipt</string>
     <string name="log_copied">Log copied</string>
+    <string name="log_ready">Ready. Camera in Mass Storage, Bluetooth OFF: plug in the cable and press the lens.</string>
+    <string name="log_scan">USB scan: %1$s</string>
+    <string name="log_scan_none">no Sony camera on USB</string>
+    <string name="log_restored">Log restored after the app was closed by the system. USB state starts over.</string>
+
+    <!-- Modules sheet -->
+    <string name="sheet_title">Film Data · MLV2 Pack</string>
+    <string name="sheet_subtitle">Modules bundled in manifest.json</string>
+    <string name="sheet_no_manifest">manifest.json is not bundled in this build. Expected modules:</string>
+    <string name="sheet_close">CLOSE</string>
 </resources>

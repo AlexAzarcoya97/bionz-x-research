@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nameplate_desc">Cargador de RAM MLV2 para A7 III</string>
+
+    <string name="checklist">BT OFF • USB MSC</string>
+    <string name="vf_receipt">RECIBO %1$s</string>
+    <string name="vf_receipt_pending">—</string>
+    <string name="vf_receipt_ok">OK</string>
+    <string name="vf_receipt_none">NO</string>
+    <string name="vf_receipt_locked">BLOQUEO</string>
+    <string name="vf_receipt_refused">RECHAZO</string>
+    <string name="vf_receipt_unknown">LEÍDO</string>
+    <string name="vf_blocks">BLQ %1$02d/%2$02d</string>
+
+    <string name="mode_off">Desconectada</string>
+    <string name="mode_mass">Mass Storage 0C02</string>
+    <string name="mode_service">Modo Servicio 0336</string>
+    <string name="mode_done">Cargado OK</string>
+    <string name="mode_locked">Cargado · mods bloqueados</string>
+    <string name="mode_error">Error</string>
+    <string name="mode_auto">USB Auto 0C01 · usa Mass Storage</string>
+    <string name="mode_unsupported">PID no soportado %1$s</string>
+    <string name="led_desc">Piloto: %1$s</string>
+
+    <string name="act_inject">INYECTAR</string>
+    <string name="act_continue">CONTINUAR</string>
+    <string name="act_done">LISTO</string>
+    <string name="act_check">REVISAR</string>
+    <string name="act_retry">REINTENTAR</string>
+    <string name="act_auth">AUTENTICANDO</string>
+    <string name="act_wait">ESPERA</string>
+    <string name="act_sending">ENVIANDO</string>
+    <string name="act_searching">BUSCANDO</string>
+    <string name="lens_blocks">%1$d / %2$d</string>
+    <string name="lens_working">…</string>
+
+    <string name="step_prepare">Paso 1 de 2 · Preparación</string>
+    <string name="step_auth">Paso 1 de 2 · Autenticación</string>
+    <string name="step_switch">Paso 1 de 2 · Cambio de modo 0C02 → 0336</string>
+    <string name="step_ready">Paso 2 de 2 · Listo para enviar</string>
+    <string name="step_upload">Paso 2 de 2 · Envío a RAM</string>
+    <string name="step_done">Completado</string>
+    <string name="step_warning">Completado · revisa la cámara</string>
+    <string name="step_stopped">Detenido</string>
+
+    <string name="hint_idle">Cámara con firmware 4.04, USB Connection en Mass Storage y Bluetooth OFF. Conéctala por USB-OTG y pulsa el objetivo. Android pedirá permiso USB dos veces.</string>
+    <string name="hint_looking">Buscando la cámara por USB… concede el acceso USB si Android lo pide.</string>
+    <string name="hint_entry">Autenticando en modo Mass Storage (054C:0C02)…</string>
+    <string name="hint_wait">Esperando a que la cámara vuelva en modo servicio (054C:0336). Concede otra vez el acceso USB cuando Android lo pida.</string>
+    <string name="hint_ready">Modo servicio autorizado. Pulsa el objetivo (CONTINUAR) para enviar MLV2.TAR a la RAM de la cámara.</string>
+    <string name="hint_staging">Enviando MLV2.TAR a la RAM de la cámara. No desconectes el cable.</string>
+    <string name="hint_done">Recibo OK. Desconecta el USB y en la cámara abre MENU › pestaña 7 (Mods). Para volver a stock, saca la batería.</string>
+    <string name="hint_done_none">Carga terminada, pero la cámara no expuso recibo. Revisa la pestaña Mods antes de seguir.</string>
+    <string name="hint_done_unknown">Carga terminada. El recibo aún no tiene la marca de instalación: abre la cinta técnica y revisa la pestaña Mods antes de seguir.</string>
+    <string name="hint_done_locked">Aviso: la cámara detectó un cambio en su estado persistente durante la carga (A7M3_RAM_PERSISTENT_CHANGED). El núcleo de mods los bloqueó todos en OFF. No uses los mods; saca la batería y revisa la cinta técnica.</string>
+    <string name="hint_done_refused">La cámara rechazó la instalación (mira el recibo en la cinta técnica). No se activó nada. Saca la batería antes de volver a intentarlo.</string>
+
+    <string name="err_permission">Permiso USB denegado. Pulsa el objetivo para pedirlo de nuevo.</string>
+    <string name="err_usb_auto">La cámara está en USB Auto (054C:0C01). Ve a Setup › USB Connection › Mass Storage y reconecta.</string>
+    <string name="err_not_found">No se detecta la cámara (054C:0C02). Pon USB Connection en Mass Storage y conecta el cable.</string>
+    <string name="err_unsupported">Modo USB de Sony no soportado: %1$s.</string>
+    <string name="err_entry_auth">Falló la autenticación en modo Mass Storage: %1$s</string>
+    <string name="err_no_service">La cámara no pasó a modo servicio (054C:0336). Reconecta el cable y vuelve a intentarlo.</string>
+    <string name="err_upload">Falló el envío a RAM: %1$s</string>
+    <string name="busy">La cámara está ocupada. Espera a que termine este paso.</string>
+
+    <string name="key_modules">MODS</string>
+    <string name="key_load">CARGAR</string>
+    <string name="key_log">REGISTRO</string>
+    <string name="shutter_caption">REINTENTAR</string>
+    <string name="modules_desc">Ver los módulos de este pack</string>
+    <string name="load_desc">Cargar los mods en la RAM de la cámara</string>
+    <string name="log_show_desc">Mostrar la cinta técnica</string>
+    <string name="log_hide_desc">Ocultar la cinta técnica</string>
+    <string name="retry_desc">Reintentar o reiniciar la carga. Pulsación larga: volver a escanear el USB.</string>
+
+    <string name="tape_title">CINTA TÉCNICA</string>
+    <string name="receipt_label">RECIBO /tmp_bt/mlv2/receipt</string>
+    <string name="receipt_none_yet">— aún no leído —</string>
+    <string name="receipt_none">— la cámara no expuso recibo —</string>
+    <string name="log_label">REGISTRO EN VIVO</string>
+    <string name="log_copy">COPIAR</string>
+    <string name="log_copy_desc">Copiar el registro y el recibo</string>
+    <string name="log_copied">Registro copiado</string>
+    <string name="log_ready">Listo. Cámara en Mass Storage, Bluetooth OFF: conecta el cable y pulsa el objetivo.</string>
+    <string name="log_scan">Escaneo USB: %1$s</string>
+    <string name="log_scan_none">ninguna cámara Sony en el USB</string>
+    <string name="log_restored">Registro restaurado tras cerrar el sistema la app. El estado USB empieza de cero.</string>
+
+    <string name="sheet_title">Ficha · Pack MLV2</string>
+    <string name="sheet_subtitle">Módulos incluidos en manifest.json</string>
+    <string name="sheet_no_manifest">Esta compilación no incluye manifest.json. Módulos esperados:</string>
+    <string name="sheet_close">CERRAR</string>
+</resources>

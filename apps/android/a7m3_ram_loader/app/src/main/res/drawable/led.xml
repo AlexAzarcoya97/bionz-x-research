@@ -1,7 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<!-- Colour is set at runtime (GradientDrawable.setColor) to reflect the USB mode. -->
-<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="oval">
-    <solid android:color="@color/led_off" />
-    <stroke android:width="3dp" android:color="#22FFFFFF" />
-    <size android:width="16dp" android:height="16dp" />
-</shape>

@@ -1,19 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="bg">#0E0F12</color>
-    <color name="card">#181A20</color>
-    <color name="card_border">#2A2E37</color>
-    <color name="console">#0A0B0D</color>
-    <color name="accent">#FF6B00</color>
-    <color name="accent_pressed">#E05E00</color>
-    <color name="accent_disabled">#3A2A1F</color>
-    <color name="success">#10B981</color>
-    <color name="success_dim">#0F2A22</color>
-    <color name="error">#EF4444</color>
-    <color name="error_dim">#2A1416</color>
-    <color name="text_primary">#F3F4F6</color>
-    <color name="text_secondary">#9CA3AF</color>
-    <color name="text_muted">#6B7280</color>
-    <color name="led_off">#4B5563</color>
-    <color name="led_mass">#3B82F6</color>
+    <color name="leather">#141517</color>
+    <color name="lens_ink">#E9E3D2</color>
+    <color name="ink_muted">#A8A293</color>
+    <color name="ink_error">#E2553F</color>
+    <color name="ink_success">#7BE495</color>
+    <color name="tape_amber">#FFB547</color>
+    <color name="tape_dim">#8A6A36</color>
+    <color name="tape_green">#9CF0B0</color>
+    <color name="paper_ink">#2B2620</color>
+    <color name="paper_rule">#B9A57E</color>
+    <color name="paper_edge">#8C7B5A</color>
+    <color name="paper_muted">#5E523F</color>
+    <color name="paper_index">#7D6A48</color>
+    <color name="paper_error">#A8321F</color>
+    <color name="vf_bright">#FFFFFF</color>
 </resources>

@@ -5,7 +5,8 @@
  * - Installs a7m3_color_hook.bin into A7 III LIRO tail RAM (CODE PA 0x04864000, SHM PA 0x04860000), only if
  *   that 32 KiB window and 64 KiB on each side hold only the (decayed) 0xAAAAAAAA boot fill (or it already holds
  *   this hook); it is never assumed free.
- * - Hooks CC_Cap VTable A (PA 0x04725618) & CC_MonLV VTable B (PA 0x04725638) after strict signature check.
+ * - Hooks CC_Cap VTable A (PA 0x04725618) & CC_MonLV VTable B (PA 0x04725638) after a check of every stock
+ *   word; all 23 table-B pipeline states are hooked, including B[0] used by pipeline modes 0x400..0x402 (E0870).
  * - Ships all 56 pre-trained ZPLOOK01 hardware 3D LUT looks (Sony Creative Looks, Fuji Classic Chrome /
  *   Classic Neg / Eterna / Provia / Velvia / Astia / Reala Ace / Nostalgic Neg / Bleach Bypass,
  *   ARRI Vision / Eastman, Hasselblad HNCS, Kodak, Leica, Ricoh) + idx 0 = STOCK (OFF).
@@ -63,6 +64,24 @@
 #define A7M3_ORIG_CAP0      0x63b0d455u
 #define A7M3_ORIG_LIVE0     0x63d9a34fu
 #define A7M3_ORIG_EC0       0x63e7f708u
+
+/* Complete stock 4.04 tables (av-cam.bin, E0870). Table A = CC_Cap setups (index from 0x63b0d8d8, caller
+ * 0x63b0c868); table B = the 23 live-view / movie pipeline states (index from the selector 0x63b0df3c, caller
+ * 0x63b0da4c, reached once per frame from the LV develop function 0x63ae8c10). Every word is checked before
+ * any vtable byte is written. */
+static const uint32_t A7M3_STOCK_VT_A[8] = {
+    0x63b0d455u, 0x63d99b3du, 0x63d99b07u, 0x63d99ae9u, 0x63d99bbbu, 0x63d99a97u, 0x63d99a1fu, 0x63d999fdu,
+};
+static const uint32_t A7M3_STOCK_VT_B[23] = {
+    0x63d9a40fu, 0x63d9a3a3u, 0x63d9a34fu, 0x63d9a2fbu, 0x63d9a293u, 0x63d9a293u, 0x63b0d9ddu, 0x63d9a293u,
+    0x63d9a26du, 0x63d9a26du, 0x63b0da15u, 0x63d9a1adu, 0x63ae1065u, 0x63d91c29u, 0x63d91c39u, 0x63d91c3bu,
+    0x63d9a22du, 0x63d9a211u, 0x63b0da15u, 0x63d9a2fbu, 0x63d9a175u, 0x63d9a293u, 0x63d9a177u,
+};
+static int vt_all_stock(const uint32_t *a, const uint32_t *b) {
+    for (uint32_t i = 0u; i < 8u; i++) if (a[i] != A7M3_STOCK_VT_A[i]) return 0;
+    for (uint32_t i = 0u; i < 23u; i++) if (b[i] != A7M3_STOCK_VT_B[i]) return 0;
+    return 1;
+}
 
 struct fs3d_state {
     uint32_t magic;
@@ -497,7 +516,7 @@ region_ok:
     if (phys_read(mfd, ZVP_COLOR_VMA_TO_PA(ZVP_COLOR_EC_DIR_VA), ec_dir, sizeof(ec_dir)) != 0) return -4;
 
     /* Strict A7 III 4.04 signature verification before writing ANY byte! */
-    if (vt_a[0] != A7M3_ORIG_CAP0 || vt_b[2] != A7M3_ORIG_LIVE0 || ec_dir[0] != A7M3_ORIG_EC0) {
+    if (!vt_all_stock(vt_a, vt_b) || ec_dir[0] != A7M3_ORIG_EC0) {
         log_line("sig_fail_a0", vt_a[0]);
         log_line("sig_fail_b2", vt_b[2]);
         log_line("sig_fail_ec0", ec_dir[0]);
@@ -522,7 +541,9 @@ region_ok:
     };
     uint32_t orig_live[ZVP_COLOR_LIVE_HOOK_CNT] = {
         vt_b[2], vt_b[3], vt_b[4], vt_b[6], vt_b[8], vt_b[10],
-        vt_b[11], vt_b[16], vt_b[17], vt_b[22], vt_b[1]
+        vt_b[11], vt_b[16], vt_b[17], vt_b[22], vt_b[1],
+        /* E0870: the six states FS3D left out; B[0] runs for pipeline modes 0x400..0x402 */
+        vt_b[0], vt_b[12], vt_b[13], vt_b[14], vt_b[15], vt_b[20]
     };
     if (phys_write(mfd, ZVP_COLOR_SHM_PA + __builtin_offsetof(zvp_color_shm_t, orig_cap_fn),
                    orig_cap, sizeof(orig_cap)) != 0) return -8;
@@ -574,6 +595,12 @@ region_ok:
     vt_b[19] = hdr->live_thunks[1];
     vt_b[21] = hdr->live_thunks[2];
     vt_b[22] = hdr->live_thunks[9];
+    vt_b[0]  = hdr->live_thunks[11];
+    vt_b[12] = hdr->live_thunks[12];
+    vt_b[13] = hdr->live_thunks[13];
+    vt_b[14] = hdr->live_thunks[14];
+    vt_b[15] = hdr->live_thunks[15];
+    vt_b[20] = hdr->live_thunks[16];
 
     if (phys_write(mfd, ZVP_COLOR_VMA_TO_PA(ZVP_COLOR_CC_VTABLE_A_VA), vt_a, sizeof(vt_a)) != 0) return -12;
     if (phys_write(mfd, ZVP_COLOR_VMA_TO_PA(ZVP_COLOR_CC_VTABLE_B_VA), vt_b, sizeof(vt_b)) != 0) return -13;
@@ -940,7 +967,7 @@ static void hits_diag(void) {
         phys_read(mfd, ZVP_COLOR_SHM_PA + __builtin_offsetof(zvp_color_shm_t, cap_hook_hits), ch, sizeof(ch)) == 0) {
         for (uint32_t i = 0u; i < ZVP_COLOR_LIVE_HOOK_CNT; i++) if (lh[i]) lm |= 1u << i;
         for (uint32_t i = 0u; i < ZVP_COLOR_CAP_HOOK_CNT; i++) if (ch[i]) cm |= 1u << i;
-        log_line("hits_mask", (cm << 16) | lm);
+        log_line("hits_mask", (cm << 24) | lm);   /* live bits 0..16 (17 slots), cap bits 24..30 */
     }
     sc3(6, mfd, 0, 0);
 }

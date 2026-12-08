@@ -634,6 +634,47 @@ def main():
     assert u32(INSTALL_ERR) == 0 and hooked(), f"decayed own kit must be reinstalled (err {u32(INSTALL_ERR)})"
     print("Stale/decayed own kit after power cycle reinstalled (was ERR 22): OK")
 
+    # MV4 (E0870): one foreign word anywhere in table A/B (here B[20]) -> refused (ERR 5), nothing patched
+    stock_tables()
+    mu.mem_write(KIT, bytes(KIT_LEN))
+    mu.mem_write(0x04725638 + 20 * 4, struct.pack("<I", 0x63d9a177))
+    tabs = (bytes(mu.mem_read(0x04725618, 32)), bytes(mu.mem_read(0x04725638, 96)))
+    arm()
+    assert u32(INSTALL_ERR) == 5 and not hooked(), f"foreign B[20] must refuse with ERR 5 (err {u32(INSTALL_ERR)})"
+    assert (bytes(mu.mem_read(0x04725618, 32)), bytes(mu.mem_read(0x04725638, 96))) == tabs
+    assert bytes(mu.mem_read(0x04860000 + 0x4000, 0x4000)) == bytes(0x4000), "no code written on ERR 5"
+    print("MV4: a foreign word in any table A/B slot refuses the install, nothing written: OK")
+
+    # MV5 (E0870): all 23 table-B pipeline states are hooked; B[0] (modes 0x400..0x402, no CC call of its
+    #      own) now runs the post-processing too, so a look reaches cc_out in that state.
+    stock_tables()
+    mu.mem_write(KIT, bytes(KIT_LEN))
+    arm()
+    assert u32(INSTALL_ERR) == 0 and hooked(), f"fresh install (err {u32(INSTALL_ERR)})"
+    live_th = struct.unpack("<17I", mu.mem_read(0x04864000 + 24 + 28, 68))
+    vtb = struct.unpack("<24I", mu.mem_read(0x04725638, 96))
+    want = {0: 11, 1: 10, 2: 0, 3: 1, 4: 2, 5: 2, 6: 3, 7: 2, 8: 4, 9: 4, 10: 5, 11: 6, 12: 12, 13: 13,
+            14: 14, 15: 15, 16: 7, 17: 8, 18: 5, 19: 1, 20: 16, 21: 2, 22: 9}
+    for k in range(23):
+        assert vtb[k] == live_th[want[k]], f"B[{k}] -> live_thunks[{want[k]}]: {vtb[k]:#x}"
+    assert vtb[23] == 0, "the selector table after B is never touched"
+    sync_pa_to_va()
+    mu.mem_write(0x63d9a40e, b"\x70\x47")                     # stock B[0] stand-in: bx lr
+    P2B, C2B, P58B, AUXB = 0x65004000, 0x65005000, 0x65006000, 0x65007000
+    mu.mem_write(P2B + 0x58, struct.pack("<I", P58B))
+    mu.mem_write(P58B, struct.pack("<I", AUXB))
+    mu.mem_write(P2B + 0x64, struct.pack("<I", C2B))
+    mu.mem_write(C2B + 0x50, struct.pack("<9h", 1024, 0, 0, 0, 1024, 0, 0, 0, 1024))
+    mu.mem_write(C2B + 0x0C, bytes([0, 0x11, 0x12, 2, 0]))
+    mu.mem_write(C2B + 0x14, struct.pack("<I", 0x63c00000))
+    call_thumb(vtb[0], 0, P2B)
+    en0, ptr0 = mu.mem_read(C2B + 0x0C, 1)[0], struct.unpack("<I", mu.mem_read(C2B + 0x14, 4))[0]
+    mat0 = struct.unpack("<9h", mu.mem_read(C2B + 0x50, 18))
+    assert en0 == 1 and 0x64860000 <= ptr0 < 0x64864000, f"B[0] state: look LUT in cc_out ({en0}, {ptr0:#x})"
+    assert mat0[0] != 1024 and struct.unpack("<9h", mu.mem_read(AUXB + 0xAE, 18)) == mat0
+    print("MV5: all 23 table-B states hooked; B[0] (modes 0x400..0x402) applies the look to cc_out: OK")
+    sync_va_to_pa()
+
     # I5: the previous kit (pack 2207c9f6, no stock restore) after a power cycle -> upgraded in place
     import pathlib
     prev_p = pathlib.Path(__file__).resolve().parent / "build_liro" / "prev_kit_2207c9f6.bin"

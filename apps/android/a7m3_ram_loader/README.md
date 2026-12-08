@@ -5,6 +5,15 @@ phone over USB-OTG. It needs no PC, SD card or Zadig. It ports `execute_ram_laun
 `tools/research/run_a7m3_ram_test.py` and the Senser/Jiritsu protocol (E0811) to `UsbDeviceConnection`.
 
 - Kotlin, framework widgets only (no AndroidX, no Flutter). minSdk 29, target 35.
+- The UI is a vintage rangefinder body drawn in code (`VintageDraw.kt`, `VintageViews.kt`,
+  `LensTriggerView.kt`): a pilot LED for the USB mode, a viewfinder with the checklist and receipt status,
+  the lens as the main button (its scale lights up per block), a Modules sheet read from `manifest.json`,
+  and the technical log behind the gear key. No bitmap assets.
+- `MainActivity` only uses the controller's public API, through `LoaderSession`, which survives rotation so a
+  load is never cut by a configuration change. `LoaderStatus.kt` maps the controller's phases and error
+  messages, and the receipt markers (`A7M3_RAM_INSTALLED`, `A7M3_RAM_PERSISTENT_CHANGED` / `A7M3_RAM_LOCKED`,
+  `A7M3_RAM_*REFUSED`), to the screen's states. A persistent-state change is shown as a red warning.
+- Strings are English in `values/` and Spanish in `values-es/`; the phone's language picks one.
 - One screen:
   - camera status;
   - Step 1 (authenticate at `054C:0C02`, then switch to service mode `054C:0336`);
@@ -35,8 +44,8 @@ phone over USB-OTG. It needs no PC, SD card or Zadig. It ports `execute_ram_laun
 ## Use
 
 1. On the camera: firmware 4.04, **USB Connection → Mass Storage**, Bluetooth OFF.
-2. Connect the phone with a USB-OTG cable, open the app, press **Load**, and allow USB.
-3. When the camera re-enumerates in service mode, allow USB again and press **Continue**.
+2. Connect the phone with a USB-OTG cable, open the app, press the lens (**INJECT**), and allow USB.
+3. When the camera re-enumerates in service mode, allow USB again and press the lens (**CONTINUE**).
 4. After the receipt, unplug and open **MENU → Mods**.
 
 Everything stays in RAM. Pulling the battery returns the camera to stock.
