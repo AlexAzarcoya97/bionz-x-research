@@ -18,6 +18,7 @@ records = [
   "E2887",
   "E2888",
   "E2889",
+  "E2890",
   "E0795:a6400-libmpr",
   "E0803",
   "E0813:a6400",
@@ -603,3 +604,8 @@ entities = ["libmpr.so"]
 status = "verified-offline"
 text = "The AVCHD and M2PS UpdateParams functions clear the byte at this+0x18 and call 0x33F554 with this+0x18, the incoming character pointer, and 12. Both store 1 at this+0x25 when the incoming TV system equals 1, and 0 otherwise."
 evidence = ["E2889"]
+id = "MPR49"
+entities = ["libmpr.so"]
+status = "verified-offline"
+text = "MprMonCtrl::CnvResolution, CnvAspectRatio and CnvVideoBitDepth compare the unsigned selector in r1 against 12, 3 and 2 respectively. In range, they return a word from the method-specific table indexed at four-byte stride. Above the bound each loads a fixed fallback word."
+evidence = ["E2890"]
