@@ -12,9 +12,11 @@ Labels: [C] confirmed by a camera receipt or a QEMU run, [I] inference, [A] assu
 > 1. The first version concluded that a battery pull resumes a warm-boot image, but the boot it relied on had
 >    **no** battery pull. The owner had not restarted the camera at all ([O]).
 > 2. The second version therefore withdrew that conclusion.
-> 3. This version adds a dedicated probe on the stock body right after an owner-confirmed battery pull
->    (section 3, step 8). It shows the same warm-boot-image resume, so the conclusion now rests on a matching
->    observation.
+> 3. The third version added a dedicated probe on the stock body right after an owner-confirmed battery
+>    pull (section 3, step 8). It shows the same warm-boot-image resume, so the conclusion now rests on a
+>    matching observation.
+> 4. This version adds an offline map of the 4.04 WBI (section 6, no camera access): the resumed image is
+>    the factory image shipped in the firmware package, and the WBI controls match the ZV-E10 ones.
 
 ## 0. Short answer
 
@@ -59,6 +61,12 @@ Labels: [C] confirmed by a camera receipt or a QEMU run, [I] inference, [A] assu
   - The only process mapping `hook.so` was the probe's own `sh`: processes created after the resume read
     `/etc/ld.so.preload`, and the hook returns at once outside `im.elf`.
   - No worker receipt and no `/etc/mlv2_fails` existed.
+- [C] **Offline: the body resumes the factory image from the 4.04 package** (section 6). The packaged
+  `nflasha5` is a WBI1 image whose decoded memory holds `task_struct` records for `bootin.elf`, `ash` and
+  `im.elf` with exactly the pids seen on the body (155, 162, 163). The kernel exposes the ZV-E10 controls
+  `/sys/power/image_{mode,dev,mem,drop}`, and the command line sets `warm.mode=2` and `warm.ignore_drop=1`.
+  [I] Stock firmware never rebuilds the image in normal use, so a preload line could only act after the
+  image is dropped. That is a write to the boot image and stays out of scope.
 - [C] **Uninstalled in two passes.**
   - Pass 1 removed the preload line and every file not in use, and left `lib/hook.so`, which its own `sh` had
     mapped (`UNINSTALL_PARTIAL`).
@@ -80,9 +88,10 @@ Labels: [C] confirmed by a camera receipt or a QEMU run, [I] inference, [A] assu
   - When the firmware takes or rebuilds the image is not mapped. Treat this as an open risk.
 - [C] **Kit refusal rule.** A RAM kit refuses to run while `/tmp_bt` is still mounted from an earlier kit in
   the same image session.
-- [I] **Lead, not tried:** the ZV-E10 notes (`research/zve10/research/firmware/yuy2_transport_v37_event_yc/`
-  and `docs/archive/agents/STATE.md`) document native WBI sysfs controls (`image_drop`, `image_mode`) and a
-  backed-up WBI partition. Map the 4.04 equivalents offline before any persistent design.
+- [C] **ZV-E10 lead, now mapped offline (section 6):** the ZV-E10 notes
+  (`research/zve10/research/firmware/yuy2_transport_v37_event_yc/README.md` and
+  `research/zve10/docs/archive/agents/STATE.md`) document `image_drop` and `image_mode`. The 4.04 kernel has
+  the same four attributes, and their store handlers sit at the same addresses.
 
 ## 2. Inputs and tools
 
@@ -147,10 +156,142 @@ These came from runs on disposable qcow2 overlays, before the hardware step:
 
 ## 5. Next boundary
 
-- **Map the 4.04 WBI offline:**
-  - the kernel image driver and its sysfs (`image_mode`, `image_drop` or equivalents);
-  - when the image is taken (first boot after a firmware update? a settings reset?) and what invalidates it;
-  - where the image lives in flash.
-- **Find a user-space entry point that runs after every resume,** or accept the RAM route.
-- **Until then:** the E0811 RAM route with `MLV2.TAR` on the slot 2 card is the verified way to load mods on
-  the ILCE-7M3 4.04, and it must be repeated after every battery pull.
+- **Mapped offline (section 6):** the WBI driver and its sysfs, where the image comes from, what invalidates
+  it and what runs after a resume.
+- **No safe persistent route was found.**
+  - A preload line acts only on a cold boot, and a cold boot needs the image dropped (a boot-image write).
+  - [I] With `warm.mode=2`, a later image build could capture the hooked state, and the trigger for an
+    on-camera build is not fully mapped.
+  - No stock code runs a file from `/etc` or `/setting` after a resume.
+- **Open, offline only:**
+  - which producer sends off factor `0x27`, the only factor that makes `im.elf` write `warm`;
+  - whether a cold boot without the image is viable on this body (QEMU always boots cold).
+- **Verified way to load mods:** the E0811 RAM route with `MLV2.TAR` on the slot 2 card. It must be
+  repeated after every battery pull.
+
+## 6. Offline map of the 4.04 warm-boot image (no camera access)
+
+Labels as above. [C] here means confirmed by static analysis of the preserved package or by the tool below,
+not by a camera.
+
+**Inputs and tool**
+
+| Item | Identity |
+| --- | --- |
+| Packaged WBI `0700_part_image/dev/nflasha5` | 31,448,352 B, SHA-256 `112e5efe2845df2861b3b1dbae6ce84f7e2b5cf2098115b4cb511aa96b60a325` |
+| Kernel `nflasha3_unpacked/vmlinux.bin` (loaded at `0x60108000`) | SHA-256 `175df4fc47ddf51c1677cb71066e76552c62cfbe0df1ea5fe752589098a06f4d`, symbols from `artifacts/analysis/a7iii-4.04/kallsyms.json` |
+| Modules | `nflasha15_unpacked/kmod/{liro,upm,backup}.ko` |
+| Map tool (this change) | `python -m tools.research.wbi_map_ilce7m3 --report <file>`: read-only, reuses `tools/research/wbi_memory.py`, reports only addresses, sizes and parameter values |
+| Disassembly | Apple LLVM 21 `objdump --triple=armv7a-none-eabi` on the raw kernel wrapped in a one-section ELF (scratch only) |
+
+### 6.1 What "liro resume (WBI)" is
+
+- [C] **Two cooperating parts.**
+  - Linux side: Sony SSBoot (`kernel/power/ssboot/{image,pgbmp,proc}.c`) and the CXD900x0 warm-boot writer
+    (`wbi_*`, `cxd_create_warmbootimage`, `warm_boot_pm_{begin,prepare,finish}`).
+  - RTOS side: `liro.ko` (`Etools-LIRO_171H`, "4-MUSASHI") loads the RTOS images (magic `ORIL`). On a wake
+    it restores its own state and prints `[LIRO]: liro resume (WBI)`.
+- [C] **The image header's resume vector is `0x124e1c`.** That is the physical address of
+  `cxd900x0_cpu_resume_ssboot` (VA `0x60124e1c`).
+- [C] **`cxd900x0_pm_enter` handles the wake.** It runs `pm_get_state() == 4` and `!pm_is_mem_alive()`,
+  then clears the log buffer, prints `WARMBOOT` and calls `ssboot_setmode`. The generic path then prints
+  `PM: Waking up from system sleep` and `Restarting tasks`, as seen on the body.
+- [I] **Why RAM is always lost.** `upm.ko` names `/sys/module/pm/parameters/ddr_ctrl` and `dpd,dpd`, so
+  power-off can put DDR into deep power-down. That fits the empty `/tmp_bt` after both a switch-off and a
+  battery pull.
+
+### 6.2 Where it lives and where it comes from
+
+- [C] **The firmware package carries a complete image.** `nflasha5` in the 4.04 package has:
+  - magic `WBI1`, version `0x20060224`, flags 9;
+  - 617 sections, 0x1db9000 compressed bytes, 0x7b62000 (129,376,256) expanded bytes.
+- [C] **It is the image the body resumes.** The decoded memory holds `task_struct` records whose `comm`
+  and pid/tgid (228 bytes before `comm`) match the body exactly:
+  - `bootin.elf` 155, `ash` 162, `im.elf` 163;
+  - the same 4.04 kernel banner;
+  - a saved command line with `warm.mode=2`.
+- [I] **The updater writes it.** The firmware updater writes this partition, so every 4.04 body starts from
+  Sony's factory snapshot.
+  - Reinstalling the official firmware should restore a stock image. This is untested.
+
+### 6.3 When an image is built
+
+- [C] **Kernel build paths.**
+  - `ssboot_prepare` is called from `suspend_devices_and_enter`, and `/proc/ssboot` accepts `snapshot`,
+    `shutdown` and `reboot`.
+  - `warm_boot_pm_begin` acts only for target state 4 (`warm`), with `image_mode != 0` and a registered
+    device.
+  - `cxd900x0_create_warmbootimage` builds an image and, for SSBoot state 2, reboots (`em_reboot`).
+- [C] **Stock user space never calls the build controls.**
+  - No root-filesystem file names `/sys/power/image_*`.
+  - Only `bin/swap_prepare.sh` names `/proc/ssboot`, and only for `/proc/ssboot/swapfile`.
+  - `im.elf` writes `warm` to `/sys/power/state` only for off mode `0x27`, and `mem` otherwise (E0799).
+  - `upm.ko` handles off factor `0x27` next to `ssboot_is_profiling` and
+    `ssboot_optimizer_stop_profiling`.
+  - [I] Factor `0x27` is the factory profiling and image-build path. Its producer is not mapped.
+- [C] **Settings saves do not drop the image.**
+  - `backup.ko` `backupfile_save` and `backupfile_save_file` call the exported `wbi_drop`. Their callers
+    include `backup_suspend`, `backup_shutdown`, `Backup_sync_all` and the Senser save command.
+  - `wbi_drop` returns 0 without dropping when the ignore word (`+0x2c` of the WBI state at `0x604ff780`)
+    is set.
+  - Both `kemco.txt` files set `warm.ignore_drop=1`.
+  - [I] The ignore word is loaded from `warm.ignore_drop`, so a settings reset leaves the image in place.
+    This is not tested on hardware.
+
+### 6.4 What invalidates it
+
+- [C] **`/sys/power/image_drop`.** Writing `1` calls `_wbi_drop` directly and bypasses the ignore word.
+  When `image_mode != 0` and a device and buffer exist, it zeroes a 512-byte buffer, writes sector 0
+  (count 1) and prints `dropped wbi`.
+- [C] **Other drop paths that do nothing with the stock command line:**
+  - `wbi_resume_drop` (from `cxd900x0_pm_finish`) needs `warm.resume_drop` (0);
+  - `upm_senser_wbi_drop` (a Senser command) and `cxd900x0_pm_prepare` (when `udif_driver_suspend` fails)
+    go through the ignored `wbi_drop`.
+- [C] **During a build only.** `warm_boot_pm_prepare` drops the image when files are still open
+  (`some files are still opened, stopping all of operations`).
+- [I] **Other ways to lose the image:** a firmware update rewrites it, and a header or checksum failure in
+  the loader forces a cold boot.
+
+### 6.5 The sysfs controls, as on the ZV-E10
+
+- [C] `create_warm_boot_proc` registers four mode-0644 attributes on `power_kobj`.
+
+  | Attribute | show | store |
+  | --- | --- | --- |
+  | `/sys/power/image_mode` | `image_mode_show` `0x6011bb08` | `image_mode_store` `0x6011b4bc` |
+  | `/sys/power/image_dev` | `image_dev_show` `0x6011ba60` | `image_dev_store` `0x6011bb38` |
+  | `/sys/power/image_mem` | `image_mem_show` `0x6011b9cc` | `image_mem_store` `0x6011b744` |
+  | `/sys/power/image_drop` | `image_drop_show` `0x6011b504` | `image_drop_store` `0x6011c248` |
+
+  - `image_mode_store` stores the digit for `0` to `3`, returns `-EINVAL` above `3`, and returns 0 without a
+    change below `0`.
+  - The `image_drop_store` and `image_mode_store` addresses are the ones the ZV-E10 notes cite for that
+    kernel.
+- [C] **Command-line parameters.**
+  - `0800_appli/setting/kemco.txt` sets `warm.mode=2`, `warm.tmo=100000`, `warm.resume_drop=0`,
+    `warm.boot_drop=0`, `warm.ignore_drop=1`, `basic.prof_path=/log/ssbi_prof.bin` and
+    `cmpr.path=/system/sabin/ssboot.bin`.
+  - The updater `kemco.txt` sets `warm.boot_drop=0` and `warm.ignore_drop=1`.
+
+### 6.6 What runs after each resume
+
+- [C] **Nothing is executed again.**
+  - The kernel thaws the existing tasks.
+  - `upm.ko` drives `UPM_CMD_LIRO_RESUME` and `UPM_CMD_IM_RESUME` to the processes that are already
+    running.
+  - `im.elf` and `bootin.elf` both contain the string `dummy_susres` (suspend/resume message names).
+  - `backup_resume` reloads backup data.
+- [I] **No resume hook was found.** No stock path re-reads `/etc/ld.so.preload` or runs a script or library
+  from `/etc` or `/setting` after a resume. A resume hook would need code that is already inside the
+  restored image.
+
+### 6.7 Consequence for a persistent loader
+
+- [I] **The only way in is a cold boot, and it is not safe.**
+  - A preload line acts only on a cold boot, and on 4.04 that needs the image dropped (`image_drop` or a
+    header write on eMMC). That is a boot-image write, outside this work's no-flash rule.
+  - It is unknown whether this body cold-boots cleanly without the image.
+  - With `warm.mode=2`, any later image build (the `warm` / SSBoot path above) could capture the hooked
+    `im.elf`. The ZV-E10 work wrote `image_mode=0` before each reboot to stop that.
+- **Recommendation:** keep the E0811 RAM route.
+

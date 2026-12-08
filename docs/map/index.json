@@ -5415,7 +5415,8 @@
         "C935",
         "C936",
         "C937",
-        "C966"
+        "C966",
+        "C967"
       ],
       "inactive_claims": [
         "C916",
@@ -8470,6 +8471,13 @@
         "area": "l3-userspace",
         "kind": "claim",
         "id": "C19",
+        "file": "0043-wbi-memory-and-recovered-logging-input.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C967",
         "file": "0043-wbi-memory-and-recovered-logging-input.md",
         "status": "verified-offline"
       }
@@ -18043,6 +18051,13 @@
         "status": "verified-offline"
       },
       {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C967",
+        "file": "0799-ilce-7m3-avcam-suspend-ter-tsk-stall-and-power-lever-chain.md",
+        "status": "verified-offline"
+      },
+      {
         "area": "wifi-and-remote",
         "kind": "claim",
         "id": "C08",
@@ -18983,6 +18998,13 @@
         "id": "C966",
         "file": "0866-ilce-7m3-404-slot2-card-reader-and-preload-loader-not-reached-after-resume.md",
         "status": "verified-physical"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C967",
+        "file": "0866-ilce-7m3-404-slot2-card-reader-and-preload-loader-not-reached-after-resume.md",
+        "status": "verified-offline"
       }
     ],
     "E1777": [
