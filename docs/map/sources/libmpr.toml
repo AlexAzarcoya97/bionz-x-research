@@ -15,6 +15,7 @@ records = [
   "E2885",
   "E2886",
   "E2891",
+  "E2887",
   "E0795:a6400-libmpr",
   "E0803",
   "E0813:a6400",
@@ -585,3 +586,8 @@ entities = ["libmpr.m2b"]
 status = "verified-offline"
 text = "At updater 0x83FAF4, previously labeled an avc1 writer in MPR13, the inspected branch compares an incoming FourCC to avc1. It writes the enum 3 on a match or 2 otherwise to output-record offset +4. It copies two host-order words from frame+0x10/+0x14 to output+0x2C/+0x34. This branch classifies an input property; it does not encode an MP4 sample-entry header."
 evidence = ["E2891"]
+id = "MPR46"
+entities = ["libmpr.so"]
+status = "verified-offline"
+text = "MprIfLog classifies an unsigned API identifier against 0x41000000 for AsyncApiCall and 0x20000000 for SyncApiCall. Below the threshold the first output register is 0xE1, otherwise 0xE2. Both retain only the low byte of the identifier in the packed header."
+evidence = ["E2887"]
