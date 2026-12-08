@@ -19,6 +19,7 @@ records = [
   "E2877",
   "E2878",
   "E2879",
+  "E2880",
   "E0505",
   "E2870",
   "E1788",
@@ -6589,3 +6590,9 @@ entities = ["img.recording-paths"]
 status = "verified-offline"
 text = "Five FF4 recording index cleanup imports in M1A have one direct caller each. Ten original caller-window runs reach their PLT entries with a context word in r0, zero in r1 and the saved caller status in r4. The listed continuations return the saved status under the ARM calling convention. The provider implementations remain open."
 evidence = ["E2879"]
+[[claim]]
+id = "C8168"
+entities = ["img.recording-paths"]
+status = "verified-offline"
+text = "Five direct calls locate three DVD I-picture writer imports. On successful preceding setup, the aspect setter takes zero at 0x39618e, r5 at 0x396378, and a frame byte at +0x2d at 0x396e16. Eight bounded caller replays verify the aspect arguments and bypass branches plus still and menu argument assembly. Aspect enum values and XAVC S reachability remain open."
+evidence = ["E2880"]
