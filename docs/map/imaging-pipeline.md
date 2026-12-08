@@ -4,7 +4,7 @@
 
 - **Scope:** av-cam CC 3D LUT and gamma, the Arrivederci/ARRI color work, debayer/PSF/detail stages, RAW develop, IMX284, CXD90045 DFE sensor front-end (DrvSGC0, SyncSeq, DfeTop, SLVS-EC, RdcW0), Open Gate and high-bit-depth paths, AIF DMA, the RCRAW probes, and the candidate mobile GPU 36-exposure ARW roll pipelines (SpektraFilm and fotufilm-engine).
 - **Evidence span:** see record index; last reviewed 2026-12-01.
-- **Deep review:** 0 of 783 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 0 of 784 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -1762,7 +1762,21 @@ Current knowledge:
 
 - **C0812-2** `OFFLINE` All 20 ZV-E10 2.03 .data/vtable slot pointers in ZVE10-Plugin zvp_craw_shm.h match local ZV-E10 2.03 av-cam.bin (20/20, image end 0x646430AC). The 8 corresponding class/module strings (SplitEEController, EEController, SplitCapController, Sequence_Movie.cpp, RdcW0, RdcW1, CamAif, hsMovieRec) are present in ILCE-6400 2.00 (0x63EA1C63..0x63F163AC, end 0x645ACE98) and ILCE-6400A 1.01 (0x63EBB986..0x63F30483, end 0x645D106C) at build-specific VMAs. ([E0812](../evidence/0812-zve10-plugin-cxd90045-cross-body-contract-verification.md))
 
-## Record index (783 files)
+### <a id="img-mpr-metadata-imports"></a>libmpr M2E playback and MXF metadata imports
+
+`img.mpr-metadata-imports` | process
+
+Five located metadata imports with playback/MXF callers and two bounded UMID argument-load replays; providers and XML geometry remain open.
+
+Aliases: `metaCtrlKlvPacketCheckClipTransit`, `metaCtrlKlvPacketCheckRecStartMark`, `metaRelatedToSet`, `metaSetFirstPlayBackStreamNumberOfTake`, `metaTakeUmidRefGet`, `MbpAccessRecExternalInfo`
+
+Current knowledge:
+
+- **C8160** `OFFLINE` Five M2E metadata imports have six Thumb BLX sites: three in PlaybackManager::updateMetaInfo, one in MxfMovieWriterFilter::MbpAccessRecExternalInfo and two internal UMID-reference callers. Packet checks share a frame output word at +0x408f8 and a 0x108 record stride; the MXF call stages a 0x24-byte record. Four hook-free original-code runs confirm the two UMID callers load input+0xaea8/+0xaeac and stop before the unresolved PLT at 0x192378. No provider occurs in 342 unpacked ELF dynamic symbol tables; all five imports are LOCATED, with no XML geometry or completed import execution claimed. ([E2872](../evidence/2872-libmpr-m2e-metadata-callers.md))
+
+Related: [Open Gate user-space recording gates and XAVC S muxer](#img-opengate-user-space-gates)
+
+## Record index (784 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -2461,6 +2475,7 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E2668](../evidence/2668-avcam-photometric-grid-vectors-through-exposure-adjustment-return.md) |  | Photometric grid vectors through exposure adjustment and native return |  | \| Preparation and eight-knot curve \| The stock selector table and stock function pointer table dispatch to `0x63b603f0` for context modes 0 and 4 or `0x63b60110` for modes 1–3, with selector field `+0x2d0 = 0`. These c… / \| Local correction \| The original BL at `0x63b62c64` runs the E2601 publisher in the same execution. The fixtures cover its disabled route and an enabled ascending interpolation route with staged signed coefficient cel… |
 | [E2669](../evidence/2669-avcam-photographic-matrix-set-publication.md) |  | Photographic matrix-set publication through the registered stock entry |  | The corrected [E2450](../evidence/2450-avcam-makernote-parent-field-windows.md) index gives one Shard 9R code/prologue row at `0x63aeb44e`, 362 bytes through the exclusive end `0x63aeb5b8`. The genuine Thumb entry is `0x`… / The stock registration table starts at `0x64560f48`. Item 21 at `0x64560ff0` contains key `0x00127800` and Thumb pointer `0x63aeb449` at `0x64560ff4`. All 77 same-stride entries have Thumb pointers within the indexed tex… |
 | [E2870](../evidence/2870-avcam-scanless-zpd-af-gates-and-config-mutability.md) | 2026-12-03 | `av-cam.bin` Scanless AF gates, `0x6442fa48` config mutability, and ZPD fallback boundaries (offline) |  |  |
+| [E2872](../evidence/2872-libmpr-m2e-metadata-callers.md) | 2026-12-07 | M2E metadata import callers and UMID argument boundaries |  |  |
 | [E5000](../evidence/5000-avcam-s2c-mif-pages-and-isp-contracts.md) | 2026-11-29 | S2C MIF0/MIF1 register pages (`0xF3122000`, `0xF3123000`) and 13 ISP/checker function contracts |  |  |
 | [E5001](../evidence/5001-avcam-s2c-aif-pqd-pages-and-trk-contracts.md) | 2026-11-29 | S2C AIF0/AIF1 (`0xF3002000`, `0xF3102000`) & PQD0/PQD1 (`0xF3015000`, `0xF3115000`) register contracts and 9 S2C functions |  |  |
 | [E5002](../evidence/5002-avcam-s2c-iif-arc-and-camcore-subblock-contracts.md) | 2026-11-29 | S2C IIF0/IIF1 (`0xF3120000`, `0xF3121000`), ARC0/ARC1 (`0xF3011000`, `0xF3111000`), & CamCore Sub-Block (`0xF300C000`, `0xF300D000`) Contracts and 8 S2C Functions |  |  |

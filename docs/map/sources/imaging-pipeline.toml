@@ -10,6 +10,7 @@ av-cam CC 3D LUT and gamma, the Arrivederci/ARRI color work, debayer/PSF/detail 
 evidence_span = "see record index"
 reviewed = "2026-12-01"
 records = [
+  "E2872",
   "E0505",
   "E2870",
   "E1788",
@@ -6510,3 +6511,18 @@ entities = ["img.cc-lut", "img.photographic-matrix-set"]
 status = "verified-offline"
 text = "The registered photographic matrix publisher returns through its original epilogue and writes signed gain-scaled matrices in byte order. Each stock extraction reproduces 421 matrices across 44 valid configurations and 15 matrices across two diagnostics, with matching hook-free controls."
 evidence = ["E2669"]
+
+[[entity]]
+id = "img.mpr-metadata-imports"
+kind = "process"
+name = "libmpr M2E playback and MXF metadata imports"
+aliases = ["metaCtrlKlvPacketCheckClipTransit", "metaCtrlKlvPacketCheckRecStartMark", "metaRelatedToSet", "metaSetFirstPlayBackStreamNumberOfTake", "metaTakeUmidRefGet", "MbpAccessRecExternalInfo"]
+related = ["img.opengate-user-space-gates"]
+summary = "Five located metadata imports with playback/MXF callers and two bounded UMID argument-load replays; providers and XML geometry remain open."
+
+[[claim]]
+id = "C8160"
+entities = ["img.mpr-metadata-imports"]
+status = "verified-offline"
+text = "Five M2E metadata imports have six Thumb BLX sites: three in PlaybackManager::updateMetaInfo, one in MxfMovieWriterFilter::MbpAccessRecExternalInfo and two internal UMID-reference callers. Packet checks share a frame output word at +0x408f8 and a 0x108 record stride; the MXF call stages a 0x24-byte record. Four hook-free original-code runs confirm the two UMID callers load input+0xaea8/+0xaeac and stop before the unresolved PLT at 0x192378. No provider occurs in 342 unpacked ELF dynamic symbol tables; all five imports are LOCATED, with no XML geometry or completed import execution claimed."
+evidence = ["E2872"]

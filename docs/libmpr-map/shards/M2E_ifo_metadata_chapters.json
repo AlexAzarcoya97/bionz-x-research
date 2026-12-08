@@ -1477,28 +1477,38 @@
   "imports": [
     {
       "symbol": "metaCtrlKlvPacketCheckClipTransit",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2872"
+      ]
     },
     {
       "symbol": "metaCtrlKlvPacketCheckRecStartMark",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2872"
+      ]
     },
     {
       "symbol": "metaRelatedToSet",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2872"
+      ]
     },
     {
       "symbol": "metaSetFirstPlayBackStreamNumberOfTake",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2872"
+      ]
     },
     {
       "symbol": "metaTakeUmidRefGet",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2872"
+      ]
     }
   ],
   "tags": [
