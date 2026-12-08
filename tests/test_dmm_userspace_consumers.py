@@ -1,4 +1,4 @@
-"""Tests for the userspace DMM unit-consumer scan (D2B, E2769).
+"""Tests for the userspace DMM unit-consumer scan (D2B, E2769 and E2771).
 
 Everything runs on hand-built inputs: PLT stub words, store lists, and
 per-file call summaries. No firmware is needed. The sweep test skips when
@@ -111,6 +111,17 @@ class ResolveTests(unittest.TestCase):
                                  (0x3A3, 0x608, "return"), (0x3A4, 0x608, "return")])
         chain = [step["file"] for step in result["consumers"][0]["chain"]]
         self.assertEqual(chain, ["lib/libApp.so", "lib/libApp.so", "lib/libDmm.so"])
+
+    def test_constant_builder_is_a_consumer(self):
+        files = {"lib/s.so": _info(exports={0x100: "dmm_alloc"})}
+        summaries = {"lib/s.so": {0x100: {"calls": [], "returns": []}}}
+        seeds = [{"file": "lib/s.so", "symbol": "dmm_alloc", "va": 0x100, "param": None,
+                  "opcodes": (1,), "checked_opcodes": [1], "constants": [0x192],
+                  "unit_site": 0x120}]
+        result = scan.resolve(files, summaries, seeds)
+        self.assertEqual([(c["unit"], c["site"], c["via"]) for c in result["consumers"]],
+                         [(0x192, 0x120, "builder-constant")])
+        self.assertEqual(result["sinks"], {})
 
     def test_wrong_parameter_is_not_a_sink(self):
         files = {"lib/a.so": _info(exports={0x100: "dmm_alloc"})}

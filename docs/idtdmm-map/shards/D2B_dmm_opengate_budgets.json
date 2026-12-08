@@ -2977,7 +2977,7 @@
     },
     {
       "id": "dmm-unit-0x192",
-      "state": "DECOMPILED",
+      "state": "SPEC_READY",
       "kind": "unit",
       "unit": "0x192",
       "extents": [
@@ -2986,10 +2986,11 @@
       "evidence": [
         "E0035",
         "E0870",
-        "E0884"
+        "E0884",
+        "E2771"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x192 (extent id(s) 0x1d0).",
-      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (20971520B, mask=0xffffffffffffffff, 4/4 bodies)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (20971520B, mask=0xffffffffffffffff, 4/4 bodies). E2771 consumer (userspace dataflow scan with added builders): libsencore.so dmm_alloc(unsigned long, unsigned short*) 0x13258 stores the constant 0x192 at request +0x04 (0x132b8) with opcode 1 and sends it to QUEUE_DMM 0x0061003c (osal_snd_msg at 0x132c6)."
     },
     {
       "id": "dmm-unit-0x195",
@@ -5216,7 +5217,7 @@
     },
     {
       "id": "dmm-unit-0x288",
-      "state": "DECOMPILED",
+      "state": "SPEC_READY",
       "kind": "unit",
       "unit": "0x288",
       "extents": [
@@ -5225,10 +5226,11 @@
       "evidence": [
         "E0035",
         "E0870",
-        "E0884"
+        "E0884",
+        "E2771"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x288 (extent id(s) 0x37c).",
-      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (52428800B, mask=0xffffffffffffffff, 4/4 bodies)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (52428800B, mask=0xffffffffffffffff, 4/4 bodies). E2771 consumer (userspace dataflow scan with added builders): libJiritsu.so DmmMgr::CheckUnitType(size) 0x3962 returns 0x304 below 0x500000, 0x3c8 below 0xf00000, 0x288 below 0x3200000, 0x307 below 0x6400000, else -1; 13 call sites in 11 functions (for example 0x50e6 in 0x4fec) pass that return to DmmMgr::dmm_alloc 0x8248 -> DmmMgr::sync_alloc_dmm_buffer 0x8050, opcode 1 to QUEUE_DMM 0x0061003c."
     },
     {
       "id": "dmm-unit-0x289",
@@ -6790,7 +6792,7 @@
     },
     {
       "id": "dmm-unit-0x304",
-      "state": "DECOMPILED",
+      "state": "SPEC_READY",
       "kind": "unit",
       "unit": "0x304",
       "extents": [
@@ -6799,10 +6801,11 @@
       "evidence": [
         "E0035",
         "E0870",
-        "E0884"
+        "E0884",
+        "E2771"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x304 (extent id(s) 0x42d).",
-      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (5242880B, mask=0xffffffffffffffff, 4/4 bodies)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (5242880B, mask=0xffffffffffffffff, 4/4 bodies). E2771 consumer (userspace dataflow scan with added builders): libJiritsu.so DmmMgr::CheckUnitType(size) 0x3962 returns 0x304 below 0x500000, 0x3c8 below 0xf00000, 0x288 below 0x3200000, 0x307 below 0x6400000, else -1; 13 call sites in 11 functions (for example 0x50e6 in 0x4fec) pass that return to DmmMgr::dmm_alloc 0x8248 -> DmmMgr::sync_alloc_dmm_buffer 0x8050, opcode 1 to QUEUE_DMM 0x0061003c."
     },
     {
       "id": "dmm-unit-0x305",
@@ -9582,7 +9585,7 @@
     },
     {
       "id": "dmm-unit-0x3c8",
-      "state": "DECOMPILED",
+      "state": "SPEC_READY",
       "kind": "unit",
       "unit": "0x3c8",
       "extents": [
@@ -9591,10 +9594,11 @@
       "evidence": [
         "E0035",
         "E0870",
-        "E0884"
+        "E0884",
+        "E2771"
       ],
       "goal": "Determine the owner and allocation budget of DMM unit 0x3c8 (extent id(s) 0x518).",
-      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (15728640B, mask=0xffffffffffffffff, 3/4 bodies)."
+      "note": "owner unattributed statically; 4-body dmm.ko Unicorn budget/rules decoded (15728640B, mask=0xffffffffffffffff, 3/4 bodies). E2771 consumer (userspace dataflow scan with added builders): libJiritsu.so DmmMgr::CheckUnitType(size) 0x3962 returns 0x304 below 0x500000, 0x3c8 below 0xf00000, 0x288 below 0x3200000, 0x307 below 0x6400000, else -1; 13 call sites in 11 functions (for example 0x50e6 in 0x4fec) pass that return to DmmMgr::dmm_alloc 0x8248 -> DmmMgr::sync_alloc_dmm_buffer 0x8050, opcode 1 to QUEUE_DMM 0x0061003c."
     },
     {
       "id": "dmm-unit-0x3c9",
@@ -9910,7 +9914,7 @@
     "total": 592,
     "unmapped": 0,
     "located": 0,
-    "decompiled": 198,
-    "spec_ready": 394
+    "decompiled": 194,
+    "spec_ready": 398
   }
 }
