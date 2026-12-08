@@ -15,6 +15,7 @@ records = [
   "E0803",
   "E0813:a6400",
   "E0814",
+  "E2881",
   "E2741",
   "E2742",
   "E2746",
@@ -187,7 +188,7 @@ id = "libmpr.tkhd-serializer"
 kind = "function"
 name = "tkhd payload serializer"
 aliases = ["+0x836FA4", "+0x827B24", "tkhd box builder +0x837238"]
-summary = "The tkhd payload writer: the box builder +0x837238 calls +0x836FA4 (captured +0x827B24), which copies the 0x60-byte payload, writes 16.16 width from [r5+0x5C] and height from [r5+0x60] big-endian at payload +0x24 and +0x28, and has a unique 16-byte PIC prologue."
+summary = "The tkhd payload writer: the box builder +0x837238 calls +0x836FA4 (captured +0x827B24), which copies the 0x60-byte descriptor body, writes 16.16 width from [r5+0x5C] and height from [r5+0x60] big-endian at matrix +0x24 and +0x28 (payload +0x4C/+0x50 in version 0, +0x58/+0x5C in version 1 on the updater), and has a unique 16-byte PIC prologue."
 
 [[entity]]
 id = "libmpr.size-gate"
@@ -291,8 +292,8 @@ evidence = ["E0803"]
 id = "MPR13"
 entities = ["libmpr.camera-build", "libmpr.m2b", "libmpr.tkhd-serializer"]
 status = "verified-offline"
-text = "All seven tkhd (0x746b6864) literal sites in libmpr.so are located and cross-translated from the updater to the captured build (-0xF480): the box builder +0x837238 (+0x827DB8) calls +0x836FA4 (+0x827B24), which copies the 0x60-byte payload, writes 16.16 width from [r5+0x5C] and height from [r5+0x60] big-endian at payload +0x24 and +0x28, and has the unique 16-byte PIC prologue 2de9f04fb7b004af4ff000084ff00009. Unicorn execution of both builds with synthetic descriptors emits the 84-byte (0x54) payload with tails 0654000004380000 for 1620x1080 and 0ca8000008700000 for 3240x2160; the cross-translated callers are 0x7F9580 to 0x7EA100 and 0x83069C to 0x82121C, and the companion avc1 writer is 0x83FAF4 to 0x830674."
-evidence = ["E0813:a6400", "E0814"]
+text = "All seven tkhd (0x746b6864) literal sites in libmpr.so are located and cross-translated from the updater to the captured build (-0xF480): the box builder +0x837238 (+0x827DB8) calls +0x836FA4 (+0x827B24), which copies the 0x60-byte descriptor body, writes 16.16 width from [r5+0x5C] and height from [r5+0x60] big-endian at matrix +0x24 and +0x28 (payload +0x4C/+0x50 in version 0, +0x58/+0x5C in version 1 on the updater), and has the unique 16-byte PIC prologue 2de9f04fb7b004af4ff000084ff00009. Unicorn execution of both builds with synthetic descriptors emits the 84-byte (0x54) payload with tails 0654000004380000 for 1620x1080 and 0ca8000008700000 for 3240x2160; the cross-translated callers are 0x7F9580 to 0x7EA100 and 0x83069C to 0x82121C, and the companion avc1 writer is 0x83FAF4 to 0x830674."
+evidence = ["E0813:a6400", "E0814", "E2881"]
 
 [[claim]]
 id = "MPR14"
