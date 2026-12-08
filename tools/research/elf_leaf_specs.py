@@ -680,14 +680,13 @@ TAIL_WITNESS_SHA256 = {
     "libmpr": "74953cab22b15d2f7f025578039c6be1fff632a545a39d80edd8cf8843ec4c60",
     "libobj": "1cc0ad94d2a8e888de6e5a84491337a9b9b08f2f9814413cacc855d5c649268c",
 }
-<<<<<<< HEAD
 #: Index of the E0885 object-buffer concrete replay + Capstone disassembly ledger
 #: (``libmpr_object_replay``); its rows are counted out of ``unmapped`` after E2753.
 OBJECT_REPLAY_INDEX = "linked-internal-object-index.json"
 #: SHA-256 (LF line ends) of each tracked E0885 index, by its ``library`` field.
 OBJECT_REPLAY_INDEX_SHA256 = {
     "libmpr": "c03e758ff83c0adbb552e6ca77d5b4dcc3d8d76125fc06cec8dfa33760034421",
-=======
+}
 #: Ledger of the E2757 entry-witness rows (``elf_entry_witness_located``): internal rows
 #: counted out of ``unmapped`` into ``located`` after the E2753 rows.
 ENTRY_WITNESS_LEDGER = "entry-witness-located.jsonl"
@@ -707,7 +706,6 @@ ENTRY_WITNESS_CITED_SHA256 = {
 ENTRY_WITNESS_LEDGERS = {
     "E2757": (ENTRY_WITNESS_LEDGER, ENTRY_WITNESS_SHA256),
     "E2758": (ENTRY_WITNESS_CITED_LEDGER, ENTRY_WITNESS_CITED_SHA256),
->>>>>>> refs/remotes/pr/1279
 }
 #: Short on purpose: it is repeated on every ledger line (tracked files stay under 2 MiB).
 INTERNAL_METHOD = "E1966 leaf method from the row entry, Unicorn replay of the original bytes"
@@ -1036,7 +1034,6 @@ def tail_witness_rows(map_dir: Path, pins: dict[str, str] | None = None) -> Coun
     return rows
 
 
-<<<<<<< HEAD
 def object_replay_rows(map_dir: Path, pins: dict[str, str] | None = None) -> Counter:
     """Rows per shard that E0885 counts out of ``unmapped`` (from ``OBJECT_REPLAY_INDEX``).
 
@@ -1066,7 +1063,6 @@ def object_replay_rows(map_dir: Path, pins: dict[str, str] | None = None) -> Cou
     return rows
 
 
-=======
 def entry_witness_record_rows(map_dir: Path, record: str,
                               pins: dict[str, str] | None = None) -> Counter:
     """Rows per shard that one entry-witness record (E2757 or E2758) counts into ``located``.
@@ -1100,7 +1096,6 @@ def entry_witness_rows(map_dir: Path, pins: dict[str, str] | None = None) -> Cou
             + entry_witness_record_rows(map_dir, "E2758"))
 
 
->>>>>>> refs/remotes/pr/1279
 def apply_internal(map_dir: Path, database: Path,
                    linked_pins: dict[str, str] | None = None,
                    tail_pins: dict[str, str] | None = None,
