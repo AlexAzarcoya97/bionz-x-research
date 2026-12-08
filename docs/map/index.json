@@ -5414,7 +5414,8 @@
         "C934",
         "C935",
         "C936",
-        "C937"
+        "C937",
+        "C966"
       ],
       "inactive_claims": [
         "C916",
@@ -16882,6 +16883,13 @@
         "id": "C936",
         "file": "0681-ilce-6400a-standalone-sd-boot-and-exfat-reader.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C966",
+        "file": "0681-ilce-6400a-standalone-sd-boot-and-exfat-reader.md",
+        "status": "verified-physical"
       }
     ],
     "E0688": [
@@ -18180,6 +18188,13 @@
         "id": "C935",
         "file": "0806-ilce-7m3-persistent-sd-boot-companion-in-qemu.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C966",
+        "file": "0806-ilce-7m3-persistent-sd-boot-companion-in-qemu.md",
+        "status": "verified-physical"
       }
     ],
     "E0807": [
@@ -18300,6 +18315,13 @@
         "kind": "hazard",
         "id": "H02",
         "file": "0811-ilce-7m3-jiritsu-ram-route-and-read-only-partition-capture-on-the-camera.md"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C966",
+        "file": "0811-ilce-7m3-jiritsu-ram-route-and-read-only-partition-capture-on-the-camera.md",
+        "status": "verified-physical"
       }
     ],
     "E0812": [
@@ -18952,6 +18974,15 @@
         "id": "C9117",
         "file": "0840-a7c-203-a7m3-404-lvm2-filmsim-and-movienr-packages.md",
         "status": "verified-offline"
+      }
+    ],
+    "E0866": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C966",
+        "file": "0866-ilce-7m3-404-slot2-card-reader-and-wbi-resume-defeats-preload.md",
+        "status": "verified-physical"
       }
     ],
     "E1777": [
@@ -49538,6 +49569,9 @@
     ],
     "0840-a7c-203-a7m3-404-lvm2-filmsim-and-movienr-packages.md": [
       "mods"
+    ],
+    "0866-ilce-7m3-404-slot2-card-reader-and-wbi-resume-defeats-preload.md": [
+      "qemu-a6400"
     ],
     "1777-avcam-compound-imaging-and-lens-correction.md": [
       "qemu-a6400"
