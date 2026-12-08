@@ -397,23 +397,31 @@
     },
     {
       "symbol": "_ZN18DvdMultiplexFilter21ConnectAINFOInputPlugEP25EncodeAudioInfoOutputPlug",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2871"
+      ]
     },
     {
       "symbol": "_ZN18DvdMultiplexFilter21ConnectVINFOInputPlugEP25EncodeVideoInfoOutputPlug",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2871"
+      ]
     },
     {
       "symbol": "_ZN20DvAviMultiplexFilter21ConnectAINFOInputPlugEP25EncodeAudioInfoOutputPlug",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2871"
+      ]
     },
     {
       "symbol": "_ZN20DvAviMultiplexFilter21ConnectVINFOInputPlugEP25EncodeVideoInfoOutputPlug",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2871"
+      ]
     },
     {
       "symbol": "_ZN21mxfIfo_CommonSequence14setCurrentTimeEv",
@@ -432,8 +440,10 @@
     },
     {
       "symbol": "_ZN22DvdIpicMultiplexFilter21ConnectVINFOInputPlugEP25EncodeVideoInfoOutputPlug",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2871"
+      ]
     },
     {
       "symbol": "metaEssenceMarkGet",

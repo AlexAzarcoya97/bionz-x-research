@@ -10,6 +10,7 @@ av-cam CC 3D LUT and gamma, the Arrivederci/ARRI color work, debayer/PSF/detail 
 evidence_span = "see record index"
 reviewed = "2026-12-01"
 records = [
+  "E2871",
   "E0505",
   "E2870",
   "E1788",
@@ -6510,3 +6511,18 @@ entities = ["img.cc-lut", "img.photographic-matrix-set"]
 status = "verified-offline"
 text = "The registered photographic matrix publisher returns through its original epilogue and writes signed gain-scaled matrices in byte order. Each stock extraction reproduces 421 matrices across 44 valid configurations and 15 matrices across two diagnostics, with matching hook-free controls."
 evidence = ["E2669"]
+
+[[entity]]
+id = "img.mpr-muxer-input-imports"
+kind = "process"
+name = "libmpr M2D muxer input-plug imports"
+aliases = ["DvdMultiplexFilter", "DvAviMultiplexFilter", "DvdIpicMultiplexFilter", "ConnectVINFOInputPlug", "ConnectAINFOInputPlug"]
+related = ["img.opengate-user-space-gates"]
+summary = "Five updater imports with located PLT/GOT slots and static caller leads; provider and runtime selection remain open."
+
+[[claim]]
+id = "C8159"
+entities = ["img.mpr-muxer-input-imports"]
+status = "verified-offline"
+text = "The pinned a6400 2.00 libmpr.so has five undefined DVD/DV AVI/I-picture input-plug symbols with R_ARM_JUMP_SLOT relocations. ARM PLT decoding locates their GOT slots; Thumb scanning yields 11 BLX candidates across six indexed ranges, also aligned under forward decoding. No defined exact-name provider occurs in the 342 dynamic-symbol ELF files under the unpacked dev tree. This is static linkage evidence, not caller reachability or an XAVC S geometry contract; all five M2D imports are LOCATED."
+evidence = ["E2871"]
