@@ -214,3 +214,29 @@ card is the camera's slot 2; with Slot 1 the camera says "No memory card. Cannot
   encoder taking colour after `cc_out`). The QEMU codec is HLE and does not use the pixels, so QEMU cannot
   check the encoder input.
 - Scripts (outside the repo): `scripts_locales/sesion-26/qemu/run26d.sh`, `menu26.sh`, `drive26e.sh`.
+
+### Pack v6 with Film Sims 3D during movie REC (p26m)
+
+Same recipe, plus the v6 pack installed from the console (QEMU card `sd-26m`: MLV2.TAR of v6 with only
+`FilmSims3D.mod` auto-ON, renamed to the root). The install receipt shows `A7M3_RAM_INSTALLED`,
+`PERSISTENT_UNCHANGED` and `preload=absent`. The look was Classic Chrome, PP Off, and Prioritize Rec. Media was
+set to Slot 2. REC ran from 600 s to 820 s, in XAVC S HD 60p 50M; the counter reached 0:03.
+
+| Mode | B state | `blx` target | Calls | CC dispatcher |
+|---|---|---|---|---|
+| `0x405`, before install | 5 | `0x63d9a293` (stock) | 362 | yes |
+| `0x405`, after install | 5 | `0x64864c71` (FS3D `live_thunks[2]`) | 2505 | yes |
+| `0x403` (REC start) | 4 | `0x64864c71` | 19 | yes |
+| `0x404` (REC) | 4 | `0x64864c71` | 2461 | yes, lr `0x63d9a2e5` |
+
+- The FS3D shared block after the stop (PA `0x04860000`) reads `mode` = 1, `live_hits` = 4849,
+  `live_hook_hits[2]` = 4849, every other live slot 0, and `cap_hits` = 0. So `hits_mask` = `0x00000004` (only live slot 2).
+- `cc_out1` (`0x643ac9e4`) after the stop: `+0x0C` = `0x01202001` (LUT on), `+0x14` = `0x64860ae8`. That pointer
+  is FS3D's own 3D LUT in its shared block.
+- There was no Oops and no kernel BUG. `/setting` changed only after the menu write (Prioritize Rec. Media), as in the earlier runs.
+- So in QEMU, FS3D colours the movie pipeline through the same hook as still live view, and its `cc_out` LUT
+  is live during REC. A camera log of a movie with PP Off should show `hits_mask` = `0x4`. If the recorded clip
+  still has no look, the encoder input is taken from somewhere other than `cc_out`, which QEMU cannot model
+  (its codec is HLE).
+- Scripts (outside the repo): `scripts_locales/sesion-26/qemu/coldrun26m.sh`, `drive26m.sh`, `nav26.sh`;
+  card and steps from `sesion-26/v6/` (`steps_m.txt`, `probe_m.sh`).
