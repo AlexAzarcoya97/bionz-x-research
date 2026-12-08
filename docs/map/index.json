@@ -59008,6 +59008,9 @@
       "l3-userspace",
       "viewunified2"
     ],
+    "2759-idtdmm-d1a-idt-cam-segment-tables-and-header-classes.md": [
+      "dmm-idt"
+    ],
     "2760-wifisync-power-save-suspend-dead-wifi-chip-and-pre-suspend-teardown.md": [
       "wifi-and-remote"
     ],
