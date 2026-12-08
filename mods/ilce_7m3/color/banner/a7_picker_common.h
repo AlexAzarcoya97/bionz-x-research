@@ -36,8 +36,13 @@ static void log_line(const char *tag, uint32_t v);
 #define A7K_AEL   4u
 #define A7K_FN    5u   /* never a preset key: in the open carousel Fn sets the preset key OFF */
 #define A7K_C4L   6u   /* C4 (trash) held for A7K_HOLD_MS, opens on the release */
-#define A7K_DEFAULT A7K_C4L  /* stored value 0 = never set = this default */
+#define A7K_C1D   7u   /* C1 pressed twice within A7K_DOUBLE_MS: 1st = stock, 2nd = half-press + carousel */
+#define A7K_DEFAULT A7K_C1D  /* stored value 0 = never set = this default */
 #define A7K_HOLD_MS 600u
+#define A7K_DOUBLE_MS 600u
+#define A7K_DIAL_GRACE_MS 2000u   /* after a C1 double press, 0x11012xxx screen-return events are not a dial turn */
+#define A7K_HALF_PRESS 0x15010022u   /* KEY_TACT_LOCK press: leaves any setting screen for the viewfinder */
+#define A7K_HALF_REL   0x15010021u
 #define A7K_TRASH_PRESS 0x15010102u
 #define A7K_TRASH_REL   0x15010101u
 #define A7K_MENU_PRESS  0x15010112u
@@ -53,7 +58,11 @@ static inline uint32_t a7k_decode(uint32_t id) {
     case 0x150103b0u: k = A7K_C2; break;
     case 0x150103e0u: k = A7K_C3; break;
     case 0x15010140u: k = A7K_AEL; break;
+#ifdef A7K_QEMU_FN_AS_C1
+    case 0x15010120u: k = A7K_C1; break;   /* QEMU-only test build: the model has no C1 key, Fn stands in */
+#else
     case 0x15010120u: k = A7K_FN; break;   /* KEY_TACT_FN (0x7095) */
+#endif
     case 0x15010100u: k = A7K_C4L; break;  /* KEY_TACT_DELETE (0x1f8), C4 */
     default: return 0u;
     }
@@ -66,7 +75,7 @@ static inline uint32_t a7k_decode(uint32_t id) {
 /* Effective preset key from the stored byte (0 = default, else key + 1). */
 static inline uint32_t a7k_eff(uint32_t stored) { return stored ? stored - 1u : A7K_DEFAULT; }
 
-/* Appends the key name ("C1", "C2", "C3", "AEL", "C4 LARGO" or "OFF") at buf[n]; returns the new length. Built from
+/* Appends the key name ("C1", "C2", "C3", "AEL", "C4 LARGO", "C1 DOBLE" or "OFF") at buf[n]; returns the new length. Built from
  * characters, not a string table: a switch over literals becomes a relocated pointer table. */
 static int a7k_name_put(char *buf, int n, uint32_t k) {
     if (k >= A7K_C1 && k <= A7K_C3) {
@@ -74,6 +83,9 @@ static int a7k_name_put(char *buf, int n, uint32_t k) {
         buf[n++] = (char)('0' + (int)k);
     } else if (k == A7K_AEL) {
         buf[n++] = 'A'; buf[n++] = 'E'; buf[n++] = 'L';
+    } else if (k == A7K_C1D) {
+        buf[n++] = 'C'; buf[n++] = '1'; buf[n++] = ' ';
+        buf[n++] = 'D'; buf[n++] = 'O'; buf[n++] = 'B'; buf[n++] = 'L'; buf[n++] = 'E';
     } else if (k == A7K_C4L) {
         buf[n++] = 'C'; buf[n++] = '4'; buf[n++] = ' ';
         buf[n++] = 'L'; buf[n++] = 'A'; buf[n++] = 'R'; buf[n++] = 'G'; buf[n++] = 'O';
@@ -103,6 +115,42 @@ static inline uint32_t a7k_c4_hold(volatile uint32_t *down, volatile uint32_t *t
     if (!*down) return 1u;
     *down = 0u;
     return a7k_now_ms() - *t0 >= A7K_HOLD_MS ? 2u : 1u;
+}
+
+/* C1 double press (preset key A7K_C1D). C1 posts two ids per press (0x150102e2, 0x150103a2) and two per
+ * release. Phases: 0 idle, 1 first press down, 2 first press released (waiting), 3 second press down,
+ * 4 second press: one release done. The first press and its releases reach the camera unchanged (stock
+ * action). A second press within A7K_DOUBLE_MS of the first: its first id becomes a shutter half-press
+ * (A7K_HALF_PRESS) and the carousel opens, its other press id is swallowed, its first release becomes the
+ * half-press release and the last one is swallowed. Too late = a new first press.
+ * Returns 0 = not a C1 event, 1 = pass unchanged, 2 = pass as half-press AND open the carousel,
+ * 3 = pass as half-press release, 4 = swallow. Phases 3/4 must be fed even once the carousel is open. */
+static inline uint32_t a7k_c1_double(volatile uint32_t *ph, volatile uint32_t *t0, uint32_t kc) {
+    if ((kc >> 4) != A7K_C1) return 0u;
+    uint32_t press = (kc & 0xfu) == 1u;
+    switch (*ph) {
+    case 1u:
+        if (!press) *ph = 2u;
+        return 1u;
+    case 2u:
+        if (!press) return 1u;
+        if (a7k_now_ms() - *t0 <= A7K_DOUBLE_MS) { *ph = 3u; return 2u; }
+        *t0 = a7k_now_ms();
+        *ph = 1u;
+        return 1u;
+    case 3u:
+        if (press) return 4u;
+        *ph = 4u;
+        return 3u;
+    case 4u:
+        if (!press) { *ph = 0u; return 4u; }
+        break;                                  /* a press with a release still due: start over */
+    default:
+        break;
+    }
+    if (press) { *t0 = a7k_now_ms(); *ph = 1u; }
+    else *ph = 0u;
+    return 1u;
 }
 
 /* Shutter half/full press ids (KEY_TACT_LOCK 0x15010020 / 0x15010250 / 0x150102b0, KEY_TACT_CAP 0x15010030):

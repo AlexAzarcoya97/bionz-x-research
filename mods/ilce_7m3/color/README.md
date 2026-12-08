@@ -77,12 +77,18 @@ The carousel can be reopened from live view while the mod stays ON, without goin
 - While the carousel is closed, the preset key's press and release are swallowed only in live view. After
   MENU, Fn or Playback the key keeps its stock function, until a shutter half/full press, or a second press of
   the same MENU/Playback key.
-- C4 (trash) is offered only as a long press, **C4 LARGO**, which is now the default preset key: the C4 press
-  reaches the camera (its stock shooting function, Touch Operation on/off in QEMU, still fires), and the release
-  opens the carousel when C4 was held for at least 600 ms (`a7k_c4_hold`, monotonic clock). Another key in between
-  cancels it. Inside MENU, Fn or playback it stays stock. In the open carousel C4 selects C4 LARGO, or closes the
-  carousel when it already is the preset key. The core's MENU-close post (`0x15010102`, the same id) is still
-  retagged once by `skip_first_menu`. Set C4 to "Not set" in the camera's Custom Key menu for a clean hold.
+- **C1 DOBLE** is the default preset key: the first C1 press keeps its stock action (it reaches the camera
+  unchanged); a second C1 press within 600 ms of the first becomes a shutter half-press (`0x15010022`, its release
+  `0x15010021`), which leaves the screen the first press opened, and the carousel opens. The other id of that press
+  and its last release are swallowed. A slower second press is a new first press; another key in between cancels;
+  inside MENU, Fn or playback C1 stays stock. In the open carousel a single C1 closes it, and C1 pressed there selects
+  C1 DOBLE (`a7k_c1_double`).
+- C4 (trash) is offered as a long press, **C4 LARGO**: the C4 press reaches the camera (its stock shooting function,
+  Touch Operation on/off in QEMU, still fires), and the release opens the carousel when C4 was held for at least
+  600 ms (`a7k_c4_hold`, monotonic clock). Another key in between cancels it. In the open carousel C4 selects
+  C4 LARGO, or closes the carousel when it already is the preset key. The core's MENU-close post (`0x15010102`,
+  the same id) is still retagged once by `skip_first_menu`.
+- `A7K_QEMU_FN_AS_C1` (never set in a real build) makes Fn stand in for C1: the QEMU model has no C1 key.
 - Why it is not a Mods-menu row: `pack_mod_v2` refuses `--action` together with `--submenu-item`, and the core
   opens the submenu instead of running the action when a mod has one. That would remove one-press activation.
 - The event ids come from the 4.04 viewUnified2 key list, and C1/AEL match the rows logged on an ILCE-6400

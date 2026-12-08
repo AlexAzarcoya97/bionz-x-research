@@ -107,6 +107,9 @@ struct rl_state {
     /* C4 long press (appended after scan, whose offset the Unicorn test uses) */
     uint32_t c4_down;     /* 1 = a C4 press passed to the camera, its release still due */
     uint32_t c4_t0;       /* a7k_now_ms() of that press */
+    uint32_t c1_ph;       /* C1 double press phase (a7k_c1_double) */
+    uint32_t c1_t0;       /* a7k_now_ms() of the first C1 press */
+    uint32_t dial_grace;  /* a7k_now_ms() | 1 of the last C1 double press (0 = none): screen-return grace */
 };
 
 _Static_assert(sizeof(struct rl_state) <= 768, "rl_state must fit --bss 768 (build script)");
@@ -573,6 +576,7 @@ static int picker_key(volatile struct rl_state *s, uint32_t kc, uint32_t id) {
     }
     s->hk_down = 1u;
     uint32_t k = kc >> 4;
+    if (k == A7K_C1 && a7k_eff(s->hk) != A7K_C1) k = A7K_C1D;   /* C1 in the carousel = C1 DOBLE */
     if (s->pp_block) { auto_lock(s, "pp_msg_key", id); return 1; }
     if (k == A7K_FN) {
         s->hk = A7K_OFF + 1u;
@@ -611,6 +615,17 @@ uint32_t rl_event_push(void *mgr, void *ev, uint32_t notify) {
         if (!kc && (id & 0xffff000fu) == 0x15010002u) {   /* another key: no press pending */
             s->hk_down = 0u;
             s->c4_down = 0u;
+            if (s->c1_ph < 3u) s->c1_ph = 0u;
+        }
+        if (s->c1_ph >= 3u && (kc >> 4) == A7K_C1) {
+            /* rest of a C1 double press: first release -> half-press release, the other ids swallowed */
+            uint32_t r = a7k_c1_double(&s->c1_ph, &s->c1_t0, kc);
+            if (r == 3u) {
+                *(volatile uint32_t *)((uintptr_t)ev + 4u) = A7K_HALF_REL;
+                return rl_original_event_push(mgr, ev, notify);
+            }
+            if (r == 4u) return 0u;
+            return rl_original_event_push(mgr, ev, notify);
         }
         if (!s->armed) {
             if (s->swallow_enter_rel && id == KEY_ENTER_REL) {
@@ -623,6 +638,23 @@ uint32_t rl_event_push(void *mgr, void *ev, uint32_t notify) {
                 return 0u;
             }
             uint32_t hk = a7k_eff(s->hk);
+            if (hk == A7K_C1D && !s->away) {
+                /* C1 twice: the 1st press keeps its stock action, the 2nd becomes a half-press (back to the
+                 * viewfinder from the screen the 1st one opened) and opens the carousel */
+                uint32_t r = a7k_c1_double(&s->c1_ph, &s->c1_t0, kc);
+                if (r == 2u) {
+                    *(volatile uint32_t *)((uintptr_t)ev + 4u) = A7K_HALF_PRESS;
+                    open_picker(s, id);
+                    /* Leaving the screen the 1st press opened posts several 0x11012xxx (QEMU p28f after the
+                     * Fn menu: 0x11012001, 0x11012008, 0x11012009): for A7K_DIAL_GRACE_MS they only move the
+                     * baseline. A real dial turn still posts 0x15070050 first, which locks. */
+                    s->mode_evt = 0u;
+                    s->dial_grace = a7k_now_ms() | 1u;
+                    log_line("c1_double", s->idx);
+                    return rl_original_event_push(mgr, ev, notify);
+                }
+                if (r) return rl_original_event_push(mgr, ev, notify);
+            }
             if (hk == A7K_C4L && !s->away) {
                 /* C4 held: the press reaches the camera, the release opens the carousel after A7K_HOLD_MS */
                 uint32_t r = a7k_c4_hold(&s->c4_down, &s->c4_t0, kc);
@@ -644,7 +676,8 @@ uint32_t rl_event_push(void *mgr, void *ev, uint32_t notify) {
             /* Mode dial (camera log 2026-12-07): every arm posts one 0x11012xxx (M: 0x11012002); turning the
              * dial posts a different one right after 0x15070050. Switching to movie while armed restarted
              * the camera, so a changed dial position locks at once. */
-            if (!s->mode_evt) s->mode_evt = id;
+            if (!s->mode_evt || (s->dial_grace && a7k_now_ms() - (s->dial_grace & ~1u) < A7K_DIAL_GRACE_MS))
+                s->mode_evt = id;
             else if (id != s->mode_evt) auto_lock(s, "autolock_dial", id);
         } else if (id == 0x15070050u) {
             /* First event of a mode-dial turn, before the 0x11012xxx position event. */

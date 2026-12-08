@@ -185,3 +185,22 @@ in the menu. Scripts: `scripts_locales/sesion-26/qemu/drive27{a,b,c,d}.sh`, `aut
   body. C4 held 900 ms → carousel shown, log `hk_open 15010101`; Center → `lock`; C4 tapped 150 ms → no carousel,
   the camera's own C4 function ran (OSD "Touch Operation: Off"). The stock C4 function also runs on a long press.
 - Pack: Film Sims 3D `8367ad4e…`, Recipe Lab `c8578ea6…`, `MLV2.TAR` `7dd7bbf9…`, `libJit.so` `50485a57…`.
+
+## 8. Addendum: C1 double press is the default preset key (pack v7)
+
+- New preset key `A7K_C1D` ("C1 DOBLE"), default (stored 0). The first C1 press and its releases reach the camera
+  unchanged (stock action). A second C1 press within 600 ms of the first: its first id is retagged to a shutter
+  half-press `0x15010022` (leaves the screen the first press opened) and the carousel opens; its other id is
+  swallowed; its first release becomes `0x15010021`, the last one is swallowed (`a7k_c1_double`). Slower = new first
+  press; another key cancels; MENU/Fn/playback stay stock. In the carousel one C1 closes it; C1 pressed there selects
+  C1 DOBLE. C4 LARGO (section 7) stays selectable.
+- Leaving a stock screen posts several `0x11012xxx` events. For 2 s after a double press they only move the dial
+  baseline (`dial_grace`); outside it a different value still locks, and a dial turn still posts `0x15070050` first.
+- [U] HK6 in both Unicorn suites (plus HK5 with C4 LARGO as stored 7).
+- [Q] The QEMU model has no C1 key (`f` = Fn `0x15010122`, `a` = AEL, `l` = `0x150101d2`, `p` = playback,
+  `delete` = C4). A QEMU-only Film Sims 3D build with `A7K_QEMU_FN_AS_C1` (Fn stands in for C1, never set in the
+  pack) was used: p28e showed the Fn menu closed by the retagged half-press and the carousel opened, then
+  `autolock_dial 11012008`; with the grace (p28g) Fn once = stock Fn menu, Fn twice = viewfinder + carousel, log
+  `hk_open 15010122`, `c1_double`, `11012008`, `11012009`, no lock until Center.
+- Pack v7 (real build): Film Sims 3D `ace98624…`, Recipe Lab `bac5b789…`, `MLV2.TAR` `f0a362c2…`,
+  `libJit.so` `3bfc3b7e…`.

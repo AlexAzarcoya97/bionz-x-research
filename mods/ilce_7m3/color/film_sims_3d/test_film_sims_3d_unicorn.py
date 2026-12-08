@@ -968,12 +968,12 @@ def main():
     call_thumb(MOD_BASE + off_off, 0)
     print("FS3D: preset key reopen/close, C2 assign, Fn OFF, stock in MENU, PP warning: OK")
 
-    # HK5. Default preset key = C4 LARGO: the press reaches the camera, the release opens after 600 ms
+    # HK5. Preset key C4 LARGO (stored 7): the press reaches the camera, the release opens after 600 ms
     ST_C4DOWN, ST_C4T0 = ST_SCAN + 44, ST_SCAN + 48
-    mu.mem_write(ST_HK, struct.pack("<I", 0))
+    mu.mem_write(ST_HK, struct.pack("<I", 7))
     arm()
     assert key(0x15010102), "core MENU post at ON: retagged, passes"
-    assert u32(ST_HK) == 0, "C4 at ON is the core post, not a preset-key choice"
+    assert u32(ST_HK) == 7, "C4 at ON is the core post, not a preset-key choice"
     assert not key(0x15010062) and not key(0x15010061) and u32(st + 4) == 0, "Center locks"
     g = shm_gen()
     n = len(MMAPS)
@@ -1019,7 +1019,69 @@ def main():
     assert not key(0x15010101) and u32(st + 4) == 1, "C4 LARGO reopens"
     assert not key(0x15010062) and not key(0x15010061)
     call_thumb(MOD_BASE + off_off, 0)
-    print("FS3D: C4 long press (default): short = stock, 600 ms = carousel, C4 closes, cancel, MENU stock, set: OK")
+    print("FS3D: C4 long press: short = stock, 600 ms = carousel, C4 closes, cancel, MENU stock, set: OK")
+
+    # HK6. Default preset key = C1 DOBLE: 1st press stock, 2nd within 600 ms -> half-press + carousel
+    ST_C1PH = ST_SCAN + 52
+    evid = lambda: struct.unpack("<I", mu.mem_read(EV + 4, 4))[0]
+    mu.mem_write(ST_HK, struct.pack("<I", 0))
+    arm()
+    assert key(0x15010102)
+    assert not key(0x15010062) and not key(0x15010061) and u32(st + 4) == 0
+    CLK["ms"] = 10000
+    assert key(0x150102e2) and evid() == 0x150102e2 and key(0x150103a2), "1st C1 press reaches the camera"
+    CLK["ms"] = 10150
+    assert key(0x150102e1) and key(0x150103a1) and u32(st + 4) == 0, "1st release stock, no carousel"
+    CLK["ms"] = 10400
+    assert key(0x150102e2) and evid() == 0x15010022, "2nd press passes as a shutter half-press"
+    assert u32(st + 4) == 1 and banner_ok(banner_px()), "and the carousel opens"
+    assert "c1_double" in logs()
+    for e in (0x11012001, 0x11012008, 0x11012009):   # QEMU p28f: leaving the Fn menu
+        assert key(e) and u32(st + 4) == 1, f"screen-return {e:#x} within the grace: not a dial turn"
+    assert not key(0x150103a2), "2nd press, other id swallowed"
+    CLK["ms"] = 10500
+    assert key(0x150102e1) and evid() == 0x15010021, "its first release passes as the half-press release"
+    assert not key(0x150103a1) and u32(ST_C1PH) == 0, "last release swallowed, idle again"
+    assert u32(st + 4) == 1
+    assert not key(0x150102e2) and u32(st + 4) == 0 and banner_px() == 0, "one C1 in the carousel closes it"
+    for e in (0x150103a2, 0x150102e1, 0x150103a1):
+        assert not key(e)
+    CLK["ms"] = 20000
+    for e in (0x150102e2, 0x150103a2, 0x150102e1, 0x150103a1):
+        assert key(e)
+    CLK["ms"] = 21000
+    assert key(0x150102e2) and evid() == 0x150102e2 and u32(st + 4) == 0, "too slow: a new 1st press"
+    for e in (0x150103a2, 0x150102e1, 0x150103a1):
+        assert key(e)
+    CLK["ms"] = 30000
+    for e in (0x150102e2, 0x150103a2, 0x150102e1, 0x150103a1):
+        key(e)
+    assert key(0x15010092), "another key in between passes"
+    CLK["ms"] = 30200
+    assert key(0x150102e2) and evid() == 0x150102e2 and u32(st + 4) == 0, "and cancels the double press"
+    for e in (0x150103a2, 0x150102e1, 0x150103a1):
+        key(e)
+    assert key(0x15010112), "MENU passes"
+    CLK["ms"] = 40000
+    for e in (0x150102e2, 0x150103a2, 0x150102e1, 0x150103a1):
+        assert key(e)
+    CLK["ms"] = 40200
+    assert key(0x150102e2) and evid() == 0x150102e2 and u32(st + 4) == 0, "in MENU C1 twice stays stock"
+    for e in (0x150103a2, 0x150102e1, 0x150103a1):
+        key(e)
+    assert key(0x15010022), "half-press: back in live view"
+    mu.mem_write(ST_HK, struct.pack("<I", 3))       # C2, then C1 chosen in the carousel = C1 DOBLE
+    assert not key(0x150103b2) and u32(st + 4) == 1
+    assert not key(0x150103b1)
+    assert not key(0x150102e2) and u32(ST_HK) == 8 and u32(st + 4) == 1, "C1 in the carousel -> C1 DOBLE"
+    for e in (0x150103a2, 0x150102e1, 0x150103a1):
+        assert not key(e)
+    assert "hk_set 00000007" in logs()
+    assert not key(0x15010092) and u32(st + 4) == 1, "carousel open, grace long over"
+    assert key(0x11012003) and u32(st + 4) == 1, "first 0x11012xxx after a reopen is the baseline"
+    assert key(0x11012004) and u32(st + 4) == 0, "outside the grace a different 0x11012xxx locks (dial)"
+    call_thumb(MOD_BASE + off_off, 0)
+    print("FS3D: C1 double press (default): 1st stock, 2nd = half-press + carousel, slow/cancel/MENU stock, set: OK")
 
     # MV. Movie-mode OSD emulation: ch53 scans another 640x480 buffer -> mapped and drawn; other geometry logged
     mu.mem_write(XOSD_PA, b"\x00" * OSD_SIZE)
