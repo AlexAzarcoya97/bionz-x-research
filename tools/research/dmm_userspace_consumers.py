@@ -7,9 +7,11 @@ word at ``+0x04``. The kernel sees the same buffer 0x0C bytes later in its
 message, so ``+0x04`` here is dmm.ko's ``+0x10`` (E2767).
 
 There is no class marker in these buffers, so the builders are not found by a
-pattern alone. ``SEEDS`` lists the five functions whose code was read and
-which store one of their parameters as the unit type next to a constant unit
-opcode (E2769). The scan re-checks each seed on the input and fails if its
+pattern alone. ``SEEDS`` lists the functions whose code was read: the first
+five (E2769) and eight more (E2771) store a unit type next to a constant unit
+opcode. A seed's parameter is the register that carries the unit; a seed with
+parameter ``None`` stores a constant unit itself, and each such constant is a
+consumer at the seed. The scan re-checks each seed on the input and fails if its
 message store is not where the seed says.
 
 From the seeds, the scan works over every ARM ELF file under the given root:
@@ -61,6 +63,19 @@ SEEDS = (
     ("lib/libBizFw.so", "_ZN17OBJAVBBCBASECLASS5DmmCh5reuseEP17dmm_comp_alc_unittjjtj", 3, (3,)),
     ("lib/libBizFw.so", "_ZN17OBJAVBBCBASECLASS5DmmCh10allocShareEP17dmm_comp_alc_unitjtt", 2, (2,)),
     ("lib/libInfraMediaCommon.so", "mcmn_dmm_alloc", 0, (1,)),
+    # E2771: further builders; all send to QUEUE_DMM 0x0061003c.
+    ("lib/dataflowInfraFramework.so",
+     "_ZN20DataflowInfraUtility19AllocMemFromDmmSyncEjPt", 0, (1,)),
+    ("lib/dataflowInfraFramework.so",
+     "_ZN20DataflowInfraUtility23AllocOpenMemFromDmmSyncEjPtPiPj", 0, (1,)),
+    ("lib/libInfraDlnaControl.so",
+     "_ZN15DlnaControlUser11DlnaControl14dmm_alloc_unitEjRsRi", 0, (1,)),
+    ("lib/libInfraMakeScenario.so",
+     "_ZN20InfraMakeScenarioDMM11AllocMemoryEjPtPNS_9MemExtentE", 1, (1,)),
+    ("lib/libJiritsu.so", "_ZN6DmmMgr21sync_alloc_dmm_bufferEj", 1, (1,)),
+    ("lib/libOnDemandLoader.so", "_ZN11Odl_MemArea19reqDmmCmdAlcUnitNewEjjt", 1, (1,)),
+    ("lib/libupdaterufp.so", "udtr_alloc_dmm", 0, (1,)),
+    ("lib/libsencore.so", "_Z9dmm_allocmPt", None, (1,)),
 )
 
 
@@ -230,7 +245,16 @@ def _worker(task):
 def resolve(files: dict, summaries: dict, seeds: list) -> dict:
     """files: rel -> info; summaries: rel -> {va: summary}; seeds: checked seeds."""
     sinks: dict = {}
+    consumers = []
     for seed in seeds:
+        if seed["param"] is None:
+            for unit in seed["constants"]:
+                consumers.append({
+                    "unit": unit, "file": seed["file"], "function": seed["va"],
+                    "site": seed["unit_site"], "via": "builder-constant",
+                    "opcodes": list(seed["checked_opcodes"]),
+                    "chain": [{"file": seed["file"], "function": seed["va"]}]})
+            continue
         info = {"depth": 0, "opcodes": seed["opcodes"],
                 "chain": [{"file": seed["file"], "function": seed["va"]}]}
         sinks[("loc", seed["file"], seed["va"], seed["param"])] = info
@@ -298,7 +322,6 @@ def resolve(files: dict, summaries: dict, seeds: list) -> dict:
         if not added:
             break
         sinks.update(added)
-    consumers = []
     for rel, functions in summaries.items():
         for va, summary in functions.items():
             for call in summary.get("calls", []):
@@ -362,7 +385,13 @@ def scan(root: Path, units_path: Path, workers: int) -> dict:
             summaries[Path(path).relative_to(root).as_posix()].update(part)
     for seed in seeds:
         messages = summaries[seed["file"]].get(seed["va"], {}).get("messages", [])
-        found = {m["opcode"] for m in messages if m["value"] == ("p", seed["param"])}
+        if seed["param"] is None:
+            constant = [m for m in messages if m["value"] and m["value"][0] == "c"]
+            found = {m["opcode"] for m in constant}
+            seed["constants"] = sorted(set().union(*(m["value"][1] for m in constant)))                 if constant else []
+            seed["unit_site"] = constant[0]["unit_site"] if constant else None
+        else:
+            found = {m["opcode"] for m in messages if m["value"] == ("p", seed["param"])}
         if not found or not found <= set(seed["opcodes"]):
             raise SystemExit(
                 f"seed {seed['symbol']}: message check failed ({sorted(found)})")
@@ -391,7 +420,10 @@ def scan(root: Path, units_path: Path, workers: int) -> dict:
                   "files": {rel: {"sha256": info["sha256"], "functions": totals[rel],
                                   "arm_mode_symbols": info["arm_mode_symbols"]}
                             for rel, info in files.items()}},
-        "seeds": [dict(s, va=f"{s['va']:#x}", opcodes=list(s["opcodes"])) for s in seeds],
+        "seeds": [dict(s, va=f"{s['va']:#x}", opcodes=list(s["opcodes"]),
+                       unit_site=(f"{s['unit_site']:#x}" if s.get("unit_site") else None),
+                       constants=[f"{c:#x}" for c in s.get("constants", [])])
+                  for s in seeds],
         "sinks": sorted(sink_rows, key=lambda s: (s["depth"], s["file"], s["function"])),
         "consumer_sites": len(result["consumers"]),
         "units_with_consumer": {
