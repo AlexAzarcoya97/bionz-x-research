@@ -12,6 +12,7 @@ reviewed = "2026-12-06"
 note = "E2756 (libmpr/libObj [TAG] data tables, upstream PR #1267) is excluded from records: the backlog's Active upstream PRs line (docs/mass_research_backlog.md:43) names it, but no E2756 record file exists under docs/evidence in this checkout, so there is nothing to read or cite."
 records = [
   "E2884",
+  "E2885",
   "E0795:a6400-libmpr",
   "E0803",
   "E0813:a6400",
@@ -565,3 +566,8 @@ entities = ["libmpr.so"]
 status = "verified-offline"
 text = "MprIf::RecStart forwards the target pointer and count to 0x552CB4. Both RecStop overloads forward them to 0x552B98. The two-argument stop sets r3 to zero at 0x8A12B4, while the three-argument stop restores the caller's boolean from r8 at 0x8A1272."
 evidence = ["E2884"]
+id = "MPR44"
+entities = ["libmpr.so"]
+status = "verified-offline"
+text = "MprFileIfCore::Write and WriteAndFlush use vtable slots +0x2F8 and +0x2FC respectively. Both zero the 32-bit result count before resolving the file handle through 0x881030. Seek clears the 64-bit result position and dispatches through slot +0x2C0."
+evidence = ["E2885"]
