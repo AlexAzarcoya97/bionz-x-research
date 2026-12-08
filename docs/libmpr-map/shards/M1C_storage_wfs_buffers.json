@@ -1886,18 +1886,24 @@
     },
     {
       "symbol": "_ZN19DvdIpicWriterFilter14SetAspectRatioEh",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2880"
+      ]
     },
     {
       "symbol": "_ZN19DvdIpicWriterFilter16SetMenuAttributeEmm",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2880"
+      ]
     },
     {
       "symbol": "_ZN19DvdIpicWriterFilter17SetStillAttributeEbm",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2880"
+      ]
     },
     {
       "symbol": "_ZN19DvdIpicWriterFilter19GetMpeg2PsInputPlugEv",
