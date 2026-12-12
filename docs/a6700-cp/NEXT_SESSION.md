@@ -1,12 +1,104 @@
-# ILCE-6700 AP/CP co-sim: next-session handoff (2026-12-03, consolidated through E9553)
+# ILCE-6700 AP/CP co-sim: next-session handoff (2026-12-10, through E9772)
 
 **Read first:** [FINDINGS.md](FINDINGS.md) (the always-current hub: platform facts, opt-in table, milestone stop points,
 corrections, tooling rules, ranked open questions, E-ID index) and [INVENTORY.md](INVENTORY.md) (hardware/module table with
 emulator status). This file is only the handoff: where each track stops, what is pending, and the exact next steps.
 Evidence labels: [O] observed, [I] inference, [A] assumption, [U] unknown. [README.md](README.md) indexes the older CP reports.
 
+**Repository split (2026-12-09):** the machine sources, QEMU patches, plugins and panel now live in the sibling clone
+`../emulators` (`AlphaPrism-dev/emulators`, same `emulators/qemu-a6700/` paths); this repository keeps runners, tests, records
+and maps. Edit emulator code only there, and split spanning work into two linked pull requests:
+[A6700_SESSION_SETUP.md section 0](../A6700_SESSION_SETUP.md#0-repository-layout-split-of-2026-12-09).
+
 Strategy: two-process AP+CP co-sim with the critical path M0..M9 (FINDINGS section (c)). Progress metric: the M0 gate list and
 the scanout draw count, not the ring head.
+
+## F31 live-view path (E9768–E9772)
+
+Start with [F31-H18](frontier/F31.toml) and the `e9772-c1` result below.
+The earlier runs trace how the co-simulation reached that boundary. The
+`a6700_gate_run` examples require [additional tools](../A6700_SESSION_SETUP.md#0-repository-layout-split-of-2026-12-09).
+
+- F31-H14 is decided (E9768): the capcon request 0x3003 got no reply because the CP mode-sequencer table had no
+  configuration rows; six Backup items (`0x300A5..0x300A8`, `0x30101`, `0x3015E`) are absent from map A. With the map-B
+  values added ([A] input `Backup-caminit-overlay-6c7b-mapB-g29a-tp-lif-l5-ld-6cB-ms.bin`, sha256 `e6229f49…40aa1d1c9`,
+  made by `a6700_cp_backup_overlay make-mapb --base <...-6cB.bin> --ids 300a5,300a6,300a7,300a8,30101,3015e
+  --grow-block0`) the sequencer accepts 0 -> 2 and sends its first twelve module commands (cold run `e9768-k1`).
+- The table is built at about epoch 5316, so the old rungs (`e9590`, `f085-*`, `e9768-e353xx`) cannot be used for this
+  path. The earlier `ms` lineage used `e9768k-e33001` before the 0x3003 request and `e9768k-e34002` after it.
+  E9768 used `f085-head` for the cold run. A later resume example with the `ms` preset is
+  `python -m tools.research.a6700_gate_run --preset e9768k-head --rung e9768k-e34002 --name <n> --gates-cp <file>`
+  (preset `e9768k-head` = binary `bins/camv-d6ea5f05`, `cp-vph-pnl-frame=on`, `cp-camv-sync=on`, Backup `ms`). The
+  old rungs (`e9590`, `f085-*`) are history: they load only with `--cp-backup 6cB` and are refused by name
+  otherwise ([A6700_SESSION_SETUP section 3.2](../A6700_SESSION_SETUP.md)).
+- Earlier stop (E9769, row F31-H15): module 1 (ImagingMain) never answers command 0x05. It waits for the MTG clock
+  change, which is requested at ~33432 and never scheduled: the MTG task `0x1A19B0` blocks on mailbox `0xC001BD`, which
+  gets SYS_EVENT class 7 only; class 7 comes from INTID `0xCA` / `0xCD` (`REF_HD_X2` / `REF_24_X2`), which nothing raises,
+  and its delivery also needs SYS_EVENT op 3 / op 4 (state byte `0x1A16D46`), which nothing sends.
+- E9770 (static route; the owner declined a camera read for F31-H15): the interrupt source is the MTG reference
+  block `MTG_REG_REF_HD +0x008` / `REF_24 +0x00C`, which the retail init `0xB7B5FA` programs with the frame period in
+  54 MHz clocks; the ISR expects class 7 every half frame period. Opt-in model `cp-mtg-ref-tick` (emulators
+  `d27de0c`, binary `bins/mtgref-d9570cc1`, default off, contract and labels in E9770 section 4). The reading of
+  `+0x840` in E9769 was wrong (that is the debug-only `SYN_REFHD_PERIOD`).
+- Earlier stop (run `e9770-r1`, row F31-H16): with the model on, class 7 is dispatched and reaches genlock and
+  `MTG::FinishChangeClock`, but the MTG mailbox `0xC001BD` is still not served because the SYS_EVENT state byte
+  `0x1A16D46` stays 0. The byte belongs to a time-stamp exchange with the remote queue `0x80C2019F`: op 3 starts it,
+  op 4 acknowledges. No op 3 arrives and its sender is not found (no constant-id sender on the CP or the AP).
+- E9771 investigated the sender of op 3 (three candidates in F31-H16). The earlier example starts
+  from the pinned rung `e9770r-e35000` (saved by `e9770-r1` with `cp-mtg-ref-tick=on`):
+  `python -m tools.research.a6700_gate_run --preset e9768k-head --rung e9770r-e35000 --qbin
+  <bins/mtgref-d9570cc1> --cp-opt cp-mtg-ref-tick=on --gates-cp artifacts/a6700-boot/gates/e9770_cp_gates.txt ...`.
+- Probe lead only (row F31-H17, `e9770-probe-st2`, never evidence): with the byte forced to 2 the clock change is
+  scheduled, the AP answers one op 4, the mode sequencer advances three steps and then waits on module index 2
+  (response 0x320, request 0x323).
+- **E9771 (F31-H16 decided):** the sender of op 3 is `av-cam.bin` on the AP. Its handler of interrupt 0x20
+  (`0x11b651c`, the camera V interrupt) tests SYSV `+0x000` bit 8 (`0xF3402000`), acknowledges it and sends
+  `{3, 0x80C2019F, 4}` to `0x928C0786`; task 2 (`0x11b5b60`) checks the latency of the CP time stamp and sends op 4.
+  The AP machine had no source on INTID 32. Model `sysv-camv-irq` (emulators `8198e43`, default on; contract and
+  [A] rows in E9771 section 3). The same commit makes `cp-vph-pnl-frame`, `cp-camv-sync` and `cp-mtg-ref-tick`
+  default on (owner decision 2026-12-10), so the new binary needs none of them on the command line.
+- **Earlier stop (run `e9771-r2`, row F31-H17, no probe):** op 3 at ~35002, op 4 at ~35022, 132 time stamps, the MTG
+  clock change scheduled at ~35036, the mode sequencer advances three steps (35076..35143) and then fails 61 times
+  on module index 2 (response 0x320, request 0x323) up to epoch 37200.
+- **E9772** traced the response at index 2 through `SetModeResponse 0xB02F56` to the answer from `0x344DC0`.
+  The earlier `ms` example starts from `e9771r-e37000`:
+  `python -m tools.research.a6700_gate_run --preset e9771-head --rung e9771r-e37000 --name <n> --gates-cp <file>
+  --trace both` (preset `e9771-head` = binary `bins/camvirq-f078a560`, Backup `ms`). The older rung
+  `e9770r-e35000` loads under this binary only with `A6700_REBIND_QEMU=<its binary sha256>` (a new default-on
+  option is not inert for the layout identity).
+- Open side question (E9771 section 7): after op 4 the firmware re-enables INTID 69 and expects one SYSV interrupt
+  per frame, but the level model keeps the line low once `+0x008` bit 8 is cleared. Not a blocker in the window.
+- AP-side kernel gates: `artifacts/a6700-boot/gates/e9771_apk_gates.txt` gates `osal_uipc.ko` entry points at
+  run-time addresses; `x30` then names the sender, including code in `av-cam.bin` (linear address
+  `0xffffffc001000000` + file offset). Method for "who owns a queue": [SOLVER_PLAYBOOK.md](SOLVER_PLAYBOOK.md).
+- **E9772 (F31-H17 decided):** module index 2 is module 3; its answer function
+  `0x344DC0` answers command 0x23 only when capture status byte 2 (`0x167C372`) is 1, the lens interface (LIF)
+  status flag. Both mounted and empty-mount states can set it, as can pending flags (E9772 section 2).
+  LIF saw a lens because the lens GPIO pairs (`0x1939BC4..BE8`) come from Backup ids
+  `0xF90AA4..AAD`, which map A lacks. New [A] input: named Backup `ms-lg` (`ms` plus the 14 map-B lens GPIO items);
+  new model `cp-lens-detect-open` (emulators `e072020`, default on): P17.21 reads 1, empty mount.
+- **Current stop (cold co-sim `e9772-c1`, F31-H18, no probe, epochs 1..38000).** [O] Rung `e9772c-e36004`
+  shows LIF state 0x13 with sub-state 0xB and module 3 answering 0x320 to 0x323.
+  The per-hit module IDs for later failures were not read. In states 0x13 and 0xF1, event 1 at `0x3FD7BC` requires
+  `0x194FD18` to hold 8, `0x194FD49` to hold 1 and `0x3FE3C0` to return 2 (E9772 section 6).
+  **Next step.** Decode the writers of `0x194FD18`
+  (static: `a6700_binsearch consts 0x194FD10 --cp`, the LIF functions `0x3FD4E8..0x400748`), then one finding run:
+  `python -m tools.research.a6700_gate_run --preset e9772-head --rung e9772c-e34002 --name <n> --gates-cp <file>
+  --watch cp:0x194FD10+0x10:w` (preset `e9772-head` = binary `bins/lensdet-1521a1ee`, Backup `ms-lg`; rungs
+  `e9772c-e34002`, `e9772c-e36004`). The `e9771r-*` rungs belong to the Backup `ms` and do not fit this lineage.
+  `ms-lg` is the default Backup (owner decision 2026-12-10); `ms` rungs (e9768k, e9770r, e9771r) need their
+  preset or `--cp-backup ms`.
+
+Earlier state (E9767):
+
+- From rung `e9590` the AP starts the rec-still transition at about epoch 35105 and sends the live-view SetPath; F31-H9 and
+  F31-H10 are refuted (they held only for the window 81501..84000).
+- Without a camera V model the AP stalls on the CP reply of command 0x409D (F31-H12). The opt-in model `cp-camv-sync`
+  (emulators `0724702`, default off, contract and labels in E9767 section 4, row F31-H13) supplies the camera V event on
+  event unit 0. Run with `--cp-opt cp-vph-pnl-frame=on --cp-opt cp-camv-sync=on`; binary `bins/camv-d6ea5f05`.
+- Earlier stop (run `e9767-c3`, F31-H14): the AP blocks in the capcon request 0x3003 (`0x3598A84` -> `0x360278C`) sent at
+  about epoch 35342; the CP capcon sequence accepts it and never makes a reply pending.
+- E9768 identified the writer of the pending reply ID at `0xB03010`. See F31-H14 above.
 
 ## Live camera data (E9566, 2026-12-06): start here for live-state work
 
@@ -21,8 +113,6 @@ The next emulator run made for any question also types `cat /proc/interrupts /pr
 
 ## Owner rules for the next session
 
-- Swarm agents: the orchestrator assigns slots (no QEMU concurrency limit on the Windows/WSL PC; keep to the assigned slots). Subagents are Sonnet 5.5 at medium effort (Haiku small, Opus hard).
-- **Model assignment for the CP census (owner rule 2026-12-03, E9525/E9526):** Haiku handles register- and function-level census work and its verifiers; page-level contract synthesis (promoting a page to CONTRACT) needs a stronger model: in E9525 the Haiku page workers lost all 13 CONTRACT claims at verification (pages 4/16) and E9526 left page-level synthesis undone. Escalate a page only after two failed verifications (list in E9525 section 4).
 - Never run the full test suite; focused test modules only.
 - **No real camera access without a new owner go-ahead recorded here with date and wording.** Each go-ahead covers one
   run; power-cycle the camera before every run and never start a second run in the same boot (hazard H27).
@@ -96,11 +186,61 @@ The next emulator run made for any question also types `cat /proc/interrupts /pr
 - **QEMU 11.1.4 (E9430, E9431):** verified: AP ladder (after one rebuild; a ladder build can be non-canonical, so confirm each with one cold run), plugin `--until`, CP config E; co-sim pair identical at epoch 6000 with a bounded CP icount +4 at epochs 5052/5053. **11.1.4 is the default `QBIN` since 2026-12-02 (E9460):** `bins/current` -> `bins/det-b69f3fc7` since the E9463 cut-over (was `bins/q11-a-990609c7`); trees `q11.1.4` (G14) and `q11.1.4b` (M6a), incremental only; 10.0.0 trees frozen. The `ap-boot` ladder is rebuilt on it; every co-sim pair rung must be rebuilt (one cold `--pair-save` per binary). Cold runs to G7 vary under host load on this binary, so prefer loaded runs and repeat before a stop claim. **E9463:** fixed by `patch_icount_det.py` (rr-thread warp; `bins/det-b69f3fc7` is now the default: cold == cold == loaded at G7 = 26,920,034,784 ns / 13,149,742,544, re-confirmed by one loaded run on the rebuilt `ap-boot` ladder); the next incremental builds of `q11.1.4`/`q11.1.4b` carry it; snapshot and pair identities now include the `-rtc` base, so rebuild ladders and pair rungs on a patched binary. The `ap-boot` ladder is rebuilt on it; all three rungs are fresh on it (`first-screen-G7b` 27,184,244,574 ns / 13,281,847,439, built once disk space returned).
 - **E9413 landed** (co-sim pair snapshots, M7 done): rung `cosnap1` (epoch 5052) exists but belongs to binary `cosnap-b034b1a4`.
 
-## Exact next steps (ranked, set 2026-12-03 after E9553)
+## Earlier plans and updates (2026-12-03 to 2026-12-09)
+
+[F29](frontier/F29.toml) was resolved by E9644. The proposed runs below
+are historical. Use [F31](frontier/F31.toml) for the open question.
+
+**Hypothesis table first (2026-12-09, RE pipeline review recommendation 5).** F29's candidate explanations are rows in [frontier/F29.toml](frontier/F29.toml) (H1 readiness reset, H2 owner mismatch, H3 P2 SysV, H4 P3 PinRequestDisconnect, H5 input-15 hardware model, H6 ordering before the park, H7 R2 K = 3, H8 the 0x3E014D sends, refuted by E9640). Pose every next question against a row, cheapest discriminator first, wide questions (waits, never-ran, enabled-never-raised IRQs) before writer chases; raw Thumb-2 vtable reading uses typed decompiler output; the census percentage is not a goal. Camera ground truth only as one justified request to the owner once the table cannot be split otherwise. Run `python -m tools.research.frontier_check` after editing the table. The step lists below predate the table; where they differ, the table wins.
+
+**Late update 2026-12-09 (E9634-E9635 committed as records; map claims C9233-C9247; C9222 retracted by C9240; F29 now names the flag gate), read first.** The research notes are untracked: `artifacts/a6700-boot/analysis/notes/e9634/` (E9634; its runs are named `e9637-*`) and `notes/e9635/` at the repository root (E9635). Records: [E9634](../evidence/9634-a6700-a-diagnostic-input-15-pulse-reaches-the-devpanel-walker-with-tag-0x25-and-does-not-release-the-parked-0x0119-entry.md) (the opt-in input-15 diagnostic stand-in reaches the DevPanel walker with tag 0x25 and does not release the parked entry; the pulse is not a hardware model); [E9635](../evidence/9635-a6700-both-devpanel-walk-tags-are-literals-in-devpanelcmdoutv-and-the-tag-2-release-walk-is-gated-by-a-firmware-flag-that-stays-nonzero.md) (both walk tags are literals of DevPanelCmdOutv execute `0x1F8884`; the tag-2 release walk is gated by the CP firmware flag `[[fb+4]+0x30]`, zero only at epoch 32901, before the park; the AP stays in AWAIT<1>). Corrections: the tag 0x25 is not the notify message (E9634 withdrawn); the SysV execute is vt+0x14 of `0xD0480C` = `0x1F5910` (`0xD047E0` is SystemCmdInit, vt+8 is `0x1F575C`); "no arm writes kind 1" holds only for the 0x0119 dispatch.
+- **Frontier F29 (open), next boundary:** the writer of the zero flag. Each step needs its own go-ahead: a log-only gate from rung `e9590` on `0x1F8922` (the only zeroing path; branch condition undecoded) and `0x1F88F0` (`cmp r0,#4`), with the `vt+0xC4` result of `[[fb+4]+0x3C]`. Then an observer-free control before any stop claim (E9211). Gate set to start from: `artifacts/a6700-boot/gates/e9635_tag_max_cp_gates.txt`.
+- **Run identities (E9635):** `e9635-g4` is the control; `e9635-g5` is a valid but capped diagnostic (`max=50000`); `e9635-g6` is authoritative (uncapped); `e9635-g3` is not used because `CP_MORE` was empty. **E9634:** the control and the gated and observer-free runs are in its record; the three failed receipts (`a1ms`, `a16ms`, `ctl`) are kept.
+- **Binary caveat (E9634):** the diagnostic binary `bins/e9634-12005d8-on-e9607eq` is not built from HEAD. HEAD refuses rung `e9590` (AP `A6700CpStub` struct size 76376 in the snapshot against 76400), so any new run needs that binary or a rung rebuilt for HEAD.
+- **Not done in this change:** no run and no tracked machine-code edit. The README and the status SVG were not regenerated: the status snapshot moves only for substantive milestones (AGENTS section 5), and it still names E9633.
+
+**Late update 2026-12-09 (E9626-E9633 committed as records; map claims C9214-C9232; F29 updated; C9211 retracted).** The research notes are git-ignored, under `artifacts/a6700-boot/analysis/notes/e9626..e9633/`. Records: [E9626](../evidence/9626-a6700-sys-event-0-is-unit-2-input-15-from-a-boot-table-and-input-15-never-pulses-in-the-window.md) (sys-event 0 is unit-2 input 15, registered at boot; input 15 never pulses); [E9627](../evidence/9627-a6700-vph-line-enable-is-reached-only-through-the-group-helper-at-0x6bb1fd-and-unit-2-status-is-read-only.md) (the VPH_LINE enable is reached only through the group helper `FUN_006bb1fc`, not entered; the unit-2 status has no firmware store; `0x6BB230` was a wrong address); [E9628](../evidence/9628-a6700-the-three-vph-line-methods-are-slots-of-line-out-sequencer-and-hdmi-output-vtables-with-rtti-names-and-no-installer-found.md) (the three callers are slots of line-out and HDMI vtables; no installer found; the HDMI connect state is a lead); [E9629](../evidence/9629-a6700-real-camera-dumps-show-no-display-named-activity-and-the-0x0119-send-chain-is-static-and-linear.md) (owner dumps name no display activity; the 0x0119 send chain is linear); [E9637](../evidence/9637-a6700-the-devpanel-parks-the-0x0119-request-by-a-kind-table-with-no-device-state-and-release-needs-a-class-2-or-k3-record.md) (the park is a kind table with no device state; release needs a class-2 or K = 3 record); [E9638](../evidence/9638-a6700-the-class-3-accessor-is-rebuilt-per-mtg-tick-by-the-vdfdisplay-executor-and-devpanel-has-no-standing-counterpart.md) (the class-3 accessor is per tick, not standing); [E9632](../evidence/9632-a6700-fn-6c3f56-is-called-from-the-updyuvpin-vt-plus-0x14-method-which-runs-in-no-window-and-its-invoker-is-not-identified.md) (the class-2 poster is called from UpdYuvPin `vt+0x14`, which runs in no window; the index chains are refuted); [E9633](../evidence/9633-a6700-cmd-0x014f-goes-through-dataflowinfra-sendvdf-updateyuv-and-its-ap-senders-are-playback-auto-review-and-capture-sequences-none-reached-in-the-window.md) (cmd `0x014F` goes through DataflowInfra `SendVDF_UpdateYuv`, cmd `0x0300`; its AP senders are playback, auto-review and capture methods, not boot). **Next boundary (F29), each step needing its own go-ahead:** (1) a log-only gate from rung `e9590` on the UpdYuvPin object constructors `0x6C4E28` and `0x6C6BFC`, then the vtable-slot load for that object, to find the invoker of `vt+0x14`; (2) the event-to-source table for unit-2 input 15 (E9637 section 8), the only route to the sys-event 0 source; (3) the command switch of the F005 object for cmd `0x0300` (E9633 section 7); (4) the AP start point of the playback, auto-review and capture sequences (E9633 section 5). Observer-free control before any stop claim (E9211). No host reply may be added for the AWAIT<1> request (AGENTS section 4). **Earlier late update 2026-12-09 (E9621-E9625; superseded by the update above where they differ):** The research notes are git-ignored, under `artifacts/a6700-boot/analysis/notes/e9621..e9626/`. Records: [E9621](../evidence/9621-a6700-vfxmixcb-and-updyuv-callbacks-are-stored-by-arming-code-and-no-executed-site-invokes-them.md), [E9622](../evidence/9622-a6700-k-is-the-ap-enum-byte-msg0c-that-every-mode-zeroes-and-await1-has-no-timeout.md), [E9623](../evidence/9623-a6700-release-walker-runs-only-from-a-sysv-execute-on-the-handle-not-from-the-devpanel-subsystem.md), [E9624](../evidence/9624-a6700-tick-fanout-selects-row-5-and-devpanel-is-reached-by-the-device-mask-router-once.md) and [E9625](../evidence/9625-a6700-sys-event-3-feeds-empty-row-3-and-devpanel-row-0-is-fed-by-sys-event-0.md). Map claims C9205-C9213; frontiers F29 and F30 updated; E9620 carries supersede lines.
+
+- **[E9622](../evidence/9622-a6700-k-is-the-ap-enum-byte-msg0c-that-every-mode-zeroes-and-await1-has-no-timeout.md):** K = rec+0x24 is AP byte msg+0x0C. The AP writes 0 for every mode, so every panel mode parks. Panel mode 2 (F30) is therefore not on the hang path. AWAIT<1> has no timeout.
+- **[E9623](../evidence/9623-a6700-release-walker-runs-only-from-a-sysv-execute-on-the-handle-not-from-the-devpanel-subsystem.md):** the release walker is reached only through a SystemCmdSysv execute on the MsgAccessor handle, which the sys-event fan-out delivers to other subsystems. The DevPanel never gets it. Corrects E9620 sections 2.2, 3.2 and 5, and E9622 section 6 (`0x6C3862` is the MsgAccessor getter, not a sweep).
+- **[E9624](../evidence/9624-a6700-tick-fanout-selects-row-5-and-devpanel-is-reached-by-the-device-mask-router-once.md):** the fan-out sends to every key in one row of table `0x16E7294`, selected by event id through ROM `0xD02B98`. In the co-sim only event 5 (MTG RECV, INTID `0xFB`) fires, which feeds row 5. The DevPanel's one send comes through the device-mask router. Its event-3 row-0 reading is corrected by E9625.
+- **[E9625](../evidence/9625-a6700-sys-event-3-feeds-empty-row-3-and-devpanel-row-0-is-fed-by-sys-event-0.md):** event 3 maps to row 3, which is empty. The E9624 claim "event 3 → row 0" is refuted, and the `INT_NO_ZPD` names of E9519/E9550 do not apply to these INTIDs. DevPanel `0x90590819`/`0x9059081A` sit in **row 0**, fed by **sys-event 0** [O]. The DPLMONCD (INTID `0xF6`) pulse design is in its section 7 and is not implemented.
+- **Frontier (E9626, in progress; not written as a record):** what raises sys-event 0.
+  - Event 0 has no INTID handler. Its stub is reached through RAM objects built by `0x6A7FE0` (object `0x16E7074`, table `0x16E6FC4`).
+  - Run `e9626-g1` reached epoch 60000. `e9626-g2` was stopped incomplete.
+  - Resume from the notes in `notes/e9626/` if present. Otherwise restart the brief: decode `0x6A7FE0`, find the stub's invokers, and gate them from rung `e9590`.
+- **Owner state at the live capture [A]:** monitor folded with the display facing out, no HDMI connected.
+
+**Update 2026-12-09 (E9598-E9620).** The current boundary is the CP release of the `0x0119` reply. Map claims C9179-C9204 (C9176 and C9178 retracted); frontiers F29 and F30; hazards H28 and H29.
+
+- **Frontier.** The AP waits in AWAIT<1> on the reply to command `0x0119` (E9617, E9582). The CP parks that reply in DevPanel pool entry `0x1239720` of subsystem `0x1239438` (E9620 section 2). Release needs the subsystem sweep `0x6D1504`, which runs only after the head walker has flagged the entry, which runs only when a second VDF message arrives on queue `0x90590819`. That message would be the VfxmixCb (VFXMIX object `+0x2C`) or the UpdYuv (`obj+0x88`) completion. Neither runs in any run, and their invoker is not located. **Research in progress as E9621 (not in this handoff).**
+- **What the 12-08 handoff got wrong.** The kind-3 wait for the `0xF02E` record (E9596, E9597) is not supported: the release is the sweep and walker chain (E9620 section 4, item 3). The `0x0329` request is class 2004, not UpdateYuv (E9616). The VPH sync INTIDs `0xC5`/`0xC6` are event-router callbacks, not GIC lines (E9598). The forwarded `0xF02E` kind is 1; the DevPanel handler writes kind 2 (E9615).
+- **What runs now (all opt-in or default as noted).** `cp-vph-sync` (E9598, commit `9ac696237`): the sync ISR runs from the first pulse. `cp-mtg-status` (default on, E9607, commit `324d6504b`): the VPH registration and its timer callbacks run from rung `e9594`, with 116 local-queue sends. Default-on hardware models (E9605, `f7efe1cba`). Deterministic resume for the listed windows (E9613, `93f497dbe`). GPIO key 17.18 defaults released (E9619, `e7dc2f07a`). The chain still stops before the callbacks (E9620).
+- **Next steps (ranked; each run needs its own go-ahead).**
+  1. Static, no run: decode the invoker of VfxmixCb (`obj+0x2C`) and of the UpdYuv callback (`obj+0x88`), and the predicates of `FUN_006BBBDE` (`vt+0x56C`, `thunk_FUN_00BA8A9C`). This is E9621.
+  2. One log-only gate run with those invokers gated, from rung `e9590` (the E9611 to E9620 rung) with the `mtgst-e9607eq` binary (E9620 section 4, item 4: the ch1 binary lacks the VPH model). Observer-free control before any stop claim (E9211).
+  3. The writer of panel-reverse mode 2 (`this+0x2EC`, E9618, frontier F30): bracket the first epoch where it reads 2 with a cold co-sim, rolling rungs and log-only gates on the candidate stores, then one data watchpoint from the rung before it. The physical monitor input is not identified (E9603); the owner's closed-monitor report is an assumption.
+  4. The ring consumer of `0x008F013A` (E9610 section 7) is a lower-priority check; it is not on the `0x0119` release path as decoded.
+  5. Do not add a host reply for the AWAIT<1> request (AGENTS section 4).
+- **Rungs.** `e9590` (epoch 32900, pinned; the start of E9611 to E9620, with the E9612 rebind). `e9594` (epoch 34000, pinned; the VPH chain runs from it with `mtgst-e9607eq`, E9607). `e9605` (epoch 34000; HEAD binary `defon-e9605`; its ISR is absent because channel 2 is masked, E9609). `e9609-e34200` (pinned; E9609 section 3). `e9575-e32500` (pinned; E9618 and E9619). Rungs are caches; check the store GC rules (H28) and pin `A6700_EMMC` explicitly (H29) before each run.
+- **Repository.** E9598-E9620 records, the map claims and this handoff are added in one commit. E9596 and E9597 carry superseded-by lines.
+
+**Update 2026-12-08 (E9572-E9597), superseded in its frontier and next-step bullets by the 2026-12-09 update above.** The frontier moved from the E9553 stall to the `run_i` receive, then to AWAIT<1>, and from there to the cmd `0x0101` request that the AWAIT<1> child waits for. The CP-side chain of that request is decoded through E9597.
+
+- **Result.** A forward run from `e9553-e29500` (E9572) shows that the E9567 queue-0 chain is not a permanent block: worker run #11 returns at icount 1,079 M and `sequence_boot::run` starts at 1,718 M. The E9567 "no CP reply" reading was a window artifact (claims C9139-C9140; C9131 is retracted). E9575 shows `run_i` passing R0 to R5 at about 106 M per CP round trip, then blocking in the DataflowInfra `connect_infra_pin` receive; the real CP writes that reply to ring channel 1 and the AP never pulls it (E9575, E9576). Two AP opt-ins address the transport side, `cp-link-bell-pulse` (E9577, first build) and `cp-link-bell-ch1-pin` (E9580), committed as `86c3b8886`. E9581 (both opt-ins, rung `e9575-e32500`): 0 holds, channel-1 reply delivered, `run_i` steps 2 to 8 M, and the stop moves to AWAIT<1> (E9581).
+- **Result, E9587-E9597.** The consumer of queue `0x9059000E` is the VDF subsystem loop at `0x1FF234`; it never sends (E9587). The cmd `0x0101` executor forwards the request to queue `0x90590819` (no synchronous completion, unlike `0x0118`), and a second VDF loop instance (subsystem `0x1239438`) parks the reply in its pool (E9588). The drain of that pool never runs, because no second message reaches `0x90590819` (E9589). The flag-on run from the pinned rung `e9590` does not complete `0x0101` (DFCOMP stays at 41 to epoch 40000, E9590). The flag-off control does not reach AWAIT<1> in the same window (E9591; gated, not a gate-free run). The AP mode table is corrected, and no mode changes the CP routing (E9592). E9581, E9585 and E9588 do not diverge; the E9586 claim of no reply to request #168 is retracted (E9593). With the opt-ins on, the Icdt q=5 transfers reach CP DRAM without refusal (E9594), but they are not the direct blocker (E9595). The senders of `0x90590819` are the VDF UpdYuv and VfxmixCb callbacks, reached through VPH sync interrupts `0xC5` and `0xC6`, which the QEMU model never raises (E9596). A gated run from `e9590` shows that neither the two ISRs nor the callbacks run to epoch 34500 (E9597). Map claims C9159-C9178.
+- **New open boundary.** The CP parks the `0x0101` completion in a deferred `0xF02E` record that waits for a kind-3 event from the VPH sync path (E9596 section 4). In E9597 the record's matcher has no hit and its kind dispatch has one. The VPH sync interrupts (INTIDs `0xC5` and `0xC6`, ISRs `0xBC7370` and `0xBC72AA`) and the UpdYuv and VfxmixCb callbacks do not run in the window, because the QEMU model raises no VPH sync interrupt and maps only the first VPH page as plain storage (E9596 section 5; E9597 section 2). This hardware-model gap is the current boundary. Two smaller questions stay open: the AP-side origin of mode 2 (the writer of `this+0x2ec` is not found, E9592 section 1), and the caller of the two local-queue sends of E9597 that do not pass through `0x6B0A96` (E9597 section 4). No host reply may be added for the AWAIT<1> request (AGENTS section 4).
+- **Next steps (ranked, owner go-ahead per run).** (1) **E9598, in progress:** model the VPH sync path as an opt-in (INTIDs `0xC5` and `0xC6` raised from the VPH sync status, the first VPH page carrying its status bits, no reply written by hand). Then one gated run from `e9590` with `artifacts/a6700-boot/gates/e9596_cp_gates.txt`, to see whether the ISRs, the UpdYuv and VfxmixCb callbacks and the `0xF02E` matcher are reached. The working tree already holds uncommitted `cp-vph-sync` hunks in `emulators/qemu-a6700/hw/arm/sony-a6700-cp.c`, referenced as E9598 and E9599; they are not reviewed in these notes. (2) Identify the callers of `FUN_006B0AEE` other than `FUN_006B0A96` (E9597 section 4). (3) The writer of `this+0x2ec` (E9592 section 5, item 1). (4) A gate-free run of the flag-off window (E9591) before the claim that the AWAIT<1> stop needs the opt-ins is recorded as observed (E9211; E9585 section 4). Any stop claim needs one observer-free run first.
+- **Frontier rungs.** `e9590` (epoch 32900, pinned; flag-on binary `bins/ch1-e9580-3387daa2`, SHA-256 `3387daa2135eb4ffbb832f0d5b209ef8d9f71da81e6890b1f66eeebc02092fa9`) is saved before the 0x0119 build (about epoch 32,940 by the E9593 mapping). It is the start for the VPH work: E9597 launches from it with `artifacts/a6700-boot/analysis/notes/e9597/launch.sh`. `e9594` (epoch 34000, pinned; binary `bins/icdt-e9594-f81609a0`, SHA-256 `f81609a05e3c4c11040ca65a3f0d312a89c9044acc187ddd46f7d501b9a1ad1e`, with `cp-link-icdt-dma` and `cp-link-dram-write`) is the start for runs that need the Icdt data in CP DRAM; load it with `artifacts/a6700-boot/analysis/notes/e9594/launch.sh`. `e9575-e32500` stays pinned as the base of both. For that base, the rebind is `A6700_REBIND_QEMU=25e5b486ff17aa3d126ec3d533ffbd24507133c190f0aff2b6d9adc3295020a1`, `A6700_REBIND_CP_ARGS=""` and `A6700_REBIND_AP_OPTS=cp-link-bell-pulse=on,cp-link-bell-ch1-pin=on`. `~/a6700-store/cosim/PINNED` lists the three rungs.
+- **Frontier rung of E9585 (superseded by E9590).** The earliest kept rung of E9585, `e9585-e33600`, lies after the AWAIT<1> entry (about epoch 32,937, E9585 section 3.4; claims C9153-C9154). The rung before the request that E9585 could not keep is now `e9590` at epoch 32900. The retention rules of the E9583 storage section still apply before each run.
+- **Storage rules (E9583).** `A6700_PAIR_ROOT` (WSL `~/.profile`) points to `~/a6700-store/cosim`. Rungs are caches, and each run's launcher records how to rebuild them. `~/a6700-runs` and `~/a6700-store` are symlinks into an XFS reflink loop volume (`~/a6700-xfs`, sparse image with discard). Because of that, rung load and finalize run on the harness's reflink-or-copy path (the clone method is not logged; E9585 section 4): a 2.4 s resume and a 0.05 s finalize (E9585: 2.359 s and 0.054 s), against 72.5 s and 241.2 s for E9581, whose rungs were on the Windows-mounted checkout, not on ext4 (claim C9152). The run-disk defect is fixed (`9d3dab5e2`). Before each run: `python -m tools.research.a6700_store_gc --runs ~/a6700-runs --pair-root ~/a6700-store/cosim --apply --ensure-free 100 --free-path /mnt/c`. It keeps run disks of the newest 3 runs and the newest 2 rungs per family, plus `PINNED`.
+- **Commits and caveats.** The opt-ins are committed (`86c3b8886`), as are the co-sim tooling (`7aa93240e`) and the GC and gate-thread tools (`0d9264959`). The frozen binaries still carry uncommitted E9553-E9566 hunks from the co-sim tree, so they are not reproducible from HEAD alone (E9580 section 6). The "uncommitted" statements of E9577 and E9580 are superseded by these commits.
+- **Working tree (not reviewed here).** `emulators/qemu-a6700/hw/arm/sony-a6700-cp.c` has 398 uncommitted inserted lines, with `cp-vph-sync` hunks that cite E9598 and E9599. They are not part of the records E9587-E9597. The E9594 opt-ins are committed as `6e17e8836`. The records E9587-E9597, the E9586 correction and the map claims C9159-C9178 are uncommitted in this checkout.
+- **Superseded.** The E9567 next step (gate the CP receiver for `0x92840747` to find why request #104 gets no reply) is superseded: the reply exists in the window (E9572 section 4), and the open question is now command `0x0119` (above).
 
 State: with the E9513 [A] map-A value `0x8_09000000` for Backup item `0x00FA006C` and the opt-in `cp-mtg-recv-tick=on` (E9551), the AP leaves `init_hdmi`, reaches the first screen request and presents the OSD. Its UI main thread then stalls inside `scr0039_boot_controller::process_power_on` for type-3 event `0x01000081` (E9552, E9553); the Icdt q=5 refusal is a side effect and not on the critical path. Chain E9516 -> E9553 and the superseded intermediate hypotheses (router drop E9517, Backup item `0x5E028A` E9518, `INT_NO_ZPD_GENERAL` E9519): FINDINGS (c) and (d).
 
-1. **Update 2026-12-06 (E9567):** the E9553 boundary is closed by six gated runs: the UI thread waits for the `sequence_boot` promise; `sequence_boot::run` never runs because it is queued behind a queue-0 sequence whose worker waits forever in `osal_rcv_msg_tmo(0x81cf61cf, -1)` inside `send_and_wait_cmp_i` (AP request #104 to `0x92840747`, no CP reply). Next run: gate the CP receiver for `0x92840747` and decode request #104 (E9567 section 6). The gate recipe below is superseded.
+1. **Update 2026-12-06 (E9567), SUPERSEDED by the Update 2026-12-08 block above (its "no CP reply" conclusion is corrected by E9572):** the E9553 boundary was closed by six gated runs: the UI thread waits for the `sequence_boot` promise; `sequence_boot::run` never runs because it is queued behind a queue-0 sequence whose worker waits forever in `osal_rcv_msg_tmo(0x81cf61cf, -1)` inside `send_and_wait_cmp_i` (AP request #104 to `0x92840747`, no CP reply). Next run: gate the CP receiver for `0x92840747` and decode request #104 (E9567 section 6). The gate recipe below is superseded.
    **E9553 open boundary (the next run; one combined run, no separate verify):** load rung **`e9553-e29500`** (saved by `bins/mtg-e9552-25e5b486`; about 8.4 GB; about 70 M plugin instructions before the third `process_event` entry [I]; the loading run must show `D1` hit 3 at about 69 M plugin icount after the load, which is the check of that placement). Fallbacks: `e9553-e29250` (earlier), `e9518-e28500` (older; needs the E9551 rebind variables, see below). With the same binary and CP arguments as the saving run no rebind should be needed [I]; if the loader asks, use `A6700_REBIND_QEMU` / `A6700_REBIND_CP_ARGS` as in `artifacts/a6700-boot/analysis/notes/e9552/cosim_from_e9518.sh`. Launcher to copy: `artifacts/a6700-boot/analysis/notes/e9553/cosim.sh` (E9553 section 6: `GATES=1 .../cosim.sh <run> 120 --load-pair e9553-e29500 --stop-at-epoch 30500 --pair-save e9553b ...`). Gate in that run (E9553 section 4):
    - `process_power_on` entry (ELF `0x28d6aa8`, `regs=x0`, `tkey`), `FUN_01a0b00c`, and the returns of `FUN_0306f680` / `FUN_0306f630`, to learn the branch;
    - the model_api calls `FUN_02f3a648`, `FUN_02f3b3d8`, `FUN_02f3d9e8`, `FUN_02f3dcb0`, `FUN_02ec9378`, `FUN_01ace098`, `FUN_01ad7488` (last callee);
@@ -111,9 +251,9 @@ State: with the E9513 [A] map-A value `0x8_09000000` for Backup item `0x00FA006C
 2. **Frame/pixels path (only when a run stops `UNMAPPED` on `0xF42A....`):** VPH/VFXMIX model (E9480/E9481, E9510, census E9522/E9523): opt-in, fail closed: first the IRQ/frame core (`+0x00A0/A4/A8` is the verified status core, E9522; the `+0x38` claim of E9510 is refuted), INTIDs `0xC5/0xC6` at the guest-programmed MTG period (the E9551 tick model is the precedent), then AIC plane ports; VFXMIX is a memory-to-memory producer upstream of VPH. Use the 128 strong pages of E9510 plus the census P0 items, not the raw lead scan.
 3. **cp-jpeg into playback (E9464/E9470):** one co-sim playback decode with `cp-jpeg=on` (needs step 1 and a card); expected `tsk_jpeg` code 2 + AIF bit 4. Pixels reach the panel only through step 2.
 4. **Adam G8+ in co-sim:** AP file service answers LoadFile `/system/adam_app.bin` (`0x80BD017A`), then G9..G17 (E9428; needs step 1).
-5. **Icdt q=5 transfer (E9552, not on the critical path):** needs the CP `osdTrans 0x2002` consumer decoded (cpmap area `osdTrans`; contract questions in E9552 section 5) before any CP-DRAM write space or address translation is considered. Static work, Haiku census level.
+5. **Icdt q=5 transfer (E9552, not on the critical path):** needs the CP `osdTrans 0x2002` consumer decoded (cpmap area `osdTrans`; contract questions in E9552 section 5) before any CP-DRAM write space or address translation is considered. Static work, census level.
 6. **Replace the AP-only stand-ins with real CP replies** (`cp-seq-probe-zero-sync`, `cp-front-key`, `cp-front-media`, `cp-udate`, `ap-keys` stay PROBE until then). Per E9485 the five E9446 rows need no CP reply; the front-key producer is a sub-micro "vcom" frame; `0x92F00962` needs Adam event `0x13`. Retail value of item `0x00FA006C` stays [A] (E9513).
-7. **CP census resume list** (`docs/A6700_CP_RESEARCH_MAP.md`, "Resume here"; E9526 section 4): second Haiku pass for ISP/VPH large pages and RES gaps, census denominator rebuild with the 31 gap registers (E9525), the 41-task needs-runtime batch, and the page-level escalation list (needs a stronger model, see the owner rule above).
+7. **CP census resume list** (`docs/A6700_CP_RESEARCH_MAP.md`, "Resume here"; E9526 section 4): second pass for ISP/VPH large pages and RES gaps, census denominator rebuild with the 31 gap registers (E9525), the 41-task needs-runtime batch, and the page-level escalation list.
 8. M1: host-time input of the remaining lockstep divergences (E9393 section 7), then flip the harness default.
 
 Rung state (E9553 section 5): kept `e9553-e29500` (pre-stall [I]) and `e9553-e29250`; `e9518-e28500` kept until a run has loaded `e9553-e29500`; deleted `e9551-e37000` (post-stall) and the other `e9553-*` rungs. Each kept rung is about 8.4 GB (AP overlay plus CP state): check free disk (about 6 GiB minimum for a ladder build) before saving more. `bins/current` still points to `wsl-def-63f23667` (not repointed); the E9551/E9552/E9553 results come from `bins/mtg-e9552-25e5b486` (lineage `aa32v-07a4879c` + `cp-mtg-recv-tick` + the log-only refusal line) with plugins `artifacts/a6700-boot/plugins/mtg-e9551-1853a081/`.
@@ -136,7 +276,7 @@ Co-sim run rules: detached, `--max-wall` at least 3000 s (about 30-42 s wall per
 | Item | Value |
 | --- | --- |
 | Branch | `feat/a6700-tooling-crossplatform` (pushed to the `origin` fork only, never `upstream`); records E9393-E9553 and the research files are committed locally in logical commits (consolidation of 2026-12-03 is the last commit; pushed/opened as pull requests by the orchestrator); shared C files and the harness still being edited by M6a/G14 may be left uncommitted (see the ship report) |
-| Map | `docs/map/sources/qemu-a6700.toml` claims through E9553 (C8858-C8861); superseded claims marked in place (FINDINGS (d)); one claim text with link-like markup broke the link check and was reworded |
+| Map | `docs/map/sources/qemu-a6700.toml` claims through C9204 (E9598-E9620; C9176 and C9178 retracted by C9179 and C9202); superseded claims marked in place (FINDINGS (d)); one claim text with link-like markup broke the link check and was reworded |
 | Full suite | not run this session (owner rule); focused modules per record |
 | Device-local | `.mcp.json.bak-2026-12-01` (untracked backup, leave untracked) |
 

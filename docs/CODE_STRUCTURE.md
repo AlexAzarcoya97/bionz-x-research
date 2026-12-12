@@ -7,7 +7,7 @@ backed by a dated evidence record.
 
 All paths below are relative to the `bionz-x-research` repository root. Tracked at
 `docs/CODE_STRUCTURE.md` (so subagents, `/swarm` workers, isolated worktrees, and fresh
-clones always receive it). Indexed 2026-12-08; counts include local/generated files and
+clones always receive it). Indexed 2026-12-08, refreshed against upstream/main during the 2026-12-12 PR; counts include local/generated files and
 drift - treat them as scale indicators, and check live Git state with
 `git status -sb` / `git log --oneline -n 5`.
 
@@ -79,7 +79,7 @@ Git-ignored data per the `.stignore` whitelist. See `docs/HOST_SWITCHING.md`.
 
 ## 4. Documentation system (the mass research corpus)
 
-`docs/` alone holds ~2,770 Markdown files, 2,547 of them under `docs/evidence/`.
+`docs/` alone holds ~3,150 Markdown files, ~2,900 of them under `docs/evidence/` (live count at PR refresh).
 Because older evidence records are **never rewritten in place** when later disproven,
 always follow this **mandatory lookup sequence** before acting on any research claim:
 

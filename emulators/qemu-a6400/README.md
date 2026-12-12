@@ -90,7 +90,7 @@ EVSEL_LATE_US=500 python3 emulators/qemu-a6400/tools/rear_panel.py --log a6400-p
 ```
 
 Open [the local rear panel](http://127.0.0.1:8640/). The image is QEMU's
-VPH output (`GET /hdmi.png` also serves VPH HDMI Console 1 when `--hdmi-cec` or `--peripherals` is enabled). Clicking or dragging on the LCD forwards normalized pointer coordinates (`POST /touch` -> QMP `input-send-event` on `vph` head 0) into the virtual FocalTech `0x20` I2C0 touch IC and `P0.12` interrupt (`liro-133`), allowing touch mods such as `MenuTouchFull` to be clicked and swiped directly in the browser (`--no-touchscreen` disables). The side buttons drive the emulated ADC ladders, GPIO lines or
+VPH output (`GET /hdmi.png` also serves VPH HDMI Console 1 when `--hdmi-cec` or `--peripherals` is enabled). Clicking or dragging on the LCD forwards normalized pointer coordinates (`POST /touch` -> QMP `input-send-event` on `vph` head 0) into the virtual FocalTech `0x20` I2C0 touch IC and `P0.12` interrupt (`liro-133`), allowing touch mods such as `MenuTouchFull` to be clicked and swiped directly in the browser (`--no-touchscreen` disables). The ILCE-6400 driver reads the 13-byte report at `0x02` at once, but the ILCE-7RM4A 1.13 driver reads `TD_STATUS` alone first. That short read takes the report, so the 7RM4A reports touches too ([E0894](../../docs/evidence/0894-ilce-7rm4a-113-filmsimulations-target-profile.md)). On every body Sony's `Touch Operation` must be On; the packaged backups ship it Off. The side buttons drive the emulated ADC ladders, GPIO lines or
 sub-micro link. Hover over the control wheel and scroll to rotate it, or
 use `[` and `]`. Wheel turns and AF/MF–AEL selector toggles are immediate
 edges; MENU, directional presses and the AF/MF–AEL button still use a hold
@@ -136,6 +136,15 @@ Auto Power Save. `SHUTTER_EDGE_IRQ=1` opts in to latching just S1/S2
 in the virtual GIC. This avoids missed short pulses without making the
 pulses longer or changing the other controls. It is an emulated boot
 policy, not a measurement of the physical camera's GPIO circuitry.
+The `ilce_7c` recipe enables shutter IRQ latching at cold boot. Use
+`SHUTTER_EDGE_IRQ=0` to replay the unlatched control.
+On the A7C the panel's **Full press shutter** sends an ordered `s`, `spc`
+chord. QEMU spaces the two contacts by 600 ms of virtual time and releases
+S2 before S1. For an immediate JPEG, select **Single Shooting** and wait for
+the remaining-shot count before pressing. See the [closed-card replay](../../docs/evidence/0892-ilce-7c-203-self-timer-and-media-output.md#immediate-single-shooting).
+The A7C panel can save and restore a shooting session with the card attached.
+With the updated QEMU, cold boot once and save a new eMMC/SD snapshot pair.
+Reopen the pair in a new process and leave the same virtual SD attached for shooting. See the [snapshot capture checks](../../docs/evidence/0892-ilce-7c-203-self-timer-and-media-output.md#single-shooting-after-snapshot-restore).
 The latched **Power** lever changes the native sub-micro
 input, but automatic settings commit is not proven. See the [explicit
 native save and restart](../../docs/evidence/0652-qemu-a6400-late-black-screen-scanout-capture.md#follow-up-settings-survive-an-explicit-native-commit-2026-11-19)
