@@ -221,24 +221,20 @@ STATUS_SNAPSHOT = StatusSnapshot(
     schema_version=1,
     as_of="2026-12-11",
     latest=EvidenceRef(
-        evidence_id="E9889",
-        path="docs/evidence/9889-libmpr-retained-media-evidence-accounting.md",
+        evidence_id="E9890",
+        path="docs/evidence/9890-libmpr-retained-avc-count-and-media-timelines.md",
         date="2026-12-11",
-        title="Retained libmpr media evidence accounting",
+        title="Retained AVC sizing and MP4 timelines",
         demonstrated=(
-            "ILCE-6700 AP/CP co-sim and static decodes (E9767-E9772), cold run e9772-c1 to epoch 38000 with the models default on. "
-            "The AP starts the rec-still transition and the CP answers command 0x409D once the camera V event is modelled (cp-camv-sync, E9767). "
-            "Capcon request 0x3003 fails on six Backup items absent from map A; the camera's own values are added as overlay ms-lg (E9768). "
-            "The MTG clock change is scheduled once the reference V interrupts INTID 0xCA/0xCD are modelled (cp-mtg-ref-tick, E9770). "
-            "SYS_EVENT op 3 is sent by av-cam on the AP from its camera V interrupt (sysv-camv-irq, E9771); the time-stamp exchange runs. "
-            "Mode-sequencer module 3 answers command 0x23 only when the lens interface is idle; with the lens GPIO Backup items and the cp-lens-detect-open line model, LIF leaves state 0xF1 (E9772)."
+            "Accounts for one original avcC sizing dependency from retained E9826 results: the branchless M9R row 0x00859060 reads the 32-bit SPS/PPS count at vector +4, stores it through the output pointer and returns zero; both direct call sites obtain the counts before the length loops and the retained E9826 size and byte checks cover the count pairs 0/0, 1/1, 2/2 and 1/2. "
+            "The row moves from DECOMPILED to SPEC_READY. A host audit reconciles the sample tables and edit lists of 21 retained stock XAVC S clips: all agree on 1920 x 1080 H.264 with a 60,000-tick clock and 1,001 ticks per sample, reconstructed extents lie within mdat and match the demuxer packet positions, the stss list matches keyframe flags, and the legacy-generated.mp4 fixture shares one SHA-256 with both exported MAH00001.MP4 copies."
         ),
         boundary=(
-            "Offline QEMU co-sim and static decodes; no camera, USB, SD or /dev/mem access. Live view is not reached: the lens interface parks in sub-state 0x13 because word 0x194FD18 stays 0xB instead of 8 (F31-H18, open). "
-            "The model frequencies rest on one contract each (cp-camv-sync at 27 MHz vs E9648 at 54 MHz is open); the Backup bytes are a derived input and are not published. "
-            "Fenced probes are sufficiency claims only, never evidence."
+            "Static decoding of the retained ILCE-6400 v2.00 libmpr.so and host-side media inspection; no camera, USB, SD or /dev/mem access and no QEMU run. "
+            "The two host comparisons carry zero maturity credit; native generation of legacy MP4 and file-facing IFO behavior still require original ownership evidence. "
+            "The neighboring lookup miss and out-of-range returns and the vector-append capacity-growth and error branches are untested."
         ),
-        tier="OFFLINE QEMU + STATIC ANALYSIS (TECHNICAL CONTRACT)",
+        tier="OFFLINE STATIC ANALYSIS",
     ),
     headline="ILCE-6700 kernel boot & partitions | ILCE-6400A SD boot & 10 mods | ILCE-6100 MLCR & Film Sims",
     cards=(
