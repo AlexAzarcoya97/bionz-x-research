@@ -19620,8 +19620,8 @@
   "functions": {
     "total": 34848,
     "unmapped": 0,
-    "located": 3322,
-    "decompiled": 30254,
+    "located": 3319,
+    "decompiled": 30257,
     "spec_ready": 1272,
     "sample_entries": [
       {
@@ -19726,6 +19726,9 @@
       }
     ],
     "states": {
+      "0x00837bc4": {"state": "DECOMPILED", "evidence": ["E2961"]},
+      "0x00838fd8": {"state": "DECOMPILED", "evidence": ["E2961"]},
+      "0x00839068": {"state": "DECOMPILED", "evidence": ["E2961"]},
       "0x007bba64": {
         "state": "SPEC_READY",
         "evidence": [
