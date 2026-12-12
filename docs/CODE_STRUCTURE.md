@@ -79,7 +79,7 @@ Git-ignored data per the `.stignore` whitelist. See `docs/HOST_SWITCHING.md`.
 
 ## 4. Documentation system (the mass research corpus)
 
-`docs/` alone holds ~3,150 Markdown files, ~2,900 of them under `docs/evidence/` (live count at PR refresh).
+`docs/` alone holds 3,148 Markdown files, 2,900 of them under `docs/evidence/` (live count at PR refresh).
 Because older evidence records are **never rewritten in place** when later disproven,
 always follow this **mandatory lookup sequence** before acting on any research claim:
 
@@ -99,9 +99,9 @@ Never act on a claim the map marks `retracted` or `refuted`.
 
 ### 4.1 `docs/evidence/` - one record per claim
 
-Measured at indexing time: **2,547 Markdown files** (**2,511 numbered records** at the top
-level plus 67 files in subdirectories). Numeric IDs run `0001`-`9571`; there are **2,405
-distinct IDs**, **101 IDs shared by 2-3 records**.
+Measured at PR refresh: **2,900 Markdown files** (**2,867 numbered records** at the top
+level plus 33 files in subdirectories). Numeric IDs run `0001`-`9890`; there are **2,722
+distinct IDs**, **133 IDs shared by 2-4 records**.
 
 - Naming: `<ID>-<kebab-case-slug>.md`, e.g.
   `0657-unicorn-l3-allocator-gles-init-and-sugilite-gpu.md`.
@@ -116,18 +116,19 @@ distinct IDs**, **101 IDs shared by 2-3 records**.
 
   | Band | Records | Dominant topics |
   | --- | ---: | --- |
-  | `0000-0999` | 925 | Platform/userspace bring-up, QEMU, kernel, USB, menu, mods, Tier-1 consolidations (`0861`-`0887`) |
+  | `0000-0999` | 962 | Platform/userspace bring-up, QEMU, kernel, USB, menu, mods, Tier-1 consolidations (`0861`-`0887`) |
   | `1000-1999` | 217 | av-cam.bin analysis |
-  | `2000-2999` | 695 | av-cam.bin deep function contracts; libmpr/libObj/IDT/DMM slices (`2756`-`2880`) |
+  | `2000-2999` | 809 | av-cam.bin deep function contracts; libmpr/libObj/IDT/DMM slices (`2756`-`2880`) |
   | `3000-3999` | 29 | av-cam shard batches |
   | `4000-4999` | 57 | av-cam shard batches |
   | `5000-5999` | 21 | av-cam shard batches |
   | `6000-6999` | 30 | av-cam replay batches |
-  | `7000-7999` | 55 | av-cam call-DAG / linked-function batches (`7055`-`7058`) |
-  | `8000-8999` | 126 | DFE output path (`81xx`), libObj shards (`85xx`) |
-  | `9000-9999` | 356 | ILCE-6100 (`91xx`), ILCE-6700 AP/CP (`92xx-9567`), Tier-1/libmpr (`9566`-`9571`) |
+  | `7000-7999` | 57 | av-cam call-DAG / linked-function batches (`7055`-`7058`) |
+  | `8000-8999` | 131 | DFE output path (`81xx`), libObj shards (`85xx`) |
+  | `9000-9999` | 554 | ILCE-6100 (`91xx`), ILCE-6700 AP/CP (`92xx-98xx`), Tier-1/libmpr (`9566`+) |
 
 - Subdirectories:
+  - `0904-filmsim-hardware/` - FilmSimulations hardware-run receipts.
   - `cross_model/` - cross-body tables: `platform.tsv`, `command-delta.tsv`,
     `prediction-scores.tsv`, `ipc-edges-a6400-e0663.tsv`, `aes-key-blocks.tsv`,
     `uvc-modules.tsv`, `patch-notes.json`, ScalarWebAPI transcripts/session.
@@ -213,11 +214,11 @@ the full record index. The **31** area pages at indexing time:
 | `viewunified2` | `viewUnified2.so` (`ILCE-6400` 2.00) unified view/aspect/playback library (`#viewunified2`) |
 | `a6700-cp` | `cpapp-b.bin` (`ILCE-6700` CP) static census |
 
-Measured across those 31 sources at indexing time: **2,680 record specs, 392 entities,
-3,239 claims, 87 frontiers, 85 hazards, 2 drift entries**. Claims concentrate in
-`qemu-a6400` (1,089), `imaging-pipeline` (741), `qemu-a6700` (507), `l3-userspace`
-(164), `mods` (78), `usb-ep0` (70), `hardware-live` (66), `l2-kernel-boot` (57),
-`dmm-idt` (44), `libmpr` (41) and `vcdcodec` (41). The committed `OVERVIEW.md` reflects
+Measured across those 31 sources at PR refresh: **2,998 record specs, 399 entities,
+3,729 claims, 90 frontiers, 87 hazards, 1 drift entry**. Claims concentrate in
+`qemu-a6400` (1,091), `qemu-a6700` (751), `imaging-pipeline` (750), `libmpr` (204),
+`l3-userspace` (170), `mods` (89), `dmm-idt` (79), `usb-ep0` (70), `hardware-live` (68),
+`l2-kernel-boot` (57) and `vcdcodec` (41). The committed `OVERVIEW.md` reflects
 an older 15-area snapshot while `index.json` and `sources/` carry all 31 areas.
 
 ### 4.3 Per-image research maps (large static-analysis programs)
@@ -228,14 +229,14 @@ progress dashboards and JSONL ledgers. The generated SQLite databases live under
 
 | Subject | Hub doc | Data / ledgers | Tool prefix | Test prefix |
 | --- | --- | --- | --- | --- |
-| `av-cam.bin` (ILCE-6400) | `docs/AVCAM_RESEARCH_MAP.md` | `docs/avcam-map/` (10 shards, 201 JSONL) | `avcam_` | `test_avcam_` |
+| `av-cam.bin` (ILCE-6400) | `docs/AVCAM_RESEARCH_MAP.md` | `docs/avcam-map/` (10 shards, 202 JSONL) | `avcam_` | `test_avcam_` |
 | `av-cam.bin` (ILCE-7M3 4.04) | - (progress files in dir) | `docs/avcam-map-a7m3/` (10 shards, 3 JSONL) | `avcam_a7m3_` | `test_avcam_a7m3_` |
 | DFE output path | `docs/DFEOUT_RESEARCH_MAP.md` | `docs/dfeout-map/` (9 shards, 1 JSONL) | `dfeout_` | `test_dfeout_` |
 | `vcd_firmware.bin` (`#vcdcodec`) | `docs/VCDCODEC_RESEARCH_MAP.md` | `docs/vcdcodec-map/` (9 shards, 1 JSONL) | `vcdcodec_` | `test_vcdcodec_` |
 | `SPICA` / `CCNR` (`#spica`) | `docs/SPICA_RESEARCH_MAP.md` | `docs/spica-map/` (7 shards) | `spica_` | `test_spica_` |
 | `IDT_CAM` & `DMM` (`#dmm-ko`/`#idtdmm`) | `docs/IDTDMM_RESEARCH_MAP.md` | `docs/idtdmm-map/` (7 shards) | `idtdmm_`, `dmm_`, `idt_` | `test_idtdmm_`, `test_dmm_`, `test_idt_` |
 | `.uxc`/`.uxd` scenes (`#uxcscn`) | `docs/UXCSCN_RESEARCH_MAP.md` | `docs/uxcscn-map/` (7 shards) | `uxcscn_` | `test_uxcscn_` |
-| `libmpr.so` (`#libmpr`) | `docs/LIBMPR_RESEARCH_MAP.md` | `docs/libmpr-map/` (10 shards, 16 JSONL) | `libmpr_` | `test_libmpr_` |
+| `libmpr.so` (`#libmpr`) | `docs/LIBMPR_RESEARCH_MAP.md` | `docs/libmpr-map/` (10 shards, 75 JSONL) | `libmpr_` | `test_libmpr_` |
 | `libObj.so` (`#libobj`) | `docs/LIBOBJ_RESEARCH_MAP.md` | `docs/libobj-map/` (10 shards, 70 JSONL) | `libobj_` | `test_libobj_` |
 | `viewUnified2.so` (`#viewunified2`) | `docs/VIEWUNIFIED2_RESEARCH_MAP.md` | `docs/viewunified2-map/` (10 shards, 1 JSONL) | `viewunified2_` | `test_viewunified2_` |
 | ILCE-6700 CP (`cpapp-b.bin`) | `docs/A6700_CP_RESEARCH_MAP.md` | `docs/a6700-cp/cp-map/` (13 domain shards, contracts) | `cpmap_`, `a6700_` | `test_cpmap_`, `test_a6700_` |
@@ -249,8 +250,8 @@ Cross-track planning, strict-bar calibration, and delivery ledgers: `docs/mass_r
 Inside each data dir: `shards/` (one editable JSON per analysis shard),
 `denominators.json`, `*_progress.json` + `*_progress.md` (fail-closed dashboards),
 and per-topic `*.jsonl` ledgers (function specs, site ledgers, consumers, MIPS/Unicorn replays).
-Across the 11 map dirs there are **293 JSONL ledgers** (concentrated in `docs/avcam-map/` `201`,
-`docs/libobj-map/` `70`, `docs/libmpr-map/` `16`, `docs/avcam-map-a7m3/` `3`, and 1 each in
+Across the 11 map dirs there are **353 JSONL ledgers** (concentrated in `docs/avcam-map/` `202`,
+`docs/libmpr-map/` `75`, `docs/libobj-map/` `70`, `docs/avcam-map-a7m3/` `3`, and 1 each in
 `dfeout-map`, `vcdcodec-map`, `viewunified2-map`). The `denominators.json` +
 `*_progress.json` pair is the dashboard input; the JSONL files are the auditable detail.
 Shard prefixes encode the subject: `S*` (`av-cam`), `O*` (`DFE` & `libObj`), `C*` (`vcdcodec`),
@@ -295,7 +296,7 @@ models, tools, or camera mods, enforce four translation rules:
 
 ### 4.4 ILCE-6700 (BIONZ XR, `sony-a6700`) hub
 
-`docs/a6700-cp/` is self-contained (41 Markdown files, 73 files total):
+`docs/a6700-cp/` is self-contained (46 Markdown files, 81 files total):
 
 | File | Purpose |
 | --- | --- |
@@ -383,7 +384,7 @@ module imported by 100+ modules; keep it there.
 Run first-party tools as modules from the repository root:
 `python -m tools.research.<tool>`.
 
-### 6.1 `tools/research/` (~645 Python modules / 663 entries)
+### 6.1 `tools/research/` (742 Python modules / 762 entries)
 
 One-purpose research, analysis, probe and replay modules. Family prefixes:
 
@@ -533,8 +534,8 @@ Preserved prototypes and probes; nothing here is needed to install mods.
 
 ## 11. Tests: `tests/`
 
-- Flat `tests/test_*.py` (`679` top-level `test_*.py` files / `687` directory entries,
-  `707` `TestCase` modules discovered across subdirectories via `ci_check`
+- Flat `tests/test_*.py` (`740` top-level `test_*.py` files / `749` directory entries,
+  `772` `TestCase` modules discovered across subdirectories via `ci_check`
   `test_discovery_guard`) mirroring tool/module names:
   `tools/research/avcam_image.py` -> `tests/test_avcam_image.py` (incl. `test_vcdcodec_*`,
   `test_spica_*`, `test_idtdmm_*`, `test_dmm_*`, `test_idt_*`, `test_uxcscn_*`,
@@ -555,7 +556,7 @@ Preserved prototypes and probes; nothing here is needed to install mods.
 
 | Pattern | Meaning |
 | --- | --- |
-| `E####` (E0001-E9571) | Evidence record ID. Not globally unique (`101` shared IDs) - qualify with a filename fragment. |
+| `E####` (E0001-E9890) | Evidence record ID. Not globally unique (`133` shared IDs) - qualify with a filename fragment. |
 | `C###` | Claim ID across all 31 knowledge-map TOML areas (e.g. `[platform-multidevice] C16`, `[qemu-a6400] C935`) and ILCE-6700 evidence. |
 | `U-01`..`U-14` | Tier-1 backlog outcome rows in `docs/map/coverage.toml` (`delivered` / `partial` / `untouched` / `blocked`). |
 | `S*`/`O*`/`C*`/`P*`/`D*`/`X*`/`M*`/`V*` | Per-image research-map shard prefixes (`av-cam`, `DFE`/`libObj`, `vcdcodec`, `spica`, `dmm-idt`, `uxcscn`, `libmpr`, `viewUnified2`). |
