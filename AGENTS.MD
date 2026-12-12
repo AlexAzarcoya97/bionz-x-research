@@ -39,7 +39,7 @@ See [docs/INDEX.md](docs/INDEX.md) and [docs/CURRENT_STATE.md](docs/CURRENT_STAT
 
 ## 5. Implementation, verification, and research tooling
 
-- **Map first:** before reading evidence on a subject, run `python -m tools.research.knowledge_map query <term>` and read [docs/map/](docs/map/README.md). Open only cited evidence; never act on retracted/refuted claims. Update `docs/map/sources/<area>.toml` and run `build` in the same change (`check` runs in CI).
+- **Map first:** before reading evidence on a subject, run `python -m tools.research.knowledge_map query <term>` and read [docs/map/](docs/map/README.md). Open only cited evidence; never act on retracted/refuted claims. Update `docs/map/sources/<area>.toml` and run `build` in the same change (`check` runs in CI). New ids only from `knowledge_map next-ids`.
 - Before deriving a new contract or repeating research, consult [docs/RELATED_REPOSITORIES.md](docs/RELATED_REPOSITORIES.md) for relevant upstream work. Pin useful findings to exact commits and identity-matched evidence; upstream claims are leads, not verified local contracts or authorization to run tools.
 - Use small components and shared path/memory rules (`project_paths.py`). Prefer `rg`, constructed fixtures, and focused ABI/state/error/provenance/ARM checks. Generated fixtures belong under `artifacts/tests/`.
 - Pass the repository root URI as `workspaceRoot` to Pylance MCP tools (find it with `pylanceWorkspaceRoots`; [troubleshooting](CONTRIBUTING.MD#pylance-mcp)).
