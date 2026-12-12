@@ -4683,7 +4683,8 @@
         "MPR201",
         "MPR202",
         "MPR203",
-        "MPR204"
+        "MPR204",
+        "MPR205"
       ],
       "inactive_claims": [
         "MPR38",
@@ -40130,6 +40131,15 @@
         "status": "verified-offline"
       }
     ],
+    "E2958": [
+      {
+        "area": "libmpr",
+        "kind": "claim",
+        "id": "MPR205",
+        "file": "2958-clip-name-construction-number-decoding.md",
+        "status": "verified-offline"
+      }
+    ],
     "E3000": [
       {
         "area": "qemu-a6400",
@@ -68114,6 +68124,9 @@
       "libmpr"
     ],
     "2957-folder-creation-date-lookups.md": [
+      "libmpr"
+    ],
+    "2958-clip-name-construction-number-decoding.md": [
       "libmpr"
     ],
     "3000-avcam-dma-coherency-abi-closure.md": [
