@@ -5,6 +5,8 @@ CXD90045. This receipt summarizes contributor-local reverse engineering and
 camera runs. It does not claim an upstream implementation or a safe,
 reproducible camera modification.
 
+Reviewable source snapshot: [ZV-E10 USB 3 RAW research code](../../../research/external/zve10_raw_usb3/README.md).
+
 ## Findings
 
 ### USB transport
