@@ -26,7 +26,7 @@ Every code path, emulator contract, and mod build traces back to dated evidence 
 
 | Order | File | Why |
 | --- | --- | --- |
-| 1 | `AGENTS.MD` | Agent rules: scope, hardware safety authorizations, evidence invariants, required workflows. Uppercase `.MD` on disk (docs often write `AGENTS.md`). |
+| 1 | `AGENTS.md` | Agent rules: scope, hardware safety authorizations, evidence invariants, required workflows. |
 | 2 | `docs/INDEX.md` | Canonical human documentation index, grouped by topic. |
 | 3 | `docs/CURRENT_STATE.md` | Current checkpoint per workstream with the latest E-IDs. |
 | 4 | `docs/map/README.md` | How the subject knowledge map works. Query it before reading evidence. |
@@ -565,7 +565,7 @@ Preserved prototypes and probes; nothing here is needed to install mods.
 | `verified-physical`, `verified-offline`, `inference`, `open`, `refuted`, `retracted` | Knowledge-map claim statuses. |
 | `--qemu-peripherals`, `cp-mtg-recv-tick`, `ap-keys`, `pcie-link-gen3`, `dfe-sensor=on` | Opt-in emulator features (default off unless documented). |
 | `054C:0322`, `054C:0CAA` | Sony USB vendor/product IDs discussed in USB work. |
-| `.MD` | Instruction/contributor files are uppercase on disk: `AGENTS.MD`, `CONTRIBUTING.MD`. |
+| `.md` | Instruction/contributor files are lowercase on disk: `AGENTS.md`, `CONTRIBUTING.md`. |
 
 ---
 
@@ -641,7 +641,7 @@ Rules that save time here:
 | Test standards | `tests/README.md`, `docs/TESTING_STANDARD.md`, `docs/VALIDATION.md`. |
 | Related upstream work | `docs/RELATED_REPOSITORIES.md`. |
 | Host setup / cross-machine | `docs/HOST_SWITCHING.md`, `scripts/bootstrap.ps1`/`.sh`, `project_paths.py`. |
-| Safe camera access | `AGENTS.MD` §2, `tools/devmem_policy.py`, `docs/NATIVE_USB_DEBUGGER.md`. |
+| Safe camera access | `AGENTS.md` §2, `tools/devmem_policy.py`, `docs/NATIVE_USB_DEBUGGER.md`. |
 
 ---
 
