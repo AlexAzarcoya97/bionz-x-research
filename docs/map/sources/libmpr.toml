@@ -10,6 +10,7 @@ The ILCE-6400 firmware 2.00 libmpr.so shared library as a subject: its build ide
 evidence_span = "see record index"
 reviewed = "2026-12-11"
 records = [
+  "E2964",
   "E2941",
   "E2942",
   "E2944",
@@ -1948,3 +1949,10 @@ entities = ["libmpr.so"]
 status = "verified-offline"
 text = "The MP4 and XAVC creation-date wrappers call 0x848de4 and 0x6c81a8 with entry ID words +4 and +16 and a result record at entry SP minus 44. DCF first selects the entry using 0x464488, with a zero second argument and the same two ID words. After successful selection it calls 0x4695c8 with a result record at entry SP minus 56."
 evidence = ["E2957"]
+
+[[claim]]
+id = "MPR211"
+entities = ["libmpr.so"]
+status = "verified-offline"
+text = "The next-name setter and notification call separate functions on the subobject at manager +0x20. The setter calls 0x7c6ce4 with the clip name and two more pointers. On the replayed successful setup path it discards that operation's return and calls 0x799854 with (manager, 0). The notification calls 0x7c71c0 with the name and selects its success or error branch from the operation result."
+evidence = ["E2964"]
