@@ -18,7 +18,7 @@ Build an evidence-backed, multi-device Sony BIONZ X (`CXD90045`) environment in 
 
 ## 3. Current technical checkpoint
 
-See [docs/INDEX.md](docs/INDEX.md) and [docs/CURRENT_STATE.md](docs/CURRENT_STATE.md) for the full map. Workstreams:
+See [docs/CODE_STRUCTURE.md](docs/CODE_STRUCTURE.md), [docs/INDEX.md](docs/INDEX.md), and [docs/CURRENT_STATE.md](docs/CURRENT_STATE.md). Workstreams:
 - **L2 Kernel Boot (`UnicornMachine`):** `E0653`, `E0656`, `E0676`, `E0677` — `nflasha1` completes post-`uname` child/COW roundtrips and D16 `AT_HWCAP` parity; captured `nflasha3` main firmware boots stock `/sbin/init` (9 mounts, 39 `.ko`), `LIRO` `entry_main`, `im.elf` `DMP_2D_Initialize : 0`, and `/bin/ash`. `--qemu-peripherals` adds QEMU SYSV/VPH frame clock, evsel `ext-vd`, SIO ch-3 start/done, GPIO port-1 input `0x32`, ADC done (released-key `0x3FF`). Single-core (`cpu 1..3 offline`); no Unicorn GUI frame; `ObjMic` replay open.
 <!-- generated:a6700-checkpoint -->
 - **ILCE-6700 AP/CP QEMU (`sony-a6700`, separate from L2):** `E9201–E9883`. Frontier F29: The parked 0x0119 DevPanel entry is released only by a tag-2 walk, which runs only while the CP firmware flag [[fb+4]+0x30] is zero. That flag is zeroed by an owner mismatch whose source word is the MTG channel-2 counter 0xF5411484 (VFC2, VPH_PNL frames). The counter model that E9643 named is now the opt-in model cp-vph-pnl-frame (E9644, default off); in run e9644-m2 the AP leaves AWAIT<1>. Resolved for that blocker only; the input-15 wiring stays open (F29-H5). F26 needs go-ahead. Hub: [FINDINGS](docs/a6700-cp/FINDINGS.md); handoff [NEXT_SESSION](docs/a6700-cp/NEXT_SESSION.md). Machine code is in the `emulators` checkout (`AlphaPrism-dev/emulators`) per [the split](docs/A6700_SESSION_SETUP.md#0-repository-layout-split-of-2026-12-09); its rules: `emulators/qemu-a6700/AGENTS.md`.
@@ -42,6 +42,7 @@ See [docs/INDEX.md](docs/INDEX.md) and [docs/CURRENT_STATE.md](docs/CURRENT_STAT
 
 ## 5. Implementation, verification, and research tooling
 
+- **Structure & index first:** always read [docs/CODE_STRUCTURE.md](docs/CODE_STRUCTURE.md) and [docs/INDEX.md](docs/INDEX.md) before making changes, and update both whenever a change is ready to commit and push.
 - **Map first:** before reading evidence on a subject, run `python -m tools.research.knowledge_map query <term>` and read [docs/map/](docs/map/README.md). Open only cited evidence; never act on retracted/refuted claims. Update `docs/map/sources/<area>.toml` and run `build` in the same change (`check` runs in CI). New ids only from `knowledge_map next-ids`.
 - Before deriving a new contract or repeating research, consult [docs/RELATED_REPOSITORIES.md](docs/RELATED_REPOSITORIES.md) for relevant upstream work. Pin useful findings to exact commits and identity-matched evidence; upstream claims are leads, not verified local contracts or authorization to run tools.
 - Use small components and shared path/memory rules (`project_paths.py`). Prefer `rg`, constructed fixtures, and focused ABI/state/error/provenance/ARM checks. Generated fixtures belong under `artifacts/tests/`.
@@ -54,7 +55,7 @@ See [docs/INDEX.md](docs/INDEX.md) and [docs/CURRENT_STATE.md](docs/CURRENT_STAT
 ```
 
 - Run focused checks during work, the full suite after substantive code changes, and real-firmware replays when their path changes. Preserve reports under new output directories. Boundary exits (including the `files` probe's expected exit 2) are not regressions.
-- **Standard QEMU/RE workflow ([docs/TCG_TRACE_WORKFLOW.md](docs/TCG_TRACE_WORKFLOW.md)):** Reuse saved `savevm` snapshots (`tools.research.qemu_snapshot`, `warm.py`) + the parameterized QEMU v7 TCG observer (`tools.research.qemu_tcg_trace`) + SQLite/WSL2 Ghidra index (`tools.research.symbol_index`) + fail-closed 13-body scanner (`tools.research.signature_scanner`) instead of iterative cold-boot probing or throwaway trace plugins.
+- **QEMU/RE workflow ([docs/TCG_TRACE_WORKFLOW.md](docs/TCG_TRACE_WORKFLOW.md)):** Reuse `savevm` snapshots (`qemu_snapshot`, `warm.py`), `qemu_tcg_trace`, `symbol_index`, and 13-body `signature_scanner` instead of cold-boot probes.
 - **Cross-machine checkout ([docs/HOST_SWITCHING.md](docs/HOST_SWITCHING.md)):** macOS/Windows/WSL: Git carries tracked files; Syncthing carries git-ignored data (`.stignore`). Run `scripts/bootstrap.sh`/`.ps1`, `host_check`, `a6700_env`; `venv/`, `.mcp.json`, `artifacts/.host-state/` stay local. Stop QEMU/Ghidra, commit+push (`git add -N <new files>` before `git commit -o <own files>`), wait for Syncthing, `git pull`.
 - For substantial ARM/Thumb analysis, prefer the Ghidra MCP servers (`python -m tools.research.ghidra_mcp status --all`), the strmaps and `tools.research.symbol_index`; reuse only identity-matched evidence. Read [docs/DEPENDENCY_WORKFLOW.md](docs/DEPENDENCY_WORKFLOW.md) before following call chains.
 - References: [CONTRIBUTING.MD](CONTRIBUTING.MD) (including the standard batch PR integration workflow), [docs/LIVE_CAMERA_EMULATOR_WORKFLOW.md](docs/LIVE_CAMERA_EMULATOR_WORKFLOW.md), [docs/ADDING_A_BIONZX_CAMERA.md](docs/ADDING_A_BIONZX_CAMERA.md).
