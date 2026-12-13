@@ -45,8 +45,8 @@ ALLOWED_ROOT_FILES = (
     ".gitignore",
     ".mcp.json.example",
     ".stignore",
-    "AGENTS.MD",
-    "CONTRIBUTING.MD",
+    "AGENTS.md",
+    "CONTRIBUTING.md",
     "LICENSE",
     "README.md",
     "project_paths.py",
@@ -94,9 +94,14 @@ class TestRootDirectory(unittest.TestCase):
         self.assertTrue((ROOT / "project_paths.py").is_file())
 
     def test_standard_project_files_exist(self):
-        for name in ("README.md", "LICENSE", "CONTRIBUTING.MD", "AGENTS.MD", "pyproject.toml",
+        for name in ("README.md", "LICENSE", "CONTRIBUTING.md", "AGENTS.md", "pyproject.toml",
                      "requirements.txt", ".gitignore"):
             self.assertTrue((ROOT / name).is_file(), f"missing standard root file: {name}")
+        for exact in ("AGENTS.md", "CONTRIBUTING.md"):
+            self.assertTrue(
+                self._tracked_under(exact),
+                f"{exact} must be tracked with exact lowercase .md extension",
+            )
 
     def test_core_directories_exist(self):
         for name in TOP_LEVEL_DIRECTORIES:
