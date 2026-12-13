@@ -203,4 +203,3 @@ for i,case in enumerate(["ok"]*11+["missing","rejected","timeout","release_error
     elif i>=10:
         assert call("mwf_pool_detach",session,writer,slot)==0
     print(case,"passed",list(map(hex,trace)))
-

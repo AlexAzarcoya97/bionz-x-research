@@ -95,4 +95,3 @@ if __name__ == "__main__":
     assert event("detach",w.writer)==0
     print("Core callback attach, busy, late completion and detach passed")
     print("11 independent registration handoffs passed, one unregistered input skipped")
-

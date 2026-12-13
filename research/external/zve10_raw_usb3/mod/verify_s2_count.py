@@ -112,4 +112,3 @@ if __name__ == '__main__':
         for remaining in range(min(count, 2)+1):
             trial(count, remaining)
     trial(1,0,1)
-

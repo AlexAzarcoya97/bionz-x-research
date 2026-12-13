@@ -65,4 +65,3 @@ if __name__ == '__main__':
     memory()
     pseudo(4)
     pseudo(0x10)
-

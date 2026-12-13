@@ -25,4 +25,3 @@ recorder_after_register:
 .balign 4
 resume_success: .word RECORDER_SUCCESS
 resume_error: .word RECORDER_ERROR
-

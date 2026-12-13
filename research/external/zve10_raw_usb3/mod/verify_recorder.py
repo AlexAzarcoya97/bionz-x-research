@@ -193,4 +193,3 @@ assert not fixture.messages and not fixture.params
 recorder(0,0x4000)
 assert fixture.trace==[0x1009,0x100b]
 print("Packed hook, displaced instructions, worker drain and byte-exact ARW passed")
-

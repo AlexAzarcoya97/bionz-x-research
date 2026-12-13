@@ -134,4 +134,3 @@ if __name__ == '__main__':
     for policy in range(4):
         burst(cmd,policy,1,110)
         burst(cmd,policy,110,1)
-

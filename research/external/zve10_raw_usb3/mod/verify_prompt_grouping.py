@@ -191,4 +191,3 @@ if __name__=='__main__':
         notify(0x101f)
     assert not sends
     print('Ten entries against a count of eleven produced no group end')
-

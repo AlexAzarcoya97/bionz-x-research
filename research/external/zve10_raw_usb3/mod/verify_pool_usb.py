@@ -199,4 +199,3 @@ if __name__ == "__main__":
                 assert present and u.mem_read(cell+0x16a,1)==b"\x01"
         print(kind,trial+1,"trials, retained after test:",present)
     print("110 modeled recorder completions retired the matching wait entry and woke both synthetic waiters")
-

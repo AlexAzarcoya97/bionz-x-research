@@ -122,4 +122,3 @@ if __name__=='__main__':
         trial(kind)
     for case in ('ok','timeout','wrong','offline'):
         trial(0,case)
-

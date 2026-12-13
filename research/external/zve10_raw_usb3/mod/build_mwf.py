@@ -42,4 +42,3 @@ def build(out, smod=False, trace_usb=False):
 
 if __name__=="__main__":
     build(root/".local/out/zve10-mods/raw_arw_usb3/mwf")
-
