@@ -219,22 +219,22 @@ class StatusSnapshot:
 
 STATUS_SNAPSHOT = StatusSnapshot(
     schema_version=1,
-    as_of="2026-12-11",
+    as_of="2026-12-13",
     latest=EvidenceRef(
-        evidence_id="E9890",
-        path="docs/evidence/9890-libmpr-retained-avc-count-and-media-timelines.md",
-        date="2026-12-11",
-        title="Retained AVC sizing and MP4 timelines",
+        evidence_id="E3500001",
+        path="docs/evidence/3500001-uxcscn-x2c-movie-rec-display-scene-records.md",
+        date="2026-12-13",
+        title="Five X2C recording-display scene record locations",
         demonstrated=(
-            "Accounts for one original avcC sizing dependency from retained E9826 results: the branchless M9R row 0x00859060 reads the 32-bit SPS/PPS count at vector +4, stores it through the output pointer and returns zero; both direct call sites obtain the counts before the length loops and the retained E9826 size and byte checks cover the count pairs 0/0, 1/1, 2/2 and 1/2. "
-            "The row moves from DECOMPILED to SPEC_READY. A host audit reconciles the sample tables and edit lists of 21 retained stock XAVC S clips: all agree on 1920 x 1080 H.264 with a 60,000-tick clock and 1,001 ticks per sample, reconstructed extents lie within mdat and match the demuxer packet positions, the stss list matches keyframe flags, and the legacy-generated.mp4 fixture shares one SHA-256 with both exported MAH00001.MP4 copies."
+            "The original libObj.so mode-0 lookup at 0x0079d5a4, run in Unicorn on the unpacked ILCE-6400 2.00 containers, returns the expected record pointer for all 54 occupied slots, zero for 70 sparse slots and zero for five first out-of-range indices of viewStlrec.uxc, viewMoviePb.uxc, viewPictureProfile.uxc, viewCustomZebra.uxc and viewFocusMagnification.uxc (129 calls). "
+            "Every record carries the 64-byte scene header (res_id = 0x7e000000 | file_id << 13 | slot; words 2, 9, 0x38 at +0x0c, +0x14, +0x1c). "
+            "Static disassembly decodes ViewStlrecToInstance (viewUnified2.so 0x0019e1cc) and its constructor 0x00171ad0. The five X2C containers move from UNMAPPED to LOCATED."
         ),
         boundary=(
-            "Static decoding of the retained ILCE-6400 v2.00 libmpr.so and host-side media inspection; no camera, USB, SD or /dev/mem access and no QEMU run. "
-            "The two host comparisons carry zero maturity credit; native generation of legacy MP4 and file-facing IFO behavior still require original ownership evidence. "
-            "The neighboring lookup miss and out-of-range returns and the vector-append capacity-growth and error branches are untested."
+            "Offline original-code replay of one libObj.so function and static disassembly; no camera, USB, SD or /dev/mem access and no QEMU run. "
+            "The widget bytecode after each +0x38 body offset, the meaning of the +0x20 word, the consumers of four of the five containers and runtime scene-ID selection are not established."
         ),
-        tier="OFFLINE STATIC ANALYSIS",
+        tier="OFFLINE ORIGINAL-CODE REPLAY",
     ),
     headline="ILCE-6700 kernel boot & partitions | ILCE-6400A SD boot & 10 mods | ILCE-6100 MLCR & Film Sims",
     cards=(

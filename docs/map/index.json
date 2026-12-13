@@ -10632,7 +10632,8 @@
         "UXC02",
         "UXC06",
         "UXC07",
-        "UXC08"
+        "UXC08",
+        "C3500001"
       ],
       "inactive_claims": []
     },
@@ -10686,7 +10687,8 @@
         "UXC05",
         "UXC06",
         "UXC07",
-        "UXC08"
+        "UXC08",
+        "C3500001"
       ],
       "inactive_claims": []
     },
@@ -40932,6 +40934,15 @@
         "status": "verified-offline"
       }
     ],
+    "E3500001": [
+      {
+        "area": "uxcscn",
+        "kind": "claim",
+        "id": "C3500001",
+        "file": "3500001-uxcscn-x2c-movie-rec-display-scene-records.md",
+        "status": "verified-offline"
+      }
+    ],
     "E4000": [
       {
         "area": "qemu-a6400",
@@ -69506,6 +69517,9 @@
     ],
     "3113-avcam-9r-s1-band-v19-kolink-etmout-and-2pair-upgrades.md": [
       "qemu-a6400"
+    ],
+    "3500001-uxcscn-x2c-movie-rec-display-scene-records.md": [
+      "uxcscn"
     ],
     "4000-avcam-mmio-scanner-in-extent-deref-hardening.md": [
       "qemu-a6400"

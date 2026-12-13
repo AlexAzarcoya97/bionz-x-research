@@ -20,6 +20,7 @@ This page is the working map of the **228** `.uxc` / `.uxd` UI container files u
 - [E9572](evidence/9572-uxcscn-movie-scene-record-locations.md) — mode-0 scene record locations for movie focus magnification, exposure mode, and preview.
 
 - [E9573](evidence/9573-uxcscn-three-shard-mode0-lookup.md) — X1A wrapper control flow and original-code mode-0 lookup for X2B/X2C scenes.
+- [E3500001](evidence/3500001-uxcscn-x2c-movie-rec-display-scene-records.md) — original-code mode-0 lookup for five X2C recording-display scenes (`viewStlrec`, `viewMoviePb`, `viewPictureProfile`, `viewCustomZebra`, `viewFocusMagnification`) and `ViewStlrecToInstance`.
 
 ## 2. Commands
 
@@ -41,7 +42,7 @@ python -m unittest tests.test_uxcscn_phase0 -q
 
 - corpus: `ILCE-6400 2.00 nflasha15_unpacked/share/app` (228 `.uxc` files: 220 `uxc\x07` + 8 `uxd\x07`)
 - scope: 228 containers, 12 anchors
-- **overall maturity 10.52 %** over 240 tracked objects; states: UNMAPPED: 160, LOCATED: 65, DECOMPILED: 15, SPEC_READY: 0
+- **overall maturity 11.04 %** over 240 tracked objects; states: UNMAPPED: 155, LOCATED: 70, DECOMPILED: 15, SPEC_READY: 0
 
 | Shard | Phase | Owner | Containers | Anchors | UNMAPPED | LOCATED | DECOMPILED | SPEC_READY | Maturity |
 | --- | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -50,7 +51,7 @@ python -m unittest tests.test_uxcscn_phase0 -q
 | `X1C_image_icon_atlases` | 1 | unassigned | 8 | 0 | 0 | 8 | 0 | 0 | 25.00 % |
 | `X2A_root_power_boot_scenes` | 2 | unassigned | 24 | 0 | 22 | 1 | 1 | 0 | 3.54 % |
 | `X2B_menu_fn_caution_layouts` | 2 | unassigned | 21 | 0 | 13 | 7 | 1 | 0 | 11.19 % |
-| `X2C_shooting_rec_playback_scenes` | 2 | unassigned | 117 | 0 | 104 | 13 | 0 | 0 | 2.78 % |
+| `X2C_shooting_rec_playback_scenes` | 2 | unassigned | 117 | 0 | 99 | 18 | 0 | 0 | 3.85 % |
 | `X9R_residue` | 2 | unassigned | 21 | 0 | 21 | 0 | 0 | 0 | 0.00 % |
 
 ### `X1A_container_header_parser` - Container header/offset-table parser & WidgetLayouter anchors
