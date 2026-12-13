@@ -46,8 +46,9 @@ Following the 2026-12-09 `AlphaPrism-dev` split, do **not** commit downstream pr
 
 ## 4. Research Workflow and Verification
 
+- **Structure & index first:** Read [`docs/CODE_STRUCTURE.md`](docs/CODE_STRUCTURE.md) and [`docs/INDEX.md`](docs/INDEX.md) before making changes, and update both when ready to commit and push.
 - **Map first:** Before disassembling, grepping evidence, or probing hardware, run:
-  1. `python -m tools.research.knowledge_map query <address|symbol|E-ID|term>` and read [`docs/map/README.md`](docs/map/README.md). Update `docs/map/sources/<area>.toml` and run `knowledge_map build` when evidence changes.
+  1. `python -m tools.research.knowledge_map query <address|symbol|E-ID|term>` and read [`docs/map/README.md`](docs/map/README.md). Update `docs/map/sources/<area>.toml` and run `knowledge_map build` when evidence changes. New ids only from `knowledge_map next-ids`.
   2. Search tracked mass-research corpora (`docs/*-map*/`, `docs/phase2-deep/`) and local SQLite indexes (`artifacts/analysis/*-map*/*.sqlite`).
   3. Check [`docs/RELATED_REPOSITORIES.md`](docs/RELATED_REPOSITORIES.md) for upstream leads (treat as leads, not verified local contracts).
 - **Module invocation:** Always run first-party tools as modules from the repo root (`python -m tools.research.<tool>`), using shared path helpers in `project_paths.py`.
@@ -67,3 +68,9 @@ Following the 2026-12-09 `AlphaPrism-dev` split, do **not** commit downstream pr
 - **Specialized workflows:** [`docs/A6700_SESSION_SETUP.md`](docs/A6700_SESSION_SETUP.md) (and `emulators/qemu-a6700/AGENTS.md` in `AlphaPrism-dev/emulators`) · [`docs/TCG_TRACE_WORKFLOW.md`](docs/TCG_TRACE_WORKFLOW.md) · [`docs/LIVE_CAMERA_EMULATOR_WORKFLOW.md`](docs/LIVE_CAMERA_EMULATOR_WORKFLOW.md) · [`docs/HOST_SWITCHING.md`](docs/HOST_SWITCHING.md) · [`docs/ADDING_A_BIONZX_CAMERA.md`](docs/ADDING_A_BIONZX_CAMERA.md)
 - **Pylance MCP:** Pass the repo root URI from `pylanceWorkspaceRoots` as `workspaceRoot` ([`CONTRIBUTING.md#pylance-mcp`](CONTRIBUTING.md#pylance-mcp)).
 - **Historical agent logs:** Preserved verbatim in [`docs/archives/agent-notes-2026-11-13-e0210-to-e0476.md`](docs/archives/agent-notes-2026-11-13-e0210-to-e0476.md) and [`docs/archives/agent-notes-2026-11-09.md`](docs/archives/agent-notes-2026-11-09.md).
+
+## 6. Nested instruction files
+
+Each adds to this file for its subtree; this file wins on conflict.
+- [`docs/a6700-cp/AGENTS.md`](docs/a6700-cp/AGENTS.md): ILCE-6700 roles, loop and tools (probes are never evidence), session start.
+- [`tools/AGENTS.md`](tools/AGENTS.md): tool code.

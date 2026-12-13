@@ -3,6 +3,7 @@ import re
 import subprocess
 import unittest
 from pathlib import Path
+from tests.doc_pins import doc_pin  # doc/source-text pins run with PRISM_DOC_TESTS=1
 
 ROOT = Path(__file__).resolve().parents[1]
 AGENTS_MD = ROOT / "AGENTS.md"
@@ -50,6 +51,7 @@ class TestAgentsMdArchiveIntegrity(unittest.TestCase):
         self.assertIn("AlphaPrism-dev/.github/standards v1", text)
         self.assertIn("AlphaPrism-dev/workspace", text)
 
+    @doc_pin
     def test_archive_exists_and_preserves_all_historical_records(self):
         self.assertTrue(ARCHIVE_MD.is_file(), f"missing archive {ARCHIVE_MD}")
         archive_text = ARCHIVE_MD.read_text(encoding="utf-8")

@@ -52,6 +52,7 @@ Start with [docs/CONTRIBUTING_UVC_PTP.md](docs/CONTRIBUTING_UVC_PTP.md) for scop
 - Keep physical observations, original-code execution, fixture results, and inferences clearly separated. Record firmware/input hashes, exact commands, results, failures, and remaining boundaries in `docs/evidence/` for material findings.
 - **No proprietary binaries or dumps:** Never commit firmware, extracted binaries (`.bin`, `.elf`, `.ko`, `.so`, `.img`), backups, raw RAM captures, credentials, or generated payloads. Use constructed fixtures.
 - **No raw decompiled code or bulk disassembly dumps:** Do not commit full Ghidra/IDA decompiled C functions or bulk disassembly dumps. Document addresses, symbol names, register maps, struct layouts, and plain-English behavioral contracts instead.
+- **Ids of new records and claims:** Take them from `python -m tools.research.knowledge_map next-ids --area <map area>` (for example `E2300001`, file `docs/evidence/2300001-<slug>.md`, claim `C2300001`). Do not pick the next four-digit number by hand (`knowledge_map check` refuses new four-digit ids; `knowledge_map renumber` converts one). Details: [`docs/map/README.md`](docs/map/README.md#ids).
 - **English-only policy:** Use English exclusively for all documentation, evidence records, code comments, docstrings, UI strings, pull requests, and commit messages.
 
 ## Validate locally
