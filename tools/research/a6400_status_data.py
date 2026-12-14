@@ -219,20 +219,20 @@ class StatusSnapshot:
 
 STATUS_SNAPSHOT = StatusSnapshot(
     schema_version=1,
-    as_of="2026-12-11",
+    as_of="2026-12-14",
     latest=EvidenceRef(
-        evidence_id="E9890",
-        path="docs/evidence/9890-libmpr-retained-avc-count-and-media-timelines.md",
-        date="2026-12-11",
-        title="Retained AVC sizing and MP4 timelines",
+        evidence_id="E3800001",
+        path="docs/evidence/3800001-ilce-6400-8260-wbi-coverage-and-boot-loader-reload-of-av-cam.md",
+        date="2026-12-14",
+        title="Warm-boot image coverage and the boot loader's av-cam reload",
         demonstrated=(
-            "Accounts for one original avcC sizing dependency from retained E9826 results: the branchless M9R row 0x00859060 reads the 32-bit SPS/PPS count at vector +4, stores it through the output pointer and returns zero; both direct call sites obtain the counts before the length loops and the retained E9826 size and byte checks cover the count pairs 0/0, 1/1, 2/2 and 1/2. "
-            "The row moves from DECOMPILED to SPEC_READY. A host audit reconciles the sample tables and edit lists of 21 retained stock XAVC S clips: all agree on 1920 x 1080 H.264 with a 60,000-tick clock and 1,001 ticks per sample, reconstructed extents lie within mdat and match the demuxer packet positions, the stss list matches keyframe flags, and the legacy-generated.mp4 fixture shares one SHA-256 with both exported MAH00001.MP4 copies."
+            "On one owner's ILCE-6400 2.00 (8.2.6.0) dump the nflasha5 warm-boot image saves 78.48 MiB of Linux low memory and 60.04 MiB at 0x20021000..0x24000000, and no section covers the av-cam image at 0x035C6000..0x048C6000 or the 0x80000000 bank. "
+            "The EXBL loader reads its file table from backup item 0x00FA0080; boot modes 10 to 12 load only av-cam.bin, idt_cam.bin and bonobo.bin, the table's files the image does not hold. "
+            "liro.ko saves the av-cam service table and data range only for a pm state 4 suspend and restores them only after DRAM loss."
         ),
         boundary=(
-            "Static decoding of the retained ILCE-6400 v2.00 libmpr.so and host-side media inspection; no camera, USB, SD or /dev/mem access and no QEMU run. "
-            "The two host comparisons carry zero maturity credit; native generation of legacy MP4 and file-facing IFO behavior still require original ownership evidence. "
-            "The neighboring lookup miss and out-of-range returns and the vector-append capacity-growth and error branches are untested."
+            "Static analysis of one body's flash dump (REA/Ghidra decompiles of liro.ko and the EXBL loader, WBI and BK4 parsing); no camera, USB, SD or /dev/mem access and no QEMU run. "
+            "That a battery pull reverts av-cam patches while a power-switch OFF keeps them is inferred; which boot mode each power event produces was not traced."
         ),
         tier="OFFLINE STATIC ANALYSIS",
     ),

@@ -11296,7 +11296,8 @@
       ],
       "anchor": "wifi-and-remote.md#fn-im-elf-power-state-writer",
       "active_claims": [
-        "C0895W"
+        "C0895W",
+        "C3800001"
       ],
       "inactive_claims": []
     },
@@ -12142,6 +12143,13 @@
         "area": "qemu-a6400",
         "kind": "claim",
         "id": "C967",
+        "file": "0043-wbi-memory-and-recovered-logging-input.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "wifi-and-remote",
+        "kind": "claim",
+        "id": "C3800001",
         "file": "0043-wbi-memory-and-recovered-logging-input.md",
         "status": "verified-offline"
       }
@@ -16722,6 +16730,13 @@
         "id": "C1255",
         "file": "0413-cxd90045-updater-mode-offline-analysis.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "wifi-and-remote",
+        "kind": "claim",
+        "id": "C3800001",
+        "file": "0413-cxd90045-updater-mode-offline-analysis.md",
+        "status": "verified-offline"
       }
     ],
     "E0414": [
@@ -16787,6 +16802,13 @@
         "area": "platform-multidevice",
         "kind": "claim",
         "id": "C14",
+        "file": "0415-nflasha-boot-decode-and-full-emulation-roadmap.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "wifi-and-remote",
+        "kind": "claim",
+        "id": "C3800001",
         "file": "0415-nflasha-boot-decode-and-full-emulation-roadmap.md",
         "status": "verified-offline"
       }
@@ -24189,6 +24211,13 @@
         "id": "C0895W",
         "file": "0866-ilce-7m3-404-slot2-card-reader-and-preload-loader-not-reached-after-resume.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "wifi-and-remote",
+        "kind": "claim",
+        "id": "C3800001",
+        "file": "0866-ilce-7m3-404-slot2-card-reader-and-preload-loader-not-reached-after-resume.md",
+        "status": "verified-offline"
       }
     ],
     "E0867": [
@@ -24990,6 +25019,13 @@
         "area": "wifi-and-remote",
         "kind": "claim",
         "id": "C0895W",
+        "file": "0895-ilce-6400-8260-power-switch-off-is-suspend-to-ram-with-ddr-self-refresh.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "wifi-and-remote",
+        "kind": "claim",
+        "id": "C3800001",
         "file": "0895-ilce-6400-8260-power-switch-off-is-suspend-to-ram-with-ddr-self-refresh.md",
         "status": "verified-offline"
       }
@@ -27082,6 +27118,13 @@
         "area": "qemu-a6400",
         "kind": "claim",
         "id": "C212",
+        "file": "1908-avcam-oril-resume-entry-and-boot-handshake.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "wifi-and-remote",
+        "kind": "claim",
+        "id": "C3800001",
         "file": "1908-avcam-oril-resume-entry-and-boot-handshake.md",
         "status": "verified-offline"
       }
@@ -40929,6 +40972,15 @@
         "kind": "claim",
         "id": "C3113",
         "file": "3113-avcam-9r-s1-band-v19-kolink-etmout-and-2pair-upgrades.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E3800001": [
+      {
+        "area": "wifi-and-remote",
+        "kind": "claim",
+        "id": "C3800001",
+        "file": "3800001-ilce-6400-8260-wbi-coverage-and-boot-loader-reload-of-av-cam.md",
         "status": "verified-offline"
       }
     ],
@@ -69506,6 +69558,9 @@
     ],
     "3113-avcam-9r-s1-band-v19-kolink-etmout-and-2pair-upgrades.md": [
       "qemu-a6400"
+    ],
+    "3800001-ilce-6400-8260-wbi-coverage-and-boot-loader-reload-of-av-cam.md": [
+      "wifi-and-remote"
     ],
     "4000-avcam-mmio-scanner-in-extent-deref-hardening.md": [
       "qemu-a6400"
