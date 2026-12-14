@@ -219,11 +219,11 @@ class StatusSnapshot:
 
 STATUS_SNAPSHOT = StatusSnapshot(
     schema_version=1,
-    as_of="2026-12-11",
+    as_of="2026-12-12",
     latest=EvidenceRef(
-        evidence_id="E9890",
-        path="docs/evidence/9890-libmpr-retained-avc-count-and-media-timelines.md",
-        date="2026-12-11",
+        evidence_id="E3700001",
+        path="docs/evidence/3700001-viewunified2-live-snapshot-vtable-and-rec-dag-promotion.md",
+        date="2026-12-12",
         title="Retained AVC sizing and MP4 timelines",
         demonstrated=(
             "Accounts for one original avcC sizing dependency from retained E9826 results: the branchless M9R row 0x00859060 reads the 32-bit SPS/PPS count at vector +4, stores it through the output pointer and returns zero; both direct call sites obtain the counts before the length loops and the retained E9826 size and byte checks cover the count pairs 0/0, 1/1, 2/2 and 1/2. "

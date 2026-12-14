@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""E2300009 (Wave 2): 2-hop ConStream + .init_array warmup, acyclic split-vtable &
+"""E9669 (Wave 2): 2-hop ConStream + .init_array warmup, acyclic split-vtable &
 3-level Fea-MMgr chain + real mp4lib callback-table C++ object-graph replay, and
 strict Tarjan SCC closure for libmpr.so.
 
-Builds cleanly on E2300007 (`libmpr_vtable_cfg_promote.py`) with zero fabricated returns for
+Builds cleanly on E9661 (`libmpr_vtable_cfg_promote.py`) with zero fabricated returns for
 `libmpr.so` code and strict rejection of `"U"`, `"V"`, `"S"`, and `POSIX_IO_BLOCKED_PLT`:
   1. Expanded unmodified warmup:
        - `ConsoleLog::Init` (`0x007cbd80 -> R`) + `ConsoleLog::GlobalInit` (`0x007cc8ac -> R`)
@@ -68,7 +68,7 @@ from tools.research import libmpr_qemu_live_promote as qprom
 from tools.research import libmpr_symbolic_dag as dag
 from tools.research import libmpr_vtable_cfg_promote as vprom
 
-EVIDENCE = "E2300009"
+EVIDENCE = "E9669"
 LIBRARY = "libmpr"
 MAP_DIR = ROOT / "docs" / "libmpr-map"
 SHARDS_DIR = MAP_DIR / "shards"
@@ -457,7 +457,7 @@ def classify_v3_target(
     rec_dag_closed_vas: set[int],
     has_blocked_plt: bool = False,
 ) -> tuple[str, str]:
-    """Fail-closed E0886/E2300009 classification: rejects U/V/S and POSIX_IO_BLOCKED_PLT
+    """Fail-closed E0886/E9669 classification: rejects U/V/S and POSIX_IO_BLOCKED_PLT
     unconditionally and never promotes on NULL-guard / zero-object profiles alone."""
     if has_blocked_plt or hit_unbound or "U" in outcomes or "V" in outcomes or "S" in outcomes:
         return ("L", "NONE")
@@ -477,7 +477,7 @@ def load_post_e9661_states(
     shards_dir: Path,
 ) -> tuple[dict[int, dict[str, Any]], dict[int, str], set[int], dict[int, str]]:
     """Load remaining non-SPEC_READY exports, M9R states (D/L), all prior SPEC_READY VAs
-    (including E2300006 and E2300007), and export_by_va symbol map."""
+    (including E9660 and E9661), and export_by_va symbol map."""
     decompiled_exports, m9r_states, prior_spec_ready, export_by_va = vprom.load_post_e9660_states(
         map_dir, shards_dir
     )
@@ -761,7 +761,7 @@ def run_promotion(
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="E2300009 Wave 2 libmpr functions/exports promoter")
+    parser = argparse.ArgumentParser(description="E9669 Wave 2 libmpr functions/exports promoter")
     parser.add_argument("--tree", type=Path, default=None, help="Path to 0700_part_image/dev")
     parser.add_argument("--snapshot-dir", type=Path, default=None, help="Path to im_snapshot dir")
     parser.add_argument("--jobs", type=int, default=8, help="Worker process count")

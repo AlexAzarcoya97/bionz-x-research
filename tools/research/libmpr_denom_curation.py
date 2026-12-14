@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""E2300005: Fail-closed denominator curation and Unicorn tag-consumer verification for libmpr.so.
+"""E9659: Fail-closed denominator curation and Unicorn tag-consumer verification for libmpr.so.
 
 Produces and verifies:
   - ``docs/libmpr-map/curation_e9659.json``: SHA-256-pinned manifest proving
@@ -9,7 +9,7 @@ Produces and verifies:
     out-of-process imports in the active denominator.
   - ``artifacts/analysis/libmpr/tag_spec_ready_receipt.json``: Unicorn-verified
     consumer functions for genuine ``DECOMPILED`` subsystem tags (using
-    ``ObjectMachine`` with E2300002 ARM NPTL TLS ``TPIDRURO=0x08068800``, zero
+    ``ObjectMachine`` with E9655 ARM NPTL TLS ``TPIDRURO=0x08068800``, zero
     fabricated ``libmpr.so`` returns).
 
 Never edits ``docs/libmpr-map/shards/*.json``.
@@ -319,7 +319,7 @@ def build_curation_and_tag_receipt(
         if fns:
             tag_to_fns[tstr] = sorted(fns)
 
-    # Unicorn-verify unique consumer functions using ObjectMachine + E2300002 TLS fix
+    # Unicorn-verify unique consumer functions using ObjectMachine + E9655 TLS fix
     limg = linked.LinkedImage(tree, "libmpr.so")
     mach = obj.ObjectMachine(limg)
     dv._patch_tls(mach)
@@ -355,7 +355,7 @@ def build_curation_and_tag_receipt(
             })
 
     tag_receipt = {
-        "evidence": "E2300005",
+        "evidence": "E9659",
         "image_sha256": mpr_sha,
         "tls_model": "TPIDRURO=0x08068800 ([TPIDRURO-0x4c0+0x68]=tid=1)",
         "profiles": list(obj.PROFILES),
@@ -375,7 +375,7 @@ def build_curation_and_tag_receipt(
         rel_receipt = str(tag_receipt_out).replace("\\", "/")
 
     curation = {
-        "evidence": "E2300005",
+        "evidence": "E9659",
         "image_sha256": mpr_sha,
         "image_bytes": len(mpr),
         "firmware_so_count": so_count,
@@ -521,7 +521,7 @@ def check_curation(map_dir: Path = DEFAULT_MAP_DIR, curation_path: Path = DEFAUL
 
 
 def main(argv: list[str] | None = None) -> int:
-    ap = argparse.ArgumentParser(description="Build or check E2300005 libmpr denominator curation.")
+    ap = argparse.ArgumentParser(description="Build or check E9659 libmpr denominator curation.")
     ap.add_argument("--map-dir", default=str(DEFAULT_MAP_DIR))
     ap.add_argument("--curation-out", default=str(DEFAULT_CURATION_PATH))
     ap.add_argument("--tag-receipt-out", default=str(DEFAULT_TAG_RECEIPT_PATH))

@@ -1,4 +1,4 @@
-"""Tests for E2300008 libmpr.so [TAG] subsystems, cross-core ELF ABI, and E2752 imports verification."""
+"""Tests for E9662 libmpr.so [TAG] subsystems, cross-core ELF ABI, and E2752 imports verification."""
 from __future__ import annotations
 
 import hashlib
@@ -54,7 +54,7 @@ class TestTrackedE9662(unittest.TestCase):
         raw_sum = SUMMARY_PATH.read_bytes()
         self.assertNotIn(b"\r\n", raw_sum, "tags_abi_e9662_summary.json must use LF line endings")
         summary = json.loads(raw_sum.decode("utf-8"))
-        self.assertEqual(summary["evidence"], "E2300008")
+        self.assertEqual(summary["evidence"], "E9662")
         self.assertEqual(summary["e2752_imports_verified_count"], 18)
         self.assertEqual(summary["uipc_queues_attributed"], 14)
         self.assertEqual(summary["uipc_queues_total"], 16)
@@ -96,7 +96,7 @@ class TestFailClosedGuards(unittest.TestCase):
             for t in d.get("tags", []):
                 if t["tag"] == cli_tag:
                     t["state"] = "SPEC_READY"
-                    t["evidence"] = ["E2300008"]
+                    t["evidence"] = ["E9662"]
                     p.write_text(json.dumps(d, indent=2) + "\n", encoding="utf-8", newline="\n")
         with self.assertRaises((mod.PromoteError, dashboard.DashboardError)):
             mod.check_tracked(self.tmp, self.tmp / "tags_abi_e9662_summary.json")

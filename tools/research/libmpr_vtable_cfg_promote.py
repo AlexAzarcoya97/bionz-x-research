@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""E2300007: Recursive-descent CFG + full im.elf snapshot + 2-level real-vtable C++ promoter.
+"""E9661: Recursive-descent CFG + full im.elf snapshot + 2-level real-vtable C++ promoter.
 
 Strictly fail-closed under E0886 (zero fabricated returns for libmpr.so code):
   1. Recursive-descent CFG disassembly across all 37,576 functions (exidx | exports),
@@ -79,7 +79,7 @@ from tools.research import libmpr_qemu_ipc_trace as ipc_mod
 from tools.research import libmpr_qemu_live_promote as qprom
 from tools.research import libmpr_symbolic_dag as dag
 
-EVIDENCE = "E2300007"
+EVIDENCE = "E9661"
 LIBRARY = "libmpr"
 MAP_DIR = ROOT / "docs" / "libmpr-map"
 SHARDS_DIR = MAP_DIR / "shards"
@@ -1129,7 +1129,7 @@ def classify_v2_target(
     hit_unbound: bool,
     rec_dag_closed_vas: set[int],
 ) -> tuple[str, str]:
-    """Fail-closed E0886/E2300007 classification (zero fabricated returns; rejects U/V/S)."""
+    """Fail-closed E0886/E9661 classification (zero fabricated returns; rejects U/V/S)."""
     if hit_unbound or "U" in outcomes or "V" in outcomes or "S" in outcomes:
         return ("L", "NONE")
     clean = outcomes.count("R")
@@ -1149,7 +1149,7 @@ def load_post_e9660_states(
     shards_dir: Path,
 ) -> tuple[dict[int, dict[str, Any]], dict[int, str], set[int], dict[int, str]]:
     """Load remaining non-SPEC_READY exports, M9R states (D/L), all prior SPEC_READY VAs
-    (including E2300006), and export_by_va symbol map."""
+    (including E9660), and export_by_va symbol map."""
     decompiled_exports, m9r_states, spec_ready_m9r = qprom.load_all_prior_states(map_dir, shards_dir)
     for p in sorted(map_dir.glob("linked-internal-qemu-*.jsonl")):
         for line in p.read_text(encoding="utf-8").splitlines():
@@ -1469,7 +1469,7 @@ def run_promotion(
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="E2300007 recursive-descent CFG + 2-level vtable promoter")
+    parser = argparse.ArgumentParser(description="E9661 recursive-descent CFG + 2-level vtable promoter")
     parser.add_argument("--tree", type=Path, default=None, help="Path to 0700_part_image/dev")
     parser.add_argument("--snapshot-dir", type=Path, default=None, help="Path to im_snapshot dir")
     parser.add_argument("--jobs", type=int, default=8, help="Worker process count")

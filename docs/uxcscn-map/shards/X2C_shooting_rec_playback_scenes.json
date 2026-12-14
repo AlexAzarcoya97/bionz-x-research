@@ -467,13 +467,15 @@
         "entry_count": 3,
         "valid_entries": 3,
         "first_res_id": "0x7e02c000",
-        "state": "LOCATED",
+        "state": "SPEC_READY",
         "evidence": [
           "E0857",
           "index:uxcscn_map",
-          "E9632"
+          "E9632",
+          "E9646",
+          "E9898"
         ],
-        "note": "Mode-0 Unicorn lookup at libObj.so:0x0079d5a4 and 64-byte scene headers verified (E9632); widget bytecode open."
+        "note": "Live Unicorn 2.1.4 verified (4 slots, 4 0x005c31a8 props, 0 0x005c3300 Sec-2 targets, 4 0x005c21f0 Q16.16) + 100% byte-exact round-trip (3 scenes, 6 nodes, 6 rects); bound to viewUnified5.so LG_viewdemomoviepb::MyLayoutGroupConverter (3 Layout* subclasses)."
       },
       {
         "name": "viewDgtlZoomSetting.uxc",
@@ -637,13 +639,15 @@
         "entry_count": 3,
         "valid_entries": 3,
         "first_res_id": "0x7e012000",
-        "state": "LOCATED",
+        "state": "SPEC_READY",
         "evidence": [
           "E0857",
           "index:uxcscn_map",
-          "E9632"
+          "E9632",
+          "E9646",
+          "E9898"
         ],
-        "note": "Mode-0 Unicorn lookup at libObj.so:0x0079d5a4 and 64-byte scene headers verified (E9632); widget bytecode open."
+        "note": "Live Unicorn 2.1.4 verified (4 slots, 6 0x005c31a8 props, 0 0x005c3300 Sec-2 targets, 4 0x005c21f0 Q16.16) + 100% byte-exact round-trip (3 scenes, 19 nodes, 13 rects); bound to viewUnified7.so LG_viewexposurecompensation::MyLayoutGroupConverter (3 Layout* subclasses)."
       },
       {
         "name": "viewFaceDetection.uxc",
@@ -674,13 +678,15 @@
         "entry_count": 2,
         "valid_entries": 2,
         "first_res_id": "0x7e170000",
-        "state": "LOCATED",
+        "state": "SPEC_READY",
         "evidence": [
           "E0857",
           "index:uxcscn_map",
-          "E9632"
+          "E9632",
+          "E9646",
+          "E9898"
         ],
-        "note": "Mode-0 Unicorn lookup at libObj.so:0x0079d5a4 and 64-byte scene headers verified (E9632); widget bytecode open."
+        "note": "Live Unicorn 2.1.4 verified (3 slots, 4 0x005c31a8 props, 0 0x005c3300 Sec-2 targets, 4 0x005c21f0 Q16.16) + 100% byte-exact round-trip (2 scenes, 9 nodes, 8 rects); bound to viewUnified4.so LG_viewfinderframerate::MyLayoutGroupConverter (2 Layout* subclasses)."
       },
       {
         "name": "viewFlashLevel.uxc",
@@ -1588,13 +1594,15 @@
         "entry_count": 9,
         "valid_entries": 5,
         "first_res_id": "0x7e08c003",
-        "state": "LOCATED",
+        "state": "SPEC_READY",
         "evidence": [
           "E0857",
           "index:uxcscn_map",
-          "E9632"
+          "E9632",
+          "E9646",
+          "E9898"
         ],
-        "note": "Mode-0 Unicorn lookup at libObj.so:0x0079d5a4 and 64-byte scene headers verified (E9632); widget bytecode open."
+        "note": "Live Unicorn 2.1.4 verified (10 slots, 10 0x005c31a8 props, 0 0x005c3300 Sec-2 targets, 4 0x005c21f0 Q16.16) + 100% byte-exact round-trip (5 scenes, 13 nodes, 12 rects, 1 Sec-2 override groups (3 targets)); bound to viewUnified4.so LG_viewrecdrivemode::MyLayoutGroupConverter (5 Layout* subclasses)."
       },
       {
         "name": "viewRegisteredAfFrame.uxc",
@@ -1625,13 +1633,15 @@
         "entry_count": 2,
         "valid_entries": 2,
         "first_res_id": "0x7e16c000",
-        "state": "LOCATED",
+        "state": "SPEC_READY",
         "evidence": [
           "E0857",
           "index:uxcscn_map",
-          "E9632"
+          "E9632",
+          "E9646",
+          "E9898"
         ],
-        "note": "Mode-0 Unicorn lookup at libObj.so:0x0079d5a4 and 64-byte scene headers verified (E9632); widget bytecode open."
+        "note": "Live Unicorn 2.1.4 verified (3 slots, 4 0x005c31a8 props, 0 0x005c3300 Sec-2 targets, 4 0x005c21f0 Q16.16) + 100% byte-exact round-trip (2 scenes, 10 nodes, 9 rects); bound to viewUnified3.so LG_viewslogdispassist::MyLayoutGroupConverter (2 Layout* subclasses)."
       },
       {
         "name": "viewScnSelection.uxc",
@@ -1852,13 +1862,15 @@
         "entry_count": 3,
         "valid_entries": 2,
         "first_res_id": "0x7e044000",
-        "state": "LOCATED",
+        "state": "SPEC_READY",
         "evidence": [
           "E0857",
           "index:uxcscn_map",
-          "E9632"
+          "E9632",
+          "E9646",
+          "E9898"
         ],
-        "note": "Mode-0 Unicorn lookup at libObj.so:0x0079d5a4 and 64-byte scene headers verified (E9632); widget bytecode open."
+        "note": "Live Unicorn 2.1.4 verified (4 slots, 4 0x005c31a8 props, 0 0x005c3300 Sec-2 targets, 4 0x005c21f0 Q16.16) + 100% byte-exact round-trip (2 scenes, 32 nodes, 31 rects); bound to viewUnified2.so LG_viewshootinginfodisp::MyLayoutGroupConverter (2 Layout* subclasses)."
       },
       {
         "name": "viewShutterSpeed.uxc",

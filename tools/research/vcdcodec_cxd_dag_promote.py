@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""E3600005: Candidate function taxonomy, real-vtable/rich-profile Unicorn replay, and ABI-checked REC_DAG_CLOSED promotion.
+"""E9665: Candidate function taxonomy, real-vtable/rich-profile Unicorn replay, and ABI-checked REC_DAG_CLOSED promotion.
 
-Builds additively on E0887 (`mips-replay-*`), E3600002 (`mips-deep-*`), and E3600003 (`mips-cxd-isa-*`)
+Builds additively on E0887 (`mips-replay-*`), E9656 (`mips-deep-*`), and E9663 (`mips-cxd-isa-*`)
 without relaxing any fidelity invariant:
 - Exhaustively classifies all 11,764 Phase-0 candidate function entries (separating the 4,978
   non-function epilogue/BSS scanner artifacts from the 6,786 true executable functions).
@@ -40,7 +40,7 @@ from tools.research import vcdcodec_mips_replay as vr  # noqa: E402
 DAG_INDEX_NAME = "mips-cxd-dag-index.json"
 DAG_PART_PREFIX = "mips-cxd-dag-"
 MAX_PART_BYTES = 1_400_000
-EVIDENCE_ID = "E3600005"
+EVIDENCE_ID = "E9665"
 
 CALLEE_SAVED_REGS = frozenset((16, 17, 18, 19, 20, 21, 22, 23, 30))
 
@@ -324,7 +324,7 @@ def compute_strict_rec_dag_closed(
 
 
 def read_dag_ledger(map_dir: Path) -> tuple[dict[str, Any], list[list[Any]]]:
-    """Read and SHA-256-verify the pinned E3600005 additive ledger."""
+    """Read and SHA-256-verify the pinned E9665 additive ledger."""
     idx_path = map_dir / DAG_INDEX_NAME
     if not idx_path.exists():
         raise SystemExit(f"missing {idx_path}")
@@ -367,7 +367,7 @@ def promote_e9665(
     finally:
         db.close()
 
-    # 1. Load prior ledgers (E0887 + E3600002 + E3600003)
+    # 1. Load prior ledgers (E0887 + E9656 + E9663)
     _r_idx, r_rows = vr.read_ledger(map_dir)
     deep_idx = json.loads((map_dir / "mips-deep-index.json").read_text(encoding="utf-8"))
     d_rows = [
@@ -747,7 +747,7 @@ def promote_e9665(
 
 
 def main(argv: list[str] | None = None) -> int:
-    ap = argparse.ArgumentParser(description="E3600005 vcdcodec taxonomy, vtable/rich replay, and REC_DAG_CLOSED promotion")
+    ap = argparse.ArgumentParser(description="E9665 vcdcodec taxonomy, vtable/rich replay, and REC_DAG_CLOSED promotion")
     ap.add_argument("--vcd", type=Path, required=True)
     ap.add_argument("--db", type=Path, required=True)
     ap.add_argument("--map-dir", type=Path, default=ROOT / "docs" / "vcdcodec-map")

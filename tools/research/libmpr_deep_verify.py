@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""E2300002: Deep verification of libmpr.so imports, ABI, tags, exports, and TLS-fixed M9R functions."""
+"""E9655: Deep verification of libmpr.so imports, ABI, tags, exports, and TLS-fixed M9R functions."""
 from __future__ import annotations
 
 import hashlib
@@ -69,10 +69,10 @@ def verify_imports(providers: dict[str, tuple[str, int, int]]) -> dict:
                 lib_name, sva, ssz = providers[sym]
                 imp["state"] = "SPEC_READY"
                 ev = imp.setdefault("evidence", [])
-                if "E2300002" not in ev:
-                    ev.append("E2300002")
+                if "E9655" not in ev:
+                    ev.append("E9655")
                 imp["notes"] = (
-                    f"{imp.get('notes', '')} E2300002: resolved in {lib_name}@0x{sva:08x} (size={ssz})."
+                    f"{imp.get('notes', '')} E9655: resolved in {lib_name}@0x{sva:08x} (size={ssz})."
                 ).strip()
                 promoted += 1
                 changed = True
@@ -89,12 +89,12 @@ def verify_abi() -> dict:
         if ab["id"] == "tkhd-stsd-writer-abi" and ab.get("state") != "SPEC_READY":
             ab["state"] = "SPEC_READY"
             ev = ab.setdefault("evidence", [])
-            if "E2300001" not in ev:
-                ev.append("E2300001")
-            if "E2300002" not in ev:
-                ev.append("E2300002")
+            if "E9649" not in ev:
+                ev.append("E9649")
+            if "E9655" not in ev:
+                ev.append("E9655")
             ab["notes"] = (
-                f"{ab.get('notes', '')} E2300001/E2300002: Unicorn Thumb-2 verified gate_A +0x87F6AC and avc1_box +0x86F1EC (tests/test_libmpr_non169_mp4.py)."
+                f"{ab.get('notes', '')} E9649/E9655: Unicorn Thumb-2 verified gate_A +0x87F6AC and avc1_box +0x86F1EC (tests/test_libmpr_non169_mp4.py)."
             ).strip()
             promoted += 1
     if promoted:
@@ -142,8 +142,8 @@ def verify_tags(mpr: bytes) -> dict:
                 if got_va == va:
                     t["state"] = "DECOMPILED"
                     ev = t.setdefault("evidence", [])
-                    if "E2300002" not in ev:
-                        ev.append("E2300002")
+                    if "E9655" not in ev:
+                        ev.append("E9655")
                     promoted += 1
                     changed = True
         if changed:
@@ -224,7 +224,7 @@ def replay_tls_located_and_exports() -> dict:
     flush_part()
 
     deep_idx = {
-        "evidence": "E2300002",
+        "evidence": "E9655",
         "library": "libmpr",
         "shard": "M9R",
         "promoted_from_located": len(promoted_fn_rows),
@@ -256,8 +256,8 @@ def replay_tls_located_and_exports() -> dict:
             if clean == 4:
                 ex["state"] = "SPEC_READY"
                 ev = ex.setdefault("evidence", [])
-                if "E2300002" not in ev:
-                    ev.append("E2300002")
+                if "E9655" not in ev:
+                    ev.append("E9655")
                 exp_promoted += 1
                 changed = True
         if changed:
@@ -270,15 +270,15 @@ def main() -> int:
     mpr = MPR_PATH.read_bytes()
     providers = scan_all_so_exports()
     imp_res = verify_imports(providers)
-    print("E2300002 imports:", imp_res)
+    print("E9655 imports:", imp_res)
     abi_res = verify_abi()
-    print("E2300002 abi:", abi_res)
+    print("E9655 abi:", abi_res)
     tag_res = verify_tags(mpr)
-    print("E2300002 tags:", tag_res)
+    print("E9655 tags:", tag_res)
     rep_res = replay_tls_located_and_exports()
-    print("E2300002 replay:", rep_res)
+    print("E9655 replay:", rep_res)
 
-    receipt = {"evidence": "E2300002", "imports": imp_res, "abi": abi_res, "tags": tag_res, "replay": rep_res}
+    receipt = {"evidence": "E9655", "imports": imp_res, "abi": abi_res, "tags": tag_res, "replay": rep_res}
     RECEIPT_PATH.parent.mkdir(parents=True, exist_ok=True)
     RECEIPT_PATH.write_text(json.dumps(receipt, indent=2) + "\n", encoding="utf-8")
     return 0

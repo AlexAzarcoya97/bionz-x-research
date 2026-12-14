@@ -1,4 +1,4 @@
-"""Tests for E3600005 candidate taxonomy, real-vtable/rich Unicorn replay, and strict REC_DAG_CLOSED."""
+"""Tests for E9665 candidate taxonomy, real-vtable/rich Unicorn replay, and strict REC_DAG_CLOSED."""
 from __future__ import annotations
 
 import importlib.util
@@ -89,7 +89,7 @@ class SyntheticStrictRecDagTests(unittest.TestCase):
 class PinnedE9665LedgerTests(unittest.TestCase):
     def test_e9665_ledger_integrity_taxonomy_disjointness_and_dashboard(self) -> None:
         idx, rows = dag.read_dag_ledger(MAP_DIR)
-        self.assertEqual(idx["evidence"], "E3600005")
+        self.assertEqual(idx["evidence"], "E9665")
         self.assertEqual(idx["image_sha256"], cxd.VCD_SHA256)
         self.assertEqual(idx["unicorn_mismatches_excluded"], 0)
         self.assertGreaterEqual(len(rows), 700)

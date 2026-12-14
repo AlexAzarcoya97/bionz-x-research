@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""E2300004: Stateful C++ object-graph, fixed ARM NPTL TLS, bump heap, and bottom-up symbolic call-DAG verifier.
+"""E9658: Stateful C++ object-graph, fixed ARM NPTL TLS, bump heap, and bottom-up symbolic call-DAG verifier.
 
 Verifies ``libmpr.so`` + ``DT_NEEDED`` closure (``LinkedImage``) across:
   - Fixed ARM NPTL TLS (``TPIDRURO = 0x08068800``, ``tid = 1`` at ``-0x4c0 + 0x68``)
@@ -55,7 +55,7 @@ from tools.research import elf_linked_specs as linked
 from tools.research import libmpr_image as img_scan
 from tools.research import libmpr_object_replay as obj
 
-EVIDENCE = "E2300004"
+EVIDENCE = "E9658"
 LIBRARY = "libmpr"
 MAP_DIR = ROOT / "docs" / "libmpr-map"
 SHARDS_DIR = MAP_DIR / "shards"
@@ -873,7 +873,7 @@ def run_verification(
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="E2300004 libmpr.so symbolic call-DAG and stateful C++ verifier")
+    parser = argparse.ArgumentParser(description="E9658 libmpr.so symbolic call-DAG and stateful C++ verifier")
     parser.add_argument("--tree", type=Path, default=None, help="Path to 0700_part_image/dev")
     parser.add_argument("--jobs", type=int, default=8, help="Worker process count")
     parser.add_argument("--limit", type=int, default=None, help="Optional limit for quick smoke runs")

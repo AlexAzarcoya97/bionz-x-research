@@ -1,4 +1,4 @@
-"""Tests for E3600015 Wave 4b MBP boot-warmup Concolic V5, REC_DAG_V4, and live hoisted strings."""
+"""Tests for E9900 Wave 4b MBP boot-warmup Concolic V5, REC_DAG_V4, and live hoisted strings."""
 from __future__ import annotations
 
 import contextlib
@@ -135,7 +135,7 @@ class LiveUnicornE9900SpotTests(unittest.TestCase):
         ucp_idle[0x370] = 0
         runner = cxd.UnicornCxdMipsRunner(raw)
 
-        # 1. Full-span opcode audit on EVERY E3600015 SPEC_READY row: 0 disallowed ops!
+        # 1. Full-span opcode audit on EVERY E9900 SPEC_READY row: 0 disallowed ops!
         spec_checked = 0
         for row in fn_rows:
             if row[1] != "S":

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Tests for E2300006 live QEMU coverage + im.elf snapshot replay + Tarjan SCC promoter."""
+"""Tests for E9660 live QEMU coverage + im.elf snapshot replay + Tarjan SCC promoter."""
 from __future__ import annotations
 
 import hashlib
@@ -81,7 +81,7 @@ class QemuLiveLedgerIntegrityTests(unittest.TestCase):
             self.skipTest("linked-internal-qemu-index.json not yet generated")
 
         idx = json.loads(idx_path.read_text(encoding="utf-8"))
-        self.assertEqual(idx["evidence"], "E2300006")
+        self.assertEqual(idx["evidence"], "E9660")
         valid_classes = {"QEMU_LIVE", "LIVE_SNAPSHOT_REPLAY", "LIVE_DAG_CLOSED"}
         total_rows = 0
         spec_rows = 0

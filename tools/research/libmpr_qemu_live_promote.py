@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""E2300006: Live QEMU coverage + im.elf snapshot replay + Tarjan SCC closure promoter.
+"""E9660: Live QEMU coverage + im.elf snapshot replay + Tarjan SCC closure promoter.
 
 Strictly fail-closed under E0886 (zero fabricated returns for libmpr.so code):
   1. QEMU_LIVE: map every merged relative TB PC in qemu_live_cov.json to its
      containing .ARM.exidx function [va, end), promoting live-executed
      abi_items, DECOMPILED exports, DECOMPILED tag consumers, and M9R functions
-     to SPEC_READY (E2300006).
+     to SPEC_READY (E9660).
   2. LiveSnapshotMachine: mirror im.elf /proc/<pid>/maps layout (mapping all
      nflasha15_unpacked/lib/*.so at their exact live base addresses, libmpr.so
      at 0x06ddc000), overlay libmpr_rw_live.bin at 0x079e3000 and
@@ -16,7 +16,7 @@ Strictly fail-closed under E0886 (zero fabricated returns for libmpr.so code):
   4. Multi-core ProcessPoolExecutor sweep over remaining non-SPEC_READY exports,
      tag consumer functions, and M9R (DECOMPILED + LOCATED) functions, followed
      by bottom-up Tarjan SCC call-DAG closure (LIVE_DAG_CLOSED) seeded with
-     E2745 + E2751 + E2300002 + E2300004 + QEMU_LIVE + LIVE_SNAPSHOT_REPLAY.
+     E2745 + E2751 + E9655 + E9658 + QEMU_LIVE + LIVE_SNAPSHOT_REPLAY.
   5. Emit SHA-256-pinned docs/libmpr-map/linked-internal-qemu-index.json +
      parts (< 1.4 MiB), artifacts/analysis/libmpr/qemu_live_promote_receipt.json,
      and update docs/libmpr-map/shards/*.json.
@@ -74,7 +74,7 @@ from tools.research import libmpr_object_replay as obj
 from tools.research import libmpr_qemu_ipc_trace as ipc_mod
 from tools.research import libmpr_symbolic_dag as dag
 
-EVIDENCE = "E2300006"
+EVIDENCE = "E9660"
 LIBRARY = "libmpr"
 MAP_DIR = ROOT / "docs" / "libmpr-map"
 SHARDS_DIR = MAP_DIR / "shards"
@@ -860,7 +860,7 @@ def compute_live_dag_closure(
     seed_spec_ready: set[int],
     blocked_vas: set[int],
 ) -> set[int]:
-    """Bottom-up Tarjan SCC closure seeded with E2745+E2751+E2300002+E2300004+QEMU_LIVE+LIVE_SNAPSHOT_REPLAY."""
+    """Bottom-up Tarjan SCC closure seeded with E2745+E2751+E9655+E9658+QEMU_LIVE+LIVE_SNAPSHOT_REPLAY."""
     closed: set[int] = set(seed_spec_ready)
     newly_closed: set[int] = set()
     for scc in sccs:
@@ -1310,7 +1310,7 @@ def outcomes_has_stateful(outcomes: str) -> bool:
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="E2300006 live QEMU + im.elf snapshot promoter")
+    parser = argparse.ArgumentParser(description="E9660 live QEMU + im.elf snapshot promoter")
     parser.add_argument("--tree", type=Path, default=None, help="Path to 0700_part_image/dev")
     parser.add_argument("--cov", type=Path, default=DEFAULT_COV_PATH, help="Path to qemu_live_cov.json")
     parser.add_argument("--snapshot-dir", type=Path, default=DEFAULT_SNAPSHOT_DIR, help="Path to im_snapshot dir")

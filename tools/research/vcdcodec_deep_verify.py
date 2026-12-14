@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""E3600002: Live Unicorn MIPS32LE string-consumer verification and KSEG1-MMIO expanded function replay for vcd_firmware.bin."""
+"""E9656: Live Unicorn MIPS32LE string-consumer verification and KSEG1-MMIO expanded function replay for vcd_firmware.bin."""
 from __future__ import annotations
 
 import hashlib
@@ -236,7 +236,7 @@ def expand_function_replay(raw: bytes, db: sqlite3.Connection) -> dict:
         p.write_text(json.dumps(sd, indent=2) + "\n", encoding="utf-8")
 
     deep_idx = {
-        "evidence": "E3600002",
+        "evidence": "E9656",
         "image_sha256": vr.VCD_SHA256,
         "rows": len(promoted_rows),
         "delta_by_shard": delta_by_shard,
@@ -250,14 +250,14 @@ def main() -> int:
     raw = VCD_PATH.read_bytes()
     db = sqlite3.connect(str(DB_PATH))
     str_res = scan_and_verify_strings(raw, db)
-    print("E3600002 strings:", {k: v for k, v in str_res.items() if not isinstance(v, set)})
+    print("E9656 strings:", {k: v for k, v in str_res.items() if not isinstance(v, set)})
     str_upd = update_shard_strings(str_res, db)
-    print("E3600002 strings updated:", str_upd)
+    print("E9656 strings updated:", str_upd)
     fn_res = expand_function_replay(raw, db)
-    print("E3600002 functions:", fn_res)
+    print("E9656 functions:", fn_res)
 
     receipt = {
-        "evidence": "E3600002",
+        "evidence": "E9656",
         "strings": {k: v for k, v in str_res.items() if not isinstance(v, set)},
         "functions": fn_res,
     }

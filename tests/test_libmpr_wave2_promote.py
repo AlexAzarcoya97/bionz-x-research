@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Tests for E2300009 (Wave 2) 2-hop ConStream + .init_array warmup, acyclic split-vtable
+"""Tests for E9669 (Wave 2) 2-hop ConStream + .init_array warmup, acyclic split-vtable
 & 3-level Fea-MMgr chain + real mp4lib callback-table C++ object-graph promoter."""
 from __future__ import annotations
 
@@ -79,7 +79,7 @@ class Wave2LedgerIntegrityTests(unittest.TestCase):
         self.assertTrue(idx_path.exists(), f"missing {idx_path}")
         self.assertNotIn(b"\r\n", idx_path.read_bytes(), "index must use LF line endings")
         idx = json.loads(idx_path.read_text(encoding="utf-8"))
-        self.assertEqual(idx["evidence"], "E2300009")
+        self.assertEqual(idx["evidence"], "E9669")
         self.assertEqual(idx["library"], "libmpr")
         self.assertEqual(idx["image_sha256"], "40a86215a4a03d30be0f12a492739898c509a5eb221586e774478c545b09bb12")
         self.assertEqual(idx["total_functions_cfg"], 37576)
@@ -126,7 +126,7 @@ class Wave2LedgerIntegrityTests(unittest.TestCase):
         self.assertEqual(spec_rows, idx["m9r_total_spec_ready_promoted"])
         self.assertEqual(dec_rows, idx["m9r_located_to_decompiled"])
 
-        # Disjoint from all prior SPEC_READY ledgers (E2745, E2751, E2300004, E2300006, E2300007)
+        # Disjoint from all prior SPEC_READY ledgers (E2745, E2751, E9658, E9660, E9661)
         prior_spec: set[int] = set()
         for r in specs.internal_rows_of(MAP_DIR):
             if r.get("state") == "SPEC_READY":
@@ -162,7 +162,7 @@ class Wave2LedgerIntegrityTests(unittest.TestCase):
         if w2.DEFAULT_RECEIPT_PATH.exists():
             self.assertNotIn(b"\r\n", w2.DEFAULT_RECEIPT_PATH.read_bytes(), "receipt must use LF")
             rec = json.loads(w2.DEFAULT_RECEIPT_PATH.read_text(encoding="utf-8"))
-            self.assertEqual(rec["evidence"], "E2300009")
+            self.assertEqual(rec["evidence"], "E9669")
             self.assertEqual(rec["m9r_total_spec_ready_promoted"], idx["m9r_total_spec_ready_promoted"])
             self.assertEqual(rec["exports_promoted_spec_ready"], len(rec["exports_promoted"]))
             exp_states: dict[tuple[str, str], tuple[str, list[str]]] = {}
@@ -181,7 +181,7 @@ class Wave2LedgerIntegrityTests(unittest.TestCase):
                     self.assertGreaterEqual(outs[3:].count("R"), 2)
                 st, ev = exp_states[(exp_row["shard_file"], exp_row["vaddr"])]
                 self.assertEqual(st, "SPEC_READY")
-                self.assertIn("E2300009", ev)
+                self.assertIn("E9669", ev)
 
 
 class LiveUnicornWave2SpotCheckTests(unittest.TestCase):

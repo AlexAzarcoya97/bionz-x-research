@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""E3600010 (Wave 3): Concolic V3 concrete-RAM/arg/vtable + UCP FIFO-ready live Unicorn replay, strict fall-through REC_DAG_V2, and expanded live Unicorn strings.
+"""E9891 (Wave 3): Concolic V3 concrete-RAM/arg/vtable + UCP FIFO-ready live Unicorn replay, strict fall-through REC_DAG_V2, and expanded live Unicorn strings.
 
-Builds strictly additively on E0887 (`mips-replay-*`), E3600002 (`mips-deep-*`),
-E3600003 (`mips-cxd-isa-*`), E3600005 (`mips-cxd-dag-*`), and E3600008 (`mips-cxd-e9668-*`):
+Builds strictly additively on E0887 (`mips-replay-*`), E9656 (`mips-deep-*`),
+E9663 (`mips-cxd-isa-*`), E9665 (`mips-cxd-dag-*`), and E9668 (`mips-cxd-e9668-*`):
 
 1. **Concolic V3 concrete-input + real `.rodata` vtable + `[O]` UCP FIFO-ready replay (zero fabricated stubs):**
    - Tracks RAM loads (KSEG0 & KSEG1) and argument registers `$a0..$a3` feeding NULL derefs
@@ -55,7 +55,7 @@ from tools.research import vcdcodec_dashboard as dashboard  # noqa: E402
 from tools.research import vcdcodec_e9668_promote as e9668  # noqa: E402
 from tools.research import vcdcodec_mips_replay as vr  # noqa: E402
 
-EVIDENCE_ID = "E3600010"
+EVIDENCE_ID = "E9891"
 FN_INDEX_NAME = "mips-cxd-e9891-index.json"
 FN_PART_PREFIX = "mips-cxd-e9891-"
 STR_INDEX_NAME = "strings-e9891-index.json"
@@ -1047,7 +1047,7 @@ def read_e9891_str_ledger(map_dir: Path) -> tuple[dict[str, Any], list[list[Any]
 
 
 def check_e9891_artifacts(map_dir: Path) -> dict[str, Any]:
-    """Offline fail-closed verification of E3600010 ledgers, shard agreement, and zero artifact overlap."""
+    """Offline fail-closed verification of E9891 ledgers, shard agreement, and zero artifact overlap."""
     fn_idx, fn_rows = read_e9891_fn_ledger(map_dir)
     str_idx, str_rows = read_e9891_str_ledger(map_dir)
     vr.verify_shards_agree(map_dir)
@@ -1068,7 +1068,7 @@ def check_e9891_artifacts(map_dir: Path) -> dict[str, Any]:
     }
     fn_vas = {r[0] for r in fn_rows}
     if art_vas & fn_vas:
-        raise SystemExit(f"fail-closed violation: {len(art_vas & fn_vas)} excluded artifacts in E3600010 ledger")
+        raise SystemExit(f"fail-closed violation: {len(art_vas & fn_vas)} excluded artifacts in E9891 ledger")
 
     for row in fn_rows:
         st_ch, method = row[1], row[4]
@@ -1398,7 +1398,7 @@ def main(argv: list[str] | None = None) -> int:
         type=Path,
         default=ROOT / "artifacts" / "analysis" / "vcdcodec-map" / "e9891_receipt.json",
     )
-    ap.add_argument("--check", action="store_true", help="verify committed E3600010 ledgers offline")
+    ap.add_argument("--check", action="store_true", help="verify committed E9891 ledgers offline")
     ap.add_argument("--no-write-shards", action="store_true")
     args = ap.parse_args(argv)
 

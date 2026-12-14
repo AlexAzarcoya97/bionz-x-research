@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""E3600013 (Wave 4): Unmodified SPU boot-warmup + Concolic V6/V7 dual-engine Unicorn replay,
+"""E9895 (Wave 4): Unmodified SPU boot-warmup + Concolic V6/V7 dual-engine Unicorn replay,
 strict live-verified pure-CPU REC_DAG_V3 closure, live Unicorn table/window-64 string
 verification, and fail-closed curated string denominator (curation_e9895.json).
 
@@ -1461,7 +1461,7 @@ def _load_prior_ledgers(map_dir: Path) -> tuple[dict[int, str], set[int], set[in
                 st = row[1]
                 if va not in state_by_va or rank.get(st, -1) > rank.get(state_by_va[va], -1):
                     state_by_va[va] = st
-                # Every row in E0887..E3600010 except pure static REC_DAG was live-executed in Unicorn 2.1.4!
+                # Every row in E0887..E9891 except pure static REC_DAG was live-executed in Unicorn 2.1.4!
                 method = row[4] if len(row) > 4 else ""
                 if not str(method).startswith("REC_DAG"):
                     live_verified_vas.add(va)
@@ -1482,7 +1482,7 @@ def _load_prior_ledgers(map_dir: Path) -> tuple[dict[int, str], set[int], set[in
 
 
 def check_e9895_artifacts(map_dir: Path = MAP_DIR_DEFAULT) -> dict[str, Any]:
-    """Fail-closed offline verification of committed E3600013 ledgers, curation_e9895.json, and dashboard."""
+    """Fail-closed offline verification of committed E9895 ledgers, curation_e9895.json, and dashboard."""
     fn_idx, fn_rows = read_e9895_fn_ledger(map_dir)
     str_idx, str_rows = read_e9895_str_ledger(map_dir)
     str_cur = dashboard.load_string_curation(map_dir)
@@ -1500,7 +1500,7 @@ def check_e9895_artifacts(map_dir: Path = MAP_DIR_DEFAULT) -> dict[str, Any]:
     vr.verify_shards_agree(map_dir)
 
     # Disjointness checks:
-    # 1. Function rows: 0 overlap with E3600008 excluded artifacts, ascending unique VAs
+    # 1. Function rows: 0 overlap with E9668 excluded artifacts, ascending unique VAs
     excluded_fn_vas = {
         int(json.loads(ln)[0], 16)
         for ln in (map_dir / "curation-e9668-artifacts.jsonl").read_text(encoding="utf-8").splitlines()
@@ -1508,12 +1508,12 @@ def check_e9895_artifacts(map_dir: Path = MAP_DIR_DEFAULT) -> dict[str, Any]:
     }
     fn_vas = [int(r[0], 16) for r in fn_rows]
     if fn_vas != sorted(set(fn_vas)):
-        raise RuntimeError("E3600013 function ledger VAs are not strictly ascending unique")
+        raise RuntimeError("E9895 function ledger VAs are not strictly ascending unique")
     fn_art_overlap = len(set(fn_vas) & excluded_fn_vas)
     if fn_art_overlap != 0:
-        raise RuntimeError(f"E3600013 function ledger overlaps {fn_art_overlap} excluded artifacts")
+        raise RuntimeError(f"E9895 function ledger overlaps {fn_art_overlap} excluded artifacts")
 
-    # 2. String curation: 0 overlap with ALL promoted strings (E3600008 + E3600010 + E3600013)
+    # 2. String curation: 0 overlap with ALL promoted strings (E9668 + E9891 + E9895)
     all_ver_strs: set[int] = set()
     for fname in ("strings-e9668-01.jsonl", "strings-e9891-01.jsonl", STR_PART_NAME):
         for ln in (map_dir / fname).read_text(encoding="utf-8").splitlines():
@@ -1528,7 +1528,7 @@ def check_e9895_artifacts(map_dir: Path = MAP_DIR_DEFAULT) -> dict[str, Any]:
     if str_cur_overlap != 0:
         raise RuntimeError(f"curation-e9895-strings.jsonl overlaps {str_cur_overlap} verified strings")
 
-    # 3. Verify 0 overlap between E3600013 new strings and E3600008+E3600010 strings
+    # 3. Verify 0 overlap between E9895 new strings and E9668+E9891 strings
     prior_strs: set[int] = set()
     for fname in ("strings-e9668-01.jsonl", "strings-e9891-01.jsonl"):
         for ln in (map_dir / fname).read_text(encoding="utf-8").splitlines():
@@ -1536,9 +1536,9 @@ def check_e9895_artifacts(map_dir: Path = MAP_DIR_DEFAULT) -> dict[str, Any]:
                 prior_strs.add(int(json.loads(ln)[0], 16))
     new_str_vas = [int(r[0], 16) for r in str_rows]
     if new_str_vas != sorted(set(new_str_vas)):
-        raise RuntimeError("E3600013 string ledger VAs are not strictly ascending unique")
+        raise RuntimeError("E9895 string ledger VAs are not strictly ascending unique")
     if set(new_str_vas) & prior_strs:
-        raise RuntimeError("E3600013 string ledger overlaps prior E3600008/E3600010 verified strings")
+        raise RuntimeError("E9895 string ledger overlaps prior E9668/E9891 verified strings")
 
     res = dashboard.compute(shards, curation=fn_cur, string_curation=str_cur)
     return {
@@ -1715,7 +1715,7 @@ def run_promote(map_dir: Path = MAP_DIR_DEFAULT, receipt_path: Path = RECEIPT_DE
     delta_spec_ready = new_s_from_l + new_s_from_d
     fn_index = {
         "schema_version": 1,
-        "evidence": "E3600013",
+        "evidence": "E9895",
         "delta_by_shard": {
             "C9R": {
                 "located": delta_located,
@@ -1762,7 +1762,7 @@ def run_promote(map_dir: Path = MAP_DIR_DEFAULT, receipt_path: Path = RECEIPT_DE
     str_method_counts = Counter(r[1] for r in new_str_rows)
     str_index = {
         "schema_version": 1,
-        "evidence": "E3600013",
+        "evidence": "E9895",
         "vcd_sha256": cxd.VCD_SHA256,
         "rows": len(new_str_rows),
         "total_live_verified_cumulative": str_meta["live_unicorn_verified_total"],
@@ -1786,7 +1786,7 @@ def run_promote(map_dir: Path = MAP_DIR_DEFAULT, receipt_path: Path = RECEIPT_DE
 
     str_curation_manifest = {
         "schema_version": 1,
-        "evidence": "E3600013",
+        "evidence": "E9895",
         "image_sha256": cxd.VCD_SHA256,
         "image_bytes": raw_len,
         "raw_strings": str_meta["total_strings"],
@@ -1820,7 +1820,7 @@ def run_promote(map_dir: Path = MAP_DIR_DEFAULT, receipt_path: Path = RECEIPT_DE
     # 7. Fail-closed verification & receipt write
     summary = check_e9895_artifacts(map_dir)
     receipt = {
-        "evidence": "E3600013",
+        "evidence": "E9895",
         "vcd_sha256": cxd.VCD_SHA256,
         "boot_warmup": boot_meta,
         "functions": {
@@ -1840,10 +1840,10 @@ def run_promote(map_dir: Path = MAP_DIR_DEFAULT, receipt_path: Path = RECEIPT_DE
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="E3600013 Wave 4 MIPS32 + curated strings promoter")
+    parser = argparse.ArgumentParser(description="E9895 Wave 4 MIPS32 + curated strings promoter")
     parser.add_argument("--map-dir", type=Path, default=MAP_DIR_DEFAULT)
     parser.add_argument("--receipt", type=Path, default=RECEIPT_DEFAULT)
-    parser.add_argument("--check", action="store_true", help="verify committed E3600013 artifacts offline")
+    parser.add_argument("--check", action="store_true", help="verify committed E9895 artifacts offline")
     args = parser.parse_args(argv)
     if args.check:
         summary = check_e9895_artifacts(args.map_dir)

@@ -1,4 +1,4 @@
-"""Tests for E2300005 libmpr.so denominator curation and tag consumer Unicorn verification."""
+"""Tests for E9659 libmpr.so denominator curation and tag consumer Unicorn verification."""
 from __future__ import annotations
 
 import json

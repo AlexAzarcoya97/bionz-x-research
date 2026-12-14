@@ -1,4 +1,4 @@
-"""Tests for E3600008 curated active-denominator dashboard, ledgers, and live Unicorn replay."""
+"""Tests for E9668 curated active-denominator dashboard, ledgers, and live Unicorn replay."""
 from __future__ import annotations
 
 import contextlib
@@ -98,7 +98,7 @@ def _make_synthetic_map(tmp_dir: Path) -> tuple[dict[str, dict], dict, dict]:
 
     curation = {
         "schema_version": 1,
-        "evidence": "E3600008",
+        "evidence": "E9668",
         "image_sha256": SYN_SHA,
         "image_bytes": 64,
         "raw_functions": 10,
@@ -180,7 +180,7 @@ class SyntheticCurationTests(unittest.TestCase):
         rendered = doc.read_text(encoding="utf-8")
         self.assertIn("raw /", rendered)
         self.assertIn("curated active", rendered)
-        self.assertIn("Curated active denominator (E3600008):", rendered)
+        self.assertIn("Curated active denominator (E9668):", rendered)
 
     def test_rejects_excluding_promoted_states(self) -> None:
         bad = json.loads(json.dumps(self.curation))

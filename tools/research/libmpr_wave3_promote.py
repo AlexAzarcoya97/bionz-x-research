@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""E2300011 (Wave 3): 3-hop ConStream + .init_array warmup, zero-member & 1-level split-vtable,
+"""E9892 (Wave 3): 3-hop ConStream + .init_array warmup, zero-member & 1-level split-vtable,
 small-size/index argument tuples, 3-level Fea-MMgr chains (0x00a5b6a0/0x00a5b898/0x00a5bb18),
 2/3-level real mp4lib_io_ops callback tables, and strict Tarjan SCC closure for libmpr.so.
 
-Strictly fail-closed under E0886/E2300009/E2300011:
+Strictly fail-closed under E0886/E9669/E9892:
   - Zero fabricated returns for libmpr.so code; zero faking of pthread_create/pthread_join/MprEvent::Wait
   - Unconditionally rejects U (unbound import), V (ABI violation), S (disallowed SVC/ioctl),
     NULL-guard-only baselines (indices 0..2), and POSIX_IO_BLOCKED_PLT on BOTH LIVE_VTABLE_V4_REPLAY
@@ -47,7 +47,7 @@ from tools.research import libmpr_vtable_cfg_promote as vprom
 from tools.research import libmpr_wave2_promote as w2
 from tools.research import libmpr_xavc_record_callback as xavc_cb
 
-EVIDENCE = "E2300011"
+EVIDENCE = "E9892"
 LIBRARY = "libmpr"
 MAP_DIR = ROOT / "docs" / "libmpr-map"
 SHARDS_DIR = MAP_DIR / "shards"
@@ -353,7 +353,7 @@ def classify_v4_target(
     rec_dag_closed_vas: set[int],
     has_blocked_plt: bool = False,
 ) -> tuple[str, str]:
-    """Fail-closed E0886/E2300011 classification: unconditionally rejects POSIX_IO_BLOCKED_PLT,
+    """Fail-closed E0886/E9892 classification: unconditionally rejects POSIX_IO_BLOCKED_PLT,
     U/V/S, and NULL-guard-only baselines (indices 0..2)."""
     if has_blocked_plt or hit_unbound or "U" in outcomes or "V" in outcomes or "S" in outcomes:
         return ("L", "NONE")
@@ -373,7 +373,7 @@ def load_post_wave2_states(
     shards_dir: Path,
 ) -> tuple[dict[int, dict[str, Any]], dict[int, str], set[int], dict[int, str]]:
     """Load remaining non-SPEC_READY exports, M9R states (D/L), all prior SPEC_READY VAs
-    (including E2300009 + upstream original-m9r-contracts.jsonl + shard states + xavc_cb), and export_by_va."""
+    (including E9669 + upstream original-m9r-contracts.jsonl + shard states + xavc_cb), and export_by_va."""
     decompiled_exports, m9r_states, prior_spec_ready, export_by_va = w2.load_post_e9661_states(
         map_dir, shards_dir
     )
@@ -780,7 +780,7 @@ def run_promotion(
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="E2300011 Wave 3 libmpr functions/exports promoter")
+    parser = argparse.ArgumentParser(description="E9892 Wave 3 libmpr functions/exports promoter")
     parser.add_argument("--tree", type=Path, default=None, help="Path to 0700_part_image/dev")
     parser.add_argument("--snapshot-dir", type=Path, default=None, help="Path to im_snapshot dir")
     parser.add_argument("--jobs", type=int, default=8, help="Worker process count")

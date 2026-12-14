@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Tests for E2300004 libmpr.so symbolic call-DAG closure and stateful C++ Unicorn replay."""
+"""Tests for E9658 libmpr.so symbolic call-DAG closure and stateful C++ Unicorn replay."""
 from __future__ import annotations
 
 import hashlib
@@ -50,7 +50,7 @@ class LedgerAndReceiptIntegrityTests(unittest.TestCase):
         idx_path = dag.MAP_DIR / dag.DAG_INDEX_NAME
         self.assertTrue(idx_path.exists(), f"missing {idx_path}")
         idx = json.loads(idx_path.read_text(encoding="utf-8"))
-        self.assertEqual(idx["evidence"], "E2300004")
+        self.assertEqual(idx["evidence"], "E9658")
         self.assertGreater(idx["exports_promoted_spec_ready"], 0)
         self.assertGreater(idx["m9r_total_spec_ready_promoted"], 0)
 

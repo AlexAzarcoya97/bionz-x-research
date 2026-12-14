@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""E3600008: Curated active-denominator manifest, RTOS/UCP/vtable live Unicorn replay, and CFG-edge string verification.
+"""E9668: Curated active-denominator manifest, RTOS/UCP/vtable live Unicorn replay, and CFG-edge string verification.
 
-Builds strictly additively on E0887 (`mips-replay-*`), E3600002 (`mips-deep-*`),
-E3600003 (`mips-cxd-isa-*`), and E3600005 (`mips-cxd-dag-*`) without relaxing any
+Builds strictly additively on E0887 (`mips-replay-*`), E9656 (`mips-deep-*`),
+E9663 (`mips-cxd-isa-*`), and E9665 (`mips-cxd-dag-*`) without relaxing any
 fidelity invariant:
 
 1. Generates and verifies ``docs/vcdcodec-map/curation_e9668.json`` and
@@ -51,7 +51,7 @@ from tools.research import vcdcodec_cxd_dag_promote as dag  # noqa: E402
 from tools.research import vcdcodec_dashboard as dashboard  # noqa: E402
 from tools.research import vcdcodec_mips_replay as vr  # noqa: E402
 
-EVIDENCE_ID = "E3600008"
+EVIDENCE_ID = "E9668"
 FN_INDEX_NAME = "mips-cxd-e9668-index.json"
 FN_PART_PREFIX = "mips-cxd-e9668-"
 STR_INDEX_NAME = "strings-e9668-index.json"
@@ -651,7 +651,7 @@ def read_e9668_str_ledger(map_dir: Path) -> tuple[dict[str, Any], list[list[Any]
 
 
 def check_e9668_artifacts(map_dir: Path) -> dict[str, Any]:
-    """Offline fail-closed verification of all E3600008 ledgers, curation manifest, and shards."""
+    """Offline fail-closed verification of all E9668 ledgers, curation manifest, and shards."""
     fn_idx, fn_rows = read_e9668_fn_ledger(map_dir)
     str_idx, str_rows = read_e9668_str_ledger(map_dir)
 
@@ -663,7 +663,7 @@ def check_e9668_artifacts(map_dir: Path) -> dict[str, Any]:
         raise SystemExit(f"missing {map_dir / CURATION_NAME}")
     dashboard.validate_curation(curation, base, shards, map_dir)
 
-    # Verify zero overlap between excluded artifacts and ALL promoted ledger VAs (E0887..E3600008)
+    # Verify zero overlap between excluded artifacts and ALL promoted ledger VAs (E0887..E9668)
     art_path = map_dir / curation["excluded_ledger"]["file"]
     art_vas = {
         json.loads(ln)[0]
@@ -692,7 +692,7 @@ def check_e9668_artifacts(map_dir: Path) -> dict[str, Any]:
     if overlap:
         raise SystemExit(f"fail-closed violation: {len(overlap)} excluded artifacts appear in promoted ledgers")
 
-    # Verify strict promotion bar on E3600008 function rows: UCP/VTABLE/RTOS rows cannot be "S"
+    # Verify strict promotion bar on E9668 function rows: UCP/VTABLE/RTOS rows cannot be "S"
     for row in fn_rows:
         st_ch, method = row[1], row[4]
         if method in ("CXD_UCP_HW_REPLAY", "CXD_VTABLE_E9668", "CXD_RTOS_REPLAY") and st_ch != "D":
@@ -732,7 +732,7 @@ def promote_e9668(
     finally:
         db.close()
 
-    # 1. Load all 4 prior ledgers (E0887 + E3600002 + E3600003 + E3600005)
+    # 1. Load all 4 prior ledgers (E0887 + E9656 + E9663 + E9665)
     _r_idx, r_rows = vr.read_ledger(map_dir)
     deep_idx = json.loads((map_dir / "mips-deep-index.json").read_text(encoding="utf-8"))
     d_rows = [
@@ -1003,7 +1003,7 @@ def promote_e9668(
             "Raw function denominator (11,764) is preserved unchanged in all shards and dashboards.",
             "All 4,978 excluded entries are [O]-proven Phase-0 prologue-scanner artifacts "
             "(4,939 pos_sp_jr_ra_delay_slot, 22 pos_sp_inline_epilogue, 4 pos_sp_other_branch_delay_slot, "
-            "13 non_code_data_region) with 0 overlap against all promoted ledgers (E0887..E3600008).",
+            "13 non_code_data_region) with 0 overlap against all promoted ledgers (E0887..E9668).",
             "State split uses E0879's measured 2,062 non-prologue UNMAPPED artifacts + 2,916 LOCATED "
             "epilogue artifacts, retaining 9 genuine UNMAPPED true-prologue functions in the active denominator.",
         ],
@@ -1109,7 +1109,7 @@ def main(argv: list[str] | None = None) -> int:
         type=Path,
         default=ROOT / "artifacts" / "analysis" / "vcdcodec-map" / "e9668_receipt.json",
     )
-    ap.add_argument("--check", action="store_true", help="verify committed E3600008 ledgers & curation offline")
+    ap.add_argument("--check", action="store_true", help="verify committed E9668 ledgers & curation offline")
     ap.add_argument("--no-write-shards", action="store_true")
     args = ap.parse_args(argv)
 

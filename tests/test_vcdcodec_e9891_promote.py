@@ -1,4 +1,4 @@
-"""Tests for E3600010 Wave 3 concolic Unicorn replay, strict fall-through REC_DAG_V2, and strings."""
+"""Tests for E9891 Wave 3 concolic Unicorn replay, strict fall-through REC_DAG_V2, and strings."""
 from __future__ import annotations
 
 import hashlib
@@ -106,7 +106,7 @@ class LiveUnicornE9891SpotTests(unittest.TestCase):
         ucp_ready, _idle, _ = e9668.build_ucp_hardware_banks(words)
         runner = cxd.UnicornCxdMipsRunner(raw)
 
-        # 1. Full-span opcode audit on EVERY SPEC_READY row in E3600010: 0 disallowed ops!
+        # 1. Full-span opcode audit on EVERY SPEC_READY row in E9891: 0 disallowed ops!
         spec_checked = 0
         for row in fn_rows:
             if row[1] != "S":

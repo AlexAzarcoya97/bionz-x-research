@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""E2300010 Wave 2 #libmpr [TAG] consumer promotion & 15/16 UIPC queue server verification.
+"""E9670 Wave 2 #libmpr [TAG] consumer promotion & 15/16 UIPC queue server verification.
 
-Extends E2300008 cleanly (additive, strictly isolated to ``tags`` and ``M1A osal-uipc-bridge``
+Extends E9662 cleanly (additive, strictly isolated to ``tags`` and ``M1A osal-uipc-bridge``
 in ``abi_items``; never touches ``exports``, ``functions``, ``imports``, ``curation_e9659.json``,
 or ``#vcdcodec``):
 
 1. Cross-library + live-snapshot Unicorn 2.1.4 replay of the 42 remaining DECOMPILED [TAG]
-   subsystems from E2300008 using:
+   subsystems from E9662 using:
    - Wave2TagMachine (CrossLibTagAbiMachine + 4 MiB object arena + real .rel.dyn vtables +
      full non-libmpr RW restore + authentic CLI (argc, argv) + standard POSIX UTC fallback
      ``open("/etc/localtime") -> -ENOENT``).
@@ -44,7 +44,7 @@ if str(ROOT) not in sys.path:
 from tools.research import libmpr_dashboard as dashboard
 from tools.research import libmpr_tags_abi_promote as e9662
 
-EVIDENCE = "E2300010"
+EVIDENCE = "E9670"
 DEFAULT_MAP_DIR = ROOT / "docs" / "libmpr-map"
 DEFAULT_TRACKED_SUMMARY_PATH = DEFAULT_MAP_DIR / "tags_abi_e9670_summary.json"
 DEFAULT_RECEIPT_PATH = ROOT / "artifacts" / "analysis" / "libmpr" / "tags_abi_e9670_receipt.json"
@@ -61,7 +61,7 @@ VIEW_TABLE_VTABLE = 0x0055F514
 
 
 class PromoteError(RuntimeError):
-    """Fail-closed error for E2300010 verification/promotion."""
+    """Fail-closed error for E9670 verification/promotion."""
 
 
 def _sha256_file(path: Path) -> str:
@@ -300,7 +300,7 @@ class Wave2TagMachine(e9662.CrossLibTagAbiMachine):
 
 
 def collect_e9670_tag_cohort(map_dir: Path, e9662_receipt_path: Path) -> list[dict[str, Any]]:
-    """Collect the exact 42-tag E2300010 cohort (idempotent across reruns)."""
+    """Collect the exact 42-tag E9670 cohort (idempotent across reruns)."""
     cur = json.loads((map_dir / "curation_e9659.json").read_text(encoding="utf-8"))
     excluded = {row["tag"] for row in cur["excluded_tags"]}
 
@@ -342,7 +342,7 @@ def verify_remaining_42_tags(
 
     cohort = collect_e9670_tag_cohort(map_dir, e9662_receipt_path)
     if len(cohort) != 42:
-        raise PromoteError(f"expected exact 42-tag E2300010 cohort, got {len(cohort)}")
+        raise PromoteError(f"expected exact 42-tag E9670 cohort, got {len(cohort)}")
 
     mpr_path = dev_dir / "nflasha15_unpacked" / "lib" / "libmpr.so"
     mpr_bytes = mpr_path.read_bytes()
@@ -361,10 +361,10 @@ def verify_remaining_42_tags(
         mpr_path, mach.limg, text_start, text_end, export_by_va
     )
 
-    # Reconstruct candidate functions from .rel.dyn if E2300008 receipt is absent
+    # Reconstruct candidate functions from .rel.dyn if E9662 receipt is absent
     missing_cands = [r for r in cohort if not r["candidate_fns"]]
     if missing_cands:
-        # Derive direct .text consumers using E2300008's own resolver
+        # Derive direct .text consumers using E9662's own resolver
         direct_map, table_map = e9662.build_tag_consumer_maps(mpr_bytes, secs, exidx_vas)
         for r in missing_cands:
             sva = int(r["sample_vaddr"], 16)
@@ -514,7 +514,7 @@ def verify_remaining_42_tags(
 
 
 def apply_e9670_to_shards(map_dir: Path, tag_res: dict[str, Any], uipc_res: dict[str, Any]) -> dict[str, int]:
-    """Apply E2300010 promotions ONLY to ``tags`` and ``M1A osal-uipc-bridge`` (never exports/functions/imports)."""
+    """Apply E9670 promotions ONLY to ``tags`` and ``M1A osal-uipc-bridge`` (never exports/functions/imports)."""
     cur = json.loads((map_dir / "curation_e9659.json").read_text(encoding="utf-8"))
     excluded_tags = {row["tag"] for row in cur["excluded_tags"]}
 
@@ -529,7 +529,7 @@ def apply_e9670_to_shards(map_dir: Path, tag_res: dict[str, Any], uipc_res: dict
     for sp in sorted((map_dir / "shards").glob("M*.json")):
         d = json.loads(sp.read_text(encoding="utf-8"))
         changed = False
-        # 1. Update M1A osal-uipc-bridge ABI item notes & evidence (preserving E2300008)
+        # 1. Update M1A osal-uipc-bridge ABI item notes & evidence (preserving E9662)
         if d["domain"] == "M1A":
             for a in d.get("abi_items", []):
                 if a["id"] == "osal-uipc-bridge":
@@ -539,7 +539,7 @@ def apply_e9670_to_shards(map_dir: Path, tag_res: dict[str, Any], uipc_res: dict
                     a["evidence"] = ev
                     a["state"] = "SPEC_READY"
                     a["notes"] = (
-                        "SPEC_READY (E2747/E2300006/E2300008/E2300010): 14 osal_* imports, 128 call sites, 7 wrapper families; "
+                        "SPEC_READY (E2747/E9660/E9662/E9670): 14 osal_* imports, 128 call sites, 7 wrapper families; "
                         "linked Unicorn replay of libmpr.so 0x718db0 through real libosal_uipc.so completes all 6 "
                         "/dev/uipc ioctls (0x8000000c, 0x8000000a, 0x80000004, 0x80000007, 0x8000000b, 0x8000000c -> r0=0). "
                         "15/16 queues attributed [O] to exact firmware servers: dmm.ko (0x61003c), av-cam.bin (0x930101 SacLib "
@@ -548,7 +548,7 @@ def apply_e9670_to_shards(map_dir: Path, tag_res: dict[str, Any], uipc_res: dict
                         "libInfraMetaSupplier.so (0x19c0506), libmpr.so (0xc70047 CodecRcv), and libInfraMediaDetect.so "
                         "(0xaf816f MediaDetect: _ZN16InfraMediaDetectC2Ev 0x7f64 -> libMWF.so EventWrapper::RegisterCallBack "
                         "0x1d958 -> osal_reg_sync_msg_queue_cb); 0x55001f (CodecSnd / AVBBC family, 0 static server sites across "
-                        "av-cam.bin/vmlinux/bonobo/kmod/bin/lib) retained [U]. (E2300008/E2300010)"
+                        "av-cam.bin/vmlinux/bonobo/kmod/bin/lib) retained [U]. (E9662/E9670)"
                     )
                     abi_updated += 1
                     changed = True
@@ -618,7 +618,7 @@ def check_tracked(
     map_dir: Path = DEFAULT_MAP_DIR,
     tracked_summary_path: Path = DEFAULT_TRACKED_SUMMARY_PATH,
 ) -> dict[str, Any]:
-    """Fail-closed offline check of tracked E2300010 summary against shards and curation manifest."""
+    """Fail-closed offline check of tracked E9670 summary against shards and curation manifest."""
     if not tracked_summary_path.exists():
         raise PromoteError(f"missing {tracked_summary_path}")
     summary = json.loads(tracked_summary_path.read_text(encoding="utf-8"))
@@ -683,7 +683,7 @@ def check_tracked(
 
 
 def main(argv: list[str] | None = None) -> int:
-    ap = argparse.ArgumentParser(description="E2300010 Wave 2 #libmpr tag & UIPC queue server promoter.")
+    ap = argparse.ArgumentParser(description="E9670 Wave 2 #libmpr tag & UIPC queue server promoter.")
     ap.add_argument("--map-dir", default=str(DEFAULT_MAP_DIR))
     ap.add_argument("--receipt-out", default=str(DEFAULT_RECEIPT_PATH))
     ap.add_argument("--summary-out", default=str(DEFAULT_TRACKED_SUMMARY_PATH))
@@ -699,7 +699,7 @@ def main(argv: list[str] | None = None) -> int:
     map_dir = Path(args.map_dir)
     if args.check:
         res = check_tracked(map_dir, Path(args.summary_out))
-        print(f"E2300010 Wave 2 tags/UIPC check ok: {res}")
+        print(f"E9670 Wave 2 tags/UIPC check ok: {res}")
         return 0
 
     fw_root = Path(args.fw_root) if args.fw_root else e9662.resolve_fw_root()
@@ -725,7 +725,7 @@ def main(argv: list[str] | None = None) -> int:
         summary_path = Path(args.summary_out)
         summary_path.write_bytes((json.dumps(summary, indent=2, ensure_ascii=False) + "\n").encode("utf-8"))
         print(
-            f"Applied E2300010: +{applied['tags_updated']} tags -> SPEC_READY "
+            f"Applied E9670: +{applied['tags_updated']} tags -> SPEC_READY "
             f"(tags curated {summary['metrics_after']['curated_tags_pct']}%, "
             f"overall raw {summary['metrics_after']['raw_overall_pct']}% / "
             f"curated {summary['metrics_after']['curated_overall_pct']}%), "
@@ -733,7 +733,7 @@ def main(argv: list[str] | None = None) -> int:
         )
     else:
         print(
-            f"Dry-run E2300010: {tag_res['promoted_count']}/{tag_res['cohort_evaluated']} tags verifiable "
+            f"Dry-run E9670: {tag_res['promoted_count']}/{tag_res['cohort_evaluated']} tags verifiable "
             f"({tag_res['proof_classes']}), UIPC 0x00af816f=[O] (libInfraMediaDetect.so), 0x0055001f=[U]."
         )
     return 0

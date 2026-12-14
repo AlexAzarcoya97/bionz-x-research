@@ -1,4 +1,4 @@
-"""Tests for E3600002 vcdcodec deep string and KSEG1-MMIO function replay."""
+"""Tests for E9656 vcdcodec deep string and KSEG1-MMIO function replay."""
 from __future__ import annotations
 
 import hashlib
@@ -14,7 +14,7 @@ DEEP_IDX = MAP_DIR / "mips-deep-index.json"
 class TestVcdcodecDeepVerify(unittest.TestCase):
     def test_deep_ledger_and_string_promotions(self) -> None:
         idx = json.loads(DEEP_IDX.read_text(encoding="utf-8"))
-        self.assertEqual(idx["evidence"], "E3600002")
+        self.assertEqual(idx["evidence"], "E9656")
         total_rows = 0
         for part in idx["parts"]:
             raw = (MAP_DIR / part["file"]).read_bytes()

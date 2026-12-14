@@ -1,4 +1,6 @@
-# E3700001: `#viewunified2` Wave 5 — Live `im.elf` Snapshot, `.init_array` Warmup, Real `.rel.dyn` Vtable Replay, and Strict Tarjan SCC `REC_DAG_CLOSED` (`85.31% -> 97.33%`)
+# E3700001 — `#viewunified2` Wave 5 — Live `im.elf` Snapshot, `.init_array` Warmup, Real `.rel.dyn` Vtable Replay, and Strict Tarjan SCC `REC_DAG_CLOSED` (`85.31% -> 97.33%`)
+
+Date: 2026-12-12
 
 - **Date:** 2026-12-14
 - **Track:** `#viewunified2` (`viewUnified2.so`, ILCE-6400 firmware 2.00 updater)

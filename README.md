@@ -119,9 +119,9 @@ pip install -r requirements.txt
 python -m unittest discover -s tests -q
 ```
 
-The last recorded full offline suite had 4616 tests (2026-11-30, [`docs/TOOLCHAIN.md`](docs/TOOLCHAIN.md)); skips are never counted as passes. Latest Tier 1 RE record: [`E9890`](docs/evidence/9890-libmpr-retained-avc-count-and-media-timelines.md).
+The last recorded full offline suite had 4616 tests (2026-11-30, [`docs/TOOLCHAIN.md`](docs/TOOLCHAIN.md)); skips are never counted as passes. Latest Tier 1 RE record: [`E3700001`](docs/evidence/3700001-viewunified2-live-snapshot-vtable-and-rec-dag-promotion.md).
 
-![Research status: demonstrated results and remaining boundaries](docs/images/research-status.svg?v=f3e164890fed)
+![Research status: demonstrated results and remaining boundaries](docs/images/research-status.svg?v=a5bc4b03cfc2)
 
 [Test suite growth over time](docs/images/test-growth.svg) · [av-cam.bin deep-analysis progress](docs/images/avcam-status.svg) · [DFE output-path progress](docs/DFEOUT_RESEARCH_MAP.md) · [Current technical state](docs/CURRENT_STATE.md) · [Knowledge map](docs/map/README.md)
 

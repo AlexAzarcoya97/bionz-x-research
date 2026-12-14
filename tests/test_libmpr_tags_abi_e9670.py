@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Tests for E2300010 Wave 2 #libmpr [TAG] promotion and 15/16 UIPC queue server attribution."""
+"""Tests for E9670 Wave 2 #libmpr [TAG] promotion and 15/16 UIPC queue server attribution."""
 from __future__ import annotations
 
 import hashlib
@@ -37,7 +37,7 @@ class E9670OfflineIntegrityTests(unittest.TestCase):
         raw = SUMMARY_PATH.read_bytes()
         self.assertNotIn(b"\r\n", raw)
         summary = json.loads(raw.decode("utf-8"))
-        self.assertEqual(summary["evidence"], "E2300010")
+        self.assertEqual(summary["evidence"], "E9670")
         self.assertEqual(summary["uipc_queues_total"], 16)
         self.assertEqual(summary["uipc_queues_observed"], 15)
         self.assertEqual(summary["uipc_queues_unknown"], 1)

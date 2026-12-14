@@ -1,9 +1,9 @@
-"""E3600015 Wave 4b #vcdcodec MIPS32 + live hoisted-string promotion pipeline.
+"""E9900 Wave 4b #vcdcodec MIPS32 + live hoisted-string promotion pipeline.
 
-Stacks cleanly on top of E3600013 (Wave 4):
+Stacks cleanly on top of E9895 (Wave 4):
 1. Unmodified MBP (IMG2) boot-warmup RAM initialization executed live in Unicorn 2.1.4
    (``0x804e0424`` mbp_heap_init, ``0x804e0484`` mbp_ctors, ``0x8052a914`` mbp_atexit_init)
-   merged on top of the E3600013 SPU boot-warmup RAM seeds.
+   merged on top of the E9895 SPU boot-warmup RAM seeds.
 2. Concolic V5 dual-engine replay (Python + Unicorn 2.1.4, ``cp0_unicorn_parity=True``,
    0 mismatches committed):
    - Adds ``[O]``-proven UCP ready-bit0 register ``0x370`` (``0x80514830``) alongside
@@ -1380,10 +1380,10 @@ def read_e9900_fn_ledger(map_dir: Path) -> tuple[dict[str, Any], list[list[Any]]
         p = map_dir / part["file"]
         blob = p.read_bytes()
         if len(blob) != int(part["bytes"]) or _sha256_bytes(blob) != part["sha256"]:
-            raise RuntimeError(f"E3600015 fn ledger integrity mismatch: {part['file']}")
+            raise RuntimeError(f"E9900 fn ledger integrity mismatch: {part['file']}")
         part_rows = [json.loads(ln) for ln in blob.decode("utf-8").splitlines() if ln.strip()]
         if len(part_rows) != int(part["rows"]):
-            raise RuntimeError(f"E3600015 fn ledger row count mismatch: {part['file']}")
+            raise RuntimeError(f"E9900 fn ledger row count mismatch: {part['file']}")
         rows.extend(part_rows)
     return idx, rows
 
@@ -1395,10 +1395,10 @@ def read_e9900_str_ledger(map_dir: Path) -> tuple[dict[str, Any], list[list[Any]
         p = map_dir / part["file"]
         blob = p.read_bytes()
         if len(blob) != int(part["bytes"]) or _sha256_bytes(blob) != part["sha256"]:
-            raise RuntimeError(f"E3600015 str ledger integrity mismatch: {part['file']}")
+            raise RuntimeError(f"E9900 str ledger integrity mismatch: {part['file']}")
         part_rows = [json.loads(ln) for ln in blob.decode("utf-8").splitlines() if ln.strip()]
         if len(part_rows) != int(part["rows"]):
-            raise RuntimeError(f"E3600015 str ledger row count mismatch: {part['file']}")
+            raise RuntimeError(f"E9900 str ledger row count mismatch: {part['file']}")
         rows.extend(part_rows)
     return idx, rows
 
@@ -1423,7 +1423,7 @@ def _load_prior_including_e9895(map_dir: Path) -> tuple[dict[int, str], set[int]
 
 
 def check_e9900_artifacts(map_dir: Path = MAP_DIR_DEFAULT) -> dict[str, Any]:
-    """Fail-closed offline verification of committed E3600015 ledgers and dashboard parity."""
+    """Fail-closed offline verification of committed E9900 ledgers and dashboard parity."""
     fn_idx, fn_rows = read_e9900_fn_ledger(map_dir)
     str_idx, str_rows = read_e9900_str_ledger(map_dir)
 
@@ -1436,7 +1436,7 @@ def check_e9900_artifacts(map_dir: Path = MAP_DIR_DEFAULT) -> dict[str, Any]:
     dashboard.validate_curation(fn_cur, base, shards, map_dir)
     dashboard.validate_string_curation(str_cur, base, shards, map_dir)
 
-    # 1. Function ledger: 0 overlap with E3600008 artifact exclusions, 0 unicorn mismatches
+    # 1. Function ledger: 0 overlap with E9668 artifact exclusions, 0 unicorn mismatches
     excluded_fn_vas = {
         int(json.loads(ln)[0], 16)
         for ln in (map_dir / "curation-e9668-artifacts.jsonl").read_text(encoding="utf-8").splitlines()
@@ -1444,9 +1444,9 @@ def check_e9900_artifacts(map_dir: Path = MAP_DIR_DEFAULT) -> dict[str, Any]:
     }
     fn_vas = {int(r[0], 16) for r in fn_rows}
     if fn_vas & excluded_fn_vas:
-        raise RuntimeError("E3600015 function ledger overlaps curation-e9668-artifacts.jsonl")
+        raise RuntimeError("E9900 function ledger overlaps curation-e9668-artifacts.jsonl")
     if int(fn_idx.get("unicorn_mismatches", -1)) != 0:
-        raise RuntimeError("E3600015 unicorn_mismatches != 0")
+        raise RuntimeError("E9900 unicorn_mismatches != 0")
 
     # 2. String ledger: 0 overlap with curation-e9895-strings.jsonl and prior string ledgers
     excluded_str_vas = {
@@ -1464,9 +1464,9 @@ def check_e9900_artifacts(map_dir: Path = MAP_DIR_DEFAULT) -> dict[str, Any]:
             prior_str_vas.add(int(r[0], 16))
     new_str_vas = {int(r[0], 16) for r in str_rows}
     if new_str_vas & excluded_str_vas:
-        raise RuntimeError("E3600015 strings overlap curation-e9895-strings.jsonl")
+        raise RuntimeError("E9900 strings overlap curation-e9895-strings.jsonl")
     if new_str_vas & prior_str_vas:
-        raise RuntimeError("E3600015 strings overlap prior string ledgers")
+        raise RuntimeError("E9900 strings overlap prior string ledgers")
 
     vr.verify_shards_agree(map_dir)
     res = dashboard.compute(shards, curation=fn_cur, string_curation=str_cur)
@@ -1663,7 +1663,7 @@ def run_promote(map_dir: Path = MAP_DIR_DEFAULT, receipt_path: Path = RECEIPT_DE
     delta_spec_ready = new_s_from_l + new_s_from_d
     fn_index = {
         "schema_version": 1,
-        "evidence": "E3600015",
+        "evidence": "E9900",
         "delta_by_shard": {
             "C9R": {
                 "located": delta_located,
@@ -1706,7 +1706,7 @@ def run_promote(map_dir: Path = MAP_DIR_DEFAULT, receipt_path: Path = RECEIPT_DE
     str_cum = len(prior_str_vas) + len(new_str_rows)
     str_index = {
         "schema_version": 1,
-        "evidence": "E3600015",
+        "evidence": "E9900",
         "vcd_sha256": cxd.VCD_SHA256,
         "rows": len(new_str_rows),
         "total_live_verified_cumulative": str_cum,
@@ -1737,7 +1737,7 @@ def run_promote(map_dir: Path = MAP_DIR_DEFAULT, receipt_path: Path = RECEIPT_DE
 
     str_cov = c9r_data["coverage"]["strings"]
     if int(str_cov["unmapped"]) - len(new_str_rows) < 22:
-        raise RuntimeError("C9R unmapped strings would drop below E3600013 curated exclusion bound (22)")
+        raise RuntimeError("C9R unmapped strings would drop below E9895 curated exclusion bound (22)")
     str_cov["unmapped"] = int(str_cov["unmapped"]) - len(new_str_rows)
     str_cov["spec_ready"] = int(str_cov["spec_ready"]) + len(new_str_rows)
 
@@ -1746,7 +1746,7 @@ def run_promote(map_dir: Path = MAP_DIR_DEFAULT, receipt_path: Path = RECEIPT_DE
     # 7. Fail-closed verification & receipt write
     summary = check_e9900_artifacts(map_dir)
     receipt = {
-        "evidence": "E3600015",
+        "evidence": "E9900",
         "vcd_sha256": cxd.VCD_SHA256,
         "boot_warmup": boot_meta,
         "functions": {
@@ -1770,10 +1770,10 @@ def run_promote(map_dir: Path = MAP_DIR_DEFAULT, receipt_path: Path = RECEIPT_DE
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="E3600015 Wave 4b MBP warmup, REC_DAG_V4, and live strings promoter")
+    parser = argparse.ArgumentParser(description="E9900 Wave 4b MBP warmup, REC_DAG_V4, and live strings promoter")
     parser.add_argument("--map-dir", type=Path, default=MAP_DIR_DEFAULT)
     parser.add_argument("--receipt", type=Path, default=RECEIPT_DEFAULT)
-    parser.add_argument("--check", action="store_true", help="verify committed E3600015 artifacts offline")
+    parser.add_argument("--check", action="store_true", help="verify committed E9900 artifacts offline")
     args = parser.parse_args(argv)
     if args.check:
         summary = check_e9900_artifacts(args.map_dir)

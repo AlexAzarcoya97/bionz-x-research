@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""E2300008: Cross-library Unicorn verification and promotion for libmpr.so tags, ABI, and E2752 imports.
+"""E9662: Cross-library Unicorn verification and promotion for libmpr.so tags, ABI, and E2752 imports.
 
 Strictly fail-closed under E0886 (zero fabricated returns for firmware code):
   1. Loads libmpr.so + its 16 DT_NEEDED libraries (LinkedImage) AND the 4 E2752
@@ -79,7 +79,7 @@ except ImportError:  # pragma: no cover
 from tools.research import libmpr_dashboard as dashboard
 from tools.research import libmpr_denom_curation as curation_mod
 
-EVIDENCE = "E2300008"
+EVIDENCE = "E9662"
 DEFAULT_MAP_DIR = ROOT / "docs" / "libmpr-map"
 DEFAULT_RECEIPT_PATH = ROOT / "artifacts" / "analysis" / "libmpr" / "tags_abi_e9662_receipt.json"
 DEFAULT_TRACKED_SUMMARY_PATH = DEFAULT_MAP_DIR / "tags_abi_e9662_summary.json"
@@ -983,7 +983,7 @@ def verify_remaining_tags(
     all_text_rel_vals.sort()
     text_rel_keys = [x[0] for x in all_text_rel_vals]
 
-    # Collect the exact 262-tag E2300008 cohort (DECOMPILED or previously graded by E2300008) so runs are 100% idempotent
+    # Collect the exact 262-tag E9662 cohort (DECOMPILED or previously graded by E9662) so runs are 100% idempotent
     dec_tags: list[tuple[str, dict[str, Any]]] = []
     for sp in sorted((map_dir / "shards").glob("M*.json")):
         d = json.loads(sp.read_text(encoding="utf-8"))
@@ -1287,44 +1287,44 @@ def verify_dead_imports_zero_providers(fw_root: Path, map_dir: Path) -> dict[str
 
 
 def apply_promotions_to_shards(map_dir: Path, receipt: dict[str, Any]) -> dict[str, int]:
-    """Apply E2300008 promotions ONLY to tags, abi_items, and imports (never exports or functions)."""
+    """Apply E9662 promotions ONLY to tags, abi_items, and imports (never exports or functions)."""
     promoted_tags = {row["tag"]: row for row in receipt["tags"]["promoted_tags"]}
     verified_e2752 = set(receipt["e2752_imports"].keys())
     abi_ver = receipt["abi_items"]
 
     abi_notes = {
         "osal-uipc-bridge": (
-            "SPEC_READY (E2747/E2300006/E2300008): 14 osal_* imports, 128 call sites, 7 wrapper families; "
+            "SPEC_READY (E2747/E9660/E9662): 14 osal_* imports, 128 call sites, 7 wrapper families; "
             "linked Unicorn replay of libmpr.so 0x718db0 through real libosal_uipc.so completes all 6 "
             "/dev/uipc ioctls (0x8000000c, 0x8000000a, 0x80000004, 0x80000007, 0x8000000b, 0x8000000c -> r0=0). "
             "14/16 queues attributed to exact firmware servers: dmm.ko (0x61003c), av-cam.bin (0x930101 SacLib "
             "receiver 0x63a7880e/0x63a7884a), utimer.ko (0x910040..42), udate.ko (0x90013d), upm.ko (0x920277), "
             "osal_ulogio.ko (0x8f013a/0x8f0313/0x8f0139), libObj.so (0xa00214/0xa08216 GPS), "
             "libInfraMetaSupplier.so (0x19c0506), and libmpr.so (0xc70047 CodecRcv); 0x55001f and 0xaf816f "
-            "consumers outside static ELF literals recorded as unknown. (E2300008)"
+            "consumers outside static ELF literals recorded as unknown. (E9662)"
         ),
         "wfs-fsys-io-contract": (
-            "SPEC_READY (E2747/E9571/E2300008): closes all E2747 SPEC_READY gaps — concrete 7AviMMgr vtable "
+            "SPEC_READY (E2747/E9571/E9662): closes all E2747 SPEC_READY gaps — concrete 7AviMMgr vtable "
             "0x00af3708 (217 slots: Open +0x2b8=0x75e4dd, Close +0x2c8=0x75e3b1, Stat +0x2f4=0x75cf51, "
             "GetMediaRemainInfo +0x300=0x75ce01); single caller of MMgrFileAccessCtrl::CreateFileAccessCtrl "
             "(0x7c68f4) at 0x767f64; cross-library Unicorn replay with libInfraFsys.so mapped and real 0x7ccf68 "
             "ringbuf verifies WFS (0xb14c88) vs DFS (0xb12708) factory, CanAccess, ChangeSeparator, "
             "DeleteUtilityFile/SyncIfNeeded error contracts, MprFileIfCore handle list (0x880948/0x8809fc), "
-            "and MMgrMbpAcsr::mbpMifFSwfsSync (0x7c7cd4) / mbpMifFSwfsFileDelete (0x7c7d54) log emission. (E2300008)"
+            "and MMgrMbpAcsr::mbpMifFSwfsSync (0x7c7cd4) / mbpMifFSwfsFileDelete (0x7c7d54) log emission. (E9662)"
         ),
         "xavc-multiplex-abi": (
-            "SPEC_READY (E0795/E2300001/E2300002/E2300008): Unicorn replay verifies XavcMRecFltMgr_bni constructor "
+            "SPEC_READY (E0795/E9649/E9655/E9662): Unicorn replay verifies XavcMRecFltMgr_bni constructor "
             "0x3e7b14 (vptr 0x009db7f0, flags 0x3 for CodecType 0x06/0x14 vs 0xf for 0x13), complete "
             "IsAllowedChangeProxyRecType (0x3e8984) decision matrix across CodecType 0x00/0x06/0x13/0x14/0x15/0x16, "
-            "cross-linked with E2300001/E2300002 mp4lib box builders (0x8705d4/0x86f4d4/0x86f1ec), and confirms 0 "
-            "firmware providers across all 273 .so libraries for the 3 dead XavcMultiplexFilter imports. (E2300008)"
+            "cross-linked with E9649/E9655 mp4lib box builders (0x8705d4/0x86f4d4/0x86f1ec), and confirms 0 "
+            "firmware providers across all 273 .so libraries for the 3 dead XavcMultiplexFilter imports. (E9662)"
         ),
         "ifo-metadata-abi": (
-            "SPEC_READY (E0795/E2300003/E2300008): Unicorn replay verifies MMgrIfoAcsr::UpdateParams (0x7af210), "
+            "SPEC_READY (E0795/E9657/E9662): Unicorn replay verifies MMgrIfoAcsr::UpdateParams (0x7af210), "
             "MMgrMp4IfoAcsr::UpdateParams (0x7bba3c), and MMgrXavcIfoAcsr::UpdateParams (0x7c1430) returning "
             "cleanly with 0 unbound imports, anchored to pinned MEDIAPRO.XML (0xb6a704 M4ROOT -> 0x91b000, "
             "0xb6acbc PXROOT -> 0x91b81c), <NonRealTimeMeta> (0xb67bb3 -> 0x90fa94, 0xb681d3 -> 0x911488), "
-            "and xavcIfo_AVISequence vtable 0x00b75250. (E2300008)"
+            "and xavcIfo_AVISequence vtable 0x00b75250. (E9662)"
         ),
     }
 
@@ -1376,7 +1376,7 @@ def apply_promotions_to_shards(map_dir: Path, receipt: dict[str, Any]) -> dict[s
                         ev.append(EVIDENCE)
                     meta = receipt["e2752_imports"][sym]
                     imp["notes"] = (
-                        f"E2752/E2300008: provider {meta['provider']}@{meta['st_value']} "
+                        f"E2752/E9662: provider {meta['provider']}@{meta['st_value']} "
                         f"(size={meta['st_size']}): {meta['proof']}"
                     )
                     counts["imports_promoted"] += 1
@@ -1456,7 +1456,7 @@ def check_tracked(
     map_dir: Path = DEFAULT_MAP_DIR,
     tracked_summary_path: Path = DEFAULT_TRACKED_SUMMARY_PATH,
 ) -> dict[str, Any]:
-    """Fail-closed offline check of tracked E2300008 summary against shards and curation manifest."""
+    """Fail-closed offline check of tracked E9662 summary against shards and curation manifest."""
     if not tracked_summary_path.exists():
         raise PromoteError(f"missing {tracked_summary_path}")
     summary = json.loads(tracked_summary_path.read_text(encoding="utf-8"))
@@ -1469,7 +1469,7 @@ def check_tracked(
     if dash["image_sha256"] != summary["image_sha256"]:
         raise PromoteError("image_sha256 mismatch with dashboard")
 
-    # Verify all 12 ABI items are SPEC_READY and all 18 E2752 imports are SPEC_READY with E2752+E2300008
+    # Verify all 12 ABI items are SPEC_READY and all 18 E2752 imports are SPEC_READY with E2752+E9662
     abi_states: dict[str, tuple[str, list[str]]] = {}
     imp_states: dict[str, tuple[str, list[str]]] = {}
     tag_states: dict[str, tuple[str, list[str]]] = {}
@@ -1518,7 +1518,7 @@ def check_tracked(
 
 
 def main(argv: list[str] | None = None) -> int:
-    ap = argparse.ArgumentParser(description="E2300008 libmpr.so tags, ABI, and E2752 imports verifier/promoter.")
+    ap = argparse.ArgumentParser(description="E9662 libmpr.so tags, ABI, and E2752 imports verifier/promoter.")
     ap.add_argument("--map-dir", default=str(DEFAULT_MAP_DIR))
     ap.add_argument("--receipt-out", default=str(DEFAULT_RECEIPT_PATH))
     ap.add_argument("--summary-out", default=str(DEFAULT_TRACKED_SUMMARY_PATH))
@@ -1532,7 +1532,7 @@ def main(argv: list[str] | None = None) -> int:
     map_dir = Path(args.map_dir)
     if args.check:
         res = check_tracked(map_dir, Path(args.summary_out))
-        print(f"E2300008 tags/ABI/imports check ok: {res}")
+        print(f"E9662 tags/ABI/imports check ok: {res}")
         return 0
 
     fw = Path(args.fw_root) if args.fw_root else None
@@ -1545,7 +1545,7 @@ def main(argv: list[str] | None = None) -> int:
     )
     t = receipt["tags"]
     print(
-        f"E2300008 {'APPLIED' if args.apply else 'DRY-RUN'}: "
+        f"E9662 {'APPLIED' if args.apply else 'DRY-RUN'}: "
         f"ABI verified={len(receipt['abi_items'])} (12/12), "
         f"E2752 imports verified={receipt['e2752_imports_verified_count']}/18, "
         f"dead imports zero-provider confirmed={receipt['dead_imports_audit']['dead_imports_confirmed_zero_providers']}/289 "

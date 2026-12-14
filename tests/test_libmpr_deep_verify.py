@@ -1,4 +1,4 @@
-"""Tests for E2300002 libmpr deep verification (imports, ABI, tags, exports, TLS-fixed M9R)."""
+"""Tests for E9655 libmpr deep verification (imports, ABI, tags, exports, TLS-fixed M9R)."""
 from __future__ import annotations
 
 import hashlib
@@ -14,7 +14,7 @@ DEEP_IDX = MAP_DIR / "linked-internal-deep-index.json"
 class TestLibmprDeepVerify(unittest.TestCase):
     def test_deep_ledger_parts_and_sha256(self) -> None:
         idx = json.loads(DEEP_IDX.read_text(encoding="utf-8"))
-        self.assertEqual(idx["evidence"], "E2300002")
+        self.assertEqual(idx["evidence"], "E9655")
         self.assertEqual(idx["library"], "libmpr")
         total_rows = 0
         for part in idx["parts"]:

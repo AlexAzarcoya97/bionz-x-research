@@ -1,4 +1,4 @@
-"""Tests for E3600013 Wave 4 SPU boot-warmup concolic replay, REC_DAG_V3, and curated strings."""
+"""Tests for E9895 Wave 4 SPU boot-warmup concolic replay, REC_DAG_V3, and curated strings."""
 from __future__ import annotations
 
 import contextlib
@@ -39,7 +39,7 @@ class SyntheticStringCurationTests(unittest.TestCase):
         (self.dir / "curation-e9895-strings.jsonl").write_bytes(str_blob)
         self.str_cur = {
             "schema_version": 1,
-            "evidence": "E3600013",
+            "evidence": "E9895",
             "image_sha256": SYN_SHA,
             "image_bytes": 64,
             "raw_strings": 4,
@@ -80,7 +80,7 @@ class SyntheticStringCurationTests(unittest.TestCase):
         with contextlib.redirect_stdout(buf), contextlib.redirect_stderr(buf):
             code = dashboard.main(["--check", "--out", str(self.dir)])
         self.assertEqual(code, 0, buf.getvalue())
-        self.assertIn("3 strings [-1 per E3600013]", buf.getvalue())
+        self.assertIn("3 strings [-1 per E9895]", buf.getvalue())
 
         doc = self.dir / "MAP.md"
         doc.write_text(
@@ -91,7 +91,7 @@ class SyntheticStringCurationTests(unittest.TestCase):
         self.assertTrue(renderer.write(doc, self.dir))
         self.assertTrue(renderer.check(doc, self.dir))
         rendered = doc.read_text(encoding="utf-8")
-        self.assertIn("Curated active denominator (E3600008 + E3600013):", rendered)
+        self.assertIn("Curated active denominator (E9668 + E9895):", rendered)
 
     def test_rejects_excluding_spec_ready_string_or_tampered_sha(self) -> None:
         bad = json.loads(json.dumps(self.str_cur))
@@ -193,7 +193,7 @@ class LiveUnicornE9895SpotTests(unittest.TestCase):
         ucp_ready, _idle, _ = e9668.build_ucp_hardware_banks(words)
         runner = cxd.UnicornCxdMipsRunner(raw)
 
-        # 1. Full-span opcode audit on EVERY E3600013 SPEC_READY row: 0 disallowed ops!
+        # 1. Full-span opcode audit on EVERY E9895 SPEC_READY row: 0 disallowed ops!
         spec_checked = 0
         for row in fn_rows:
             if row[1] != "S":

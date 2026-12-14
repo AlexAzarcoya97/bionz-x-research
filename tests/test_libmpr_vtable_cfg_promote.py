@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Tests for E2300007 recursive-descent CFG + full im.elf snapshot + 2-level vtable promoter."""
+"""Tests for E9661 recursive-descent CFG + full im.elf snapshot + 2-level vtable promoter."""
 from __future__ import annotations
 
 import hashlib
@@ -88,7 +88,7 @@ class VtableCfgLedgerIntegrityTests(unittest.TestCase):
         idx_path = MAP_DIR / vprom.VTABLE_INDEX_NAME
         self.assertTrue(idx_path.exists(), f"missing {idx_path}")
         idx = json.loads(idx_path.read_text(encoding="utf-8"))
-        self.assertEqual(idx["evidence"], "E2300007")
+        self.assertEqual(idx["evidence"], "E9661")
         self.assertEqual(idx["image_sha256"], "40a86215a4a03d30be0f12a492739898c509a5eb221586e774478c545b09bb12")
         self.assertEqual(idx["total_functions_cfg"], 37576)
 
@@ -125,7 +125,7 @@ class VtableCfgLedgerIntegrityTests(unittest.TestCase):
         self.assertEqual(spec_rows, idx["m9r_total_spec_ready_promoted"])
         self.assertEqual(dec_rows, idx["m9r_located_to_decompiled"])
 
-        # Disjoint from prior SPEC_READY ledgers (E2745, E2751, E2300004, E2300006)
+        # Disjoint from prior SPEC_READY ledgers (E2745, E2751, E9658, E9660)
         prior_spec: set[int] = set()
         for r in specs.internal_rows_of(MAP_DIR):
             if r.get("state") == "SPEC_READY":

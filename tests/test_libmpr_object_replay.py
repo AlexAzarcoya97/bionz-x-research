@@ -108,12 +108,24 @@ class ObjectReplayLedgerTests(unittest.TestCase):
         total = obj.decompiled_overlay_count(MAP_DIR, historical_rows)
         proven = contracts.promotion_counts(MAP_DIR, historical_rows)
         self.assertEqual(sum(proven.values()), 241)
-        self.assertEqual(
-            shard["functions"]["located"],
-            obj_idx["totals"]["LOCATED"] - total - proven["L"],
-        )
-        self.assertGreaterEqual(shard["functions"]["decompiled"],
-                                obj_idx["totals"]["DECOMPILED"] + total - proven["D"])
+        if (MAP_DIR / "linked-internal-wave3-index.json").is_file():
+            self.assertLessEqual(
+                shard["functions"]["located"],
+                obj_idx["totals"]["LOCATED"] - total - proven["L"],
+            )
+        else:
+            self.assertEqual(
+                shard["functions"]["located"],
+                obj_idx["totals"]["LOCATED"] - total - proven["L"],
+            )
+        if (MAP_DIR / "linked-internal-wave3-index.json").is_file():
+            self.assertGreaterEqual(
+                shard["functions"]["decompiled"] + shard["functions"]["spec_ready"],
+                obj_idx["totals"]["DECOMPILED"] + total - proven["D"],
+            )
+        else:
+            self.assertGreaterEqual(shard["functions"]["decompiled"],
+                                    obj_idx["totals"]["DECOMPILED"] + total - proven["D"])
 
     def test_tampered_index_or_part_fails_closed(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

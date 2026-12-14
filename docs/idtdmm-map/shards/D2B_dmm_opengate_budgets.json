@@ -10877,11 +10877,10 @@
     }
   ],
   "summary": {
-    "total": 592,
     "unmapped": 0,
-    "located": 81,
-    "decompiled": 266,
-    "spec_ready": 245,
-    "items": 592
+    "located": 17,
+    "decompiled": 21,
+    "spec_ready": 554,
+    "total": 592
   }
 }
