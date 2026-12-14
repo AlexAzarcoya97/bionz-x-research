@@ -219,22 +219,23 @@ class StatusSnapshot:
 
 STATUS_SNAPSHOT = StatusSnapshot(
     schema_version=1,
-    as_of="2026-12-11",
+    as_of="2026-12-14",
     latest=EvidenceRef(
-        evidence_id="E9890",
-        path="docs/evidence/9890-libmpr-retained-avc-count-and-media-timelines.md",
-        date="2026-12-11",
-        title="Retained AVC sizing and MP4 timelines",
+        evidence_id="E1300001",
+        path="docs/evidence/1300001-avcam-concolic-v16-s9r-upgrades.md",
+        date="2026-12-14",
+        title="av-cam.bin replay inputs derived from the branches",
         demonstrated=(
-            "Accounts for one original avcC sizing dependency from retained E9826 results: the branchless M9R row 0x00859060 reads the 32-bit SPS/PPS count at vector +4, stores it through the output pointer and returns zero; both direct call sites obtain the counts before the length loops and the retained E9826 size and byte checks cover the count pairs 0/0, 1/1, 2/2 and 1/2. "
-            "The row moves from DECOMPILED to SPEC_READY. A host audit reconciles the sample tables and edit lists of 21 retained stock XAVC S clips: all agree on 1920 x 1080 H.264 with a 60,000-tick clock and 1,001 ticks per sample, reconstructed extents lie within mdat and match the demuxer packet positions, the stss list matches keyframe flags, and the legacy-generated.mp4 fixture shares one SHA-256 with both exported MAH00001.MP4 copies."
+            "Promotes 3,659 functions of the ILCE-6400 2.00 av-cam.bin from DECOMPILED to SPEC_READY. "
+            "Replay inputs are worked out from each function's own branches; clean runs of the original bytes cover every local instruction and branch side, and the recorded inputs replay in fresh processes with 0 differences. "
+            "The av-cam map score rises from 96.60 % to 97.35 %."
         ),
         boundary=(
-            "Static decoding of the retained ILCE-6400 v2.00 libmpr.so and host-side media inspection; no camera, USB, SD or /dev/mem access and no QEMU run. "
-            "The two host comparisons carry zero maturity credit; native generation of legacy MP4 and file-facing IFO behavior still require original ownership evidence. "
-            "The neighboring lookup miss and out-of-range returns and the vector-append capacity-growth and error branches are untested."
+            "Offline Unicorn replay on one thread; no camera, USB, SD or /dev/mem access and no QEMU run. "
+            "Supplied words are assumptions about the caller, globals or hardware, and the contracts do not name a function's role. "
+            "7,906 examined functions stay open, mostly behind values returned by the OSAL or kernel layer."
         ),
-        tier="OFFLINE STATIC ANALYSIS",
+        tier="OFFLINE UNICORN REPLAY",
     ),
     headline="ILCE-6700 kernel boot & partitions | ILCE-6400A SD boot & 10 mods | ILCE-6100 MLCR & Film Sims",
     cards=(
