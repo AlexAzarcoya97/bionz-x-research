@@ -7,6 +7,33 @@ reproducible camera modification.
 
 Reviewable source snapshot: [ZV-E10 USB 3 RAW research code](../../../research/external/zve10_raw_usb3/README.md).
 
+## PC Only capture update
+
+The capture-only composite driver avoids the synthetic benchmark buffer pool.
+With Sony PC Remote set to **Still Img. Save Dest. → PC Only**, the `libObj.so`
+handoff at `0xa1865c` sent a 24,767,232-byte ARW on pipe `0x84`. The camera
+returned to live view, and Playback showed no new image. This route uses
+Sony's PC Only completion and leaves Sony's SD/DCF path alone. The hook
+waits for USB DMA completion before releasing the shared DMM handles.
+
+A later Hi+ RAW burst produced **53 consecutive, decodable ARWs** across two
+receiver sessions. Eight queued reads received frames 1–32 at 5.34 fps. The
+depth-one receiver collected the rest of that same burst. Frame 33 decoded
+on the host but timed out in the camera log during the receiver handoff.
+Playback showed no new images. Playback is an indirect SD check.
+
+Depth eight took a median 54 ms per transfer in the camera, with 186.13 ms
+between converter entries on average. The mean interval outside the timed
+USB submit/wait was 131.94 ms. Depth one sampled a different portion of the
+burst and is not a controlled comparison of capture cadence. The earlier
+428–434 MB/s physical SG benchmark established transport headroom, while
+11 fps full-size RAW capture remains unverified.
+
+The source snapshot includes the pipelined WinUSB receiver, the PC Only
+SMOD v2 builder, and an offline-tested recorder timing variant. The newly
+packaged timing variant has yet to run on the camera. It leaves the sensor,
+ISP and save destination unchanged and logs Linux recorder phase times to RAM.
+
 ## Findings
 
 ### USB transport
@@ -53,7 +80,7 @@ frame is produced because the `GetRawCanvas` lookup lacks selectors
 that adding aliases is sufficient, or that the stock cRAW encoder accepts
 that geometry.
 
-## Last test attempt and current boundary
+## Earlier DCF test attempt
 
 The candidate package was staged in camera RAM and `/log/mlv2/mods`, and the
 composite driver registered `/dev/raw_usb3`. During gadget takeover, kernel
@@ -63,9 +90,9 @@ interface. No RAW endpoint appeared and no shot was taken with this candidate.
 The camera retained the loaded driver across the user's attempted power
 restart. A receiver wait was stopped at the user's request.
 
-The most recent physical outcome is therefore a failed driver startup, not a
-test of the new recorder routing. The previous recovery after a completed
-transfer remains unresolved.
+This historical run failed during driver startup, before exercising the DCF
+candidate. The cause of the earlier DCF recovery remains unresolved. The
+working PC Only route above does not depend on that candidate.
 
 ## Evidence and reproduction limits
 
@@ -85,15 +112,8 @@ transfer remains unresolved.
   recorder route, DCF database behavior, RAM allocation strategy, and recovery
   cause still need verification.
 
-## Next research steps
+## Next research step
 
-1. Reduce or redesign the driver's contiguous buffer pool so gadget takeover
-   can complete under the camera's available RAM fragmentation.
-2. Instrument the candidate's two recorder entry paths and database calls in
-   an offline harness, identifying which stock side effects can be omitted
-   while preserving sequence completion and file-index consistency.
-3. After driver startup is reliable, capture a bounded diagnostic record for
-   one controlled run and distinguish endpoint enumeration, DMA completion,
-   recorder return, and DCF database update.
-4. Keep the SD path enabled until camera-side transaction completion and
-   recovery-free behavior are demonstrated.
+Measure the Linux recorder phases and compare their cadence with RTOS
+interval waits and still-descriptor publication. The existing transfer data
+does not identify which upstream stage produced the gap between frames.

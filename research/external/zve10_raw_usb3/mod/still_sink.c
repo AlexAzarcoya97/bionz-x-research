@@ -5,11 +5,11 @@
 #include "still_writer.h"
 #include "recorder_trace.h"
 #ifdef DCF_MIXED_BANKS
-#include "../../research/firmware/dwc3_raw_usb3/dcf_extent.h"
+#include "../dwc3/dcf_extent.h"
 #endif
-#include "../mlv2/registered_frame.h"
-#include "../mlv2/mlv2_sys.h"
-#include "../mlv2/mlv2_raw_destination.h"
+#include "registered_frame.h"
+#include "mlv2_sys.h"
+#include "mlv2_raw_destination.h"
 extern int arw_submit(uint64_t, const struct extent *, uint32_t, uint32_t,
                       uint32_t, uint32_t);
 extern int arw_poll_late(void);

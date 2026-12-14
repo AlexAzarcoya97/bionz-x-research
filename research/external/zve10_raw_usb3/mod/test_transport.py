@@ -6,15 +6,24 @@ from elftools.elf.elffile import ELFFile
 from unicorn import Uc, UC_ARCH_ARM, UC_MODE_THUMB, UC_HOOK_INTR
 from unicorn.arm_const import (UC_ARM_REG_R0, UC_ARM_REG_R1, UC_ARM_REG_R2,
     UC_ARM_REG_R3, UC_ARM_REG_R7, UC_ARM_REG_SP, UC_ARM_REG_LR, UC_ARM_REG_PC)
-from build_zve10 import root, build
-sys.path.insert(0,str(root/"research/firmware/dwc3_raw_usb3"))
+from build_zve10 import build, libobj
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"dwc3"))
 import capture_arw_usb3 as rx
 
-mod=build()
+recorder_timing = "--pc-remote-recorder-timing" in sys.argv
+if recorder_timing:
+    sys.argv.remove("--pc-remote-recorder-timing")
+timing = recorder_timing or "--pc-remote-timing" in sys.argv
+pc_remote = timing or "--pc-remote-only" in sys.argv
+if pc_remote and not recorder_timing:
+    sys.argv.remove("--pc-remote-timing" if timing else "--pc-remote-only")
+mod=build(pc_remote_only=pc_remote,timing=timing,recorder_timing=recorder_timing)
 raw=mod.read_bytes()
 size,checksum,bss,on,off,hooks=struct.unpack_from("<6I",raw,44)
-assert hooks==1 and bss==65552 and raw[108+size:112+size]==b"RLC1"
-code=raw[108:108+size]
+code_start=68+40*hooks
+assert hooks==(5 if recorder_timing else 1) and bss==65552
+assert raw[code_start+size:code_start+size+4]==b"RLC1"
+code=raw[code_start:code_start+size]
 with mod.with_suffix(".elf").open("rb") as stream:
     elf=ELFFile(stream)
     submit=elf.get_section_by_name(".symtab").get_symbol_by_name("arw_submit")[0].entry.st_value
@@ -33,15 +42,19 @@ def call(pc,*args):
     assert u.reg_read(UC_ARM_REG_PC)==stop
     return u.reg_read(regs[0])
 
+trace = bytearray()
 def syscall(u,irq,_):
-    global last,cursor
+    global last,cursor,waits,completed
     nr=u.reg_read(UC_ARM_REG_R7)
     fd,cmd,p=[u.reg_read(r) for r in regs[:3]]
     ret=0
     if nr==5:
-        path=bytes(u.mem_read(fd,24)).split(b"\0")[0]
-        assert path in (b"/dev/raw_usb3",b"/tmp_bt/raw_usb3")
-        ret=0xfffffffe if path==b"/dev/raw_usb3" and case!="single" else 9
+        path=bytes(u.mem_read(fd,40)).split(b"\0")[0]
+        if pc_remote and path == b"/tmp_bt/mods/mod_loader.log":
+            ret=10
+        else:
+            assert path in (b"/dev/raw_usb3",b"/tmp_bt/raw_usb3")
+            ret=0xfffffffe if path==b"/dev/raw_usb3" and case!="single" else 9
     elif nr==54:
         assert fd==9
         if cmd==0x40045201:
@@ -63,16 +76,29 @@ def syscall(u,irq,_):
             last=(uid,index,n+64)
         elif cmd==0xc0205203:
             uid,index,n=last
-            u.mem_write(p,struct.pack("<IIQIIiI",100,int(case!="timeout"),uid,
-                         index+(case=="mismatch"),n-(case=="short"),0,1))
+            waits+=1
+            late=pc_remote and waits>20
+            ready=case!="timeout" or late
+            index+=case=="mismatch" and (not pc_remote or waits==1)
+            completed=ready and index==last[1]
+            u.mem_write(p,struct.pack("<IIQIIiI",100,int(ready),uid,
+                         index,n-(case=="short"),0,1))
         else:raise AssertionError(hex(cmd))
-    else:assert nr==6 and fd==9
+    elif pc_remote and nr==263:
+        assert fd==1
+        u.mem_write(cmd,struct.pack("<II",100,waits*1000000))
+    elif pc_remote and nr==19 and fd==10:
+        ret=len(trace)
+    elif pc_remote and nr==4 and fd==10:
+        trace.extend(u.mem_read(cmd,p))
+        ret=p
+    else:assert (nr==6 and fd in (9,10)) or (pc_remote and nr==162)
     u.reg_write(regs[0],ret)
 u.hook_add(UC_HOOK_INTR,syscall)
 for case,unit,expected in [("single",len(data),0),("pages",4096,0),
                            ("short",4096,1),("mismatch",4096,2),("timeout",4096,2)]:
     records=[]
-    cursor=0
+    cursor,waits,completed=0,0,False
     u.mem_write(base+size,bytes(bss))
     ext=b"".join(struct.pack("<II",0x90000000+i,min(unit,len(data)-i))
                  for i in range(0,len(data),unit))
@@ -81,7 +107,8 @@ for case,unit,expected in [("single",len(data),0),("pages",4096,0),
     args=(42,0,table,len(ext)//8)
     assert call(submit,*args)==0xffffffff
     call(on,1)
-    assert call(submit,*args)==(-expected & 0xffffffff)
+    outcome=1 if pc_remote and expected==2 else expected
+    assert call(submit,*args)==(-outcome & 0xffffffff)
     if not expected:
         it=iter(records)
         assert rx.receive_frame(lambda:next(it,None))==(42,data)
@@ -93,7 +120,7 @@ for case,unit,expected in [("single",len(data),0),("pages",4096,0),
 from unicorn import UC_HOOK_CODE
 from unicorn.arm_const import UC_ARM_REG_R4, UC_ARM_REG_R5, UC_ARM_REG_R6
 lib=0x9000000
-image=(root/".local/dumps/camera_2025/usr/usr/lib/libObj.so").read_bytes()
+image=libobj.read_bytes()
 u.mem_map(lib,0x1400000)
 u.mem_write(lib,image[:0x135dd8c])
 target,length,fix=struct.unpack_from("<IBB",raw,68)
@@ -135,7 +162,10 @@ def api(u,pc,sz,_):
     elif offlib==0x1096e8: ret=len(data)
     elif offlib==0x108f98: ret=table+16
     elif offlib==0x108604: ret=table+32
-    elif offlib==0x10801c: frees.append(a)
+    elif offlib==0x10801c:
+        if pc_remote and records:
+            assert completed
+        frees.append(a)
     elif offlib==0x10ec70: pass
     elif offlib==0xa18668:
         assert u.reg_read(UC_ARM_REG_R6)==0x9bf56c
@@ -154,11 +184,13 @@ def api(u,pc,sz,_):
     u.reg_write(UC_ARM_REG_PC,u.reg_read(UC_ARM_REG_LR))
 u.hook_add(UC_HOOK_CODE,api,begin=lib,end=lib+0x13fffff)
 put(table+8,123)
-for case in ["jpeg","mixed","raw","short","timeout","mismatch"]:
+for case in ["jpeg","mixed","raw","short","timeout","mismatch"] + (["padded","sd"] if pc_remote else []):
     records,frees,signals=[],[],[]
-    cursor=0
+    cursor,waits,completed=0,0,False
     u.mem_write(base+size,bytes(bss))
     call(on,1)
+    put(route+28,0x4100 if case=="sd" else 0x4200)
+    put(table+4,len(data)+(1280 if case=="padded" else 0))
     put(sync+0x2044,0)
     put(sync+0x204c,99)
     u.mem_write(msg+0x2d,bytes([case in ("mixed","jpeg"),case!="jpeg"]))
@@ -170,11 +202,72 @@ for case in ["jpeg","mixed","raw","short","timeout","mismatch"]:
     u.emu_start(lib+0xa1d8eb,stop,count=100000)
     pc=u.reg_read(UC_ARM_REG_PC)-lib
     print("delivery",case,hex(pc),frees,signals)
-    if case in ("jpeg","mixed"):
+    if case in ("jpeg","mixed","sd"):
         assert pc==0xa18668 and not records and not frees
-    elif case=="raw":
+    elif case in ("raw","padded"):
         assert pc==0xa1d902 and signals==[1] and frees==[123]
         assert word(sync+0x2044)==word(sync+0x204c)==0
         assert rx.receive_frame(iter(records).__next__)[1]==data
     else:
-        assert pc==0xa1d94e and not signals and frees==([123] if case=="short" else [])
+        assert pc==0xa1d94e and not signals and frees==([123] if case=="short" or pc_remote else [])
+
+if pc_remote:
+    assert b"remote_trace_version 00000002\n" in trace
+    assert b"remote_enter 00004200\n" in trace
+    if timing:
+        assert b"remote_enter_ms " in trace
+        assert b"remote_usb_ms 00000001\n" in trace
+    assert b"remote_usb_result 00000000\n" in trace
+
+if recorder_timing:
+    from unicorn.arm_const import UC_ARM_REG_APSR, UC_ARM_REG_R8, UC_ARM_REG_R9
+    from unicorn.arm_const import UC_ARM_REG_R10, UC_ARM_REG_R11, UC_ARM_REG_R12
+
+    reloc = raw[code_start+size:]
+    lib_count, word_count = struct.unpack_from("<HH",reloc,4)
+    assert (lib_count, word_count) == (1,4)
+    ref_base, _, name = struct.unpack_from("<II24s",reloc,8)
+    assert name.rstrip(b"\0") == b"libObj.so"
+    for offset in struct.unpack_from("<4I",reloc,40):
+        put(base+offset,word(base+offset)-ref_base+lib)
+
+    compared = regs + [UC_ARM_REG_R4, UC_ARM_REG_R5, UC_ARM_REG_R6, UC_ARM_REG_R7,
+                       UC_ARM_REG_R8, UC_ARM_REG_R9, UC_ARM_REG_R10, UC_ARM_REG_R11,
+                       UC_ARM_REG_R12, UC_ARM_REG_LR, UC_ARM_REG_SP, UC_ARM_REG_APSR]
+
+    def replay(site, instructions, phase):
+        u.mem_write(site,instructions)
+        u.ctl_remove_cache(site,site+len(instructions))
+        u.mem_write(stack-0x100,bytes(0x100))
+        for n, reg in enumerate(compared):
+            u.reg_write(reg,n+10)
+        u.reg_write(UC_ARM_REG_R7,stack-0x2a00)
+        u.reg_write(UC_ARM_REG_SP,stack)
+        u.reg_write(UC_ARM_REG_APSR,0x90000000)
+        u.emu_start(site|1,site+12,count=10000)
+        assert u.reg_read(UC_ARM_REG_PC)==site+12
+        snapshot = [u.reg_read(reg) for reg in compared]
+        # Compare the bytes the stock prologue pushed, excluding probe scratch.
+        saved = bytes(u.mem_read(stack-36,36)) if phase != b"pc_prewrite_leave_ms" else b""
+        return snapshot,saved
+
+    assert b"pc_recorder_timing 00000001\n" in trace
+    assert b"pc_shot_id 0000002a\n" in trace
+    assert trace.count(b"pc_usb_complete_ms ")==trace.count(b"pc_dmm_released_ms ")==2
+    for index, phase in enumerate((b"pc_dispatch_ms",b"pc_prewrite_ms",
+                                  b"pc_transfer_cmp_ms",b"pc_prewrite_leave_ms"),1):
+        record=68+40*index
+        target,length,fix=struct.unpack_from("<IBB",raw,record)
+        address=lib+target-ref_base
+        original=raw[record+8:record+8+length]
+        patch=bytearray(raw[record+24:record+24+length])
+        struct.pack_into("<I",patch,fix,base+struct.unpack_from("<I",patch,fix)[0])
+        assert bytes(u.mem_read(address,length))==original
+        expected,saved=replay(address,original,phase)
+        n=len(trace)
+        actual,patched_saved=replay(address,bytes(patch),phase)
+        saved_bytes={b"pc_dispatch_ms":24,b"pc_prewrite_ms":36,
+                     b"pc_transfer_cmp_ms":20,b"pc_prewrite_leave_ms":0}[phase]
+        assert actual==expected and (not saved_bytes or patched_saved[-saved_bytes:]==saved[-saved_bytes:])
+        assert trace[n:].startswith(phase+b" ")
+        print(phase.decode(),"stock registers, flags, stack and resume verified")

@@ -10,21 +10,33 @@ for review alongside the [research receipt](../../../docs/evidence/external-zve1
   throughput clients, the framed ARW receiver, replay helper, and receiver
   tests.
 - `mod/` contains ModLoaderV2 recorder-hook experiments, the RAW USB
-  transport, and offline verification scripts. The DCF routing candidate
-  remains unverified on the camera.
+  transport, and offline verification scripts. `PcRawTraceV2.mod` is the
+  PC Only handoff used for the recovery-free live capture. The DCF routing
+  candidate remains unverified on the camera.
 
 Generated `.ko`, `.mod`, `.elf`, object files, firmware images, camera
 dumps, ARW captures, and local runtime logs are intentionally excluded.
 
 ## Reproduction boundary
 
-These files are a source snapshot, not a standalone build package. The module
-build requires the matching Linux 3.0.27 Sony kernel symbol map and ARM
-cross-toolchain. Mod packaging requires the contributor's ModLoaderV2 source,
-reference layout, and locally extracted firmware libraries. Those proprietary
-or private inputs are not included. Offline scripts that depend on Unicorn,
-PyUSB/WinUSB, rawpy, or saved captures require those dependencies and fixtures
-separately.
+Build the PC Only mod from the Prism Research root with an ARM EABI toolchain
+on `PATH` and a matching, locally extracted `libObj.so`:
+
+```sh
+python research/external/zve10_raw_usb3/mod/build_zve10.py --pc-remote-only --libobj /path/to/libObj.so
+```
+
+The build uses this repository's ModLoaderV2 headers, linker script and
+SMOD packer, and checks the firmware library hash before packaging. It writes
+`PcRawTraceV2.mod` under `artifacts/zve10-raw-usb3/`. `--pc-remote-timing`
+produces the per-frame timing variant. `--pc-remote-recorder-timing` adds
+recorder phase probes and is verified offline. The original hardware runs
+used the contributor's build; the Prism build was replayed in Unicorn.
+
+Use the [capture-only composite driver and pipelined receiver](dwc3/README.md#pc-only-raw-capture)
+with the camera set to PC Only. Older DCF, MWF and recorder scripts preserve
+the original workspace paths and may require its firmware fixtures and build
+tools. Firmware libraries and private captures are not bundled.
 
 The source includes experimental code that can replace the camera's USB gadget
 driver or redirect still-image writes. Do not infer physical readiness from
@@ -33,8 +45,6 @@ summarized in the linked receipt.
 
 ## Snapshot
 
-Files were copied from contributor-local worktree state on 2026-12-13. Their
-presence here does not mean they were merged into `qn06142/zv-e10-re` or
-tested against a clean checkout. The workspace contained unrelated edits;
-only the USB 3 transport, receiver, and RAW recorder research directories were
-copied.
+The initial snapshot was taken on 2026-12-13. It now includes the PC Only
+runtime and pipelined receiver used in the later captures. See the linked
+receipt for the live measurements and their limits.

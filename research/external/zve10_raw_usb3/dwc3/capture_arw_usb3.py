@@ -11,6 +11,8 @@ MAGIC = 0x33425355
 ARW_FORMAT = 4
 MAX_FILE = 64 * 1024 * 1024
 READ_SIZE = 1024 * 1024
+PIPELINE_DEPTH = 8
+PIPELINE_READ_SIZE = 2 * READ_SIZE
 RAW_INTERFACE_GUID = "18e9442e-d021-4a61-ad87-3ca61ee77509"
 
 
@@ -122,7 +124,7 @@ def receive_frame(read, pending=None):
     raise ValueError("Too many ARW chunks")
 
 
-def save_burst(read, count, directory):
+def save_burst(read, count, directory, idle_seconds=None):
     """Keep at most two writes outstanding. Publish only complete files."""
     from collections import deque
     from concurrent.futures import ThreadPoolExecutor
@@ -135,6 +137,20 @@ def save_burst(read, count, directory):
     pending = bytearray()
     writes = deque()
     total = 0
+    arrival_times = []
+    wire_bytes = 0
+    first_read_at = last_read_at = None
+
+    def read_record():
+        nonlocal wire_bytes, first_read_at, last_read_at
+        data = read()
+        if data:
+            wire_bytes += len(data)
+            if idle_seconds is not None:
+                last_read_at = time.perf_counter()
+                if first_read_at is None:
+                    first_read_at = last_read_at
+        return data
 
     def save(path, data):
         partial = path.with_suffix(".part")
@@ -149,14 +165,37 @@ def save_burst(read, count, directory):
 
     with ThreadPoolExecutor(max_workers=1) as writer:
         for index in range(count):
+            disk_wait_ms = 0.0
             if len(writes) == 2:
+                wait_started = time.perf_counter()
                 writes.popleft().result()
-            uid, frame = receive_frame(read, pending)
+                disk_wait_ms = (time.perf_counter() - wait_started) * 1000
+            first_read_at = last_read_at if pending else None
+            initial_bytes = wire_bytes
+            already_buffered = bool(pending)
+            try:
+                uid, frame = receive_frame(read_record, pending)
+            except TimeoutError:
+                if idle_seconds is None or not arrival_times or already_buffered or wire_bytes != initial_bytes:
+                    raise
+                print("Burst ended after the idle interval", flush=True)
+                break
+            arrived = time.perf_counter()
+            if idle_seconds is not None:
+                arrival_times.append(arrived)
+                print(f"Frame {index + 1} uid={uid:016x} bytes={len(frame)} "
+                      f"elapsed={arrived - arrival_times[0]:.6f}s "
+                      f"read_span_ms={(arrived - first_read_at) * 1000:.2f} "
+                      f"disk_wait_ms={disk_wait_ms:.2f}", flush=True)
             path = directory / f"burst-{prefix}-{index:06d}-{uid:016x}.arw"
             writes.append(writer.submit(save, path, frame))
             total += len(frame)
         for job in writes:
             job.result()
+    if idle_seconds is not None and len(arrival_times) > 1:
+        span = arrival_times[-1] - arrival_times[0]
+        print(f"Arrival rate {(len(arrival_times) - 1) / span:.2f} fps "
+              f"across {len(arrival_times)} complete frames", flush=True)
     return total
 
 
@@ -170,7 +209,7 @@ def report(usb, interface, stage, received):
     print(f"{stage} received={received} {info}", file=sys.stderr, flush=True)
 
 
-def read_session(usb, path, deadline, *, burst=None):
+def read_session(usb, path, deadline, *, burst=None, read_depth=PIPELINE_DEPTH):
     import ctypes
     handle = usb.kernel32.CreateFileW(
         path, usb.GENERIC_READ | usb.GENERIC_WRITE,
@@ -185,32 +224,46 @@ def read_session(usb, path, deadline, *, burst=None):
             raise ctypes.WinError(ctypes.get_last_error())
         if isinstance(usb, CompositeRaw):
             usb.configure(interface)
-        raw_io_off = ctypes.c_ubyte(0)
-        if not usb.winusb.WinUsb_SetPipePolicy(interface, usb.PIPE_ID, 7, 1,
-                                               ctypes.byref(raw_io_off)):
-            raise ctypes.WinError(ctypes.get_last_error())
+        received = 0
+        idle_seconds = burst[2] if burst is not None and len(burst) > 2 else None
+        if read_depth == 1:
+            raw_io_off = ctypes.c_ubyte(0)
+            if not usb.winusb.WinUsb_SetPipePolicy(interface, usb.PIPE_ID, 7, 1,
+                                                   ctypes.byref(raw_io_off)):
+                raise ctypes.WinError(ctypes.get_last_error())
+            buffer = ctypes.create_string_buffer(READ_SIZE)
+
+            def read_one(timeout_ms):
+                count = usb.read_one_sg_frame(interface, buffer, READ_SIZE, timeout_ms)
+                return ctypes.string_at(buffer, count)
+
+            reads = nullcontext(read_one)
+        else:
+            reads = usb.winusb_read_pipeline(interface, usb.PIPE_ID, read_depth,
+                                               PIPELINE_READ_SIZE)
         if not usb.set_stream_mode(interface, 1):
             raise ctypes.WinError(ctypes.get_last_error())
-        buffer = ctypes.create_string_buffer(READ_SIZE)
-        received = 0
-        report(usb, interface, "Connected", received)
 
         def read():
             nonlocal received
             remaining = deadline - time.monotonic()
             if remaining <= 0:
                 raise TimeoutError("Timed out waiting for an ARW")
-            count = usb.read_one_sg_frame(interface, buffer, READ_SIZE,
-                                          max(1, int(remaining * 1000)))
-            received += count
-            return ctypes.string_at(buffer, count)
+            if received and idle_seconds is not None:
+                remaining = min(remaining, idle_seconds)
+            data = read_chunk(max(1, int(remaining * 1000)))
+            received += len(data)
+            return data
 
         try:
-            if burst is not None:
-                result = save_burst(read, *burst)
-            else:
+            with reads as read_chunk:
+                report(usb, interface, "Connected", received)
                 with usb.remote_session() if isinstance(usb, CompositeRaw) else nullcontext():
-                    result = receive_frame(read)
+                    if burst is not None:
+                        result = save_burst(read, *burst)
+                    else:
+                        result = receive_frame(read)
+                report(usb, interface, "Complete", received)
         except (OSError, ValueError, EOFError) as exc:
             report(usb, interface, "Stopped", received)
             if burst is not None and received and isinstance(exc, OSError):
@@ -218,7 +271,6 @@ def read_session(usb, path, deadline, *, burst=None):
             if received and isinstance(exc, OSError):
                 raise EOFError(f"Interrupted ARW after {received} wire bytes") from exc
             raise
-        report(usb, interface, "Complete", received)
         return result
     finally:
         if interface.value:
@@ -226,7 +278,7 @@ def read_session(usb, path, deadline, *, burst=None):
         usb.kernel32.CloseHandle(handle)
 
 
-def capture(usb, timeout, *, burst=None):
+def capture(usb, timeout, *, burst=None, read_depth=PIPELINE_DEPTH):
     deadline = time.monotonic() + timeout
     previous = None
     while time.monotonic() < deadline:
@@ -234,7 +286,7 @@ def capture(usb, timeout, *, burst=None):
         reason = "Waiting for RAW WinUSB child" if isinstance(usb, CompositeRaw) else "Waiting for RawUSB30"
         if path:
             try:
-                return read_session(usb, path, deadline, burst=burst)
+                return read_session(usb, path, deadline, burst=burst, read_depth=read_depth)
             except TimeoutError:
                 raise
             except OSError as exc:
@@ -258,12 +310,20 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--timeout", type=float, default=60)
     parser.add_argument("--output-dir", type=Path)
-    parser.add_argument("--burst", type=int, help="Save N frames in one session without PC Remote")
+    parser.add_argument("--burst", type=int, help="Save up to N frames in one session")
+    parser.add_argument("--burst-idle", type=float,
+                        help="End a burst after this many seconds without another complete frame")
+    parser.add_argument("--read-depth", type=int, default=PIPELINE_DEPTH,
+                        help="Outstanding WinUSB reads (1 uses the original serial receiver)")
     parser.add_argument("--composite", action="store_true",
                         help="Require a dedicated RAW WinUSB child alongside Sony PC Remote")
     args = parser.parse_args()
+    if not 1 <= args.read_depth <= 32:
+        parser.error("--read-depth must be between 1 and 32")
     if args.burst is not None and args.burst < 1:
         parser.error("--burst must be positive")
+    if args.burst_idle is not None and (args.burst is None or not 0 < args.burst_idle <= 30):
+        parser.error("--burst-idle requires --burst and must be positive and at most 30 seconds")
     if not 0 < args.timeout <= 3600:
         parser.error("--timeout must be positive and at most 3600 seconds")
 
@@ -279,10 +339,11 @@ def main():
         output_dir = root / ".local" / "captures"
     try:
         if args.burst:
-            total = capture(usb, args.timeout, burst=(args.burst, output_dir))
-            print(f"Saved {args.burst} frames ({total:,} bytes) to {output_dir}")
+            total = capture(usb, args.timeout, burst=(args.burst, output_dir, args.burst_idle),
+                            read_depth=args.read_depth)
+            print(f"Saved {total:,} ARW bytes to {output_dir}")
             return
-        uid, frame = capture(usb, args.timeout)
+        uid, frame = capture(usb, args.timeout, read_depth=args.read_depth)
     except (OSError, EOFError, ValueError) as exc:
         raise SystemExit(f"Capture failed ({exc})") from exc
 

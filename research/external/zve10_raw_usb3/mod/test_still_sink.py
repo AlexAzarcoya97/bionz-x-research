@@ -8,7 +8,7 @@ from unicorn import Uc, UC_ARCH_ARM, UC_MODE_THUMB, UC_HOOK_INTR, UC_HOOK_CODE
 from unicorn.arm_const import (UC_ARM_REG_R0, UC_ARM_REG_R1, UC_ARM_REG_R2,
     UC_ARM_REG_R3, UC_ARM_REG_R7, UC_ARM_REG_SP, UC_ARM_REG_LR, UC_ARM_REG_PC)
 from build_zve10 import root, build_writer
-sys.path.insert(0,str(root/"research/firmware/dwc3_raw_usb3"))
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"dwc3"))
 import capture_arw_usb3 as rx
 
 here=Path(__file__).resolve().parent

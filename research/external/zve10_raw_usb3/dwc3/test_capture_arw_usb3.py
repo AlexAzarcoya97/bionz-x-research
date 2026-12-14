@@ -1,4 +1,5 @@
 import ctypes
+import sys
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from contextlib import contextmanager
@@ -20,7 +21,7 @@ class ReceiverTests(unittest.TestCase):
         self.reader(wire[:1], b"", wire[1:66], wire[66:])
         with TemporaryDirectory() as tmp:
             directory = Path(tmp)
-            self.assertEqual(rx.capture(self.usb, 5, burst=(2, directory)), 14)
+            self.assertEqual(rx.capture(self.usb, 5, read_depth=1, burst=(2, directory)), 14)
             self.assertEqual([p.read_bytes() for p in sorted(directory.iterdir())],
                              [b"II*\0one", b"II*\0two"])
         self.usb.winusb.WinUsb_Initialize.assert_called_once()
@@ -32,7 +33,7 @@ class ReceiverTests(unittest.TestCase):
         with TemporaryDirectory() as tmp:
             directory = Path(tmp)
             with self.assertRaises(EOFError):
-                rx.capture(self.usb, 5, burst=(2, directory))
+                rx.capture(self.usb, 5, read_depth=1, burst=(2, directory))
             self.assertEqual([p.read_bytes() for p in directory.iterdir()], [b"II*\0one"])
         self.usb.find_device_path.assert_called_once()
 
@@ -81,14 +82,14 @@ class ReceiverTests(unittest.TestCase):
         payload = b"II*\0demo"
         header = rx.HEADER.pack(rx.MAGIC, 64, 123, 0, 0, 8, 2, 4, 4, 0, 1, 0, 1, 8, 0, 0)
         self.reader(self.disconnect(), b"", header[:3], header[3:] + payload)
-        self.assertEqual(rx.capture(self.usb, 5), (123, payload))
+        self.assertEqual(rx.capture(self.usb, 5, read_depth=1), (123, payload))
         self.assertEqual(self.usb.winusb.WinUsb_Free.call_count, 2)
         self.assertEqual(self.usb.kernel32.CloseHandle.call_count, 2)
 
     def test_no_splicing(self):
         self.reader(b"USB", self.disconnect())
         with self.assertRaisesRegex(EOFError, "3 wire bytes"):
-            rx.capture(self.usb, 5)
+            rx.capture(self.usb, 5, read_depth=1)
         self.usb.find_device_path.assert_called_once()
 
     def test_composite(self):
@@ -118,7 +119,7 @@ class ReceiverTests(unittest.TestCase):
             ctypes.memmove(buffer, record, len(record))
             return len(record)
         self.usb.read_one_sg_frame.side_effect = read
-        self.assertEqual(rx.read_session(transport, "child", rx.time.monotonic()+5)[0], 5)
+        self.assertEqual(rx.read_session(transport, "child", rx.time.monotonic()+5, read_depth=1)[0], 5)
         self.assertEqual(events, ["open", "read", "close"])
         self.assertEqual(self.usb.set_stream_mode.call_args.kwargs, {"interface_id": 3})
         self.assertEqual(self.usb.read_sg_telemetry.call_args.kwargs, {"interface_id": 3})
@@ -130,14 +131,14 @@ class ReceiverTests(unittest.TestCase):
             return True
         self.usb.winusb.WinUsb_QueryInterfaceSettings.side_effect = query
         with self.assertRaises(ValueError):
-            rx.read_session(rx.CompositeRaw(self.usb), "wrong", rx.time.monotonic()+5)
+            rx.read_session(rx.CompositeRaw(self.usb), "wrong", rx.time.monotonic()+5, read_depth=1)
         self.usb.set_stream_mode.assert_not_called()
         self.usb.winusb.WinUsb_QueryPipe.assert_not_called()
 
     def test_timeout(self):
         self.reader(TimeoutError("deadline"))
         with self.assertRaisesRegex(TimeoutError, "deadline"):
-            rx.capture(self.usb, 5)
+            rx.capture(self.usb, 5, read_depth=1)
         self.assertEqual(self.usb.read_sg_telemetry.call_count, 2)
 
     @patch.object(rx.time, "sleep")
@@ -145,8 +146,69 @@ class ReceiverTests(unittest.TestCase):
     def test_absent(self, clock, sleep):
         self.usb.find_device_path.return_value = None
         with self.assertRaises(TimeoutError):
-            rx.capture(self.usb, 1)
+            rx.capture(self.usb, 1, read_depth=1)
         self.usb.kernel32.CreateFileW.assert_not_called()
+
+
+@unittest.skipUnless(sys.platform == "win32", "WinUSB ctypes declarations require Windows")
+class ReadPipelineTests(unittest.TestCase):
+    def setUp(self):
+        import host_winusb_bench as bench
+        self.bench = bench
+        self.kernel = Mock()
+        self.kernel.CreateEventW.side_effect = [11, 12, 13]
+        self.kernel.WaitForSingleObject.return_value = bench.WAIT_OBJECT_0
+        self.winusb = Mock()
+        self.calls = []
+        for name, replacement in (("kernel32",self.kernel), ("winusb",self.winusb)):
+            patcher = patch.object(bench, name, replacement)
+            patcher.start()
+            self.addCleanup(patcher.stop)
+
+        def pipe_limit(interface, pipe, policy, count, value):
+            self.assertEqual((pipe,policy),(0x84,bench.MAXIMUM_TRANSFER_SIZE))
+            value._obj.value = 4097
+            return True
+
+        def submit(interface, pipe, buffer, size, count, operation):
+            self.assertEqual((pipe,size),(0x84,4096))
+            event = operation._obj.hEvent
+            self.calls.append(("submit",event))
+            if len(self.calls) == 2:
+                return True  # Immediate zero-length completion.
+            ctypes.memmove(buffer,bytes([event]),1)
+            ctypes.set_last_error(bench.ERROR_IO_PENDING)
+            return False
+
+        def finish(interface, operation, transferred, wait):
+            self.calls.append(("drain" if wait else "finish",operation._obj.hEvent))
+            transferred._obj.value = 1
+            return True
+
+        self.winusb.WinUsb_GetPipePolicy.side_effect = pipe_limit
+        self.winusb.WinUsb_ReadPipe.side_effect = submit
+        self.winusb.WinUsb_GetOverlappedResult.side_effect = finish
+
+    def test_drains_in_submission_order_and_tops_up(self):
+        with self.bench.winusb_read_pipeline(42,0x84,3,8192) as read:
+            self.assertEqual(self.calls,[("submit",11),("submit",12),("submit",13)])
+            self.assertEqual(read(100),bytes([11]))
+            self.assertEqual(read(100),b"")
+            self.assertEqual(read(100),bytes([13]))
+        self.assertEqual(self.calls[3:8],[("finish",11),("submit",11),("submit",12),
+                                            ("finish",13),("submit",13)])
+        self.assertEqual(self.calls[8:],[("drain",11),("drain",12),("drain",13)])
+        self.winusb.WinUsb_AbortPipe.assert_called_once_with(42,0x84)
+        self.assertEqual(self.kernel.CloseHandle.call_count,3)
+
+    def test_timeout_cancels_pending_reads(self):
+        self.kernel.WaitForSingleObject.return_value = self.bench.WAIT_TIMEOUT
+        with self.assertRaises(TimeoutError):
+            with self.bench.winusb_read_pipeline(42,0x84,3,8192) as read:
+                read(100)
+        self.assertEqual(self.calls[3:],[("drain",11),("drain",13)])
+        self.winusb.WinUsb_AbortPipe.assert_called_once_with(42,0x84)
+        self.assertEqual(self.kernel.CloseHandle.call_count,3)
 
 
 if __name__ == "__main__":

@@ -1,4 +1,6 @@
 """Async multi-URB WinUSB bulk IN benchmark + live DWC3 GTXTHRCFG sweep for VID_1209&PID_5A30."""
+from collections import deque
+from contextlib import contextmanager
 import ctypes
 from ctypes import wintypes
 import struct
@@ -20,6 +22,9 @@ FILE_FLAG_OVERLAPPED = 0x40000000
 INVALID_HANDLE_VALUE = wintypes.HANDLE(-1).value
 ERROR_IO_PENDING = 997
 WAIT_OBJECT_0 = 0
+WAIT_TIMEOUT = 258
+RAW_IO = 7
+MAXIMUM_TRANSFER_SIZE = 8
 
 
 class GUID(ctypes.Structure):
@@ -90,6 +95,8 @@ kernel32.CreateEventW.restype = wintypes.HANDLE
 kernel32.WaitForMultipleObjects.argtypes = [
     wintypes.DWORD, ctypes.POINTER(wintypes.HANDLE), wintypes.BOOL, wintypes.DWORD
 ]
+kernel32.WaitForSingleObject.argtypes = [wintypes.HANDLE, wintypes.DWORD]
+kernel32.WaitForSingleObject.restype = wintypes.DWORD
 kernel32.ResetEvent.argtypes = [wintypes.HANDLE]
 kernel32.CloseHandle.argtypes = [wintypes.HANDLE]
 
@@ -97,6 +104,10 @@ winusb.WinUsb_Initialize.argtypes = [wintypes.HANDLE, ctypes.POINTER(ctypes.c_vo
 winusb.WinUsb_Free.argtypes = [ctypes.c_void_p]
 winusb.WinUsb_SetPipePolicy.argtypes = [
     ctypes.c_void_p, ctypes.c_ubyte, wintypes.ULONG, wintypes.ULONG, ctypes.c_void_p
+]
+winusb.WinUsb_GetPipePolicy.argtypes = [
+    ctypes.c_void_p, ctypes.c_ubyte, wintypes.ULONG,
+    ctypes.POINTER(wintypes.ULONG), ctypes.c_void_p
 ]
 winusb.WinUsb_ControlTransfer.argtypes = [
     ctypes.c_void_p, WINUSB_SETUP_PACKET, ctypes.c_void_p, wintypes.ULONG,
@@ -243,6 +254,91 @@ def read_one_sg_frame(hwusb, buf, max_len: int, timeout_ms: int = 5000, *, pipe=
         return transferred.value
     finally:
         kernel32.CloseHandle(ev)
+
+
+@contextmanager
+def winusb_read_pipeline(interface, pipe, depth, size):
+    """Keep bulk reads posted and deliver their bytes in submission order."""
+    limit = wintypes.ULONG()
+    length = wintypes.ULONG(ctypes.sizeof(limit))
+    if not winusb.WinUsb_GetPipePolicy(interface, pipe, MAXIMUM_TRANSFER_SIZE,
+                                      ctypes.byref(length), ctypes.byref(limit)):
+        raise ctypes.WinError(ctypes.get_last_error())
+    # 1024-byte boundaries also satisfy this gadget's 512-byte USB 2 packets.
+    size = min(size, limit.value) // 1024 * 1024
+    if not size:
+        raise ValueError("WinUSB read limit is smaller than one SuperSpeed packet")
+    raw_io = ctypes.c_ubyte(1)
+    if not winusb.WinUsb_SetPipePolicy(interface, pipe, RAW_IO, 1, ctypes.byref(raw_io)):
+        raise ctypes.WinError(ctypes.get_last_error())
+
+    slots = []
+    pending_reads = deque()
+    resubmit_error = None
+
+    def submit(slot):
+        event, buffer, operation, transferred = slot
+        if not kernel32.ResetEvent(event):
+            raise ctypes.WinError(ctypes.get_last_error())
+        ctypes.memset(ctypes.byref(operation), 0, ctypes.sizeof(operation))
+        operation.hEvent = event
+        transferred.value = 0
+        complete = winusb.WinUsb_ReadPipe(interface, pipe, buffer, size,
+                                         ctypes.byref(transferred), ctypes.byref(operation))
+        if not complete:
+            error = ctypes.get_last_error()
+            if error != ERROR_IO_PENDING:
+                raise ctypes.WinError(error)
+        pending_reads.append((slot, not complete))
+
+    def read(timeout_ms):
+        nonlocal resubmit_error
+        if resubmit_error is not None:
+            raise resubmit_error
+        slot, pending = pending_reads[0]
+        event, buffer, operation, transferred = slot
+        if pending:
+            status = kernel32.WaitForSingleObject(event, timeout_ms)
+            if status == WAIT_TIMEOUT:
+                raise TimeoutError(f"WinUSB read timed out after {timeout_ms} ms")
+            if status != WAIT_OBJECT_0:
+                raise ctypes.WinError(ctypes.get_last_error())
+            pending_reads.popleft()
+            if not winusb.WinUsb_GetOverlappedResult(interface, ctypes.byref(operation),
+                                                     ctypes.byref(transferred), False):
+                raise ctypes.WinError(ctypes.get_last_error())
+        else:
+            pending_reads.popleft()
+        data = ctypes.string_at(buffer, transferred.value)
+        try:
+            submit(slot)
+        except OSError as exc:
+            # A disconnect after read completion can still leave a full ARW.
+            if not data:
+                raise
+            resubmit_error = exc
+        return data
+
+    try:
+        for _ in range(depth):
+            buffer, operation, transferred = ctypes.create_string_buffer(size), OVERLAPPED(), wintypes.ULONG()
+            event = kernel32.CreateEventW(None, True, False, None)
+            if not event:
+                raise ctypes.WinError(ctypes.get_last_error())
+            slot = (event, buffer, operation, transferred)
+            slots.append(slot)
+            submit(slot)
+        print(f"WinUSB pipe {pipe:#04x}: {depth} queued reads of {size:,} bytes", flush=True)
+        yield read
+    finally:
+        inflight = [slot for slot, pending in pending_reads if pending]
+        if inflight:
+            winusb.WinUsb_AbortPipe(interface, pipe)
+            for _, _, operation, transferred in inflight:
+                winusb.WinUsb_GetOverlappedResult(interface, ctypes.byref(operation),
+                                                   ctypes.byref(transferred), True)
+        for event, _, _, _ in slots:
+            kernel32.CloseHandle(event)
 
 
 def parse_wire_hdr(raw_bytes: bytes):

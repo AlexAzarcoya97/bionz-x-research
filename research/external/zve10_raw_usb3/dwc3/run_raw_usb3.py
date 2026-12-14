@@ -6,7 +6,7 @@ import sys
 import time
 from pathlib import Path
 
-ROOT = next(p for p in Path(__file__).resolve().parents if (p / "pmca").is_dir())
+ROOT = Path(__file__).resolve().parents[4] / "research" / "zve10"
 sys.path[:0] = [str(ROOT / "research" / "common"), str(ROOT)]
 import senser_fix  # noqa: F401
 from pmca.commands.usb import senserShellCommand
@@ -35,11 +35,20 @@ def pump(raw, seconds=2.0, quiet_after=0.3, marker=None):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--composite", action="store_true",
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--composite", action="store_true",
                         help="Deploy raw_usb3_composite.ko to /tmp_bt, create /tmp_bt/raw_usb3 node, and keep Sony MSC/PC Remote active")
+    mode.add_argument("--capture-only", action="store_true",
+                      help="Deploy raw_usb3_capture.ko for RAW USB Only without benchmark buffers")
     args = parser.parse_args()
 
-    ko_name = "raw_usb3_composite.ko" if args.composite else "raw_usb3.ko"
+    composite = args.composite or args.capture_only
+    if args.capture_only:
+        ko_name = "raw_usb3_capture.ko"
+    elif composite:
+        ko_name = "raw_usb3_composite.ko"
+    else:
+        ko_name = "raw_usb3.ko"
     ko_path = Path(__file__).resolve().parent / ko_name
     ko_bytes = ko_path.read_bytes()
     remote_ko = "/tmp_bt/raw_usb3.ko"
@@ -67,10 +76,7 @@ def main():
                 f"  /bin/busybox ls -l /tmp_bt/raw_usb3; "
                 f"fi; "
             )
-            if args.composite:
-                cmd += "echo INSMOD_RC $rc\n"
-            else:
-                cmd += "echo INSMOD_RC $rc\n"
+            cmd += "echo INSMOD_RC $rc\n"
             raw.writeTerminal(cmd.encode("ascii"))
             out = pump(raw, 5.0, marker="INSMOD_RC")
             if out.strip():
@@ -82,14 +88,14 @@ def main():
                 dev.setTerminalEnable(False)
             except Exception:
                 pass
-        if not args.composite:
+        if not composite:
             print("Waiting for VID_1209&PID_5A30...")
 
     senserShellCommand(complete=complete)
     if not completed[0]:
         raise SystemExit("No Senser-capable Sony camera found in Mass Storage mode.")
 
-    if args.composite:
+    if composite:
         print("Composite RAW USB3 backend loaded in /tmp_bt. Next stage mlv2 (/tmp_bt) and switch USB Connection to PC Remote.")
         return
 

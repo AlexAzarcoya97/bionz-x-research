@@ -41,3 +41,20 @@ python run_raw_usb3.py
 # or (from a fresh Mass Storage boot):
 python run_raw_uvc.py
 ```
+
+## PC Only RAW capture
+
+Build the composite capture variant for use with `PcRawTraceV2.mod`. It uses
+the camera's RAW frame extents and skips the synthetic benchmark buffer pool.
+Run these commands from this directory:
+
+```powershell
+arm-none-eabi-gcc -marm -march=armv5te -mfloat-abi=soft -fno-common -fno-builtin -fno-stack-protector -fno-unwind-tables -fno-asynchronous-unwind-tables -O2 -Wall -Wextra -Werror -DRAW_COMPOSITE -DRAW_CAPTURE_ONLY -c raw_usb3.c -o raw_usb3_capture.ko
+python run_raw_usb3.py --capture-only
+python capture_arw_usb3.py --composite --read-depth 8 --burst 64 --burst-idle 10 --output-dir /path/to/captures
+```
+
+Load the driver in Mass Storage mode. Enable just **PC RAW Trace v2** in
+Mod Manager, set **Still Img. Save Dest.** to **PC Only**, and reconnect in
+PC Remote mode. The driver is staged under `/tmp_bt`. Wait for pipe `0x84`
+to connect before shooting. Use full-size RAW only for this path.

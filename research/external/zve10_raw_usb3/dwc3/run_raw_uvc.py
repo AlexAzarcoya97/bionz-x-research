@@ -5,7 +5,7 @@ import sys
 import time
 from pathlib import Path
 
-ROOT = next(p for p in Path(__file__).resolve().parents if (p / "pmca").is_dir())
+ROOT = Path(__file__).resolve().parents[4] / "research" / "zve10"
 sys.path[:0] = [str(ROOT / "research" / "common"), str(ROOT)]
 import senser_fix  # noqa: F401
 from pmca.commands.usb import senserShellCommand
