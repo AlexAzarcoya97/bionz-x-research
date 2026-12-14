@@ -1035,6 +1035,7 @@
       "cpp_class": "MMgrDvAviIfoAcsr",
       "state": "DECOMPILED",
       "evidence": [
+        "E2300013",
         "E0875",
         "E0882",
         "E0886"
@@ -1047,6 +1048,7 @@
       "cpp_class": "MMgrDvAviIfoAcsr",
       "state": "DECOMPILED",
       "evidence": [
+        "E2300013",
         "E0875",
         "E0882",
         "E0886"
@@ -1378,6 +1380,7 @@
       "cpp_class": "MMgrWavIfoAcsr",
       "state": "DECOMPILED",
       "evidence": [
+        "E2300013",
         "E0875",
         "E0882",
         "E0886"
@@ -1390,6 +1393,7 @@
       "cpp_class": "MMgrWavIfoAcsr",
       "state": "DECOMPILED",
       "evidence": [
+        "E2300013",
         "E0875",
         "E0882",
         "E0886"
