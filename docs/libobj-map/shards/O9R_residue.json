@@ -5876,8 +5876,11 @@
     },
     {
       "symbol": "_Jv_RegisterClasses",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8518",
+        "E2400001"
+      ]
     },
     {
       "symbol": "_Z17envDebugPrintInitv",
@@ -7232,8 +7235,11 @@
     },
     {
       "symbol": "_ZN18InfraCameraProfile15ReleaseInstanceEv",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8518",
+        "E2400001"
+      ]
     },
     {
       "symbol": "_ZN18ObjActiveBaseAvbbc13GetBizDebugIfEv",
@@ -12889,8 +12895,11 @@
     },
     {
       "symbol": "__gmon_start__",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8518",
+        "E2400001"
+      ]
     },
     {
       "symbol": "__gxx_personality_v0",
@@ -12964,8 +12973,11 @@
     },
     {
       "symbol": "arch_phys_to_cache",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8518",
+        "E2400001"
+      ]
     },
     {
       "symbol": "atan2",
@@ -13382,13 +13394,19 @@
     },
     {
       "symbol": "kikilog_clear_notify_cb",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8518",
+        "E2400001"
+      ]
     },
     {
       "symbol": "kikilog_set_notify_cb",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8518",
+        "E2400001"
+      ]
     },
     {
       "symbol": "kill",

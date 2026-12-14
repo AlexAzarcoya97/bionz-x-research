@@ -5292,7 +5292,8 @@
         "OBJ03",
         "OBJ04",
         "OBJ05",
-        "OBJ15"
+        "OBJ15",
+        "C2400001"
       ],
       "inactive_claims": [
         "OBJ14"
@@ -5493,7 +5494,8 @@
       "active_claims": [
         "OBJ02",
         "OBJ05",
-        "OBJ06"
+        "OBJ06",
+        "C2400001"
       ],
       "inactive_claims": []
     },
@@ -34040,6 +34042,15 @@
         "status": "verified-offline"
       }
     ],
+    "E2400001": [
+      {
+        "area": "libobj",
+        "kind": "claim",
+        "id": "C2400001",
+        "file": "2400001-libobj-o9r-out-of-closure-import-callers.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2401": [
       {
         "area": "imaging-pipeline",
@@ -45240,6 +45251,13 @@
         "area": "libobj",
         "kind": "claim",
         "id": "OBJ03",
+        "file": "8518-libobj-o1a-plt-slot-providers.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "libobj",
+        "kind": "claim",
+        "id": "C2400001",
         "file": "8518-libobj-o1a-plt-slot-providers.md",
         "status": "verified-offline"
       }
@@ -67892,6 +67910,9 @@
     "2398-avcam-gamma-work-record-selection.md": [
       "imaging-pipeline",
       "qemu-a6400"
+    ],
+    "2400001-libobj-o9r-out-of-closure-import-callers.md": [
+      "libobj"
     ],
     "2401-avcam-panorama-sweep-end-record-producer.md": [
       "imaging-pipeline",

@@ -25,6 +25,7 @@ records = [
   "E8535",
   "E8536",
   "E8566",
+  "E2400001",
 ]
 deep_reviewed = [
   "E0483",
@@ -42,6 +43,7 @@ deep_reviewed = [
   "E8535",
   "E8536",
   "E8566",
+  "E2400001",
 ]
 
 [[entity]]
@@ -284,6 +286,13 @@ title = "Unresolved O1B/O2A/O2B runtime contracts for SPEC_READY"
 entities = ["libobj.o1b", "libobj.o2a", "libobj.o2b", "libobj.infmovieencoder", "libobj.widgetlayouter"]
 evidence = ["E2748", "E8534", "E8566", "E0858"]
 next = "Decode ux-viewbase-abi dispatch tables (O1B), ModelCamera 0x6434-byte state machine (O2A), and replayable libmpr.so MprIf/MprAcsr provider contracts (O2B)."
+
+[[claim]]
+id = "C2400001"
+status = "verified-offline"
+text = "In libObj.so (60ffd2b0...), the six O9R imports E2741 left without a closure provider each have exactly one reference. __gmon_start__ is read through GLOB_DAT 0x013713a4 by the .init helper 0x00104910, which branches to its PLT veneer 0x00101d00 only when the word is non-zero. _Jv_RegisterClasses (GLOB_DAT 0x01371f6c, no PLT entry) is reached only from .init_array[0] 0x00104968 when the .jcr word is non-zero, and that word is 0. arch_phys_to_cache is tail-called by the thunk 0x0030ce7c with the word at +0x18 of r0, and no static reference to that thunk was found. kikilog_set_notify_cb(0x008702e5) at 0x0037c42c follows osal_reg_sync_msg_queue_cb on the same constant. kikilog_clear_notify_cb at 0x0037c45e precedes osal_unreg_msg_queue_cb. The two wrappers are cases 4 and 5 of the switch 0x004e7754. InfraCameraProfile::ReleaseInstance() at 0x003e306a runs only when the libInfraCameraProfile.so handle cell 0x013ef038 is non-zero, and dlclose and clearing that cell follow it. The six imports advance from UNMAPPED to DECOMPILED. Runtime reachability and the provider internals remain open."
+entities = ["libObj.so", "libobj.o9r"]
+evidence = ["E2400001", "E8518"]
 
 [[hazard]]
 id = "HOBJ01"

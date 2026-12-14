@@ -219,20 +219,19 @@ class StatusSnapshot:
 
 STATUS_SNAPSHOT = StatusSnapshot(
     schema_version=1,
-    as_of="2026-12-11",
+    as_of="2026-12-14",
     latest=EvidenceRef(
-        evidence_id="E9890",
-        path="docs/evidence/9890-libmpr-retained-avc-count-and-media-timelines.md",
-        date="2026-12-11",
-        title="Retained AVC sizing and MP4 timelines",
+        evidence_id="E2400001",
+        path="docs/evidence/2400001-libobj-o9r-out-of-closure-import-callers.md",
+        date="2026-12-14",
+        title="Caller-side contracts of six O9R out-of-closure libObj.so imports",
         demonstrated=(
-            "Accounts for one original avcC sizing dependency from retained E9826 results: the branchless M9R row 0x00859060 reads the 32-bit SPS/PPS count at vector +4, stores it through the output pointer and returns zero; both direct call sites obtain the counts before the length loops and the retained E9826 size and byte checks cover the count pairs 0/0, 1/1, 2/2 and 1/2. "
-            "The row moves from DECOMPILED to SPEC_READY. A host audit reconciles the sample tables and edit lists of 21 retained stock XAVC S clips: all agree on 1920 x 1080 H.264 with a 60,000-tick clock and 1,001 ticks per sample, reconstructed extents lie within mdat and match the demuxer packet positions, the stss list matches keyframe flags, and the legacy-generated.mp4 fixture shares one SHA-256 with both exported MAH00001.MP4 copies."
+            "Locates the single reference to each of the six libObj.so imports that have no provider in its DT_NEEDED closure, decoding every PLT entry (including Thumb bx pc veneers) and scanning every halfword of .init, .text and .fini: __gmon_start__ through the .init helper 0x00104910, _Jv_RegisterClasses through .init_array[0] 0x00104968, arch_phys_to_cache through the thunk 0x0030ce7c, kikilog_set/clear_notify_cb through the wrappers 0x0037c3fc/0x0037c458 (cases 4 and 5 of the switch 0x004e7754), and InfraCameraProfile::ReleaseInstance() through the handle-guarded teardown 0x003e304c. "
+            "Each caller handoff is read in full, and the six O9R import rows move from UNMAPPED to DECOMPILED."
         ),
         boundary=(
-            "Static decoding of the retained ILCE-6400 v2.00 libmpr.so and host-side media inspection; no camera, USB, SD or /dev/mem access and no QEMU run. "
-            "The two host comparisons carry zero maturity credit; native generation of legacy MP4 and file-facing IFO behavior still require original ownership evidence. "
-            "The neighboring lookup miss and out-of-range returns and the vector-append capacity-growth and error branches are untested."
+            "Static disassembly of the retained ILCE-6400 v2.00 libObj.so and two provider libraries; no camera, USB, SD or /dev/mem access, no QEMU run and no Unicorn replay. "
+            "Runtime reachability of the callers, the meaning of the queue constants and the provider internals are not established."
         ),
         tier="OFFLINE STATIC ANALYSIS",
     ),
