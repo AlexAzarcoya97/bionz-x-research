@@ -74,11 +74,12 @@
       "vaddr": "0x0087c514",
       "size": 1628,
       "cpp_class": "MprLibCore",
-      "state": "DECOMPILED",
+      "state": "SPEC_READY",
       "evidence": [
         "E0875",
         "E0882",
-        "E0886"
+        "E0886",
+        "E9660"
       ]
     },
     {
@@ -98,11 +99,12 @@
       "vaddr": "0x0087d520",
       "size": 2036,
       "cpp_class": "MprLibCore",
-      "state": "DECOMPILED",
+      "state": "SPEC_READY",
       "evidence": [
         "E0875",
         "E0882",
-        "E0886"
+        "E0886",
+        "E9660"
       ]
     },
     {
@@ -110,11 +112,12 @@
       "vaddr": "0x0087dd14",
       "size": 5456,
       "cpp_class": "MprLibCore",
-      "state": "DECOMPILED",
+      "state": "SPEC_READY",
       "evidence": [
         "E0875",
         "E0882",
-        "E0886"
+        "E0886",
+        "E9661"
       ]
     },
     {
@@ -148,12 +151,13 @@
       "vaddr": "0x0087f2b6",
       "size": 44,
       "cpp_class": "MprLibCore",
-      "state": "DECOMPILED",
+      "state": "SPEC_READY",
       "evidence": [
         "E2906",
         "E0875",
         "E0882",
-        "E0886"
+        "E0886",
+        "E9660"
       ]
     },
     {
@@ -161,12 +165,13 @@
       "vaddr": "0x0087f2e2",
       "size": 54,
       "cpp_class": "MprLibCore",
-      "state": "DECOMPILED",
+      "state": "SPEC_READY",
       "evidence": [
         "E2906",
         "E0875",
         "E0882",
-        "E0886"
+        "E0886",
+        "E9660"
       ]
     },
     {
@@ -174,12 +179,13 @@
       "vaddr": "0x0087f318",
       "size": 68,
       "cpp_class": "MprLibCore",
-      "state": "DECOMPILED",
+      "state": "SPEC_READY",
       "evidence": [
         "E2906",
         "E0875",
         "E0882",
-        "E0886"
+        "E0886",
+        "E9660"
       ]
     },
     {
@@ -187,7 +193,7 @@
       "vaddr": "0x0087f35c",
       "size": 64,
       "cpp_class": "MprLibCore",
-      "state": "DECOMPILED",
+      "state": "SPEC_READY",
       "evidence": [
         "E2918",
         "E2904",
@@ -195,7 +201,8 @@
         "E0875",
         "E0882",
         "E0886",
-        "E2919"
+        "E2919",
+        "E9660"
       ]
     },
     {
@@ -203,7 +210,7 @@
       "vaddr": "0x0087f39c",
       "size": 76,
       "cpp_class": "MprLibCore",
-      "state": "DECOMPILED",
+      "state": "SPEC_READY",
       "evidence": [
         "E2918",
         "E2904",
@@ -211,7 +218,8 @@
         "E0875",
         "E0882",
         "E0886",
-        "E2919"
+        "E2919",
+        "E9660"
       ]
     },
     {
@@ -304,11 +312,12 @@
       "vaddr": "0x0087f760",
       "size": 344,
       "cpp_class": "MprLibCore",
-      "state": "DECOMPILED",
+      "state": "SPEC_READY",
       "evidence": [
         "E0875",
         "E0882",
-        "E0886"
+        "E0886",
+        "E9655"
       ]
     },
     {
@@ -329,14 +338,15 @@
       "vaddr": "0x0087fab0",
       "size": 288,
       "cpp_class": "MprLibCore",
-      "state": "DECOMPILED",
+      "state": "SPEC_READY",
       "evidence": [
         "E2917",
         "E0795:M2D:encopen",
         "E0882",
         "E0886",
         "E2918",
-        "E2919"
+        "E2919",
+        "E9655"
       ]
     },
     {
@@ -357,7 +367,7 @@
       "vaddr": "0x0087fcf0",
       "size": 180,
       "cpp_class": "MprLibCore",
-      "state": "DECOMPILED",
+      "state": "SPEC_READY",
       "evidence": [
         "E2918",
         "E2904",
@@ -365,7 +375,8 @@
         "E0875",
         "E0882",
         "E0886",
-        "E2919"
+        "E2919",
+        "E9655"
       ]
     },
     {
@@ -1045,8 +1056,8 @@
     "total": 45,
     "unmapped": 0,
     "located": 0,
-    "decompiled": 27,
-    "spec_ready": 18,
+    "decompiled": 8,
+    "spec_ready": 37,
     "sample_entries": [
       {
         "vaddr": "0x0087bfec",

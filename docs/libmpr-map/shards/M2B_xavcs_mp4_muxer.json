@@ -58,18 +58,6 @@
       ]
     },
     {
-      "symbol": "_ZN18XavcMRecFltMgr_bniC1EP8RecMediaPFbmmPvmbS2_ES2_mN11RecorderDef9CodecTypeEN3MPR12ProxyRecTypeE",
-      "vaddr": "0x003e7b14",
-      "size": 88,
-      "cpp_class": "XavcMRecFltMgr_bni",
-      "state": "SPEC_READY",
-      "evidence": [
-        "E0882",
-        "E0886",
-        "E9838"
-      ]
-    },
-    {
       "symbol": "_ZN18XavcMRecFltMgr_bniC2EP8RecMediaPFbmmPvmbS2_ES2_mN11RecorderDef9CodecTypeEN3MPR12ProxyRecTypeE",
       "vaddr": "0x003e7b14",
       "size": 88,
