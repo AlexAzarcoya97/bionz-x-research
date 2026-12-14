@@ -219,21 +219,14 @@ class StatusSnapshot:
 
 STATUS_SNAPSHOT = StatusSnapshot(
     schema_version=1,
-    as_of="2026-12-11",
+    as_of="2026-12-14",
     latest=EvidenceRef(
-        evidence_id="E9890",
-        path="docs/evidence/9890-libmpr-retained-avc-count-and-media-timelines.md",
-        date="2026-12-11",
-        title="Retained AVC sizing and MP4 timelines",
-        demonstrated=(
-            "Accounts for one original avcC sizing dependency from retained E9826 results: the branchless M9R row 0x00859060 reads the 32-bit SPS/PPS count at vector +4, stores it through the output pointer and returns zero; both direct call sites obtain the counts before the length loops and the retained E9826 size and byte checks cover the count pairs 0/0, 1/1, 2/2 and 1/2. "
-            "The row moves from DECOMPILED to SPEC_READY. A host audit reconciles the sample tables and edit lists of 21 retained stock XAVC S clips: all agree on 1920 x 1080 H.264 with a 60,000-tick clock and 1,001 ticks per sample, reconstructed extents lie within mdat and match the demuxer packet positions, the stss list matches keyframe flags, and the legacy-generated.mp4 fixture shares one SHA-256 with both exported MAH00001.MP4 copies."
-        ),
-        boundary=(
-            "Static decoding of the retained ILCE-6400 v2.00 libmpr.so and host-side media inspection; no camera, USB, SD or /dev/mem access and no QEMU run. "
-            "The two host comparisons carry zero maturity credit; native generation of legacy MP4 and file-facing IFO behavior still require original ownership evidence. "
-            "The neighboring lookup miss and out-of-range returns and the vector-append capacity-growth and error branches are untested."
-        ),
+        evidence_id="E2300012",
+        path="docs/evidence/2300012-avchd-m2ps-chapter-division-end-position.md",
+        date="2026-12-14",
+        title="Trace AVCHD and M2PS chapter division and end positions",
+        demonstrated="AVCHD calls 0x685d74 with the receiver at +0x3c, point+4 and both entry IDs. The first 24-byte ID is intact at dispatch. M2PS sets the first ID words at +4 to zero and +16/+20 to all ones before its capability check. It calls 0x6eb904 with the receiver at +0x44, the original point and the second ID. Both wrappers pass the backend status to 0x7b7c36 with tag 0x19b.",
+        boundary="The replay supplies capability and backend return values and skips the end-position temporary constructor. It verifies wrapper arguments and the empty-slot return. Chapter persistence, frame dimensions and MP4 box writes remain open.",
         tier="OFFLINE STATIC ANALYSIS",
     ),
     headline="ILCE-6700 kernel boot & partitions | ILCE-6400A SD boot & 10 mods | ILCE-6100 MLCR & Film Sims",
