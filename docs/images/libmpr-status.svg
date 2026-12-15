@@ -21,7 +21,7 @@
 <text x="880" y="212" text-anchor="end" fill="#f0f6fc" font-size="11" class="mono">100.00% act (n=910) | 100.00% raw (n=998)</text>
 <text x="44" y="244" fill="#c9d1d9" font-size="12" font-weight="600" class="sans">.ARM.exidx Functions</text>
 <text x="208" y="244" fill="#8b949e" font-size="11" class="mono">w=30%</text>
-<rect x="256" y="233" width="340" height="12" rx="4" fill="#21262d"/><rect x="256" y="233" width="330.5" height="12" rx="4" fill="#39c5cf"/>
+<rect x="256" y="233" width="340" height="12" rx="4" fill="#21262d"/><rect x="256" y="233" width="330.6" height="12" rx="4" fill="#39c5cf"/>
 <text x="880" y="244" text-anchor="end" fill="#f0f6fc" font-size="11" class="mono"> 97.22%  (n=37,576)</text>
 <text x="44" y="276" fill="#c9d1d9" font-size="12" font-weight="600" class="sans">External UND Imports</text>
 <text x="208" y="276" fill="#8b949e" font-size="11" class="mono">w=20%</text>
