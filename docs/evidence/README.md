@@ -34,6 +34,10 @@ snapshot or its recorded test count.
   original English menu pixels under an explicit AP-only adapter; selected-frame
   publication, init diagnostic ASID failure, local test receipts and unresolved
   stock `upm.ko` boundary. No upstream runtime integration or stock-menu boot claim.
+- [ZV-E10 USB 3 RAW capture receipt, 2026-12-13](external-zve10-raw-usb3/README.md):
+  physical SG transport and one received ARW; recorder recovery remains unresolved,
+  and the latest candidate never reached its RAW endpoint because driver pool
+  allocation failed. Contributor-local firmware and replay inputs are not included.
 - [ILCE-6000 emulator receipt, 2026-11-27](external-a6000-emulator/README.md):
   `sony-a6000` QEMU machine for the CXD90014 body, ported from voxivoid/a6000-qemu;
   boot, UI, USB, NFC, Wi-Fi, HDMI and SD compared against the source build. Boots

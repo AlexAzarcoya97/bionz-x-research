@@ -10082,6 +10082,18 @@
       ],
       "inactive_claims": []
     },
+    "usb.zve10-pc-only-raw": {
+      "area": "usb-composite",
+      "name": "ZV-E10 2.03 PC Only RAW capture over USB 3",
+      "kind": "process",
+      "address": null,
+      "aliases": [],
+      "anchor": "usb-composite.md#usb-zve10-pc-only-raw",
+      "active_claims": [
+        "zve10-pc-only-arw-burst"
+      ],
+      "inactive_claims": []
+    },
     "usb.liveview-source": {
       "area": "usb-composite",
       "name": "Live-view JPEG source and DMM/ScalarInfra path",
@@ -62586,6 +62598,13 @@
         "id": "C25",
         "file": "external-a6000-emulator/README.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "usb-composite",
+        "kind": "claim",
+        "id": "zve10-pc-only-arw-burst",
+        "file": "external-zve10-raw-usb3/README.md",
+        "status": "verified-physical"
       }
     ],
     "a6400-scalarwebapi-session": [
@@ -72611,6 +72630,9 @@
     ],
     "external-zve10-menu/upstream-receipt.json": [
       "mods"
+    ],
+    "external-zve10-raw-usb3/README.md": [
+      "usb-composite"
     ],
     "manifests/0110-local-evidence-inventory.json": [
       "platform-multidevice"
