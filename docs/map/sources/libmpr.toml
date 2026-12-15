@@ -292,6 +292,7 @@ records = [
   "E2961",
   "E2962",
   "E2963",
+  "E2964",
 ]
 deep_reviewed = [
   "E0795:a6400-libmpr",
@@ -2227,3 +2228,10 @@ entities = ["libmpr.so"]
 status = "verified-offline"
 text = "The two-content GetMovieRemain overload resolves each content type independently through 0x89d49c. The common call at 0x8a3ac4 receives the first picture-size selector in r3 and five stack words: first codec, second content type, second picture size, quality and second codec. The replay checks asymmetric content types so swapping their codecs is observable."
 evidence = ["E2963"]
+
+[[claim]]
+id = "MPR211"
+entities = ["libmpr.so"]
+status = "verified-offline"
+text = "The next-name setter and notification call separate functions on the subobject at manager +0x20. The setter calls 0x7c6ce4 with the clip name and two more pointers. On the replayed successful setup path it discards that operation's return and calls 0x799854 with (manager, 0). The notification calls 0x7c71c0 with the name and selects its success or error branch from the operation result."
+evidence = ["E2964"]
