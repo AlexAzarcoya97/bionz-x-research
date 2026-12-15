@@ -1,4 +1,4 @@
-# E2958 - Verify clip name construction and numeric suffix decoding
+# E2300014 - Verify clip name construction and numeric suffix decoding
 
 2026-12-12. ILCE-6400 2.00 updater libmpr.so, M9R.
 

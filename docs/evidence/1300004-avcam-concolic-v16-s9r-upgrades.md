@@ -1,4 +1,4 @@
-# E1300001 - av-cam.bin replay inputs derived from the branches (engine v16), 3,659 shard 9R functions to SPEC_READY
+# E1300004 - av-cam.bin replay inputs derived from the branches (engine v16), 3,659 shard 9R functions to SPEC_READY
 
 - **Date:** 2026-12-14
 - **Status:** verified-offline

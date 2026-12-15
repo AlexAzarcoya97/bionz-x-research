@@ -1,4 +1,4 @@
-# E2961 - Verify three internal output and predicate entry points
+# E2300017 - Verify three internal output and predicate entry points
 
 2026-12-12. ILCE-6400 2.00 updater libmpr.so, M9R.
 
@@ -35,7 +35,7 @@ with path.open('rb') as f:
   for i in Cs(CS_ARCH_ARM,CS_MODE_THUMB).disasm(f.read(n),a): print(hex(i.address),i.mnemonic,i.op_str)
 ```
 
-The three prior LOCATED rows are in the E0885 linked-internal-object-03 ledger. Their indexed extents are 142, 144 and 24 bytes. The first entry returns at 0x837c0e; the next code body inside that indexed extent is excluded. E2961 exercises 18 output cases and 12 adapter/predicate cases, using supplied callback and lookup results and skipping diagnostics. The functions have no exported symbols. Their role in composing MP4 boxes and 3:2 recording is unverified.
+The three prior LOCATED rows are in the E0885 linked-internal-object-03 ledger. Their indexed extents are 142, 144 and 24 bytes. The first entry returns at 0x837c0e; the next code body inside that indexed extent is excluded. E2300017 exercises 18 output cases and 12 adapter/predicate cases, using supplied callback and lookup results and skipping diagnostics. The functions have no exported symbols. Their role in composing MP4 boxes and 3:2 recording is unverified.
 
 ## Original-code replay
 

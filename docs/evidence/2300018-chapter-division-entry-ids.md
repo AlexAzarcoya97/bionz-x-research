@@ -1,4 +1,4 @@
-# E2962 - Verify chapter division entry IDs across MP4 XAVC and DVD
+# E2300018 - Verify chapter division entry IDs across MP4 XAVC and DVD
 
 2026-12-12. ILCE-6400 2.00 updater libmpr.so, M2E.
 

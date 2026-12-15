@@ -36,7 +36,7 @@ with path.open('rb') as f:
   for i in Cs(CS_ARCH_ARM,CS_MODE_THUMB).disasm(f.read(n),a): print(hex(i.address),i.mnemonic,i.op_str)
 ```
 
-The replay supplies capability and backend return values and skips the end-position temporary constructor. It verifies wrapper arguments and the empty-slot return. Chapter persistence, frame dimensions and MP4 box writes remain open. Related division replay and fixture: [E2962](https://github.com/AlphaPrism-dev/prism-research/pull/1485).
+The replay supplies capability and backend return values and skips the end-position temporary constructor. It verifies wrapper arguments and the empty-slot return. Chapter persistence, frame dimensions and MP4 box writes remain open. Related division replay and fixture: [E2300018](https://github.com/AlphaPrism-dev/prism-research/pull/1485).
 
 ## Original-code replay
 

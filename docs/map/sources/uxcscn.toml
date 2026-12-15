@@ -193,7 +193,7 @@ node header at C: [u32 word0][u32 word1][u32 word2][u32 word3][u16 big-endian
 child_count]. The type/instance labels are provisional, not decoded meanings."""
 
 [[claim]]
-id = "UXC09"
+id = "C3500007"
 entities = ["uxcscn.scene-body", "uxcscn.scene-records"]
 status = "verified-offline"
 text = """Across 1,539 0x7e scene records in 183 ILCE-6400 containers (all 228
@@ -205,7 +205,7 @@ records, so C is an independent field, not a derived size."""
 evidence = ["E3500001"]
 
 [[claim]]
-id = "UXC10"
+id = "C3500008"
 entities = ["uxcscn.scene-body", "uxcscn.libobj-parser"]
 status = "verified-offline"
 text = """For all 1,318 records with A>=2, C is inside the body (C+20 <= body

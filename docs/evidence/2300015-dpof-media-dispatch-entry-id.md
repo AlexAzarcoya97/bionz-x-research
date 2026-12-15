@@ -1,4 +1,4 @@
-# E2959 - Verify DPOF media dispatch and entry ID forwarding
+# E2300015 - Verify DPOF media dispatch and entry ID forwarding
 
 2026-12-12. ILCE-6400 2.00 updater libmpr.so, M1C.
 

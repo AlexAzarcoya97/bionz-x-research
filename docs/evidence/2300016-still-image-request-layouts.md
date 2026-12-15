@@ -1,4 +1,4 @@
-# E2960 - Verify still-image request layouts and shared helper construction
+# E2300016 - Verify still-image request layouts and shared helper construction
 
 2026-12-12. ILCE-6400 2.00 updater libmpr.so, M2D.
 

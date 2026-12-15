@@ -1,4 +1,4 @@
-# E2963 - Verify movie capacity overload codec defaults and picture-size forwarding
+# E2300019 - Verify movie capacity overload codec defaults and picture-size forwarding
 
 2026-12-12. ILCE-6400 2.00 updater libmpr.so, M1B.
 

@@ -1,4 +1,4 @@
-# E2964 - Trace next clip name notification and setter return handling
+# E2300020 - Trace next clip name notification and setter return handling
 
 2026-12-12. ILCE-6400 2.00 updater libmpr.so, M2A.
 
