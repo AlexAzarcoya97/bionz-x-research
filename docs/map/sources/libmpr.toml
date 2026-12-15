@@ -291,6 +291,7 @@ records = [
   "E2960",
   "E2961",
   "E2962",
+  "E2963",
 ]
 deep_reviewed = [
   "E0795:a6400-libmpr",
@@ -2219,3 +2220,10 @@ entities = ["libmpr.so"]
 status = "verified-offline"
 text = "All three DivideChapter wrappers initialize three words in the first EntryId before checking capability: +4 becomes zero and +16 and +20 become 0xffffffff. The other twelve bytes retain their original values. The second EntryId and RSMPoint pointers are forwarded to the division backend."
 evidence = ["E2962"]
+
+[[claim]]
+id = "MPR210"
+entities = ["libmpr.so"]
+status = "verified-offline"
+text = "The two-content GetMovieRemain overload resolves each content type independently through 0x89d49c. The common call at 0x8a3ac4 receives the first picture-size selector in r3 and five stack words: first codec, second content type, second picture size, quality and second codec. The replay checks asymmetric content types so swapping their codecs is observable."
+evidence = ["E2963"]
