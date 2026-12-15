@@ -10,6 +10,7 @@ The ILCE-6400 firmware 2.00 libmpr.so shared library as a subject: its build ide
 evidence_span = "see record index"
 reviewed = "2026-12-11"
 records = [
+  "E2300030",
   "E2941",
   "E2942",
   "E2944",
@@ -2243,3 +2244,10 @@ entities = ["libmpr.so"]
 status = "verified-offline"
 text = "With host-supplied 1920x1280 and 3840x2560 geometry, the updater recorder projection preserves coded and display dimensions, its width check admits both inputs, and separate original sample-table and track-header writers emit matching dimensions. Substituting the firmware-generated avc1 entry into the corresponding one-frame host MP4 preserves the decoded frame."
 evidence = ["E2300021"]
+
+[[claim]]
+id = "C2300022"
+entities = ["libmpr.so"]
+status = "verified-offline"
+text = "Four previously LOCATED M9R functions sort four-byte record pointers. Original execution from 0x92d7f8 reaches insertion sorting through 16 records and adds pivoting and partitioning at 17. The firmware comparator orders signed fields at +10 through +16, then a four-digit key at +1 through +4. All 364 cases returned with zero stubbed calls."
+evidence = ["E2300030"]
