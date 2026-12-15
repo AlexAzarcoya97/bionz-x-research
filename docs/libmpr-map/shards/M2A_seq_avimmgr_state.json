@@ -1493,6 +1493,7 @@
       "cpp_class": "AviMMgr",
       "state": "DECOMPILED",
       "evidence": [
+        "E2300024",
         "E2749",
         "E0882",
         "E0886"
@@ -1505,6 +1506,7 @@
       "cpp_class": "AviMMgr",
       "state": "DECOMPILED",
       "evidence": [
+        "E2300024",
         "E2749",
         "E0882",
         "E0886"
@@ -3659,6 +3661,7 @@
       "cpp_class": "AviMMgrIf",
       "state": "DECOMPILED",
       "evidence": [
+        "E2300024",
         "E0875",
         "E0882",
         "E0886"
@@ -3671,6 +3674,7 @@
       "cpp_class": "AviMMgrIf",
       "state": "DECOMPILED",
       "evidence": [
+        "E2300024",
         "E0875",
         "E0882",
         "E0886"
