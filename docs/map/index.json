@@ -4707,7 +4707,8 @@
         "MPR209",
         "MPR210",
         "MPR211",
-        "MPR212"
+        "MPR212",
+        "C2300015"
       ],
       "inactive_claims": [
         "MPR38",
@@ -32958,6 +32959,15 @@
         "kind": "claim",
         "id": "MPR212",
         "file": "2300021-three-by-two-container-roundtrip.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2300023": [
+      {
+        "area": "libmpr",
+        "kind": "claim",
+        "id": "C2300015",
+        "file": "2300023-thumbnail-start-divide-relay.md",
         "status": "verified-offline"
       }
     ],
@@ -68419,6 +68429,9 @@
       "libmpr"
     ],
     "2300021-three-by-two-container-roundtrip.md": [
+      "libmpr"
+    ],
+    "2300023-thumbnail-start-divide-relay.md": [
       "libmpr"
     ],
     "2301-avcam-yc-shading-shape-color-lanes.md": [
