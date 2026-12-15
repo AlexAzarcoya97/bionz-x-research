@@ -294,6 +294,7 @@ records = [
   "E2300019",
   "E2300020",
   "E2300021",
+  "E2300035",
 ]
 deep_reviewed = [
   "E0795:a6400-libmpr",
@@ -2243,3 +2244,10 @@ entities = ["libmpr.so"]
 status = "verified-offline"
 text = "With host-supplied 1920x1280 and 3840x2560 geometry, the updater recorder projection preserves coded and display dimensions, its width check admits both inputs, and separate original sample-table and track-header writers emit matching dimensions. Substituting the firmware-generated avc1 entry into the corresponding one-frame host MP4 preserves the decoded frame."
 evidence = ["E2300021"]
+
+[[claim]]
+id = "C2300027"
+entities = ["libmpr.so"]
+status = "verified-offline"
+text = "Four DECOMPILED M9R hash-table queries (find link 0x251a2c, contains 0x251b88, update-if-present 0x251cd2, lookup 0x251d00) use the default hash 0x2519c6 that the original setter 0x251b48 installs at table +0x20: h = 17, h = 37h + byte, bucket = h mod count. On declared header and chain fixtures, all 854 cases per load base matched an independent oracle with zero stubbed calls."
+evidence = ["E2300035"]

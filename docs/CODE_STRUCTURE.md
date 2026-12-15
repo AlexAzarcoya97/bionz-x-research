@@ -236,7 +236,7 @@ progress dashboards and JSONL ledgers. The generated SQLite databases live under
 | `SPICA` / `CCNR` (`#spica`) | `docs/SPICA_RESEARCH_MAP.md` | `docs/spica-map/` (7 shards) | `spica_` | `test_spica_` |
 | `IDT_CAM` & `DMM` (`#dmm-ko`/`#idtdmm`) | `docs/IDTDMM_RESEARCH_MAP.md` | `docs/idtdmm-map/` (7 shards) | `idtdmm_`, `dmm_`, `idt_` | `test_idtdmm_`, `test_dmm_`, `test_idt_` |
 | `.uxc`/`.uxd` scenes (`#uxcscn`) | `docs/UXCSCN_RESEARCH_MAP.md` | `docs/uxcscn-map/` (7 shards) | `uxcscn_` | `test_uxcscn_` |
-| `libmpr.so` (`#libmpr`) | `docs/LIBMPR_RESEARCH_MAP.md` | `docs/libmpr-map/` (10 shards, 75 JSONL) | `libmpr_` | `test_libmpr_` |
+| `libmpr.so` (`#libmpr`) | `docs/LIBMPR_RESEARCH_MAP.md` ([Replay four hash-table queries with the original default hash](evidence/2300035-hash-table-queries.md)) | `docs/libmpr-map/` (10 shards, 75 JSONL) | `libmpr_` | `test_libmpr_` |
 | `libObj.so` (`#libobj`) | `docs/LIBOBJ_RESEARCH_MAP.md` | `docs/libobj-map/` (10 shards, 70 JSONL) | `libobj_` | `test_libobj_` |
 | `viewUnified2.so` (`#viewunified2`) | `docs/VIEWUNIFIED2_RESEARCH_MAP.md` | `docs/viewunified2-map/` (10 shards, 1 JSONL) | `viewunified2_` | `test_viewunified2_` |
 | ILCE-6700 CP (`cpapp-b.bin`) | `docs/A6700_CP_RESEARCH_MAP.md` | `docs/a6700-cp/cp-map/` (13 domain shards, contracts) | `cpmap_`, `a6700_` | `test_cpmap_`, `test_a6700_` |
@@ -397,7 +397,7 @@ One-purpose research, analysis, probe and replay modules. Family prefixes:
 | `dfeout_` | DFE output-path indexing, shards, domains, scans, dashboard. |
 | `dmm_`, `idt_`, `idtdmm_` | `idt_cam.bin` container decode, `DmmConfig` multi-body budgets (`dmm_bodies`), DMM unit consumer scans, dashboard. |
 | `spica_`, `uxcscn_`, `vcdcodec_` | SPICA/CCNR, `.uxc`/`.uxd` scene containers, and MIPS32LE VCD codec indexers, Unicorn replays (`vcdcodec_mips_replay`), dashboards. |
-| `libmpr_`, `libobj_`, `viewunified2_` | Per-library image indexing, process scope, shards, Unicorn object replay (`libmpr_object_replay`), tail witnesses, dashboard. |
+| `libmpr_`, `libobj_`, `viewunified2_` | Per-library image indexing, process scope, shards, Unicorn object replay (`libmpr_object_replay`), hash-table query replay (`libmpr_hash_table_ops`), tail witnesses, dashboard. |
 | `elf_` | Generic ELF inventory, `[TAG]` tables, entry-witness locator, ABI tables, symbols, DAG/leaf/linked specs. |
 | `render_` | Tier-1, per-track, and knowledge-map status SVG / Markdown renderers (`render_tier1_svg.py`, `render_idtdmm_status.py`, `render_spica_status.py`, `render_uxcscn_status.py`, `render_vcdcodec_status.py`, `render_research_status.py`). |
 | `wbi_` | WBI memory/pagewalk/GRM/GLES/log clients & `ILCE-7M3` WBI mapper (`wbi_map_ilce7m3.py`). |
