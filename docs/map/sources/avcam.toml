@@ -6,7 +6,7 @@ area = "avcam"
 title = "av-cam.bin (ORIL RTOS) static index, cross-build translation, and shard maturity"
 scope = """
 The Sony BIONZ X (CXD90045) av-cam.bin ORIL v4 flat RTOS image across ILCE-6400 2.00
-(indexed updater build 90d515cf... at 97.35 % dashboard maturity and physical camera build
+(indexed updater build 90d515cf... at 97.37 % dashboard maturity and physical camera build
 dd8f8d0c... with cross-build translation, indirect call edges, and reverse-translated
 Open Gate findings) and ILCE-7M3 4.04 (e1b0f84e..., 322 commands, cc_buf_idx_pa and
 real-body mod validation, and S1C/S2A static decode reaching 64.50 % overall maturity)."""
@@ -23,6 +23,7 @@ records = [
   "E1882",
   "E1883",
   "E1300001",
+  "E1300002",
 ]
 deep_reviewed = [
   "E0759",
@@ -35,6 +36,7 @@ deep_reviewed = [
   "E1882",
   "E1883",
   "E1300001",
+  "E1300002",
 ]
 not_covered = """
 DMM kernel driver internals (dmm-idt area), per-mod FilmSimulations/SLog3Ext userland
@@ -159,6 +161,13 @@ status = "verified-offline"
 text = "The shard function totals reproduce exactly with the avcam indexer at commit c7835bc18. docs/avcam-map/function-owners.tsv records the 1,362 functions it assigns outside 9R; 229 rows that the ledgers listed as open 9R functions are owned by other shards."
 evidence = ["E1300001"]
 
+[[claim]]
+id = "C1300003"
+entities = ["avcam.a6400_map_build"]
+status = "verified-offline"
+text = "Engine v16 promotes 51 shard 1C and 39 shard 2B functions of av-cam.bin 90d515cf... from DECOMPILED to SPEC_READY (docs/avcam-map/concolic-v16-s1c-upgrades-1.jsonl, concolic-v16-s2b-upgrades-1.jsonl). The open rows are the owned functions that the E4008-E4012 test lists do not grade SPEC_READY; both counts equal the shard counters. The recorded inputs replay with 0 differences and the overall score rises from 97.35 % to 97.37 %."
+evidence = ["E1300002"]
+
 # ---------------------------------------------------------------- frontier
 
 [[frontier]]
@@ -174,8 +183,8 @@ id = "F02"
 title = "ILCE-6400 2.00 av-cam.bin functions still DECOMPILED"
 state = "in-progress"
 next = "Replay the open functions from genuine OSAL failure states (exhausted pools, full queues) instead of only supplied caller state."
-notes = "After E1300001, 8,219 shard 9R functions stay DECOMPILED. Most stop at a branch on a value returned by the OSAL or kernel layer. 23 [TAG] strings have no code reference, and 392 literal-pool words are counted as functions, so 100 % is not reachable under the current scoring."
-evidence = ["E1300001"]
+notes = "After E1300001 and E1300002, 8,219 shard 9R, 125 shard 1C and 49 shard 2B functions stay DECOMPILED. Most stop at a branch on a value returned by the OSAL or kernel layer. 23 [TAG] strings have no code reference, and 392 literal-pool words are counted as functions, so 100 % is not reachable under the current scoring."
+evidence = ["E1300001", "E1300002"]
 
 # ---------------------------------------------------------------- hazards
 

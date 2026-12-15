@@ -221,19 +221,18 @@ STATUS_SNAPSHOT = StatusSnapshot(
     schema_version=1,
     as_of="2026-12-14",
     latest=EvidenceRef(
-        evidence_id="E1300001",
-        path="docs/evidence/1300001-avcam-concolic-v16-s9r-upgrades.md",
+        evidence_id="E1300002",
+        path="docs/evidence/1300002-avcam-concolic-v16-s1c-s2b-upgrades.md",
         date="2026-12-14",
-        title="av-cam.bin replay inputs derived from the branches",
+        title="av-cam.bin engine v16 on the memory and sensor shards",
         demonstrated=(
-            "Promotes 3,659 functions of the ILCE-6400 2.00 av-cam.bin from DECOMPILED to SPEC_READY. "
-            "Replay inputs are worked out from each function's own branches; clean runs of the original bytes cover every local instruction and branch side, and the recorded inputs replay in fresh processes with 0 differences. "
-            "The av-cam map score rises from 96.60 % to 97.35 %."
+            "Applies the E1300001 replay engine to the av-cam.bin memory/DMA (1C) and sensor readout (2B) shards: 51 and 39 functions move from DECOMPILED to SPEC_READY. "
+            "Together with the 3,659 shard 9R functions of E1300001, the av-cam map score rises from 96.60 % to 97.37 %; all recorded inputs replay in fresh processes with 0 differences."
         ),
         boundary=(
             "Offline Unicorn replay on one thread; no camera, USB, SD or /dev/mem access and no QEMU run. "
             "Supplied words are assumptions about the caller, globals or hardware, and the contracts do not name a function's role. "
-            "7,906 examined functions stay open, mostly behind values returned by the OSAL or kernel layer."
+            "125 shard 1C and 49 shard 2B functions stay DECOMPILED."
         ),
         tier="OFFLINE UNICORN REPLAY",
     ),

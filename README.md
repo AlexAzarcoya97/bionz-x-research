@@ -119,9 +119,9 @@ pip install -r requirements.txt
 python -m unittest discover -s tests -q
 ```
 
-The last recorded full offline suite had 4616 tests (2026-11-30, [`docs/TOOLCHAIN.md`](docs/TOOLCHAIN.md)); skips are never counted as passes. Latest Tier 1 RE record: [`E1300001`](docs/evidence/1300001-avcam-concolic-v16-s9r-upgrades.md).
+The last recorded full offline suite had 4616 tests (2026-11-30, [`docs/TOOLCHAIN.md`](docs/TOOLCHAIN.md)); skips are never counted as passes. Latest Tier 1 RE record: [`E1300002`](docs/evidence/1300002-avcam-concolic-v16-s1c-s2b-upgrades.md).
 
-![Research status: demonstrated results and remaining boundaries](docs/images/research-status.svg?v=6385a535eeb2)
+![Research status: demonstrated results and remaining boundaries](docs/images/research-status.svg?v=cc45752237c9)
 
 [Test suite growth over time](docs/images/test-growth.svg) · [av-cam.bin deep-analysis progress](docs/images/avcam-status.svg) · [DFE output-path progress](docs/DFEOUT_RESEARCH_MAP.md) · [Current technical state](docs/CURRENT_STATE.md) · [Knowledge map](docs/map/README.md)
 
