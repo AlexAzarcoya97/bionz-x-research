@@ -221,18 +221,18 @@ STATUS_SNAPSHOT = StatusSnapshot(
     schema_version=1,
     as_of="2026-12-14",
     latest=EvidenceRef(
-        evidence_id="E1300002",
-        path="docs/evidence/1300002-avcam-concolic-v16-s1c-s2b-upgrades.md",
+        evidence_id="E1300003",
+        path="docs/evidence/1300003-avcam-concolic-v16-s9r-deep-pass.md",
         date="2026-12-14",
-        title="av-cam.bin engine v16 on the memory and sensor shards",
+        title="av-cam.bin engine v16, deeper search pass",
         demonstrated=(
-            "Applies the E1300001 replay engine to the av-cam.bin memory/DMA (1C) and sensor readout (2B) shards: 51 and 39 functions move from DECOMPILED to SPEC_READY. "
-            "Together with the 3,659 shard 9R functions of E1300001, the av-cam map score rises from 96.60 % to 97.37 %; all recorded inputs replay in fresh processes with 0 differences."
+            "A second pass of the E1300001 replay engine with a larger search limit promotes 272 more av-cam.bin functions from DECOMPILED to SPEC_READY. "
+            "With E1300001 and E1300002 the av-cam map score rises from 96.60 % to 97.43 %; all recorded inputs replay in fresh processes with 0 differences."
         ),
         boundary=(
             "Offline Unicorn replay on one thread; no camera, USB, SD or /dev/mem access and no QEMU run. "
             "Supplied words are assumptions about the caller, globals or hardware, and the contracts do not name a function's role. "
-            "125 shard 1C and 49 shard 2B functions stay DECOMPILED."
+            "Genuine OSAL failure states could not be reached in the VM, so OSAL error paths stay open."
         ),
         tier="OFFLINE UNICORN REPLAY",
     ),

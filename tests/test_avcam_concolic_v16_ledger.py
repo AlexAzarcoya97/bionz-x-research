@@ -17,7 +17,7 @@ except ImportError as exc:
 ROOT = Path(__file__).resolve().parents[1]
 MAP_DIR = ROOT / "docs" / "avcam-map"
 LEDGERS = sorted(MAP_DIR.glob("concolic-v16-s9r-upgrades-*.jsonl"))
-PROMOTED = 3_659
+PROMOTED = 3_931  # E1300001 (3,659) and E1300003 (272)
 OPEN_BEFORE = 11_565
 BEFORE = {"unmapped": 171, "located": 776, "decompiled": 11_878, "spec_ready": 43_957}
 
@@ -28,7 +28,12 @@ class ConcolicV16LedgerTest(unittest.TestCase):
         cls.records = [r for p in LEDGERS for r in leaf_specs.read_ledger(p)]
 
     def test_rows_are_complete_and_in_the_residue_shard(self) -> None:
-        self.assertEqual(v16.check_ledger(self.records), Counter({"9R": PROMOTED}))
+        total: Counter = Counter()
+        for path in LEDGERS:
+            total += v16.check_ledger(leaf_specs.read_ledger(path))
+        self.assertEqual(total, Counter({"9R": PROMOTED}))
+        vas = [r["va"] for r in self.records]
+        self.assertEqual(len(vas), len(set(vas)), "a row appears in two ledgers")
         owners = v16.read_owners(MAP_DIR / "function-owners.tsv")
         self.assertFalse([r["va"] for r in self.records if int(r["va"], 16) in owners])
 

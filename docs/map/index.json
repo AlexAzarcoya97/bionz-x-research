@@ -581,7 +581,8 @@
         "AVC05",
         "C1300001",
         "C1300002",
-        "C1300003"
+        "C1300003",
+        "C1300004"
       ],
       "inactive_claims": []
     },
@@ -25170,6 +25171,21 @@
         "kind": "frontier",
         "id": "F02",
         "file": "1300002-avcam-concolic-v16-s1c-s2b-upgrades.md"
+      }
+    ],
+    "E1300003": [
+      {
+        "area": "avcam",
+        "kind": "claim",
+        "id": "C1300004",
+        "file": "1300003-avcam-concolic-v16-s9r-deep-pass.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "avcam",
+        "kind": "frontier",
+        "id": "F02",
+        "file": "1300003-avcam-concolic-v16-s9r-deep-pass.md"
       }
     ],
     "E1777": [
@@ -65747,6 +65763,9 @@
       "avcam"
     ],
     "1300002-avcam-concolic-v16-s1c-s2b-upgrades.md": [
+      "avcam"
+    ],
+    "1300003-avcam-concolic-v16-s9r-deep-pass.md": [
       "avcam"
     ],
     "1777-avcam-compound-imaging-and-lens-correction.md": [
