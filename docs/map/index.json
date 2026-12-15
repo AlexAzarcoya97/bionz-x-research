@@ -4687,7 +4687,8 @@
         "MPR201",
         "MPR202",
         "MPR203",
-        "MPR204"
+        "MPR204",
+        "C2300012"
       ],
       "inactive_claims": [
         "MPR38",
@@ -32724,6 +32725,15 @@
         "kind": "claim",
         "id": "C531",
         "file": "2300-avcam-yc-shading-center-record-layouts.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2300012": [
+      {
+        "area": "libmpr",
+        "kind": "claim",
+        "id": "C2300012",
+        "file": "2300012-avchd-m2ps-chapter-division-end-position.md",
         "status": "verified-offline"
       }
     ],
@@ -67691,6 +67701,9 @@
     "2300-avcam-yc-shading-center-record-layouts.md": [
       "imaging-pipeline",
       "qemu-a6400"
+    ],
+    "2300012-avchd-m2ps-chapter-division-end-position.md": [
+      "libmpr"
     ],
     "2301-avcam-yc-shading-shape-color-lanes.md": [
       "imaging-pipeline",

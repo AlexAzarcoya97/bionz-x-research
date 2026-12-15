@@ -53,6 +53,7 @@
       "cpp_class": "AvchdChpList",
       "state": "SPEC_READY",
       "evidence": [
+        "E2300012",
         "E0875",
         "E0882",
         "E0886",
@@ -78,6 +79,7 @@
       "cpp_class": "M2psChpList",
       "state": "SPEC_READY",
       "evidence": [
+        "E2300012",
         "E0875",
         "E0882",
         "E0886",
@@ -228,6 +230,7 @@
       "cpp_class": "MMgrAvcHdIfoAcsr",
       "state": "SPEC_READY",
       "evidence": [
+        "E2300012",
         "E0875",
         "E0882",
         "E0886",
@@ -377,6 +380,7 @@
       "cpp_class": "MMgrM2psIfoAcsr",
       "state": "SPEC_READY",
       "evidence": [
+        "E2300012",
         "E0875",
         "E0882",
         "E0886",
