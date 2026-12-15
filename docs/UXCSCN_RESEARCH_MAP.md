@@ -41,13 +41,13 @@ python -m unittest tests.test_uxcscn_phase0 -q
 
 - corpus: `ILCE-6400 2.00 nflasha15_unpacked/share/app` (228 `.uxc` files: 220 `uxc\x07` + 8 `uxd\x07`)
 - scope: 228 containers, 12 anchors
-- **overall maturity 10.52 %** over 240 tracked objects; states: UNMAPPED: 160, LOCATED: 65, DECOMPILED: 15, SPEC_READY: 0
+- **overall maturity 11.69 %** over 240 tracked objects; states: UNMAPPED: 160, LOCATED: 57, DECOMPILED: 23, SPEC_READY: 0
 
 | Shard | Phase | Owner | Containers | Anchors | UNMAPPED | LOCATED | DECOMPILED | SPEC_READY | Maturity |
 | --- | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | `X1A_container_header_parser` | 1 | unassigned | 0 | 12 | 0 | 2 | 10 | 0 | 54.17 % |
 | `X1B_string_color_tables` | 1 | unassigned | 37 | 0 | 0 | 34 | 3 | 0 | 27.84 % |
-| `X1C_image_icon_atlases` | 1 | unassigned | 8 | 0 | 0 | 8 | 0 | 0 | 25.00 % |
+| `X1C_image_icon_atlases` | 1 | unassigned | 8 | 0 | 0 | 0 | 8 | 0 | 60.00 % |
 | `X2A_root_power_boot_scenes` | 2 | unassigned | 24 | 0 | 22 | 1 | 1 | 0 | 3.54 % |
 | `X2B_menu_fn_caution_layouts` | 2 | unassigned | 21 | 0 | 13 | 7 | 1 | 0 | 11.19 % |
 | `X2C_shooting_rec_playback_scenes` | 2 | unassigned | 117 | 0 | 104 | 13 | 0 | 0 | 2.78 % |

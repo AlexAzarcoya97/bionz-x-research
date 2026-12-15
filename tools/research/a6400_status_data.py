@@ -219,20 +219,20 @@ class StatusSnapshot:
 
 STATUS_SNAPSHOT = StatusSnapshot(
     schema_version=1,
-    as_of="2026-12-11",
+    as_of="2026-12-15",
     latest=EvidenceRef(
-        evidence_id="E9890",
-        path="docs/evidence/9890-libmpr-retained-avc-count-and-media-timelines.md",
-        date="2026-12-11",
-        title="Retained AVC sizing and MP4 timelines",
+        evidence_id="E3500002",
+        path="docs/evidence/3500002-uxcscn-x1c-uxd-flags-and-pixel-formats.md",
+        date="2026-12-15",
+        title="X1C uxd\\x07 descriptor flags, codec dispatch, and pixel-format tables",
         demonstrated=(
-            "Accounts for one original avcC sizing dependency from retained E9826 results: the branchless M9R row 0x00859060 reads the 32-bit SPS/PPS count at vector +4, stores it through the output pointer and returns zero; both direct call sites obtain the counts before the length loops and the retained E9826 size and byte checks cover the count pairs 0/0, 1/1, 2/2 and 1/2. "
-            "The row moves from DECOMPILED to SPEC_READY. A host audit reconciles the sample tables and edit lists of 21 retained stock XAVC S clips: all agree on 1920 x 1080 H.264 with a 60,000-tick clock and 1,001 ticks per sample, reconstructed extents lie within mdat and match the demuxer packet positions, the stss list matches keyframe flags, and the legacy-generated.mp4 fixture shares one SHA-256 with both exported MAH00001.MP4 copies."
+            "Disassembly and 0-stub Unicorn leaf replay of captured ILCE-6400 libObj.so (e88b7e0f...) decode the uxd\\x07 20-byte descriptor flags bitfields "
+            "(bits 30:28 TBB codec 0 raw vs 6 compressed at 0x007a2630/0x007a524c, bit 27 shared/alias at 0x007a264a, bit 26 subformat at 0x007a2656, "
+            "bits 21:16 pixel-format index at 0x007a263e) and tables at 0x00fe3e3b (bpp [2,4,4,2,1,3]) and 0x00fe3e44 (GPU format [7,1,5,4,8,3]). "
+            "All 8 X1C image_*.uxc atlases move LOCATED -> DECOMPILED."
         ),
         boundary=(
-            "Static decoding of the retained ILCE-6400 v2.00 libmpr.so and host-side media inspection; no camera, USB, SD or /dev/mem access and no QEMU run. "
-            "The two host comparisons carry zero maturity credit; native generation of legacy MP4 and file-facing IFO behavior still require original ownership evidence. "
-            "The neighboring lookup miss and out-of-range returns and the vector-append capacity-growth and error branches are untested."
+            "Offline disassembly and 0-stub Unicorn leaf replay of libObj.so flags/format helpers; end-to-end /dev/ldec ioctl decompression and GPU upload remain open."
         ),
         tier="OFFLINE STATIC ANALYSIS",
     ),
