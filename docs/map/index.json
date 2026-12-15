@@ -580,7 +580,8 @@
         "AVC04",
         "AVC05",
         "C1300001",
-        "C1300002"
+        "C1300002",
+        "C1300003"
       ],
       "inactive_claims": []
     },
@@ -25202,6 +25203,21 @@
         "kind": "frontier",
         "id": "F02",
         "file": "1300001-avcam-concolic-v16-s9r-upgrades.md"
+      }
+    ],
+    "E1300002": [
+      {
+        "area": "avcam",
+        "kind": "claim",
+        "id": "C1300003",
+        "file": "1300002-avcam-concolic-v16-s1c-s2b-upgrades.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "avcam",
+        "kind": "frontier",
+        "id": "F02",
+        "file": "1300002-avcam-concolic-v16-s1c-s2b-upgrades.md"
       }
     ],
     "E1777": [
@@ -65799,6 +65815,9 @@
       "mods"
     ],
     "1300001-avcam-concolic-v16-s9r-upgrades.md": [
+      "avcam"
+    ],
+    "1300002-avcam-concolic-v16-s1c-s2b-upgrades.md": [
       "avcam"
     ],
     "1777-avcam-compound-imaging-and-lens-correction.md": [
