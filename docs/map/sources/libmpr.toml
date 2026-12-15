@@ -294,6 +294,7 @@ records = [
   "E2300019",
   "E2300020",
   "E2300021",
+  "E2300034",
 ]
 deep_reviewed = [
   "E0795:a6400-libmpr",
@@ -2243,3 +2244,10 @@ entities = ["libmpr.so"]
 status = "verified-offline"
 text = "With host-supplied 1920x1280 and 3840x2560 geometry, the updater recorder projection preserves coded and display dimensions, its width check admits both inputs, and separate original sample-table and track-header writers emit matching dimensions. Substituting the firmware-generated avc1 entry into the corresponding one-frame host MP4 preserves the decoded frame."
 evidence = ["E2300021"]
+
+[[claim]]
+id = "C2300026"
+entities = ["libmpr.so"]
+status = "verified-offline"
+text = "Six DECOMPILED M9R functions are the libstdc++ sort helpers for record-pointer arrays: unguarded linear insert 0x92d3cc, unguarded insertion sort 0x92d3fe, pop_heap 0x92d53c, heap_select 0x92d560, partial_sort 0x92d5ba and move_median_first 0x92d5fe. Entered directly with the original comparator 0x92cb08 at two load bases, all 484 cases per base matched an independent port of the algorithms in final order and comparator-call count, with zero stubbed calls."
+evidence = ["E2300034"]
