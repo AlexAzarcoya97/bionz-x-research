@@ -4,7 +4,7 @@
 
 - **Scope:** The ILCE-6400 firmware 2.00 libmpr.so shared library as a subject: its build identity and ELF shape, the tracked ten-shard map and its maturity, the dynamic-linking tables and import providers, the OSAL/UIPC, FeaIf/FeaCore and WFS/MprFileIf contracts, the internal function-row grading, the im.elf process lookup scope, and the user-space MP4/tkhd geometry gates and writers. Covers the updater nflasha15 build (40a86215...) and, where a cited record translates it, the captured camera build (bb31351c...). Not covered: libObj.so analysis (see l3-userspace), av-cam.bin or kernel-side behaviour, physical recording outcomes, the encoder implementation itself, and any libmpr.so build other than those two.
 - **Evidence span:** see record index; last reviewed 2026-12-11.
-- **Deep review:** 115 of 212 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 115 of 213 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -241,6 +241,7 @@ Current knowledge:
 - **MPR210** `OFFLINE` The two-content GetMovieRemain overload resolves each content type independently through 0x89d49c. The common call at 0x8a3ac4 receives the first picture-size selector in r3 and five stack words: first codec, second content type, second picture size, quality and second codec. The replay checks asymmetric content types so swapping their codecs is observable. ([E2300019](../evidence/2300019-movie-capacity-overload-defaults.md))
 - **MPR211** `OFFLINE` The next-name setter and notification call separate functions on the subobject at manager +0x20. The setter calls 0x7c6ce4 with the clip name and two more pointers. On the replayed successful setup path it discards that operation's return and calls 0x799854 with (manager, 0). The notification calls 0x7c71c0 with the name and selects its success or error branch from the operation result. ([E2300020](../evidence/2300020-next-clip-name-return-handling.md))
 - **MPR212** `OFFLINE` With host-supplied 1920x1280 and 3840x2560 geometry, the updater recorder projection preserves coded and display dimensions, its width check admits both inputs, and separate original sample-table and track-header writers emit matching dimensions. Substituting the firmware-generated avc1 entry into the corresponding one-frame host MP4 preserves the decoded frame. ([E2300021](../evidence/2300021-three-by-two-container-roundtrip.md))
+- **C2300018** `OFFLINE` PlaybackManager::setPbSpeed stores the speed at +0x1e12bc, writes byte 1 at +0x1e15f4 and copies +0x5fe98 to +0x5fea4 for IDs 6, 7, 8, 9, 12, 13, 15, 17 and 18. Other tested IDs select +0x5fe9c. The selected group matches the negative entries returned by 0x5be390. ([E2300026](../evidence/2300026-playback-speed-seamless-thresholds.md))
 
 Do not rely on:
 
@@ -778,7 +779,7 @@ Do not rely on:
 
 - ~~M2D's GetPictureSize +0x87F6AC is a 13-entry tbb: enums 0..12 map to 1280x720, 1440x1080, 1920x1080, 3840x2160, error, 720x480, 720x576, 640x480, 800x480, 640x360, error, error and 480x270; success returns 1 after writing both u16 outputs, and an enum above 12 logs and returns 0 without writing either. CnvRecQualityMBtoMPR +0x8B7B38 maps modes 1..12 through a 12-byte table to 0x36, 0x38, no store, 0x34, no store, no store, 0xC2, 0xC3, 0xBD, 0xBE, 0xC5 and 0xC5, with overrides (r4,mode)=(8,8) to 0xC4, a quality source in {0xE,0xF} with mode 4 or 7 to 0x33 or 0x31, and (r4,source,mode,r8)=(7,0xF,9,7) to 0xC1; modes 3, 5 and 6 clear the flag and leave the out word unwritten. EncOpen +0x87FAB0 runs six gates in order - GetPictureSize, +0x87F5F4, +0x87F64C, +0x87F5D8, +0x87F474 and +0x35F450 - writes [param+0x28] and [param+0x38] to the .bss globals 0xCEEBF4 and 0xCEEFE8, and returns 0 on success or 5 on any gate failure.~~ **MPR22** `RETRACTED` ([E9570](../evidence/9570-libmpr-encoder-picture-size-quality-encopen.md)); see MPR186: E9886 verifies original FileIf lookup and unlink against layouts initialized by the original append path. First-match and missing comparisons, all exposed neighbor placements and native release complete in 30 guarded cases per layout. Two M1C exports and matching functions reach SPEC_READY. *Note: E2917 corrects the claim that every gate failure returns 5.*
 
-## Record index (212 files)
+## Record index (213 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -822,6 +823,7 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E2300019](../evidence/2300019-movie-capacity-overload-defaults.md) | 2026-12-12 | Verify movie capacity overload codec defaults and picture-size forwarding |  |  |
 | [E2300020](../evidence/2300020-next-clip-name-return-handling.md) | 2026-12-12 | Trace next clip name notification and setter return handling |  |  |
 | [E2300021](../evidence/2300021-three-by-two-container-roundtrip.md) | 2026-12-12 | 3:2 sample entries, track headers and decoded control frames |  |  |
+| [E2300026](../evidence/2300026-playback-speed-seamless-thresholds.md) | 2026-12-15 | Trace playback speed selection and seamless clip thresholds |  |  |
 | [E2741](../evidence/2741-libmpr-libobj-import-providers.md) | 2026-11-29 | libmpr.so and libObj.so: dynamic-link provider of every imported symbol | yes |  |
 | [E2742](../evidence/2742-libmpr-libobj-tag-string-xrefs.md) | 2026-11-29 | libmpr.so and libObj.so [TAG] string cross-references | yes |  |
 | [E2746](../evidence/2746-libmpr-libobj-init-array-and-plt-abi-tables.md) | 2026-11-30 | libmpr.so and libObj.so: init/fini tables, PLT/GOT lazy-binding tables, and the updater 2.00 dynamic loader code that handles them | yes |  |
