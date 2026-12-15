@@ -293,6 +293,7 @@ records = [
   "E2962",
   "E2963",
   "E2964",
+  "E2965",
 ]
 deep_reviewed = [
   "E0795:a6400-libmpr",
@@ -2235,3 +2236,10 @@ entities = ["libmpr.so"]
 status = "verified-offline"
 text = "The next-name setter and notification call separate functions on the subobject at manager +0x20. The setter calls 0x7c6ce4 with the clip name and two more pointers. On the replayed successful setup path it discards that operation's return and calls 0x799854 with (manager, 0). The notification calls 0x7c71c0 with the name and selects its success or error branch from the operation result."
 evidence = ["E2964"]
+
+[[claim]]
+id = "MPR212"
+entities = ["libmpr.so"]
+status = "verified-offline"
+text = "With host-supplied 1920x1280 and 3840x2560 geometry, the updater recorder projection preserves coded and display dimensions, its width check admits both inputs, and separate original sample-table and track-header writers emit matching dimensions. Substituting the firmware-generated avc1 entry into the corresponding one-frame host MP4 preserves the decoded frame."
+evidence = ["E2965"]
