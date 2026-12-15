@@ -287,6 +287,7 @@ records = [
   "E9880",
   "E9881",
   "E9882",
+  "E2959",
 ]
 deep_reviewed = [
   "E0795:a6400-libmpr",
@@ -2187,3 +2188,10 @@ entities = ["libmpr.so"]
 status = "verified-offline"
 text = "Both constructor exports share one body. Types 0 through 3 accept up to 129 name bytes at object +4 and store the length at +136. Oversize names and unsupported tested types yield type 4 and length zero. GetClipNumber processes four trailing digits for type 0 and five for type 2. A parenthesized suffix can follow those digits."
 evidence = ["E2958"]
+
+[[claim]]
+id = "MPR206"
+entities = ["libmpr.so"]
+status = "verified-offline"
+text = "CheckDpofContents forwards a 24-byte EntryId by value. Its first two words reach r2 and r3; the remaining four words precede the buffer pointer and length on the outgoing stack. WriteDpofFile moves the first entry pointer into r2, its count into r3 and the five remaining arguments to outgoing SP. ClearDpofFile forwards its buffer and length in r2 and r3."
+evidence = ["E2959"]

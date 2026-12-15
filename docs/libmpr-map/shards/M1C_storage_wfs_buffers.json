@@ -530,6 +530,7 @@
       "cpp_class": "FeaMediaAcsr",
       "state": "SPEC_READY",
       "evidence": [
+        "E2959",
         "E2749",
         "E0882",
         "E0886",
@@ -543,6 +544,7 @@
       "cpp_class": "FeaMediaAcsr",
       "state": "SPEC_READY",
       "evidence": [
+        "E2959",
         "E2749",
         "E0882",
         "E0886",
@@ -556,6 +558,7 @@
       "cpp_class": "FeaMediaAcsr",
       "state": "SPEC_READY",
       "evidence": [
+        "E2959",
         "E2749",
         "E0882",
         "E0886",
