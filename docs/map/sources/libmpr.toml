@@ -10,6 +10,7 @@ The ILCE-6400 firmware 2.00 libmpr.so shared library as a subject: its build ide
 evidence_span = "see record index"
 reviewed = "2026-12-11"
 records = [
+  "E2300032",
   "E2941",
   "E2942",
   "E2944",
@@ -2243,3 +2244,10 @@ entities = ["libmpr.so"]
 status = "verified-offline"
 text = "With host-supplied 1920x1280 and 3840x2560 geometry, the updater recorder projection preserves coded and display dimensions, its width check admits both inputs, and separate original sample-table and track-header writers emit matching dimensions. Substituting the firmware-generated avc1 entry into the corresponding one-frame host MP4 preserves the decoded frame."
 evidence = ["E2300021"]
+
+[[claim]]
+id = "C2300024"
+entities = ["libmpr.so"]
+status = "verified-offline"
+text = "MMgrMp4IfoAcsr::GetInhInfo clears 60 output bytes, then passes a Boolean numbering value and a cleared 76-byte record to 0x8499fc. With a zero backend result and empty record, it sets bit 2 of the first output word for the pairs (0, 1) and (1, 0) from 0x2715ec and virtual slot +0x144."
+evidence = ["E2300032"]
