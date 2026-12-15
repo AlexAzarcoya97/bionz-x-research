@@ -28,6 +28,7 @@ records = [
   "E3500003",
   "E3500004",
   "E3500005",
+  "E3500006",
 ]
 deep_reviewed = [
   "E0511",
@@ -39,6 +40,7 @@ deep_reviewed = [
   "E9572:uxcscn",
   "E9573",
   "E9632:uxcscn",
+  "E3500001",
 ]
 
 [[entity]]
@@ -177,6 +179,7 @@ and viewDemoMoviePb.uxc in Unicorn. Static inspection decodes
 ViewShootingInfoDispToInstance (0x00163310) and its constructor (0x00163154)."""
 evidence = ["E9632:uxcscn"]
 
+<<<<<<< HEAD
 [[entity]]
 id = "uxcscn.scene-body"
 kind = "field"
@@ -294,3 +297,15 @@ entities = ["uxcscn.libobj-parser"]
 status = "verified-offline"
 text = """Phase-3 Unicorn 2.1.4 audit of the final 8 DECOMPILED X1A anchors (pure C/POSIX runtime, zero fabricated Sony returns) promotes uxc.libobj.layout_converter_get_widget (0x005c8f20) to SPEC_READY (100% straight-line body executed live via WidgetLayouter::getWidget 0x005ca856, transitioning err 0x2 -> 0x3 after real LayoutGroup insertion) and pins exact hard runtime walls for the 7 anchors honestly retained at DECOMPILED: LayoutGroupManager openLayout/switchLayout/open (error/guard paths ret=3/0xe live-verified; valid Layout::Layout blocked at WidgetSystem 0x005f1504), ResourceManager setDatabase/syncPrefetchTextImage (uninitialized singleton at 0x0079ec14/0x007a1a70), and ViewSettingMenuToInstance/Action1 (external libAppFw.so ViewBase imports). #uxcscn advances to 98.83 % (233/240 SPEC_READY, 7 DECOMPILED)."""
 evidence = ["E3500005"]
+
+[[claim]]
+id = "C3500006"
+entities = ["uxcscn.libobj-parser", "uxcscn.scene-records"]
+status = "verified-offline"
+text = """Original libObj.so mode-0 lookup at 0x0079d5a4 returns the expected
+pointers for 54 occupied slots and zero for 70 sparse slots and five first
+out-of-range indices across viewStlrec.uxc, viewMoviePb.uxc,
+viewPictureProfile.uxc, viewCustomZebra.uxc, and viewFocusMagnification.uxc in
+Unicorn. Static inspection decodes ViewStlrecToInstance (0x0019e1cc) and its
+constructor (0x00171ad0); consumers of the other four containers remain open."""
+evidence = ["E3500006"]
