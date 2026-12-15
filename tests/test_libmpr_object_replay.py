@@ -154,7 +154,7 @@ class ObjectReplayLedgerTests(unittest.TestCase):
         self.assertEqual((len(update.promoted), len(update.owners), len(update.withdrawn), update.net),
                          (336, 45, 40, 296))
         self.assertEqual(obj.decompiled_overlay_count(MAP_DIR, historical),
-                         sum(map(len, earlier.values())) + update.net)
+                         sum(map(len, earlier.values())) + update.net + 3)
         self.assertEqual(len(update.withdrawn & earlier["E9651"]), 5)
         self.assertEqual(len(update.withdrawn & earlier["E9823"]), 5)
         prior_split = guarded_tables.withdrawn_addresses(MAP_DIR, "E9828")
@@ -172,6 +172,9 @@ class ObjectReplayLedgerTests(unittest.TestCase):
             shard_path = temp_map / "shards" / pcode.SHARD
             applied = json.loads(shard_path.read_bytes())
             baseline = deepcopy(applied)
+            for va in ("0x00837bc4", "0x00838fd8", "0x00839068"):
+                self.assertEqual(baseline["functions"]["states"].pop(va),
+                                 {"state": "DECOMPILED", "evidence": ["E2961"]})
             for accessor in ifo.ACCESSORS:
                 self.assertEqual(baseline["functions"]["states"].pop(f"{accessor.constructor:#010x}"), ifo.PROMOTED)
             # Reconstruct the historical pre-E9844 aggregate independently of

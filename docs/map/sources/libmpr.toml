@@ -289,6 +289,7 @@ records = [
   "E9882",
   "E2959",
   "E2960",
+  "E2961",
 ]
 deep_reviewed = [
   "E0795:a6400-libmpr",
@@ -2203,3 +2204,10 @@ entities = ["libmpr.so"]
 status = "verified-offline"
 text = "MakeWriteStillImage, IsSpfFile and SucceedSoundDataToStillImage request 20 bytes and pass the returned pointer to the common constructor at 0x46b634. Their initial operation tags are 10, 16 and 18. With the optional setup gate clear, MakeWriteStillImage projects input bytes +0 to +8 into r1 through r3 and bytes +10 to +18 into the outgoing stack for 0x46478c."
 evidence = ["E2960"]
+
+[[claim]]
+id = "MPR208"
+entities = ["libmpr.so"]
+status = "verified-offline"
+text = "At 0x00837bc4 a call through receiver vtable +0xc receives a pointer to an initially zero eight-byte temporary. The wrapper copies that value to the caller only when the call succeeds and the unsigned value is below 0xffffffff. Otherwise it clears both output words and returns 0xffffffff."
+evidence = ["E2961"]
