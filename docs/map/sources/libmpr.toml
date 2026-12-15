@@ -10,6 +10,7 @@ The ILCE-6400 firmware 2.00 libmpr.so shared library as a subject: its build ide
 evidence_span = "see record index"
 reviewed = "2026-12-11"
 records = [
+  "E2300028",
   "E2941",
   "E2942",
   "E2944",
@@ -2243,3 +2244,10 @@ entities = ["libmpr.so"]
 status = "verified-offline"
 text = "With host-supplied 1920x1280 and 3840x2560 geometry, the updater recorder projection preserves coded and display dimensions, its width check admits both inputs, and separate original sample-table and track-header writers emit matching dimensions. Substituting the firmware-generated avc1 entry into the corresponding one-frame host MP4 preserves the decoded frame."
 evidence = ["E2300021"]
+
+[[claim]]
+id = "C2300020"
+entities = ["libmpr.so"]
+status = "verified-offline"
+text = "PlaybackManager uses speed IDs 6, 7, 8, 9, 12, 13, 15, 17 and 18 to select the reverse branch in three clip operations. With range checking enabled and the final flag clear, checkLastClip tests range +0x14 >= clip +0x18 in reverse and range +0x2c <= clip +0x18 otherwise. Both unsigned comparisons include equality."
+evidence = ["E2300028"]
