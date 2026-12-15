@@ -24,14 +24,13 @@ records = [
   "E9573",
   "E9632:uxcscn",
   "E3500001",
-<<<<<<< HEAD
   "E3500002:uxcscn",
   "E3500003",
   "E3500004",
   "E3500005",
   "E3500006",
-=======
->>>>>>> pr/1512
+  "E3500007",
+  "E3500008",
 ]
 deep_reviewed = [
   "E0511",
@@ -182,8 +181,6 @@ and viewDemoMoviePb.uxc in Unicorn. Static inspection decodes
 ViewShootingInfoDispToInstance (0x00163310) and its constructor (0x00163154)."""
 evidence = ["E9632:uxcscn"]
 
-<<<<<<< HEAD
-<<<<<<< HEAD
 [[entity]]
 id = "uxcscn.scene-body"
 kind = "field"
@@ -313,18 +310,31 @@ viewPictureProfile.uxc, viewCustomZebra.uxc, and viewFocusMagnification.uxc in
 Unicorn. Static inspection decodes ViewStlrecToInstance (0x0019e1cc) and its
 constructor (0x00171ad0); consumers of the other four containers remain open."""
 evidence = ["E3500006"]
-=======
+
 [[claim]]
 id = "UXC09"
 entities = ["uxcscn.libobj-parser"]
 status = "verified-offline"
 text = """Static disassembly of captured ILCE-6400 viewUnified2.so (fa534aa2..., same
-VAs as 1e2867b6...) decodes the two remaining X1A ViewSettingMenu anchors (E3500001):
+VAs as 1e2867b6...) decodes the two remaining X1A ViewSettingMenu anchors (E3500007):
 0x00210976 calls ViewBase::setLayoutManagementInformation(0xaadca2c7, 0x00204fb5)
 where factory 0x00204fb5 constructs the LayoutGroupConverter subclass (0x00204f90,
 vtable 0x008e15e8; slot[2]=0xaadca2c7, slot[3]->0x00204fcc); 0x002127e8 dispatches
 on [this+0x14c] between PAS_MenuListTab (0xa056f604, states 1/2) and
 PAS_MenuListCategorizedItem (0xdabd8bcb, states 3/4). Both X1A anchors move
 LOCATED -> DECOMPILED (12/12 DECOMPILED; no execution)."""
-evidence = ["E3500001"]
->>>>>>> pr/1512
+evidence = ["E3500007"]
+
+[[claim]]
+id = "UXC10"
+entities = ["uxcscn.image-atlases", "uxcscn.libobj-parser"]
+status = "verified-offline"
+text = """Disassembly and 0-stub Unicorn leaf replay of captured ILCE-6400 libObj.so
+(e88b7e0f...) decode the uxd\\x07 20-byte descriptor flags bitfields and pixel-format
+tables across all 8 X1C image_*.uxc atlases (E3500008): bits 30:28 (0x007a2630)
+select the 0x007a524c TBB codec dispatch (0 raw 614,400 B in image_cmn_o_direct_169.uxc
+0x80000000; 6 compressed in 0xe0000000/0xe8000000/0x60000000), bit 27 (0x007a264a,
+0xe8000000) marks shared/alias descriptors, bit 26 (0x007a2656) gates [meta+0x0e]
+subformat, and bits 21:16 (0x007a263e) index bpp [2,4,4,2,1,3] (0x00fe3e3b) and
+GPU format [7,1,5,4,8,3] (0x00fe3e44). All 8 X1C containers move LOCATED -> DECOMPILED."""
+evidence = ["E3500008"]
