@@ -4707,7 +4707,8 @@
         "MPR209",
         "MPR210",
         "MPR211",
-        "MPR212"
+        "MPR212",
+        "C2300028"
       ],
       "inactive_claims": [
         "MPR38",
@@ -63112,6 +63113,13 @@
         "file": "external-smaph-s30-driver-map-retail-200/README.md"
       },
       {
+        "area": "libmpr",
+        "kind": "claim",
+        "id": "C2300028",
+        "file": "external-a6400-8260-libmpr-replay-map/README.md",
+        "status": "inference"
+      },
+      {
         "area": "menu-touch-ui",
         "kind": "claim",
         "id": "C18",
@@ -73523,6 +73531,12 @@
     ],
     "external-a6000-mods/README.md": [
       "mods"
+    ],
+    "external-a6400-8260-libmpr-replay-map/README.md": [
+      "libmpr"
+    ],
+    "external-a6400-8260-libmpr-replay-map/address-map.tsv": [
+      "libmpr"
     ],
     "external-a6400-key-codes-retail-200/README.md": [
       "menu-touch-ui"

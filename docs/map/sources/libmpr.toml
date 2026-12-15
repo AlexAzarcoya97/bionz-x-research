@@ -294,6 +294,7 @@ records = [
   "E2300019",
   "E2300020",
   "E2300021",
+  "external-a6400-8260-libmpr-replay-map/*",
 ]
 deep_reviewed = [
   "E0795:a6400-libmpr",
@@ -2243,3 +2244,10 @@ entities = ["libmpr.so"]
 status = "verified-offline"
 text = "With host-supplied 1920x1280 and 3840x2560 geometry, the updater recorder projection preserves coded and display dimensions, its width check admits both inputs, and separate original sample-table and track-header writers emit matching dimensions. Substituting the firmware-generated avc1 entry into the corresponding one-frame host MP4 preserves the decoded frame."
 evidence = ["E2300021"]
+
+[[claim]]
+id = "C2300028"
+entities = ["libmpr.so"]
+status = "inference"
+text = "External contributor report (issue #1405): with a 496-row per-record address map, the original-code replays of 46 libmpr records (E2902, E2919-E2942, E2944-E2964) pass on the captured ILCE-6400 8.2.6.0 libmpr.so (bb31351c...). That camera-build run is not reproduced here. Checked on the updater build only: every mapped updater address occurs in its record, and the porting script runs all 46 replays unchanged under an identity map."
+evidence = ["doc:external-a6400-8260-libmpr-replay-map/README.md"]
