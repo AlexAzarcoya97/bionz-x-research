@@ -288,6 +288,7 @@ records = [
   "E9881",
   "E9882",
   "E2959",
+  "E2960",
 ]
 deep_reviewed = [
   "E0795:a6400-libmpr",
@@ -2195,3 +2196,10 @@ entities = ["libmpr.so"]
 status = "verified-offline"
 text = "CheckDpofContents forwards a 24-byte EntryId by value. Its first two words reach r2 and r3; the remaining four words precede the buffer pointer and length on the outgoing stack. WriteDpofFile moves the first entry pointer into r2, its count into r3 and the five remaining arguments to outgoing SP. ClearDpofFile forwards its buffer and length in r2 and r3."
 evidence = ["E2959"]
+
+[[claim]]
+id = "MPR207"
+entities = ["libmpr.so"]
+status = "verified-offline"
+text = "MakeWriteStillImage, IsSpfFile and SucceedSoundDataToStillImage request 20 bytes and pass the returned pointer to the common constructor at 0x46b634. Their initial operation tags are 10, 16 and 18. With the optional setup gate clear, MakeWriteStillImage projects input bytes +0 to +8 into r1 through r3 and bytes +10 to +18 into the outgoing stack for 0x46478c."
+evidence = ["E2960"]
