@@ -23,6 +23,7 @@ records = [
   "E9572:uxcscn",
   "E9573",
   "E9632:uxcscn",
+  "E3500001",
 ]
 deep_reviewed = [
   "E0511",
@@ -171,3 +172,17 @@ viewShootingInfoDisp.uxc, viewRecDriveMode.uxc, viewExposureCompensation.uxc,
 and viewDemoMoviePb.uxc in Unicorn. Static inspection decodes
 ViewShootingInfoDispToInstance (0x00163310) and its constructor (0x00163154)."""
 evidence = ["E9632:uxcscn"]
+
+[[claim]]
+id = "UXC09"
+entities = ["uxcscn.libobj-parser"]
+status = "verified-offline"
+text = """Static disassembly of captured ILCE-6400 viewUnified2.so (fa534aa2..., same
+VAs as 1e2867b6...) decodes the two remaining X1A ViewSettingMenu anchors (E3500001):
+0x00210976 calls ViewBase::setLayoutManagementInformation(0xaadca2c7, 0x00204fb5)
+where factory 0x00204fb5 constructs the LayoutGroupConverter subclass (0x00204f90,
+vtable 0x008e15e8; slot[2]=0xaadca2c7, slot[3]->0x00204fcc); 0x002127e8 dispatches
+on [this+0x14c] between PAS_MenuListTab (0xa056f604, states 1/2) and
+PAS_MenuListCategorizedItem (0xdabd8bcb, states 3/4). Both X1A anchors move
+LOCATED -> DECOMPILED (12/12 DECOMPILED; no execution)."""
+evidence = ["E3500001"]

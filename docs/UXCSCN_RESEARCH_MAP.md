@@ -41,11 +41,11 @@ python -m unittest tests.test_uxcscn_phase0 -q
 
 - corpus: `ILCE-6400 2.00 nflasha15_unpacked/share/app` (228 `.uxc` files: 220 `uxc\x07` + 8 `uxd\x07`)
 - scope: 228 containers, 12 anchors
-- **overall maturity 10.52 %** over 240 tracked objects; states: UNMAPPED: 160, LOCATED: 65, DECOMPILED: 15, SPEC_READY: 0
+- **overall maturity 10.81 %** over 240 tracked objects; states: UNMAPPED: 160, LOCATED: 63, DECOMPILED: 17, SPEC_READY: 0
 
 | Shard | Phase | Owner | Containers | Anchors | UNMAPPED | LOCATED | DECOMPILED | SPEC_READY | Maturity |
 | --- | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| `X1A_container_header_parser` | 1 | unassigned | 0 | 12 | 0 | 2 | 10 | 0 | 54.17 % |
+| `X1A_container_header_parser` | 1 | unassigned | 0 | 12 | 0 | 0 | 12 | 0 | 60.00 % |
 | `X1B_string_color_tables` | 1 | unassigned | 37 | 0 | 0 | 34 | 3 | 0 | 27.84 % |
 | `X1C_image_icon_atlases` | 1 | unassigned | 8 | 0 | 0 | 8 | 0 | 0 | 25.00 % |
 | `X2A_root_power_boot_scenes` | 2 | unassigned | 24 | 0 | 22 | 1 | 1 | 0 | 3.54 % |

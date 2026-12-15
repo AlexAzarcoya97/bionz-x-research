@@ -150,24 +150,26 @@
         "address": "0x00210976",
         "kind": "callsite",
         "title": "ViewBase::setLayoutManagementInformation(0xaadca2c7, factory_fn)",
-        "state": "LOCATED",
+        "state": "DECOMPILED",
         "evidence": [
-          "E0511"
+          "E0511",
+          "E3500001"
         ],
-        "goal": "Decode factory_fn binding 0xaadca2c7 to viewSettingMenu.uxc.",
-        "note": ""
+        "goal": "Replay factory_fn 0x00204fb5 and LayoutGroupConverter vtable 0x008e15e8 in Unicorn.",
+        "note": "Binds 0xaadca2c7 to factory 0x00204fb5 (ctor 0x00204f90, vtable 0x008e15e8; slot[2]=0xaadca2c7, slot[3]->0x00204fcc)."
       },
       {
         "id": "uxc.viewunified2.view_setting_menu_action1",
         "address": "0x002127e8",
         "kind": "function",
         "title": "ViewSettingMenu Action1 widget dispatch (0xa056f604 / 0xdabd8bcb)",
-        "state": "LOCATED",
+        "state": "DECOMPILED",
         "evidence": [
-          "E0511"
+          "E0511",
+          "E3500001"
         ],
-        "goal": "Decompile state 1..4 widget transitions.",
-        "note": ""
+        "goal": "Replay state 1..4 transitions with linked libObj.so/viewUnified2.so in Unicorn.",
+        "note": "Dispatches on [this+0x14c]: states 1/2 -> PAS_MenuListTab (0xa056f604 -> 0x005ac044); states 3/4 -> PAS_MenuListCategorizedItem (0xdabd8bcb -> 0x00562f26)."
       }
     ]
   },
