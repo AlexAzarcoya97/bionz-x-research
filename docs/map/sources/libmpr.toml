@@ -216,6 +216,7 @@ records = [
   "E9650",
   "E9651",
   "E9652",
+  "E2300013",
 ]
 deep_reviewed = [
   "E0795:a6400-libmpr",
@@ -2033,3 +2034,10 @@ entities = ["libmpr.so"]
 status = "verified-offline"
 text = "AVCHD calls 0x685d74 with the receiver at +0x3c, point+4 and both entry IDs. The first 24-byte ID is intact at dispatch. M2PS sets the first ID words at +4 to zero and +16/+20 to all ones before its capability check. It calls 0x6eb904 with the receiver at +0x44, the original point and the second ID. Both wrappers pass the backend status to 0x7b7c36 with tag 0x19b."
 evidence = ["E2300012"]
+
+[[claim]]
+id = "C2300013"
+entities = ["libmpr.so"]
+status = "verified-offline"
+text = "DV AVI and WAV GPS queries copy the full 24-byte entry ID to a private stack buffer. Both call 0x6c85b4 with the +0x40 receiver and original flag and output pointers, then forward the status with tag 0x7b."
+evidence = ["E2300013"]

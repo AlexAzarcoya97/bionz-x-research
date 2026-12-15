@@ -1080,6 +1080,7 @@
       "cpp_class": "MMgrDvAviIfoAcsr",
       "state": "SPEC_READY",
       "evidence": [
+        "E2300013",
         "E0875",
         "E0882",
         "E0886",
@@ -1093,6 +1094,7 @@
       "cpp_class": "MMgrDvAviIfoAcsr",
       "state": "SPEC_READY",
       "evidence": [
+        "E2300013",
         "E0875",
         "E0882",
         "E0886",
@@ -1444,6 +1446,7 @@
       "cpp_class": "MMgrWavIfoAcsr",
       "state": "SPEC_READY",
       "evidence": [
+        "E2300013",
         "E0875",
         "E0882",
         "E0886",
@@ -1457,6 +1460,7 @@
       "cpp_class": "MMgrWavIfoAcsr",
       "state": "SPEC_READY",
       "evidence": [
+        "E2300013",
         "E0875",
         "E0882",
         "E0886",
