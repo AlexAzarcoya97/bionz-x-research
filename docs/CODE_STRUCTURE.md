@@ -229,7 +229,7 @@ progress dashboards and JSONL ledgers. The generated SQLite databases live under
 
 | Subject | Hub doc | Data / ledgers | Tool prefix | Test prefix |
 | --- | --- | --- | --- | --- |
-| `av-cam.bin` (ILCE-6400) | `docs/AVCAM_RESEARCH_MAP.md` | `docs/avcam-map/` (10 shards, 207 JSONL) | `avcam_` | `test_avcam_` |
+| `av-cam.bin` (ILCE-6400) | `docs/AVCAM_RESEARCH_MAP.md` | `docs/avcam-map/` (10 shards, 208 JSONL) | `avcam_` | `test_avcam_` |
 | `av-cam.bin` (ILCE-7M3 4.04) | - (progress files in dir) | `docs/avcam-map-a7m3/` (10 shards, 3 JSONL) | `avcam_a7m3_` | `test_avcam_a7m3_` |
 | DFE output path | `docs/DFEOUT_RESEARCH_MAP.md` | `docs/dfeout-map/` (9 shards, 1 JSONL) | `dfeout_` | `test_dfeout_` |
 | `vcd_firmware.bin` (`#vcdcodec`) | `docs/VCDCODEC_RESEARCH_MAP.md` | `docs/vcdcodec-map/` (9 shards, 1 JSONL) | `vcdcodec_` | `test_vcdcodec_` |
@@ -250,7 +250,7 @@ Cross-track planning, strict-bar calibration, and delivery ledgers: `docs/mass_r
 Inside each data dir: `shards/` (one editable JSON per analysis shard),
 `denominators.json`, `*_progress.json` + `*_progress.md` (fail-closed dashboards),
 and per-topic `*.jsonl` ledgers (function specs, site ledgers, consumers, MIPS/Unicorn replays).
-Across the 11 map dirs there are **358 JSONL ledgers** (concentrated in `docs/avcam-map/` `207`,
+Across the 11 map dirs there are **359 JSONL ledgers** (concentrated in `docs/avcam-map/` `208`,
 `docs/libmpr-map/` `75`, `docs/libobj-map/` `70`, `docs/avcam-map-a7m3/` `3`, and 1 each in
 `dfeout-map`, `vcdcodec-map`, `viewunified2-map`). The `denominators.json` +
 `*_progress.json` pair is the dashboard input; the JSONL files are the auditable detail.
