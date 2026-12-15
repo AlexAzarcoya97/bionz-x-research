@@ -114,9 +114,6 @@ records = [
   "E0886",
   "E9631:libmpr",
   "E9632:libmpr",
-  "E9650",
-  "E9651",
-  "E9652",
   "E9801:libmpr",
   "E9802:libmpr",
   "E9803:libmpr",
@@ -201,6 +198,20 @@ records = [
   "E9886",
   "E9889",
   "E9890",
+  "E9650:libmpr",
+  "E9651:libmpr",
+  "E9652:libmpr",
+  "E2300001:libmpr",
+  "E2300002:libmpr",
+  "E2300003:libmpr",
+  "E2300004:libmpr",
+  "E2300005:libmpr",
+  "E2300006:libmpr",
+  "E2300007:libmpr",
+  "E2300008",
+  "E2300009:libmpr",
+  "E2300010:libmpr",
+  "E2300011",
 ]
 deep_reviewed = [
   "E0795:a6400-libmpr",
@@ -231,9 +242,6 @@ deep_reviewed = [
   "E0886",
   "E9631:libmpr",
   "E9632:libmpr",
-  "E9650",
-  "E9651",
-  "E9652",
   "E9801:libmpr",
   "E9802:libmpr",
   "E9803:libmpr",
@@ -1948,3 +1956,66 @@ entities = ["libmpr.so"]
 status = "verified-offline"
 text = "The MP4 and XAVC creation-date wrappers call 0x848de4 and 0x6c81a8 with entry ID words +4 and +16 and a result record at entry SP minus 44. DCF first selects the entry using 0x464488, with a zero second argument and the same two ID words. After successful selection it calls 0x4695c8 with a result record at entry SP minus 56."
 evidence = ["E2957"]
+
+[[claim]]
+id = "MPR01"
+entities = ["libmpr.so", "libmpr.shard-map"]
+status = "verified-offline"
+text = "libmpr.so in the packaged ILCE-6400 2.00 updater is 12,740,352 B with SHA-256 40a86215a4a03d30be0f12a492739898c509a5eb221586e774478c545b09bb12, an ELF32 little-endian ARM ET_DYN object in Thumb-2 whose exported FUNC symbols all have st_value bit 0 set, and it carries DT_TEXTREL and DT_SYMBOLIC. The tracked map measures 12 ABI items, 3,020 exports, 998 tags, 37,576 .ARM.exidx function rows and 586 undefined imports."
+evidence = ["E2741", "E2742", "E2746", "E2747"]
+
+[[claim]]
+id = "MPR02"
+entities = ["libmpr.so", "libmpr.abi-tables"]
+status = "verified-offline"
+text = "Every init, fini and PLT/GOT table word of libmpr.so is enumerated: DT_INIT is .init 0x1919b9, DT_INIT_ARRAY has 711 words and DT_FINI_ARRAY one, every array word has exactly one R_ARM_RELATIVE relocation to a Thumb function start, and 5 libmpr.so init/fini entry points are not map-index rows (the 59 entry points E2746 reports also cover libObj.so). The .rel.plt table has 571 R_ARM_JUMP_SLOT slots (DT_PLTGOT 0xc08750, slot n at +12+4n, every slot loaded by PLT entry n and initially holding PLT0 0x1919c4) plus 48 Thumb bx-pc veneers, and the updater 2.00 loader's call_init order replays over both tables."
+evidence = ["E2746"]
+
+[[claim]]
+id = "MPR03"
+entities = ["libmpr.so", "libmpr.import-providers"]
+status = "verified-offline"
+text = "Walking libmpr.so's DT_NEEDED closure breadth-first identifies a provider for 279 of its 586 imports. The provider ledger has 307 null entries (the 3 XavcMultiplexFilter names are graded separately by E0795), 306 JUMP_SLOT symbols have no provider in the closure, and of those 288 are defined by no ELF file of the nflasha15, nflasha7 and nflasha3 trees while 18 are defined by one library outside the closure."
+evidence = ["E2741", "E2746", "E2752"]
+
+[[claim]]
+id = "MPR04"
+entities = ["libmpr.so", "libmpr.tag-strings"]
+status = "verified-offline"
+text = "998 [TAG] tokens are indexed for libmpr.so. A capstone flow-following pass finds verified code references for 876 of the 984 UNMAPPED tokens; those newly located tags account for 3,625 distinct verified sites, in 1,575 functions and 118 exported symbols, while 8,411 is the total verified-site count for the whole pass (Thumb LDR loads of R_ARM_RELATIVE literal words). The tag metric rises from 0.35 % to 22.29 %; 102 tokens keep only relocated data pointers and 6 have code candidates that flow decoding does not reach. A located string is not a decoded behaviour."
+evidence = ["E2742"]
+
+[[claim]]
+id = "MPR05"
+entities = ["libmpr.function-rows", "libmpr.m9r"]
+status = "verified-offline"
+text = "E2751 examines every internal (.ARM.exidx-only) function row of shard M9R, 33,702 rows in address order, with the two linked tiers unchanged: 6 reach SPEC_READY, 6,093 are DECOMPILED and 27,603 stay unmapped (no entry witness, already cited, fewer than two clean runs, or a refused decode). The functions metric moves from 5.71 % to 15.46 %."
+evidence = ["E2751"]
+
+[[claim]]
+id = "MPR06"
+entities = ["libmpr.function-rows", "libmpr.m9r"]
+status = "verified-offline"
+text = "A Thumb B or B.W whose exact target is an .ARM.exidx row start is an entry witness, because a Thumb branch never changes the instruction set. Following it from Thumb-known rows witnesses 2,041 of the 12,188 rows E2751 left unwitnessed (1,128 tail, 913 call) and grades 462 DECOMPILED; M9R moves from unmapped 27,603 to 27,141 and decompiled 6,185 to 6,647, and the functions metric from 15.46 % to 16.20 % (M9R 13.86 % to 14.62 %)."
+evidence = ["E2753"]
+
+[[claim]]
+id = "MPR07"
+entities = ["libmpr.osal-uipc"]
+status = "verified-offline"
+text = "Fourteen osal_* imports (9 from libosal_uipc.so, 5 from libosal_utm.so) are called from 128 sites in 45 libmpr.so rows, all reached by recursive descent, in seven wrapper families: request/reply over a private reply queue, synchronous direct calls (osal_snd_sync_direct takes the queue and a block whose word +0 is the size), log records, queries, codec messages, queue callbacks and waitable threads. The 90 queue-id literal loads carry no relocation, and no other branch, relocation or data word refers to an osal_* PLT entry; the av-cam.bin end is not established."
+evidence = ["E2747"]
+
+[[claim]]
+id = "MPR08"
+entities = ["libmpr.fea-core"]
+status = "verified-offline"
+text = "FeaCore is constructed at 0x51b698 from FeaIf's constructor and destroyed at 0x51b374, which start and release a utimer.ko 0x910040 timer whose callback is 0x51b2b9. MprIf facades post API ids 0x4000000c/0d/98/99 through FeaIf into a 32-slot ring queue built by 0x51aea8, and the core-thread step 0x51bf6c dispatches through 0x51c54c to handlers such as FeaCore::PreRecStart 0x532a30, which stops at the codec-reply wait. The replayed 220-case accept matrix accepts everything when the ready byte is set and otherwise applies a six-API whitelist."
+evidence = ["E2747"]
+
+[[claim]]
+id = "MPR09"
+entities = ["libmpr.wfs-fileif"]
+status = "verified-offline"
+text = "CreateFileAccessCtrl builds MMgrWfsFileAccessCtrl only for /dev/sxs_blk0, /dev/sxs_blk1, /dev/mssdadp0 and /dev/mssdadp1, and the CanAccess tables hold one Sony private-root row each. MprFileIfCore routes a path by case-insensitive mount prefix to MMgr virtual slots +0x2b8..+0x300 over 18 file operations, through the registry Init, RegisterMMgrIf and ClearRegisteredMMgrIf."
+evidence = ["E2747"]
