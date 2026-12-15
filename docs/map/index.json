@@ -22,7 +22,7 @@
     "avcam": {
       "title": "av-cam.bin (ORIL RTOS) static index, cross-build translation, and shard maturity",
       "doc": "docs/map/avcam.md",
-      "reviewed": "2026-12-07",
+      "reviewed": "2026-12-14",
       "evidence_span": "see record index"
     },
     "bionz-xr": {
@@ -578,7 +578,9 @@
         "AVC01",
         "AVC03",
         "AVC04",
-        "AVC05"
+        "AVC05",
+        "C1300001",
+        "C1300002"
       ],
       "inactive_claims": []
     },
@@ -25178,6 +25180,28 @@
         "id": "C8169",
         "file": "0902-zve10-chroma-grid-entry-and-tables.md",
         "status": "verified-offline"
+      }
+    ],
+    "E1300001": [
+      {
+        "area": "avcam",
+        "kind": "claim",
+        "id": "C1300001",
+        "file": "1300001-avcam-concolic-v16-s9r-upgrades.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "avcam",
+        "kind": "claim",
+        "id": "C1300002",
+        "file": "1300001-avcam-concolic-v16-s9r-upgrades.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "avcam",
+        "kind": "frontier",
+        "id": "F02",
+        "file": "1300001-avcam-concolic-v16-s9r-upgrades.md"
       }
     ],
     "E1777": [
@@ -65773,6 +65797,9 @@
     ],
     "0904-ilce-7rm4a-113-filmsimulations-on-hardware.md": [
       "mods"
+    ],
+    "1300001-avcam-concolic-v16-s9r-upgrades.md": [
+      "avcam"
     ],
     "1777-avcam-compound-imaging-and-lens-correction.md": [
       "qemu-a6400"
