@@ -13,8 +13,9 @@ Readers use ``open_log(path)`` / ``read_log_text(path)``: ``path`` if it exists,
 
 Safety rules of ``compress_file`` (nothing is compressed while it could still be written):
   * only text-log suffixes (``.log .out .err .txt .jsonl .trace``); never firmware, images, snapshots, ``.bin``;
-  * refuses a file open by any process (``lsof``, or ``/proc/*/fd`` on Linux; skipped with a warning on Windows)
-    and a file modified within ``min_age_s`` (default 10 minutes);
+  * refuses a file open by any process (``lsof``, or ``/proc/*/fd`` on Linux; on Windows an
+    exclusive-open probe detects an open file but not its pid) and a file modified within
+    ``min_age_s`` (default 10 minutes);
   * refuses if the file changes while it is being compressed.
 """
 from __future__ import annotations
@@ -42,6 +43,8 @@ COMPRESSIBLE_SUFFIXES = (".log", ".out", ".err", ".txt", ".jsonl", ".trace")
 # Path segments the backfill never descends into (inputs, firmware work areas, maps).
 DENY_SEGMENTS = ("usr_full", "appfw-work", "strmap", "firmware", "dumps", "snapshots", "venv", ".git")
 CHUNK = 1024 * 1024
+#: Windows can prove a file is open but not which process holds it.
+UNKNOWN_HOLDER = -1
 
 
 class CompressRefused(Exception):
@@ -188,24 +191,31 @@ def _open_by_process_windows(path: Path) -> list[int] | None:
     except OSError:
         pass
 
-    # 2. Fallback: CreateFileW with dwShareMode=0 detects exclusive lock / active writer.
+    return _windows_open_holders(Path(path))
+
+
+def _windows_open_holders(path: Path) -> list[int] | None:
+    """Exclusive-open probe: [] when free, [UNKNOWN_HOLDER] when open, None when unprobeable."""
+    try:
+        import ctypes
+        from ctypes import wintypes
+    except ImportError:
+        return None
+    generic_read, open_existing, sharing_violation, file_not_found = 0x80000000, 3, 32, 2
     try:
         kernel32 = ctypes.WinDLL("kernel32", use_last_error=True)
         kernel32.CreateFileW.restype = wintypes.HANDLE
-        handle = kernel32.CreateFileW(
-            target,
-            0x80000000,  # GENERIC_READ
-            0,           # dwShareMode=0 (exclusive probe)
-            None,
-            3,           # OPEN_EXISTING
-            0x00000080,  # FILE_ATTRIBUTE_NORMAL
-            None,
-        )
-        invalid_handle = wintypes.HANDLE(-1).value
-        if handle == invalid_handle:
-            last_err = ctypes.get_last_error()
-            if last_err == 32:  # ERROR_SHARING_VIOLATION
-                return [-1]
+        kernel32.CreateFileW.argtypes = (wintypes.LPCWSTR, wintypes.DWORD, wintypes.DWORD,
+                                         wintypes.LPVOID, wintypes.DWORD, wintypes.DWORD,
+                                         wintypes.HANDLE)
+        invalid = wintypes.HANDLE(-1).value
+        handle = kernel32.CreateFileW(str(path), generic_read, 0, None, open_existing, 0, None)
+        if handle == invalid:
+            err = ctypes.get_last_error()
+            if err == sharing_violation:
+                return [UNKNOWN_HOLDER]
+            if err == file_not_found:
+                return []
             return None
         kernel32.CloseHandle(handle)
         return []
@@ -216,7 +226,7 @@ def _open_by_process_windows(path: Path) -> list[int] | None:
 def open_by_process(path: Path) -> list[int] | None:
     """PIDs that hold ``path`` open; [] if none; None if the check cannot run on this host."""
     if os.name == "nt":
-        return _open_by_process_windows(path)
+        return _open_by_process_windows(Path(path))
     if shutil.which("lsof"):
         r = subprocess.run(["lsof", "-t", "--", str(path)], capture_output=True, text=True)
         return [int(x) for x in r.stdout.split() if x.isdigit()]
@@ -308,6 +318,8 @@ def check_compressible(path: Path, min_bytes: int, min_age_s: float, now: float 
     if holders is None:
         warnings.warn(f"cannot check whether {path} is open on this host; relying on the age rule")
     elif holders:
+        if UNKNOWN_HOLDER in holders:
+            raise CompressRefused("open by another process (Windows share probe)")
         raise CompressRefused(f"open by pid {holders}")
 
 

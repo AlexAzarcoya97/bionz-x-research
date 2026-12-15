@@ -16,10 +16,8 @@ import shutil
 import socket
 import subprocess
 import sys
-import tempfile
 import time
 
-from project_paths import PROJECT_ROOT
 from tools.research.qemu_boot_probe import (
     Qmp,
     console_snapshot,
@@ -32,6 +30,11 @@ from tools.research.qemu_host import (
     resolve_qemu_machine_dir,
     runtime_socket_base,
     validate_qemu_binary,
+)
+from tools.research.qemu_runtime import (
+    check_qemu_abi,
+    require_qemu_run_script,
+    socket_tempdir,
 )
 from tools.research.toolchain import toolchain_config
 
@@ -79,6 +82,44 @@ def sha256_file(path: Path) -> str:
                 break
             digest.update(chunk)
     return digest.hexdigest()
+
+
+def tree_sha256(root: Path) -> str:
+    """SHA-256 over sorted (relative path, file SHA-256) pairs of a directory tree."""
+    digest = hashlib.sha256()
+    root = Path(root)
+    for path in sorted(p for p in root.rglob("*") if p.is_file()):
+        digest.update(path.relative_to(root).as_posix().encode("utf-8"))
+        digest.update(bytes.fromhex(sha256_file(path)))
+    return digest.hexdigest()
+
+
+def check_snapshot_identity(
+    manifest: dict,
+    qemu_bin: Path,
+    inputs_path: Path | None,
+    *,
+    skip: bool = False,
+) -> None:
+    """Fail closed when the QEMU binary or inputs differ from the saved bundle."""
+    if skip:
+        return
+    expected_bin = manifest.get("qemu_binary_sha256")
+    actual_bin = sha256_file(qemu_bin) if Path(qemu_bin).is_file() else ""
+    if not expected_bin or actual_bin != expected_bin:
+        raise ValueError(
+            "Snapshot QEMU binary identity mismatch: "
+            f"recorded={expected_bin or '(none)'}, current={actual_bin or '(missing binary)'}; "
+            "re-create the bundle or pass --skip-identity-check"
+        )
+    expected_inputs = manifest.get("inputs_sha256")
+    actual_inputs = tree_sha256(inputs_path) if inputs_path and Path(inputs_path).is_dir() else ""
+    if expected_inputs != actual_inputs:
+        raise ValueError(
+            "Snapshot inputs identity mismatch: "
+            f"recorded={expected_inputs or '(none)'}, current={actual_inputs or '(none)'}; "
+            "re-create the bundle or pass --skip-identity-check"
+        )
 
 
 def parse_hmp_result(command: str, output: object) -> str:
@@ -283,6 +324,23 @@ def _build_env(
     return env
 
 
+def require_qemu_build() -> Path:
+    """QEMU binary validated against the toolchain pin; fails early and clearly."""
+    qemu_bin = default_qemu_dir() / "build" / "qemu-system-arm"
+    if not qemu_bin.is_file():
+        raise FileNotFoundError(
+            f"Missing QEMU binary {qemu_bin}; set A6400_QEMU_DIR or build QEMU "
+            "(docs/TOOLCHAIN.md)"
+        )
+    pinned = toolchain_config()["qemu"]["version"]
+    abi = check_qemu_abi(default_qemu_dir(), pinned)
+    if not abi["ok"]:
+        raise RuntimeError(
+            f"QEMU ABI mismatch: {abi['binary']} reports {abi['version']!r}, pinned {pinned!r}"
+        )
+    return qemu_bin
+
+
 def create_snapshot_bundle(args: argparse.Namespace) -> dict:
     """Boot QEMU to the requested readiness point, savevm, and write a manifest bundle."""
     bundle_dir = args.bundle_dir.resolve()
@@ -314,6 +372,7 @@ def create_snapshot_bundle(args: argparse.Namespace) -> dict:
     if not getattr(args, "skip_abi_check", False) and qemu_bin.is_file():
         validate_qemu_binary(qemu_bin, expected_version_prefix="11.1.")
     rtc_base = getattr(args, "rtc_base", DEFAULT_RTC_BASE)
+    inputs_path = args.inputs.resolve() if args.inputs else None
     sock_base = runtime_socket_base()
     sock_base.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix="a6400-snap-create-", dir=str(sock_base)) as tmp:
@@ -323,7 +382,7 @@ def create_snapshot_bundle(args: argparse.Namespace) -> dict:
         serial_sock = tmp_path / "serial.sock"
         boot_log = bundle_dir / "boot.log"
         env = _build_env(
-            inputs=args.inputs.resolve() if args.inputs else None,
+            inputs=inputs_path,
             run_dir=run_dir,
             qmp_sock=qmp_sock,
             serial_sock=serial_sock,
@@ -385,7 +444,9 @@ def create_snapshot_bundle(args: argparse.Namespace) -> dict:
         "created_utc": datetime.now(timezone.utc).isoformat(),
         "boot_elapsed_s": elapsed,
         "save_seconds": save_info["seconds"],
-        "inputs_dir": str(args.inputs.resolve()) if args.inputs else "",
+        "inputs_dir": str(inputs_path) if inputs_path else "",
+        "inputs_sha256": tree_sha256(inputs_path) if inputs_path else "",
+        "rtc_base": rtc_base,
         "qemu_binary": str(qemu_bin),
         "qemu_binary_sha256": sha256_file(qemu_bin) if qemu_bin.is_file() else "",
         "rtc_base": rtc_base,
@@ -435,6 +496,10 @@ def resume_snapshot_bundle(args: argparse.Namespace) -> dict:
     run_script = resolve_qemu_machine_dir(
         "a6400", emulators_dir=getattr(args, "emulators_dir", None)
     ) / "run.sh"
+    qemu_dir = Path(getattr(args, "qemu_dir", None) or default_qemu_dir())
+    qemu_bin = qemu_dir / "build" / "qemu-system-arm"
+    if qemu_bin.is_file():
+        check_snapshot_identity(manifest, qemu_bin, inputs_path, skip=getattr(args, "skip_identity_check", False))
 
     sock_base = runtime_socket_base()
     sock_base.mkdir(parents=True, exist_ok=True)
@@ -511,7 +576,8 @@ def main(argv: list[str] | None = None) -> int:
     c.add_argument("--tag", default="ready", help="Snapshot tag (default: ready)")
     c.add_argument("--wait-for", default=None, help="Serial marker to wait for before saving")
     c.add_argument("--wait-for-log", default=None, help="Boot log marker to wait for before saving")
-    c.add_argument("--seconds", "--timeout", dest="seconds", type=float, default=180.0, help="Timeout in seconds")
+    c.add_argument("--seconds", "--timeout", dest="seconds", type=float, default=180.0,
+                   help="Timeout in seconds (alias: --timeout)")
     c.add_argument("--emulators-dir", type=Path, default=None, help="Override AlphaPrism-dev/emulators checkout")
     c.add_argument("--qemu-dir", type=Path, default=None, help="Override QEMU build directory")
     c.add_argument("--rtc-base", default=DEFAULT_RTC_BASE, help="Pinned -rtc base ISO timestamp")
@@ -535,7 +601,8 @@ def main(argv: list[str] | None = None) -> int:
     r.add_argument("--bundle-dir", type=Path, required=True)
     r.add_argument("--report-dir", "--out-dir", dest="report_dir", type=Path, required=True)
     r.add_argument("--tag", default=None)
-    r.add_argument("--seconds", "--timeout", dest="seconds", type=float, default=60.0)
+    r.add_argument("--seconds", "--timeout", dest="seconds", type=float, default=60.0,
+                   help="Timeout in seconds (alias: --timeout)")
     r.add_argument("--guest-command", action="append", default=[])
     r.add_argument("--screendump", action="store_true")
     r.add_argument("--skip-hash-check", action="store_true")
@@ -543,6 +610,8 @@ def main(argv: list[str] | None = None) -> int:
     r.add_argument("--qemu-dir", type=Path, default=None)
     r.add_argument("--rtc-base", default=None)
     r.add_argument("--skip-abi-check", action="store_true")
+    r.add_argument("--skip-identity-check", action="store_true",
+                   help="do not compare the QEMU binary and inputs against the bundle manifest")
 
     sl = sub.add_parser("save-live", help="Save a snapshot on a live QMP socket")
     sl.add_argument("--qmp", type=Path, required=True)
