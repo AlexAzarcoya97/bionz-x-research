@@ -10,6 +10,7 @@ The ILCE-6400 firmware 2.00 libmpr.so shared library as a subject: its build ide
 evidence_span = "see record index"
 reviewed = "2026-12-11"
 records = [
+  "E2300037",
   "E2941",
   "E2942",
   "E2944",
@@ -2243,3 +2244,10 @@ entities = ["libmpr.so"]
 status = "verified-offline"
 text = "With host-supplied 1920x1280 and 3840x2560 geometry, the updater recorder projection preserves coded and display dimensions, its width check admits both inputs, and separate original sample-table and track-header writers emit matching dimensions. Substituting the firmware-generated avc1 entry into the corresponding one-frame host MP4 preserves the decoded frame."
 evidence = ["E2300021"]
+
+[[claim]]
+id = "C2300030"
+entities = ["libmpr.so"]
+status = "verified-offline"
+text = "MakeHighlightMovie, SetScenarioInfo and LoadHighlightMovie call 0x54101c twice through the receiver at +0x9c when the first lookup succeeds. Make and Load use incoming R1 first. SetScenarioInfo uses incoming R3."
+evidence = ["E2300037"]
