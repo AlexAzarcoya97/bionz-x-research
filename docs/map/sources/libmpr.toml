@@ -10,6 +10,7 @@ The ILCE-6400 firmware 2.00 libmpr.so shared library as a subject: its build ide
 evidence_span = "see record index"
 reviewed = "2026-12-11"
 records = [
+  "E2300039",
   "E2941",
   "E2942",
   "E2944",
@@ -2243,3 +2244,10 @@ entities = ["libmpr.so"]
 status = "verified-offline"
 text = "With host-supplied 1920x1280 and 3840x2560 geometry, the updater recorder projection preserves coded and display dimensions, its width check admits both inputs, and separate original sample-table and track-header writers emit matching dimensions. Substituting the firmware-generated avc1 entry into the corresponding one-frame host MP4 preserves the decoded frame."
 evidence = ["E2300021"]
+
+[[claim]]
+id = "C2300032"
+entities = ["libmpr.so"]
+status = "verified-offline"
+text = "Three M9R Thumb entries subtract four from R0 and tail-branch. The pairs are 0x670e64 to 0x670e44, 0x690c7c to 0x690c5c and 0x67ca08 to 0x67c9b4. Each returns the adjusted pointer on the tested cleanup paths. The first two destinations write a pair of words to the adjusted object at offsets 0 and 4 before calling 0x67c9b4."
+evidence = ["E2300039"]

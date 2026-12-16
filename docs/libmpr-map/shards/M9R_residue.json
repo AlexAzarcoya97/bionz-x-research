@@ -21893,8 +21893,8 @@
     "total": 34848,
     "unmapped": 0,
     "located": 271,
-    "decompiled": 2024,
-    "spec_ready": 32553,
+    "decompiled": 2019,
+    "spec_ready": 32558,
     "sample_entries": [
       {
         "vaddr": "0x00193578",
@@ -22254,6 +22254,36 @@
         "state": "SPEC_READY",
         "evidence": [
           "E9890"
+        ]
+      },
+      "0x00670e64": {
+        "state": "SPEC_READY",
+        "evidence": [
+          "E2300039"
+        ]
+      },
+      "0x00670e44": {
+        "state": "SPEC_READY",
+        "evidence": [
+          "E2300039"
+        ]
+      },
+      "0x00690c7c": {
+        "state": "SPEC_READY",
+        "evidence": [
+          "E2300039"
+        ]
+      },
+      "0x00690c5c": {
+        "state": "SPEC_READY",
+        "evidence": [
+          "E2300039"
+        ]
+      },
+      "0x0067ca08": {
+        "state": "SPEC_READY",
+        "evidence": [
+          "E2300039"
         ]
       }
     }
