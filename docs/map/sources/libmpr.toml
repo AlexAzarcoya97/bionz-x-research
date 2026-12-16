@@ -10,6 +10,7 @@ The ILCE-6400 firmware 2.00 libmpr.so shared library as a subject: its build ide
 evidence_span = "see record index"
 reviewed = "2026-12-11"
 records = [
+  "E2300036",
   "E2941",
   "E2942",
   "E2944",
@@ -2243,3 +2244,10 @@ entities = ["libmpr.so"]
 status = "verified-offline"
 text = "With host-supplied 1920x1280 and 3840x2560 geometry, the updater recorder projection preserves coded and display dimensions, its width check admits both inputs, and separate original sample-table and track-header writers emit matching dimensions. Substituting the firmware-generated avc1 entry into the corresponding one-frame host MP4 preserves the decoded frame."
 evidence = ["E2300021"]
+
+[[claim]]
+id = "C2300029"
+entities = ["libmpr.so"]
+status = "verified-offline"
+text = "MXF GetLastClipInfo forwards both flag pointers and ClipName to the sequence at receiver +4. The sequence clears both bytes on entry and sets both before the +0x9c callback only when the result at 0x8c5980 is zero and the word at frame +0x140 is nonzero."
+evidence = ["E2300036"]
