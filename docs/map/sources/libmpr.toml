@@ -19,6 +19,7 @@ records = [
   "E2300028",
   "E2300029",
   "E2300030",
+  "E2300031",
   "E2941",
   "E2942",
   "E2944",
@@ -2299,3 +2300,8 @@ entities = ["libmpr.so"]
 status = "verified-offline"
 text = "Five previously LOCATED M9R functions sort four-byte record pointers. Original execution from 0x92d7f8 reaches insertion sorting through 16 records and adds pivoting and partitioning at 17. The firmware comparator orders signed fields at +10 through +16, then a four-digit key at +1 through +4. All 532 cases returned with zero stubbed calls."
 evidence = ["E2300030"]
+id = "C2300023"
+entities = ["libmpr.so"]
+status = "verified-offline"
+text = "FeaCore::RecStart tests each selected target at core + 0x1640 + target * 0x108 against 0x4ffc00. A one-bit match reaches 0x5319a0. With only nonmatching words the scan reaches 0x531ad6. EncStart and EncStop store the requested target words at +0x1a90 and the count at +0x1aa0 at different points in validation."
+evidence = ["E2300031"]
