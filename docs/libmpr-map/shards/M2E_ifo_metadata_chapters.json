@@ -1705,6 +1705,7 @@
       "cpp_class": "MMgrMbpAcsr",
       "state": "DECOMPILED",
       "evidence": [
+        "E2300036",
         "E0875",
         "E0882",
         "E0886"
@@ -2203,6 +2204,7 @@
       "cpp_class": "mxfIfo_If",
       "state": "DECOMPILED",
       "evidence": [
+        "E2300036",
         "E0875",
         "E0882",
         "E0886"
@@ -2215,6 +2217,7 @@
       "cpp_class": "mxfIfo_Sequence",
       "state": "DECOMPILED",
       "evidence": [
+        "E2300036",
         "E0875",
         "E0882",
         "E0886"

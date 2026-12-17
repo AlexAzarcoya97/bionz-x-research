@@ -22,6 +22,7 @@ records = [
   "E2300031",
   "E2300032",
   "E2300033",
+  "E2300036",
   "E2941",
   "E2942",
   "E2944",
@@ -2335,3 +2336,8 @@ entities = ["libmpr.so"]
 status = "inference"
 text = "External contributor report (issue #1405): with a 496-row per-record address map, the original-code replays of 46 libmpr records (E2902, E2919-E2942, E2944-E2964) pass on the captured ILCE-6400 8.2.6.0 libmpr.so (bb31351c...). That camera-build run is not reproduced here. Checked on the updater build only: every mapped updater address occurs in its record, and the porting script runs all 46 replays unchanged under an identity map."
 evidence = ["doc:external-a6400-8260-libmpr-replay-map/README.md"]
+id = "C2300029"
+entities = ["libmpr.so"]
+status = "verified-offline"
+text = "MXF GetLastClipInfo forwards both flag pointers and ClipName to the sequence at receiver +4. The sequence clears both bytes on entry and sets both before the +0x9c callback only when the result at 0x8c5980 is zero and the word at frame +0x140 is nonzero."
+evidence = ["E2300036"]
