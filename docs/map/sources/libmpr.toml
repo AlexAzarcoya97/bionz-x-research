@@ -26,6 +26,7 @@ records = [
   "E2300037",
   "E2300038",
   "E2300039",
+  "E2300040",
   "E2941",
   "E2942",
   "E2944",
@@ -2359,3 +2360,8 @@ entities = ["libmpr.so"]
 status = "verified-offline"
 text = "Three M9R Thumb entries subtract four from R0 and tail-branch. The pairs are 0x670e64 to 0x670e44, 0x690c7c to 0x690c5c and 0x67ca08 to 0x67c9b4. Each returns the adjusted pointer on the tested cleanup paths. The first two destinations write a pair of words to the adjusted object at offsets 0 and 4 before calling 0x67c9b4."
 evidence = ["E2300039"]
+id = "C2300033"
+entities = ["libmpr.so"]
+status = "verified-offline"
+text = "Two playback blocks read the same 32-bit selector at R5+0x5fe88. All 16 recognized codes produce matching dimensions. updateBasicVpiSyncInfo stores two halfwords at R4+0x10 and +0x12. updateBasicVideoPI stores two words at R4+0x0c and +0x10."
+evidence = ["E2300040"]

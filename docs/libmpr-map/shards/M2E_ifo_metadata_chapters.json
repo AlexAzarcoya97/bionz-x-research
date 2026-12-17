@@ -508,6 +508,7 @@
       "cpp_class": "PlaybackManager",
       "state": "DECOMPILED",
       "evidence": [
+        "E2300040",
         "E0875",
         "E0882",
         "E0886"
@@ -520,6 +521,7 @@
       "cpp_class": "PlaybackManager",
       "state": "DECOMPILED",
       "evidence": [
+        "E2300040",
         "E0875",
         "E0882",
         "E0886"
@@ -544,6 +546,7 @@
       "cpp_class": "PlaybackManager",
       "state": "DECOMPILED",
       "evidence": [
+        "E2300040",
         "E0875",
         "E0882",
         "E0886"
