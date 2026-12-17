@@ -13,6 +13,7 @@ records = [
   "E2300022",
   "E2300023",
   "E2300024",
+  "E2300025",
   "E2941",
   "E2942",
   "E2944",
@@ -2263,3 +2264,8 @@ entities = ["libmpr.so"]
 status = "verified-offline"
 text = "AviMMgr subtracts the backend count from 600 with 32-bit wraparound for recordable clips. Synthetic counts 599, 600 and 601 give 1, 0 and 0xffffffff. Proxy queries retain the backend count and exclude content bit 0x400000."
 evidence = ["E2300024"]
+id = "C2300017"
+entities = ["libmpr.so"]
+status = "verified-offline"
+text = "FeaCore RecStop and CloseClip accept target counts 1 through 4 in states 3 and 4 at receiver +0x2bc. State 14 sends RecStop directly to 0x53222e with a zero local status, including for null requests. CloseClip records 10 at frame +0 and branches to 0x5323f0 in state 14."
+evidence = ["E2300025"]
