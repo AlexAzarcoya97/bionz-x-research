@@ -12,6 +12,7 @@ reviewed = "2026-12-11"
 records = [
   "E2300022",
   "E2300023",
+  "E2300024",
   "E2941",
   "E2942",
   "E2944",
@@ -2257,3 +2258,8 @@ entities = ["libmpr.so"]
 status = "verified-offline"
 text = "Recording start, mux auto-divide and relay pass selectors 0, 1 and 2 to 0x3e4912. At MovieEncoderMgr::Thm (0x3e343c), only recording start places 255 in both stack words +0 and +20. Auto-divide and relay repeat the lookup result at +16 and +20."
 evidence = ["E2300023"]
+id = "C2300016"
+entities = ["libmpr.so"]
+status = "verified-offline"
+text = "AviMMgr subtracts the backend count from 600 with 32-bit wraparound for recordable clips. Synthetic counts 599, 600 and 601 give 1, 0 and 0xffffffff. Proxy queries retain the backend count and exclude content bit 0x400000."
+evidence = ["E2300024"]
