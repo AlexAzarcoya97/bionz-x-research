@@ -22396,6 +22396,66 @@
         "evidence": [
           "E2300039"
         ]
+      },
+      "0x00906a78": {
+        "state": "SPEC_READY",
+        "evidence": [
+          "E2300042"
+        ]
+      },
+      "0x00906aa4": {
+        "state": "SPEC_READY",
+        "evidence": [
+          "E2300042"
+        ]
+      },
+      "0x00906ad0": {
+        "state": "SPEC_READY",
+        "evidence": [
+          "E2300042"
+        ]
+      },
+      "0x00906afc": {
+        "state": "SPEC_READY",
+        "evidence": [
+          "E2300042"
+        ]
+      },
+      "0x00906b28": {
+        "state": "SPEC_READY",
+        "evidence": [
+          "E2300042"
+        ]
+      },
+      "0x00906b54": {
+        "state": "SPEC_READY",
+        "evidence": [
+          "E2300042"
+        ]
+      },
+      "0x00906b80": {
+        "state": "SPEC_READY",
+        "evidence": [
+          "E2300042"
+        ]
+      },
+      "0x00906bac": {
+        "state": "SPEC_READY",
+        "evidence": [
+          "E2300042"
+        ]
+      },
+      "0x00906bd8": {
+        "state": "SPEC_READY",
+        "evidence": [
+          "E2300042"
+        ]
+      },
+      "0x00906c04": {
+        "state": "SPEC_READY",
+        "evidence": [
+          "E2300042"
+        ]
       }
     }
   }

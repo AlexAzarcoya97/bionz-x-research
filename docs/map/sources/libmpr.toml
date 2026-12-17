@@ -28,6 +28,7 @@ records = [
   "E2300039",
   "E2300040",
   "E2300041",
+  "E2300042",
   "E2941",
   "E2942",
   "E2944",
@@ -2371,3 +2372,8 @@ entities = ["libmpr.so"]
 status = "verified-offline"
 text = "FeaCore reads state at +0x2bc. PrepareRelayMedia accepts states 3 and 4 for initial request validation. ClearRelayMedia reaches its loop in states 2, 3, 4 and 14. PostRecStop treats 14 specially, clearing byte +0x1a8a but preserving +0x1a8b on a non-null request."
 evidence = ["E2300041"]
+id = "C2300035"
+entities = ["libmpr.so"]
+status = "verified-offline"
+text = "Ten adjacent M9R functions select the receiver at object +0x34 + 4 times the word at +0x30. They preserve incoming R1 and R2 for the call and load consecutive slots +0x08 through +0x2c from the table at receiver +0. The callback result returns unchanged in R0, including after the nonzero status path with mask bit 1 clear."
+evidence = ["E2300042"]
