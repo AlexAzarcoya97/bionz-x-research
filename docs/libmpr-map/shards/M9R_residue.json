@@ -21895,9 +21895,9 @@
   "functions": {
     "total": 34848,
     "unmapped": 0,
-    "located": 271,
+    "located": 266,
     "decompiled": 2024,
-    "spec_ready": 32553,
+    "spec_ready": 32558,
     "sample_entries": [
       {
         "vaddr": "0x00193578",
@@ -22257,6 +22257,36 @@
         "state": "SPEC_READY",
         "evidence": [
           "E9890"
+        ]
+      },
+      "0x0092d466": {
+        "state": "SPEC_READY",
+        "evidence": [
+          "E2300030"
+        ]
+      },
+      "0x0092d64c": {
+        "state": "SPEC_READY",
+        "evidence": [
+          "E2300030"
+        ]
+      },
+      "0x0092d692": {
+        "state": "SPEC_READY",
+        "evidence": [
+          "E2300030"
+        ]
+      },
+      "0x0092d74c": {
+        "state": "SPEC_READY",
+        "evidence": [
+          "E2300030"
+        ]
+      },
+      "0x0092d790": {
+        "state": "SPEC_READY",
+        "evidence": [
+          "E2300030"
         ]
       }
     }

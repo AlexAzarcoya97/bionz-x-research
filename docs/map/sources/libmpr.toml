@@ -18,6 +18,7 @@ records = [
   "E2300027",
   "E2300028",
   "E2300029",
+  "E2300030",
   "E2941",
   "E2942",
   "E2944",
@@ -2293,3 +2294,8 @@ entities = ["libmpr.so"]
 status = "verified-offline"
 text = "MprLibCore::AudioDecClose and AudioDecStop both run 0x87f264 after dispatch. It preserves zero and maps any nonzero word to 8. PostProc instead sets r0 to zero at 0x87f406 after its call to 0x35f574, including when the supplied result has its high bit set."
 evidence = ["E2300029"]
+id = "C2300022"
+entities = ["libmpr.so"]
+status = "verified-offline"
+text = "Five previously LOCATED M9R functions sort four-byte record pointers. Original execution from 0x92d7f8 reaches insertion sorting through 16 records and adds pivoting and partitioning at 17. The firmware comparator orders signed fields at +10 through +16, then a four-digit key at +1 through +4. All 532 cases returned with zero stubbed calls."
+evidence = ["E2300030"]
