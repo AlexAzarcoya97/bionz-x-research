@@ -308,6 +308,7 @@ records = [
   "E2300021",
   "E2300034",
   "E2300035",
+  "external-a6400-8260-libmpr-replay-map/*",
 ]
 deep_reviewed = [
   "E0795:a6400-libmpr",
@@ -2329,3 +2330,8 @@ entities = ["libmpr.so"]
 status = "verified-offline"
 text = "Four DECOMPILED M9R hash-table queries (find link 0x251a2c, contains 0x251b88, update-if-present 0x251cd2, lookup 0x251d00) use the default hash 0x2519c6 that the original setter 0x251b48 installs at table +0x20: h = 17, h = 37h + byte, bucket = h mod count. On declared header and chain fixtures, all 854 cases per load base matched an independent oracle with zero stubbed calls."
 evidence = ["E2300035"]
+id = "C2300028"
+entities = ["libmpr.so"]
+status = "inference"
+text = "External contributor report (issue #1405): with a 496-row per-record address map, the original-code replays of 46 libmpr records (E2902, E2919-E2942, E2944-E2964) pass on the captured ILCE-6400 8.2.6.0 libmpr.so (bb31351c...). That camera-build run is not reproduced here. Checked on the updater build only: every mapped updater address occurs in its record, and the porting script runs all 46 replays unchanged under an identity map."
+evidence = ["doc:external-a6400-8260-libmpr-replay-map/README.md"]
