@@ -307,6 +307,7 @@ records = [
   "E2300020",
   "E2300021",
   "E2300034",
+  "E2300035",
 ]
 deep_reviewed = [
   "E0795:a6400-libmpr",
@@ -2323,3 +2324,8 @@ entities = ["libmpr.so"]
 status = "verified-offline"
 text = "Six DECOMPILED M9R functions are the libstdc++ sort helpers for record-pointer arrays: unguarded linear insert 0x92d3cc, unguarded insertion sort 0x92d3fe, pop_heap 0x92d53c, heap_select 0x92d560, partial_sort 0x92d5ba and move_median_first 0x92d5fe. Entered directly with the original comparator 0x92cb08 at two load bases, all 484 cases per base matched an independent port of the algorithms in final order and comparator-call count, with zero stubbed calls."
 evidence = ["E2300034"]
+id = "C2300027"
+entities = ["libmpr.so"]
+status = "verified-offline"
+text = "Four DECOMPILED M9R hash-table queries (find link 0x251a2c, contains 0x251b88, update-if-present 0x251cd2, lookup 0x251d00) use the default hash 0x2519c6 that the original setter 0x251b48 installs at table +0x20: h = 17, h = 37h + byte, bucket = h mod count. On declared header and chain fixtures, all 854 cases per load base matched an independent oracle with zero stubbed calls."
+evidence = ["E2300035"]
