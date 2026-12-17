@@ -21895,9 +21895,9 @@
   "functions": {
     "total": 34848,
     "unmapped": 0,
-    "located": 266,
-    "decompiled": 2024,
-    "spec_ready": 32558,
+    "located": 263,
+    "decompiled": 1999,
+    "spec_ready": 32586,
     "sample_entries": [
       {
         "vaddr": "0x00193578",
