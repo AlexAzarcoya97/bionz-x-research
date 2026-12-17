@@ -14,6 +14,7 @@ records = [
   "E2300023",
   "E2300024",
   "E2300025",
+  "E2300026",
   "E2941",
   "E2942",
   "E2944",
@@ -2269,3 +2270,8 @@ entities = ["libmpr.so"]
 status = "verified-offline"
 text = "FeaCore RecStop and CloseClip accept target counts 1 through 4 in states 3 and 4 at receiver +0x2bc. State 14 sends RecStop directly to 0x53222e with a zero local status, including for null requests. CloseClip records 10 at frame +0 and branches to 0x5323f0 in state 14."
 evidence = ["E2300025"]
+id = "C2300018"
+entities = ["libmpr.so"]
+status = "verified-offline"
+text = "PlaybackManager::setPbSpeed stores the speed at +0x1e12bc, writes byte 1 at +0x1e15f4 and copies +0x5fe98 to +0x5fea4 for IDs 6, 7, 8, 9, 12, 13, 15, 17 and 18. Other tested IDs select +0x5fe9c. The selected group matches the negative entries returned by 0x5be390."
+evidence = ["E2300026"]
