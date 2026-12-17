@@ -604,6 +604,7 @@
       "cpp_class": "MRecFltMgr_bni",
       "state": "DECOMPILED",
       "evidence": [
+        "E2300023",
         "E0875",
         "E0882",
         "E0886"
@@ -616,6 +617,7 @@
       "cpp_class": "MRecFltMgr_bni",
       "state": "DECOMPILED",
       "evidence": [
+        "E2300023",
         "E0875",
         "E0882",
         "E0886"
@@ -628,6 +630,7 @@
       "cpp_class": "MRecFltMgr_bni",
       "state": "DECOMPILED",
       "evidence": [
+        "E2300023",
         "E0875",
         "E0882",
         "E0886"
