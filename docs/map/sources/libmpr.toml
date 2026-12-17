@@ -27,6 +27,7 @@ records = [
   "E2300038",
   "E2300039",
   "E2300040",
+  "E2300041",
   "E2941",
   "E2942",
   "E2944",
@@ -2365,3 +2366,8 @@ entities = ["libmpr.so"]
 status = "verified-offline"
 text = "Two playback blocks read the same 32-bit selector at R5+0x5fe88. All 16 recognized codes produce matching dimensions. updateBasicVpiSyncInfo stores two halfwords at R4+0x10 and +0x12. updateBasicVideoPI stores two words at R4+0x0c and +0x10."
 evidence = ["E2300040"]
+id = "C2300034"
+entities = ["libmpr.so"]
+status = "verified-offline"
+text = "FeaCore reads state at +0x2bc. PrepareRelayMedia accepts states 3 and 4 for initial request validation. ClearRelayMedia reaches its loop in states 2, 3, 4 and 14. PostRecStop treats 14 specially, clearing byte +0x1a8a but preserving +0x1a8b on a non-null request."
+evidence = ["E2300041"]
