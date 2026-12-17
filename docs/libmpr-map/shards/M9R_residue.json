@@ -22348,6 +22348,24 @@
         "evidence": [
           "E2300035"
         ]
+      },
+      "0x0057dfd0": {
+        "state": "SPEC_READY",
+        "evidence": [
+          "E2300038"
+        ]
+      },
+      "0x00594444": {
+        "state": "SPEC_READY",
+        "evidence": [
+          "E2300038"
+        ]
+      },
+      "0x008c81f4": {
+        "state": "SPEC_READY",
+        "evidence": [
+          "E2300038"
+        ]
       }
     }
   }

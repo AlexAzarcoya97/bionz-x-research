@@ -24,6 +24,7 @@ records = [
   "E2300033",
   "E2300036",
   "E2300037",
+  "E2300038",
   "E2941",
   "E2942",
   "E2944",
@@ -2347,3 +2348,8 @@ entities = ["libmpr.so"]
 status = "verified-offline"
 text = "MakeHighlightMovie, SetScenarioInfo and LoadHighlightMovie call 0x54101c twice through the receiver at +0x9c when the first lookup succeeds. Make and Load use incoming R1 first. SetScenarioInfo uses incoming R3."
 evidence = ["E2300037"]
+id = "C2300031"
+entities = ["libmpr.so"]
+status = "verified-offline"
+text = "Three unnamed M9R entries propagate the indirect call result in R0. At 0x57dfd0 the receiver is loaded from object +0x54 and the target from receiver +0x44. Incoming R1 and R2 survive. At 0x594444 the corresponding offsets are +0x64 and +0x5c, with R1 pointing to a 16-byte stack record and R2 set to 16. At 0x8c81f4 the target comes from object +0x10 and the argument registers become incoming R1, the word at object +0x0c and the original object."
+evidence = ["E2300038"]
