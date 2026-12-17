@@ -16,6 +16,7 @@ records = [
   "E2300025",
   "E2300026",
   "E2300027",
+  "E2300028",
   "E2941",
   "E2942",
   "E2944",
@@ -2281,3 +2282,8 @@ entities = ["libmpr.so"]
 status = "verified-offline"
 text = "AVCHD DubbingPostProcess tests the word at +0xdc. Zero skips the chapter call. After a synthetic zero converted result, mode 1 sets the working status to 11, mode 3 sets it to 26 and modes 2 and 4 preserve the input. Each nonzero path clears +0xdc before 0x4c8306."
 evidence = ["E2300027"]
+id = "C2300020"
+entities = ["libmpr.so"]
+status = "verified-offline"
+text = "PlaybackManager uses speed IDs 6, 7, 8, 9, 12, 13, 15, 17 and 18 to select the reverse branch in three clip operations. With range checking enabled and the final flag clear, checkLastClip tests range +0x14 >= clip +0x18 in reverse and range +0x2c <= clip +0x18 otherwise. Both unsigned comparisons include equality."
+evidence = ["E2300028"]
