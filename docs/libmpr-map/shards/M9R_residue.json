@@ -22288,6 +22288,42 @@
         "evidence": [
           "E2300030"
         ]
+      },
+      "0x0092d3cc": {
+        "state": "SPEC_READY",
+        "evidence": [
+          "E2300034"
+        ]
+      },
+      "0x0092d3fe": {
+        "state": "SPEC_READY",
+        "evidence": [
+          "E2300034"
+        ]
+      },
+      "0x0092d53c": {
+        "state": "SPEC_READY",
+        "evidence": [
+          "E2300034"
+        ]
+      },
+      "0x0092d560": {
+        "state": "SPEC_READY",
+        "evidence": [
+          "E2300034"
+        ]
+      },
+      "0x0092d5ba": {
+        "state": "SPEC_READY",
+        "evidence": [
+          "E2300034"
+        ]
+      },
+      "0x0092d5fe": {
+        "state": "SPEC_READY",
+        "evidence": [
+          "E2300034"
+        ]
       }
     }
   }

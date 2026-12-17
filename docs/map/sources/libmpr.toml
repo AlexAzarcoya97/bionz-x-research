@@ -306,6 +306,7 @@ records = [
   "E2300019",
   "E2300020",
   "E2300021",
+  "E2300034",
 ]
 deep_reviewed = [
   "E0795:a6400-libmpr",
@@ -2317,3 +2318,8 @@ entities = ["libmpr.so"]
 status = "verified-offline"
 text = "Both AviMMgr::FirstMountExec overloads initialize eight 12-byte slots starting at FirstMountInfo +8. Within each slot they clear words at +0 and +8 and one byte at +4. The first eight output bytes and three bytes at +5 through +7 of each slot retain their original values at the tested boundary."
 evidence = ["E2300033"]
+id = "C2300026"
+entities = ["libmpr.so"]
+status = "verified-offline"
+text = "Six DECOMPILED M9R functions are the libstdc++ sort helpers for record-pointer arrays: unguarded linear insert 0x92d3cc, unguarded insertion sort 0x92d3fe, pop_heap 0x92d53c, heap_select 0x92d560, partial_sort 0x92d5ba and move_median_first 0x92d5fe. Entered directly with the original comparator 0x92cb08 at two load bases, all 484 cases per base matched an independent port of the algorithms in final order and comparator-call count, with zero stubbed calls."
+evidence = ["E2300034"]
