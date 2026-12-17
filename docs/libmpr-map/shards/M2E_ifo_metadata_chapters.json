@@ -236,6 +236,7 @@
       "cpp_class": "DcfChpList",
       "state": "DECOMPILED",
       "evidence": [
+        "E2300022",
         "E0875",
         "E0882",
         "E0886"
@@ -351,6 +352,7 @@
       "cpp_class": "McfChpList",
       "state": "DECOMPILED",
       "evidence": [
+        "E2300022",
         "E0875",
         "E0882",
         "E0886"
@@ -413,6 +415,7 @@
       "cpp_class": "XavcChpList",
       "state": "DECOMPILED",
       "evidence": [
+        "E2300022",
         "E0875",
         "E0882",
         "E0886"
