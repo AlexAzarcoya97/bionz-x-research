@@ -20,6 +20,7 @@ records = [
   "E2300029",
   "E2300030",
   "E2300031",
+  "E2300032",
   "E2941",
   "E2942",
   "E2944",
@@ -2305,3 +2306,8 @@ entities = ["libmpr.so"]
 status = "verified-offline"
 text = "FeaCore::RecStart tests each selected target at core + 0x1640 + target * 0x108 against 0x4ffc00. A one-bit match reaches 0x5319a0. With only nonmatching words the scan reaches 0x531ad6. EncStart and EncStop store the requested target words at +0x1a90 and the count at +0x1aa0 at different points in validation."
 evidence = ["E2300031"]
+id = "C2300024"
+entities = ["libmpr.so"]
+status = "verified-offline"
+text = "MMgrMp4IfoAcsr::GetInhInfo clears 60 output bytes, then passes a Boolean numbering value and a cleared 76-byte record to 0x8499fc. With a zero backend result and empty record, it sets bit 2 of the first output word for the pairs (0, 1) and (1, 0) from 0x2715ec and virtual slot +0x144."
+evidence = ["E2300032"]
