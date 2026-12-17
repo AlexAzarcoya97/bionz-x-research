@@ -22366,6 +22366,36 @@
         "evidence": [
           "E2300038"
         ]
+      },
+      "0x00670e64": {
+        "state": "SPEC_READY",
+        "evidence": [
+          "E2300039"
+        ]
+      },
+      "0x00670e44": {
+        "state": "SPEC_READY",
+        "evidence": [
+          "E2300039"
+        ]
+      },
+      "0x00690c7c": {
+        "state": "SPEC_READY",
+        "evidence": [
+          "E2300039"
+        ]
+      },
+      "0x00690c5c": {
+        "state": "SPEC_READY",
+        "evidence": [
+          "E2300039"
+        ]
+      },
+      "0x0067ca08": {
+        "state": "SPEC_READY",
+        "evidence": [
+          "E2300039"
+        ]
       }
     }
   }
