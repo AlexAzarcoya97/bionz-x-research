@@ -21,6 +21,7 @@ records = [
   "E2300030",
   "E2300031",
   "E2300032",
+  "E2300033",
   "E2941",
   "E2942",
   "E2944",
@@ -2311,3 +2312,8 @@ entities = ["libmpr.so"]
 status = "verified-offline"
 text = "MMgrMp4IfoAcsr::GetInhInfo clears 60 output bytes, then passes a Boolean numbering value and a cleared 76-byte record to 0x8499fc. With a zero backend result and empty record, it sets bit 2 of the first output word for the pairs (0, 1) and (1, 0) from 0x2715ec and virtual slot +0x144."
 evidence = ["E2300032"]
+id = "C2300025"
+entities = ["libmpr.so"]
+status = "verified-offline"
+text = "Both AviMMgr::FirstMountExec overloads initialize eight 12-byte slots starting at FirstMountInfo +8. Within each slot they clear words at +0 and +8 and one byte at +4. The first eight output bytes and three bytes at +5 through +7 of each slot retain their original values at the tested boundary."
+evidence = ["E2300033"]
