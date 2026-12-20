@@ -151,7 +151,19 @@ class Stats(ctypes.Structure):
         "mmaps_ro", "mmaps_rw", "stores_ro")]
 
 
-MOD_SRC = PROJECT_ROOT / "mods/opengate_7m3"
+def prism_mods_dir() -> Path:
+    """Mod sources live in AlphaPrism-dev/prism-mods. Use PRISM_MODS_DIR (its mods/ folder), a legacy in-repo
+    mods/ folder, or a sibling prism-mods checkout, in that order."""
+    env = os.environ.get("PRISM_MODS_DIR")
+    for c in ([Path(env)] if env else []) + [PROJECT_ROOT / "mods", PROJECT_ROOT.parent / "prism-mods" / "mods"]:
+        if (c / "opengate_7m3").is_dir():
+            return c
+    return PROJECT_ROOT.parent / "prism-mods" / "mods"
+
+
+MOD_SRC = prism_mods_dir() / "opengate_7m3"
+HAVE_SRC = (MOD_SRC / "opengate_7m3.c").is_file()
+NO_SRC = f"opengate_7m3 source not found (set PRISM_MODS_DIR to a prism-mods mods/ folder; tried {MOD_SRC})"
 # v27 menu: Mode index -> internal mode (opengate_7m3.c menu_mode()); see docs/opengate-7m3/README.md.
 V27_MENU_MAP = "static const uint8_t map[5] = {OG_MODE_R726, OG_MODE_R731, OG_MODE_R739, OG_MODE_A3RL17, OG_MODE_PROBE};"
 MENU_MODE_IDENTITY = ("static int menu_mode(uint8_t sel) {\n"
@@ -186,6 +198,7 @@ def build_host(name: str, *flags: str) -> Path:
     return out
 
 
+@unittest.skipUnless(HAVE_SRC, NO_SRC)
 class TestV27Menu(unittest.TestCase):
     """The real (packaged) menu map; the host simulator uses the identity seam above."""
 
@@ -299,6 +312,7 @@ def first_diff(a: bytes, b: bytes) -> str:
 
 
 @unittest.skipUnless(HAVE_INPUTS, "Kit 2 v17 header or 4.04 firmware not present")
+@unittest.skipUnless(HAVE_SRC, NO_SRC)
 class TestHostSim(unittest.TestCase):
     sim: Sim
 
@@ -1360,6 +1374,7 @@ class TestHostSim(unittest.TestCase):
         self.assertIn(" rcfit=stock held=0 nothing_written", s.menu_cfg())
 
 @unittest.skipUnless(HAVE_INPUTS, "Kit 2 v17 header or 4.04 firmware not present")
+@unittest.skipUnless(HAVE_SRC, NO_SRC)
 class TestHostSimOsync(unittest.TestCase):
     """-DOG_DEVMEM_OSYNC=1: Cine422-style O_SYNC alias, refused unless mmap.debug reads 0."""
 

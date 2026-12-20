@@ -17,6 +17,19 @@ import struct
 from project_paths import PROJECT_ROOT
 from tools.research import opengate_7m3_plan as plan
 
+
+def prism_mods_dir() -> Path:
+    """Mod sources live in AlphaPrism-dev/prism-mods. Use PRISM_MODS_DIR (its mods/ folder), a legacy in-repo
+    mods/ folder, or a sibling prism-mods checkout, in that order."""
+    env = os.environ.get("PRISM_MODS_DIR")
+    for c in ([Path(env)] if env else []) + [PROJECT_ROOT / "mods", PROJECT_ROOT.parent / "prism-mods" / "mods"]:
+        if (c / "opengate_7m3").is_dir():
+            return c
+    return PROJECT_ROOT.parent / "prism-mods" / "mods"
+
+
+MOD_SRC = prism_mods_dir() / "opengate_7m3"
+
 KIT_HEADER = Path(os.environ.get(
     "OG_KIT_HEADER", "/tmp/a7iii-open-gate-test/windows/tools/camera_tests/K2_open_gate/helper/m3og_design.h"))
 FW_DEV = Path(os.environ.get(
@@ -223,6 +236,7 @@ class TestPlanKitHeader(unittest.TestCase):
         self.assertEqual(len(self.p["blocks"]), 26 + 16 + (6 if self.v19 else 4) + 2)
 
     @unittest.skipUnless((FW_DEV / "nflasha3_unpacked/av-cam.bin").is_file(), "4.04 firmware not present")
+    @unittest.skipUnless((MOD_SRC / "og_libmpr_sites.h").is_file(), "opengate_7m3 source not found (set PRISM_MODS_DIR)")
     def test_stock_bytes_match_local_firmware_and_header_is_current(self):
         avcam = (FW_DEV / "nflasha3_unpacked/av-cam.bin").read_bytes()
         libmpr = (FW_DEV / "nflasha15_unpacked/lib/libmpr.so").read_bytes()
@@ -231,7 +245,7 @@ class TestPlanKitHeader(unittest.TestCase):
         for v in st.values():
             counts[v] = counts.get(v, 0) + 1
         self.assertEqual(counts, {"match": 38 if self.v19 else 36, "runtime": 10, "unchecked": 2})
-        committed = (PROJECT_ROOT / "mods/opengate_7m3/og_libmpr_sites.h").read_text()
+        committed = (MOD_SRC / "og_libmpr_sites.h").read_text()
         self.assertEqual(plan.c_header(self.p, libmpr), committed)
 
     @unittest.skipUnless((FW_DEV / "nflasha15_unpacked/lib/libmpr.so").is_file(), "4.04 firmware not present")
@@ -305,11 +319,12 @@ class TestWriterTables(unittest.TestCase):
         assert hashlib.sha256(cls.avcam).hexdigest() == plan.AVCAM_SHA256
         cls.t = plan.writer_tables(cls.p, cls.avcam)
 
+    @unittest.skipUnless((MOD_SRC / "og_libmpr_sites.h").is_file(), "opengate_7m3 source not found (set PRISM_MODS_DIR)")
     def test_committed_headers_are_current(self):
         self.assertEqual(plan.avcam_c_header(self.t),
-                         (PROJECT_ROOT / "mods/opengate_7m3/og_avcam_sites.h").read_text())
+                         (MOD_SRC / "og_avcam_sites.h").read_text())
         self.assertEqual(plan.c_header(self.p, self.libmpr),
-                         (PROJECT_ROOT / "mods/opengate_7m3/og_libmpr_sites.h").read_text())
+                         (MOD_SRC / "og_libmpr_sites.h").read_text())
 
     def test_deterministic(self):
         t2 = plan.writer_tables(plan.parse_header(KIT_HEADER.read_text(encoding="ascii")), self.avcam)

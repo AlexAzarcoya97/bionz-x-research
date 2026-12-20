@@ -270,14 +270,17 @@ is the live-view counterpart; the live view itself has not been checked with R72
 
 ## 10. Repository artefacts and tests
 
-- Mod source: [`mods/opengate_7m3/`](../../mods/opengate_7m3/) (`opengate_7m3.c`, generated `og_avcam_sites.h`,
-  `og_libmpr_sites.h`, host simulator under `hosttest/`); `mods/liveview_desqueeze_7m3/`.
+- Mod source lives in [`AlphaPrism-dev/prism-mods`](https://github.com/AlphaPrism-dev/prism-mods):
+  `mods/opengate_7m3/` (`opengate_7m3.c`, generated `og_avcam_sites.h`, `og_libmpr_sites.h`, host simulator under
+  `hosttest/`) and `mods/liveview_desqueeze_7m3/`. The generator below writes the two headers there
+  (`--c-header` / `--avcam-header`).
 - Table generator: `tools/research/opengate_7m3_plan.py` (WRITER_MODES, writer tables, CalcRC units);
   pack builder `tools/research/build_opengate_v17_pack.py`; footprints `tools/research/opengate_v17_footprints.py`;
   SMOD checks `tools/research/smod_build_checks.py`.
 - Tests: `tests/test_opengate_7m3_mod.py`, `tests/test_opengate_7m3_plan.py`, `tests/test_build_opengate_v17_pack.py`,
   `tests/test_opengate_v17_footprints.py`, `tests/test_liveview_desqueeze_7m3_mod.py`. They need the Kit 2 design
-  header (`OG_KIT_HEADER`), the extracted 4.04 firmware (`A7M3_FW_DEV`) and, for the ARM release tests, the v27 build
+  header (`OG_KIT_HEADER`), the extracted 4.04 firmware (`A7M3_FW_DEV`), the mod source (`PRISM_MODS_DIR` = a
+  prism-mods `mods/` folder, default: a sibling `prism-mods` checkout) and, for the ARM release tests, the v27 build
   (`OPENGATE_7M3_MOD`, default `build/opengate-v27/mods/opengate_7m3/OpenGate7M3.mod`); without them they skip. They
   never touch USB, a camera, QEMU or the host's `/dev/mem`.
   - The host simulator is compiled from a copy of `opengate_7m3.c` whose `menu_mode()` is the identity (test seam,
